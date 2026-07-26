@@ -53,9 +53,11 @@
 *,
 *::before,
 *::after {
+
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+
 }
 
 
@@ -64,8 +66,14 @@
    ========================================================================== */
 
 html {
+
     scroll-behavior: smooth;
+
     scrollbar-gutter: stable;
+
+    /* Prevent layout shift when changing pages */
+    overflow-y: scroll;
+
 }
 
 
@@ -74,11 +82,15 @@ html {
    ========================================================================== */
 
 body {
+
     font-family: var(--font-family);
     font-size: var(--font-size-base);
+
     line-height: var(--line-height);
+
     color: var(--color-text);
     background-color: var(--color-background);
+
 }
 
 
@@ -92,30 +104,43 @@ h3,
 h4,
 h5,
 h6 {
+
     font-weight: 600;
     line-height: 1.2;
+
     margin-bottom: var(--spacing-md);
+
 }
 
 h1 {
+
     font-size: var(--font-size-h1);
     color: var(--color-primary);
+
 }
 
 h2 {
+
     font-size: var(--font-size-h2);
+
 }
 
 h3 {
+
     font-size: var(--font-size-h3);
+
 }
 
 h4 {
+
     font-size: var(--font-size-h4);
+
 }
 
 p {
+
     margin-bottom: var(--spacing-md);
+
 }
 
 
@@ -124,12 +149,16 @@ p {
    ========================================================================== */
 
 a {
+
     color: var(--color-primary);
     text-decoration: none;
+
 }
 
 a:hover {
+
     color: var(--color-secondary);
+
 }
 
 
@@ -139,7 +168,9 @@ a:hover {
 
 ul,
 ol {
+
     list-style: none;
+
 }
 
 
@@ -148,7 +179,9 @@ ol {
    ========================================================================== */
 
 img {
+
     display: block;
     max-width: 100%;
     height: auto;
+
 }

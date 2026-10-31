@@ -87,13 +87,13 @@
                     <span class="sim-visual-hint">Click any style below to transform 3D walks &amp; decomposed circuits</span>
                 </div>
                 <div class="sim-visual-buttons-row">
-                    <button class="sim-btn-light sim-visual-btn active" data-visual-btn="v1" onclick="setSimulatorVisual('v1')" title="IBM Quantum Void &amp; Laser Cyan">Visual 1: Obsidian Void &amp; Laser Cyan</button>
-                    <button class="sim-btn-light sim-visual-btn" data-visual-btn="v2" onclick="setSimulatorVisual('v2')" title="Technical Engineering Blueprint &amp; White Chalk">Visual 2: Blueprint Cyanotype</button>
-                    <button class="sim-btn-light sim-visual-btn" data-visual-btn="v3" onclick="setSimulatorVisual('v3')" title="Warm Gold, Polished Brass &amp; Espresso">Visual 3: Solar Amber &amp; Espresso</button>
-                    <button class="sim-btn-light sim-visual-btn" data-visual-btn="v4" onclick="setSimulatorVisual('v4')" title="Retro Phosphor Green CRT Terminal">Visual 4: Matrix Phosphor</button>
-                    <button class="sim-btn-light sim-visual-btn" data-visual-btn="v5" onclick="setSimulatorVisual('v5')" title="Cyberpunk Twilight Violet &amp; Hot Pink">Visual 5: Synthwave Neon</button>
-                    <button class="sim-btn-light sim-visual-btn" data-visual-btn="v6" onclick="setSimulatorVisual('v6')" title="Stark Gallery White, Jet Black &amp; Bauhaus Orange">Visual 6: Swiss Bauhaus</button>
-                    <button class="sim-btn-light sim-visual-btn" data-visual-btn="v7" onclick="setSimulatorVisual('v7')" title="Polar Sub-Zero Navy &amp; Glacial Aurora Teal">Visual 7: Arctic Aurora</button>
+                    <button class="sim-btn-light sim-visual-btn active" data-visual-btn="v1" onclick="setSimulatorVisual('v1')" title="Oxford Academic Ivory &amp; Royal Sapphire">Visual 1: Oxford Ivory &amp; Sapphire</button>
+                    <button class="sim-btn-light sim-visual-btn" data-visual-btn="v2" onclick="setSimulatorVisual('v2')" title="Cambridge Pure Azure &amp; Radiant Coral">Visual 2: Cambridge Azure &amp; Coral</button>
+                    <button class="sim-btn-light sim-visual-btn" data-visual-btn="v3" onclick="setSimulatorVisual('v3')" title="Stanford Emerald &amp; Sunburst Gold">Visual 3: Stanford Emerald &amp; Gold</button>
+                    <button class="sim-btn-light sim-visual-btn" data-visual-btn="v4" onclick="setSimulatorVisual('v4')" title="Harvard Crimson &amp; Warm Alabaster">Visual 4: Harvard Crimson &amp; Alabaster</button>
+                    <button class="sim-btn-light sim-visual-btn" data-visual-btn="v5" onclick="setSimulatorVisual('v5')" title="MIT Technical Blueprint Light">Visual 5: MIT Technical Blueprint</button>
+                    <button class="sim-btn-light sim-visual-btn" data-visual-btn="v6" onclick="setSimulatorVisual('v6')" title="Solar Amber &amp; Warm Linen">Visual 6: Solar Amber &amp; Linen</button>
+                    <button class="sim-btn-light sim-visual-btn" data-visual-btn="v7" onclick="setSimulatorVisual('v7')" title="Swiss High-Contrast Architectural White">Visual 7: Swiss High-Contrast</button>
                 </div>
             </div>
 
@@ -176,6 +176,11 @@
             </p>
             <div style="font-size: 0.88rem; color: #64748b; border-top: 1px solid #e0f2fe; padding-top: 0.8rem;">
                 <strong>Publications:</strong> Ph.D. Dissertation (Chapter 3, Dhirubhai Ambani University, 2022) &bull; Conference on Graphs, Networks and Applications (COG 2019)
+<div style="margin-top: 0.8rem;">
+                <a href="#embeddingSimulatorSection" class="btn btn-secondary" style="font-size: 0.84rem; padding: 0.35rem 0.85rem; display: inline-flex; align-items: center; gap: 0.45rem; border-color: #d97706; color: #b45309; text-decoration: none; font-weight: 600;">
+                    <i class="fas fa-microchip"></i> Launch Interactive 2-Caterpillar Embedding Simulator (Algorithm 1) &darr;
+                </a>
+            </div>
             </div>
         </div>
 
@@ -476,6 +481,105 @@
         </div>
     </div>
 
+
+    <!-- Interactive Spanning Tree Embedding Simulator (Algorithm 1 from Embedding.pdf) -->
+    <section id="embeddingSimulatorSection" class="container embed-simulator-section">
+
+        <div class="simulator-box-light" data-visual="v1">
+
+            <div class="simulator-header-light">
+                <div class="simulator-title-light">
+                    <span>&bull;</span> HAVEL'S CONJECTURE SPANNING SUBGRAPH SIMULATOR &bull; ALGORITHM 1 &bull; EMBEDDING PERFECTLY BALANCED 2-CATERPILLARS INTO OPTIMAL HYPERCUBES \(Q_n\)
+                </div>
+                <div style="font-size: 0.8rem; color: #64748b; font-family: var(--font-mono);">
+                    Rishikant Rajdeepak (DYPIU Pune) &bull; Sunitha Vadivel Murugan (DA-IICT Gandhinagar) &bull; Unit Dilation 1 (Spanning Subgraph)
+                </div>
+            </div>
+
+            <!-- Mathematical Overview Banner -->
+            <div style="background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #d97706; border-radius: 6px; padding: 0.85rem 1.1rem; margin-bottom: 1.2rem; font-size: 0.88rem; line-height: 1.6; color: #451a03;">
+                <strong>Algorithmic Principle:</strong> Havel's (1984) conjecture states that every balanced binary tree on \(2^n\) vertices with maximum degree \(\le 3\) spans \(Q_n\). Settle the conjecture for perfectly balanced 2-caterpillars by executing <em>Algorithm 1 (Symmetry-Reduced Inductive Embedding)</em>:
+                (1) <strong>Automorphism Clamping:</strong> Breaks \(|	ext{Aut}(Q_n)| = 2^n \cdot n!\) symmetries by fixing boundary anchors \((x,y,z,w)\) into canonical coordinates in \(\{0,1\}^n\);
+                (2) <strong>Bipartite Parity Restriction:</strong> Restricts \(V_0 \mapsto V_{	ext{even}}\) and \(V_1 \mapsto V_{	ext{odd}}\), eliminating 50% of the search space;
+                (3) <strong>BFS Forward Checking:</strong> Prunes branching to \(|	ext{Candidates}(u)| \le n\);
+                (4) <strong>Zero-Trust Auditor:</strong> Mathematically validates bijectivity (\(|\phi(V)|=2^n\)) and 100% unit dilation (\(d_H(\phi(u),\phi(v))=1\) for all edges).
+            </div>
+
+            <!-- Interactive Dual-Canvas View -->
+            <div class="embed-layout-grid">
+                <!-- Left: Guest 2-Caterpillar Graph -->
+                <div class="embed-canvas-box">
+                    <div class="embed-canvas-header">
+                        <span style="color: #1e3a8a;"><i class="fas fa-project-diagram"></i> 2-Caterpillar Guest Tree \(T = (V,E)\)</span>
+                        <span style="font-size: 0.78rem; color: #64748b;">Matching \(M\) (Dashed Gold) &bull; Anchors (Red)</span>
+                    </div>
+                    <div class="embed-canvas-container">
+                        <canvas id="caterpillarCanvas" width="540" height="380"></canvas>
+                    </div>
+                </div>
+
+                <!-- Right: Host Hypercube Q_n 3D View -->
+                <div class="embed-canvas-box">
+                    <div class="embed-canvas-header">
+                        <span style="color: #047857;"><i class="fas fa-cube"></i> Host Hypercube \(Q_n\) 3D Projection</span>
+                        <span style="font-size: 0.78rem; color: #64748b;">Click &amp; Drag to Rotate 3D &bull; Dilation = 1</span>
+                    </div>
+                    <div class="embed-canvas-container">
+                        <canvas id="hypercubeCanvas" width="540" height="380"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Control Deck -->
+            <div class="embed-controls-panel">
+                <!-- Dimension Row -->
+                <div class="embed-controls-row">
+                    <span class="embed-label"><i class="fas fa-layer-group"></i> Dimension \(n\) &amp; Order:</span>
+                    <div class="embed-btn-group">
+                        <button type="button" class="embed-btn" data-embed-n="3" onclick="setEmbeddingDimension(3)">\(n = 3\) (|V|=8, \(Q_3\))</button>
+                        <button type="button" class="embed-btn" data-embed-n="4" onclick="setEmbeddingDimension(4)">\(n = 4\) (|V|=16, \(Q_4\))</button>
+                        <button type="button" class="embed-btn active" data-embed-n="5" onclick="setEmbeddingDimension(5)">\(n = 5\) (|V|=32, \(Q_5\) Theorem 2 Base Case)</button>
+                    </div>
+                </div>
+
+                <!-- Anchor Boundary Configuration Case -->
+                <div class="embed-controls-row">
+                    <span class="embed-label"><i class="fas fa-anchor"></i> Theorem 2 Anchor:</span>
+                    <div class="embed-btn-group">
+                        <button type="button" class="embed-btn active" data-embed-case="1.(i)" onclick="setEmbeddingCase('1.(i)')">Case 1.(i) [\(P_3\) Path, Odd-Odd]</button>
+                        <button type="button" class="embed-btn" data-embed-case="1.(ii)" onclick="setEmbeddingCase('1.(ii)')">Case 1.(ii) [\(P_3\) Path, Odd-Even]</button>
+                        <button type="button" class="embed-btn" data-embed-case="2.(i)" onclick="setEmbeddingCase('2.(i)')">Case 2.(i) [Claw \(K_{1,3}\) Center \(y\)]</button>
+                        <button type="button" class="embed-btn" data-embed-case="2.(ii)" onclick="setEmbeddingCase('2.(ii)')">Case 2.(ii) [\(P_4\) Path]</button>
+                    </div>
+                </div>
+
+                <!-- Stepper & Actions Row -->
+                <div class="embed-stepper-row">
+                    <div class="embed-btn-group" style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                        <button type="button" id="embedPlayBtn" class="embed-btn" onclick="togglePlayEmbedding()"><i class="fas fa-play"></i> Play Algorithm</button>
+                        <button type="button" class="embed-btn" onclick="nextEmbeddingStep()"><i class="fas fa-step-forward"></i> Next Step</button>
+                        <button type="button" class="embed-btn" onclick="prevEmbeddingStep()"><i class="fas fa-step-backward"></i> Prev Step</button>
+                        <button type="button" class="embed-btn" onclick="resetEmbedding()"><i class="fas fa-redo"></i> Reset</button>
+                        <button type="button" class="embed-btn" style="background: #1e3a8a; color: #ffffff;" onclick="solveEmbeddingInstantly()"><i class="fas fa-bolt"></i> Solve &amp; Audit</button>
+                    </div>
+
+                    <div id="embedAuditBadge" class="embed-audit-badge running">
+                        <i class="fas fa-spinner fa-spin"></i> ALGORITHM 1 IN PROGRESS...
+                    </div>
+                </div>
+
+                <!-- Real-time Step Log Readout -->
+                <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.85rem 1rem; margin-top: 1rem;">
+                    <div id="embedStepCounter" class="embed-step-counter">Step 0 of 0</div>
+                    <div id="embedStepTitle" class="embed-step-title">Initializing...</div>
+                    <div id="embedStepLog" class="embed-step-log">Loading tree and hypercube structures...</div>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
 </main>
 
 <footer class="site-footer">
@@ -488,6 +592,7 @@
 
 <script src="assets/js/theme-picker.js"></script>
 <script src="assets/js/quantum-sim.js"></script>
+<script src="assets/js/embedding-sim.js"></script>
 <script>
     // Interactive abstract hover preview and click retention
     document.querySelectorAll('.research-pub-item-light').forEach(function(item) {

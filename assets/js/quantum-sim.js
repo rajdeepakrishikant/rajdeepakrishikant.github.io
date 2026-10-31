@@ -225,16 +225,43 @@
         };
     }
 
+    // Helper to get active palette colors for canvas
+    function getPaletteColors() {
+        const p = document.documentElement.getAttribute('data-palette') || '1';
+        if (p === '2') {
+            return {
+                bg: '#e9f2f8',
+                primary: '#1b4965',
+                edgeRgb: '27, 73, 101',
+                wire: '#b8d2e4'
+            };
+        } else if (p === '3') {
+            return {
+                bg: '#e9eef5',
+                primary: '#1e3a8a',
+                edgeRgb: '30, 58, 138',
+                wire: '#cbd5e1'
+            };
+        }
+        return {
+            bg: '#f5f8f8',
+            primary: '#0e626e',
+            edgeRgb: '14, 98, 110',
+            wire: '#9fb5b8'
+        };
+    }
+
     // Render Quantum Circuit Diagram directly from Dr. Rishikant's paper
     function drawCircuitView(width, height) {
-        ctx.fillStyle = '#f5f8f8';
+        const pal = getPaletteColors();
+        ctx.fillStyle = pal.bg;
         ctx.fillRect(0, 0, width, height);
 
         const g = graphData[currentGraphKey];
         const numQubits = (currentMode === 'pst') ? g.n : (g.n + (g.n <= 3 ? 2 : 3));
 
         // Circuit Title
-        ctx.fillStyle = '#0e626e';
+        ctx.fillStyle = pal.primary;
         ctx.font = 'bold 12px monospace';
         const titleText = (currentMode === 'pst')
             ? `QISKIT CIRCUIT: Continuous PST Evolution U(t) = ∏ exp(-i X^c t) on ${g.name}`
@@ -248,14 +275,14 @@
         for (let i = 0; i < numQubits; i++) {
             const y = startY + i * lineSpacing;
             ctx.lineWidth = 1;
-            ctx.strokeStyle = '#9fb5b8';
+            ctx.strokeStyle = pal.wire;
             ctx.beginPath();
             ctx.moveTo(80, y);
             ctx.lineTo(width - 30, y);
             ctx.stroke();
 
             // Label
-            ctx.fillStyle = (i < g.n) ? '#0e626e' : '#a34828';
+            ctx.fillStyle = (i < g.n) ? pal.primary : '#a34828';
             ctx.font = 'bold 11px monospace';
             const label = (i < g.n) ? `q_${i} (pos)` : `c_${i - g.n} (coin)`;
             ctx.fillText(label, 15, y + 4);
@@ -387,8 +414,8 @@
 
         ctx.clearRect(0, 0, width, height);
 
-        // Soft Nordic Teal light background
-        ctx.fillStyle = '#f5f8f8';
+        const pal = getPaletteColors();
+        ctx.fillStyle = pal.bg;
         ctx.fillRect(0, 0, width, height);
 
         if (isRunning) {
@@ -412,7 +439,7 @@
             const p1 = proj[u];
             const p2 = proj[v];
             const edgeActivity = (probs[u] + probs[v]) / 2;
-            ctx.strokeStyle = `rgba(14, 98, 110, ${0.20 + edgeActivity * 0.7})`;
+            ctx.strokeStyle = `rgba(${pal.edgeRgb}, ${0.20 + edgeActivity * 0.7})`;
             ctx.beginPath();
             ctx.moveTo(p1.x, p1.y);
             ctx.lineTo(p2.x, p2.y);
@@ -427,15 +454,15 @@
 
             if (prob > 0.06) {
                 const glow = ctx.createRadialGradient(p.x, p.y, 2, p.x, p.y, radius * 2);
-                glow.addColorStop(0, `rgba(14, 98, 110, ${Math.min(0.45, prob * 1.2)})`);
-                glow.addColorStop(1, 'rgba(14, 98, 110, 0)');
+                glow.addColorStop(0, `rgba(${pal.edgeRgb}, ${Math.min(0.45, prob * 1.2)})`);
+                glow.addColorStop(1, `rgba(${pal.edgeRgb}, 0)`);
                 ctx.fillStyle = glow;
                 ctx.beginPath();
                 ctx.arc(p.x, p.y, radius * 2, 0, Math.PI * 2);
                 ctx.fill();
             }
 
-            ctx.fillStyle = (i === 0) ? '#0e626e' : (i === g.targetIdx) ? '#059669' : '#14535b';
+            ctx.fillStyle = (i === 0) ? pal.primary : (i === g.targetIdx) ? '#059669' : pal.primary;
             ctx.beginPath();
             ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
             ctx.fill();

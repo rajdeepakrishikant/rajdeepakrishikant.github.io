@@ -401,49 +401,6 @@ body.theme-research {
     color: #334447;
     line-height: 1.55;
 }
-}
-
-.research-pub-meta-light a {
-    color: #0284c7;
-    text-decoration: none;
-    font-weight: 600;
-}
-
-.research-pub-meta-light a:hover {
-    text-decoration: underline;
-}
-
-.open-problem-banner-light {
-    background: #f0f9ff;
-    border: 1px solid #bae6fd;
-    border-radius: 8px;
-    padding: 2rem;
-    color: #1e293b;
-    margin: 3.5rem 0 4rem;
-}
-
-.open-problem-banner-light h3 {
-    color: #0c4a6e;
-}
-
-.open-problem-item-light {
-    background: #ffffff;
-    border: 1px solid #e0f2fe;
-    border-radius: 6px;
-    padding: 1.2rem;
-}
-
-.open-problem-item-light h4 {
-    color: #0369a1;
-    font-size: 1rem;
-    margin-bottom: 0.4rem;
-}
-
-.open-problem-item-light p {
-    font-size: 0.88rem;
-    color: #334155;
-    line-height: 1.55;
-}
 
 
 /* ==========================================================================
@@ -519,10 +476,6 @@ body.theme-teaching {
 
 .teaching-course-card h3 {
     color: #231c18;
-    font-size: 1.25rem;
-    margin-bottom: 0.4rem;
-}
-    color: #78350f;
     font-size: 1.25rem;
     margin-bottom: 0.4rem;
 }
@@ -620,7 +573,6 @@ body.theme-about {
     font-family: var(--font-sans);
     color: #1e4d36;
     font-size: 1.15rem;
-    color: #15803d;
     margin-bottom: 1.2rem;
 }
 
@@ -745,4 +697,587 @@ body.theme-talks {
     color: #4b5563;
     line-height: 1.55;
     margin-bottom: 1rem;
+}
+
+
+/* ==========================================================================
+   PALETTE SWITCHER (Floating Preview Bar)
+   ========================================================================== */
+.palette-switcher {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 0, 0, 0.14);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    padding: 0.45rem 0.65rem;
+    border-radius: 9999px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.8rem;
+}
+
+.palette-switcher-label {
+    font-weight: 700;
+    color: #4b5563;
+    padding: 0 0.35rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.72rem;
+}
+
+.palette-btn {
+    background: #f3f4f6;
+    border: 1px solid #d1d5db;
+    color: #374151;
+    padding: 0.38rem 0.8rem;
+    border-radius: 9999px;
+    cursor: pointer;
+    font-size: 0.78rem;
+    font-weight: 600;
+    transition: all 0.18s ease;
+}
+
+.palette-btn:hover {
+    background: #e5e7eb;
+    color: #111827;
+}
+
+.palette-btn.active {
+    background: #111827;
+    color: #ffffff;
+    border-color: #111827;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+@media (max-width: 640px) {
+    .palette-switcher {
+        left: 1rem;
+        right: 1rem;
+        bottom: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        border-radius: 12px;
+    }
+}
+
+
+/* ==========================================================================
+   PALETTE 2: ROYAL OXBRIDGE / OCEANIC & TUSCAN
+   Atmosphere: Majestic, highly legible, calm deep water & warm stone
+   ========================================================================== */
+
+/* Page 1: Home (Palette 2: Imperial Luminous Amber) */
+html[data-palette="2"] body.theme-home {
+    background-color: #fbf8f1;
+    color: #14181e;
+    --theme-header-border: #ead5b3;
+    --theme-brand-title: #a16207;
+    --theme-brand-tagline: #716b64;
+    --theme-nav-link: #3d3b38;
+    --theme-nav-hover-bg: #f9f0e1;
+    --theme-nav-hover-text: #a16207;
+    --theme-nav-active-bg: #a16207;
+    --theme-nav-active-text: #ffffff;
+}
+
+html[data-palette="2"] .theme-home .home-gateway-name {
+    color: #14181e;
+}
+
+html[data-palette="2"] .theme-home .home-gateway-role {
+    color: #92400e;
+}
+
+html[data-palette="2"] .theme-home .home-gateway-photo img,
+html[data-palette="2"] .theme-home .home-gateway-photo video {
+    border-color: #e2c286;
+    box-shadow: 0 12px 30px -5px rgba(161, 98, 7, 0.22);
+}
+
+html[data-palette="2"] .theme-home .home-gateway-tag {
+    color: #92400e;
+    background: #fef3c7;
+    border-color: #fcd34d;
+}
+
+html[data-palette="2"] .theme-home .home-doorways-section {
+    background: linear-gradient(180deg, #fbf8f1 0%, #f4ecdc 100%);
+    border-top-color: #ead5b3;
+}
+
+html[data-palette="2"] .theme-home .home-doorways-heading {
+    color: #92400e;
+}
+
+html[data-palette="2"] .theme-home .doorway-card {
+    border-color: #ead5b3;
+}
+
+html[data-palette="2"] .theme-home .doorway-card:hover {
+    border-color: #a16207;
+    box-shadow: 0 12px 28px -4px rgba(161, 98, 7, 0.18);
+}
+
+/* Page 2: Research (Palette 2: Oceanic Cobalt & Crystalline Frost) */
+html[data-palette="2"] body.theme-research {
+    background-color: #eef4f8;
+    color: #0b192c;
+    --theme-header-border: #c5d7e8;
+    --theme-brand-title: #1b4965;
+    --theme-brand-tagline: #5a6f82;
+    --theme-nav-link: #2b3e50;
+    --theme-nav-hover-bg: #deecf5;
+    --theme-nav-hover-text: #1b4965;
+    --theme-nav-active-bg: #1b4965;
+    --theme-nav-active-text: #ffffff;
+}
+
+html[data-palette="2"] .theme-research .research-header-banner {
+    background: linear-gradient(180deg, #ffffff 0%, #dfecf5 100%);
+    border-bottom: 1px solid #c5d7e8;
+}
+
+html[data-palette="2"] .theme-research .research-header-banner h1 {
+    color: #1b4965;
+}
+
+html[data-palette="2"] .theme-research .research-lab-tag {
+    background: #dbe9f3;
+    border-color: #b8d2e4;
+    color: #1b4965;
+}
+
+html[data-palette="2"] .theme-research .simulator-box-light {
+    border-color: #b8d2e4;
+    box-shadow: 0 8px 24px -6px rgba(27, 73, 101, 0.10);
+}
+
+html[data-palette="2"] .theme-research .simulator-title-light {
+    color: #1b4965;
+}
+
+html[data-palette="2"] .theme-research .simulator-canvas-light-container {
+    background: #e9f2f8;
+    border-color: #c5d7e8;
+}
+
+html[data-palette="2"] .theme-research .sim-btn-light {
+    background: #eef4f8;
+    color: #1b4965;
+    border-color: #b8d2e4;
+}
+
+html[data-palette="2"] .theme-research .sim-btn-light:hover {
+    background: #dbe9f3;
+    color: #0b192c;
+}
+
+html[data-palette="2"] .theme-research .sim-btn-light.active {
+    background: #1b4965;
+    border-color: #1b4965;
+    color: #ffffff;
+}
+
+html[data-palette="2"] .theme-research .research-card-light {
+    border-color: #cbdbe8;
+    border-left: 4px solid #1b4965;
+}
+
+html[data-palette="2"] .theme-research .research-card-light h3 {
+    color: #1b4965;
+}
+
+html[data-palette="2"] .theme-research .research-card-light .frontier-question {
+    border-left-color: #3b82f6;
+}
+
+html[data-palette="2"] .theme-research .research-pub-meta-light a {
+    color: #1b4965;
+}
+
+html[data-palette="2"] .theme-research .open-problem-banner-light {
+    background: #e5f0f7;
+    border-color: #b8d2e4;
+}
+
+html[data-palette="2"] .theme-research .open-problem-banner-light h3,
+html[data-palette="2"] .theme-research .open-problem-item-light h4 {
+    color: #1b4965;
+}
+
+/* Page 3: Teaching (Palette 2: Florentine Sienna & Tuscan Ochre) */
+html[data-palette="2"] body.theme-teaching {
+    background-color: #faf3eb;
+    color: #201712;
+    --theme-header-border: #e8d5c2;
+    --theme-brand-title: #c85a17;
+    --theme-brand-tagline: #7a6659;
+    --theme-nav-link: #4d3d33;
+    --theme-nav-hover-bg: #f5e5d5;
+    --theme-nav-hover-text: #c85a17;
+    --theme-nav-active-bg: #c85a17;
+    --theme-nav-active-text: #ffffff;
+}
+
+html[data-palette="2"] .theme-teaching .teaching-hero-banner {
+    border-bottom: 1px solid #e8d5c2;
+}
+
+html[data-palette="2"] .theme-teaching .teaching-photo-frame {
+    border-color: #e8d5c2;
+    box-shadow: 0 10px 25px -5px rgba(200, 90, 23, 0.18);
+}
+
+html[data-palette="2"] .theme-teaching .teaching-course-card {
+    border-color: #e8d5c2;
+    border-left: 4px solid #c85a17;
+}
+
+/* Page 4: About (Palette 2: Malachite Emerald & Celadon Linen) */
+html[data-palette="2"] body.theme-about {
+    background-color: #f4f7f4;
+    color: #122018;
+    --theme-header-border: #cce0d6;
+    --theme-brand-title: #155e43;
+    --theme-brand-tagline: #586d61;
+    --theme-nav-link: #304439;
+    --theme-nav-hover-bg: #e3ede6;
+    --theme-nav-hover-text: #155e43;
+    --theme-nav-active-bg: #155e43;
+    --theme-nav-active-text: #ffffff;
+}
+
+html[data-palette="2"] .theme-about .about-monograph-container {
+    border-color: #cce0d6;
+    box-shadow: 0 8px 24px rgba(21, 94, 67, 0.06);
+}
+
+html[data-palette="2"] .theme-about .about-monograph-header {
+    border-bottom-color: #cce0d6;
+}
+
+html[data-palette="2"] .theme-about .about-monograph-photo img,
+html[data-palette="2"] .theme-about .about-monograph-photo video {
+    border-color: #cce0d6;
+    box-shadow: 0 6px 16px rgba(21, 94, 67, 0.14);
+}
+
+html[data-palette="2"] .theme-about .about-monograph-title h1 {
+    color: #155e43;
+}
+
+html[data-palette="2"] .theme-about .about-timeline {
+    border-top-color: #cce0d6;
+}
+
+html[data-palette="2"] .theme-about .about-timeline h3,
+html[data-palette="2"] .theme-about .about-timeline-year {
+    color: #155e43;
+}
+
+/* Page 5: Talks (Palette 2: Byzantine Plum & Smoky Pearl) */
+html[data-palette="2"] body.theme-talks {
+    background-color: #f7f4f7;
+    color: #211424;
+    --theme-header-border: #e2d0dd;
+    --theme-brand-title: #6b2d5c;
+    --theme-brand-tagline: #75596e;
+    --theme-nav-link: #4a3545;
+    --theme-nav-hover-bg: #efe4ec;
+    --theme-nav-hover-text: #6b2d5c;
+    --theme-nav-active-bg: #6b2d5c;
+    --theme-nav-active-text: #ffffff;
+}
+
+html[data-palette="2"] .theme-talks .talks-hero-banner {
+    background: linear-gradient(180deg, #ffffff 0%, #efe4ec 100%);
+    border-bottom: 1px solid #e2d0dd;
+}
+
+html[data-palette="2"] .theme-talks .talks-hero-banner h1 {
+    color: #521c45;
+}
+
+html[data-palette="2"] .theme-talks .video-card-item {
+    border-color: #e2d0dd;
+    box-shadow: 0 4px 14px rgba(107, 45, 92, 0.06);
+}
+
+html[data-palette="2"] .theme-talks .video-thumbnail-placeholder {
+    background: linear-gradient(135deg, #efe4ec 0%, #dfccdb 100%);
+    color: #6b2d5c;
+    border-bottom-color: #e2d0dd;
+}
+
+html[data-palette="2"] .theme-talks .video-play-icon {
+    background: #6b2d5c;
+    box-shadow: 0 4px 12px rgba(107, 45, 92, 0.28);
+}
+
+html[data-palette="2"] .theme-talks .video-card-content h3 {
+    color: #3b1432;
+}
+
+
+/* ==========================================================================
+   PALETTE 3: EDITORIAL MONOGRAPH / WARM BONE & SAPPHIRE
+   Atmosphere: Oxford/Cambridge archival, high-contrast clarity, timeless scholarly
+   ========================================================================== */
+
+/* Page 1: Home (Palette 3: Antique Bone & Burnished Bronze) */
+html[data-palette="3"] body.theme-home {
+    background-color: #f6f4ed;
+    color: #1a1714;
+    --theme-header-border: #dfd5c2;
+    --theme-brand-title: #78350f;
+    --theme-brand-tagline: #6e675f;
+    --theme-nav-link: #3d3732;
+    --theme-nav-hover-bg: #ece5d6;
+    --theme-nav-hover-text: #78350f;
+    --theme-nav-active-bg: #78350f;
+    --theme-nav-active-text: #ffffff;
+}
+
+html[data-palette="3"] .theme-home .home-gateway-name {
+    color: #1a1714;
+}
+
+html[data-palette="3"] .theme-home .home-gateway-role {
+    color: #854d0e;
+}
+
+html[data-palette="3"] .theme-home .home-gateway-photo img,
+html[data-palette="3"] .theme-home .home-gateway-photo video {
+    border-color: #d5c7ab;
+    box-shadow: 0 12px 30px -5px rgba(120, 53, 15, 0.20);
+}
+
+html[data-palette="3"] .theme-home .home-gateway-tag {
+    color: #78350f;
+    background: #fdf2e9;
+    border-color: #f4d6be;
+}
+
+html[data-palette="3"] .theme-home .home-doorways-section {
+    background: linear-gradient(180deg, #f6f4ed 0%, #ede7dc 100%);
+    border-top-color: #dfd5c2;
+}
+
+html[data-palette="3"] .theme-home .home-doorways-heading {
+    color: #78350f;
+}
+
+html[data-palette="3"] .theme-home .doorway-card {
+    border-color: #dfd5c2;
+}
+
+html[data-palette="3"] .theme-home .doorway-card:hover {
+    border-color: #78350f;
+    box-shadow: 0 12px 28px -4px rgba(120, 53, 15, 0.16);
+}
+
+/* Page 2: Research (Palette 3: Alpine Glacier & Deep Sapphire) */
+html[data-palette="3"] body.theme-research {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    --theme-header-border: #cbd5e1;
+    --theme-brand-title: #1e3a8a;
+    --theme-brand-tagline: #64748b;
+    --theme-nav-link: #334155;
+    --theme-nav-hover-bg: #e2e8f0;
+    --theme-nav-hover-text: #1e3a8a;
+    --theme-nav-active-bg: #1e3a8a;
+    --theme-nav-active-text: #ffffff;
+}
+
+html[data-palette="3"] .theme-research .research-header-banner {
+    background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+    border-bottom: 1px solid #cbd5e1;
+}
+
+html[data-palette="3"] .theme-research .research-header-banner h1 {
+    color: #1e3a8a;
+}
+
+html[data-palette="3"] .theme-research .research-lab-tag {
+    background: #dbeafe;
+    border-color: #bfdbfe;
+    color: #1e3a8a;
+}
+
+html[data-palette="3"] .theme-research .simulator-box-light {
+    border-color: #cbd5e1;
+    box-shadow: 0 8px 24px -6px rgba(30, 58, 138, 0.08);
+}
+
+html[data-palette="3"] .theme-research .simulator-title-light {
+    color: #1e3a8a;
+}
+
+html[data-palette="3"] .theme-research .simulator-canvas-light-container {
+    background: #e9eef5;
+    border-color: #cbd5e1;
+}
+
+html[data-palette="3"] .theme-research .sim-btn-light {
+    background: #f1f5f9;
+    color: #1e3a8a;
+    border-color: #cbd5e1;
+}
+
+html[data-palette="3"] .theme-research .sim-btn-light:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+html[data-palette="3"] .theme-research .sim-btn-light.active {
+    background: #1e3a8a;
+    border-color: #1e3a8a;
+    color: #ffffff;
+}
+
+html[data-palette="3"] .theme-research .research-card-light {
+    border-color: #cbd5e1;
+    border-left: 4px solid #1e3a8a;
+}
+
+html[data-palette="3"] .theme-research .research-card-light h3 {
+    color: #1e3a8a;
+}
+
+html[data-palette="3"] .theme-research .research-card-light .frontier-question {
+    border-left-color: #2563eb;
+}
+
+html[data-palette="3"] .theme-research .research-pub-meta-light a {
+    color: #1d4ed8;
+}
+
+html[data-palette="3"] .theme-research .open-problem-banner-light {
+    background: #e2e8f0;
+    border-color: #cbd5e1;
+}
+
+html[data-palette="3"] .theme-research .open-problem-banner-light h3,
+html[data-palette="3"] .theme-research .open-problem-item-light h4 {
+    color: #1e3a8a;
+}
+
+/* Page 3: Teaching (Palette 3: Hazelnut Amber & Warm Alabaster) */
+html[data-palette="3"] body.theme-teaching {
+    background-color: #faf5ef;
+    color: #261c14;
+    --theme-header-border: #eadcce;
+    --theme-brand-title: #9a3412;
+    --theme-brand-tagline: #78685c;
+    --theme-nav-link: #4c3d32;
+    --theme-nav-hover-bg: #f3e4d5;
+    --theme-nav-hover-text: #9a3412;
+    --theme-nav-active-bg: #9a3412;
+    --theme-nav-active-text: #ffffff;
+}
+
+html[data-palette="3"] .theme-teaching .teaching-hero-banner {
+    border-bottom: 1px solid #eadcce;
+}
+
+html[data-palette="3"] .theme-teaching .teaching-photo-frame {
+    border-color: #eadcce;
+    box-shadow: 0 10px 25px -5px rgba(154, 52, 18, 0.16);
+}
+
+html[data-palette="3"] .theme-teaching .teaching-course-card {
+    border-color: #eadcce;
+    border-left: 4px solid #9a3412;
+}
+
+/* Page 4: About (Palette 3: Forest Pine & Archival Vellum) */
+html[data-palette="3"] body.theme-about {
+    background-color: #f6f7f3;
+    color: #142318;
+    --theme-header-border: #d2dcd0;
+    --theme-brand-title: #166534;
+    --theme-brand-tagline: #5f7063;
+    --theme-nav-link: #35473a;
+    --theme-nav-hover-bg: #e4ede3;
+    --theme-nav-hover-text: #166534;
+    --theme-nav-active-bg: #166534;
+    --theme-nav-active-text: #ffffff;
+}
+
+html[data-palette="3"] .theme-about .about-monograph-container {
+    border-color: #d2dcd0;
+    box-shadow: 0 8px 24px rgba(22, 101, 52, 0.05);
+}
+
+html[data-palette="3"] .theme-about .about-monograph-header {
+    border-bottom-color: #d2dcd0;
+}
+
+html[data-palette="3"] .theme-about .about-monograph-photo img,
+html[data-palette="3"] .theme-about .about-monograph-photo video {
+    border-color: #d2dcd0;
+    box-shadow: 0 6px 16px rgba(22, 101, 52, 0.12);
+}
+
+html[data-palette="3"] .theme-about .about-monograph-title h1 {
+    color: #166534;
+}
+
+html[data-palette="3"] .theme-about .about-timeline {
+    border-top-color: #d2dcd0;
+}
+
+html[data-palette="3"] .theme-about .about-timeline h3,
+html[data-palette="3"] .theme-about .about-timeline-year {
+    color: #166534;
+}
+
+/* Page 5: Talks (Palette 3: Deep Mulberry & Velvet Gray) */
+html[data-palette="3"] body.theme-talks {
+    background-color: #f6f4f7;
+    color: #20162b;
+    --theme-header-border: #ded6e5;
+    --theme-brand-title: #581c87;
+    --theme-brand-tagline: #6f5d7d;
+    --theme-nav-link: #443553;
+    --theme-nav-hover-bg: #eee6f3;
+    --theme-nav-hover-text: #581c87;
+    --theme-nav-active-bg: #581c87;
+    --theme-nav-active-text: #ffffff;
+}
+
+html[data-palette="3"] .theme-talks .talks-hero-banner {
+    background: linear-gradient(180deg, #ffffff 0%, #eee6f3 100%);
+    border-bottom: 1px solid #ded6e5;
+}
+
+html[data-palette="3"] .theme-talks .talks-hero-banner h1 {
+    color: #431368;
+}
+
+html[data-palette="3"] .theme-talks .video-card-item {
+    border-color: #ded6e5;
+    box-shadow: 0 4px 14px rgba(88, 28, 135, 0.05);
+}
+
+html[data-palette="3"] .theme-talks .video-thumbnail-placeholder {
+    background: linear-gradient(135deg, #eee6f3 0%, #decfe7 100%);
+    color: #581c87;
+    border-bottom-color: #ded6e5;
+}
+
+html[data-palette="3"] .theme-talks .video-play-icon {
+    background: #581c87;
+    box-shadow: 0 4px 12px rgba(88, 28, 135, 0.25);
+}
+
+html[data-palette="3"] .theme-talks .video-card-content h3 {
+    color: #2e0854;
 }

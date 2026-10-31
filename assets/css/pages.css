@@ -282,7 +282,7 @@ body.theme-research {
 .simulator-canvas-light-container {
     position: relative;
     width: 100%;
-    height: 310px;
+    height: 350px;
     background: #f5f8f8;
     border: 1px solid #cfe0e2;
     border-radius: 8px;
@@ -312,6 +312,12 @@ body.theme-research {
     background: #0e626e;
     border-color: #0e626e;
     color: #ffffff;
+}
+
+.sim-mode-btn {
+    font-size: 0.80rem;
+    padding: 0.45rem 0.85rem;
+    line-height: 1.3;
 }
 
 .research-card-light {

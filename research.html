@@ -73,10 +73,10 @@
 
             <div class="simulator-header-light">
                 <div class="simulator-title-light">
-                    <span>&bull;</span> QUANTUM COMPUTING SIMULATOR &bull; DECOMPOSED CIRCUITS &amp; WALKS &bull; <span id="simGraphTitle">Hypercube Q₃</span>
+                    <span>&bull;</span> QUANTUM COMPUTING SIMULATOR &bull; DECOMPOSED CIRCUITS &amp; WALKS &bull; <span id="simGraphTitle">Hypercube Q₃ (Dimension n=3)</span>
                 </div>
                 <div style="font-size: 0.8rem; color: #64748b; font-family: var(--font-mono);">
-                    Mulherkar, Rajdeepak, Sunitha (World Scientific 2022 &bull; ICMC 2022)
+                    Mulherkar, Rajdeepak, Sunitha (World Scientific, IJQI 2022 &bull; ICMC 2022, Springer)
                 </div>
             </div>
 
@@ -84,87 +84,114 @@
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 0.8rem; padding-bottom: 0.7rem; border-bottom: 1px dashed #e2e8f0;">
                 <div style="display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
                     <span style="font-size: 0.78rem; font-family: var(--font-mono); font-weight: 700; color: #475569;">CUBELIKE GRAPH:</span>
-                    <button class="sim-btn-light sim-graph-btn" id="graph-Q2" onclick="selectGraph('Q2')">Q₂ (4 Vertices)</button>
-                    <button class="sim-btn-light sim-graph-btn active" id="graph-Q3" onclick="selectGraph('Q3')">Q₃ (8 Vertices)</button>
-                    <button class="sim-btn-light sim-graph-btn" id="graph-AQ3" onclick="selectGraph('AQ3')">AQ₃ (Augmented)</button>
-                    <button class="sim-btn-light sim-graph-btn" id="graph-Q4" onclick="selectGraph('Q4')">Q₄ (16 Vertices)</button>
+                    <button class="sim-btn-light sim-graph-btn" id="graph-Q2" onclick="selectGraph('Q2')">Q₂ (4 Vertices, n=2)</button>
+                    <button class="sim-btn-light sim-graph-btn active" id="graph-Q3" onclick="selectGraph('Q3')">Q₃ (8 Vertices, n=3)</button>
+                    <button class="sim-btn-light sim-graph-btn" id="graph-AQ3" onclick="selectGraph('AQ3')">AQ₃ (Augmented, Δ=5)</button>
+                    <button class="sim-btn-light sim-graph-btn" id="graph-Q4" onclick="selectGraph('Q4')">Q₄ (16 Vertices, n=4)</button>
                 </div>
                 <div style="display: flex; align-items: center; gap: 0.4rem;">
                     <span style="font-size: 0.78rem; font-family: var(--font-mono); font-weight: 700; color: #475569;">VIEW:</span>
                     <button class="sim-btn-light active" id="view-graph" onclick="toggleView('graph')">3D Network Topology</button>
-                    <button class="sim-btn-light" id="view-circuit" onclick="toggleView('circuit')">Qiskit Circuit Schematic</button>
+                    <button class="sim-btn-light" id="view-circuit" onclick="toggleView('circuit')">Decomposed Quantum Circuit (Qiskit)</button>
                 </div>
             </div>
 
-            <div class="simulator-canvas-light-container" style="height: 300px;">
+            <div class="simulator-canvas-light-container" style="height: 350px;">
                 <canvas id="quantumCanvas"></canvas>
             </div>
 
             <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.8rem;">
-                <button class="sim-btn-light sim-mode-btn active" id="btn-pst" onclick="setSimMode('pst')">Perfect State Transfer (PST)</button>
-                <button class="sim-btn-light sim-mode-btn" id="btn-hitting" onclick="setSimMode('hitting')">DTQW Hitting Times (Qiskit)</button>
+                <button class="sim-btn-light sim-mode-btn active" id="btn-ctqw" onclick="setSimMode('ctqw')">Continuous-time quantum walks on weighted cubelike graphs</button>
+                <button class="sim-btn-light sim-mode-btn" id="btn-dtqw" onclick="setSimMode('dtqw')">Discrete-time coined quantum walks on cubelike graphs</button>
                 <button class="sim-btn-light" id="btn-play" onclick="toggleSimPlay()">⏸ Pause</button>
                 <button class="sim-btn-light" onclick="resetSim()">↺ Reset</button>
             </div>
 
             <div style="font-family: var(--font-mono); font-size: 0.82rem; color: #334155; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.7rem 1rem;" id="simMathInfo">
-                Unitary Evolution: \(U(t) = e^{-i A t} = \prod_j (\cos(t)I - i\sin(t)X_j)\) on cubelike network \(Q_3\).
+                Continuous-time quantum walks on weighted cubelike graphs (Hypercube Q₃): Target |111⟩ Fidelity = 100.0% (t = 1.57) &bull; Continuous PST at t = π/2 between antipodal vertices |000⟩ and |111⟩.
             </div>
 
         </div>
 
         <!-- Research Areas in Quantum Computing -->
         <h2 style="font-size: 1.8rem; color: #0e626e; margin-bottom: 1.5rem; letter-spacing: -0.02em;">
-            Research Areas in Quantum Computing
+            Research Areas in Quantum Computing &amp; Graph Embeddings
         </h2>
 
-        <!-- Area 1 -->
+        <!-- Area 1: Continuous-time quantum walks on weighted cubelike graphs -->
         <div class="research-card-light">
-            <span class="frontier-badge" style="background: #e0ecee; color: #0e626e; border: 1px solid #bed5d8;">Quantum Algorithms &bull; State Transfer</span>
-            <h3>Quantum Algorithms &amp; State Transfer on Networks</h3>
+            <span class="frontier-badge" style="background: #e0ecee; color: #0e626e; border: 1px solid #bed5d8;">Continuous-Time Quantum Walks &bull; Perfect State Transfer</span>
+            <h3>Continuous-time quantum walks on weighted cubelike graphs</h3>
             <p style="font-size: 0.95rem; line-height: 1.7; color: #1e293b; margin-bottom: 1rem;">
-                Continuous-time quantum walks provide a fundamental framework for state transfer and spatial search. Because the adjacency matrix of a cubelike graph decomposes into a finite sum of tensor products of Pauli-\(X\) operators, we synthesize shallow-depth quantum circuits that achieve deterministic perfect state transfer between antipodal qubits with unit fidelity.
+                A continuous-time quantum walk (CTQW) on an integer-weighted cubelike graph evolves under the unitary transition operator \(U(t) = e^{-i A t}\), where the adjacency matrix decomposes via regular group representations into \(A = \sum_{x \in \Omega_f} f(x) \rho_{\text{reg}}(x)\) with \(\rho_{\text{reg}}(x) = \bigotimes_{i=1}^n X^{x_i}\). In our work, we characterize the weight functions \(f\) for which the graph exhibits perfect state transfer (PST) or periodicity at time \(t = \pi/2\). Because \(X = HZH\), we decompose \(U(t)\) into shallow-depth quantum circuits using Hadamard transforms, CNOT parity ladders, and single-qubit \(R_z(2 t f(x))\) rotations verified on IBM's quantum computing platform.
             </p>
             <div style="font-size: 0.88rem; color: #64748b; border-top: 1px solid var(--theme-header-border, #e0f2fe); padding-top: 0.8rem;">
-                <strong>Publications:</strong> Ph.D. Dissertation (Dhirubhai Ambani University, 2022) &bull; 
-                <a href="https://doi.org/10.1007/978-981-19-9307-7_10" target="_blank" rel="noopener noreferrer" class="pub-doi-link">ICMC 2022 (DOI: 10.1007/978-981-19-9307-7_10)</a> &bull; 
-                <a href="https://doi.org/10.48550/arXiv.2109.12607" target="_blank" rel="noopener noreferrer" class="pub-doi-link">ICDM 2021 (DOI: 10.48550/arXiv.2109.12607)</a>
+                <strong>Publications:</strong> 
+                <a href="https://doi.org/10.1007/978-981-19-9307-7_10" target="_blank" rel="noopener noreferrer" class="pub-doi-link">ICMC 2022 (Springer PROMS Vol. 415, pp. 117–128)</a> &bull; 
+                <a href="https://doi.org/10.48550/arXiv.2109.12607" target="_blank" rel="noopener noreferrer" class="pub-doi-link">ICDM 2021 (Discrete Mathematics &amp; Applications)</a> &bull; 
+                Ph.D. Dissertation (Chapter 5, Dhirubhai Ambani University, 2022)
             </div>
         </div>
 
-        <!-- Area 2 -->
+        <!-- Area 2: Discrete-time coined quantum walks on cubelike graphs -->
         <div class="research-card-light">
-            <span class="frontier-badge" style="background: #e0ecee; color: #0e626e; border: 1px solid #bed5d8;">Seed Grant &bull; Graph Algorithms</span>
-            <h3>Quantum Algorithms for Subgraph Isomorphism Detection</h3>
+            <span class="frontier-badge" style="background: #e0ecee; color: #0e626e; border: 1px solid #bed5d8;">Discrete-Time Coined Quantum Walks &bull; IBM Qiskit</span>
+            <h3>Discrete-time coined quantum walks on cubelike graphs</h3>
             <p style="font-size: 0.95rem; line-height: 1.7; color: #1e293b; margin-bottom: 1rem;">
-                In the subgraph isomorphism problem, two graphs \(G\) and \(H\) are given with the task of determining an adjacency-preserving embedding. Under an active DYPIU Seed Research Grant, we design quantum algorithms that harness discrete-time and continuous-time quantum walk interference to detect and construct subgraphs faster than classical backtrack search.
+                Discrete-time coined quantum walks (DTQW) on regular and cubelike graphs evolve via the unitary step operator \(U = S(C \otimes I_n)\) on the composite Hilbert space \(\mathcal{H}_C \otimes \mathcal{H}_P\). We formulate and execute exact quantum circuit decompositions for both the Grover coin operator \(C = H^{\otimes m}X^{\otimes m}(H \otimes I^{\otimes m-1})C_X^{(m-1)}(H \otimes I^{\otimes m-1})X^{\otimes m}H^{\otimes m}\) and the multi-controlled shift operator \(S = \prod_k \tilde{S}_k\) using coin NOT permutations and multi-controlled Toffoli gates. Implemented on IBM's Qiskit platform and real quantum hardware (<code>ibmq_manila</code>), our work investigates one-shot quantum hitting times and conjectures an asymptotic linear relationship between the degree of a cubelike graph and its hitting time.
+            </p>
+            <div style="font-size: 0.88rem; color: #64748b; border-top: 1px solid #e0f2fe; padding-top: 0.8rem;">
+                <strong>Publications:</strong> 
+                <a href="https://doi.org/10.1142/S0219749922500204" target="_blank" rel="noopener noreferrer" class="pub-doi-link">International Journal of Quantum Information (World Scientific, Vol. 20, No. 06, Article 2250020, 2022)</a> &bull; 
+                Ph.D. Dissertation (Chapter 4, Dhirubhai Ambani University, 2022)
+            </div>
+        </div>
+
+        <!-- Area 3: Embedding perfectly balanced 2 caterpillars on 2^n vertices in n-cube Q_n -->
+        <div class="research-card-light">
+            <span class="frontier-badge" style="background: #e0ecee; color: #0e626e; border: 1px solid #bed5d8;">Graph Embeddings &bull; Parallel Computing &bull; Havel's Conjecture</span>
+            <h3>Embedding perfectly balanced 2 caterpillars on 2^n vertices in n-cube Q_n</h3>
+            <p style="font-size: 0.95rem; line-height: 1.7; color: #1e293b; margin-bottom: 1rem;">
+                In multiprocessor computing systems based on cubelike interconnection networks, simulating divide-and-conquer algorithms efficiently requires embedding binary trees into optimal hypercubes. Investigating Havel's 1984 conjecture—that every equibipartite binary tree on \(2^n\) vertices is a spanning tree of the \(n\)-dimensional hypercube \(Q_n\)—we prove that every perfectly balanced 2-caterpillar on \(2^n\) vertices spans \(Q_n\) (Theorems 9 &amp; 10). The proof is constructed via recursive tree partitions, backbone extension/reduction methods, and injective homomorphisms into fixed induced subgraphs (\(P_3, K_{1,3}, C_4\)), and is extended to recursive embeddings and spanning binary tree enumerations in augmented cubes \(AQ_n\).
+            </p>
+            <div style="font-size: 0.88rem; color: #64748b; border-top: 1px solid #e0f2fe; padding-top: 0.8rem;">
+                <strong>Publications:</strong> Ph.D. Dissertation (Chapter 3, Dhirubhai Ambani University, 2022) &bull; Conference on Graphs, Networks and Applications (COG 2019)
+            </div>
+        </div>
+
+        <!-- Area 4: Quantum correlations in one parameter mixed quantum states -->
+        <div class="research-card-light">
+            <span class="frontier-badge" style="background: #e0ecee; color: #0e626e; border: 1px solid #bed5d8;">Quantum Correlations &bull; Mixed States</span>
+            <h3>Quantum correlations in one parameter mixed quantum states</h3>
+            <p style="font-size: 0.95rem; line-height: 1.7; color: #1e293b; margin-bottom: 1rem;">
+                Investigating one-parameter families of mixed quantum states \(\rho_l\) and \(\rho_n\) (which possess higher entanglement than bipartite Werner states) and their extension to two-parameter families \(\rho_m\). Analyzing the comparative dynamics of \((\rho_l, \rho_n, \rho_m)\) under the bipartite Ising Hamiltonian exposed to an external magnetic field, evaluating the dynamics of quantum correlations against mixedness quantified by linear entropy and Bell inequality violations.
+            </p>
+            <div style="font-size: 0.88rem; color: #64748b; border-top: 1px solid #e0f2fe; padding-top: 0.8rem;">
+                <strong>Published:</strong> <a href="https://doi.org/10.1007/s10773-025-05974-y" target="_blank" rel="noopener noreferrer" class="pub-doi-link">International Journal of Theoretical Physics (Springer, Vol. 64, Article 100, 2025) &rarr;</a>
+            </div>
+        </div>
+
+        <!-- Area 5: Quantum Algorithms for Subgraph Isomorphism Detection -->
+        <div class="research-card-light">
+            <span class="frontier-badge" style="background: #e0ecee; color: #0e626e; border: 1px solid #bed5d8;">Active Grant &bull; Graph Algorithms</span>
+            <h3>Quantum algorithms for subgraph isomorphism detection</h3>
+            <p style="font-size: 0.95rem; line-height: 1.7; color: #1e293b; margin-bottom: 1rem;">
+                In the subgraph isomorphism problem, two graphs \(G\) and \(H\) are given with the objective of determining an adjacency-preserving embedding. Under an active DYPIU Seed Research Grant, we design quantum algorithms that harness discrete-time and continuous-time quantum walk interference to detect and construct subgraphs faster than classical backtrack search.
             </p>
             <div style="font-size: 0.88rem; color: #64748b; border-top: 1px solid #e0f2fe; padding-top: 0.8rem;">
                 <strong>Funding:</strong> DYPIU Seed Research Grant &bull; <strong>Role:</strong> Principal Investigator (PI)
             </div>
         </div>
 
-        <!-- Area 3 -->
+        <!-- Area 6: Hardware-Aware Quantum Algorithms for NISQ-Era Computing -->
         <div class="research-card-light">
             <span class="frontier-badge" style="background: #e0ecee; color: #0e626e; border: 1px solid #bed5d8;">Doctoral Supervision &bull; NISQ Computing</span>
-            <h3>Quantum Algorithms for NISQ-Era Computing</h3>
+            <h3>Hardware-aware quantum algorithms for NISQ-era computing</h3>
             <p style="font-size: 0.95rem; line-height: 1.7; color: #1e293b; margin-bottom: 1rem;">
-                Doctoral research led by Ph.D. scholar <strong>Misbahul Islam</strong> (PRN 20251001026) under my supervision, with co-supervisor Dr. Kapil K. Sharma (VIT Vellore). Developing hardware-aware variational quantum algorithms (QAOA, Recursive QAOA, and counter-diabatic QAOA) that mitigate physical qubit connectivity bottlenecks and suppress non-adiabatic transitions.
+                Doctoral research led by Ph.D. scholar <strong>Misbahul Islam</strong> (PRN 20251001026) under my supervision at DYPIU, with co-supervisor Dr. Kapil K. Sharma (VIT Vellore). Developing hardware-aware variational quantum algorithms (QAOA, Recursive QAOA, and counter-diabatic QAOA) that mitigate physical qubit connectivity bottlenecks and suppress non-adiabatic transitions.
             </p>
             <div style="font-size: 0.88rem; color: #64748b; border-top: 1px solid #e0f2fe; padding-top: 0.8rem;">
                 <strong>Supervision:</strong> Dr. Rishikant Rajdeepak (DYPIU) &amp; Dr. Kapil K. Sharma (VIT Vellore)
-            </div>
-        </div>
-
-        <!-- Area 4 -->
-        <div class="research-card-light">
-            <span class="frontier-badge" style="background: #e0ecee; color: #0e626e; border: 1px solid #bed5d8;">Quantum Correlations</span>
-            <h3>Quantum Correlations in Mixed States</h3>
-            <p style="font-size: 0.95rem; line-height: 1.7; color: #1e293b; margin-bottom: 1rem;">
-                Investigating one-parameter families of mixed states \(\rho_l\) that possess greater entanglement than standard bipartite Werner states. Analyzing measurement-induced disturbance, non-classical correlation dynamics, and geometric discord across quantum computing channels.
-            </p>
-            <div style="font-size: 0.88rem; color: #64748b; border-top: 1px solid #e0f2fe; padding-top: 0.8rem;">
-                <strong>Published:</strong> <em>International Journal of Theoretical Physics</em> (Springer, 2025) &bull; <a href="https://doi.org/10.1007/s10773-025-05974-y" target="_blank" style="color: #0e626e; font-weight: 600;">DOI: 10.1007/s10773-025-05974-y &rarr;</a>
             </div>
         </div>
 

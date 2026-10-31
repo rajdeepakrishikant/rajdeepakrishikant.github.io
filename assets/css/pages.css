@@ -358,16 +358,71 @@ body.theme-research {
 .research-pub-meta-light {
     font-size: 0.88rem;
     color: #4f6366;
+    line-height: 1.6;
 }
 
-.research-pub-meta-light a {
-    color: #0e626e;
+.research-pub-meta-light a,
+.pub-doi-link {
+    color: var(--theme-brand-title, #0e626e);
     text-decoration: none;
     font-weight: 600;
 }
 
-.research-pub-meta-light a:hover {
+.research-pub-meta-light a:hover,
+.pub-doi-link:hover {
     text-decoration: underline;
+}
+
+/* Interactive Abstract Details & Hover Exposure */
+.pub-abstract-details {
+    margin-top: 0.65rem;
+}
+
+.pub-abstract-details summary {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--theme-brand-title, #0e626e);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.22rem 0.65rem;
+    background: var(--theme-nav-hover-bg, #e0ecee);
+    border-radius: 4px;
+    user-select: none;
+    transition: all 0.18s ease;
+}
+
+.pub-abstract-details summary::-webkit-details-marker {
+    display: none;
+}
+
+.pub-abstract-details summary::before {
+    content: "▸";
+    font-size: 0.8rem;
+    display: inline-block;
+    transition: transform 0.15s ease;
+}
+
+.pub-abstract-details[open] summary::before {
+    transform: rotate(90deg);
+}
+
+.pub-abstract-details summary:hover {
+    filter: brightness(0.96);
+}
+
+.pub-abstract-text {
+    margin-top: 0.6rem;
+    padding: 0.9rem 1.2rem;
+    background: #f8fafc;
+    border-left: 3px solid var(--theme-brand-title, #0e626e);
+    border-radius: 0 4px 4px 0;
+    font-size: 0.90rem;
+    line-height: 1.65;
+    color: #334155;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
 }
 
 .open-problem-banner-light {

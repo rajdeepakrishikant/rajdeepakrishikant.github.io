@@ -37,7 +37,7 @@
                 <li><a href="about.html">About</a></li>
                 <li><a href="research.html">Research</a></li>
                 <li><a href="teaching.html" class="active">Teaching</a></li>
-                <li><a href="talks.html">Talks &amp; Notes</a></li>
+                <li><a href="activities.html">Activities</a></li>
             </ul>
         </nav>
 
@@ -244,6 +244,94 @@
             <div style="font-size: 0.88rem; color: #0369a1; font-weight: 600;">
                 <span>Key Topics:</span> Quantum Postulates &bull; Reversible Logic &amp; Unitary Gates &bull; Quantum Algorithms (Grover &amp; Shor) &bull; IBM Qiskit Implementation
             </div>
+        </div>
+
+        <!-- Pillar 8: Cryptography & Information Security -->
+        <div class="teaching-course-card">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 0.4rem;">
+                <h3>Cryptography &amp; Mathematical Security</h3>
+                <span style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: #7c2d12; background: #ffedd5; padding: 0.2rem 0.5rem; border-radius: 3px;">
+                    Specialized Elective
+                </span>
+            </div>
+            <p>
+                Mathematical foundations of information security and modern cryptographic protocols. Modular arithmetic, Euclidean algorithm and extended GCD, Euler's totient function, Chinese Remainder Theorem, discrete logarithms, symmetric cryptography, asymmetric public-key cryptosystems (RSA, Diffie-Hellman key exchange, Elliptic Curve Cryptography), cryptographic hash functions, and quantum cryptographic threats.
+            </p>
+            <div style="font-size: 0.88rem; color: #7c2d12; font-weight: 600;">
+                <span>Key Topics:</span> Modular Number Theory &bull; RSA &amp; Public Key Cryptosystems &bull; Elliptic Curve Cryptography (ECC) &bull; Cryptographic Hash Functions &bull; Post-Quantum Security
+            </div>
+        </div>
+
+        <!-- ==================================================================
+             LECTURE NOTES & MATHEMATICAL EXPOSITIONS
+             ================================================================== -->
+        <div style="margin-top: 5rem;">
+
+            <div style="font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; color: #a34828; text-transform: uppercase; margin-bottom: 0.5rem; letter-spacing: 0.04em;">
+                Pedagogical Materials &bull; Study Resources
+            </div>
+            <h2 style="font-size: 1.85rem; color: #231c18; margin-bottom: 1.5rem; letter-spacing: -0.02em;">
+                Course Lecture Notes &amp; Expositions
+            </h2>
+
+            <div style="display: flex; flex-direction: column; gap: 1.4rem;">
+
+                <!-- Note 1: SVD and Eigenvalues -->
+                <div style="background: #ffffff; border: 1px solid #ebdcd0; border-left: 4px solid #a34828; border-radius: 6px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(163, 72, 40, 0.04);">
+                    <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 0.4rem;">
+                        <h3 style="font-size: 1.15rem; color: #231c18; margin: 0;">
+                            Geometric Intuition for Eigenvalues &amp; SVD in Computer Science
+                        </h3>
+                        <span style="font-family: var(--font-mono); font-size: 0.80rem; color: #a34828; font-weight: 700; background: #fbf0e8; padding: 0.2rem 0.5rem; border-radius: 3px;">
+                            Lecture Note &bull; Linear Algebra
+                        </span>
+                    </div>
+                    <p style="font-size: 0.94rem; color: #57534e; line-height: 1.6; margin-bottom: 0.6rem;">
+                        Why Singular Value Decomposition (SVD) and spectral theorem provide the universal lens for dimensionality reduction, Principal Component Analysis (PCA), graph laplacians, and data compression.
+                    </p>
+                    <div style="font-size: 0.85rem; color: #a34828; font-weight: 600;">
+                        <span>Core Topics:</span> Orthonormal Bases &bull; Outer Product Expansions &bull; Low-Rank Matrix Approximations
+                    </div>
+                </div>
+
+                <!-- Note 2: Quantum Unitary Transformations -->
+                <div style="background: #ffffff; border: 1px solid #ebdcd0; border-left: 4px solid #0369a1; border-radius: 6px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(163, 72, 40, 0.04);">
+                    <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 0.4rem;">
+                        <h3 style="font-size: 1.15rem; color: #231c18; margin: 0;">
+                            Unitary Gates, Reversible Computing &amp; Quantum Circuit Synthesis
+                        </h3>
+                        <span style="font-family: var(--font-mono); font-size: 0.80rem; color: #0369a1; font-weight: 700; background: #e0f2fe; padding: 0.2rem 0.5rem; border-radius: 3px;">
+                            Lecture Note &bull; Quantum Computing
+                        </span>
+                    </div>
+                    <p style="font-size: 0.94rem; color: #57534e; line-height: 1.6; margin-bottom: 0.6rem;">
+                        Connecting complex Hilbert spaces, tensor products \(\mathcal{H}_1 \otimes \mathcal{H}_2\), unitary preservation of inner products, and multi-qubit CNOT ladder decomposition.
+                    </p>
+                    <div style="font-size: 0.85rem; color: #0369a1; font-weight: 600;">
+                        <span>Core Topics:</span> Unitary Operators &bull; Reversible Logic &bull; Pauli Matrices &bull; Qiskit Circuit Synthesis
+                    </div>
+                </div>
+
+                <!-- Note 3: Transforms -->
+                <div style="background: #ffffff; border: 1px solid #ebdcd0; border-left: 4px solid #4338ca; border-radius: 6px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(163, 72, 40, 0.04);">
+                    <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 0.4rem;">
+                        <h3 style="font-size: 1.15rem; color: #231c18; margin: 0;">
+                            Operational Calculus: Laplace &amp; Fourier Methods for Engineering Systems
+                        </h3>
+                        <span style="font-family: var(--font-mono); font-size: 0.80rem; color: #4338ca; font-weight: 700; background: #e0e7ff; padding: 0.2rem 0.5rem; border-radius: 3px;">
+                            Lecture Note &bull; Integral Transforms
+                        </span>
+                    </div>
+                    <p style="font-size: 0.94rem; color: #57534e; line-height: 1.6; margin-bottom: 0.6rem;">
+                        How the Laplace transform maps differential operations in time domain to algebraic multiplication in complex \(s\)-domain, and how Fourier series decompose periodic signals into orthogonal harmonics.
+                    </p>
+                    <div style="font-size: 0.85rem; color: #4338ca; font-weight: 600;">
+                        <span>Core Topics:</span> Shifting Theorems &bull; Convolution &bull; Dirac Delta &bull; Fourier Inversion
+                    </div>
+                </div>
+
+            </div>
+
         </div>
 
     </section>

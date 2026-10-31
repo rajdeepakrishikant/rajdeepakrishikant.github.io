@@ -598,12 +598,13 @@ body.theme-about {
 
 
 /* ==========================================================================
-   PAGE 5: TALKS & NOTES (talks.html) — Misty Slate & Mineral Amethyst
-   Atmosphere: Thoughtful, focused, lecture hall
+   PAGE 5: ACTIVITIES (activities.html / talks.html) — Misty Slate & Mineral Amethyst
+   Atmosphere: Thoughtful, focused, academic outreach & professional life
    Colors: Misty Slate (#F6F5F8), Mineral Amethyst (#4F3E75), Midnight Ink (#1E1B26)
    ========================================================================== */
 
-body.theme-talks {
+body.theme-talks,
+body.theme-activities {
     background-color: #f6f5f8;
     color: #1e1b26;
 
@@ -618,19 +619,22 @@ body.theme-talks {
     --theme-nav-active-text: #ffffff;
 }
 
-.talks-hero-banner {
+.talks-hero-banner,
+.activities-hero-banner {
     padding: 3.5rem 0 2.5rem;
     background: linear-gradient(180deg, #ffffff 0%, #edeaf3 100%);
     border-bottom: 1px solid #dfdce6;
 }
 
-.talks-hero-banner h1 {
+.talks-hero-banner h1,
+.activities-hero-banner h1 {
     font-size: 2.2rem;
     color: #362854;
     margin-bottom: 0.6rem;
 }
 
-.talks-hero-banner p {
+.talks-hero-banner p,
+.activities-hero-banner p {
     color: #4d4659;
     font-size: 1.05rem;
     max-width: 700px;
@@ -981,8 +985,9 @@ html[data-palette="2"] .theme-about .about-timeline-year {
     color: #155e43;
 }
 
-/* Page 5: Talks (Palette 2: Byzantine Plum & Smoky Pearl) */
-html[data-palette="2"] body.theme-talks {
+/* Page 5: Talks / Activities (Palette 2: Byzantine Plum & Smoky Pearl) */
+html[data-palette="2"] body.theme-talks,
+html[data-palette="2"] body.theme-activities {
     background-color: #f7f4f7;
     color: #211424;
     --theme-header-border: #e2d0dd;
@@ -995,32 +1000,38 @@ html[data-palette="2"] body.theme-talks {
     --theme-nav-active-text: #ffffff;
 }
 
-html[data-palette="2"] .theme-talks .talks-hero-banner {
+html[data-palette="2"] .theme-talks .talks-hero-banner,
+html[data-palette="2"] .theme-activities .activities-hero-banner {
     background: linear-gradient(180deg, #ffffff 0%, #efe4ec 100%);
     border-bottom: 1px solid #e2d0dd;
 }
 
-html[data-palette="2"] .theme-talks .talks-hero-banner h1 {
+html[data-palette="2"] .theme-talks .talks-hero-banner h1,
+html[data-palette="2"] .theme-activities .activities-hero-banner h1 {
     color: #521c45;
 }
 
-html[data-palette="2"] .theme-talks .video-card-item {
+html[data-palette="2"] .theme-talks .video-card-item,
+html[data-palette="2"] .theme-activities .video-card-item {
     border-color: #e2d0dd;
     box-shadow: 0 4px 14px rgba(107, 45, 92, 0.06);
 }
 
-html[data-palette="2"] .theme-talks .video-thumbnail-placeholder {
+html[data-palette="2"] .theme-talks .video-thumbnail-placeholder,
+html[data-palette="2"] .theme-activities .video-thumbnail-placeholder {
     background: linear-gradient(135deg, #efe4ec 0%, #dfccdb 100%);
     color: #6b2d5c;
     border-bottom-color: #e2d0dd;
 }
 
-html[data-palette="2"] .theme-talks .video-play-icon {
+html[data-palette="2"] .theme-talks .video-play-icon,
+html[data-palette="2"] .theme-activities .video-play-icon {
     background: #6b2d5c;
     box-shadow: 0 4px 12px rgba(107, 45, 92, 0.28);
 }
 
-html[data-palette="2"] .theme-talks .video-card-content h3 {
+html[data-palette="2"] .theme-talks .video-card-content h3,
+html[data-palette="2"] .theme-activities .video-card-content h3 {
     color: #3b1432;
 }
 
@@ -1239,8 +1250,9 @@ html[data-palette="3"] .theme-about .about-timeline-year {
     color: #166534;
 }
 
-/* Page 5: Talks (Palette 3: Deep Mulberry & Velvet Gray) */
-html[data-palette="3"] body.theme-talks {
+/* Page 5: Talks / Activities (Palette 3: Deep Mulberry & Velvet Gray) */
+html[data-palette="3"] body.theme-talks,
+html[data-palette="3"] body.theme-activities {
     background-color: #f6f4f7;
     color: #20162b;
     --theme-header-border: #ded6e5;
@@ -1253,31 +1265,37 @@ html[data-palette="3"] body.theme-talks {
     --theme-nav-active-text: #ffffff;
 }
 
-html[data-palette="3"] .theme-talks .talks-hero-banner {
+html[data-palette="3"] .theme-talks .talks-hero-banner,
+html[data-palette="3"] .theme-activities .activities-hero-banner {
     background: linear-gradient(180deg, #ffffff 0%, #eee6f3 100%);
     border-bottom: 1px solid #ded6e5;
 }
 
-html[data-palette="3"] .theme-talks .talks-hero-banner h1 {
+html[data-palette="3"] .theme-talks .talks-hero-banner h1,
+html[data-palette="3"] .theme-activities .activities-hero-banner h1 {
     color: #431368;
 }
 
-html[data-palette="3"] .theme-talks .video-card-item {
+html[data-palette="3"] .theme-talks .video-card-item,
+html[data-palette="3"] .theme-activities .video-card-item {
     border-color: #ded6e5;
     box-shadow: 0 4px 14px rgba(88, 28, 135, 0.05);
 }
 
-html[data-palette="3"] .theme-talks .video-thumbnail-placeholder {
+html[data-palette="3"] .theme-talks .video-thumbnail-placeholder,
+html[data-palette="3"] .theme-activities .video-thumbnail-placeholder {
     background: linear-gradient(135deg, #eee6f3 0%, #decfe7 100%);
     color: #581c87;
     border-bottom-color: #ded6e5;
 }
 
-html[data-palette="3"] .theme-talks .video-play-icon {
+html[data-palette="3"] .theme-talks .video-play-icon,
+html[data-palette="3"] .theme-activities .video-play-icon {
     background: #581c87;
     box-shadow: 0 4px 12px rgba(88, 28, 135, 0.25);
 }
 
-html[data-palette="3"] .theme-talks .video-card-content h3 {
+html[data-palette="3"] .theme-talks .video-card-content h3,
+html[data-palette="3"] .theme-activities .video-card-content h3 {
     color: #2e0854;
 }

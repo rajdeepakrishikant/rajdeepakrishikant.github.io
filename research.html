@@ -80,19 +80,21 @@
                 </div>
             </div>
 
-            <!-- Color Combination & Visual Style Selector -->
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 0.8rem; padding-bottom: 0.6rem; border-bottom: 1px dashed var(--theme-header-border, #e2e8f0);">
-                <div style="display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap;">
-                    <span style="font-size: 0.76rem; font-family: var(--font-mono); font-weight: 700; color: #475569;">COLOR COMBINATION:</span>
-                    <button class="sim-btn-light sim-palette-btn" data-pal="1" onclick="applyPalette('1')" title="Saved Original Baseline">1. Nordic &amp; Gold (Saved 1)</button>
-                    <button class="sim-btn-light sim-palette-btn" data-pal="2" onclick="applyPalette('2')" title="Saved Previous Combination">2. Oceanic &amp; Sienna (Saved 2)</button>
-                    <button class="sim-btn-light sim-palette-btn active" data-pal="3" onclick="applyPalette('3')" title="New Eye-Catching Quantum Lab Style">✨ 3. Quantum Midnight (Eye-Catching)</button>
-                    <button class="sim-btn-light sim-palette-btn" data-pal="4" onclick="applyPalette('4')" title="High-Contrast Editorial Indigo">4. Royal Indigo &amp; Ruby</button>
-                    <button class="sim-btn-light sim-palette-btn" data-pal="5" onclick="applyPalette('5')" title="Prestigious Mathematical Emerald">5. Cambridge Emerald &amp; Copper</button>
+            <!-- Visual Style & Color Presentation Console -->
+            <div class="sim-visual-toolbar">
+                <div class="sim-visual-toolbar-header">
+                    <span class="sim-visual-tag">VISUAL PRESENTATION STYLES:</span>
+                    <span class="sim-visual-hint">Click any style below to transform 3D walks &amp; decomposed circuits</span>
                 </div>
-                <span style="font-size: 0.74rem; font-family: var(--font-mono); color: #64748b;">
-                    Live Themes for 3D Walks &amp; Circuits
-                </span>
+                <div class="sim-visual-buttons-row">
+                    <button class="sim-btn-light sim-visual-btn active" data-visual-btn="v1" onclick="setSimulatorVisual('v1')" title="IBM Quantum Void &amp; Laser Cyan">Visual 1: Obsidian Void &amp; Laser Cyan</button>
+                    <button class="sim-btn-light sim-visual-btn" data-visual-btn="v2" onclick="setSimulatorVisual('v2')" title="Technical Engineering Blueprint &amp; White Chalk">Visual 2: Blueprint Cyanotype</button>
+                    <button class="sim-btn-light sim-visual-btn" data-visual-btn="v3" onclick="setSimulatorVisual('v3')" title="Warm Gold, Polished Brass &amp; Espresso">Visual 3: Solar Amber &amp; Espresso</button>
+                    <button class="sim-btn-light sim-visual-btn" data-visual-btn="v4" onclick="setSimulatorVisual('v4')" title="Retro Phosphor Green CRT Terminal">Visual 4: Matrix Phosphor</button>
+                    <button class="sim-btn-light sim-visual-btn" data-visual-btn="v5" onclick="setSimulatorVisual('v5')" title="Cyberpunk Twilight Violet &amp; Hot Pink">Visual 5: Synthwave Neon</button>
+                    <button class="sim-btn-light sim-visual-btn" data-visual-btn="v6" onclick="setSimulatorVisual('v6')" title="Stark Gallery White, Jet Black &amp; Bauhaus Orange">Visual 6: Swiss Bauhaus</button>
+                    <button class="sim-btn-light sim-visual-btn" data-visual-btn="v7" onclick="setSimulatorVisual('v7')" title="Polar Sub-Zero Navy &amp; Glacial Aurora Teal">Visual 7: Arctic Aurora</button>
+                </div>
             </div>
 
             <!-- Graph Topology Selector and View Switcher -->

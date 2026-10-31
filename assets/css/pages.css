@@ -1785,167 +1785,229 @@ html[data-palette="3"] .theme-activities .video-card-content h3 {
 }
 
 /* ==========================================================================
-   SIMULATOR COLOR PALETTE SELECTOR BAR
+   SIMULATOR VISUAL PRESENTATION CONSOLE & TOOLBAR
    ========================================================================== */
-.sim-palette-btn {
+.sim-visual-toolbar {
+    margin-bottom: 0.9rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px dashed var(--theme-header-border, #cbd5e1);
+}
+
+.sim-visual-toolbar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.sim-visual-tag {
+    font-size: 0.78rem;
+    font-family: var(--font-mono);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: inherit;
+}
+
+.sim-visual-hint {
+    font-size: 0.74rem;
+    font-family: var(--font-mono);
+    opacity: 0.75;
+}
+
+.sim-visual-buttons-row {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+.sim-visual-btn {
     font-size: 0.76rem;
-    padding: 0.28rem 0.65rem;
+    padding: 0.35rem 0.75rem;
     border-radius: 9999px;
     font-weight: 600;
-    line-height: 1.2;
+    line-height: 1.25;
+    transition: all 0.2s ease;
 }
 
-.sim-palette-btn.active {
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-}
-
-/* ==========================================================================
-   PALETTE 4: ROYAL INDIGO & PRISMATIC RUBY (High Contrast Editorial Alabaster)
-   ========================================================================== */
-html[data-palette="4"] body.theme-research {
-    background-color: #fafaf9;
-    color: #1e1b4b;
-    --theme-header-border: #e2e8f0;
-    --theme-brand-title: #312e81;
-    --theme-brand-tagline: #64748b;
-    --theme-nav-link: #334155;
-    --theme-nav-hover-bg: #e0e7ff;
-    --theme-nav-hover-text: #312e81;
-    --theme-nav-active-bg: #312e81;
-    --theme-nav-active-text: #ffffff;
-}
-
-html[data-palette="4"] .theme-research .research-header-banner {
-    background: linear-gradient(180deg, #ffffff 0%, #eef2ff 100%);
-    border-bottom: 1px solid #c7d2fe;
-}
-
-html[data-palette="4"] .theme-research .research-header-banner h1 {
-    color: #312e81;
-}
-
-html[data-palette="4"] .theme-research .research-lab-tag {
-    background: #e0e7ff;
-    border-color: #c7d2fe;
-    color: #312e81;
-}
-
-html[data-palette="4"] .theme-research .simulator-box-light {
-    border-color: #cbd5e1;
-    box-shadow: 0 10px 28px -6px rgba(49, 46, 129, 0.10);
-}
-
-html[data-palette="4"] .theme-research .simulator-title-light {
-    color: #312e81;
-}
-
-html[data-palette="4"] .theme-research .simulator-canvas-light-container {
-    background: #fcfbf7;
-    border-color: #e2e8f0;
-}
-
-html[data-palette="4"] .theme-research .sim-btn-light {
-    background: #f8fafc;
-    color: #312e81;
-    border-color: #cbd5e1;
-}
-
-html[data-palette="4"] .theme-research .sim-btn-light:hover {
-    background: #e0e7ff;
-    color: #1e1b4b;
-}
-
-html[data-palette="4"] .theme-research .sim-btn-light.active {
-    background: #312e81;
-    border-color: #312e81;
-    color: #ffffff;
-}
-
-html[data-palette="4"] .theme-research .research-card-light {
-    border-color: #e2e8f0;
-    border-left: 4px solid #312e81;
-}
-
-html[data-palette="4"] .theme-research .research-card-light h3 {
-    color: #312e81;
-}
-
-html[data-palette="4"] .theme-research .pub-doi-link {
-    color: #4338ca;
+.sim-visual-btn.active {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    transform: scale(1.02);
 }
 
 /* ==========================================================================
-   PALETTE 5: CAMBRIDGE EMERALD & RADIANT COPPER (Prestigious Mathematical)
+   7 DISTINCT SIMULATOR & CIRCUIT VISUAL THEMES
    ========================================================================== */
-html[data-palette="5"] body.theme-research {
-    background-color: #f0fdf4;
-    color: #064e3b;
-    --theme-header-border: #bbf7d0;
-    --theme-brand-title: #064e3b;
-    --theme-brand-tagline: #4b7264;
-    --theme-nav-link: #14532d;
-    --theme-nav-hover-bg: #dcfce7;
-    --theme-nav-hover-text: #064e3b;
-    --theme-nav-active-bg: #064e3b;
-    --theme-nav-active-text: #ffffff;
-}
 
-html[data-palette="5"] .theme-research .research-header-banner {
-    background: linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%);
-    border-bottom: 1px solid #bbf7d0;
+/* Visual 1: Obsidian Void & Laser Cyan (Default Cyber Quantum Console) */
+.simulator-box-light[data-visual="v1"] {
+    background: #090d1a !important;
+    border: 1px solid #1e293b !important;
+    box-shadow: 0 18px 48px -10px rgba(0, 0, 0, 0.85), 0 0 28px rgba(0, 240, 255, 0.15) !important;
+    color: #f1f5f9 !important;
 }
+.simulator-box-light[data-visual="v1"] .simulator-header-light { border-bottom-color: #1e293b !important; }
+.simulator-box-light[data-visual="v1"] .simulator-title-light { color: #00f0ff !important; text-shadow: 0 0 15px rgba(0, 240, 255, 0.3); }
+.simulator-box-light[data-visual="v1"] .simulator-canvas-light-container { background: #040711 !important; border-color: #1e293b !important; }
+.simulator-box-light[data-visual="v1"] .sim-btn-light { background: #0f172a !important; color: #00f0ff !important; border-color: #1e293b !important; }
+.simulator-box-light[data-visual="v1"] .sim-btn-light:hover { background: #1e293b !important; color: #ffffff !important; }
+.simulator-box-light[data-visual="v1"] .sim-btn-light.active { background: #0284c7 !important; border-color: #00f0ff !important; color: #ffffff !important; box-shadow: 0 0 12px rgba(0, 240, 255, 0.4) !important; }
+.simulator-box-light[data-visual="v1"] #simMathInfo { background: #040711 !important; border-color: #1e293b !important; color: #94a3b8 !important; }
 
-html[data-palette="5"] .theme-research .research-header-banner h1 {
-    color: #064e3b;
+/* Visual 2: Blueprint Cyanotype (Engineering Drafting Table) */
+.simulator-box-light[data-visual="v2"] {
+    background: #0c2844 !important;
+    border: 1.5px solid #1e4976 !important;
+    box-shadow: 0 18px 48px -10px rgba(10, 34, 57, 0.85), 0 0 25px rgba(56, 189, 248, 0.15) !important;
+    color: #f0f9ff !important;
 }
+.simulator-box-light[data-visual="v2"] .simulator-header-light { border-bottom-color: #1e4976 !important; }
+.simulator-box-light[data-visual="v2"] .simulator-title-light { color: #ffffff !important; text-shadow: 0 0 12px rgba(56, 189, 248, 0.4); }
+.simulator-box-light[data-visual="v2"] .simulator-canvas-light-container { background: #0a2239 !important; border-color: #1e4976 !important; }
+.simulator-box-light[data-visual="v2"] .sim-btn-light { background: #0f3256 !important; color: #93c5fd !important; border-color: #1e4976 !important; }
+.simulator-box-light[data-visual="v2"] .sim-btn-light:hover { background: #1a4473 !important; color: #ffffff !important; }
+.simulator-box-light[data-visual="v2"] .sim-btn-light.active { background: #2563eb !important; border-color: #38bdf8 !important; color: #ffffff !important; box-shadow: 0 0 12px rgba(56, 189, 248, 0.4) !important; }
+.simulator-box-light[data-visual="v2"] #simMathInfo { background: #0a2239 !important; border-color: #1e4976 !important; color: #bae6fd !important; }
 
-html[data-palette="5"] .theme-research .research-lab-tag {
-    background: #dcfce7;
-    border-color: #86efac;
-    color: #064e3b;
+/* Visual 3: Solar Amber & Espresso (Warm Gold & Vintage Brass) */
+.simulator-box-light[data-visual="v3"] {
+    background: #22160f !important;
+    border: 1.5px solid #442b1a !important;
+    box-shadow: 0 18px 48px -10px rgba(23, 15, 10, 0.85), 0 0 25px rgba(245, 158, 11, 0.18) !important;
+    color: #fffbeb !important;
 }
+.simulator-box-light[data-visual="v3"] .simulator-header-light { border-bottom-color: #442b1a !important; }
+.simulator-box-light[data-visual="v3"] .simulator-title-light { color: #fbbf24 !important; text-shadow: 0 0 15px rgba(245, 158, 11, 0.35); }
+.simulator-box-light[data-visual="v3"] .simulator-canvas-light-container { background: #170f0a !important; border-color: #442b1a !important; }
+.simulator-box-light[data-visual="v3"] .sim-btn-light { background: #2f1d13 !important; color: #fde68a !important; border-color: #52341f !important; }
+.simulator-box-light[data-visual="v3"] .sim-btn-light:hover { background: #442b1a !important; color: #ffffff !important; }
+.simulator-box-light[data-visual="v3"] .sim-btn-light.active { background: #b45309 !important; border-color: #fbbf24 !important; color: #ffffff !important; box-shadow: 0 0 12px rgba(251, 191, 36, 0.4) !important; }
+.simulator-box-light[data-visual="v3"] #simMathInfo { background: #170f0a !important; border-color: #442b1a !important; color: #fed7aa !important; }
 
-html[data-palette="5"] .theme-research .simulator-box-light {
-    border-color: #bbf7d0;
-    box-shadow: 0 10px 28px -6px rgba(6, 78, 59, 0.10);
+/* Visual 4: Matrix Phosphor (Retro Terminal CRT Glow) */
+.simulator-box-light[data-visual="v4"] {
+    background: #03210f !important;
+    border: 1.5px solid #074d25 !important;
+    box-shadow: 0 18px 48px -10px rgba(1, 20, 9, 0.85), 0 0 28px rgba(34, 197, 94, 0.22) !important;
+    color: #dcfce7 !important;
 }
+.simulator-box-light[data-visual="v4"] .simulator-header-light { border-bottom-color: #074d25 !important; }
+.simulator-box-light[data-visual="v4"] .simulator-title-light { color: #4ade80 !important; text-shadow: 0 0 15px rgba(34, 197, 94, 0.4); }
+.simulator-box-light[data-visual="v4"] .simulator-canvas-light-container { background: #011409 !important; border-color: #074d25 !important; }
+.simulator-box-light[data-visual="v4"] .sim-btn-light { background: #06381b !important; color: #86efac !important; border-color: #074d25 !important; }
+.simulator-box-light[data-visual="v4"] .sim-btn-light:hover { background: #0a4f27 !important; color: #ffffff !important; }
+.simulator-box-light[data-visual="v4"] .sim-btn-light.active { background: #16a34a !important; border-color: #4ade80 !important; color: #ffffff !important; box-shadow: 0 0 12px rgba(74, 222, 128, 0.45) !important; }
+.simulator-box-light[data-visual="v4"] #simMathInfo { background: #011409 !important; border-color: #074d25 !important; color: #86efac !important; }
 
-html[data-palette="5"] .theme-research .simulator-title-light {
-    color: #064e3b;
+/* Visual 5: Synthwave Neon (Cyberpunk Twilight Violet & Hot Pink) */
+.simulator-box-light[data-visual="v5"] {
+    background: #180b2d !important;
+    border: 1.5px solid #3b186b !important;
+    box-shadow: 0 18px 48px -10px rgba(15, 5, 29, 0.85), 0 0 28px rgba(244, 63, 94, 0.25) !important;
+    color: #fdf2f8 !important;
 }
+.simulator-box-light[data-visual="v5"] .simulator-header-light { border-bottom-color: #3b186b !important; }
+.simulator-box-light[data-visual="v5"] .simulator-title-light { color: #f43f5e !important; text-shadow: 0 0 15px rgba(244, 63, 94, 0.4); }
+.simulator-box-light[data-visual="v5"] .simulator-canvas-light-container { background: #0f051d !important; border-color: #3b186b !important; }
+.simulator-box-light[data-visual="v5"] .sim-btn-light { background: #271047 !important; color: #c084fc !important; border-color: #4c1d95 !important; }
+.simulator-box-light[data-visual="v5"] .sim-btn-light:hover { background: #3b186b !important; color: #ffffff !important; }
+.simulator-box-light[data-visual="v5"] .sim-btn-light.active { background: #c026d3 !important; border-color: #f43f5e !important; color: #ffffff !important; box-shadow: 0 0 14px rgba(244, 63, 94, 0.5) !important; }
+.simulator-box-light[data-visual="v5"] #simMathInfo { background: #0f051d !important; border-color: #3b186b !important; color: #f5d0fe !important; }
 
-html[data-palette="5"] .theme-research .simulator-canvas-light-container {
-    background: #f0fdf4;
-    border-color: #bbf7d0;
+/* Visual 6: Swiss Bauhaus (Stark Gallery White, Jet Black & International Orange) */
+.simulator-box-light[data-visual="v6"] {
+    background: #ffffff !important;
+    border: 2px solid #09090b !important;
+    box-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.22) !important;
+    color: #09090b !important;
 }
+.simulator-box-light[data-visual="v6"] .simulator-header-light { border-bottom: 2px solid #09090b !important; }
+.simulator-box-light[data-visual="v6"] .simulator-title-light { color: #09090b !important; font-weight: 800 !important; }
+.simulator-box-light[data-visual="v6"] .simulator-canvas-light-container { background: #ffffff !important; border: 2px solid #09090b !important; }
+.simulator-box-light[data-visual="v6"] .sim-btn-light { background: #f4f4f5 !important; color: #09090b !important; border: 1.5px solid #09090b !important; }
+.simulator-box-light[data-visual="v6"] .sim-btn-light:hover { background: #e4e4e7 !important; }
+.simulator-box-light[data-visual="v6"] .sim-btn-light.active { background: #ff3b00 !important; border-color: #09090b !important; color: #ffffff !important; box-shadow: 3px 3px 0 #09090b !important; }
+.simulator-box-light[data-visual="v6"] #simMathInfo { background: #f4f4f5 !important; border: 1.5px solid #09090b !important; color: #09090b !important; }
 
-html[data-palette="5"] .theme-research .sim-btn-light {
-    background: #f0fdf4;
-    color: #064e3b;
-    border-color: #86efac;
+/* Visual 7: Arctic Aurora (Polar Glacial Navy & Sub-Zero Teal) */
+.simulator-box-light[data-visual="v7"] {
+    background: #092135 !important;
+    border: 1.5px solid #155e75 !important;
+    box-shadow: 0 18px 48px -10px rgba(5, 21, 36, 0.85), 0 0 28px rgba(45, 212, 191, 0.20) !important;
+    color: #f0fdfa !important;
 }
+.simulator-box-light[data-visual="v7"] .simulator-header-light { border-bottom-color: #155e75 !important; }
+.simulator-box-light[data-visual="v7"] .simulator-title-light { color: #7dd3fc !important; text-shadow: 0 0 15px rgba(45, 212, 191, 0.35); }
+.simulator-box-light[data-visual="v7"] .simulator-canvas-light-container { background: #051524 !important; border-color: #155e75 !important; }
+.simulator-box-light[data-visual="v7"] .sim-btn-light { background: #0c2f4a !important; color: #5eead4 !important; border-color: #155e75 !important; }
+.simulator-box-light[data-visual="v7"] .sim-btn-light:hover { background: #13466d !important; color: #ffffff !important; }
+.simulator-box-light[data-visual="v7"] .sim-btn-light.active { background: #0d9488 !important; border-color: #2dd4bf !important; color: #ffffff !important; box-shadow: 0 0 12px rgba(45, 212, 191, 0.4) !important; }
+.simulator-box-light[data-visual="v7"] #simMathInfo { background: #051524 !important; border-color: #155e75 !important; color: #a5f3fc !important; }
 
-html[data-palette="5"] .theme-research .sim-btn-light:hover {
-    background: #dcfce7;
-    color: #022c22;
-}
+/* Modal Adaptation to Active Visual */
+.inspector-modal[data-visual="v1"] .inspector-modal-dialog { background: #090d1a !important; border-color: #1e293b !important; color: #f8fafc !important; }
+.inspector-modal[data-visual="v1"] .inspector-modal-header { background: #040711 !important; border-bottom-color: #1e293b !important; }
+.inspector-modal[data-visual="v1"] .inspector-title { color: #00f0ff !important; }
+.inspector-modal[data-visual="v1"] .inspector-controls-bar { background: #040711 !important; border-color: #1e293b !important; }
+.inspector-modal[data-visual="v1"] .inspector-select { background: #0f172a !important; border-color: #1e293b !important; color: #f8fafc !important; }
+.inspector-modal[data-visual="v1"] .inspector-metric-card { background: #040711 !important; border-color: #1e293b !important; }
+.inspector-modal[data-visual="v1"] .inspector-metric-card .val { color: #00f0ff !important; }
+.inspector-modal[data-visual="v1"] .inspector-canvas-scroll-container { background: #040711 !important; border-color: #1e293b !important; }
 
-html[data-palette="5"] .theme-research .sim-btn-light.active {
-    background: #064e3b;
-    border-color: #064e3b;
-    color: #ffffff;
-}
+.inspector-modal[data-visual="v2"] .inspector-modal-dialog { background: #0c2844 !important; border-color: #1e4976 !important; color: #ffffff !important; }
+.inspector-modal[data-visual="v2"] .inspector-modal-header { background: #0a2239 !important; border-bottom-color: #1e4976 !important; }
+.inspector-modal[data-visual="v2"] .inspector-title { color: #ffffff !important; }
+.inspector-modal[data-visual="v2"] .inspector-controls-bar { background: #0a2239 !important; border-color: #1e4976 !important; }
+.inspector-modal[data-visual="v2"] .inspector-select { background: #0f3256 !important; border-color: #1e4976 !important; color: #ffffff !important; }
+.inspector-modal[data-visual="v2"] .inspector-metric-card { background: #0a2239 !important; border-color: #1e4976 !important; }
+.inspector-modal[data-visual="v2"] .inspector-metric-card .val { color: #facc15 !important; }
+.inspector-modal[data-visual="v2"] .inspector-canvas-scroll-container { background: #0a2239 !important; border-color: #1e4976 !important; }
 
-html[data-palette="5"] .theme-research .research-card-light {
-    border-color: #bbf7d0;
-    border-left: 4px solid #064e3b;
-}
+.inspector-modal[data-visual="v3"] .inspector-modal-dialog { background: #22160f !important; border-color: #442b1a !important; color: #fffbeb !important; }
+.inspector-modal[data-visual="v3"] .inspector-modal-header { background: #170f0a !important; border-bottom-color: #442b1a !important; }
+.inspector-modal[data-visual="v3"] .inspector-title { color: #fbbf24 !important; }
+.inspector-modal[data-visual="v3"] .inspector-controls-bar { background: #170f0a !important; border-color: #442b1a !important; }
+.inspector-modal[data-visual="v3"] .inspector-select { background: #2f1d13 !important; border-color: #52341f !important; color: #fffbeb !important; }
+.inspector-modal[data-visual="v3"] .inspector-metric-card { background: #170f0a !important; border-color: #442b1a !important; }
+.inspector-modal[data-visual="v3"] .inspector-metric-card .val { color: #fbbf24 !important; }
+.inspector-modal[data-visual="v3"] .inspector-canvas-scroll-container { background: #170f0a !important; border-color: #442b1a !important; }
 
-html[data-palette="5"] .theme-research .research-card-light h3 {
-    color: #064e3b;
-}
+.inspector-modal[data-visual="v4"] .inspector-modal-dialog { background: #03210f !important; border-color: #074d25 !important; color: #dcfce7 !important; }
+.inspector-modal[data-visual="v4"] .inspector-modal-header { background: #011409 !important; border-bottom-color: #074d25 !important; }
+.inspector-modal[data-visual="v4"] .inspector-title { color: #4ade80 !important; }
+.inspector-modal[data-visual="v4"] .inspector-controls-bar { background: #011409 !important; border-color: #074d25 !important; }
+.inspector-modal[data-visual="v4"] .inspector-select { background: #06381b !important; border-color: #074d25 !important; color: #dcfce7 !important; }
+.inspector-modal[data-visual="v4"] .inspector-metric-card { background: #011409 !important; border-color: #074d25 !important; }
+.inspector-modal[data-visual="v4"] .inspector-metric-card .val { color: #4ade80 !important; }
+.inspector-modal[data-visual="v4"] .inspector-canvas-scroll-container { background: #011409 !important; border-color: #074d25 !important; }
 
-html[data-palette="5"] .theme-research .pub-doi-link {
-    color: #059669;
-}
+.inspector-modal[data-visual="v5"] .inspector-modal-dialog { background: #180b2d !important; border-color: #3b186b !important; color: #fdf2f8 !important; }
+.inspector-modal[data-visual="v5"] .inspector-modal-header { background: #0f051d !important; border-bottom-color: #3b186b !important; }
+.inspector-modal[data-visual="v5"] .inspector-title { color: #f43f5e !important; }
+.inspector-modal[data-visual="v5"] .inspector-controls-bar { background: #0f051d !important; border-color: #3b186b !important; }
+.inspector-modal[data-visual="v5"] .inspector-select { background: #271047 !important; border-color: #4c1d95 !important; color: #fdf2f8 !important; }
+.inspector-modal[data-visual="v5"] .inspector-metric-card { background: #0f051d !important; border-color: #3b186b !important; }
+.inspector-modal[data-visual="v5"] .inspector-metric-card .val { color: #f43f5e !important; }
+.inspector-modal[data-visual="v5"] .inspector-canvas-scroll-container { background: #0f051d !important; border-color: #3b186b !important; }
+
+.inspector-modal[data-visual="v6"] .inspector-modal-dialog { background: #ffffff !important; border: 2px solid #09090b !important; color: #09090b !important; }
+.inspector-modal[data-visual="v6"] .inspector-modal-header { background: #f4f4f5 !important; border-bottom: 2px solid #09090b !important; }
+.inspector-modal[data-visual="v6"] .inspector-title { color: #09090b !important; font-weight: 800 !important; }
+.inspector-modal[data-visual="v6"] .inspector-controls-bar { background: #f4f4f5 !important; border: 1.5px solid #09090b !important; }
+.inspector-modal[data-visual="v6"] .inspector-select { background: #ffffff !important; border: 1.5px solid #09090b !important; color: #09090b !important; }
+.inspector-modal[data-visual="v6"] .inspector-metric-card { background: #ffffff !important; border: 1.5px solid #09090b !important; }
+.inspector-modal[data-visual="v6"] .inspector-metric-card .val { color: #ff3b00 !important; }
+.inspector-modal[data-visual="v6"] .inspector-canvas-scroll-container { background: #ffffff !important; border: 1.5px solid #09090b !important; }
+
+.inspector-modal[data-visual="v7"] .inspector-modal-dialog { background: #092135 !important; border-color: #155e75 !important; color: #f0fdfa !important; }
+.inspector-modal[data-visual="v7"] .inspector-modal-header { background: #051524 !important; border-bottom-color: #155e75 !important; }
+.inspector-modal[data-visual="v7"] .inspector-title { color: #7dd3fc !important; }
+.inspector-modal[data-visual="v7"] .inspector-controls-bar { background: #051524 !important; border-color: #155e75 !important; }
+.inspector-modal[data-visual="v7"] .inspector-select { background: #0c2f4a !important; border-color: #155e75 !important; color: #f0fdfa !important; }
+.inspector-modal[data-visual="v7"] .inspector-metric-card { background: #051524 !important; border-color: #155e75 !important; }
+.inspector-modal[data-visual="v7"] .inspector-metric-card .val { color: #2dd4bf !important; }
+.inspector-modal[data-visual="v7"] .inspector-canvas-scroll-container { background: #051524 !important; border-color: #155e75 !important; }
+
 

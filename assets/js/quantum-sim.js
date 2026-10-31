@@ -12,194 +12,266 @@
     const ctx = canvas.getContext('2d');
 
     // -------------------------------------------------------------
-    // COLOR PALETTES ARCHITECTURE (5 Curated Visual Combinations)
+    // 7 DISTINCT VISUAL PRESENTATION STYLES
     // -------------------------------------------------------------
-    const palettes = {
-        '1': {
-            id: '1',
-            name: 'Nordic Teal & Champagne Gold (Saved Baseline 1)',
-            isDark: false,
-            bg: '#f5f8f8',
-            boxBg: '#ffffff',
-            border: '#bed5d8',
-            primary: '#0e626e',
-            primaryRgb: '14, 98, 110',
-            edgeRgb: '14, 98, 110',
-            wire: '#94a3b8',
-            wireCoin: '#cbd5e1',
-            wireTextPos: '#0e626e',
-            wireTextCoin: '#a34828',
-            targetNode: '#059669',
-            targetGlow: '5, 150, 105',
-            labelBg: 'rgba(255, 255, 255, 0.92)',
-            labelBorder: '#cbd5e1',
-            labelText: '#0f172a',
-            gateH: { bg: '#fef3c7', border: '#d97706', text: '#92400e' },
-            gateX: { bg: '#fee2e2', border: '#dc2626', text: '#991b1b' },
-            gateRz: { bg: '#ecfdf5', border: '#047857', text: '#065f46' },
-            gateM: { bg: '#f8fafc', border: '#475569', text: '#334155' },
-            controlCol: '#0284c7',
-            groverBox: { bg: 'rgba(254, 243, 199, 0.45)', border: '#d97706', text: '#b45309' },
-            shiftBox: { bg: 'rgba(224, 242, 254, 0.45)', border: '#0284c7', text: '#0369a1' },
-            parityBox: { bg: 'rgba(236, 253, 245, 0.50)', border: '#059669', text: '#047857' },
-            hadamardBox: { bg: 'rgba(224, 236, 238, 0.50)', border: '#0e626e', text: '#0e626e' },
-            barrier: '#94a3b8',
-            titleCol: '#0e626e',
-            subCol: '#64748b',
-            footnoteCol: '#0f766e',
-            chartQ: '#0e626e',
-            chartAQ: '#ea580c',
-            chartAsymptote: '#0284c7'
-        },
-        '2': {
-            id: '2',
-            name: 'Oceanic Cobalt & Florentine Sienna (Saved Current 2)',
-            isDark: false,
-            bg: '#eef4f8',
-            boxBg: '#ffffff',
-            border: '#b8d2e4',
-            primary: '#1b4965',
-            primaryRgb: '27, 73, 101',
-            edgeRgb: '27, 73, 101',
-            wire: '#94a3b8',
-            wireCoin: '#b8d2e4',
-            wireTextPos: '#1b4965',
-            wireTextCoin: '#bf5700',
+    const visualThemes = {
+        'v1': {
+            id: 'v1',
+            name: 'Visual 1: Obsidian Void & Laser Cyan (IBM Quantum / Dark Cyber Console)',
+            isDark: true,
+            bg: '#040711',
+            boxBg: '#090d1a',
+            border: '#1e293b',
+            primary: '#00f0ff',
+            primaryRgb: '0, 240, 255',
+            edgeRgb: '0, 240, 255',
+            wire: '#1e293b',
+            wireCoin: '#334155',
+            wireTextPos: '#00f0ff',
+            wireTextCoin: '#ffd60a',
             targetNode: '#10b981',
             targetGlow: '16, 185, 129',
-            labelBg: 'rgba(255, 255, 255, 0.95)',
-            labelBorder: '#b8d2e4',
-            labelText: '#0b192c',
-            gateH: { bg: '#fff7ed', border: '#ea580c', text: '#9a3412' },
-            gateX: { bg: '#fef2f2', border: '#ef4444', text: '#991b1b' },
-            gateRz: { bg: '#f0fdf4', border: '#16a34a', text: '#166534' },
-            gateM: { bg: '#f8fafc', border: '#64748b', text: '#1e293b' },
-            controlCol: '#1b4965',
-            groverBox: { bg: 'rgba(255, 237, 213, 0.45)', border: '#ea580c', text: '#c2410c' },
-            shiftBox: { bg: 'rgba(224, 242, 254, 0.50)', border: '#1b4965', text: '#1b4965' },
-            parityBox: { bg: 'rgba(240, 253, 244, 0.50)', border: '#16a34a', text: '#15803d' },
-            hadamardBox: { bg: 'rgba(222, 236, 245, 0.50)', border: '#1b4965', text: '#1b4965' },
-            barrier: '#94a3b8',
-            titleCol: '#1b4965',
-            subCol: '#5a6f82',
-            footnoteCol: '#1b4965',
-            chartQ: '#1b4965',
-            chartAQ: '#bf5700',
-            chartAsymptote: '#0284c7'
-        },
-        '3': {
-            id: '3',
-            name: 'Quantum Midnight & Neon Cyan (Eye-Catching Quantum Lab)',
-            isDark: true,
-            bg: '#080d1a', // Deep cyber-obsidian space
-            boxBg: '#0f172a',
-            border: '#1e293b',
-            primary: '#38bdf8', // Neon electric cyan
-            primaryRgb: '56, 189, 248',
-            edgeRgb: '56, 189, 248',
-            wire: '#334155',
-            wireCoin: '#475569',
-            wireTextPos: '#38bdf8',
-            wireTextCoin: '#fbbf24',
-            targetNode: '#10b981', // Neon mint emerald
-            targetGlow: '16, 185, 129',
-            labelBg: 'rgba(15, 23, 42, 0.95)',
-            labelBorder: '#38bdf8',
+            labelBg: 'rgba(9, 13, 26, 0.95)',
+            labelBorder: '#00f0ff',
             labelText: '#f8fafc',
-            gateH: { bg: '#291e03', border: '#eab308', text: '#fef08a' }, // Luminous solar gold
-            gateX: { bg: '#310612', border: '#f43f5e', text: '#fecdd3' }, // Neon coral rose
-            gateRz: { bg: '#022c22', border: '#10b981', text: '#a7f3d0' }, // Quantum mint matrix
-            gateM: { bg: '#1e293b', border: '#64748b', text: '#cbd5e1' },
-            controlCol: '#38bdf8',
-            groverBox: { bg: 'rgba(245, 158, 11, 0.14)', border: '#f59e0b', text: '#fbbf24' },
-            shiftBox: { bg: 'rgba(14, 165, 233, 0.16)', border: '#38bdf8', text: '#7dd3fc' },
-            parityBox: { bg: 'rgba(16, 185, 129, 0.16)', border: '#10b981', text: '#6ee7b7' },
-            hadamardBox: { bg: 'rgba(56, 189, 248, 0.14)', border: '#0284c7', text: '#38bdf8' },
+            gateH: { bg: '#291e03', border: '#ffd60a', text: '#fef08a' },
+            gateX: { bg: '#310612', border: '#ff0055', text: '#fecdd3' },
+            gateRz: { bg: '#022c22', border: '#00ff88', text: '#a7f3d0' },
+            gateM: { bg: '#0f172a', border: '#64748b', text: '#e2e8f0' },
+            controlCol: '#00f0ff',
+            groverBox: { bg: 'rgba(255, 214, 10, 0.12)', border: '#ffd60a', text: '#ffd60a' },
+            shiftBox: { bg: 'rgba(0, 240, 255, 0.14)', border: '#00f0ff', text: '#38bdf8' },
+            parityBox: { bg: 'rgba(0, 255, 136, 0.14)', border: '#00ff88', text: '#6ee7b7' },
+            hadamardBox: { bg: 'rgba(0, 240, 255, 0.12)', border: '#0284c7', text: '#00f0ff' },
             barrier: '#475569',
-            titleCol: '#38bdf8',
+            titleCol: '#00f0ff',
             subCol: '#94a3b8',
             footnoteCol: '#34d399',
-            chartQ: '#38bdf8',
-            chartAQ: '#fbbf24',
-            chartAsymptote: '#a78bfa'
+            chartQ: '#00f0ff',
+            chartAQ: '#ffd60a',
+            chartAsymptote: '#c084fc'
         },
-        '4': {
-            id: '4',
-            name: 'Royal Indigo & Prismatic Ruby (High Contrast Editorial Alabaster)',
-            isDark: false,
-            bg: '#fcfbf7', // Warm Alabaster
-            boxBg: '#ffffff',
-            border: '#e2e8f0',
-            primary: '#312e81', // Deep Royal Indigo
-            primaryRgb: '49, 46, 129',
-            edgeRgb: '67, 56, 202',
-            wire: '#94a3b8',
-            wireCoin: '#cbd5e1',
-            wireTextPos: '#312e81',
-            wireTextCoin: '#be123c',
-            targetNode: '#e11d48', // Prismatic Ruby
-            targetGlow: '225, 29, 72',
-            labelBg: 'rgba(255, 255, 255, 0.95)',
-            labelBorder: '#c7d2fe',
-            labelText: '#1e1b4b',
-            gateH: { bg: '#fef3c7', border: '#b45309', text: '#78350f' },
-            gateX: { bg: '#ffe4e6', border: '#be123c', text: '#881337' },
-            gateRz: { bg: '#e0e7ff', border: '#4338ca', text: '#312e81' },
-            gateM: { bg: '#f1f5f9', border: '#475569', text: '#0f172a' },
-            controlCol: '#4338ca',
-            groverBox: { bg: 'rgba(254, 243, 199, 0.45)', border: '#b45309', text: '#92400e' },
-            shiftBox: { bg: 'rgba(224, 231, 255, 0.45)', border: '#4338ca', text: '#3730a3' },
-            parityBox: { bg: 'rgba(238, 242, 255, 0.50)', border: '#6366f1', text: '#4338ca' },
-            hadamardBox: { bg: 'rgba(243, 232, 255, 0.50)', border: '#7e22ce', text: '#6b21a8' },
-            barrier: '#94a3b8',
-            titleCol: '#312e81',
-            subCol: '#64748b',
-            footnoteCol: '#4338ca',
-            chartQ: '#4338ca',
-            chartAQ: '#e11d48',
-            chartAsymptote: '#0284c7'
+        'v2': {
+            id: 'v2',
+            name: 'Visual 2: Blueprint Cyanotype (Technical Engineering Blueprint)',
+            isDark: true,
+            bg: '#0a2239',
+            boxBg: '#0c2844',
+            border: '#1e4976',
+            primary: '#ffffff',
+            primaryRgb: '255, 255, 255',
+            edgeRgb: '56, 189, 248',
+            wire: '#1e4976',
+            wireCoin: '#2563eb',
+            wireTextPos: '#ffffff',
+            wireTextCoin: '#fde047',
+            targetNode: '#facc15',
+            targetGlow: '250, 204, 21',
+            labelBg: 'rgba(10, 34, 57, 0.95)',
+            labelBorder: '#38bdf8',
+            labelText: '#ffffff',
+            gateH: { bg: '#172554', border: '#fde047', text: '#fef08a' },
+            gateX: { bg: '#1e1b4b', border: '#fb923c', text: '#fed7aa' },
+            gateRz: { bg: '#083344', border: '#38bdf8', text: '#a5f3fc' },
+            gateM: { bg: '#0c2844', border: '#93c5fd', text: '#ffffff' },
+            controlCol: '#38bdf8',
+            groverBox: { bg: 'rgba(250, 204, 21, 0.12)', border: '#facc15', text: '#fde047' },
+            shiftBox: { bg: 'rgba(56, 189, 248, 0.15)', border: '#38bdf8', text: '#bae6fd' },
+            parityBox: { bg: 'rgba(147, 197, 253, 0.15)', border: '#93c5fd', text: '#dbeafe' },
+            hadamardBox: { bg: 'rgba(56, 189, 248, 0.12)', border: '#60a5fa', text: '#93c5fd' },
+            barrier: '#38bdf8',
+            titleCol: '#ffffff',
+            subCol: '#93c5fd',
+            footnoteCol: '#fde047',
+            chartQ: '#ffffff',
+            chartAQ: '#facc15',
+            chartAsymptote: '#38bdf8'
         },
-        '5': {
-            id: '5',
-            name: 'Cambridge Emerald & Radiant Copper (Prestigious Mathematical)',
-            isDark: false,
-            bg: '#f0fdf4', // Mint-Chalk
-            boxBg: '#ffffff',
-            border: '#bbf7d0',
-            primary: '#064e3b', // Cambridge Emerald
-            primaryRgb: '6, 78, 59',
-            edgeRgb: '5, 150, 105',
-            wire: '#86efac',
-            wireCoin: '#bbf7d0',
-            wireTextPos: '#064e3b',
-            wireTextCoin: '#c2410c',
-            targetNode: '#ea580c', // Radiant Copper
-            targetGlow: '234, 88, 12',
-            labelBg: 'rgba(255, 255, 255, 0.95)',
-            labelBorder: '#86efac',
-            labelText: '#064e3b',
-            gateH: { bg: '#fffbeb', border: '#d97706', text: '#92400e' },
-            gateX: { bg: '#ffedd5', border: '#ea580c', text: '#9a3412' },
-            gateRz: { bg: '#dcfce7', border: '#15803d', text: '#166534' },
-            gateM: { bg: '#f8fafc', border: '#475569', text: '#1e293b' },
-            controlCol: '#059669',
-            groverBox: { bg: 'rgba(255, 251, 235, 0.50)', border: '#d97706', text: '#b45309' },
-            shiftBox: { bg: 'rgba(255, 237, 213, 0.45)', border: '#ea580c', text: '#c2410c' },
-            parityBox: { bg: 'rgba(220, 252, 231, 0.50)', border: '#16a34a', text: '#15803d' },
-            hadamardBox: { bg: 'rgba(209, 250, 229, 0.50)', border: '#059669', text: '#065f46' },
-            barrier: '#86efac',
-            titleCol: '#064e3b',
-            subCol: '#4b7264',
-            footnoteCol: '#047857',
-            chartQ: '#047857',
+        'v3': {
+            id: 'v3',
+            name: 'Visual 3: Solar Amber & Espresso (Warm Gold & Vintage Brass)',
+            isDark: true,
+            bg: '#170f0a',
+            boxBg: '#22160f',
+            border: '#442b1a',
+            primary: '#f59e0b',
+            primaryRgb: '245, 158, 11',
+            edgeRgb: '217, 119, 6',
+            wire: '#3d2617',
+            wireCoin: '#5c3a23',
+            wireTextPos: '#fbbf24',
+            wireTextCoin: '#fb923c',
+            targetNode: '#fffbeb',
+            targetGlow: '251, 191, 36',
+            labelBg: 'rgba(23, 15, 10, 0.95)',
+            labelBorder: '#f59e0b',
+            labelText: '#fffbeb',
+            gateH: { bg: '#291807', border: '#fbbf24', text: '#fef3c7' },
+            gateX: { bg: '#331008', border: '#ea580c', text: '#fed7aa' },
+            gateRz: { bg: '#291b07', border: '#d97706', text: '#fde68a' },
+            gateM: { bg: '#2e1c12', border: '#784725', text: '#fef3c7' },
+            controlCol: '#fbbf24',
+            groverBox: { bg: 'rgba(251, 191, 36, 0.14)', border: '#fbbf24', text: '#fde68a' },
+            shiftBox: { bg: 'rgba(234, 88, 12, 0.14)', border: '#ea580c', text: '#fdba74' },
+            parityBox: { bg: 'rgba(217, 119, 6, 0.14)', border: '#d97706', text: '#fcd34d' },
+            hadamardBox: { bg: 'rgba(245, 158, 11, 0.12)', border: '#b45309', text: '#f59e0b' },
+            barrier: '#784725',
+            titleCol: '#fbbf24',
+            subCol: '#a87c56',
+            footnoteCol: '#f59e0b',
+            chartQ: '#fbbf24',
             chartAQ: '#ea580c',
-            chartAsymptote: '#0284c7'
+            chartAsymptote: '#fcd34d'
+        },
+        'v4': {
+            id: 'v4',
+            name: 'Visual 4: Matrix Phosphor (Retro Terminal CRT Glow)',
+            isDark: true,
+            bg: '#011409',
+            boxBg: '#03210f',
+            border: '#074d25',
+            primary: '#22c55e',
+            primaryRgb: '34, 197, 94',
+            edgeRgb: '34, 197, 94',
+            wire: '#064e26',
+            wireCoin: '#14532d',
+            wireTextPos: '#4ade80',
+            wireTextCoin: '#facc15',
+            targetNode: '#a7f3d0',
+            targetGlow: '167, 243, 208',
+            labelBg: 'rgba(1, 20, 9, 0.95)',
+            labelBorder: '#22c55e',
+            labelText: '#dcfce7',
+            gateH: { bg: '#032612', border: '#4ade80', text: '#bbf7d0' },
+            gateX: { bg: '#2b1c02', border: '#facc15', text: '#fef08a' },
+            gateRz: { bg: '#022c16', border: '#22c55e', text: '#86efac' },
+            gateM: { bg: '#053319', border: '#15803d', text: '#dcfce7' },
+            controlCol: '#4ade80',
+            groverBox: { bg: 'rgba(74, 222, 128, 0.12)', border: '#4ade80', text: '#86efac' },
+            shiftBox: { bg: 'rgba(34, 197, 94, 0.14)', border: '#22c55e', text: '#4ade80' },
+            parityBox: { bg: 'rgba(167, 243, 208, 0.14)', border: '#86efac', text: '#bbf7d0' },
+            hadamardBox: { bg: 'rgba(21, 128, 61, 0.14)', border: '#16a34a', text: '#22c55e' },
+            barrier: '#15803d',
+            titleCol: '#4ade80',
+            subCol: '#86efac',
+            footnoteCol: '#a7f3d0',
+            chartQ: '#4ade80',
+            chartAQ: '#facc15',
+            chartAsymptote: '#22c55e'
+        },
+        'v5': {
+            id: 'v5',
+            name: 'Visual 5: Synthwave Neon (Cyberpunk Twilight Violet & Hot Pink)',
+            isDark: true,
+            bg: '#0f051d',
+            boxBg: '#180b2d',
+            border: '#3b186b',
+            primary: '#f43f5e',
+            primaryRgb: '244, 63, 94',
+            edgeRgb: '168, 85, 247',
+            wire: '#301657',
+            wireCoin: '#4c1d95',
+            wireTextPos: '#f43f5e',
+            wireTextCoin: '#06b6d4',
+            targetNode: '#06b6d4',
+            targetGlow: '6, 182, 212',
+            labelBg: 'rgba(15, 5, 29, 0.95)',
+            labelBorder: '#f43f5e',
+            labelText: '#fdf2f8',
+            gateH: { bg: '#2b0938', border: '#c084fc', text: '#f3e8ff' },
+            gateX: { bg: '#38061a', border: '#f43f5e', text: '#ffe4e6' },
+            gateRz: { bg: '#06283b', border: '#06b6d4', text: '#cffafe' },
+            gateM: { bg: '#240f42', border: '#7c3aed', text: '#fdf2f8' },
+            controlCol: '#06b6d4',
+            groverBox: { bg: 'rgba(192, 132, 252, 0.14)', border: '#c084fc', text: '#e9d5ff' },
+            shiftBox: { bg: 'rgba(244, 63, 94, 0.14)', border: '#f43f5e', text: '#fda4af' },
+            parityBox: { bg: 'rgba(6, 182, 212, 0.14)', border: '#06b6d4', text: '#67e8f9' },
+            hadamardBox: { bg: 'rgba(168, 85, 247, 0.14)', border: '#a855f7', text: '#c084fc' },
+            barrier: '#7c3aed',
+            titleCol: '#f43f5e',
+            subCol: '#c084fc',
+            footnoteCol: '#06b6d4',
+            chartQ: '#f43f5e',
+            chartAQ: '#06b6d4',
+            chartAsymptote: '#c084fc'
+        },
+        'v6': {
+            id: 'v6',
+            name: 'Visual 6: Swiss Bauhaus (Stark Gallery White, Jet Black & International Orange)',
+            isDark: false,
+            bg: '#ffffff',
+            boxBg: '#ffffff',
+            border: '#09090b',
+            primary: '#09090b',
+            primaryRgb: '9, 9, 11',
+            edgeRgb: '71, 85, 105',
+            wire: '#09090b',
+            wireCoin: '#475569',
+            wireTextPos: '#09090b',
+            wireTextCoin: '#ff3b00',
+            targetNode: '#ff3b00',
+            targetGlow: '255, 59, 0',
+            labelBg: 'rgba(255, 255, 255, 0.98)',
+            labelBorder: '#09090b',
+            labelText: '#09090b',
+            gateH: { bg: '#fef08a', border: '#09090b', text: '#09090b' },
+            gateX: { bg: '#ffedd5', border: '#ff3b00', text: '#ff3b00' },
+            gateRz: { bg: '#dbeafe', border: '#1d4ed8', text: '#1d4ed8' },
+            gateM: { bg: '#f4f4f5', border: '#09090b', text: '#09090b' },
+            controlCol: '#09090b',
+            groverBox: { bg: 'rgba(254, 240, 138, 0.35)', border: '#09090b', text: '#09090b' },
+            shiftBox: { bg: 'rgba(255, 237, 213, 0.40)', border: '#ff3b00', text: '#c2410c' },
+            parityBox: { bg: 'rgba(219, 234, 254, 0.45)', border: '#1d4ed8', text: '#1e40af' },
+            hadamardBox: { bg: 'rgba(244, 244, 245, 0.60)', border: '#09090b', text: '#09090b' },
+            barrier: '#09090b',
+            titleCol: '#09090b',
+            subCol: '#52525b',
+            footnoteCol: '#ff3b00',
+            chartQ: '#09090b',
+            chartAQ: '#ff3b00',
+            chartAsymptote: '#1d4ed8'
+        },
+        'v7': {
+            id: 'v7',
+            name: 'Visual 7: Arctic Aurora (Polar Glacial Navy & Sub-Zero Teal)',
+            isDark: true,
+            bg: '#051524',
+            boxBg: '#092135',
+            border: '#155e75',
+            primary: '#38bdf8',
+            primaryRgb: '56, 189, 248',
+            edgeRgb: '45, 212, 191',
+            wire: '#164e63',
+            wireCoin: '#0e7490',
+            wireTextPos: '#7dd3fc',
+            wireTextCoin: '#5eead4',
+            targetNode: '#f0fdfa',
+            targetGlow: '240, 253, 250',
+            labelBg: 'rgba(5, 21, 36, 0.95)',
+            labelBorder: '#2dd4bf',
+            labelText: '#f0fdfa',
+            gateH: { bg: '#083344', border: '#7dd3fc', text: '#e0f2fe' },
+            gateX: { bg: '#1e1b4b', border: '#c084fc', text: '#f3e8ff' },
+            gateRz: { bg: '#042f2e', border: '#2dd4bf', text: '#ccfbf1' },
+            gateM: { bg: '#0c2e47', border: '#0891b2', text: '#f0fdfa' },
+            controlCol: '#2dd4bf',
+            groverBox: { bg: 'rgba(56, 189, 248, 0.14)', border: '#38bdf8', text: '#7dd3fc' },
+            shiftBox: { bg: 'rgba(45, 212, 191, 0.14)', border: '#2dd4bf', text: '#5eead4' },
+            parityBox: { bg: 'rgba(192, 132, 252, 0.14)', border: '#c084fc', text: '#d8b4fe' },
+            hadamardBox: { bg: 'rgba(14, 116, 144, 0.14)', border: '#06b6d4', text: '#22d3ee' },
+            barrier: '#0e7490',
+            titleCol: '#7dd3fc',
+            subCol: '#a5f3fc',
+            footnoteCol: '#2dd4bf',
+            chartQ: '#38bdf8',
+            chartAQ: '#2dd4bf',
+            chartAsymptote: '#c084fc'
         }
     };
 
     function getPaletteColors() {
-        const pKey = document.documentElement.getAttribute('data-palette') || '3';
-        return palettes[pKey] || palettes['3'];
+        const vid = localStorage.getItem('quantum_sim_visual_theme') || 'v1';
+        return visualThemes[vid] || visualThemes['v1'];
     }
 
     // -------------------------------------------------------------
@@ -459,8 +531,6 @@
     }
 
     window.addEventListener('resize', resizeCanvas);
-    window.addEventListener('palettechange', resizeCanvas);
-    resizeCanvas();
 
     // Mouse drag rotation for 3D topology
     canvas.addEventListener('mousedown', (e) => {
@@ -603,8 +673,8 @@
             const textMetrics = c.measureText(label);
             const badgeW = textMetrics.width + 10;
             const badgeH = 15;
-            // Draw pill badge so no wire cuts through
-            c.fillStyle = isDark ? '#0f172a' : '#ffffff';
+            // Draw solid badge so wire never intersects
+            c.fillStyle = isDark ? '#090d1a' : '#ffffff';
             c.fillRect(x + 6, y + 2, badgeW, badgeH);
             c.strokeStyle = border;
             c.lineWidth = 0.9;
@@ -1105,7 +1175,7 @@
             const p1 = proj[u];
             const p2 = proj[v];
             const edgeActivity = (probs[u] + probs[v]) / 2;
-            ctx.strokeStyle = `rgba(${pal.edgeRgb}, ${0.18 + edgeActivity * 0.75})`;
+            ctx.strokeStyle = `rgba(${pal.edgeRgb}, ${0.20 + edgeActivity * 0.75})`;
             ctx.beginPath();
             ctx.moveTo(p1.x, p1.y);
             ctx.lineTo(p2.x, p2.y);
@@ -1134,7 +1204,7 @@
             ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
             ctx.fill();
 
-            ctx.strokeStyle = pal.isDark ? '#0f172a' : '#ffffff';
+            ctx.strokeStyle = pal.isDark ? '#040711' : '#ffffff';
             ctx.lineWidth = 1.8;
             ctx.stroke();
 
@@ -1176,6 +1246,31 @@
     }
 
     render();
+
+    // Visual theme selector function
+    window.setSimulatorVisual = function (vid) {
+        if (!visualThemes[vid]) return;
+        localStorage.setItem('quantum_sim_visual_theme', vid);
+
+        const simBox = document.querySelector('.simulator-box-light');
+        if (simBox) simBox.setAttribute('data-visual', vid);
+
+        const modal = document.getElementById('dimensionInspectorModal');
+        if (modal) modal.setAttribute('data-visual', vid);
+
+        document.querySelectorAll('.sim-visual-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.getAttribute('data-visual-btn') === vid);
+        });
+
+        resizeCanvas();
+        if (typeof onModalParamChange === 'function') {
+            onModalParamChange();
+        }
+    };
+
+    // Initialize visual theme from localStorage or default to v1
+    const activeVisualId = localStorage.getItem('quantum_sim_visual_theme') || 'v1';
+    window.setSimulatorVisual(activeVisualId);
 
     // Global simulator hooks
     window.selectGraph = function (key) {
@@ -1231,6 +1326,8 @@
     window.openDimensionInspector = function (initialN, initialFam) {
         const modal = document.getElementById('dimensionInspectorModal');
         if (!modal) return;
+        const vid = localStorage.getItem('quantum_sim_visual_theme') || 'v1';
+        modal.setAttribute('data-visual', vid);
         modal.style.display = 'flex';
         document.body.style.overflow = 'hidden';
 
@@ -1609,7 +1706,7 @@
             pCtx.beginPath();
             pCtx.arc(pt.px, pt.py, 4.5, 0, Math.PI * 2);
             pCtx.fill();
-            pCtx.strokeStyle = pal.isDark ? '#0f172a' : '#ffffff';
+            pCtx.strokeStyle = pal.isDark ? '#040711' : '#ffffff';
             pCtx.lineWidth = 1.5;
             pCtx.stroke();
         });
@@ -1634,7 +1731,7 @@
         aqPoints.forEach(pt => {
             pCtx.fillStyle = pal.chartAQ;
             pCtx.fillRect(pt.px - 4, pt.py - 4, 8, 8);
-            pCtx.strokeStyle = pal.isDark ? '#0f172a' : '#ffffff';
+            pCtx.strokeStyle = pal.isDark ? '#040711' : '#ffffff';
             pCtx.lineWidth = 1.5;
             pCtx.strokeRect(pt.px - 4, pt.py - 4, 8, 8);
         });

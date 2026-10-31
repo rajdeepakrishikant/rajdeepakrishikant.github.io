@@ -6,35 +6,34 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Dr. Rishikant Rajdeepak</title>
+    <title>Dr. Rishikant Rajdeepak | Academic Gateway</title>
 
     <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/layout.css">
-    <link rel="stylesheet" href="assets/css/components.css">
     <link rel="stylesheet" href="assets/css/pages.css">
 
 </head>
 
-<body>
+<body class="theme-home">
 
-<header>
+<!-- Header -->
+<header class="site-header">
 
-    <div class="container">
+    <div class="container header-inner">
 
-        <h1>Dr. Rishikant Rajdeepak</h1>
+        <div class="site-brand">
+            <a href="index.html" class="site-title">Dr. Rishikant Rajdeepak</a>
+            <span class="site-tagline">Assistant Professor (Mathematics) &bull; DYPIU Pune</span>
+        </div>
 
-    <nav>
-
-        <ul>
-
-            <li><a href="index.html" class="active">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="research.html">Research</a></li>
-            <li><a href="teaching.html">Teaching</a></li>
-
-        </ul>
-
-    </nav>
+        <nav class="main-nav site-nav">
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="research.html">Research</a></li>
+                <li><a href="teaching.html">Teaching</a></li>
+                <li><a href="talks.html">Talks &amp; Notes</a></li>
+            </ul>
+        </nav>
 
     </div>
 
@@ -42,93 +41,119 @@
 
 <main>
 
-    <div class="container">
+    <!-- Gateway Hero -->
+    <section class="container home-gateway-hero">
 
-        <section class="home-intro">
+        <div class="home-gateway-text">
 
-            <div class="home-text">
-
-                <h2>Mathematician exploring Quantum Computing</h2>
-
-                <p>
-                    Assistant Professor (Mathematics)<br>
-                    School of Computer Science Engineering and Applications<br>
-                    <a href="https://www.dypiu.ac.in/" target="_blank">
-                        D Y Patil International University (DYPIU), Akurdi, Pune, India
-                    </a>
-                    
-                </p>
-            <div class="social-links">
-
-                <a href="https://orcid.org/0000-0002-0121-2377"
-                target="_blank"
-                rel="noopener noreferrer">
-                    ORCID
-                </a>
-
-                <span>|</span>
-
-                <a href="https://www.linkedin.com/in/rishikant-rajdeepak/"
-                target="_blank"
-                rel="noopener noreferrer">
-                    LinkedIn
-                </a>
-
-                <span>|</span>
-
-                <a href="https://www.dypiu.ac.in/faculty-dr-rishikant-rajdeepak"
-                target="_blank"
-                rel="noopener noreferrer">
-                    Faculty Page @ DYPIU
-                </a>
-                <h3>Hello, and welcome to my corner of the web.</h3>
-
-                <p>
-                I am always excited to connect with fellow researchers, students, and curious minds.
-                Whether you would like to discuss shared research interests, explore potential
-                collaborations, or simply exchange ideas, please feel free to reach out.
-                </p>
-            </div>
-                <h3>Research Interests</h3>
-
-                <ul>
-                    <li>Graph Theory</li>
-                    <li>Quantum Computing</li>
-                </ul>
-            <div class="cv-button">
-
-                <a href="assets/files/Rishikant_Rajdeepak_CV.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="button">
-
-                    Curriculum Vitae
-
-                </a>
-
+            <div class="home-gateway-tag">
+                Quantum Computing &bull; Applied Mathematics
             </div>
 
+            <h1 class="home-gateway-name">Dr. Rishikant Rajdeepak</h1>
+
+            <div class="home-gateway-role">
+                Assistant Professor, School of Computer Science Engineering and Applications<br>
+                <strong>D Y Patil International University (DYPIU)</strong>, Akurdi, Pune, India
             </div>
 
-            <div class="home-photo">
+            <p class="home-gateway-bio">
+                Assistant Professor of Mathematics at DYPIU Pune. My research focuses on quantum computing, quantum algorithms, continuous-time state transfer on graphs, and applied mathematics for computer science.
+            </p>
 
-                <img src="assets/images/rishi.jpg"
-                     alt="Dr. Rishikant Rajdeepak">
+            <div class="hero-social-links">
+                <a href="https://orcid.org/0000-0002-0121-2377" target="_blank" rel="noopener noreferrer">ORCID</a>
+                <span class="divider">&bull;</span>
+                <a href="https://www.linkedin.com/in/rishikant-rajdeepak/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <span class="divider">&bull;</span>
+                <a href="https://www.dypiu.ac.in/faculty-dr-rishikant-rajdeepak" target="_blank" rel="noopener noreferrer">DYPIU Faculty Profile</a>
+            </div>
+
+        </div>
+
+        <div class="home-gateway-photo">
+            <video autoplay loop muted playsinline poster="assets/images/rishi.jpg">
+                <source src="assets/videos/rishi_clip.mp4" type="video/mp4">
+            </video>
+        </div>
+
+    </section>
+
+    <!-- Sections Overview -->
+    <section class="home-doorways-section">
+
+        <div class="container">
+
+            <div class="home-doorways-grid">
+
+                <!-- Card 1: Research -->
+                <a href="research.html" class="doorway-card">
+                    <div>
+                        <div class="doorway-tag" style="color: #0e626e;">Quantum Computing</div>
+                        <h2 class="doorway-title">Research</h2>
+                        <p class="doorway-desc">
+                            Quantum algorithms, state transfer on cubelike networks, active DYPIU Seed Grant on subgraph isomorphism, and Ph.D. supervision.
+                        </p>
+                    </div>
+                    <div class="doorway-arrow" style="color: #0e626e;">
+                        View Research &rarr;
+                    </div>
+                </a>
+
+                <!-- Card 2: Teaching -->
+                <a href="teaching.html" class="doorway-card">
+                    <div>
+                        <div class="doorway-tag" style="color: #a34828;">Applied Mathematics</div>
+                        <h2 class="doorway-title">Teaching</h2>
+                        <p class="doorway-desc">
+                            Applied linear algebra, single &amp; multivariable calculus, ODEs, Laplace &amp; Fourier transforms, numerical methods, and probability for CS students.
+                        </p>
+                    </div>
+                    <div class="doorway-arrow" style="color: #a34828;">
+                        View Teaching &rarr;
+                    </div>
+                </a>
+
+                <!-- Card 3: About -->
+                <a href="about.html" class="doorway-card">
+                    <div>
+                        <div class="doorway-tag" style="color: #1e4d36;">Academic Background</div>
+                        <h2 class="doorway-title">About</h2>
+                        <p class="doorway-desc">
+                            Academic background from Homi Bhabha National Institute (HBNI) to Ph.D. at Dhirubhai Ambani University (formerly DA-IICT) and faculty appointment at DYPIU.
+                        </p>
+                    </div>
+                    <div class="doorway-arrow" style="color: #1e4d36;">
+                        Read Biography &rarr;
+                    </div>
+                </a>
+
+                <!-- Card 4: Talks & Notes -->
+                <a href="talks.html" class="doorway-card">
+                    <div>
+                        <div class="doorway-tag" style="color: #4f3e75;">Presentations &amp; Notes</div>
+                        <h2 class="doorway-title">Talks &amp; Notes</h2>
+                        <p class="doorway-desc">
+                            Conference presentations, seminar recordings, and mathematical lecture notes on quantum algorithms and applied mathematics.
+                        </p>
+                    </div>
+                    <div class="doorway-arrow" style="color: #4f3e75;">
+                        View Talks &amp; Notes &rarr;
+                    </div>
+                </a>
 
             </div>
 
-        </section>
+        </div>
 
-    </div>
+    </section>
 
 </main>
 
-<footer>
+<footer class="site-footer">
 
     <div class="container">
-
-        <p>&copy; 2026 Dr. Rishikant Rajdeepak</p>
-
+        <p>&copy; 2026 Dr. Rishikant Rajdeepak &bull; School of Computer Science Engineering and Applications, DYPIU Pune</p>
     </div>
 
 </footer>

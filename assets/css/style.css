@@ -1,187 +1,1089 @@
 /* ==========================================================================
-   Academic Website
-   Author : Dr. Rishikant Rajdeepak
-   File   : style.css
-   Purpose: Global styles and typography
-   ========================================================================== */
-
-
-/* ==========================================================================
-   CSS Variables
+   Dr. Rishikant Rajdeepak | Academic Web Architecture
+   Theme : Modern Theoretical Research Laboratory
    ========================================================================== */
 
 :root {
 
-    /* Colors */
-    --color-primary: #003366;
-    --color-secondary: #00509e;
-    --color-accent: #c69214;
+    /* Scholarly Colors */
+    --color-primary: #0a2540;
+    --color-primary-light: #1e3a8a;
+    --color-accent: #2563eb;
+    --color-accent-quantum: #0284c7;
+    --color-emerald: #059669;
+    --color-amber: #d97706;
 
+    /* Backgrounds & Surfaces */
     --color-background: #ffffff;
-    --color-surface: #f8f9fa;
-
-    --color-text: #222222;
-    --color-text-muted: #666666;
-    --color-border: #dddddd;
+    --color-surface: #f8fafc;
+    --color-surface-hover: #f1f5f9;
+    --color-surface-dark: #0f172a;
 
     /* Typography */
-    --font-family: Arial, Helvetica, sans-serif;
+    --color-text: #0f172a;
+    --color-text-muted: #475569;
+    --color-text-subtle: #64748b;
+    --color-border: #e2e8f0;
+    --color-border-dark: #cbd5e1;
+
+    /* Fonts */
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
     --font-size-base: 16px;
+    --line-height: 1.65;
 
-    --font-size-h1: 2.5rem;
-    --font-size-h2: 2rem;
-    --font-size-h3: 1.5rem;
-    --font-size-h4: 1.25rem;
+    /* Container */
+    --max-width: 1180px;
 
-    /* Spacing */
-    --spacing-xs: 0.25rem;
-    --spacing-sm: 0.50rem;
-    --spacing-md: 1rem;
-    --spacing-lg: 2rem;
-    --spacing-xl: 4rem;
-
-    /* Line Height */
-    --line-height: 1.7;
 }
 
-
 /* ==========================================================================
-   CSS Reset
+   CSS Reset & Base
    ========================================================================== */
 
 *,
 *::before,
 *::after {
 
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 
 }
-
-
-/* ==========================================================================
-   HTML
-   ========================================================================== */
 
 html {
 
     scroll-behavior: smooth;
-
     scrollbar-gutter: stable;
 
-    /* Prevent layout shift when changing pages */
-    overflow-y: scroll;
-
 }
-
-
-/* ==========================================================================
-   Body
-   ========================================================================== */
 
 body {
 
-    font-family: var(--font-family);
+    font-family: var(--font-sans);
     font-size: var(--font-size-base);
-
     line-height: var(--line-height);
-
     color: var(--color-text);
     background-color: var(--color-background);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 
 }
-
 
 /* ==========================================================================
-   Typography
+   Layout & Container
    ========================================================================== */
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+.container {
 
-    font-weight: 600;
-    line-height: 1.2;
-
-    margin-bottom: var(--spacing-md);
+    width: min(92%, var(--max-width));
+    margin: 0 auto;
 
 }
-
-h1 {
-
-    font-size: var(--font-size-h1);
-    color: var(--color-primary);
-
-}
-
-h2 {
-
-    font-size: var(--font-size-h2);
-
-}
-
-h3 {
-
-    font-size: var(--font-size-h3);
-
-}
-
-h4 {
-
-    font-size: var(--font-size-h4);
-
-}
-
-p {
-
-    margin-bottom: var(--spacing-md);
-
-}
-
 
 /* ==========================================================================
-   Links
+   Header & Navigation (100% Identical Geometry Across All Pages)
    ========================================================================== */
 
-a {
+header.site-header {
 
-    color: var(--color-primary);
+    background: var(--theme-header-bg, #ffffff);
+    border-bottom: 1px solid var(--theme-header-border, #e2e8f0);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 1.1rem 0;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+
+}
+
+.header-inner {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+
+}
+
+.site-brand {
+
+    display: flex;
+    flex-direction: column;
+
+}
+
+.site-title {
+
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--theme-brand-title, #0a2540);
     text-decoration: none;
+    letter-spacing: -0.02em;
+    transition: color 0.2s ease;
 
 }
 
-a:hover {
+.site-tagline {
 
-    color: var(--color-secondary);
+    font-size: 0.82rem;
+    color: var(--theme-brand-tagline, #64748b);
+    font-weight: 500;
+    transition: color 0.2s ease;
 
 }
 
+nav.main-nav ul {
 
-/* ==========================================================================
-   Lists
-   ========================================================================== */
-
-ul,
-ol {
-
+    display: flex;
     list-style: none;
+    gap: 0.45rem;
+    align-items: center;
+    flex-wrap: wrap;
 
 }
 
+nav.main-nav a {
+
+    display: inline-block;
+    padding: 0.45rem 0.90rem;
+    color: var(--theme-nav-link, #475569);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    border-radius: 5px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+
+}
+
+nav.main-nav a:hover {
+
+    color: var(--theme-nav-hover-text, #0a2540);
+    background-color: var(--theme-nav-hover-bg, #f1f5f9);
+
+}
+
+nav.main-nav a.active {
+
+    color: var(--theme-nav-active-text, #ffffff) !important;
+    background-color: var(--theme-nav-active-bg, #0a2540) !important;
+    font-weight: 600;
+
+}
 
 /* ==========================================================================
-   Images
+   Section Common Styling
    ========================================================================== */
 
-img {
+section.content-section {
+
+    padding: 4.5rem 0;
+    border-bottom: 1px solid var(--color-border);
+
+}
+
+.section-label {
+
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    color: var(--color-accent-quantum);
+    margin-bottom: 0.5rem;
+
+}
+
+.section-title {
+
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.8rem;
+
+}
+
+.section-subtitle {
+
+    font-size: 1.05rem;
+    color: var(--color-text-muted);
+    max-width: 720px;
+    margin-bottom: 2.2rem;
+    line-height: 1.6;
+
+}
+
+/* ==========================================================================
+   Hero Section & Interactive Quantum Canvas
+   ========================================================================== */
+
+.hero-section {
+
+    padding: 4rem 0 3.5rem;
+    border-bottom: 1px solid var(--color-border);
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+
+}
+
+.hero-grid {
+
+    display: grid;
+    grid-template-columns: 1.15fr 0.95fr;
+    gap: 3.5rem;
+    align-items: center;
+
+}
+
+.hero-status-pill {
+
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+
+}
+
+.hero-status-dot {
+
+    width: 8px;
+    height: 8px;
+    background-color: #10b981;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+.hero-name {
+
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--color-primary);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.5rem;
+
+}
+
+.hero-role {
+
+    font-size: 1.18rem;
+    font-weight: 600;
+    color: var(--color-accent-quantum);
+    margin-bottom: 0.4rem;
+
+}
+
+.hero-institution {
+
+    font-size: 0.98rem;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+    margin-bottom: 1.3rem;
+
+}
+
+.hero-bio {
+
+    font-size: 1.02rem;
+    color: var(--color-text);
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+
+}
+
+.hero-credentials {
+
+    font-size: 0.90rem;
+    color: var(--color-text-subtle);
+    border-left: 2px solid var(--color-accent-quantum);
+    padding-left: 0.8rem;
+    margin-bottom: 1.8rem;
+    line-height: 1.6;
+
+}
+
+.hero-actions {
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    align-items: center;
+    margin-bottom: 1.8rem;
+
+}
+
+.btn {
+
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.65rem 1.3rem;
+    font-size: 0.94rem;
+    font-weight: 600;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    cursor: pointer;
+
+}
+
+.btn-primary {
+
+    background-color: var(--color-primary);
+    color: #ffffff;
+    border: 1px solid var(--color-primary);
+
+}
+
+.btn-primary:hover {
+
+    background-color: var(--color-primary-light);
+    border-color: var(--color-primary-light);
+
+}
+
+.btn-secondary {
+
+    background-color: #ffffff;
+    color: var(--color-text);
+    border: 1px solid var(--color-border-dark);
+
+}
+
+.btn-secondary:hover {
+
+    background-color: var(--color-surface);
+    border-color: var(--color-text-subtle);
+
+}
+
+.hero-social-links {
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 0.88rem;
+
+}
+
+.hero-social-links a {
+
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.15s ease;
+
+}
+
+.hero-social-links a:hover {
+
+    color: var(--color-primary);
+
+}
+
+.hero-social-links .divider {
+
+    color: var(--color-border-dark);
+
+}
+
+/* ==========================================================================
+   Simulator Card in Hero
+   ========================================================================== */
+
+.simulator-box {
+
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.25);
+    color: #f8fafc;
+
+}
+
+.simulator-header {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #1e293b;
+    padding-bottom: 0.8rem;
+    margin-bottom: 1rem;
+
+}
+
+.simulator-title {
+
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #38bdf8;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+}
+
+.simulator-canvas-container {
+
+    position: relative;
+    width: 100%;
+    height: 250px;
+    background: #090d16;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+
+}
+
+#quantumCanvas {
 
     display: block;
-    max-width: 100%;
-    height: auto;
+    width: 100%;
+    height: 100%;
+
+}
+
+.simulator-controls {
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.8rem;
+
+}
+
+.sim-btn {
+
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 0.35rem 0.75rem;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    transition: all 0.15s ease;
+
+}
+
+.sim-btn:hover {
+
+    background: #334155;
+    color: #ffffff;
+
+}
+
+.sim-btn.active {
+
+    background: #0284c7;
+    border-color: #38bdf8;
+    color: #ffffff;
+
+}
+
+.sim-info {
+
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: #94a3b8;
+    line-height: 1.5;
+
+}
+
+.sim-math-formula {
+
+    color: #38bdf8;
+    font-weight: 600;
+
+}
+
+/* ==========================================================================
+   Frontiers Grid (Living Lab)
+   ========================================================================== */
+
+.frontiers-grid {
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1.8rem;
+    margin-bottom: 2.5rem;
+
+}
+
+.frontier-card {
+
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 1.8rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+}
+
+.frontier-card:hover {
+
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+    border-color: var(--color-border-dark);
+
+}
+
+.frontier-badge {
+
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 3px;
+    margin-bottom: 0.8rem;
+
+}
+
+.badge-active-grant {
+
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+
+}
+
+.badge-quantum-lab {
+
+    background: #eff6ff;
+    color: #1e40af;
+    border: 1px solid #bfdbfe;
+
+}
+
+.badge-supervision {
+
+    background: #f0fdfa;
+    color: #0f766e;
+    border: 1px solid #99f6e4;
+
+}
+
+.badge-theory {
+
+    background: #faf5ff;
+    color: #6b21a8;
+    border: 1px solid #e9d5ff;
+
+}
+
+.frontier-title {
+
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    line-height: 1.35;
+    margin-bottom: 0.8rem;
+
+}
+
+.frontier-question {
+
+    font-size: 0.95rem;
+    font-style: italic;
+    color: var(--color-text-subtle);
+    margin-bottom: 0.8rem;
+    border-left: 2px solid var(--color-border-dark);
+    padding-left: 0.6rem;
+
+}
+
+.frontier-body {
+
+    font-size: 0.94rem;
+    color: var(--color-text);
+    line-height: 1.6;
+    margin-bottom: 1.2rem;
+
+}
+
+.frontier-meta {
+
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid #f1f5f9;
+
+}
+
+.frontier-links {
+
+    margin-top: 0.6rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    font-size: 0.86rem;
+
+}
+
+.frontier-links a {
+
+    color: var(--color-accent-quantum);
+    text-decoration: none;
+    font-weight: 600;
+
+}
+
+.frontier-links a:hover {
+
+    text-decoration: underline;
+
+}
+
+/* ==========================================================================
+   Open Problem Board
+   ========================================================================== */
+
+.open-problem-banner {
+
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    border-radius: 8px;
+    padding: 2rem;
+    color: #f8fafc;
+    margin-top: 2rem;
+
+}
+
+.open-problem-header {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+
+}
+
+.open-problem-header h3 {
+
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+}
+
+.open-problem-grid {
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+
+}
+
+.open-problem-item {
+
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    padding: 1.2rem;
+
+}
+
+.open-problem-item h4 {
+
+    font-size: 1.02rem;
+    color: #38bdf8;
+    margin-bottom: 0.4rem;
+
+}
+
+.open-problem-item p {
+
+    font-size: 0.88rem;
+    color: #cbd5e1;
+    line-height: 1.55;
+
+}
+
+/* ==========================================================================
+   Publications List
+   ========================================================================== */
+
+.pub-list {
+
+    list-style: none;
+    margin: 1.5rem 0;
+
+}
+
+.pub-item {
+
+    padding: 1.4rem 0;
+    border-bottom: 1px solid var(--color-border);
+
+}
+
+.pub-item:last-child {
+
+    border-bottom: none;
+
+}
+
+.pub-title {
+
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: 0.35rem;
+    line-height: 1.45;
+
+}
+
+.pub-authors {
+
+    font-size: 0.94rem;
+    color: var(--color-text-muted);
+    margin-bottom: 0.35rem;
+
+}
+
+.pub-venue {
+
+    font-size: 0.90rem;
+    color: var(--color-text-subtle);
+    font-style: italic;
+    margin-bottom: 0.5rem;
+
+}
+
+.pub-links {
+
+    font-size: 0.86rem;
+
+}
+
+.pub-links a {
+
+    color: var(--color-primary-light);
+    text-decoration: none;
+    font-weight: 600;
+    margin-right: 1rem;
+
+}
+
+.pub-links a:hover {
+
+    text-decoration: underline;
+
+}
+
+/* ==========================================================================
+   Teaching Sandbox & Courses
+   ========================================================================== */
+
+.teaching-sandbox-grid {
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    align-items: start;
+
+}
+
+.matrix-sandbox-box {
+
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 1.5rem;
+
+}
+
+.matrix-canvas-container {
+
+    width: 100%;
+    height: 220px;
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    margin: 1rem 0;
+
+}
+
+#matrixCanvas {
+
+    display: block;
+    width: 100%;
+    height: 100%;
+
+}
+
+.matrix-slider-group {
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    font-size: 0.85rem;
+    font-family: var(--font-mono);
+
+}
+
+.matrix-slider-group label {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+}
+
+.matrix-slider-group input {
+
+    width: 80px;
+
+}
+
+.course-cards-grid {
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+
+}
+
+.course-card {
+
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    padding: 1.4rem;
+
+}
+
+.course-card h4 {
+
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 0.4rem;
+
+}
+
+.course-card p {
+
+    font-size: 0.90rem;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+    margin-bottom: 0.8rem;
+
+}
+
+/* ==========================================================================
+   Dispatches (Unified Notes & Talks Stream)
+   ========================================================================== */
+
+.dispatches-grid {
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+
+}
+
+.dispatch-card {
+
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+}
+
+.dispatch-type-badge {
+
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 0.15rem 0.5rem;
+    border-radius: 3px;
+    margin-bottom: 0.6rem;
+    width: fit-content;
+
+}
+
+.type-video {
+
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+
+}
+
+.type-note {
+
+    background: #eff6ff;
+    color: #1e40af;
+    border: 1px solid #bfdbfe;
+
+}
+
+.type-talk {
+
+    background: #faf5ff;
+    color: #6b21a8;
+    border: 1px solid #e9d5ff;
+
+}
+
+.dispatch-card h4 {
+
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-bottom: 0.4rem;
+    line-height: 1.4;
+
+}
+
+.dispatch-card p {
+
+    font-size: 0.90rem;
+    color: var(--color-text-muted);
+    line-height: 1.55;
+    margin-bottom: 1rem;
+
+}
+
+.dispatch-footer {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    color: var(--color-text-subtle);
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--color-border);
+
+}
+
+/* ==========================================================================
+   Contact Block
+   ========================================================================== */
+
+.contact-card-grid {
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+
+}
+
+.contact-box {
+
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 1.5rem;
+
+}
+
+.contact-box h4 {
+
+    font-size: 1.05rem;
+    color: var(--color-primary);
+    margin-bottom: 0.6rem;
+
+}
+
+.contact-box p {
+
+    font-size: 0.92rem;
+    color: var(--color-text);
+    line-height: 1.6;
+
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+footer.site-footer {
+    background: var(--theme-header-bg, #ffffff);
+    border-top: 1px solid var(--theme-header-border, #e2e8f0);
+    padding: 2.2rem 0;
+    text-align: center;
+    font-size: 0.88rem;
+    color: var(--theme-brand-tagline, #64748b);
+}
+
+/* ==========================================================================
+   Responsive Adaptations
+   ========================================================================== */
+
+@media (max-width: 960px) {
+
+    .hero-grid {
+
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+
+    }
+
+    .teaching-sandbox-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+@media (max-width: 640px) {
+
+    .hero-name {
+
+        font-size: 2rem;
+
+    }
+
+    .section-title {
+
+        font-size: 1.5rem;
+
+    }
+
+    .frontiers-grid {
+
+        grid-template-columns: 1fr;
+
+    }
 
 }

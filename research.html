@@ -6,34 +6,39 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Research | Dr. Rishikant Rajdeepak</title>
+    <title>Research Laboratory | Dr. Rishikant Rajdeepak</title>
 
     <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/layout.css">
-    <link rel="stylesheet" href="assets/css/components.css">
     <link rel="stylesheet" href="assets/css/pages.css">
+
+    <!-- KaTeX for Mathematical Typesetting -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+            onload="renderMathInElement(document.body);"></script>
 
 </head>
 
-<body>
+<body class="theme-research">
 
-<header>
+<!-- Header -->
+<header class="site-header">
 
-    <div class="container">
+    <div class="container header-inner">
 
-        <h1>Dr. Rishikant Rajdeepak</h1>
+        <div class="site-brand">
+            <a href="index.html" class="site-title">Dr. Rishikant Rajdeepak</a>
+            <span class="site-tagline">Assistant Professor (Mathematics) &bull; DYPIU Pune</span>
+        </div>
 
-        <nav>
-
+        <nav class="main-nav site-nav">
             <ul>
-
                 <li><a href="index.html">Home</a></li>
                 <li><a href="about.html">About</a></li>
                 <li><a href="research.html" class="active">Research</a></li>
                 <li><a href="teaching.html">Teaching</a></li>
-
+                <li><a href="talks.html">Talks &amp; Notes</a></li>
             </ul>
-
         </nav>
 
     </div>
@@ -42,36 +47,230 @@
 
 <main>
 
-    <div class="container">
+    <!-- Research Banner -->
+    <section class="research-header-banner">
 
-        <section>
+        <div class="container">
 
-            <h2>Research</h2>
+            <div class="research-lab-tag">
+                Quantum Computing Laboratory
+            </div>
+
+            <h1>Quantum Computing &amp; Quantum Algorithms</h1>
 
             <p>
-                This page is currently under development.
+                Research in quantum computing focusing on quantum algorithms, unitary circuit synthesis, and graph-based state transfer. Quantum walks are investigated as an algorithmic tool for spatial search, state routing on network topologies, and subgraph detection.
             </p>
 
-            <!--
-                Research areas, publications, projects,
-                software, and collaborations will be added here.
-            -->
+        </div>
 
-        </section>
+    </section>
 
-    </div>
+    <!-- Interactive Quantum Computing Simulator (Light Theme) -->
+    <section class="container research-simulator-section">
+
+        <div class="simulator-box-light">
+
+            <div class="simulator-header-light">
+                <div class="simulator-title-light">
+                    <span>&bull;</span> QUANTUM COMPUTING SIMULATOR &bull; DECOMPOSED CIRCUITS &amp; WALKS &bull; <span id="simGraphTitle">Hypercube Q₃</span>
+                </div>
+                <div style="font-size: 0.8rem; color: #64748b; font-family: var(--font-mono);">
+                    Mulherkar, Rajdeepak, Sunitha (World Scientific 2022 &bull; ICMC 2022)
+                </div>
+            </div>
+
+            <!-- Graph Topology Selector and View Switcher -->
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 0.8rem; padding-bottom: 0.7rem; border-bottom: 1px dashed #e2e8f0;">
+                <div style="display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
+                    <span style="font-size: 0.78rem; font-family: var(--font-mono); font-weight: 700; color: #475569;">CUBELIKE GRAPH:</span>
+                    <button class="sim-btn-light sim-graph-btn" id="graph-Q2" onclick="selectGraph('Q2')">Q₂ (4 Vertices)</button>
+                    <button class="sim-btn-light sim-graph-btn active" id="graph-Q3" onclick="selectGraph('Q3')">Q₃ (8 Vertices)</button>
+                    <button class="sim-btn-light sim-graph-btn" id="graph-AQ3" onclick="selectGraph('AQ3')">AQ₃ (Augmented)</button>
+                    <button class="sim-btn-light sim-graph-btn" id="graph-Q4" onclick="selectGraph('Q4')">Q₄ (16 Vertices)</button>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.4rem;">
+                    <span style="font-size: 0.78rem; font-family: var(--font-mono); font-weight: 700; color: #475569;">VIEW:</span>
+                    <button class="sim-btn-light active" id="view-graph" onclick="toggleView('graph')">3D Network Topology</button>
+                    <button class="sim-btn-light" id="view-circuit" onclick="toggleView('circuit')">Qiskit Circuit Schematic</button>
+                </div>
+            </div>
+
+            <div class="simulator-canvas-light-container" style="height: 300px;">
+                <canvas id="quantumCanvas"></canvas>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.8rem;">
+                <button class="sim-btn-light sim-mode-btn active" id="btn-pst" onclick="setSimMode('pst')">Perfect State Transfer (PST)</button>
+                <button class="sim-btn-light sim-mode-btn" id="btn-hitting" onclick="setSimMode('hitting')">DTQW Hitting Times (Qiskit)</button>
+                <button class="sim-btn-light sim-mode-btn" id="btn-classical" onclick="setSimMode('classical')">Classical Diffusion</button>
+                <button class="sim-btn-light" id="btn-play" onclick="toggleSimPlay()">⏸ Pause</button>
+                <button class="sim-btn-light" onclick="resetSim()">↺ Reset</button>
+            </div>
+
+            <div style="font-family: var(--font-mono); font-size: 0.82rem; color: #334155; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.7rem 1rem;" id="simMathInfo">
+                Unitary Evolution: \(U(t) = e^{-i A t} = \prod_j (\cos(t)I - i\sin(t)X_j)\) on cubelike network \(Q_3\).
+            </div>
+
+        </div>
+
+        <!-- Research Areas in Quantum Computing -->
+        <h2 style="font-size: 1.8rem; color: #0e626e; margin-bottom: 1.5rem; letter-spacing: -0.02em;">
+            Research Areas in Quantum Computing
+        </h2>
+
+        <!-- Area 1 -->
+        <div class="research-card-light">
+            <span class="frontier-badge" style="background: #e0ecee; color: #0e626e; border: 1px solid #bed5d8;">Quantum Algorithms &bull; State Transfer</span>
+            <h3>Quantum Algorithms &amp; State Transfer on Networks</h3>
+            <p style="font-size: 0.95rem; line-height: 1.7; color: #1e293b; margin-bottom: 1rem;">
+                Continuous-time quantum walks provide a fundamental framework for state transfer and spatial search. Because the adjacency matrix of a cubelike graph decomposes into a finite sum of tensor products of Pauli-\(X\) operators, we synthesize shallow-depth quantum circuits that achieve deterministic perfect state transfer between antipodal qubits with unit fidelity.
+            </p>
+            <div style="font-size: 0.88rem; color: #64748b; border-top: 1px solid #e0f2fe; padding-top: 0.8rem;">
+                <strong>Publications:</strong> Ph.D. Dissertation (Dhirubhai Ambani University, 2022) &bull; ICMC 2022 &bull; ICDM 2021
+            </div>
+        </div>
+
+        <!-- Area 2 -->
+        <div class="research-card-light">
+            <span class="frontier-badge" style="background: #e0ecee; color: #0e626e; border: 1px solid #bed5d8;">Seed Grant &bull; Graph Algorithms</span>
+            <h3>Quantum Algorithms for Subgraph Isomorphism Detection</h3>
+            <p style="font-size: 0.95rem; line-height: 1.7; color: #1e293b; margin-bottom: 1rem;">
+                In the subgraph isomorphism problem, two graphs \(G\) and \(H\) are given with the task of determining an adjacency-preserving embedding. Under an active DYPIU Seed Research Grant, we design quantum algorithms that harness discrete-time and continuous-time quantum walk interference to detect and construct subgraphs faster than classical backtrack search.
+            </p>
+            <div style="font-size: 0.88rem; color: #64748b; border-top: 1px solid #e0f2fe; padding-top: 0.8rem;">
+                <strong>Funding:</strong> DYPIU Seed Research Grant &bull; <strong>Role:</strong> Principal Investigator (PI)
+            </div>
+        </div>
+
+        <!-- Area 3 -->
+        <div class="research-card-light">
+            <span class="frontier-badge" style="background: #e0ecee; color: #0e626e; border: 1px solid #bed5d8;">Doctoral Supervision &bull; NISQ Computing</span>
+            <h3>Quantum Algorithms for NISQ-Era Computing</h3>
+            <p style="font-size: 0.95rem; line-height: 1.7; color: #1e293b; margin-bottom: 1rem;">
+                Doctoral research led by Ph.D. scholar <strong>Misbahul Islam</strong> (PRN 20251001026) under my supervision, with co-supervisor Dr. Kapil K. Sharma (VIT Vellore). Developing hardware-aware variational quantum algorithms (QAOA, Recursive QAOA, and counter-diabatic QAOA) that mitigate physical qubit connectivity bottlenecks and suppress non-adiabatic transitions.
+            </p>
+            <div style="font-size: 0.88rem; color: #64748b; border-top: 1px solid #e0f2fe; padding-top: 0.8rem;">
+                <strong>Supervision:</strong> Dr. Rishikant Rajdeepak (DYPIU) &amp; Dr. Kapil K. Sharma (VIT Vellore)
+            </div>
+        </div>
+
+        <!-- Area 4 -->
+        <div class="research-card-light">
+            <span class="frontier-badge" style="background: #e0ecee; color: #0e626e; border: 1px solid #bed5d8;">Quantum Correlations</span>
+            <h3>Quantum Correlations in Mixed States</h3>
+            <p style="font-size: 0.95rem; line-height: 1.7; color: #1e293b; margin-bottom: 1rem;">
+                Investigating one-parameter families of mixed states \(\rho_l\) that possess greater entanglement than standard bipartite Werner states. Analyzing measurement-induced disturbance, non-classical correlation dynamics, and geometric discord across quantum computing channels.
+            </p>
+            <div style="font-size: 0.88rem; color: #64748b; border-top: 1px solid #e0f2fe; padding-top: 0.8rem;">
+                <strong>Published:</strong> <em>International Journal of Theoretical Physics</em> (Springer, 2025) &bull; <a href="https://doi.org/10.1007/s10773-025-05974-y" target="_blank" style="color: #0e626e; font-weight: 600;">DOI: 10.1007/s10773-025-05974-y &rarr;</a>
+            </div>
+        </div>
+
+        <!-- Open Problem Board (Light Theme) -->
+        <div class="open-problem-banner-light">
+
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.2rem;">
+                <h3 style="font-size: 1.3rem; font-weight: 700; margin: 0;">
+                    <span>⚡</span> Open Problem &amp; Collaboration Board
+                </h3>
+                <span style="font-size: 0.82rem; color: #0369a1; font-family: var(--font-mono); font-weight: 600;">
+                    Theoretical &amp; Algorithmic Inquiries Welcome
+                </span>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem;">
+
+                <div class="open-problem-item-light">
+                    <h4>1. PST on Non-Abelian Cayley Graphs</h4>
+                    <p>Generalizing continuous-time perfect state transfer theorems from binary cubelike groups \((\mathbb{Z}_2)^n\) to non-abelian group representations and dihedral graph families.</p>
+                </div>
+
+                <div class="open-problem-item-light">
+                    <h4>2. Quantum Hitting Times on NISQ Hardware</h4>
+                    <p>Constructing shallow-depth quantum circuits on IBM Qiskit that measure discrete-time quantum hitting times on sparse networks with minimal CNOT overhead.</p>
+                </div>
+
+                <div class="open-problem-item-light">
+                    <h4>3. Post-Quantum Lattice Cryptanalysis</h4>
+                    <p>Exploring quantum algorithmic avenues and cryptanalytic boundaries against lattice-based standards including Kyber-512 (DRDO grant proposal in progress).</p>
+                </div>
+
+            </div>
+
+            <div style="font-size: 0.92rem; color: #334155;">
+                Interested in co-authoring or tackling these problems? Motivated researchers and graduate students are welcome to write to: <a href="mailto:rajdeepakrishikant1991@gmail.com" style="color: #0284c7; font-weight: 600;">rajdeepakrishikant1991@gmail.com</a>.
+            </div>
+
+        </div>
+
+        <!-- Publications Archive (Light Theme) -->
+        <h2 style="font-size: 1.8rem; color: #0c4a6e; margin-bottom: 1.2rem; letter-spacing: -0.02em;">
+            Publications &amp; Thesis Archive
+        </h2>
+
+        <div style="background: #ffffff; border: 1px solid #dbeafe; border-radius: 8px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(3, 105, 161, 0.04);">
+
+            <div class="research-pub-item-light">
+                <div class="research-pub-title-light">
+                    Quantum Correlations in One Parameter Mixed Quantum States
+                </div>
+                <div class="research-pub-meta-light">
+                    Kapil K. Sharma, <strong>Rishikant Rajdeepak</strong>, and Fatih Ozaydin &bull; <em>International Journal of Theoretical Physics</em>, 64, Article 100 (Springer, 2025) &bull; <a href="https://doi.org/10.1007/s10773-025-05974-y" target="_blank">Springer DOI</a>
+                </div>
+            </div>
+
+            <div class="research-pub-item-light">
+                <div class="research-pub-title-light">
+                    Implementation of quantum hitting times of cubelike graphs on IBM's Qiskit platform
+                </div>
+                <div class="research-pub-meta-light">
+                    Jaideep Mulherkar, <strong>Rishikant Rajdeepak</strong>, and V. Sunitha &bull; <em>Journal of Quantum Information Science / World Scientific</em> (2022)
+                </div>
+            </div>
+
+            <div class="research-pub-item-light">
+                <div class="research-pub-title-light">
+                    Quantum Simulation of Perfect State Transfer on Weighted Cubelike Graphs
+                </div>
+                <div class="research-pub-meta-light">
+                    Jaideep Mulherkar, <strong>Rishikant Rajdeepak</strong>, and Sunitha VadivelMurugan &bull; <em>International Conference on Mathematics and Computing (ICMC 2022)</em>, Springer Proceedings
+                </div>
+            </div>
+
+            <div class="research-pub-item-light">
+                <div class="research-pub-title-light">
+                    Perfect state transfer in weighted cubelike graphs
+                </div>
+                <div class="research-pub-meta-light">
+                    Jaideep Mulherkar, <strong>Rishikant Rajdeepak</strong>, and V. Sunitha &bull; <em>International Conference on Discrete Mathematics (ICDM 2021)</em>
+                </div>
+            </div>
+
+            <div class="research-pub-item-light">
+                <div class="research-pub-title-light">
+                    Study of Cubelike Graphs for Parallel and Quantum Computation
+                </div>
+                <div class="research-pub-meta-light">
+                    <strong>Rishikant Rajdeepak</strong> &bull; Ph.D. Dissertation, Dhirubhai Ambani University (formerly known as DA-IICT), Gandhinagar, April 2022 &bull; Supervised by Dr. V. Sunitha &amp; Dr. Jaideep Mulherkar
+                </div>
+            </div>
+
+        </div>
+
+    </section>
 
 </main>
 
-<footer>
+<footer class="site-footer">
 
     <div class="container">
-
-        <p>&copy; 2026 Dr. Rishikant Rajdeepak</p>
-
+        <p>&copy; 2026 Dr. Rishikant Rajdeepak &bull; School of Computer Science Engineering and Applications, DYPIU Pune</p>
     </div>
 
 </footer>
+
+<script src="assets/js/quantum-sim.js"></script>
 
 </body>
 

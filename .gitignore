@@ -1,0 +1,15 @@
+# Private resource files and personal documents
+My_Resources/
+
+# Python Virtual Environments & cache
+.venv/
+__pycache__/
+*.pyc
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# Python cache
+__pycache__/
+*.pyc

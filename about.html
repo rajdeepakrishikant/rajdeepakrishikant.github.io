@@ -9,86 +9,155 @@
     <title>About | Dr. Rishikant Rajdeepak</title>
 
     <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/layout.css">
-    <link rel="stylesheet" href="assets/css/components.css">
     <link rel="stylesheet" href="assets/css/pages.css">
 
 </head>
 
-<body>
+<body class="theme-about">
 
-<header>
+<!-- Header -->
+<header class="site-header">
 
-<div class="container">
+    <div class="container header-inner">
 
-<h1>Dr. Rishikant Rajdeepak</h1>
+        <div class="site-brand">
+            <a href="index.html" class="site-title">Dr. Rishikant Rajdeepak</a>
+            <span class="site-tagline">Assistant Professor (Mathematics) &bull; DYPIU Pune</span>
+        </div>
 
-<nav>
+        <nav class="main-nav site-nav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="research.html">Research</a></li>
+                <li><a href="teaching.html">Teaching</a></li>
+                <li><a href="talks.html">Talks &amp; Notes</a></li>
+            </ul>
+        </nav>
 
-    <ul>
-
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html" class="active">About</a></li>
-        <li><a href="research.html">Research</a></li>
-        <li><a href="teaching.html">Teaching</a></li>
-
-    </ul>
-
-</nav>
-
-</div>
+    </div>
 
 </header>
 
 <main class="container">
 
-    <section class="about-intro">
+    <div class="about-monograph-container">
 
-        <div class="about-photo">
-            <img src="assets/images/rishi.jpg" alt="Dr. Rishikant Rajdeepak">
-        </div>
+        <!-- Header Profile -->
+        <div class="about-monograph-header">
 
-        <div class="about-content">
+            <div class="about-monograph-photo">
+                <video autoplay loop muted playsinline poster="assets/images/rishi.jpg">
+                    <source src="assets/videos/rishi_clip.mp4" type="video/mp4">
+                </video>
+            </div>
 
-            <h2>About Me</h2>
-
-            <p>
-                I see beauty in mathematics. Algebra and graph theory were the subjects
-                that fascinated me the most during my master's studies. I never set out
-                to work in quantum computing. My journey began with mathematics, and it
-                has continued to guide every research direction I have taken since.
-            </p>
-
-            <p>
-                During my doctoral research, I worked on quantum walks, where I found
-                that ideas from algebra and graph theory naturally extended to quantum
-                systems. This experience gradually led me to the broader field of quantum
-                computing.
-            </p>
-
-            <p>
-                Today, my research focuses on applying mathematical ideas to problems in quantum computing. 
-                I enjoy exploring how mathematical structures can contribute to quantum algorithms, 
-                optimization, and emerging quantum technologies.
-            </p>
-
-            <p>
-                Whether I am studying graphs, developing algorithms, or teaching
-                mathematics, I continue to be driven by the same curiosity that first
-                attracted me to the subject.
-            </p>
+            <div class="about-monograph-title">
+                <h1>Dr. Rishikant Rajdeepak</h1>
+                <p>
+                    Assistant Professor (Mathematics)<br>
+                    School of Computer Science Engineering and Applications<br>
+                    <strong>D Y Patil International University (DYPIU)</strong>, Pune, India
+                </p>
+                <div style="margin-top: 1rem;">
+                    <a href="assets/files/Rishikant_Rajdeepak_CV.pdf"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn btn-primary"
+                       style="background: #1e4d36; border-color: #1e4d36; font-size: 0.88rem; padding: 0.45rem 1rem;">
+                        Curriculum Vitae
+                    </a>
+                </div>
+            </div>
 
         </div>
+
+        <!-- Narrative Monograph -->
+        <div class="about-prose">
+
+            <p>
+                I see beauty in mathematics. Algebra and graph theory were the subjects that fascinated me most during my foundational university studies. My journey began in pure mathematics, and mathematical structure has continued to guide every research direction I have taken since.
+            </p>
+
+            <p>
+                During my doctoral research at Dhirubhai Ambani University (formerly known as DA-IICT), Gandhinagar under the supervision of Dr. V. Sunitha and Dr. Jaideep Mulherkar, I worked on quantum walks on networks. I discovered that abstract ideas from algebraic graph theory and group theory naturally extended to physical quantum systems—governing state propagation, quantum hitting times, and deterministic state transfer. This realization led me directly into quantum computing and algorithmic complexity.
+            </p>
+
+            <p>
+                Today, as an Assistant Professor at D Y Patil International University (DYPIU), Pune, my research explores how discrete algebraic structures contribute to quantum algorithms, continuous-time state transfer, NISQ-era optimization, and non-classical correlations in mixed quantum states.
+            </p>
+
+            <p>
+                Whether I am investigating graph eigenspaces, developing algorithms for subgraph isomorphism under my university seed grant, or teaching applied mathematics to computer science engineers, I continue to be driven by the same mathematical curiosity that first drew me to the subject.
+            </p>
+
+        </div>
+
+        <!-- Academic Milestones Timeline -->
+        <div class="about-timeline">
+
+            <h3>Academic Milestones &amp; Appointments</h3>
+
+            <div class="about-timeline-item">
+                <div class="about-timeline-year">2022 &ndash; Present</div>
+                <div class="about-timeline-desc">
+                    <strong>Assistant Professor (Mathematics)</strong><br>
+                    School of Computer Science Engineering and Applications, D Y Patil International University (DYPIU), Akurdi, Pune, India.
+                </div>
+            </div>
+
+            <div class="about-timeline-item">
+                <div class="about-timeline-year">2015 &ndash; 2022</div>
+                <div class="about-timeline-desc">
+                    <strong>Doctor of Philosophy (Ph.D.) in Mathematics</strong><br>
+                    Dhirubhai Ambani University (formerly known as DA-IICT), Gandhinagar.<br>
+                    <em>Dissertation:</em> Study of Cubelike Graphs for Parallel and Quantum Computation.
+                </div>
+            </div>
+
+            <div class="about-timeline-item">
+                <div class="about-timeline-year">2010 &ndash; 2015</div>
+                <div class="about-timeline-desc">
+                    <strong>Integrated M.Sc. &amp; B.Sc. in Mathematics</strong><br>
+                    Homi Bhabha National Institute (HBNI), Department of Atomic Energy, Government of India.
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Official Contact Details -->
+        <div id="contact" style="border-top: 1px solid #d9e2dc; padding-top: 2rem;">
+
+            <h3 style="font-family: var(--font-sans); font-size: 1.15rem; color: #1e4d36; margin-bottom: 1rem;">
+                Contact &amp; Office
+            </h3>
+
+            <div style="font-size: 0.95rem; line-height: 1.7; color: #374151;">
+                <p style="margin-bottom: 0.6rem;">
+                    <strong>Office Address:</strong><br>
+                    School of Computer Science Engineering and Applications<br>
+                    D Y Patil International University (DYPIU)<br>
+                    Sector 29, Nigdi Pradhikaran, Akurdi, Pune, Maharashtra 411044, India
+                </p>
+                <p style="margin-bottom: 0.4rem;">
+                    <strong>Institutional Email:</strong> <a href="mailto:rishikant.rajdeepak@dypiu.ac.in" style="color: #1e4d36; font-weight: 600;">rishikant.rajdeepak@dypiu.ac.in</a>
+                </p>
+                <p style="margin-bottom: 0;">
+                    <strong>Academic / Personal Email:</strong> <a href="mailto:rajdeepakrishikant1991@gmail.com" style="color: #1e4d36; font-weight: 600;">rajdeepakrishikant1991@gmail.com</a>
+                </p>
+            </div>
+
+        </div>
+
+    </div>
 
 </main>
 
-<footer>
+<footer class="site-footer">
 
-<div class="container">
-
-<p>© 2026 Dr. Rishikant Rajdeepak.</p>
-
-</div>
+    <div class="container">
+        <p>&copy; 2026 Dr. Rishikant Rajdeepak &bull; School of Computer Science Engineering and Applications, DYPIU Pune</p>
+    </div>
 
 </footer>
 

@@ -123,7 +123,7 @@
     }
 
     let currentGraphKey = 'Q3';
-    let currentMode = 'pst'; // 'pst', 'hitting', 'classical'
+    let currentMode = 'pst'; // 'pst', 'hitting'
     let currentView = 'graph'; // 'graph' or 'circuit'
     let time = 0;
     let isRunning = true;
@@ -189,17 +189,6 @@
             for (let i = 0; i < numV; i++) {
                 if (i !== g.targetIdx) {
                     probs[i] = rem * (0.8 + 0.4 * Math.sin(t * 2 + i));
-                }
-            }
-        } else {
-            // Classical random walk diffusion
-            const lambda = 0.8;
-            const uniform = 1.0 / numV;
-            for (let i = 0; i < numV; i++) {
-                if (i === 0) {
-                    probs[i] = uniform + (1 - uniform) * Math.exp(-lambda * t);
-                } else {
-                    probs[i] = uniform * (1 - Math.exp(-lambda * t));
                 }
             }
         }
@@ -488,8 +477,6 @@
             } else if (currentMode === 'hitting') {
                 const p = (probs[g.targetIdx]).toFixed(3);
                 infoEl.innerHTML = `<strong>${g.name} Qiskit DTQW:</strong> Step T = ${g.hittingT}, Target |${g.target}⟩ p = <strong style="color: #10b981;">${p}</strong> (Max: ${g.hitProb}) &bull; ${g.circuitDesc}`;
-            } else {
-                infoEl.innerHTML = `<strong>${g.name} Classical Diffusion:</strong> Random walk spreading towards uniform 1/${g.vertices.length}`;
             }
         }
 

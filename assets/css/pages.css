@@ -542,6 +542,59 @@ body.theme-teaching {
     margin-bottom: 0.8rem;
 }
 
+/* Formal Course Learning Outcomes (COs) */
+.course-outcomes-block {
+    margin-top: 1rem;
+    padding: 0.9rem 1.1rem;
+    background: #fafaf9;
+    border: 1px solid #ebdcd0;
+    border-radius: 6px;
+}
+
+.course-outcomes-title {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--theme-brand-title, #a34828);
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.course-outcomes-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.course-outcomes-list li {
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: #44403c;
+    position: relative;
+    padding-left: 3.4rem;
+}
+
+.course-outcomes-list li .co-tag {
+    position: absolute;
+    left: 0;
+    top: 0.1rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #78350f;
+    background: #fef3c7;
+    padding: 0.05rem 0.35rem;
+    border-radius: 3px;
+    border: 1px solid #fde68a;
+}
+
 
 /* ==========================================================================
    PAGE 4: ABOUT (about.html) — Parchment Linen & Botanical Cypress

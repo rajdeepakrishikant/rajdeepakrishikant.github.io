@@ -103,7 +103,6 @@
             <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.8rem;">
                 <button class="sim-btn-light sim-mode-btn active" id="btn-pst" onclick="setSimMode('pst')">Perfect State Transfer (PST)</button>
                 <button class="sim-btn-light sim-mode-btn" id="btn-hitting" onclick="setSimMode('hitting')">DTQW Hitting Times (Qiskit)</button>
-                <button class="sim-btn-light sim-mode-btn" id="btn-classical" onclick="setSimMode('classical')">Classical Diffusion</button>
                 <button class="sim-btn-light" id="btn-play" onclick="toggleSimPlay()">⏸ Pause</button>
                 <button class="sim-btn-light" onclick="resetSim()">↺ Reset</button>
             </div>
@@ -225,7 +224,7 @@
                 <details class="pub-abstract-details">
                     <summary>Abstract</summary>
                     <div class="pub-abstract-text">
-                        Munero et al. developed a one-parameter family of mixed states \(\rho_l\), which are more entangled than bipartite Werner states. A similar family of mixed states \(\rho_n\) was developed by Ł. Derkacz et al. with a different approach. Further, the authors extended \(\rho_n\) to a two-parameter family of quantum states \(\rho_m\) and characterized these states in terms of Bell inequality violation against their mixedness. In the present article, we investigate the comparative dynamics of all mixed states \((\rho_l, \rho_n, \rho_m)\) under the bipartite Ising Hamiltonian exposed to an external magnetic field and analyze the dynamics of quantum correlations against mixedness quantified by linear entropy.
+                        Munero et al. developed one parameter family of mixed states \(\rho_l\), which are more entangled than bipartite Werner states. The similar family of mixed states \(\rho_n\) are developed by Ł. Derkacz et al. with different approach. Further the authors extended \(\rho_n\) to two parameter family of quantum states \(\rho_m\) and characterized these states in terms of Bell inequality violation against their mixedness. In the present article, we investigate the comparative dynamics of all mixed states \((\rho_l, \rho_n, \rho_m)\) under the bipartite Ising Hamiltonian exposed by the external magnetic field and investigate the dynamics of quantum correlations against the mixedness quantified by linear entropy.
                     </div>
                 </details>
             </div>
@@ -260,7 +259,7 @@
                 <details class="pub-abstract-details">
                     <summary>Abstract</summary>
                     <div class="pub-abstract-text">
-                        A continuous-time quantum walk on a graph evolves according to the unitary operator \(e^{-i A t}\), where \(A\) is the adjacency matrix of the graph. Perfect state transfer (PST) in a quantum walk is the transfer of a quantum state from one node of a graph to another node with 100% fidelity. It can be shown that the adjacency matrix of a cubelike graph is a finite sum of tensor products of Pauli \(X\) operators. We use this fact to construct an efficient quantum circuit for the quantum walk on cubelike graphs. In this work, a characterization of integer weighted cubelike graphs is given that exhibit periodicity or PST at time \(t = \pi/2\). We use our circuits to demonstrate PST or periodicity in these graphs on IBM's quantum computing platform.
+                        A continuous-time quantum walk on a graph evolves according to the unitary operator \(e^{-i A t}\), where \(A\) is the adjacency matrix of the graph. Perfect state transfer (PST) in a quantum walk is the transfer of a quantum state from one node of a graph to another node with 100% fidelity. It can be shown that the adjacency matrix of a cubelike graph is a finite sum of tensor products of Pauli \(X\) operators. We use this fact to construct an efficient quantum circuit for the quantum walk on cubelike graphs. In [5, 15], a characterization of integer weighted cubelike graphs is given that exhibit periodicity or PST at time \(t = \pi/2\). We use our circuits to demonstrate PST or periodicity in these graphs on IBM's quantum computing platform [1, 10].
                     </div>
                 </details>
             </div>
@@ -277,7 +276,7 @@
                 <details class="pub-abstract-details">
                     <summary>Abstract</summary>
                     <div class="pub-abstract-text">
-                        A continuous-time quantum random walk describes the motion of a quantum mechanical particle on an underlying graph. The dynamics of the walk is governed by the unitary operator \(U(t) = e^{i A t}\), where \(A\) is the adjacency matrix of the graph. An important notion in the quantum random walk is the transfer of a quantum state from one vertex to another. If the fidelity of the transfer is unity, we call it a perfect state transfer. In this paper, we generalize the PST of cubelike graphs to weighted cubelike graphs. We characterize the weights for which they admit PST or show periodicity, both at time \(t = \pi/2\).
+                        A continuous-time quantum random walk describes the motion of a quantum mechanical particle on an underlying graph. The graph itself is associated with a Hilbert space of dimension equal to the number of vertices. The dynamics of the walk is governed by the unitary operator \(U(t) = e^{i A t}\), where \(A\) is the adjacency matrix of the graph. An important notion in the quantum random walk is the transfer of a quantum state from one vertex to another. If the fidelity of the transfer is unity, we call it a perfect state transfer. Many graph families have been shown to admit PST, including cubelike graphs. These graphs are unweighted. In this paper, we generalize the PST of cubelike graphs to weighted cubelike graphs. We characterize the weights for which they admit PST or show periodicity, both at time \(t = \frac{\pi}{2}\).
                     </div>
                 </details>
             </div>
@@ -293,7 +292,7 @@
                 <details class="pub-abstract-details">
                     <summary>Abstract</summary>
                     <div class="pub-abstract-text">
-                        In this thesis, we study Cayley graphs over \(\mathbb{Z}_r^n\) for their utility in multiprocessor computing and quantum computing. For multiprocessor computing, we investigate problems of graph embedding on cubelike interconnection networks such as hypercubes and augmented cubes for efficient divide-and-conquer algorithm execution, proving Havel's conjecture for a subfamily of equibipartite binary trees. For quantum computation, we study quantum walks for algorithmic searching and communication. For discrete-time quantum walks, we derive a closed form for the quantum state of the system associated with cubelike graphs, enabling the analysis of quantum hitting times on IBM Qiskit. For continuous-time quantum walks, we characterize weight functions that exhibit perfect state transfer (PST) at time \(t = \pi/2\) and design quantum circuit implementations.
+                        In this thesis, we study Cayley graphs over \(\mathbb{Z}_r^n\) for their utility in multiprocessor computing and quantum computing. For multiprocessor computing, we investigate problems of graph embedding on cubelike interconnection networks such as hypercubes and augmented cubes. These embeddings are required for efficient simulation of divide-and-conquer based algorithms on multiprocessor systems built on such interconnection networks. In particular, we discuss Havel's conjecture which states that an equibipartite binary tree on \(2^n\) vertices spans the \(n\)-dimensional hypercube. We develop an efficient embedding technique to prove the conjecture for a subfamily of equibipartite binary tree. We also worked on a related conjecture which states that a binary tree on \(2^n\) vertices spans the \(n\)-dimensional augmented cube. For this, we propose a recursive technique to embed and a method to count the spanning binary trees of the augmented cube. For exploring the utility of cubelike graphs for quantum computation, we study quantum walks that can be used to develop quantum algorithms for searching and communication. We study both theoretical and experimental aspects of quantum walks on cubelike graphs as well as Cayley graphs over \(\mathbb{Z}_r^n\). For discrete-time quantum walk, our work gives a closed form for the quantum state of the system associated with cubelike graphs, after finitely many time steps; this work is the key to studying hitting times on the graphs which is a measure of how quickly the walker reaches a specific target node. We also decompose the quantum circuits of the corresponding evolution operators that were run on IBM's quantum computing platform. We conjecture that there is a linear relation between the quantum hitting times and dimension of cubelike graphs. For continuous-time quantum walk, we investigate weighted Cayley graphs over \(\mathbb{Z}_r^n\) in order to classify them into three categories of graphs - those that admit PST, those that do not admit PST but are periodic, and those that are not periodic. In continuation to this work, we constructed quantum circuits of the evolution operators for CTQW on weighted cubelike graphs.
                     </div>
                 </details>
             </div>
@@ -314,6 +313,34 @@
 
 <script src="assets/js/theme-picker.js"></script>
 <script src="assets/js/quantum-sim.js"></script>
+<script>
+    // Interactive abstract hover preview and click retention
+    document.querySelectorAll('.research-pub-item-light').forEach(function(item) {
+        var details = item.querySelector('.pub-abstract-details');
+        if (!details) return;
+        
+        item.addEventListener('mouseenter', function() {
+            details.setAttribute('open', '');
+        });
+        
+        item.addEventListener('mouseleave', function() {
+            if (!details.dataset.manualOpen) {
+                details.removeAttribute('open');
+            }
+        });
+        
+        var summary = details.querySelector('summary');
+        if (summary) {
+            summary.addEventListener('click', function(e) {
+                if (details.open) {
+                    delete details.dataset.manualOpen;
+                } else {
+                    details.dataset.manualOpen = 'true';
+                }
+            });
+        }
+    });
+</script>
 
 </body>
 

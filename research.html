@@ -84,10 +84,13 @@
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 0.8rem; padding-bottom: 0.7rem; border-bottom: 1px dashed #e2e8f0;">
                 <div style="display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
                     <span style="font-size: 0.78rem; font-family: var(--font-mono); font-weight: 700; color: #475569;">CUBELIKE GRAPH:</span>
-                    <button class="sim-btn-light sim-graph-btn" id="graph-Q2" onclick="selectGraph('Q2')">Q₂ (4 Vertices, n=2)</button>
-                    <button class="sim-btn-light sim-graph-btn active" id="graph-Q3" onclick="selectGraph('Q3')">Q₃ (8 Vertices, n=3)</button>
-                    <button class="sim-btn-light sim-graph-btn" id="graph-AQ3" onclick="selectGraph('AQ3')">AQ₃ (Augmented, Δ=5)</button>
-                    <button class="sim-btn-light sim-graph-btn" id="graph-Q4" onclick="selectGraph('Q4')">Q₄ (16 Vertices, n=4)</button>
+                    <button class="sim-btn-light sim-graph-btn" id="graph-Q2" onclick="selectGraph('Q2')">Q₂ (n=2)</button>
+                    <button class="sim-btn-light sim-graph-btn active" id="graph-Q3" onclick="selectGraph('Q3')">Q₃ (n=3)</button>
+                    <button class="sim-btn-light sim-graph-btn" id="graph-AQ3" onclick="selectGraph('AQ3')">AQ₃ (Δ=5)</button>
+                    <button class="sim-btn-light sim-graph-btn" id="graph-Q4" onclick="selectGraph('Q4')">Q₄ (n=4)</button>
+                    <button class="sim-btn-light sim-graph-btn" id="graph-AQ4" onclick="selectGraph('AQ4')">AQ₄ (Δ=7)</button>
+                    <button class="sim-btn-light sim-graph-btn" id="graph-Q5" onclick="selectGraph('Q5')">Q₅ (n=5)</button>
+                    <button class="sim-btn-light" id="btn-open-inspector" onclick="openDimensionInspector(5)" style="background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; font-weight: 700;">🔬 Higher Dimensions Inspector (n = 2 to 16) &rarr;</button>
                 </div>
                 <div style="display: flex; align-items: center; gap: 0.4rem;">
                     <span style="font-size: 0.78rem; font-family: var(--font-mono); font-weight: 700; color: #475569;">VIEW:</span>
@@ -96,7 +99,7 @@
                 </div>
             </div>
 
-            <div class="simulator-canvas-light-container" style="height: 350px;">
+            <div class="simulator-canvas-light-container">
                 <canvas id="quantumCanvas"></canvas>
             </div>
 
@@ -327,6 +330,134 @@
         </div>
 
     </section>
+
+    <!-- Higher-Dimension Quantum Inspector Modal (n = 2 to 16) -->
+    <div id="dimensionInspectorModal" class="inspector-modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="inspector-modal-backdrop" onclick="closeDimensionInspector()"></div>
+        <div class="inspector-modal-dialog">
+            <div class="inspector-modal-header">
+                <div>
+                    <div class="inspector-badge">Mulherkar, Rajdeepak, Sunitha &bull; World Scientific (IJQI 2022) &amp; Springer (ICMC 2022)</div>
+                    <h3 id="modalTitle" class="inspector-title">Higher-Dimensional Cubelike Graphs Inspector (\(n = 2\) to \(16\))</h3>
+                </div>
+                <button class="inspector-close-btn" onclick="closeDimensionInspector()" aria-label="Close Inspector">&times;</button>
+            </div>
+
+            <div class="inspector-modal-body">
+                <!-- Parameter Selection Controls -->
+                <div class="inspector-controls-bar">
+                    <div class="inspector-ctrl-group">
+                        <label for="inspectorGraphFamily">Graph Family:</label>
+                        <select id="inspectorGraphFamily" class="inspector-select" onchange="onModalParamChange()">
+                            <option value="Q">Standard Hypercube (Qₙ)</option>
+                            <option value="AQ">Augmented Cube (AQₙ)</option>
+                        </select>
+                    </div>
+
+                    <div class="inspector-ctrl-group">
+                        <label for="inspectorDimension">Dimension \(n\):</label>
+                        <select id="inspectorDimension" class="inspector-select" onchange="onModalParamChange()">
+                            <option value="2">n = 2 (N = 4)</option>
+                            <option value="3">n = 3 (N = 8)</option>
+                            <option value="4">n = 4 (N = 16)</option>
+                            <option value="5" selected>n = 5 (N = 32)</option>
+                            <option value="6">n = 6 (N = 64)</option>
+                            <option value="7">n = 7 (N = 128)</option>
+                            <option value="8">n = 8 (N = 256)</option>
+                            <option value="9">n = 9 (N = 512)</option>
+                            <option value="10">n = 10 (N = 1,024)</option>
+                            <option value="12">n = 12 (N = 4,096)</option>
+                            <option value="14">n = 14 (N = 16,384)</option>
+                            <option value="16">n = 16 (N = 65,536)</option>
+                        </select>
+                    </div>
+
+                    <div class="inspector-ctrl-group">
+                        <label for="inspectorWalkMode">Walk Mode:</label>
+                        <select id="inspectorWalkMode" class="inspector-select" onchange="onModalParamChange()">
+                            <option value="dtqw" selected>Discrete-Time Coined Walk (DTQW Hitting Time)</option>
+                            <option value="ctqw">Continuous-Time Walk (CTQW PST &amp; Periodicity)</option>
+                        </select>
+                    </div>
+
+                    <div class="inspector-ctrl-group" style="margin-left: auto;">
+                        <button class="sim-btn-light active" id="modal-tab-circuit" onclick="switchModalTab('circuit')">Decomposed Circuit</button>
+                        <button class="sim-btn-light" id="modal-tab-scaling" onclick="switchModalTab('scaling')">Asymptotic Scaling (\(T\) vs \(\Delta\))</button>
+                    </div>
+                </div>
+
+                <!-- Mathematical Metrics Dashboard (Table 2 & Theorems from Paper) -->
+                <div class="inspector-metrics-grid">
+                    <div class="inspector-metric-card">
+                        <div class="label">Total Vertices \(N = 2^n\)</div>
+                        <div class="val" id="mMetricVertices">32</div>
+                    </div>
+                    <div class="inspector-metric-card">
+                        <div class="label">Degree \(\Delta\)</div>
+                        <div class="val" id="mMetricDegree">5</div>
+                    </div>
+                    <div class="inspector-metric-card">
+                        <div class="label">Coin Qubits \(m = \lceil \log_2 \Delta \rceil\)</div>
+                        <div class="val" id="mMetricCoinQubits">3</div>
+                    </div>
+                    <div class="inspector-metric-card">
+                        <div class="label">Target Vertex \(v_{\text{target}}\)</div>
+                        <div class="val" id="mMetricTarget" style="font-family: var(--font-mono); font-size: 1rem;">11111</div>
+                    </div>
+                    <div class="inspector-metric-card">
+                        <div class="label">Hitting Step \(T\)</div>
+                        <div class="val" id="mMetricHittingTime" style="color: #0284c7;">7</div>
+                    </div>
+                    <div class="inspector-metric-card">
+                        <div class="label">Target Prob \(p\)</div>
+                        <div class="val" id="mMetricHitProb" style="color: #059669;">0.732</div>
+                    </div>
+                    <div class="inspector-metric-card">
+                        <div class="label">Shift \(X\) Gates \(\mathcal{O}(\Delta)\)</div>
+                        <div class="val" id="mMetricShiftX">14</div>
+                    </div>
+                    <div class="inspector-metric-card">
+                        <div class="label">Gen. Toffolis \(C_X^{(m)}\)</div>
+                        <div class="val" id="mMetricToffolis">5</div>
+                    </div>
+                </div>
+
+                <!-- Tab 1: Decomposed Quantum Circuit Inspector -->
+                <div id="modalCircuitViewWrapper">
+                    <div class="inspector-circuit-header">
+                        <div class="inspector-section-label" id="modalCircuitLabel">
+                            Decomposed Circuit Architecture for Q₅ (n=5 position wires, m=3 coin wires)
+                        </div>
+                        <div style="font-size: 0.78rem; color: #64748b; font-family: var(--font-mono);">
+                            Horizontally Scrollable &bull; Elementary \(H, X, C_X^{(m)}\), CNOT Ladders, \(R_z\) Rotations
+                        </div>
+                    </div>
+                    <div class="inspector-canvas-scroll-container">
+                        <canvas id="modalCircuitCanvas" height="420"></canvas>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Asymptotic Scaling Plot (T vs Δ) -->
+                <div id="modalScalingViewWrapper" style="display: none;">
+                    <div class="inspector-circuit-header">
+                        <div class="inspector-section-label">
+                            Asymptotic Linear Relationship: Hitting Time \(T\) vs Degree \(\Delta\) (Conjecture 1, IJQI 2022)
+                        </div>
+                        <div style="font-size: 0.78rem; color: #64748b; font-family: var(--font-mono);">
+                            Slope \(\approx \pi / 2 \approx 1.571\) &bull; Verified for \(Q_n\) &amp; \(AQ_n\) up to \(n=16\)
+                        </div>
+                    </div>
+                    <div class="inspector-canvas-scroll-container" style="min-height: 320px; display: flex; justify-content: center; align-items: center; background: #ffffff;">
+                        <canvas id="asymptoticPlotCanvas" width="900" height="320" style="max-width: 100%; height: auto;"></canvas>
+                    </div>
+                </div>
+
+                <div style="margin-top: 1rem; font-family: var(--font-mono); font-size: 0.8rem; color: #475569; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.7rem 1rem;" id="modalFormulaNote">
+                    <strong>Theoretical Basis:</strong> In <em>IJQI 2022</em> (Table 2 &amp; Conjecture 1), the discrete-time quantum hitting time satisfies \(T \approx \lceil \frac{\pi \Delta}{2} \rceil\). The shift operator requires \(2^{m+1}-2\) single-qubit NOT gates and \(\Delta\) multi-controlled Toffoli gates. For CTQW (<em>ICMC 2022</em>), evolution is synthesized via \(H^{\otimes n}\), CNOT parity ladders, and \(R_z(2tf(x))\) rotations.
+                </div>
+            </div>
+        </div>
+    </div>
 
 </main>
 

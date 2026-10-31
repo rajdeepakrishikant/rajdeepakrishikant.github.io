@@ -1281,91 +1281,180 @@ html[data-palette="3"] .theme-home .doorway-card:hover {
     box-shadow: 0 12px 28px -4px rgba(120, 53, 15, 0.16);
 }
 
-/* Page 2: Research (Palette 3: Alpine Glacier & Deep Sapphire) */
+/* Page 2: Research (Palette 3: Quantum Midnight & Neon Cyan - Eye-Catching Quantum Lab) */
 html[data-palette="3"] body.theme-research {
-    background-color: #f1f5f9;
-    color: #0f172a;
-    --theme-header-border: #cbd5e1;
-    --theme-brand-title: #1e3a8a;
-    --theme-brand-tagline: #64748b;
-    --theme-nav-link: #334155;
-    --theme-nav-hover-bg: #e2e8f0;
-    --theme-nav-hover-text: #1e3a8a;
-    --theme-nav-active-bg: #1e3a8a;
+    background-color: #0b1120;
+    color: #e2e8f0;
+    --theme-header-border: #1e293b;
+    --theme-brand-title: #38bdf8;
+    --theme-brand-tagline: #94a3b8;
+    --theme-nav-link: #cbd5e1;
+    --theme-nav-hover-bg: #1e293b;
+    --theme-nav-hover-text: #38bdf8;
+    --theme-nav-active-bg: #0284c7;
     --theme-nav-active-text: #ffffff;
 }
 
 html[data-palette="3"] .theme-research .research-header-banner {
-    background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
-    border-bottom: 1px solid #cbd5e1;
+    background: linear-gradient(180deg, #0f172a 0%, #0b1120 100%);
+    border-bottom: 1px solid #1e293b;
 }
 
 html[data-palette="3"] .theme-research .research-header-banner h1 {
-    color: #1e3a8a;
+    color: #38bdf8;
+    text-shadow: 0 0 30px rgba(56, 189, 248, 0.25);
 }
 
 html[data-palette="3"] .theme-research .research-lab-tag {
-    background: #dbeafe;
-    border-color: #bfdbfe;
-    color: #1e3a8a;
+    background: rgba(14, 165, 233, 0.15);
+    border-color: #0284c7;
+    color: #38bdf8;
 }
 
 html[data-palette="3"] .theme-research .simulator-box-light {
-    border-color: #cbd5e1;
-    box-shadow: 0 8px 24px -6px rgba(30, 58, 138, 0.08);
+    background: #0f172a;
+    border-color: #1e293b;
+    box-shadow: 0 12px 36px -6px rgba(0, 0, 0, 0.6), 0 0 25px rgba(56, 189, 248, 0.15);
+    color: #f1f5f9;
+}
+
+html[data-palette="3"] .theme-research .simulator-header-light {
+    border-bottom-color: #1e293b;
 }
 
 html[data-palette="3"] .theme-research .simulator-title-light {
-    color: #1e3a8a;
+    color: #38bdf8;
 }
 
 html[data-palette="3"] .theme-research .simulator-canvas-light-container {
-    background: #e9eef5;
-    border-color: #cbd5e1;
+    background: #080d1a;
+    border-color: #1e293b;
 }
 
 html[data-palette="3"] .theme-research .sim-btn-light {
-    background: #f1f5f9;
-    color: #1e3a8a;
-    border-color: #cbd5e1;
+    background: #1e293b;
+    color: #38bdf8;
+    border-color: #334155;
 }
 
 html[data-palette="3"] .theme-research .sim-btn-light:hover {
-    background: #e2e8f0;
-    color: #0f172a;
-}
-
-html[data-palette="3"] .theme-research .sim-btn-light.active {
-    background: #1e3a8a;
-    border-color: #1e3a8a;
+    background: #334155;
     color: #ffffff;
 }
 
+html[data-palette="3"] .theme-research .sim-btn-light.active {
+    background: #0284c7;
+    border-color: #38bdf8;
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+}
+
 html[data-palette="3"] .theme-research .research-card-light {
-    border-color: #cbd5e1;
-    border-left: 4px solid #1e3a8a;
+    background: #0f172a;
+    border-color: #1e293b;
+    border-left: 4px solid #38bdf8;
+    color: #f1f5f9;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
 }
 
 html[data-palette="3"] .theme-research .research-card-light h3 {
-    color: #1e3a8a;
+    color: #38bdf8;
 }
 
-html[data-palette="3"] .theme-research .research-card-light .frontier-question {
-    border-left-color: #2563eb;
+html[data-palette="3"] .theme-research .research-card-light p {
+    color: #cbd5e1 !important;
 }
 
-html[data-palette="3"] .theme-research .research-pub-meta-light a {
-    color: #1d4ed8;
+html[data-palette="3"] .theme-research .frontier-badge {
+    background: rgba(14, 165, 233, 0.15) !important;
+    color: #38bdf8 !important;
+    border-color: #0284c7 !important;
+}
+
+html[data-palette="3"] .theme-research #simMathInfo {
+    background: #080d1a;
+    border-color: #1e293b;
+    color: #cbd5e1;
 }
 
 html[data-palette="3"] .theme-research .open-problem-banner-light {
-    background: #e2e8f0;
-    border-color: #cbd5e1;
+    background: #0f172a;
+    border-color: #1e293b;
+    color: #f1f5f9;
 }
 
-html[data-palette="3"] .theme-research .open-problem-banner-light h3,
-html[data-palette="3"] .theme-research .open-problem-item-light h4 {
-    color: #1e3a8a;
+html[data-palette="3"] .theme-research .open-problem-item-light {
+    background: #1e293b;
+    border-color: #334155;
+    color: #e2e8f0;
+}
+
+html[data-palette="3"] .theme-research .pub-abstract-text {
+    background: #080d1a;
+    border-left-color: #38bdf8;
+    color: #cbd5e1;
+}
+
+html[data-palette="3"] .theme-research .research-pub-title-light {
+    color: #f8fafc;
+}
+
+html[data-palette="3"] .theme-research .research-pub-meta-light {
+    color: #94a3b8;
+}
+
+html[data-palette="3"] .theme-research .pub-doi-link {
+    color: #38bdf8;
+}
+
+html[data-palette="3"] .theme-research .inspector-modal-dialog {
+    background: #0f172a;
+    border-color: #334155;
+    color: #f8fafc;
+}
+
+html[data-palette="3"] .theme-research .inspector-modal-header {
+    background: #0b1120;
+    border-bottom-color: #1e293b;
+}
+
+html[data-palette="3"] .theme-research .inspector-title {
+    color: #38bdf8;
+}
+
+html[data-palette="3"] .theme-research .inspector-controls-bar {
+    background: #0b1120;
+    border: 1px solid #1e293b;
+}
+
+html[data-palette="3"] .theme-research .inspector-ctrl-group {
+    color: #cbd5e1;
+}
+
+html[data-palette="3"] .theme-research .inspector-select {
+    background: #1e293b;
+    border-color: #334155;
+    color: #f8fafc;
+}
+
+html[data-palette="3"] .theme-research .inspector-metric-card {
+    background: #0b1120;
+    border-color: #1e293b;
+}
+
+html[data-palette="3"] .theme-research .inspector-metric-card .val {
+    color: #38bdf8;
+}
+
+html[data-palette="3"] .theme-research .inspector-canvas-scroll-container {
+    background: #080d1a;
+    border-color: #1e293b;
+}
+
+html[data-palette="3"] .theme-research #modalFormulaNote {
+    background: #0b1120;
+    border-color: #1e293b;
+    color: #94a3b8;
 }
 
 /* Page 3: Teaching (Palette 3: Hazelnut Amber & Warm Alabaster) */
@@ -1693,5 +1782,170 @@ html[data-palette="3"] .theme-activities .video-card-content h3 {
     overflow-y: hidden;
     scrollbar-width: thin;
     scrollbar-color: #cbd5e1 #f1f5f9;
+}
+
+/* ==========================================================================
+   SIMULATOR COLOR PALETTE SELECTOR BAR
+   ========================================================================== */
+.sim-palette-btn {
+    font-size: 0.76rem;
+    padding: 0.28rem 0.65rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.sim-palette-btn.active {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* ==========================================================================
+   PALETTE 4: ROYAL INDIGO & PRISMATIC RUBY (High Contrast Editorial Alabaster)
+   ========================================================================== */
+html[data-palette="4"] body.theme-research {
+    background-color: #fafaf9;
+    color: #1e1b4b;
+    --theme-header-border: #e2e8f0;
+    --theme-brand-title: #312e81;
+    --theme-brand-tagline: #64748b;
+    --theme-nav-link: #334155;
+    --theme-nav-hover-bg: #e0e7ff;
+    --theme-nav-hover-text: #312e81;
+    --theme-nav-active-bg: #312e81;
+    --theme-nav-active-text: #ffffff;
+}
+
+html[data-palette="4"] .theme-research .research-header-banner {
+    background: linear-gradient(180deg, #ffffff 0%, #eef2ff 100%);
+    border-bottom: 1px solid #c7d2fe;
+}
+
+html[data-palette="4"] .theme-research .research-header-banner h1 {
+    color: #312e81;
+}
+
+html[data-palette="4"] .theme-research .research-lab-tag {
+    background: #e0e7ff;
+    border-color: #c7d2fe;
+    color: #312e81;
+}
+
+html[data-palette="4"] .theme-research .simulator-box-light {
+    border-color: #cbd5e1;
+    box-shadow: 0 10px 28px -6px rgba(49, 46, 129, 0.10);
+}
+
+html[data-palette="4"] .theme-research .simulator-title-light {
+    color: #312e81;
+}
+
+html[data-palette="4"] .theme-research .simulator-canvas-light-container {
+    background: #fcfbf7;
+    border-color: #e2e8f0;
+}
+
+html[data-palette="4"] .theme-research .sim-btn-light {
+    background: #f8fafc;
+    color: #312e81;
+    border-color: #cbd5e1;
+}
+
+html[data-palette="4"] .theme-research .sim-btn-light:hover {
+    background: #e0e7ff;
+    color: #1e1b4b;
+}
+
+html[data-palette="4"] .theme-research .sim-btn-light.active {
+    background: #312e81;
+    border-color: #312e81;
+    color: #ffffff;
+}
+
+html[data-palette="4"] .theme-research .research-card-light {
+    border-color: #e2e8f0;
+    border-left: 4px solid #312e81;
+}
+
+html[data-palette="4"] .theme-research .research-card-light h3 {
+    color: #312e81;
+}
+
+html[data-palette="4"] .theme-research .pub-doi-link {
+    color: #4338ca;
+}
+
+/* ==========================================================================
+   PALETTE 5: CAMBRIDGE EMERALD & RADIANT COPPER (Prestigious Mathematical)
+   ========================================================================== */
+html[data-palette="5"] body.theme-research {
+    background-color: #f0fdf4;
+    color: #064e3b;
+    --theme-header-border: #bbf7d0;
+    --theme-brand-title: #064e3b;
+    --theme-brand-tagline: #4b7264;
+    --theme-nav-link: #14532d;
+    --theme-nav-hover-bg: #dcfce7;
+    --theme-nav-hover-text: #064e3b;
+    --theme-nav-active-bg: #064e3b;
+    --theme-nav-active-text: #ffffff;
+}
+
+html[data-palette="5"] .theme-research .research-header-banner {
+    background: linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%);
+    border-bottom: 1px solid #bbf7d0;
+}
+
+html[data-palette="5"] .theme-research .research-header-banner h1 {
+    color: #064e3b;
+}
+
+html[data-palette="5"] .theme-research .research-lab-tag {
+    background: #dcfce7;
+    border-color: #86efac;
+    color: #064e3b;
+}
+
+html[data-palette="5"] .theme-research .simulator-box-light {
+    border-color: #bbf7d0;
+    box-shadow: 0 10px 28px -6px rgba(6, 78, 59, 0.10);
+}
+
+html[data-palette="5"] .theme-research .simulator-title-light {
+    color: #064e3b;
+}
+
+html[data-palette="5"] .theme-research .simulator-canvas-light-container {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+}
+
+html[data-palette="5"] .theme-research .sim-btn-light {
+    background: #f0fdf4;
+    color: #064e3b;
+    border-color: #86efac;
+}
+
+html[data-palette="5"] .theme-research .sim-btn-light:hover {
+    background: #dcfce7;
+    color: #022c22;
+}
+
+html[data-palette="5"] .theme-research .sim-btn-light.active {
+    background: #064e3b;
+    border-color: #064e3b;
+    color: #ffffff;
+}
+
+html[data-palette="5"] .theme-research .research-card-light {
+    border-color: #bbf7d0;
+    border-left: 4px solid #064e3b;
+}
+
+html[data-palette="5"] .theme-research .research-card-light h3 {
+    color: #064e3b;
+}
+
+html[data-palette="5"] .theme-research .pub-doi-link {
+    color: #059669;
 }
 

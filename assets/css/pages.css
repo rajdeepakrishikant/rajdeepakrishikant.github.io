@@ -703,6 +703,76 @@ body.theme-activities {
     margin-bottom: 1rem;
 }
 
+/* Activity Cards & Structured Sections */
+.activity-card-item {
+    background: #ffffff;
+    border: 1px solid var(--theme-header-border, #dfdce6);
+    border-left: 4px solid var(--theme-brand-title, #4f3e75);
+    border-radius: 6px;
+    padding: 1.4rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    margin-bottom: 1.2rem;
+    transition: all 0.2s ease;
+}
+
+.activity-card-item:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+}
+
+.activity-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    margin-bottom: 0.35rem;
+    gap: 0.5rem;
+}
+
+.activity-card-header h3 {
+    font-size: 1.15rem;
+    color: #1e1b26;
+    margin: 0;
+}
+
+.activity-tag {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--theme-brand-title, #4f3e75);
+    background: var(--theme-nav-hover-bg, #edeaf3);
+    padding: 0.2rem 0.55rem;
+    border-radius: 3px;
+}
+
+.activity-card-desc {
+    font-size: 0.94rem;
+    color: #374151;
+    margin-bottom: 0.4rem;
+    line-height: 1.6;
+}
+
+.activity-card-meta {
+    font-size: 0.86rem;
+    color: #64748b;
+}
+
+.activity-section-tag {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--theme-brand-title, #4f3e75);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.04em;
+}
+
+.activity-section-title {
+    font-size: 1.85rem;
+    color: #1e1b26;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+}
+
 
 /* ==========================================================================
    PALETTE SWITCHER (Floating Preview Bar)

@@ -1272,8 +1272,8 @@
     };
 
     // Initialize visual theme from localStorage or default to v1
-    const activeVisualId = localStorage.getItem('quantum_sim_visual_theme') || 'v1';
-    window.setSimulatorVisual(activeVisualId);
+    try { localStorage.removeItem('quantum_sim_visual_theme'); } catch(e){}
+    window.setSimulatorVisual('v1');
 
     // Global simulator hooks
     window.selectGraph = function (key) {

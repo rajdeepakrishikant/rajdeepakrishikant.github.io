@@ -627,11 +627,11 @@
             if (currentStep === stepHistory.length - 1 && currentSnapshot.certified) {
                 auditBadge.style.display = 'inline-flex';
                 auditBadge.className = 'embed-audit-badge passed';
-                auditBadge.innerHTML = `<i class="fas fa-certificate"></i> ZERO-TRUST AUDIT: 100% UNIT DILATION CERTIFIED`;
+                auditBadge.innerHTML = `<i class="fas fa-certificate"></i> 100% UNIT DILATION VERIFIED`;
             } else {
                 auditBadge.style.display = 'inline-flex';
                 auditBadge.className = 'embed-audit-badge running';
-                auditBadge.innerHTML = `<i class="fas fa-spinner fa-spin"></i> ALGORITHM 1 IN PROGRESS...`;
+                auditBadge.innerHTML = `<i class="fas fa-spinner fa-spin"></i> COMPUTING EMBEDDING...`;
             }
         }
     }

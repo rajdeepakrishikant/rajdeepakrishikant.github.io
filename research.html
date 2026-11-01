@@ -153,22 +153,7 @@
                 </div>
             </div>
 
-            <!-- Visual Style & Color Presentation Console -->
-            <div class="sim-visual-toolbar">
-                <div class="sim-visual-toolbar-header">
-                    <span class="sim-visual-tag">LIGHT INSTRUMENT CONSOLE THEMES:</span>
-                    <span class="sim-visual-hint">Click any theme below to transform the 3D graph &amp; quantum circuits</span>
-                </div>
-                <div class="sim-visual-buttons-row">
-                    <button class="sim-btn-light sim-visual-btn active" data-visual-btn="v1" onclick="setSimulatorVisual('v1')" title="Oxford Academic Ivory &amp; Royal Sapphire">Visual 1: Oxford Ivory &amp; Sapphire</button>
-                    <button class="sim-btn-light sim-visual-btn" data-visual-btn="v2" onclick="setSimulatorVisual('v2')" title="Cambridge Pure Azure &amp; Radiant Coral">Visual 2: Cambridge Azure &amp; Coral</button>
-                    <button class="sim-btn-light sim-visual-btn" data-visual-btn="v3" onclick="setSimulatorVisual('v3')" title="Stanford Emerald &amp; Sunburst Gold">Visual 3: Stanford Emerald &amp; Gold</button>
-                    <button class="sim-btn-light sim-visual-btn" data-visual-btn="v4" onclick="setSimulatorVisual('v4')" title="Harvard Crimson &amp; Warm Alabaster">Visual 4: Harvard Crimson &amp; Alabaster</button>
-                    <button class="sim-btn-light sim-visual-btn" data-visual-btn="v5" onclick="setSimulatorVisual('v5')" title="MIT Technical Blueprint Light">Visual 5: MIT Technical Blueprint</button>
-                    <button class="sim-btn-light sim-visual-btn" data-visual-btn="v6" onclick="setSimulatorVisual('v6')" title="Solar Amber &amp; Warm Linen">Visual 6: Solar Amber &amp; Linen</button>
-                    <button class="sim-btn-light sim-visual-btn" data-visual-btn="v7" onclick="setSimulatorVisual('v7')" title="Swiss High-Contrast Architectural White">Visual 7: Swiss High-Contrast</button>
-                </div>
-            </div>
+            
 
             <!-- Graph Topology Selector and View Switcher -->
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 0.8rem; padding-bottom: 0.7rem; border-bottom: 1px dashed var(--theme-header-border, #cbd5e1);">
@@ -331,7 +316,7 @@
                 (1) <strong>Automorphism Clamping:</strong> Breaks \(|\text{Aut}(Q_n)| = 2^n \cdot n!\) symmetries by fixing boundary anchors \((x,y,z,w)\) into canonical coordinates in \(\{0,1\}^n\);
                 (2) <strong>Bipartite Parity Restriction:</strong> Restricts \(V_0 \mapsto V_{\text{even}}\) and \(V_1 \mapsto V_{\text{odd}}\), eliminating 50% of the search space;
                 (3) <strong>BFS Forward Checking:</strong> Prunes branching to \(|\text{Candidates}(u)| \le n\);
-                (4) <strong>Zero-Trust Auditor:</strong> Mathematically validates bijectivity (\(|\phi(V)|=2^n\)) and 100% unit dilation (\(d_H(\phi(u),\phi(v))=1\) for all edges).
+                (4) <strong>Unit Dilation Verification:</strong> Validates bijectivity (\(|\phi(V)|=2^n\)) and unit dilation (\(d_H(\phi(u),\phi(v))=1\) for all edges).
             </div>
 
             <!-- Interactive Dual-Canvas View -->
@@ -389,11 +374,11 @@
                         <button type="button" class="embed-btn" onclick="nextEmbeddingStep()"><i class="fas fa-step-forward"></i> Next Step</button>
                         <button type="button" class="embed-btn" onclick="prevEmbeddingStep()"><i class="fas fa-step-backward"></i> Prev Step</button>
                         <button type="button" class="embed-btn" onclick="resetEmbedding()"><i class="fas fa-redo"></i> Reset</button>
-                        <button type="button" class="embed-btn" style="background: #1e3a8a; color: #ffffff;" onclick="solveEmbeddingInstantly()"><i class="fas fa-bolt"></i> Solve &amp; Audit</button>
+                        <button type="button" class="embed-btn" style="background: #1e3a8a; color: #ffffff;" onclick="solveEmbeddingInstantly()"><i class="fas fa-check-circle"></i> Verify Embedding</button>
                     </div>
 
                     <div id="embedAuditBadge" class="embed-audit-badge running">
-                        <i class="fas fa-spinner fa-spin"></i> ALGORITHM 1 IN PROGRESS...
+                        <i class="fas fa-spinner fa-spin"></i> COMPUTING EMBEDDING...
                     </div>
                 </div>
 

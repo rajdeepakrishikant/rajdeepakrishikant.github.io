@@ -22,10 +22,10 @@
   - Condition speech synthesis models (e.g., F5-TTS / zero-shot flow matching) directly on these reference samples and adhere to the acoustic profile (baseline median pitch 127.8 Hz, mean 135.0 Hz, emphasis ratio 2.43x).
 
 ## Teaching & Course Development Protocol
-- **General Course Plan & e-Content Framework**: `D:\My_Homepage\My_Resources\Teaching\General_Course_Plan_Framework.md`
+- **General Course Plan & e-Content Framework**: `D:\My_Homepage\My_Resources\Teaching\00_General_Framework\General_Course_Plan_Framework.md`
   - MUST always be retrieved and adhered to when planning, scripting, or generating any lecture material (4-Quadrant e-Content, Manim vector animations, light golden/navy palette, no face-cam, personal academic header).
-- **Particular Course Plans Repository**: `D:\My_Homepage\My_Resources\Teaching\Courses\`
-  - For whichever course is being developed (e.g., `01_Linear_Algebra\Course_Plan_Linear_Algebra.md`, `02_Calculus\Course_Plan_Calculus.md`), ALWAYS retrieve and follow that course's particular course plan before generating any module or lecture content.
+- **Particular Course Plans Repository**: `D:\My_Homepage\My_Resources\Teaching\01_Course_Plans\`
+  - For whichever course is being developed (e.g., `Linear_Algebra\Course_Plan_Linear_Algebra.md`, `Calculus\Course_Plan_Calculus.md`), ALWAYS retrieve and follow that course's particular course plan before generating any module or lecture content.
 - **Content-First Principle**: Focus strictly on generating high-quality lecture content (scripts, animations, authentic voice synthesis, LaTeX notes, exercises). Do NOT create or modify webpage files until explicitly instructed by the user.
 
 

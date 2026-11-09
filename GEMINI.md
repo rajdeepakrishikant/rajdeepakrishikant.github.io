@@ -11,15 +11,18 @@
 - Quantum Computing / Algorithms and Structural Graph Theory (Havel's Conjecture / 2-Caterpillar Embeddings) must be kept strictly separated into distinct divisions.
 
 ## Biometric Voice Profile & Audio Synthesis Protocol
-- **Authentic Voice Master**: `D:\My_Homepage\My_Resources\My Voice\Extracted_Voice.wav` (122.12s continuous clean master speech, 24 kHz Mono).
+- **Authentic Voice Master**: `D:\My_Homepage\My_Resources\My Voice\Extracted_Voice.wav` (73.00s continuous pristine master speech, 24 kHz Mono, broadcast-mastered to **-14.0 LUFS** / **-1.0 dBFS True Peak**).
 - **Curated Reference Speech Library**: `D:\My_Homepage\My_Resources\AI_Biometric_Profile\Voice_Profile\reference_speech_samples\`
   - Paired transcripts & contexts: `reference_speech_samples\reference_transcripts.json`
-  - Specialized topic clips available for linear algebra, formal matrix definition, pivot selection, row replacement, and contiguous memory computation.
+  - Specialized pristine topic clips: connected graphs, semigroup closure, group multiplication, associative property, identity elements, inverse matrices, vertex degrees, path conditions, and elementary row operations.
+  - Usage Guide: `D:\My_Homepage\My_Resources\My Voice\VOICE_USAGE_INSTRUCTIONS.md`
 - **Acoustic Fingerprint**: `D:\My_Homepage\My_Resources\AI_Biometric_Profile\Voice_Profile\voice_acoustic_fingerprint.json`
 - **Voice Usage Policy**:
-  - Whenever generating audio or video lectures voiced by Dr. Rajdeepak, ALWAYS use the authentic reference audio from the profile above.
+  - **CRITICAL**: NEVER directly cut or splice raw unscripted speech recordings as audio tracks in lecture videos (prevents hesitations, breathing stumbles, and natural pauses).
+  - Whenever generating audio or video lectures voiced by Dr. Rajdeepak, ALWAYS condition speech synthesis models (e.g., F5-TTS / zero-shot flow matching) on the pristine reference samples above.
   - Never generate generic robotic voices or uncalibrated synthetic tones.
-  - Condition speech synthesis models (e.g., F5-TTS / zero-shot flow matching) directly on these reference samples and adhere to the acoustic profile (baseline median pitch 127.8 Hz, mean 135.0 Hz, emphasis ratio 2.43x).
+  - Adhere to the biometric acoustic profile (baseline median pitch 136.2 Hz, mean 140.5 Hz, vocal tract length 17.5 cm, emphasis ratio 2.24x).
+  - All generated lecture audio MUST be mastered to **-14.0 LUFS** with a **-1.0 dBFS True Peak ceiling** (YouTube/streaming standard) so students can hear clearly on laptop/phone speakers without headphones.
 
 ## Teaching & Course Development Protocol
 - **General Course Plan & e-Content Framework**: `D:\My_Homepage\My_Resources\Teaching\00_General_Framework\General_Course_Plan_Framework.md`

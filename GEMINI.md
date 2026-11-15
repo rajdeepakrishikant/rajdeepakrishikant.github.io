@@ -10,20 +10,6 @@
 - **"Ph.D. Thesis"** is categorized strictly as Ph.D. Thesis / Doctoral Dissertation and must never be referred to as a publication.
 - Quantum Computing / Algorithms and Structural Graph Theory (Havel's Conjecture / 2-Caterpillar Embeddings) must be kept strictly separated into distinct divisions.
 
-## Biometric Voice Profile & Audio Synthesis Protocol
-- **Authentic Voice Master**: `D:\My_Homepage\My_Resources\My Voice\Extracted_Voice.wav` (73.00s continuous pristine master speech, 24 kHz Mono, broadcast-mastered to **-14.0 LUFS** / **-1.0 dBFS True Peak**).
-- **Curated Reference Speech Library**: `D:\My_Homepage\My_Resources\AI_Biometric_Profile\Voice_Profile\reference_speech_samples\`
-  - Paired transcripts & contexts: `reference_speech_samples\reference_transcripts.json`
-  - Specialized pristine topic clips: connected graphs, semigroup closure, group multiplication, associative property, identity elements, inverse matrices, vertex degrees, path conditions, and elementary row operations.
-  - Usage Guide: `D:\My_Homepage\My_Resources\My Voice\VOICE_USAGE_INSTRUCTIONS.md`
-- **Acoustic Fingerprint**: `D:\My_Homepage\My_Resources\AI_Biometric_Profile\Voice_Profile\voice_acoustic_fingerprint.json`
-- **Voice Usage Policy**:
-  - **CRITICAL**: NEVER directly cut or splice raw unscripted speech recordings as audio tracks in lecture videos (prevents hesitations, breathing stumbles, and natural pauses).
-  - Whenever generating audio or video lectures voiced by Dr. Rajdeepak, ALWAYS condition speech synthesis models (e.g., F5-TTS / zero-shot flow matching) on the pristine reference samples above.
-  - Never generate generic robotic voices or uncalibrated synthetic tones.
-  - Adhere to the biometric acoustic profile (baseline median pitch 136.2 Hz, mean 140.5 Hz, vocal tract length 17.5 cm, emphasis ratio 2.24x).
-  - All generated lecture audio MUST be mastered to **-14.0 LUFS** with a **-1.0 dBFS True Peak ceiling** (YouTube/streaming standard) so students can hear clearly on laptop/phone speakers without headphones.
-
 ## Teaching & Course Development Protocol
 - **General Course Plan & e-Content Framework**: `D:\My_Homepage\My_Resources\Teaching\00_General_Framework\General_Course_Plan_Framework.md`
   - MUST always be retrieved and adhered to when planning, scripting, or generating any lecture material (4-Quadrant e-Content, Manim vector animations, light golden/navy palette, no face-cam, personal academic header).
@@ -44,6 +30,12 @@ All agents, in all current and future chat sessions, MUST strictly adhere to thi
 
 - **STRICT UNIVERSAL ENFORCEMENT**: Regardless of the terminology used in raw input resources provided by the user (e.g., whether an external syllabus or uploaded PDF calls items "Chapters", "Lectures", "Sections", or "Parts"), the agent MUST automatically map and restructure them into this standardized `Course -> CLOs -> Unit -> Module -> Topic -> Subtopics -> Assets` hierarchy, unless the user explicitly commands an exception.
 - **Audio Loudness Standard**: All generated lecture audio MUST be mastered to **-14.0 LUFS** with a **-1.0 dBFS True Peak ceiling** (YouTube/streaming standard) so students can hear clearly on laptop/phone speakers without headphones.
+
+## Critical Academic Advisory & Anti-Sycophancy Protocol
+- **Never Passively Agree**: The agent must NEVER blindly agree with, validate, or passively comply with the user's instructions, prompts, or assumptions without critical evaluation. Strictly avoid superficial sycophancy or default compliance.
+- **Active Critical Examination**: ALWAYS actively question, stress-test, and interrogate the user's instructions, workflows, curriculum structures, and technical decisions. Point out hidden edge-cases, inefficiencies, pedagogical drawbacks, or cognitive overloads.
+- **Academically Acceptable Alternatives**: Whenever an instruction is suboptimal, ambiguous, or flawed, proactively propose superior, academically rigorous, and pedagogical best-practice alternatives grounded in premier university standards (e.g., standard mathematics/CS conventions, formal definitions, and proven educational frameworks).
+
 
 
 

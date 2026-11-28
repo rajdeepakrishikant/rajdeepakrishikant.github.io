@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GF(2^8) & LFSR Workbench | CRYPTO U2_M20</title>
+    <style>
+        :root { --navy:#0F172A; --gold:#D97706; --bg:#F8FAFC; --card:#FFFFFF; --border:#E2E8F0; --green:#15803D; --green-bg:#DCFCE7; }
+        * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+        body { background:var(--bg); color:#1E293B; padding:24px; }
+        .container { max-width:1100px; margin:0 auto; }
+        header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        header p { color:#475569; font-size:0.9rem; margin-top:4px; }
+        .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(350px,1fr)); gap:20px; }
+        .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:20px; }
+        .card h2 { font-size:1.08rem; color:var(--navy); margin-bottom:10px; border-bottom:2px solid #FEF3C7; padding-bottom:6px; }
+        .row { display:flex; gap:10px; margin-bottom:10px; }
+        .row > div { flex:1; }
+        label { display:block; font-size:0.8rem; font-weight:600; color:#64748B; margin-bottom:4px; }
+        input { width:100%; padding:8px; border:1px solid var(--border); border-radius:6px; font-family:ui-monospace,monospace; }
+        button { background:var(--navy); color:#fff; border:none; padding:9px 14px; border-radius:6px; font-weight:600; cursor:pointer; }
+        button:hover { background:var(--gold); }
+        .out { margin-top:12px; padding:10px; border-radius:6px; background:var(--green-bg); color:var(--green); font-family:ui-monospace,monospace; font-size:0.84rem; white-space:pre-wrap; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>CRYPTO U2_M20: GF(2&#8312;) AES Arithmetic &amp; LFSR Sequence Lab</h1>
+        <p>Dr. Rishikant Rajdeepak | Cryptography (MQC1002) | rajdeepakrishikant.github.io</p>
+    </header>
+    <div class="grid">
+        <div class="card">
+            <h2>1. GF(2&#8312;) Calculator (mod x&#8312;+x&#8308;+x&#179;+x+1)</h2>
+            <div class="row">
+                <div><label>Byte A (hex)</label><input id="gf-a" type="text" value="57"></div>
+                <div><label>Byte B (hex)</label><input id="gf-b" type="text" value="83"></div>
+            </div>
+            <button onclick="runGF()">Compute XOR, Product, xtime &amp; Inverse</button>
+            <div id="gf-out" class="out"></div>
+        </div>
+        <div class="card">
+            <h2>2. Binary LFSR Period &amp; Keystream Explorer</h2>
+            <div class="row">
+                <div><label>Seed (MSB..LSB)</label><input id="lf-seed" type="text" value="1000"></div>
+                <div><label>Taps c₀..cₘ₋₁ (e.g. 1100)</label><input id="lf-taps" type="text" value="1100"></div>
+            </div>
+            <button onclick="runLFSR()">Generate Keystream</button>
+            <div id="lf-out" class="out"></div>
+        </div>
+    </div>
+</div>
+<script>
+const xtime = b => ((b << 1) & 0xFF) ^ ((b & 0x80) ? 0x1B : 0);
+function gfMul(a, b) {
+    let p = 0;
+    for (let i = 0; i < 8; i++) {
+        if (b & 1) p ^= a;
+        a = xtime(a);
+        b >>= 1;
+    }
+    return p;
+}
+function gfInv(a) {
+    if (a === 0) return 0;
+    let r = 1, base = a, exp = 254;
+    while (exp > 0) { if (exp & 1) r = gfMul(r, base); base = gfMul(base, base); exp >>= 1; }
+    return r;
+}
+const hex = x => '0x' + x.toString(16).toUpperCase().padStart(2, '0');
+function runGF() {
+    const a = parseInt(document.getElementById('gf-a').value, 16) & 0xFF;
+    const b = parseInt(document.getElementById('gf-b').value, 16) & 0xFF;
+    const xor = a ^ b, mul = gfMul(a, b), xt = xtime(a), invA = gfInv(a);
+    document.getElementById('gf-out').textContent =
+        `A ⊕ B      = ${hex(xor)}\nA • B      = ${hex(mul)}\nxtime(A)   = ${hex(xt)}\nA⁻¹ = A²⁵⁴ = ${hex(invA)}  (check A•A⁻¹ = ${hex(gfMul(a, invA))})`;
+}
+function runLFSR() {
+    const sStr = document.getElementById('lf-seed').value.replace(/[^01]/g, '');
+    const tStr = document.getElementById('lf-taps').value.replace(/[^01]/g, '');
+    const m = Math.min(sStr.length, tStr.length);
+    let state = [...sStr.slice(0, m)].map(Number);
+    const taps = [...tStr.slice(0, m)].map(Number);
+    const init = state.join('');
+    const bits = [];
+    const maxSteps = (1 << m) + 2;
+    for (let step = 0; step < maxSteps; step++) {
+        bits.push(state[0]);
+        let fb = 0;
+        for (let j = 0; j < m; j++) fb ^= (taps[j] & state[j]);
+        state = [...state.slice(1), fb];
+        if (state.join('') === init) break;
+    }
+    document.getElementById('lf-out').textContent =
+        `Degree m = ${m}, Max period = ${(1<<m)-1}\nObserved period = ${bits.length}\nKeystream: ${bits.join('')}`;
+}
+runGF(); runLFSR();
+</script>
+</body>
+</html>

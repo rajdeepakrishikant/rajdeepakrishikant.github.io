@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U2 M30: Gradients &amp; Directional Derivatives Workbench | Dr. Rishikant Rajdeepak</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+    <script src="../js/math-eval.js"></script>
+    <style>
+        :root { --navy:#0D233A; --navy2:#1E3A5F; --bg:#F8FAFC; --card:#FFF; --bd:#E2E8F0; --txt:#1E293B; --acc:#C2410C; }
+        * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+        body { background:var(--bg); color:var(--txt); padding:20px; line-height:1.5; }
+        .container { max-width:1240px; margin:0 auto; }
+        header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .inst { font-size:0.76rem; letter-spacing:1.2px; text-transform:uppercase; color:#B45309; font-weight:700; }
+        .ct { font-size:1.4rem; font-weight:800; }
+        .sub { font-size:0.98rem; color:#B45309; font-weight:700; }
+        .auth { font-size:0.84rem; color:#475569; margin-top:3px; }
+        .back { background:#FFFFFF; color:#0F172A; text-decoration:none; padding:7px 13px; border-radius:6px; font-size:0.83rem; font-weight:700; border:1px solid #CBD5E1; }
+        .card { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:18px; margin-bottom:18px; }
+        .ctitle { font-size:1.05rem; font-weight:700; color:var(--navy); border-bottom:2px solid var(--bg); padding-bottom:8px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+        .grid2 { display:grid; grid-template-columns:1.15fr 0.85fr; gap:20px; }
+        @media(max-width:900px){ .grid2 { grid-template-columns:1fr; } }
+        canvas { width:100%; height:380px; background:#fff; border:1px solid var(--bd); border-radius:8px; display:block; cursor:crosshair; }
+        .panel { background:#F8FAFC; border:1px solid var(--bd); border-radius:8px; padding:14px; font-family:monospace; font-size:0.84rem; }
+        .panel input[type="number"] { width:54px; padding:4px; border:1px solid #cbd5e1; border-radius:4px; text-align:center; font-weight:700; }
+        .expr-in { width:100%; padding:6px 10px; border:1.5px solid #94a3b8; border-radius:6px; font-family:monospace; font-size:0.9rem; font-weight:700; margin:4px 0 10px 0; }
+        .step { background:#fff; border:1px solid var(--bd); border-left:3px solid var(--acc); padding:10px 12px; border-radius:6px; margin-top:10px; line-height:1.6; }
+        .btn { background:var(--navy); color:#fff; border:none; padding:6px 12px; border-radius:6px; font-weight:600; cursor:pointer; font-size:0.82rem; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div>
+            <div class="inst">D Y Patil International University, Akurdi, Pune</div>
+            <div class="ct">Applied Computational Mathematics &bull; Unit 2: Differential Calculus</div>
+            <div class="sub">M30: Directional Derivatives, Gradient Vector &amp; Descent on Any \(f(x,y)\)</div>
+            <div class="auth">Dr. Rishikant Rajdeepak &bull; School of Computer Science Engineering &amp; Applications</div>
+        </div>
+        <a href="../../acm-differential-calculus.html#module-u2m30" class="back">&larr; Back to Unit 2</a>
+    </header>
+    <div class="card">
+        <div class="ctitle">
+            <span>Custom Loss Surface \(f(x,y)\) — Click Canvas to Drop Gradient Descent Particle</span>
+            <button class="btn" onclick="runDescent()">Run Gradient Descent</button>
+        </div>
+        <div class="grid2">
+            <canvas id="gCanvas" onclick="pickPoint(event)"></canvas>
+            <div class="panel">
+                <div><strong>Function f(x, y):</strong></div>
+                <input type="text" id="expr" class="expr-in" value="0.5*x^2 + 1.2*y^2 - 0.3*cos(2*x)" oninput="runDescent()">
+                <div style="margin-bottom:8px;">Point \((x_0, y_0)\): (<input type="number" id="x0" value="2.0" step="0.2" oninput="solve()">, <input type="number" id="y0" value="1.5" step="0.2" oninput="solve()">)</div>
+                <div style="margin-bottom:8px;">Direction \(\theta\): <strong id="thv">30°</strong> <input type="range" id="th" min="0" max="6.28" step="0.05" value="0.52" style="width:140px;" oninput="solve()"></div>
+                <div style="margin-bottom:8px;">Step \(\eta\): <input type="number" id="lr" value="0.12" step="0.02" min="0.01" max="0.5" oninput="runDescent()"></div>
+                <div id="out" class="step"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+let path = [];
+function pickPoint(e) {
+    const c = document.getElementById('gCanvas'), r = c.getBoundingClientRect();
+    document.getElementById('x0').value = (((e.clientX - r.left) - r.width/2)/44).toFixed(2);
+    document.getElementById('y0').value = (-((e.clientY - r.top) - r.height/2)/44).toFixed(2);
+    runDescent();
+}
+function runDescent() {
+    const fn = MathEval.compile(document.getElementById('expr').value, ['x','y']);
+    if(!fn) { solve(); return; }
+    let x=+document.getElementById('x0').value, y=+document.getElementById('y0').value;
+    const lr=+document.getElementById('lr').value;
+    path = [[x,y]];
+    for(let i=0; i<45; i++) {
+        const gx=MathEval.partialX(fn,x,y), gy=MathEval.partialY(fn,x,y);
+        x -= lr*gx; y -= lr*gy;
+        path.push([x,y]);
+        if(Math.hypot(gx,gy)<0.02 || Math.hypot(x,y)>10) break;
+    }
+    solve();
+}
+function solve() {
+    const fn = MathEval.compile(document.getElementById('expr').value, ['x','y']);
+    const out = document.getElementById('out');
+    if(!fn) { out.innerHTML = `<span style="color:#B91C1C;font-weight:700;">Invalid f(x,y) syntax.</span>`; return; }
+    const x0=+document.getElementById('x0').value, y0=+document.getElementById('y0').value;
+    const th=+document.getElementById('th').value;
+    document.getElementById('thv').textContent = (th*180/Math.PI).toFixed(0)+'°';
+    const gx=MathEval.partialX(fn,x0,y0), gy=MathEval.partialY(fn,x0,y0), gnorm=Math.hypot(gx,gy);
+    const ux=Math.cos(th), uy=Math.sin(th), du = gx*ux + gy*uy;
+    out.innerHTML = `
+        <div><strong>f(x₀, y₀):</strong> ${fn(x0,y0).toFixed(3)}</div>
+        <div><strong>Gradient ∇f:</strong> ⟨${gx.toFixed(3)}, ${gy.toFixed(3)}⟩ (||∇f||=${gnorm.toFixed(3)})</div>
+        <div><strong>Unit u:</strong> ⟨${ux.toFixed(2)}, ${uy.toFixed(2)}⟩</div>
+        <div style="color:#064E3B; font-weight:700; margin-top:4px;">D_u f = ∇f · u = ${du.toFixed(3)}</div>
+    `;
+
+    const c = document.getElementById('gCanvas'), ctx = c.getContext('2d');
+    const w = c.parentElement.clientWidth, h = 380, dpr = window.devicePixelRatio||1;
+    c.width=w*dpr; c.height=h*dpr; ctx.scale(dpr,dpr); ctx.clearRect(0,0,w,h);
+    const step=5, ox=w/2, oy=h/2, sc=44;
+    for(let px=0; px<w; px+=step) for(let py=0; py<h; py+=step) {
+        const val = fn((px-ox)/sc, -(py-oy)/sc);
+        const n = Math.max(0, Math.min(1, (val+1)/10));
+        ctx.fillStyle = Math.abs(val - Math.round(val)) < 0.08 ? 'rgba(6,78,59,0.45)' : `rgb(${Math.round(248-40*n)},${Math.round(252-30*n)},${Math.round(248-20*n)})`;
+        ctx.fillRect(px,py,step,step);
+    }
+    ctx.strokeStyle='#cbd5e1'; ctx.beginPath(); ctx.moveTo(0,oy); ctx.lineTo(w,oy); ctx.moveTo(ox,0); ctx.lineTo(ox,h); ctx.stroke();
+    if(path.length>1) {
+        ctx.strokeStyle='#C2410C'; ctx.lineWidth=2.2; ctx.beginPath();
+        path.forEach(([px,py], idx) => idx===0 ? ctx.moveTo(ox+px*sc, oy-py*sc) : ctx.lineTo(ox+px*sc, oy-py*sc));
+        ctx.stroke();
+    }
+    const sx=ox+x0*sc, sy=oy-y0*sc;
+    arrow(ctx, sx, sy, sx+gx*18, sy-gy*18, '#C2410C', '∇f');
+    arrow(ctx, sx, sy, sx+ux*42, sy-uy*42, '#2563EB', 'u');
+    ctx.fillStyle='#0F172A'; ctx.beginPath(); ctx.arc(sx,sy,4.5,0,Math.PI*2); ctx.fill();
+}
+function arrow(ctx,x1,y1,x2,y2,col,lbl){
+    ctx.strokeStyle=col; ctx.fillStyle=col; ctx.lineWidth=2.5;
+    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+    const a=Math.atan2(y2-y1,x2-x1);
+    ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(x2-7*Math.cos(a-0.45),y2-7*Math.sin(a-0.45)); ctx.lineTo(x2-7*Math.cos(a+0.45),y2-7*Math.sin(a+0.45)); ctx.fill();
+    ctx.font='bold 11px monospace'; ctx.fillText(lbl,x2+5,y2-4);
+}
+runDescent();
+</script>
+</body>
+</html>

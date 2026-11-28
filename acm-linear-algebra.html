@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Linear Algebra | Applied Computational Mathematics | Dr. Rishikant Rajdeepak</title>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KFVC3ZDESG"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-KFVC3ZDESG');
+    </script>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+
+    <!-- KaTeX for Mathematical Typesetting -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+            onload="renderMathInElement(document.body);"></script>
+
+    <style>
+        .acm-hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #064e3b;
+            background: #dcfce7;
+            padding: 0.35rem 0.75rem;
+            border-radius: 9999px;
+            margin-bottom: 1rem;
+            border: 1px solid #bbf7d0;
+        }
+
+        .acm-breadcrumb {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-bottom: 1.5rem;
+        }
+        .acm-breadcrumb a {
+            color: #064e3b;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .acm-breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .clo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.25rem;
+            margin: 1.5rem 0 2.5rem 0;
+        }
+        .clo-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid #064e3b;
+            border-radius: 8px;
+            padding: 1.4rem;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        }
+        .clo-card h4 {
+            font-size: 1.05rem;
+            color: #0f172a;
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .clo-tag {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #064e3b;
+            background: #ecfdf5;
+            padding: 0.15rem 0.45rem;
+            border-radius: 4px;
+        }
+
+                /* Modular Rectangular Card Architecture */
+        .module-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .module-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+            overflow: hidden;
+            transition: box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .module-card:hover {
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+            border-color: #cbd5e1;
+        }
+
+        /* Top Header Row */
+        .module-card-header {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            padding: 0.95rem 1.4rem;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .module-header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+        .module-num-badge {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #064e3b;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            padding: 0.22rem 0.55rem;
+            border-radius: 5px;
+        }
+        .module-topic-title {
+            font-size: 1.22rem;
+            color: #0f172a;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        /* Minimal View Buttons: Sim and PDF */
+        .module-header-right {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+        .module-view-btn {
+            background: #ffffff;
+            color: #334155;
+            border: 1.5px solid #cbd5e1;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.28rem 0.8rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .module-view-btn:hover {
+            border-color: #064e3b;
+            color: #064e3b;
+        }
+        .module-view-btn.active {
+            background: #fef3c7; color: #92400e; border-color: #d97706;
+        }
+
+        /* Split Body */
+        .module-card-body {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 1.6rem;
+            padding: 1.4rem;
+            align-items: start;
+        }
+        @media (max-width: 900px) {
+            .module-card-body {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Left Column: Conceptual Core */
+        .module-left-col {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .module-points-title {
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .module-points-list {
+            margin: 0;
+            padding-left: 1.25rem;
+            color: #334155;
+            font-size: 0.92rem;
+            line-height: 1.65;
+        }
+        .module-points-list li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* In-Card PDF Container */
+        .module-pdf-container {
+            padding: 1.2rem 1.4rem 1.4rem 1.4rem;
+            background: #ffffff;
+            border-top: 1px solid #e2e8f0;
+        }
+        .module-pdf-toolbar {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .pdf-back-btn {
+            background: #f1f5f9;
+            color: #1e293b;
+            border: 1px solid #cbd5e1;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.35rem 0.75rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .pdf-back-btn:hover {
+            background: #e2e8f0;
+            color: #0f172a;
+        }
+        .pdf-download-link {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #064e3b;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            padding: 0.35rem 0.75rem;
+            border-radius: 4px;
+            transition: all 0.15s ease;
+        }
+        .pdf-download-link:hover {
+            background: #d1fae5;
+        }
+        .module-pdf-frame {
+            width: 100%;
+            height: 560px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: #f8fafc;
+        }
+
+        /* Right Column: Compact Simulator Pane */
+        .compact-sim-pane {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1.1rem;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.02);
+            font-size: 0.86rem;
+        }
+        .sim-header-row {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-bottom: 0.8rem;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+        }
+        .sim-title {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .sim-tab-group {
+            display: flex;
+            gap: 0.3rem;
+            flex-wrap: wrap;
+        }
+        .sim-tab-btn {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: #334155;
+            padding: 0.2rem 0.55rem;
+            border-radius: 4px;
+            font-size: 0.74rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .sim-tab-btn:hover {
+            border-color: #064e3b;
+            color: #064e3b;
+        }
+        .sim-tab-btn.active {
+            background: #064e3b;
+            color: #ffffff;
+            border-color: #064e3b;
+        }
+        .sim-expand-link {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #0369a1;
+            text-decoration: none;
+            padding: 0.2rem 0.45rem;
+            border-radius: 4px;
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            transition: all 0.15s ease;
+        }
+        .sim-expand-link:hover {
+            background: #e0f2fe;
+            color: #0284c7;
+        }
+
+        /* Visual Matrix & Step Box Styles */
+        .v-matrix {
+            display: inline-flex;
+            position: relative;
+            padding: 2px 6px;
+            margin: 0 4px;
+            border-left: 2px solid #0f172a;
+            border-right: 2px solid #0f172a;
+            border-radius: 4px;
+            font-family: var(--font-mono);
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: #0f172a;
+            vertical-align: middle;
+            background: #ffffff;
+        }
+        .v-matrix table {
+            border-collapse: collapse;
+            margin: 0;
+        }
+        .v-matrix td {
+            padding: 2px 6px;
+            text-align: center;
+        }
+        .v-step-box {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+            padding: 0.55rem 0.75rem;
+            margin-top: 0.4rem;
+        }
+        .sim-pill-btn {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: #475569;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .sim-pill-btn:hover {
+            border-color: #064e3b;
+            color: #064e3b;
+        }
+        .sim-pill-btn.active {
+            background: #064e3b;
+            color: #ffffff;
+            border-color: #064e3b;
+        }
+        .sim-controls-row {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 0.6rem;
+        }
+        .sim-slider-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.78rem;
+            color: #334155;
+            font-family: var(--font-mono);
+        }
+        .sim-slider-label input[type="range"] {
+            width: 75px;
+        }
+        /* Mathematical Invariant Box (Balances Left Column) */
+        .module-invariant-box {
+            margin-top: 0.85rem;
+            padding: 0.65rem 0.85rem;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 3px solid #064e3b;
+            border-radius: 5px;
+        }
+        .invariant-title {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #064e3b;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 0.35rem;
+        }
+        .invariant-content {
+            font-size: 0.84rem;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+        .matrix-input-cell {
+            width: 36px;
+            height: 26px;
+            text-align: center;
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            font-weight: 700;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            background: #ffffff;
+            color: #0f172a;
+            padding: 0;
+        }
+        .matrix-input-cell:focus {
+            outline: none;
+            border-color: #064e3b;
+            box-shadow: 0 0 0 2px rgba(6, 78, 59, 0.15);
+        }
+
+
+        .roadmap-card {
+            background: #ffffff;
+            border: 1px dashed #cbd5e1;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .roadmap-badge {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #b45309;
+            background: #fef3c7;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        
+    </style>
+
+</head>
+
+<body class="theme-teaching">
+
+<!-- Header -->
+<header class="site-header">
+    <div class="container header-inner">
+        <div class="site-brand">
+            <a href="index.html" class="site-title">Dr. Rishikant Rajdeepak</a>
+            <span class="site-tagline">D Y Patil International University, Akurdi, Pune</span>
+        </div>
+        <nav class="main-nav site-nav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="research.html">Research</a></li>
+                <li><a href="teaching.html" class="active">Teaching</a></li>
+                <li><a href="activities.html">Activities</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="container" style="padding: 2.5rem 0 5rem 0;">
+
+    <!-- Breadcrumb Navigation -->
+    <div class="acm-breadcrumb">
+        <a href="index.html">Home</a> &gt; <a href="teaching.html">Teaching</a> &gt; <span>Applied Computational Mathematics</span> &gt; <strong>Linear Algebra</strong>
+    </div>
+
+    <!-- Course Hero Banner -->
+    <div style="margin-bottom: 3rem;">
+        <div class="acm-hero-badge">
+            <span>Applied Computational Mathematics</span> &bull; <span>Linear Algebra</span>
+        </div>
+        <h1 style="font-size: 2.35rem; color: #0f172a; margin-bottom: 0.6rem; letter-spacing: -0.02em;">
+            Linear Algebra
+        </h1>
+        <div style="font-size: 1.15rem; color: #064e3b; font-weight: 600; margin-bottom: 1rem;">
+            Applied Computational Mathematics
+        </div>
+        <p style="font-size: 1.05rem; color: #475569; max-width: 880px; line-height: 1.65;">
+            Formalizing linear algebra for computational science and intelligent systems: transitioning from mathematical vector spaces to row-echelon solvability, the four fundamental subspaces, orthogonal projections, and spectral theory.
+        </p>
+
+        <!-- Instructor & Institution Meta -->
+        <div style="margin-top: 1.25rem; font-size: 0.92rem; color: #64748b; border-left: 3px solid #064e3b; padding-left: 0.8rem;">
+            <strong>Instructor:</strong> Dr. Rishikant Rajdeepak<br>
+            <strong>University:</strong> D Y Patil International University, Akurdi, Pune
+        </div>
+    </div>
+
+    <!-- Course Learning Outcomes (CLOs) -->
+    <section style="margin-bottom: 3.5rem;">
+        <h2 style="font-size: 1.65rem; color: #0f172a; margin-bottom: 0.8rem;">
+            Learning Outcomes
+        </h2>
+
+        <div class="clo-grid">
+            <div class="clo-card">
+                <h4><span class="clo-tag">CLO 1</span> Matrix Foundations &amp; Solvability</h4>
+                <p style="font-size: 0.92rem; color: #475569; line-height: 1.55; margin: 0;">
+                    Formulate linear systems \(A\mathbf{x} = \mathbf{b}\), execute Gauss-Jordan elimination to compute Row Echelon Form (REF) and Reduced Row Echelon Form (RREF), evaluate matrix rank, compute matrix inverses, and diagnose system solvability.
+                </p>
+            </div>
+            <div class="clo-card">
+                <h4><span class="clo-tag">CLO 2</span> Vector Spaces &amp; Spectral Analysis</h4>
+                <p style="font-size: 0.92rem; color: #475569; line-height: 1.55; margin: 0;">
+                    Analyze vector spaces and subspaces, verify linear independence and spanning sets, extract bases and dimensions for the four fundamental subspaces, construct linear transformations, and diagonalize matrices via eigenvalues and eigenvectors.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Complete 13-Module Curriculum -->
+    <section>
+        <h2 style="font-size: 1.85rem; color: #0f172a; margin-bottom: 0.8rem;">Modules</h2>
+        <div class="module-stack">
+
+            <!-- M10 -->
+            <div class="module-card" id="module-m10">
+                <div class="module-card-header">
+                    <div class="module-header-left">
+                        <span class="module-num-badge">M10</span>
+                        <h3 class="module-topic-title">Matrix Algebra</h3>
+                    </div>
+                    <div class="module-header-right">
+                        <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('m10', 'sim')">Lab</button>
+                        <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('m10', 'pdf')">PDF</button>
+                    </div>
+                </div>
+                <div class="module-card-body">
+                    <div class="module-left-col">
+                        <div class="module-points-title">Key Concepts</div>
+                        <ul class="module-points-list">
+                            <li>Operations: \((A+B)_{ij} = A_{ij} + B_{ij}\), \((\lambda A)_{ij} = \lambda A_{ij}\), \((AB)_{ij} = \sum_{k=1}^p A_{ik}B_{kj}\), transpose \(A^T\), powers \(A^k\)</li>
+                            <li>Matrix classes: diagonal, identity, triangular, symmetric, skew-symmetric, orthogonal, invertible</li>
+                            <li>Non-commutativity (\(AB \neq BA\)) and transpose reversal \((AB)^T = B^T A^T\)</li>
+                        </ul>
+                    </div>
+                    <div class="module-right-col">
+                        <div class="compact-sim-pane" id="sim-m10">
+                            <div class="sim-header-row">
+                                <div class="sim-title">&#9881; Matrix Algebra Operations</div>
+                                <div style="display:flex; align-items:center; gap:0.4rem;">
+                                    <div class="sim-tab-group">
+                                        <button type="button" class="sim-tab-btn active" onclick="setM10Mode('add', this)">A + B</button>
+                                        <button type="button" class="sim-tab-btn" onclick="setM10Mode('scalar', this)">&lambda;A</button>
+                                        <button type="button" class="sim-tab-btn" onclick="setM10Mode('dot', this)">AB</button>
+                                        <button type="button" class="sim-tab-btn" onclick="setM10Mode('transpose', this)">A&#7488;</button>
+                                    </div>
+                                    <a href="assets/tools/acm-u1-m10-matrix-multiplier.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
+                                </div>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap; margin-bottom:0.5rem; background:#ffffff; border:1px solid #e2e8f0; padding:0.35rem 0.55rem; border-radius:5px;">
+                                <span style="font-size:0.76rem; font-family:var(--font-mono); font-weight:700; color:#475569;">&lambda;:</span>
+                                <input type="number" class="matrix-input-cell" id="m10-lam" value="2" step="0.5" style="width:38px;" oninput="updateM10Lambda(this.value)">
+                                <span style="font-size:0.76rem; font-family:var(--font-mono); font-weight:700; color:#475569;">A:</span>
+                                <div style="display:inline-grid; grid-template-columns:1fr 1fr; gap:2px;">
+                                    <input type="number" class="matrix-input-cell" id="m10-a00" value="1" oninput="updateM10Entry('A',0,0,this.value)">
+                                    <input type="number" class="matrix-input-cell" id="m10-a01" value="2" oninput="updateM10Entry('A',0,1,this.value)">
+                                    <input type="number" class="matrix-input-cell" id="m10-a10" value="3" oninput="updateM10Entry('A',1,0,this.value)">
+                                    <input type="number" class="matrix-input-cell" id="m10-a11" value="4" oninput="updateM10Entry('A',1,1,this.value)">
+                                </div>
+                                <span style="font-size:0.76rem; font-family:var(--font-mono); font-weight:700; color:#475569;">B:</span>
+                                <div style="display:inline-grid; grid-template-columns:1fr 1fr; gap:2px;">
+                                    <input type="number" class="matrix-input-cell" id="m10-b00" value="5" oninput="updateM10Entry('B',0,0,this.value)">
+                                    <input type="number" class="matrix-input-cell" id="m10-b01" value="6" oninput="updateM10Entry('B',0,1,this.value)">
+                                    <input type="number" class="matrix-input-cell" id="m10-b10" value="7" oninput="updateM10Entry('B',1,0,this.value)">
+                                    <input type="number" class="matrix-input-cell" id="m10-b11" value="8" oninput="updateM10Entry('B',1,1,this.value)">
+                                </div>
+                                <button type="button" class="sim-pill-btn" onclick="resetM10()" title="Reset to standard matrix entries" style="margin-left:auto;">Reset</button>
+                            </div>
+                            <div id="m10-display"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-pdf-container" style="display: none;">
+                    <div class="module-pdf-toolbar">
+                        <button type="button" class="pdf-back-btn" onclick="toggleModuleView('m10', 'sim')">&larr; Back to Lab</button>
+                        <a href="assets/docs/teaching/acm/ACM_U1_M10_Matrix_Algebra.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
+                    </div>
+                    <iframe data-src="assets/docs/teaching/acm/ACM_U1_M10_Matrix_Algebra.pdf" class="module-pdf-frame"></iframe>
+                </div>
+            </div>
+
+            <!-- M20 -->
+            <div class="module-card" id="module-m20">
+                <div class="module-card-header">
+                    <div class="module-header-left">
+                        <span class="module-num-badge">M20</span>
+                        <h3 class="module-topic-title">Linear Systems &amp; Gauss-Jordan Row Reduction (REF / RREF)</h3>
+                    </div>
+                    <div class="module-header-right">
+                        <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('m20', 'sim')">Lab</button>
+                        <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('m20', 'pdf')">PDF</button>
+                    </div>
+                </div>
+                <div class="module-card-body">
+                    <div class="module-left-col">
+                        <div class="module-points-title">Key Concepts</div>
+                        <ul class="module-points-list">
+                            <li>Linear system \(A\mathbf{x} = \mathbf{b}\): row picture (hyperplanes) vs. column picture (linear combinations)</li>
+                            <li>Elementary row operations (EROs), pivot positions, REF and RREF via Gauss-Jordan elimination</li>
+                            <li>Rouch&eacute;-Capelli Theorem: consistent \(\iff \text{rank}(A) = \text{rank}([A \mid \mathbf{b}])\) (unique if \(r=n\); \(n-r\) free parameters if \(r<n\))</li>
+                        </ul>
+                    </div>
+                    <div class="module-right-col">
+                        <div class="compact-sim-pane" id="sim-m20">
+                            <div class="sim-header-row">
+                                <div class="sim-title">&#9881; Gauss-Jordan Solvability Engine</div>
+                                <div style="display:flex; align-items:center; gap:0.4rem;">
+                                    <div class="sim-tab-group">
+                                        <button type="button" class="sim-tab-btn active" onclick="loadM20Preset('unique', this)">Unique</button>
+                                        <button type="button" class="sim-tab-btn" onclick="loadM20Preset('infinite', this)">Infinite</button>
+                                        <button type="button" class="sim-tab-btn" onclick="loadM20Preset('inconsistent', this)">Inconsistent</button>
+                                    </div>
+                                    <a href="assets/tools/acm-u1-m20-row-reducer.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
+                                </div>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap; margin-bottom:0.5rem; background:#ffffff; border:1px solid #e2e8f0; padding:0.35rem 0.55rem; border-radius:5px;">
+                                <span style="font-size:0.76rem; font-family:var(--font-mono); font-weight:700; color:#475569;">[A | b]:</span>
+                                <div style="display:inline-grid; grid-template-columns:1fr 1fr 2px 1fr; gap:2px; align-items:center;">
+                                    <input type="number" class="matrix-input-cell" id="m20-a11" value="2" oninput="updateM20Cell(0,0,this.value)">
+                                    <input type="number" class="matrix-input-cell" id="m20-a12" value="1" oninput="updateM20Cell(0,1,this.value)">
+                                    <div style="background:#cbd5e1; height:20px; width:2px;"></div>
+                                    <input type="number" class="matrix-input-cell" id="m20-b1" value="5" style="background:#eff6ff;" oninput="updateM20Cell(0,2,this.value)">
+                                    <input type="number" class="matrix-input-cell" id="m20-a21" value="1" oninput="updateM20Cell(1,0,this.value)">
+                                    <input type="number" class="matrix-input-cell" id="m20-a22" value="3" oninput="updateM20Cell(1,1,this.value)">
+                                    <div style="background:#cbd5e1; height:20px; width:2px;"></div>
+                                    <input type="number" class="matrix-input-cell" id="m20-b2" value="5" style="background:#eff6ff;" oninput="updateM20Cell(1,2,this.value)">
+                                </div>
+                            </div>
+                            <div id="m20-display"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-pdf-container" style="display: none;">
+                    <div class="module-pdf-toolbar">
+                        <button type="button" class="pdf-back-btn" onclick="toggleModuleView('m20', 'sim')">&larr; Back to Lab</button>
+                        <a href="assets/docs/teaching/acm/ACM_U1_M20_Linear_Systems.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
+                    </div>
+                    <iframe data-src="assets/docs/teaching/acm/ACM_U1_M20_Linear_Systems.pdf" class="module-pdf-frame"></iframe>
+                </div>
+            </div>
+
+            <!-- M30 -->
+            <div class="module-card" id="module-m30">
+                <div class="module-card-header">
+                    <div class="module-header-left">
+                        <span class="module-num-badge">M30</span>
+                        <h3 class="module-topic-title">Matrix Inversion &amp; Determinants via EROs</h3>
+                    </div>
+                    <div class="module-header-right">
+                        <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('m30', 'sim')">Lab</button>
+                        <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('m30', 'pdf')">PDF</button>
+                    </div>
+                </div>
+                <div class="module-card-body">
+                    <div class="module-left-col">
+                        <div class="module-points-title">Key Concepts</div>
+                        <ul class="module-points-list">
+                            <li>Invertibility equivalence: \(A\) invertible \(\iff \det(A) \neq 0 \iff \text{rank}(A) = n\)</li>
+                            <li>Gauss-Jordan inversion: \([A \mid I] \xrightarrow{\text{EROs}} [I \mid A^{-1}]\)</li>
+                            <li>Determinant via echelon pivots: \(\det(A) = (-1)^s \prod_{i=1}^n u_{ii}\) (\(s\) row swaps, no row scaling)</li>
+                        </ul>
+                    </div>
+                    <div class="module-right-col">
+                        <div class="compact-sim-pane" id="sim-m30">
+                            <div class="sim-header-row">
+                                <div class="sim-title">&#9881; Gauss-Jordan [A | I] &amp; Pivot Determinant</div>
+                                <a href="assets/tools/acm-u1-m30-matrix-inverter.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
+                            </div>
+                            <div class="sim-controls-row">
+                                <label class="sim-slider-label">a: <input type="number" id="m30-a" value="2" step="0.5" style="width:45px;" oninput="solveM30()"></label>
+                                <label class="sim-slider-label">b: <input type="number" id="m30-b" value="1" step="0.5" style="width:45px;" oninput="solveM30()"></label>
+                                <label class="sim-slider-label">c: <input type="number" id="m30-c" value="1" step="0.5" style="width:45px;" oninput="solveM30()"></label>
+                                <label class="sim-slider-label">d: <input type="number" id="m30-d" value="2" step="0.5" style="width:45px;" oninput="solveM30()"></label>
+                            </div>
+                            <div id="m30-display"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-pdf-container" style="display: none;">
+                    <div class="module-pdf-toolbar">
+                        <button type="button" class="pdf-back-btn" onclick="toggleModuleView('m30', 'sim')">&larr; Back to Lab</button>
+                        <a href="assets/docs/teaching/acm/ACM_U1_M30_Matrix_Inversion_Determinants.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
+                    </div>
+                    <iframe data-src="assets/docs/teaching/acm/ACM_U1_M30_Matrix_Inversion_Determinants.pdf" class="module-pdf-frame"></iframe>
+                </div>
+            </div>
+
+            <!-- M40 -->
+            <div class="module-card" id="module-m40">
+                <div class="module-card-header">
+                    <div class="module-header-left">
+                        <span class="module-num-badge">M40</span>
+                        <h3 class="module-topic-title">Vector Spaces &amp; Subspaces</h3>
+                    </div>
+                    <div class="module-header-right">
+                        <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('m40', 'sim')">Lab</button>
+                        <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('m40', 'pdf')">PDF</button>
+                    </div>
+                </div>
+                <div class="module-card-body">
+                    <div class="module-left-col">
+                        <div class="module-points-title">Key Concepts</div>
+                        <ul class="module-points-list">
+                            <li>Vector space axioms over \(\mathbb{R}\) (closure, associativity, identity, inverses, distributivity)</li>
+                            <li>Subspace Test: \(W \subseteq V\) is a subspace \(\iff \mathbf{0} \in W\) and \(c\mathbf{u} + d\mathbf{v} \in W\) for all \(\mathbf{u},\mathbf{v}\in W\), \(c,d\in\mathbb{R}\)</li>
+                        </ul>
+                    </div>
+                    <div class="module-right-col">
+                        <div class="compact-sim-pane" id="sim-m40">
+                            <div class="sim-header-row">
+                                <div class="sim-title">&#9881; Subspace Geometry &amp; Axiom Validator</div>
+                                <div style="display:flex; align-items:center; gap:0.4rem;">
+                                    <div class="sim-tab-group">
+                                        <button type="button" class="sim-tab-btn active" onclick="setM40Preset('line0', this)">Line 0</button>
+                                        <button type="button" class="sim-tab-btn" onclick="setM40Preset('affine', this)">Affine</button>
+                                        <button type="button" class="sim-tab-btn" onclick="setM40Preset('quadrant1', this)">Quadrant 1</button>
+                                    </div>
+                                    <a href="assets/tools/acm-u1-m40-subspaces-visualizer.html" target="_blank" class="sim-expand-link" title="Open Full 2D/3D Workbench in New Tab">Full View &#8599;</a>
+                                </div>
+                            </div>
+                            <div class="sim-controls-row" style="margin-bottom:0.4rem;">
+                                <label class="sim-slider-label">m: <strong id="val-m40-m">1.0</strong> <input type="range" id="m40-m" min="-3" max="3" step="0.5" value="1.0" oninput="renderM40()"></label>
+                                <label class="sim-slider-label">c: <strong id="val-m40-c">0.0</strong> <input type="range" id="m40-c" min="-3" max="3" step="0.5" value="0.0" oninput="renderM40()"></label>
+                                <label class="sim-slider-label">k: <strong id="val-m40-k">-1.0</strong> <input type="range" id="m40-k" min="-2" max="2" step="0.5" value="-1.0" oninput="renderM40()"></label>
+                            </div>
+                            <div style="height:140px; background:#ffffff; border-radius:4px; border:1px solid #e2e8f0; margin-bottom:0.35rem; overflow:hidden;">
+                                <canvas id="m40-canvas" style="width:100%; height:100%; display:block;"></canvas>
+                            </div>
+                            <div id="m40-stat"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-pdf-container" style="display: none;">
+                    <div class="module-pdf-toolbar">
+                        <button type="button" class="pdf-back-btn" onclick="toggleModuleView('m40', 'sim')">&larr; Back to Lab</button>
+                        <a href="assets/docs/teaching/acm/ACM_U1_M40_Vector_Spaces_Subspaces.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
+                    </div>
+                    <iframe data-src="assets/docs/teaching/acm/ACM_U1_M40_Vector_Spaces_Subspaces.pdf" class="module-pdf-frame"></iframe>
+                </div>
+            </div>
+
+            <!-- M50 -->
+            <div class="module-card" id="module-m50">
+                <div class="module-card-header">
+                    <div class="module-header-left">
+                        <span class="module-num-badge">M50</span>
+                        <h3 class="module-topic-title">Linear Combinations &amp; Vector Span</h3>
+                    </div>
+                    <div class="module-header-right">
+                        <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('m50', 'sim')">Lab</button>
+                        <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('m50', 'pdf')">PDF</button>
+                    </div>
+                </div>
+                <div class="module-card-body">
+                    <div class="module-left-col">
+                        <div class="module-points-title">Key Concepts</div>
+                        <ul class="module-points-list">
+                            <li>Linear combination \(\sum_{i=1}^p c_i \mathbf{v}_i\) and \(\text{Span}\{\mathbf{v}_1,\dots,\mathbf{v}_p\}\)</li>
+                            <li>Membership test: \(\mathbf{b} \in \text{Span}\{\mathbf{v}_1,\dots,\mathbf{v}_p\} \iff [A \mid \mathbf{b}]\) is consistent</li>
+                        </ul>
+                    </div>
+                    <div class="module-right-col">
+                        <div class="compact-sim-pane" id="sim-m50">
+                            <div class="sim-header-row">
+                                <div class="sim-title">&#9881; Vector Span Visualizer</div>
+                                <div style="display:flex; gap:0.35rem; align-items:center; flex-wrap:wrap;">
+                                <div class="sim-tab-group">
+                                    <button type="button" class="sim-tab-btn active" onclick="loadM50Preset('independent', this)">Span = ℝ² (Plane)</button>
+                                    <button type="button" class="sim-tab-btn" onclick="loadM50Preset('collinear', this)">Span = 1D Line</button>
+                                    <button type="button" class="sim-tab-btn" onclick="loadM50Preset('orthogonal', this)">Orthogonal Basis</button>
+                                </div>
+                                    <a href="assets/tools/acm-u1-m50-span-workbench.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
+                            
+                                </div></div>
+                            <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:0.45rem 0.65rem; margin-bottom:0.45rem;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.35rem;">
+                                    <div style="display:flex; align-items:center; gap:0.35rem; font-family:var(--font-mono); font-size:0.8rem;">
+                                        <strong style="color:#2563eb;">v₁:</strong>
+                                        <div class="v-matrix" style="padding:1px 4px;">
+                                            <table>
+                                                <tr><td><input type="number" class="matrix-input-cell" id="m50-v1x" value="2.0" step="0.5" oninput="renderM50()"></td></tr>
+                                                <tr><td><input type="number" class="matrix-input-cell" id="m50-v1y" value="0.5" step="0.5" oninput="renderM50()"></td></tr>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    <div style="display:flex; align-items:center; gap:0.35rem; font-family:var(--font-mono); font-size:0.8rem;">
+                                        <strong style="color:#059669;">v₂:</strong>
+                                        <div class="v-matrix" style="padding:1px 4px;">
+                                            <table>
+                                                <tr><td><input type="number" class="matrix-input-cell" id="m50-v2x" value="0.5" step="0.5" oninput="renderM50()"></td></tr>
+                                                <tr><td><input type="number" class="matrix-input-cell" id="m50-v2y" value="2.0" step="0.5" oninput="renderM50()"></td></tr>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    <div style="display:flex; align-items:center; gap:0.4rem; font-family:var(--font-mono); font-size:0.78rem;">
+                                        <label>c₁: <input type="number" id="m50-c1" value="1.5" step="0.5" style="width:42px; text-align:center; font-weight:700;" oninput="syncM50Slider('c1', this.value)"></label>
+                                        <label>c₂: <input type="number" id="m50-c2" value="1.0" step="0.5" style="width:42px; text-align:center; font-weight:700;" oninput="syncM50Slider('c2', this.value)"></label>
+                                    </div>
+                                </div>
+                                <div style="display:flex; gap:0.8rem; align-items:center; font-family:var(--font-mono); font-size:0.75rem;">
+                                    <label style="flex:1; display:flex; align-items:center; gap:0.3rem;">
+                                        <span style="color:#2563eb; font-weight:700;">c₁:</span>
+                                        <input type="range" id="m50-c1-slider" min="-3" max="3" step="0.25" value="1.5" style="flex:1;" oninput="syncM50Input('c1', this.value)">
+                                    </label>
+                                    <label style="flex:1; display:flex; align-items:center; gap:0.3rem;">
+                                        <span style="color:#059669; font-weight:700;">c₂:</span>
+                                        <input type="range" id="m50-c2-slider" min="-3" max="3" step="0.25" value="1.0" style="flex:1;" oninput="syncM50Input('c2', this.value)">
+                                    </label>
+                                </div>
+                            </div>
+                            <div style="height:175px; background:#ffffff; border-radius:6px; border:1px solid #e2e8f0; margin-bottom:0.4rem; overflow:hidden;">
+                                <canvas id="m50-canvas" style="width:100%; height:100%; display:block;"></canvas>
+                            </div>
+                            <div id="m50-stat"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-pdf-container" style="display: none;">
+                    <div class="module-pdf-toolbar">
+                        <button type="button" class="pdf-back-btn" onclick="toggleModuleView('m50', 'sim')">&larr; Back to Lab</button>
+                        <a href="assets/docs/teaching/acm/ACM_U1_M50_Linear_Combinations_Span.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
+                    </div>
+                    <iframe data-src="assets/docs/teaching/acm/ACM_U1_M50_Linear_Combinations_Span.pdf" class="module-pdf-frame"></iframe>
+                </div>
+            </div>
+
+            <!-- M60 -->
+            <div class="module-card" id="module-m60">
+                <div class="module-card-header">
+                    <div class="module-header-left">
+                        <span class="module-num-badge">M60</span>
+                        <h3 class="module-topic-title">Linear Independence &amp; Dependence</h3>
+                    </div>
+                    <div class="module-header-right">
+                        <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('m60', 'sim')">Lab</button>
+                        <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('m60', 'pdf')">PDF</button>
+                    </div>
+                </div>
+                <div class="module-card-body">
+                    <div class="module-left-col">
+                        <div class="module-points-title">Key Concepts</div>
+                        <ul class="module-points-list">
+                            <li>Homogeneous system \(c_1\mathbf{v}_1 + \cdots + c_p\mathbf{v}_p = \mathbf{0}\): trivial vs. non-trivial solutions</li>
+                            <li>Linear independence: unique solution \(c_1 = \cdots = c_p = 0\)</li>
+                            <li>Dimensional Bound Theorem: \(p > n\) vectors in \(\mathbb{R}^n\) are always linearly dependent</li>
+                        </ul>
+                    </div>
+                    <div class="module-right-col">
+                        <div class="compact-sim-pane" id="sim-m60">
+                            <div class="sim-header-row">
+                                <div class="sim-title">&#9881; Linear Independence Tester</div>
+                                <div style="display:flex; gap:0.35rem; align-items:center; flex-wrap:wrap;">
+                                <div class="sim-tab-group">
+                                    <button type="button" class="sim-tab-btn active" onclick="loadM60Preset('indep', this)">Independent</button>
+                                    <button type="button" class="sim-tab-btn" onclick="loadM60Preset('dep', this)">Dependent</button>
+                                </div>
+                                    <a href="assets/tools/acm-u1-m60-independence-workbench.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
+                            
+                                </div></div>
+                            <div style="display:flex; gap:0.4rem; align-items:center; margin-bottom:0.4rem; font-family:var(--font-mono); font-size:0.75rem;">
+                                <span>v₁: [<input type="number" id="m60-v1x" value="2" step="1" style="width:34px;" oninput="solveM60()">, <input type="number" id="m60-v1y" value="1" step="1" style="width:34px;" oninput="solveM60()">]</span>
+                                <span style="margin-left:0.3rem;">v₂: [<input type="number" id="m60-v2x" value="1" step="1" style="width:34px;" oninput="solveM60()">, <input type="number" id="m60-v2y" value="3" step="1" style="width:34px;" oninput="solveM60()">]</span>
+                            </div>
+                            <div id="m60-display"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-pdf-container" style="display: none;">
+                    <div class="module-pdf-toolbar">
+                        <button type="button" class="pdf-back-btn" onclick="toggleModuleView('m60', 'sim')">&larr; Back to Lab</button>
+                        <a href="assets/docs/teaching/acm/ACM_U1_M60_Linear_Independence_Dependence.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
+                    </div>
+                    <iframe data-src="assets/docs/teaching/acm/ACM_U1_M60_Linear_Independence_Dependence.pdf" class="module-pdf-frame"></iframe>
+                </div>
+            </div>
+
+            <!-- M70 -->
+            <div class="module-card" id="module-m70">
+                <div class="module-card-header">
+                    <div class="module-header-left">
+                        <span class="module-num-badge">M70</span>
+                        <h3 class="module-topic-title">Bases &amp; Dimension</h3>
+                    </div>
+                    <div class="module-header-right">
+                        <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('m70', 'sim')">Lab</button>
+                        <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('m70', 'pdf')">PDF</button>
+                    </div>
+                </div>
+                <div class="module-card-body">
+                    <div class="module-left-col">
+                        <div class="module-points-title">Key Concepts</div>
+                        <ul class="module-points-list">
+                            <li>Basis \(\mathcal{B}\): linearly independent spanning set (minimal spanning, maximal independent)</li>
+                            <li>Dimension Theorem: every basis of finite-dimensional \(V\) has identical size \(\dim(V)\)</li>
+                        </ul>
+                    </div>
+                    <div class="module-right-col">
+                        <div class="compact-sim-pane" id="sim-m70">
+                            <div class="sim-header-row">
+                                <div class="sim-title">&#9881; Basis &amp; Dimension Criterion</div>
+                                <div style="display:flex; gap:0.35rem; align-items:center; flex-wrap:wrap;">
+                                <div class="sim-tab-group">
+                                    <button type="button" class="sim-tab-btn active" onclick="loadM70Preset('valid', this)">Valid Basis</button>
+                                    <button type="button" class="sim-tab-btn" onclick="loadM70Preset('dependent', this)">Dependent</button>
+                                </div>
+                                    <a href="assets/tools/acm-u1-m70-basis-dimension-workbench.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
+                            
+                                </div></div>
+                            <div style="display:flex; gap:0.4rem; align-items:center; margin-bottom:0.4rem; font-family:var(--font-mono); font-size:0.75rem;">
+                                <span>b₁: [<input type="number" id="m70-b1x" value="1" step="1" style="width:34px;" oninput="solveM70()">, <input type="number" id="m70-b1y" value="0" step="1" style="width:34px;" oninput="solveM70()">]</span>
+                                <span style="margin-left:0.3rem;">b₂: [<input type="number" id="m70-b2x" value="1" step="1" style="width:34px;" oninput="solveM70()">, <input type="number" id="m70-b2y" value="1" step="1" style="width:34px;" oninput="solveM70()">]</span>
+                            </div>
+                            <div id="m70-display"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-pdf-container" style="display: none;">
+                    <div class="module-pdf-toolbar">
+                        <button type="button" class="pdf-back-btn" onclick="toggleModuleView('m70', 'sim')">&larr; Back to Lab</button>
+                        <a href="assets/docs/teaching/acm/ACM_U1_M70_Bases_Dimension.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
+                    </div>
+                    <iframe data-src="assets/docs/teaching/acm/ACM_U1_M70_Bases_Dimension.pdf" class="module-pdf-frame"></iframe>
+                </div>
+            </div>
+
+            <!-- M80 -->
+            <div class="module-card" id="module-m80">
+                <div class="module-card-header">
+                    <div class="module-header-left">
+                        <span class="module-num-badge">M80</span>
+                        <h3 class="module-topic-title">Coordinate Systems &amp; Change of Basis</h3>
+                    </div>
+                    <div class="module-header-right">
+                        <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('m80', 'sim')">Lab</button>
+                        <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('m80', 'pdf')">PDF</button>
+                    </div>
+                </div>
+                <div class="module-card-body">
+                    <div class="module-left-col">
+                        <div class="module-points-title">Key Concepts</div>
+                        <ul class="module-points-list">
+                            <li>Coordinate vector \([\mathbf{x}]_{\mathcal{B}}\) and transition matrix \([\mathbf{x}]_{\mathcal{C}} = P_{\mathcal{C}\leftarrow\mathcal{B}}[\mathbf{x}]_{\mathcal{B}}\)</li>
+                            <li>Matrix similarity \(B = P^{-1}AP\): preserves \(\det(A)\), \(\text{tr}(A)\), and eigenvalues</li>
+                        </ul>
+                    </div>
+                    <div class="module-right-col">
+                        <div class="compact-sim-pane" id="sim-m80">
+                            <div class="sim-header-row">
+                                <div class="sim-title">&#9881; Coordinate Transformation Engine</div>
+                                <div class="sim-controls-row" style="margin:0;">
+                                    <label class="sim-slider-label">c₁: <input type="number" id="m80-c1" value="2" step="1" style="width:38px;" oninput="solveM80()"></label>
+                                    <label class="sim-slider-label">c₂: <input type="number" id="m80-c2" value="3" step="1" style="width:38px;" oninput="solveM80()"></label>
+                                </div>
+                            
+                                <a href="assets/tools/acm-u1-m80-change-of-basis-workbench.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a></div>
+                            <div class="sim-controls-row" style="margin-bottom:0.35rem; font-family:var(--font-mono); font-size:0.74rem;">
+                                <span>b₁:[<input type="number" id="m80-b1x" value="2" step="0.5" style="width:34px;" oninput="solveM80()">,<input type="number" id="m80-b1y" value="1" step="0.5" style="width:34px;" oninput="solveM80()">]</span>
+                                <span>b₂:[<input type="number" id="m80-b2x" value="-1" step="0.5" style="width:34px;" oninput="solveM80()">,<input type="number" id="m80-b2y" value="1" step="0.5" style="width:34px;" oninput="solveM80()">]</span>
+                            </div>
+                            <div id="m80-display"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-pdf-container" style="display: none;">
+                    <div class="module-pdf-toolbar">
+                        <button type="button" class="pdf-back-btn" onclick="toggleModuleView('m80', 'sim')">&larr; Back to Lab</button>
+                        <a href="assets/docs/teaching/acm/ACM_U1_M80_Coordinate_Systems.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
+                    </div>
+                    <iframe data-src="assets/docs/teaching/acm/ACM_U1_M80_Coordinate_Systems.pdf" class="module-pdf-frame"></iframe>
+                </div>
+            </div>
+
+            <!-- M90 -->
+            <div class="module-card" id="module-m90">
+                <div class="module-card-header">
+                    <div class="module-header-left">
+                        <span class="module-num-badge">M90</span>
+                        <h3 class="module-topic-title">The Four Fundamental Subspaces &amp; Rank-Nullity</h3>
+                    </div>
+                    <div class="module-header-right">
+                        <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('m90', 'sim')">Lab</button>
+                        <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('m90', 'pdf')">PDF</button>
+                    </div>
+                </div>
+                <div class="module-card-body">
+                    <div class="module-left-col">
+                        <div class="module-points-title">Key Concepts</div>
+                        <ul class="module-points-list">
+                            <li>Four Fundamental Subspaces: \(\text{Col}(A), \text{Null}(A), \text{Row}(A), \text{Null}(A^T)\)</li>
+                            <li>Rank-Nullity Theorem: \(\text{rank}(A) + \text{nullity}(A) = n\)</li>
+                            <li>Orthogonal complements: \(\text{Row}(A) \perp \text{Null}(A)\) in \(\mathbb{R}^n\) and \(\text{Col}(A) \perp \text{Null}(A^T)\) in \(\mathbb{R}^m\)</li>
+                        </ul>
+                    </div>
+                    <div class="module-right-col">
+                        <div class="compact-sim-pane" id="sim-m90">
+                            <div class="sim-header-row">
+                                <div class="sim-title">&#9881; Subspace Dimensions &amp; Rank-Nullity</div>
+                                <div style="display:flex; gap:0.35rem; align-items:center; flex-wrap:wrap;">
+                                <div class="sim-tab-group">
+                                    <button type="button" class="sim-tab-btn active" onclick="loadM90Preset('rank2', this)">Rank 2</button>
+                                    <button type="button" class="sim-tab-btn" onclick="loadM90Preset('rank1', this)">Rank 1</button>
+                                </div>
+                                    <a href="assets/tools/acm-u1-m90-fundamental-subspaces-workbench.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
+                            
+                                </div></div>
+                            <div style="display:flex; align-items:center; gap:0.35rem; margin-bottom:0.4rem; font-family:var(--font-mono); font-size:0.75rem;">
+                                <span>A (2&times;3):</span>
+                                <div style="display:inline-grid; grid-template-columns:repeat(3, 32px); gap:2px;">
+                                    <input type="number" class="matrix-input-cell" id="m90-a11" value="1" oninput="solveM90()">
+                                    <input type="number" class="matrix-input-cell" id="m90-a12" value="0" oninput="solveM90()">
+                                    <input type="number" class="matrix-input-cell" id="m90-a13" value="2" oninput="solveM90()">
+                                    <input type="number" class="matrix-input-cell" id="m90-a21" value="0" oninput="solveM90()">
+                                    <input type="number" class="matrix-input-cell" id="m90-a22" value="1" oninput="solveM90()">
+                                    <input type="number" class="matrix-input-cell" id="m90-a23" value="3" oninput="solveM90()">
+                                </div>
+                            </div>
+                            <div id="m90-display"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-pdf-container" style="display: none;">
+                    <div class="module-pdf-toolbar">
+                        <button type="button" class="pdf-back-btn" onclick="toggleModuleView('m90', 'sim')">&larr; Back to Lab</button>
+                        <a href="assets/docs/teaching/acm/ACM_U1_M90_Fundamental_Subspaces.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
+                    </div>
+                    <iframe data-src="assets/docs/teaching/acm/ACM_U1_M90_Fundamental_Subspaces.pdf" class="module-pdf-frame"></iframe>
+                </div>
+            </div>
+
+            <!-- M100 -->
+            <div class="module-card" id="module-m100">
+                <div class="module-card-header">
+                    <div class="module-header-left">
+                        <span class="module-num-badge">M100</span>
+                        <h3 class="module-topic-title">Orthogonality, Gram-Schmidt &amp; Projections</h3>
+                    </div>
+                    <div class="module-header-right">
+                        <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('m100', 'sim')">Lab</button>
+                        <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('m100', 'pdf')">PDF</button>
+                    </div>
+                </div>
+                <div class="module-card-body">
+                    <div class="module-left-col">
+                        <div class="module-points-title">Key Concepts</div>
+                        <ul class="module-points-list">
+                            <li>Inner product, Euclidean norm \(\|\mathbf{x}\|_2\), Cauchy-Schwarz inequality \(|\mathbf{u}\cdot\mathbf{v}| \le \|\mathbf{u}\|\|\mathbf{v}\|\)</li>
+                            <li>Gram-Schmidt orthogonalization and \(QR\) factorization</li>
+                            <li>Orthogonal projection \(P = A(A^T A)^{-1}A^T\) (\(P^2=P\), \(P^T=P\)) and Least Squares \(A^T(\mathbf{b}-P\mathbf{b})=\mathbf{0}\)</li>
+                        </ul>
+                    </div>
+                    <div class="module-right-col">
+                        <div class="compact-sim-pane" id="sim-m100">
+                            <div class="sim-header-row">
+                                <div class="sim-title">&#9881; Orthogonal Projection Visualizer</div>
+                                <div class="sim-controls-row" style="margin:0;">
+                                    <label class="sim-slider-label">b_x: <strong id="val-m100-bx">2.5</strong> <input type="range" id="m100-bx" min="0" max="5" step="0.5" value="2.5" oninput="renderM100()"></label>
+                                    <label class="sim-slider-label">b_y: <strong id="val-m100-by">3.0</strong> <input type="range" id="m100-by" min="0" max="5" step="0.5" value="3.0" oninput="renderM100()"></label>
+                                </div>
+                            
+                                <a href="assets/tools/acm-u1-m100-gram-schmidt-workbench.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a></div>
+                            <div class="sim-controls-row" style="margin-bottom:0.35rem; font-family:var(--font-mono); font-size:0.74rem;">
+                                <span>a₁:[<input type="number" id="m100-ax" value="3.0" step="0.5" style="width:38px;" oninput="renderM100()">,<input type="number" id="m100-ay" value="1.0" step="0.5" style="width:38px;" oninput="renderM100()">]</span>
+                            </div>
+                            <div style="height:140px; background:#ffffff; border-radius:4px; border:1px solid #e2e8f0; margin-bottom:0.35rem; overflow:hidden;">
+                                <canvas id="m100-canvas" style="width:100%; height:100%; display:block;"></canvas>
+                            </div>
+                            <div id="m100-stat" style="font-family:var(--font-mono); font-size:0.76rem; color:#1e293b;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-pdf-container" style="display: none;">
+                    <div class="module-pdf-toolbar">
+                        <button type="button" class="pdf-back-btn" onclick="toggleModuleView('m100', 'sim')">&larr; Back to Lab</button>
+                        <a href="assets/docs/teaching/acm/ACM_U1_M100_Orthogonality_Projections.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
+                    </div>
+                    <iframe data-src="assets/docs/teaching/acm/ACM_U1_M100_Orthogonality_Projections.pdf" class="module-pdf-frame"></iframe>
+                </div>
+            </div>
+
+            <!-- M110 -->
+            <div class="module-card" id="module-m110">
+                <div class="module-card-header">
+                    <div class="module-header-left">
+                        <span class="module-num-badge">M110</span>
+                        <h3 class="module-topic-title">Linear Transformations &amp; Matrix Representations</h3>
+                    </div>
+                    <div class="module-header-right">
+                        <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('m110', 'sim')">Lab</button>
+                        <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('m110', 'pdf')">PDF</button>
+                    </div>
+                </div>
+                <div class="module-card-body">
+                    <div class="module-left-col">
+                        <div class="module-points-title">Key Concepts</div>
+                        <ul class="module-points-list">
+                            <li>Linearity: \(T(c\mathbf{u}+d\mathbf{v}) = cT(\mathbf{u}) + dT(\mathbf{v})\)</li>
+                            <li>Standard matrix \(A = [T(\mathbf{e}_1)\mid\cdots\mid T(\mathbf{e}_n)]\): rotations, reflections, projections, shears, area/volume scaling \(|\det(A)|\)</li>
+                        </ul>
+                    </div>
+                    <div class="module-right-col">
+                        <div class="compact-sim-pane" id="sim-m110">
+                            <div class="sim-header-row">
+                                <div class="sim-title">&#9881; 2D Space Transformation Warper</div>
+                                <a href="assets/tools/acm-u1-m110-transformation-sim.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
+                            </div>
+                            <div class="sim-controls-row">
+                                <label class="sim-slider-label">a: <strong id="val-m110-a">1.0</strong> <input type="range" id="m110-a" min="-2" max="2" step="0.2" value="1.0" oninput="renderM110()"></label>
+                                <label class="sim-slider-label">b: <strong id="val-m110-b">0.5</strong> <input type="range" id="m110-b" min="-2" max="2" step="0.2" value="0.5" oninput="renderM110()"></label>
+                                <label class="sim-slider-label">c: <strong id="val-m110-c">0.0</strong> <input type="range" id="m110-c" min="-2" max="2" step="0.2" value="0.0" oninput="renderM110()"></label>
+                                <label class="sim-slider-label">d: <strong id="val-m110-d">1.0</strong> <input type="range" id="m110-d" min="-2" max="2" step="0.2" value="1.0" oninput="renderM110()"></label>
+                            </div>
+                            <div style="height:140px; background:#ffffff; border-radius:4px; border:1px solid #e2e8f0; margin-bottom:0.35rem; overflow:hidden;">
+                                <canvas id="m110-canvas" style="width:100%; height:100%; display:block;"></canvas>
+                            </div>
+                            <div id="m110-stat" style="font-family:var(--font-mono); font-size:0.76rem; color:#1e293b;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-pdf-container" style="display: none;">
+                    <div class="module-pdf-toolbar">
+                        <button type="button" class="pdf-back-btn" onclick="toggleModuleView('m110', 'sim')">&larr; Back to Lab</button>
+                        <a href="assets/docs/teaching/acm/ACM_U1_M110_Linear_Transformations.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
+                    </div>
+                    <iframe data-src="assets/docs/teaching/acm/ACM_U1_M110_Linear_Transformations.pdf" class="module-pdf-frame"></iframe>
+                </div>
+            </div>
+
+            <!-- M120 -->
+            <div class="module-card" id="module-m120">
+                <div class="module-card-header">
+                    <div class="module-header-left">
+                        <span class="module-num-badge">M120</span>
+                        <h3 class="module-topic-title">Eigenvalues, Eigenvectors &amp; Characteristic Equations</h3>
+                    </div>
+                    <div class="module-header-right">
+                        <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('m120', 'sim')">Lab</button>
+                        <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('m120', 'pdf')">PDF</button>
+                    </div>
+                </div>
+                <div class="module-card-body">
+                    <div class="module-left-col">
+                        <div class="module-points-title">Key Concepts</div>
+                        <ul class="module-points-list">
+                            <li>Eigenproblem \(A\mathbf{v} = \lambda\mathbf{v}\) (\(\mathbf{v}\neq\mathbf{0}\)) and characteristic equation \(\det(A - \lambda I) = 0\)</li>
+                            <li>Spectral invariants: \(\sum_{i=1}^n \lambda_i = \text{tr}(A)\) and \(\prod_{i=1}^n \lambda_i = \det(A)\)</li>
+                        </ul>
+                    </div>
+                    <div class="module-right-col">
+                        <div class="compact-sim-pane" id="sim-m120">
+                            <div class="sim-header-row">
+                                <div class="sim-title">&#9881; Characteristic Polynomial &amp; Eigenspaces</div>
+                                <a href="assets/tools/acm-u1-m120-eigen-tool.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
+                            </div>
+                            <div class="sim-controls-row">
+                                <label class="sim-slider-label">a: <input type="number" id="m120-a" value="3" step="0.5" style="width:45px;" oninput="solveM120()"></label>
+                                <label class="sim-slider-label">b: <input type="number" id="m120-b" value="1" step="0.5" style="width:45px;" oninput="solveM120()"></label>
+                                <label class="sim-slider-label">c: <input type="number" id="m120-c" value="1" step="0.5" style="width:45px;" oninput="solveM120()"></label>
+                                <label class="sim-slider-label">d: <input type="number" id="m120-d" value="3" step="0.5" style="width:45px;" oninput="solveM120()"></label>
+                            </div>
+                            <div id="m120-display"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-pdf-container" style="display: none;">
+                    <div class="module-pdf-toolbar">
+                        <button type="button" class="pdf-back-btn" onclick="toggleModuleView('m120', 'sim')">&larr; Back to Lab</button>
+                        <a href="assets/docs/teaching/acm/ACM_U1_M120_Eigenvalues_Eigenvectors.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
+                    </div>
+                    <iframe data-src="assets/docs/teaching/acm/ACM_U1_M120_Eigenvalues_Eigenvectors.pdf" class="module-pdf-frame"></iframe>
+                </div>
+            </div>
+
+            <!-- M130 -->
+            <div class="module-card" id="module-m130">
+                <div class="module-card-header">
+                    <div class="module-header-left">
+                        <span class="module-num-badge">M130</span>
+                        <h3 class="module-topic-title">Diagonalization, Spectral Theorem &amp; Applications</h3>
+                    </div>
+                    <div class="module-header-right">
+                        <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('m130', 'sim')">Lab</button>
+                        <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('m130', 'pdf')">PDF</button>
+                    </div>
+                </div>
+                <div class="module-card-body">
+                    <div class="module-left-col">
+                        <div class="module-points-title">Key Concepts</div>
+                        <ul class="module-points-list">
+                            <li>Diagonalization \(A = PDP^{-1}\) and fast matrix powers \(A^k = PD^kP^{-1}\)</li>
+                            <li>Spectral Theorem: real symmetric \(A = A^T \implies A = Q\Lambda Q^T\) with \(Q^T Q = I\) and \(\lambda_i \in \mathbb{R}\)</li>
+                        </ul>
+                    </div>
+                    <div class="module-right-col">
+                        <div class="compact-sim-pane" id="sim-m130">
+                            <div class="sim-header-row">
+                                <div class="sim-title">&#9881; Diagonalization &amp; Matrix Powers</div>
+                                <div class="sim-controls-row" style="margin:0;">
+                                    <label class="sim-slider-label">Power k: <strong id="val-m130-k">3</strong> <input type="range" id="m130-k" min="1" max="10" step="1" value="3" oninput="solveM130()"></label>
+                                </div>
+                            
+                                <a href="assets/tools/acm-u1-m130-diagonalization-workbench.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a></div>
+                            <div id="m130-display"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-pdf-container" style="display: none;">
+                    <div class="module-pdf-toolbar">
+                        <button type="button" class="pdf-back-btn" onclick="toggleModuleView('m130', 'sim')">&larr; Back to Lab</button>
+                        <a href="assets/docs/teaching/acm/ACM_U1_M130_Diagonalization_Spectral_Applications.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
+                    </div>
+                    <iframe data-src="assets/docs/teaching/acm/ACM_U1_M130_Diagonalization_Spectral_Applications.pdf" class="module-pdf-frame"></iframe>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="site-footer">
+    <div class="container">
+        <p>&copy; 2026 Dr. Rishikant Rajdeepak &bull; D Y Patil International University, Akurdi, Pune</p>
+    </div>
+</footer>
+
+<script src="assets/js/la-module-sims.js"></script>
+
+</body>
+
+</html>

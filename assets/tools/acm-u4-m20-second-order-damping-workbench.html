@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U4 M20: Second-Order Damping &amp; Phase Space Workbench | Dr. Rishikant Rajdeepak</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+    <style>
+        :root { --navy:#0D233A; --navy2:#1E3A5F; --bg:#F8FAFC; --card:#FFF; --bd:#E2E8F0; --txt:#1E293B; --acc:#0284C7; }
+        * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+        body { background:var(--bg); color:var(--txt); padding:20px; line-height:1.5; }
+        .container { max-width:1240px; margin:0 auto; }
+        header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .inst { font-size:0.76rem; letter-spacing:1.2px; text-transform:uppercase; color:#B45309; font-weight:700; }
+        .ct { font-size:1.4rem; font-weight:800; }
+        .sub { font-size:0.98rem; color:#B45309; font-weight:700; }
+        .auth { font-size:0.84rem; color:#475569; margin-top:3px; }
+        .back { background:#FFFFFF; color:#0F172A; text-decoration:none; padding:7px 13px; border-radius:6px; font-size:0.83rem; font-weight:700; border:1px solid #CBD5E1; }
+        .card { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:18px; margin-bottom:18px; }
+        .ctitle { font-size:1.05rem; font-weight:700; color:var(--navy); border-bottom:2px solid var(--bg); padding-bottom:8px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+        .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+        @media(max-width:900px){ .grid2 { grid-template-columns:1fr; } }
+        canvas { width:100%; height:340px; background:#fff; border:1px solid var(--bd); border-radius:8px; display:block; }
+        .ctrl { display:flex; flex-wrap:wrap; gap:14px; align-items:center; background:#F8FAFC; padding:10px 14px; border-radius:8px; border:1px solid var(--bd); margin-bottom:12px; font-family:monospace; font-size:0.84rem; }
+        .btn { background:var(--navy); color:#fff; border:none; padding:6px 11px; border-radius:6px; font-weight:600; cursor:pointer; font-size:0.82rem; }
+        .btn-out { background:#fff; color:var(--navy); border:1px solid var(--bd); }
+        .btn.active { background:var(--acc); color:#fff; border-color:var(--acc); }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div>
+            <div class="inst">D Y Patil International University, Akurdi, Pune</div>
+            <div class="ct">Applied Computational Mathematics &bull; Unit 4: Ordinary Differential Equations</div>
+            <div class="sub">M20: Second-Order Damping Regimes &amp; Phase Portrait Workbench</div>
+            <div class="auth">Dr. Rishikant Rajdeepak &bull; School of Computer Science Engineering &amp; Applications</div>
+        </div>
+        <a href="../../acm-ordinary-differential-equations.html#module-u4m20" class="back">&larr; Back to Unit 4</a>
+    </header>
+    <div class="card">
+        <div class="ctitle">
+            <span>Damped Oscillator \(m y'' + c y' + k y = 0\)</span>
+            <div style="display:flex; gap:6px;">
+                <button class="btn btn-out active" onclick="setRegime(1, 0.6, 4, this)">Underdamped</button>
+                <button class="btn btn-out" onclick="setRegime(1, 4.0, 4, this)">Critically Damped</button>
+                <button class="btn btn-out" onclick="setRegime(1, 6.0, 4, this)">Overdamped</button>
+            </div>
+        </div>
+        <div class="ctrl">
+            <span>Mass m: <strong id="mv">1.0</strong> <input type="range" id="m" min="0.5" max="3" step="0.5" value="1" oninput="solve()"></span>
+            <span>Damping c: <strong id="cv">0.6</strong> <input type="range" id="c" min="0" max="8" step="0.2" value="0.6" oninput="solve()"></span>
+            <span>Stiffness k: <strong id="kv">4.0</strong> <input type="range" id="k" min="1" max="9" step="0.5" value="4" oninput="solve()"></span>
+        </div>
+        <div class="grid2">
+            <div><div style="font-size:0.82rem; font-weight:700; margin-bottom:4px;">Time Response \(y(t)\)</div><canvas id="tCanvas"></canvas></div>
+            <div><div style="font-size:0.82rem; font-weight:700; margin-bottom:4px;">Phase Space Orbit \((y, y')\)</div><canvas id="pCanvas"></canvas></div>
+        </div>
+        <div id="out" style="margin-top:12px; font-family:monospace; font-size:0.84rem; background:#F8FAFC; padding:10px 14px; border-radius:6px; border:1px solid var(--bd);"></div>
+    </div>
+</div>
+<script>
+function setRegime(m,c,k,btn){
+    document.querySelectorAll('.ctitle .btn').forEach(x=>x.classList.remove('active'));
+    if(btn) btn.classList.add('active');
+    document.getElementById('m').value=m; document.getElementById('c').value=c; document.getElementById('k').value=k;
+    solve();
+}
+function solve() {
+    const m=+document.getElementById('m').value, c=+document.getElementById('c').value, k=+document.getElementById('k').value;
+    document.getElementById('mv').textContent=m.toFixed(1); document.getElementById('cv').textContent=c.toFixed(1); document.getElementById('kv').textContent=k.toFixed(1);
+    const disc = c*c - 4*m*k;
+    let rStr='', reg='';
+    if(disc>1e-4) {
+        const r1=(-c+Math.sqrt(disc))/(2*m), r2=(-c-Math.sqrt(disc))/(2*m);
+        reg='Overdamped (2 real roots)'; rStr=`r₁ = ${r1.toFixed(3)}, r₂ = ${r2.toFixed(3)}`;
+    } else if(Math.abs(disc)<=1e-4) {
+        const r=-c/(2*m); reg='Critically Damped (repeated root)'; rStr=`r₁ = r₂ = ${r.toFixed(3)}`;
+    } else {
+        const re=-c/(2*m), im=Math.sqrt(-disc)/(2*m);
+        reg= c===0 ? 'Undamped Harmonic' : 'Underdamped (complex conjugate roots)';
+        rStr=`r = ${re.toFixed(3)} ± ${im.toFixed(3)}i`;
+    }
+    document.getElementById('out').innerHTML = `<strong>Regime:</strong> ${reg} &bull; <strong>Characteristic Roots:</strong> ${rStr} &bull; Δ = ${disc.toFixed(2)}`;
+
+    // Integrate y(0)=2, v(0)=0
+    let pts=[], y=2, v=0, dt=0.03;
+    for(let i=0; i<=350; i++) {
+        pts.push([i*dt, y, v]);
+        const acc = (-c*v - k*y)/m;
+        v += acc*dt; y += v*dt;
+    }
+
+    const tc=document.getElementById('tCanvas'), tctx=tc.getContext('2d'), w=tc.parentElement.clientWidth, h=340, dpr=window.devicePixelRatio||1;
+    tc.width=w*dpr; tc.height=h*dpr; tctx.scale(dpr,dpr); tctx.clearRect(0,0,w,h);
+    tctx.strokeStyle='#cbd5e1'; tctx.beginPath(); tctx.moveTo(0,h/2); tctx.lineTo(w,h/2); tctx.stroke();
+    tctx.strokeStyle='#0284C7'; tctx.lineWidth=2.5; tctx.beginPath();
+    pts.forEach(([t,yy],i)=>{ const px=(t/10.5)*w, py=h/2 - yy*60; i===0?tctx.moveTo(px,py):tctx.lineTo(px,py); });
+    tctx.stroke();
+
+    const pc=document.getElementById('pCanvas'), pctx=pc.getContext('2d'), wp=pc.parentElement.clientWidth;
+    pc.width=wp*dpr; pc.height=h*dpr; pctx.scale(dpr,dpr); pctx.clearRect(0,0,wp,h);
+    pctx.strokeStyle='#cbd5e1'; pctx.beginPath(); pctx.moveTo(0,h/2); pctx.lineTo(wp,h/2); pctx.moveTo(wp/2,0); pctx.lineTo(wp/2,h); pctx.stroke();
+    pctx.strokeStyle='#059669'; pctx.lineWidth=2.2; pctx.beginPath();
+    pts.forEach(([t,yy,vv],i)=>{ const px=wp/2+yy*60, py=h/2-vv*30; i===0?pctx.moveTo(px,py):pctx.lineTo(px,py); });
+    pctx.stroke();
+}
+solve();
+</script>
+</body>
+</html>

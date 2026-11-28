@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elliptic Curve Geometry & E(Fp) Simulator | CRYPTO U2_M40</title>
+    <style>
+        :root { --navy:#0F172A; --gold:#D97706; --bg:#F8FAFC; --card:#FFFFFF; --border:#E2E8F0; --green:#15803D; --green-bg:#DCFCE7; }
+        * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+        body { background:var(--bg); color:#1E293B; padding:24px; }
+        .container { max-width:1150px; margin:0 auto; }
+        header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        header p { color:#475569; font-size:0.9rem; margin-top:4px; }
+        .grid { display:grid; grid-template-columns:1.15fr 1fr; gap:20px; }
+        @media(max-width:850px){ .grid{ grid-template-columns:1fr; } }
+        .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:20px; }
+        .card h2 { font-size:1.08rem; color:var(--navy); margin-bottom:10px; border-bottom:2px solid #FEF3C7; padding-bottom:6px; }
+        .row { display:flex; gap:10px; margin-bottom:10px; }
+        .row > div { flex:1; }
+        label { display:block; font-size:0.8rem; font-weight:600; color:#64748B; margin-bottom:4px; }
+        input { width:100%; padding:7px; border:1px solid var(--border); border-radius:6px; }
+        button { background:var(--navy); color:#fff; border:none; padding:9px 14px; border-radius:6px; font-weight:600; cursor:pointer; }
+        button:hover { background:var(--gold); }
+        canvas { width:100%; border:1px solid var(--border); border-radius:8px; background:#FFFDF9; margin-top:10px; }
+        .out { margin-top:10px; padding:10px; border-radius:6px; background:var(--green-bg); color:var(--green); font-family:ui-monospace,monospace; font-size:0.83rem; white-space:pre-wrap; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>CRYPTO U2_M40: Elliptic Curve Chord-and-Tangent &amp; E(&#x1D53D;<sub>p</sub>) Simulator</h1>
+        <p>Dr. Rishikant Rajdeepak | Cryptography (MQC1002) | rajdeepakrishikant.github.io</p>
+    </header>
+    <div class="grid">
+        <div class="card">
+            <h2>1. Continuous Chord-and-Tangent over &#8477; (y&#178; = x&#179; + ax + b)</h2>
+            <div class="row">
+                <div><label>a</label><input id="ec-a" type="number" step="0.5" value="-2"></div>
+                <div><label>b</label><input id="ec-b" type="number" step="0.5" value="1"></div>
+                <div><label>x_P</label><input id="ec-xp" type="number" step="0.1" value="-1"></div>
+                <div><label>x_Q</label><input id="ec-xq" type="number" step="0.1" value="0"></div>
+            </div>
+            <button onclick="drawEC()">Plot P + Q</button>
+            <canvas id="ec-canvas" width="520" height="340"></canvas>
+            <div id="ec-r-out" class="out"></div>
+        </div>
+        <div class="card">
+            <h2>2. Discrete Group E(&#x1D53D;<sub>p</sub>) &amp; Scalar Multiplication kP</h2>
+            <div class="row">
+                <div><label>Prime p</label><input id="fp-p" type="number" value="17"></div>
+                <div><label>a</label><input id="fp-a" type="number" value="2"></div>
+                <div><label>b</label><input id="fp-b" type="number" value="2"></div>
+                <div><label>Scalar k</label><input id="fp-k" type="number" value="5"></div>
+            </div>
+            <button onclick="runFp()">Enumerate E(&#x1D53D;<sub>p</sub>) &amp; Compute kP</button>
+            <div id="fp-out" class="out"></div>
+        </div>
+    </div>
+</div>
+<script>
+function drawEC() {
+    const a = parseFloat(document.getElementById('ec-a').value);
+    const b = parseFloat(document.getElementById('ec-b').value);
+    const xp = parseFloat(document.getElementById('ec-xp').value);
+    const xq = parseFloat(document.getElementById('ec-xq').value);
+    const canvas = document.getElementById('ec-canvas');
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    const sx = x => W/2 + x * 60, sy = y => H/2 - y * 45;
+
+    ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(0, H/2); ctx.lineTo(W, H/2); ctx.moveTo(W/2, 0); ctx.lineTo(W/2, H); ctx.stroke();
+
+    ctx.fillStyle = '#0F172A';
+    for (let px = 0; px < W; px += 0.5) {
+        const x = (px - W/2) / 60;
+        const rhs = x*x*x + a*x + b;
+        if (rhs >= 0) {
+            const y = Math.sqrt(rhs);
+            ctx.fillRect(px, sy(y), 1.5, 1.5);
+            ctx.fillRect(px, sy(-y), 1.5, 1.5);
+        }
+    }
+    const yp2 = xp*xp*xp + a*xp + b, yq2 = xq*xq*xq + a*xq + b;
+    const out = document.getElementById('ec-r-out');
+    if (yp2 < 0 || yq2 < 0) { out.textContent = 'x_P or x_Q not on real curve.'; return; }
+    const yp = Math.sqrt(yp2), yq = Math.sqrt(yq2);
+    let lam;
+    if (Math.abs(xp - xq) < 1e-6) lam = (3*xp*xp + a) / (2*yp);
+    else lam = (yq - yp) / (xq - xp);
+    const xr = lam*lam - xp - xq;
+    const yr = lam*(xp - xr) - yp;
+
+    ctx.strokeStyle = '#DC2626'; ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(sx(-4), sy(yp + lam*(-4 - xp)));
+    ctx.lineTo(sx(4), sy(yp + lam*(4 - xp)));
+    ctx.stroke();
+
+    ctx.setLineDash([4,4]); ctx.strokeStyle = '#D97706';
+    ctx.beginPath(); ctx.moveTo(sx(xr), sy(-yr)); ctx.lineTo(sx(xr), sy(yr)); ctx.stroke();
+    ctx.setLineDash([]);
+
+    const dot = (x, y, col, lbl) => {
+        ctx.fillStyle = col; ctx.beginPath(); ctx.arc(sx(x), sy(y), 4.5, 0, 2*Math.PI); ctx.fill();
+        ctx.fillText(lbl, sx(x)+6, sy(y)-6);
+    };
+    dot(xp, yp, '#0F172A', 'P');
+    if (Math.abs(xp - xq) > 1e-6) dot(xq, yq, '#0F172A', 'Q');
+    dot(xr, -yr, '#DC2626', '-(P+Q)');
+    dot(xr, yr, '#15803D', 'P+Q');
+    out.textContent = `Δ = ${(4*a*a*a + 27*b*b).toFixed(2)}\nP = (${xp.toFixed(2)}, ${yp.toFixed(2)}), Q = (${xq.toFixed(2)}, ${yq.toFixed(2)})\nP + Q = (${xr.toFixed(3)}, ${yr.toFixed(3)})`;
+}
+
+const mod = (n, m) => ((n % m) + m) % m;
+function modInv(a, m) {
+    let [r0, r1, t0, t1] = [m, mod(a, m), 0, 1];
+    while (r1 !== 0) { const q = Math.floor(r0/r1); [r0, r1] = [r1, r0 - q*r1]; [t0, t1] = [t1, t0 - q*t1]; }
+    return r0 === 1 ? mod(t0, m) : null;
+}
+function ecAdd(P, Q, a, p) {
+    if (!P) return Q; if (!Q) return P;
+    const [x1, y1] = P, [x2, y2] = Q;
+    if (x1 === x2 && mod(y1 + y2, p) === 0) return null;
+    const lam = (x1 === x2 && y1 === y2)
+        ? mod((3*x1*x1 + a) * modInv(2*y1, p), p)
+        : mod((y2 - y1) * modInv(x2 - x1, p), p);
+    const x3 = mod(lam*lam - x1 - x2, p);
+    const y3 = mod(lam*(x1 - x3) - y1, p);
+    return [x3, y3];
+}
+function runFp() {
+    const p = parseInt(document.getElementById('fp-p').value, 10);
+    const a = parseInt(document.getElementById('fp-a').value, 10);
+    const b = parseInt(document.getElementById('fp-b').value, 10);
+    const k = parseInt(document.getElementById('fp-k').value, 10);
+    const pts = [];
+    for (let x = 0; x < p; x++) {
+        const rhs = mod(x*x*x + a*x + b, p);
+        for (let y = 0; y < p; y++) if (mod(y*y, p) === rhs) pts.push([x, y]);
+    }
+    const G = pts[0];
+    let R = null, cur = G, kk = k;
+    while (kk > 0) { if (kk & 1) R = ecAdd(R, cur, a, p); cur = ecAdd(cur, cur, a, p); kk >>= 1; }
+    const H = Math.floor(2 * Math.sqrt(p));
+    document.getElementById('fp-out').textContent =
+        `#E(F_${p}) = ${pts.length + 1} (Hasse: [${p+1-H}, ${p+1+H}])\nBase point G = (${G[0]}, ${G[1]})\n${k}G = ${R ? `(${R[0]}, ${R[1]})` : 'O'}\nFirst 10 affine points:\n` +
+        pts.slice(0, 10).map(pt => `(${pt[0]},${pt[1]})`).join(', ');
+}
+drawEC(); runFp();
+</script>
+</body>
+</html>

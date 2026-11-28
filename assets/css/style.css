@@ -1087,3 +1087,47 @@ footer.site-footer {
     }
 
 }
+
+/* ==========================================================================
+   Print Media Attribution & Archival Standards
+   ========================================================================== */
+
+@media print {
+    @page {
+        margin: 1.8cm 1.5cm;
+        @top-left {
+            content: "Dr. Rishikant Rajdeepak • Applied Computational Mathematics";
+            font-family: monospace;
+            font-size: 8pt;
+            color: #475569;
+        }
+        @top-right {
+            content: "rajdeepakrishikant.github.io";
+            font-family: monospace;
+            font-size: 8pt;
+            color: #475569;
+        }
+        @bottom-left {
+            content: "© Dr. Rishikant Rajdeepak • School of Computer Science Engineering & Applications, DYPIU Pune";
+            font-family: monospace;
+            font-size: 7.5pt;
+            color: #64748b;
+        }
+        @bottom-right {
+            content: "Page " counter(page);
+            font-family: monospace;
+            font-size: 8pt;
+            color: #64748b;
+        }
+    }
+
+    body {
+        color: #000000 !important;
+        background: #ffffff !important;
+    }
+
+    .site-header, .site-footer {
+        display: none !important;
+    }
+}
+

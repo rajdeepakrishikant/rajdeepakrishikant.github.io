@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECDSA Nonce-Reuse Key Recovery Workbench | Cryptography U4 M20</title>
+<style>
+  :root { --navy: #0D233A; --indigo: #4f46e5; --bg: #F8FAFC; --card: #FFFFFF; --border: #E2E8F0; }
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: var(--bg); color: #1E293B; margin: 0; padding: 24px; }
+  .container { max-width: 960px; margin: 0 auto; }
+  header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+  input { width: 70px; padding: 6px; text-align: center; font-family: monospace; border: 1px solid #CBD5E1; border-radius: 4px; margin: 4px; }
+  button.primary { background: var(--indigo); color: #fff; border: none; padding: 9px 18px; border-radius: 6px; font-weight: 600; cursor: pointer; margin-top: 8px; }
+  .out { margin-top: 16px; background: #F1F5F9; padding: 14px; border-radius: 6px; font-family: monospace; white-space: pre-wrap; }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>ECDSA Nonce-Reuse Private Key Recovery</h1>
+    <p>Cryptography Unit 4 (M20) &bull; Recover ephemeral nonce $k$ and private key $d \pmod{n}$ from two signatures sharing $r$</p>
+  </header>
+  <div class="card">
+    <p>Prime Order $n$: <input id="n" value="19"> &nbsp; Shared $r$: <input id="r" value="7"></p>
+    <p>Signature 1: $z_1$=<input id="z1" value="10"> $s_1$=<input id="s1" value="11"> &nbsp;|&nbsp; Signature 2: $z_2$=<input id="z2" value="4"> $s_2$=<input id="s2" value="5"></p>
+    <button class="primary" onclick="recover()">Recover Nonce k &amp; Private Key d</button>
+    <div id="out" class="out"></div>
+  </div>
+</div>
+<script>
+function modInv(a, m) {
+  a = ((a % m) + m) % m;
+  for (let x = 1; x < m; x++) if ((a * x) % m === 1) return x;
+  return null;
+}
+function recover() {
+  const n = parseInt(document.getElementById('n').value);
+  const r = parseInt(document.getElementById('r').value);
+  const z1 = parseInt(document.getElementById('z1').value), s1 = parseInt(document.getElementById('s1').value);
+  const z2 = parseInt(document.getElementById('z2').value), s2 = parseInt(document.getElementById('s2').value);
+  const dz = ((z1 - z2) % n + n) % n;
+  const ds = ((s1 - s2) % n + n) % n;
+  const dsInv = modInv(ds, n), rInv = modInv(r, n);
+  if (dsInv === null || rInv === null) {
+    document.getElementById('out').textContent = 'Cannot invert (s1 - s2) or r modulo n. Ensure n is prime and s1 != s2.';
+    return;
+  }
+  const k = (dz * dsInv) % n;
+  const d = (rInv * (((k * s1 - z1) % n + n) % n)) % n;
+  document.getElementById('out').textContent =
+`Step 1: k ≡ (z₁ - z₂)(s₁ - s₂)⁻¹ mod ${n}
+        k ≡ ${dz} · ${dsInv} ≡ ${k} (mod ${n})
+
+Step 2: d ≡ r⁻¹(k·s₁ - z₁) mod ${n}
+        d ≡ ${rInv} · (${k}·${s1} - ${z1}) ≡ ${d} (mod ${n})
+
+COMPROMISED PRIVATE KEY: d = ${d}`;
+}
+recover();
+</script>
+</body>
+</html>

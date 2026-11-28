@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M60: Linear Independence &amp; Dependence Workbench | Dr. Rishikant Rajdeepak</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+            onload="renderMathInElement(document.body);"></script>
+    <style>
+        :root {
+            --navy-deep: #0D233A; --navy-light: #1E3A5F; --slate-bg: #F8FAFC;
+            --card-bg: #FFFFFF; --border-color: #E2E8F0; --text-main: #1E293B;
+            --text-muted: #64748B; --green-accent: #064E3B; --red-accent: #B91C1C;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background: var(--slate-bg); color: var(--text-main); line-height: 1.5; padding: 20px; }
+        .container { max-width: 1220px; margin: 0 auto; }
+        header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .inst-title { font-size: 0.78rem; letter-spacing: 1.4px; text-transform: uppercase; color: #FBBF24; font-weight: 700; margin-bottom: 3px; }
+        .course-title { font-size: 1.45rem; font-weight: 800; margin-bottom: 2px; }
+        .module-subtitle { font-size: 1rem; color: #93C5FD; font-weight: 600; margin-bottom: 6px; }
+        .author-line { font-size: 0.86rem; color: #CBD5E1; }
+        .back-link {
+            background: rgba(255,255,255,0.12); color: #fff; text-decoration: none;
+            padding: 8px 14px; border-radius: 6px; font-size: 0.85rem; font-weight: 600;
+            border: 1px solid rgba(255,255,255,0.25); white-space: nowrap;
+        }
+        .card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 18px; margin-bottom: 20px; }
+        .card-title { font-size: 1.08rem; font-weight: 700; color: var(--navy-deep); margin-bottom: 12px; border-bottom: 2px solid var(--slate-bg); padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+        .presets-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+        .btn { background: var(--navy-deep); color: white; border: none; padding: 7px 12px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.83rem; }
+        .btn-outline { background: transparent; color: var(--navy-deep); border: 1px solid var(--border-color); }
+        .btn.active { background: var(--green-accent); color: white; border-color: var(--green-accent); }
+        .workbench-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; }
+        @media (max-width: 920px) { .workbench-grid { grid-template-columns: 1fr; } }
+        canvas { width: 100%; height: 370px; background: #fff; border: 1px solid var(--border-color); border-radius: 8px; display: block; }
+        .control-panel { background: #F8FAFC; border: 1px solid var(--border-color); border-radius: 8px; padding: 14px; }
+        .vec-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+        .vec-box { background: #fff; border: 1px solid var(--border-color); border-radius: 6px; padding: 8px 10px; }
+        .vec-box label { display: block; font-size: 0.78rem; font-weight: 700; margin-bottom: 4px; font-family: monospace; }
+        .vec-box input { width: 52px; padding: 3px; border: 1px solid #cbd5e1; border-radius: 4px; text-align: center; font-family: monospace; font-weight: 700; display: block; margin-bottom: 3px; }
+        .badge { display: inline-block; padding: 4px 10px; border-radius: 4px; font-size: 0.8rem; font-weight: 700; font-family: monospace; }
+        .badge-ok { background: #DCFCE7; color: #064E3B; border: 1px solid #86EFAC; }
+        .badge-no { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
+        .step-box { background: #fff; border: 1px solid var(--border-color); border-radius: 6px; padding: 12px; font-family: monospace; font-size: 0.82rem; overflow-x: auto; }
+    </style>
+<script src="../js/orbit3d.js"></script>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div>
+            <div class="inst-title">D Y Patil International University, Akurdi, Pune</div>
+            <div class="course-title">Applied Computational Mathematics &bull; Unit 1: Linear Algebra</div>
+            <div class="module-subtitle">M60: Linear Independence &amp; Dependence (Sim + Tool)</div>
+            <div class="author-line">Dr. Rishikant Rajdeepak &bull; School of Computer Science Engineering &amp; Applications</div>
+        </div>
+        <a href="../../acm-linear-algebra.html#module-m60" class="back-link">&larr; Back to Unit 1</a>
+    </header>
+
+    <div class="card">
+        <div class="card-title">
+            <span>Homogeneous Equation Solver \(A\mathbf{c} = \mathbf{0}\) &amp; Geometric Dependence</span>
+            <div style="display:flex; gap:6px;">
+                <select id="dimSel" onchange="changeConfig()" style="padding:5px 8px; border-radius:6px; border:1px solid #cbd5e1; font-weight:600;">
+                    <option value="2">Space: ℝ² (n = 2)</option>
+                    <option value="3">Space: ℝ³ (n = 3)</option>
+                </select>
+                <select id="countSel" onchange="changeConfig()" style="padding:5px 8px; border-radius:6px; border:1px solid #cbd5e1; font-weight:600;">
+                    <option value="2">2 Vectors (p = 2)</option>
+                    <option value="3" selected>3 Vectors (p = 3)</option>
+                    <option value="4">4 Vectors (p = 4)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="presets-bar">
+            <button class="btn btn-outline active" onclick="loadPreset('p_gt_n', this)">\(p > n\) Bound (3 vectors in \(\mathbb{R}^2\))</button>
+            <button class="btn btn-outline" onclick="loadPreset('r2_indep', this)">2 Independent in \(\mathbb{R}^2\)</button>
+            <button class="btn btn-outline" onclick="loadPreset('r3_coplanar', this)">3 Coplanar (Dependent) in \(\mathbb{R}^3\)</button>
+            <button class="btn btn-outline" onclick="loadPreset('r3_indep', this)">3 Independent in \(\mathbb{R}^3\)</button>
+        </div>
+
+        <div class="workbench-grid">
+            <div>
+                <canvas id="indepCanvas"></canvas>
+                <div id="rotBar" style="display:none; margin-top:8px; font-family:monospace; font-size:0.8rem; color:#64748b;">
+                    Yaw: <input type="range" id="yaw" min="-3.14" max="3.14" step="0.05" value="0.6" oninput="solveAll()">
+                    Pitch: <input type="range" id="pitch" min="-1.2" max="1.2" step="0.05" value="0.4" oninput="solveAll()">
+                </div>
+            </div>
+            <div class="control-panel">
+                <div class="vec-grid" id="vecInputs"></div>
+                <div id="diagResult"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title"><span>Step-by-Step Gauss-Jordan RREF of Homogeneous System \([A \mid \mathbf{0}]\)</span></div>
+        <div id="rrefBox" class="step-box"></div>
+    </div>
+</div>
+
+<script>
+let n = 2, p = 3;
+let vecs = [[2, 0.5], [0.5, 2], [2.5, 2.5]];
+
+function changeConfig() {
+    n = parseInt(document.getElementById('dimSel').value);
+    p = parseInt(document.getElementById('countSel').value);
+    document.getElementById('rotBar').style.display = n === 3 ? 'block' : 'none';
+    vecs = [];
+    for (let i = 0; i < p; i++) {
+        let v = Array(n).fill(0);
+        if (i < n) v[i] = 2; else { v[0] = 1; v[n-1] = 1; }
+        vecs.push(v);
+    }
+    buildInputs();
+    solveAll();
+}
+
+function loadPreset(name, btn) {
+    document.querySelectorAll('.presets-bar .btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    if (name === 'p_gt_n') { n = 2; p = 3; vecs = [[2, 0.5], [0.5, 2], [2.5, 2.5]]; }
+    else if (name === 'r2_indep') { n = 2; p = 2; vecs = [[2, 1], [1, 2.5]]; }
+    else if (name === 'r3_coplanar') { n = 3; p = 3; vecs = [[2, 0, 0.5], [0, 2, 0.5], [2, 2, 1]]; }
+    else if (name === 'r3_indep') { n = 3; p = 3; vecs = [[2, 0, 0], [0, 2, 0], [0.5, 0.5, 2]]; }
+    document.getElementById('dimSel').value = n;
+    document.getElementById('countSel').value = p;
+    document.getElementById('rotBar').style.display = n === 3 ? 'block' : 'none';
+    buildInputs();
+    solveAll();
+}
+
+function buildInputs() {
+    const colors = ['#2563EB', '#059669', '#D97706', '#7C3AED'];
+    let html = '';
+    vecs.forEach((v, idx) => {
+        html += `<div class="vec-box"><label style="color:${colors[idx]}">v${idx+1}</label>`;
+        for (let r = 0; r < n; r++) {
+            html += `<input type="number" step="0.5" value="${v[r]}" oninput="vecs[${idx}][${r}]=parseFloat(this.value)||0; solveAll()">`;
+        }
+        html += `</div>`;
+    });
+    document.getElementById('vecInputs').innerHTML = html;
+}
+
+function rrefHomogeneous(A) {
+    const m = A.length, cols = A[0].length;
+    let M = A.map(r => [...r]);
+    let steps = [`Matrix A (${m}×${cols}):\n` + fmt(M)];
+    let pr = 0, pivotCols = [];
+
+    for (let c = 0; c < cols && pr < m; c++) {
+        let best = pr;
+        for (let r = pr + 1; r < m; r++) if (Math.abs(M[r][c]) > Math.abs(M[best][c])) best = r;
+        if (Math.abs(M[best][c]) < 1e-9) continue;
+        if (best !== pr) { [M[pr], M[best]] = [M[best], M[pr]]; steps.push(`R${pr+1} <-> R${best+1}:\n` + fmt(M)); }
+        let piv = M[pr][c];
+        if (Math.abs(piv - 1) > 1e-9) {
+            for (let j = c; j < cols; j++) M[pr][j] /= piv;
+            steps.push(`R${pr+1} <- R${pr+1} / (${piv.toFixed(2)}):\n` + fmt(M));
+        }
+        for (let r = 0; r < m; r++) {
+            if (r !== pr && Math.abs(M[r][c]) > 1e-9) {
+                let f = M[r][c];
+                for (let j = c; j < cols; j++) M[r][j] -= f * M[pr][j];
+                steps.push(`R${r+1} <- R${r+1} - (${f.toFixed(2)}) R${pr+1}:\n` + fmt(M));
+            }
+        }
+        pivotCols.push(c);
+        pr++;
+    }
+    return { M, pivotCols, rank: pivotCols.length, steps };
+}
+
+function fmt(M) {
+    return M.map(r => '[ ' + r.map(v => (Math.abs(v)<1e-9?'0.00':v.toFixed(2)).padStart(6)).join(' ') + ' ]').join('\n');
+}
+
+function solveAll() {
+    let A = [];
+    for (let r = 0; r < n; r++) A.push(vecs.map(v => v[r]));
+    const res = rrefHomogeneous(A);
+    const indep = res.rank === p;
+    const freeCols = [];
+    for (let c = 0; c < p; c++) if (!res.pivotCols.includes(c)) freeCols.push(c);
+
+    let depMsg = '';
+    if (!indep) {
+        let fc = freeCols[0];
+        let terms = [];
+        res.pivotCols.forEach((pc, rowIdx) => {
+            let coef = -res.M[rowIdx][fc];
+            if (Math.abs(coef) > 1e-7) terms.push(`${coef.toFixed(2)}·v${pc+1}`);
+        });
+        depMsg = `<div style="margin-top:8px; padding:8px; background:#FEF2F2; border:1px solid #FECACA; border-radius:6px; font-family:monospace; font-size:0.8rem; color:#991B1B;">
+            <strong>Non-Trivial Dependence Relation:</strong><br>
+            v${fc+1} = ${terms.length ? terms.join(' + ') : '0'}
+        </div>`;
+    } else {
+        depMsg = `<div style="margin-top:8px; padding:8px; background:#F0FDF4; border:1px solid #BBF7D0; border-radius:6px; font-family:monospace; font-size:0.8rem; color:#064E3B;">
+            Only trivial solution c₁ = … = c${p} = 0 exists. Every vector is essential.
+        </div>`;
+    }
+
+    document.getElementById('diagResult').innerHTML = `
+        <div>
+            <span class="badge ${indep ? 'badge-ok' : 'badge-no'}">
+                ${indep ? '✓ Linearly Independent' : '✗ Linearly Dependent'}
+            </span>
+        </div>
+        <div style="font-family:monospace; font-size:0.82rem; margin-top:8px; color:#334155;">
+            Vectors (p): <strong>${p}</strong> &bull; Space Dim (n): <strong>${n}</strong> &bull; Rank: <strong>${res.rank}</strong> &bull; Free Vars: <strong>${p - res.rank}</strong>
+            ${p > n ? '<br><span style="color:#B91C1C; font-weight:700;">Dimensional Bound Theorem: p > n ⇒ Guaranteed Dependent!</span>' : ''}
+        </div>
+        ${depMsg}
+    `;
+    document.getElementById('rrefBox').innerHTML = `<pre style="margin:0; white-space:pre-wrap; line-height:1.45;">${res.steps.join('\n\n')}</pre>`;
+    drawCanvas(res);
+}
+
+function drawCanvas(res) {
+    const canvas = document.getElementById('indepCanvas');
+    const ctx = canvas.getContext('2d');
+    const w = canvas.parentElement.clientWidth, h = 370, dpr = window.devicePixelRatio || 1;
+    canvas.width = w*dpr; canvas.height = h*dpr; ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, w, h);
+    const ox = w/2, oy = h/2, unit = 42;
+    const colors = ['#2563EB', '#059669', '#D97706', '#7C3AED'];
+
+    if (n === 2) {
+        ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(w, oy); ctx.moveTo(ox, 0); ctx.lineTo(ox, h); ctx.stroke();
+        vecs.forEach((v, i) => {
+            const isPivot = res.pivotCols.includes(i);
+            drawArrow(ctx, ox, oy, ox + v[0]*unit, oy - v[1]*unit, colors[i], `v${i+1}${isPivot?'':' (dep)'}`, !isPivot);
+        });
+    } else {
+        const yaw = parseFloat(document.getElementById('yaw').value);
+        const pitch = parseFloat(document.getElementById('pitch').value);
+        const proj = (x,y,z) => {
+            const x1 = x*Math.cos(yaw) - y*Math.sin(yaw);
+            const y1 = x*Math.sin(yaw) + y*Math.cos(yaw);
+            const z2 = y1*Math.sin(pitch) + z*Math.cos(pitch);
+            return [ox + x1*unit, oy - z2*unit];
+        };
+        [[3,0,0,'X'],[0,3,0,'Y'],[0,0,3,'Z']].forEach(([x,y,z,l]) => {
+            const [px,py] = proj(x,y,z);
+            ctx.strokeStyle='#cbd5e1'; ctx.beginPath(); ctx.moveTo(ox,oy); ctx.lineTo(px,py); ctx.stroke();
+            ctx.fillStyle='#94a3b8'; ctx.font='11px monospace'; ctx.fillText(l, px+4, py);
+        });
+        vecs.forEach((v, i) => {
+            const isPivot = res.pivotCols.includes(i);
+            const [px,py] = proj(v[0],v[1],v[2]);
+            drawArrow(ctx, ox, oy, px, py, colors[i], `v${i+1}${isPivot?'':' (dep)'}`, !isPivot);
+        });
+    }
+}
+
+function drawArrow(ctx, x1, y1, x2, y2, color, lbl, dashed) {
+    ctx.save(); ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = dashed ? 2 : 3;
+    if (dashed) ctx.setLineDash([5,4]);
+    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+    ctx.setLineDash([]);
+    const a = Math.atan2(y2-y1, x2-x1);
+    if (Math.hypot(x2-x1,y2-y1) > 4) {
+        ctx.beginPath(); ctx.moveTo(x2,y2);
+        ctx.lineTo(x2-8*Math.cos(a-0.45), y2-8*Math.sin(a-0.45));
+        ctx.lineTo(x2-8*Math.cos(a+0.45), y2-8*Math.sin(a+0.45)); ctx.fill();
+    }
+    ctx.font = 'bold 12px monospace'; ctx.fillText(lbl, x2+6, y2-4);
+    ctx.restore();
+}
+
+buildInputs();
+Orbit3D.bindSliders('indepCanvas', 'yaw', 'pitch', solveAll);
+solveAll();
+</script>
+</body>
+</html>

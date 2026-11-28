@@ -27,6 +27,245 @@
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
             onload="renderMathInElement(document.body);"></script>
 
+    <style>
+        /* ACM 3-Unit Horizontal Carousel */
+        .acm-carousel-wrapper {
+            position: relative;
+            margin-top: 1.2rem;
+        }
+
+        .acm-carousel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.85rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .acm-carousel-title {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .acm-carousel-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .acm-nav-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1.5px solid #cbd5e1;
+            background: #ffffff;
+            color: #0f172a;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.15rem;
+            line-height: 1;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+            padding: 0;
+        }
+
+        .acm-nav-btn:hover:not(:disabled) {
+            border-color: #064e3b;
+            background: #064e3b;
+            color: #ffffff;
+        }
+
+        .acm-nav-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+            border-color: #e2e8f0;
+        }
+
+        .acm-carousel-dots {
+            display: flex;
+            gap: 0.35rem;
+            margin-right: 0.4rem;
+        }
+
+        .acm-carousel-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #cbd5e1;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .acm-carousel-dot.active {
+            background: #d97706;
+            width: 20px;
+            border-radius: 4px;
+        }
+
+        .acm-carousel-track {
+            display: flex;
+            gap: 1.1rem;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            scroll-snap-type: x mandatory;
+            padding: 0.2rem 0.15rem 0.9rem 0.15rem;
+            scrollbar-width: thin;
+            scrollbar-color: #cbd5e1 transparent;
+        }
+
+        .acm-carousel-track::-webkit-scrollbar {
+            height: 6px;
+        }
+        .acm-carousel-track::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .acm-carousel-track::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 3px;
+        }
+
+        /* 3 cards visible at a time on wide screens, 2 on tablet, 1 on mobile */
+        .acm-unit-card {
+            flex: 0 0 calc((100% - 2.2rem) / 3);
+            min-width: 280px;
+            scroll-snap-align: start;
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1.1rem 1.15rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+            box-sizing: border-box;
+        }
+
+        .acm-unit-card:hover {
+            border-color: #064e3b;
+            box-shadow: 0 6px 16px rgba(6, 78, 59, 0.08);
+        }
+
+        @media (max-width: 992px) {
+            .acm-unit-card {
+                flex: 0 0 calc((100% - 1.1rem) / 2);
+            }
+        }
+
+        @media (max-width: 680px) {
+            .acm-unit-card {
+                flex: 0 0 100%;
+                min-width: 100%;
+            }
+        }
+
+        /* Main Teaching Page Space Optimization */
+        body.theme-teaching .teaching-hero-banner {
+            padding: 2rem 0 1.6rem;
+        }
+        body.theme-teaching .teaching-hero-grid {
+            gap: 2.2rem;
+        }
+        body.theme-teaching .teaching-hero-content h1 {
+            font-size: 2.05rem;
+            margin-bottom: 0.45rem;
+        }
+        body.theme-teaching .teaching-hero-content p {
+            font-size: 0.98rem;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+        body.theme-teaching .teaching-photo-frame {
+            max-height: 210px;
+        }
+        body.theme-teaching .teaching-photo-frame video {
+            max-height: 210px;
+            object-fit: cover;
+        }
+
+        details.clo-accordion {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 0.55rem 0.9rem;
+            margin-top: 0.65rem;
+        }
+        details.clo-accordion summary {
+            cursor: pointer;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #064e3b;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        details.clo-accordion summary::-webkit-details-marker {
+            display: none;
+        }
+        details.clo-accordion summary::after {
+            content: "▾ Expand";
+            font-size: 0.72rem;
+            color: #64748b;
+            font-weight: 600;
+        }
+        details.clo-accordion[open] summary::after {
+            content: "▴ Collapse";
+        }
+        details.clo-accordion .course-outcomes-list {
+            margin-top: 0.65rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .other-courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 1.2rem;
+        }
+        .other-courses-grid .teaching-course-card {
+            margin-bottom: 0;
+            padding: 1.35rem 1.45rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .other-courses-grid .teaching-course-card h3 {
+            font-size: 1.18rem;
+            margin-bottom: 0.45rem;
+        }
+        .other-courses-grid .teaching-course-card p {
+            font-size: 0.9rem;
+            line-height: 1.55;
+            margin-bottom: 0.5rem;
+        }
+
+        .lecture-notes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.1rem;
+        }
+
+        @media (max-width: 680px) {
+            .other-courses-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
 </head>
 
 <body class="theme-teaching">
@@ -38,7 +277,7 @@
 
         <div class="site-brand">
             <a href="index.html" class="site-title">Dr. Rishikant Rajdeepak</a>
-            <span class="site-tagline">Assistant Professor (Mathematics) &bull; DYPIU Pune</span>
+            <span class="site-tagline">D Y Patil International University, Akurdi, Pune</span>
         </div>
 
         <nav class="main-nav site-nav">
@@ -64,18 +303,10 @@
 
             <div class="teaching-hero-content">
 
-                <div style="font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: #064e3b; text-transform: uppercase; margin-bottom: 0.8rem;">
-                    Mathematics &bull; Computer Science
-                </div>
-
                 <h1>Mathematics for Computer Science</h1>
 
                 <p>
-                    Mathematics is the foundational engine of modern computing. My teaching is dedicated strictly to mathematics for computer science students—translating equations into computational algorithms and geometric intuition.
-                </p>
-
-                <p>
-                    By bypassing pure non-constructive proofs, we focus on concrete computational utility: how matrix factorizations drive machine learning, how multivariable gradients power optimization, how differential equations and Laplace transforms govern continuous systems, and how discrete transforms enable digital computing.
+                    Translating linear operators, multivariable gradients, differential equations, and integral transforms into computational algorithms and geometric intuition for computer science.
                 </p>
 
             </div>
@@ -90,329 +321,415 @@
 
     </section>
 
-    <!-- Linear Algebra Sandbox -->
-    <section class="container" style="padding: 4rem 0;">
+    <!-- ==================================================================
+         COURSES
+         ================================================================== -->
+    <section class="container" style="padding: 2rem 0 3rem;">
 
-        <div style="font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; color: #064e3b; text-transform: uppercase; margin-bottom: 0.5rem;">
-            Linear Algebra
-        </div>
-        <h2 style="font-size: 1.85rem; color: #0f172a; margin-bottom: 0.8rem; letter-spacing: -0.02em;">
-            Visualizing Linear Transformations in 2D
-        </h2>
-        <p style="font-size: 1.02rem; color: #57534e; max-width: 720px; line-height: 1.6; margin-bottom: 2rem;">
-            Instead of memorizing matrix multiplication, students interactively observe how \(A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}\) transforms space, basis vectors \(\hat{i}\) (red) and \(\hat{j}\) (blue), area scaling \(\det(A)\), and eigenspaces.
-        </p>
+        <!-- Course 1: Applied Computational Mathematics -->
+        <div class="teaching-course-card course-acm" style="border-left: 5px solid #d97706; background: #fffdf9; margin-bottom: 1.8rem; padding: 1.45rem 1.6rem;">
 
-        <div class="matrix-sandbox-box" style="background: #ffffff; border: 1px solid #e7e5e4; box-shadow: 0 4px 15px rgba(0,0,0,0.04); margin-bottom: 4rem;">
+            <h3 style="font-size: 1.45rem; color: #0f172a; margin-bottom: 0.45rem;">Applied Computational Mathematics</h3>
 
-            <div class="matrix-canvas-container" style="height: 260px;">
-                <canvas id="matrixCanvas"></canvas>
-            </div>
-
-            <div class="matrix-slider-group" style="padding: 0.8rem 0;">
-                <label>
-                    <span>a = <strong id="val-a">1.0</strong></span>
-                    <input type="range" id="slider-a" min="-2" max="2" step="0.1" value="1.0">
-                </label>
-                <label>
-                    <span>b = <strong id="val-b">0.5</strong></span>
-                    <input type="range" id="slider-b" min="-2" max="2" step="0.1" value="0.5">
-                </label>
-                <label>
-                    <span>c = <strong id="val-c">0.0</strong></span>
-                    <input type="range" id="slider-c" min="-2" max="2" step="0.1" value="0.0">
-                </label>
-                <label>
-                    <span>d = <strong id="val-d">1.0</strong></span>
-                    <input type="range" id="slider-d" min="-2" max="2" step="0.1" value="1.0">
-                </label>
-            </div>
-
-            <div style="margin-top: 1rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; font-family: var(--font-mono); color: #1e293b; border-top: 1px solid #ebdcd0; padding-top: 0.8rem;">
-                <span>Determinant: Area Scale \(\det(A) = \) <strong id="matrix-det" style="color: #064e3b;">1.00</strong></span>
-                <span>Eigen-Spectrum: <strong id="matrix-eig" style="color: #0f172a;">λ₁=1.0, λ₂=1.0</strong></span>
-                <button class="sim-btn" onclick="resetMatrix()" style="background: #064e3b; color: #ffffff; border: none; padding: 0.3rem 0.8rem; border-radius: 4px; cursor: pointer;">↺ Reset Matrix</button>
-            </div>
-
-        </div>
-
-        <!-- Courses Taught -->
-        <div style="font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; color: #064e3b; text-transform: uppercase; margin-bottom: 0.5rem;">
-            Applied Mathematics &bull; Curriculum
-        </div>
-        <h2 style="font-size: 1.85rem; color: #0f172a; margin-bottom: 2rem; letter-spacing: -0.02em;">
-            Courses &amp; Topics for Computer Science
-        </h2>
-
-        <!-- Pillar 1: Linear Algebra -->
-        <div class="teaching-course-card course-linear-algebra">
-            <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 0.4rem;">
-                <h3>Linear Algebra</h3>
-                <span style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: #9a3412; background: #fee2e2; padding: 0.2rem 0.5rem; border-radius: 3px;">
-                    Core Course
-                </span>
-            </div>
-            <p>
-                Matrix systems, elementary row operations, row reduced echelon form (RREF), the four fundamental subspaces, orthogonality and Gram-Schmidt orthogonalization, eigenvalues, eigenvectors, symmetric diagonalization, singular value decomposition (SVD), and principal component analysis (PCA).
+            <p style="font-size: 0.96rem; color: #334155; line-height: 1.58; margin-bottom: 0.65rem;">
+                Bridging linear operator geometry, multivariable and vector calculus, ordinary differential equations, Fourier/Laplace transforms, and numerical methods directly to scientific computing and machine intelligence.
             </p>
-            <div style="font-size: 0.88rem; color: #78350f; font-weight: 600; margin-bottom: 0.6rem;">
-                <span>Key Topics:</span> Matrix Factorizations (\(LU\), \(QR\), \(SVD\)) &bull; Fundamental Subspaces &bull; Spectral Decomposition &bull; Dimensionality Reduction
-            </div>
-            <div class="course-outcomes-block">
-                <div class="course-outcomes-title">Course Learning Outcomes (CLOs)</div>
+
+            <details class="clo-accordion" style="margin-bottom: 1rem;">
+                <summary>Course Learning Outcomes (CLOs 1–4)</summary>
                 <ul class="course-outcomes-list">
-                    <li><span class="co-tag">CO1</span> Solve linear systems \(A\mathbf{x} = \mathbf{b}\) via Gauss-Jordan elimination, evaluate row reduced echelon form (RREF), and determine dimensions of the four fundamental subspaces.</li>
-                    <li><span class="co-tag">CO2</span> Construct orthogonal bases using the Gram-Schmidt process, formulate projection operators, and solve least-squares optimization problems for computational data fitting.</li>
-                    <li><span class="co-tag">CO3</span> Compute eigenvalues and eigenvectors, formulate characteristic polynomials, and perform symmetric orthogonal diagonalization for decoupled state transitions.</li>
-                    <li><span class="co-tag">CO4</span> Formulate Singular Value Decomposition (\(A = U\Sigma V^T\)), derive optimal low-rank matrix approximations, and apply Principal Component Analysis (PCA) for dimensionality reduction.</li>
+                    <li><span class="co-tag">CLO 1</span> Formulate high-dimensional linear operators, compute fundamental subspace bases via Gauss-Jordan reduction, and execute spectral decompositions for dimensional reduction and linear system solvability.</li>
+                    <li><span class="co-tag">CLO 2</span> Analyze multivariable scalar loss surfaces and vector fields using gradients, Hessians, divergence, curl, and Stokes/Gauss integral theorems for constrained and unconstrained optimization.</li>
+                    <li><span class="co-tag">CLO 3</span> Model continuous and frequency-domain systems via ordinary differential equations, Fourier series, and Fourier/Laplace transforms, characterizing stability, resonance, and spectral response.</li>
+                    <li><span class="co-tag">CLO 4</span> Implement and analyze root-finding, Lagrange interpolation, quadrature, and iterative linear/ODE numerical solvers with rigorous error, stability, and convergence guarantees.</li>
                 </ul>
-            </div>
-        </div>
+            </details>
 
-        <!-- Pillar 2: Single & Multivariable Calculus -->
-        <div class="teaching-course-card">
-            <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 0.4rem;">
-                <h3>Single &amp; Multivariable Calculus</h3>
-                <span style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: #b45309; background: #fef3c7; padding: 0.2rem 0.5rem; border-radius: 3px;">
-                    Core Course
-                </span>
-            </div>
-            <p>
-                Taylor series polynomial approximations, limits and rates of change, multivariable functions, partial derivatives, gradient vectors (\(\nabla f\)), Jacobian matrices, Hessian matrices for convexity analysis, unconstrained and constrained optimization with Lagrange multipliers, and multiple integrals across 2D/3D domains.
-            </p>
-            <div style="font-size: 0.88rem; color: #92400e; font-weight: 600; margin-bottom: 0.6rem;">
-                <span>Key Topics:</span> Taylor Expansions &bull; Gradients &bull; Jacobian &amp; Hessian Matrices &bull; Lagrange Multipliers &bull; Multiple Integrals
-            </div>
-            <div class="course-outcomes-block">
-                <div class="course-outcomes-title">Course Learning Outcomes (CLOs)</div>
-                <ul class="course-outcomes-list">
-                    <li><span class="co-tag">CO1</span> Construct high-order Taylor and Maclaurin series polynomial approximations for non-linear computational functions with error estimation.</li>
-                    <li><span class="co-tag">CO2</span> Compute directional derivatives, gradient vectors (\(\nabla f\)), and Jacobian matrices for multivariable vector-valued functions in algorithm optimization.</li>
-                    <li><span class="co-tag">CO3</span> Formulate Hessian matrices to evaluate local extrema and convexity, and solve equality-constrained optimization problems using the method of Lagrange multipliers.</li>
-                    <li><span class="co-tag">CO4</span> Evaluate double and triple integrals across Cartesian, polar, and cylindrical coordinate systems for mass distribution, volume, and multi-dimensional joint densities.</li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- Pillar 3: Ordinary Differential Equations -->
-        <div class="teaching-course-card">
-            <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 0.4rem;">
-                <h3>Ordinary Differential Equations</h3>
-                <span style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: #047857; background: #ecfdf5; padding: 0.2rem 0.5rem; border-radius: 3px;">
-                    Core Course
-                </span>
-            </div>
-            <p>
-                First-order differential equations (separable, linear integrating factors, exact equations), second-order and higher-order linear ODEs with constant coefficients, systems of coupled first-order linear differential equations (\(\mathbf{\dot{x}} = A\mathbf{x}\)), phase plane analysis, stability of equilibria, and matrix exponentials \(e^{At}\).
-            </p>
-            <div style="font-size: 0.88rem; color: #065f46; font-weight: 600; margin-bottom: 0.6rem;">
-                <span>Key Topics:</span> First &amp; Higher-Order Linear ODEs &bull; Systems of Differential Equations &bull; Matrix Exponential \(e^{At}\) &bull; Phase Plane Stability
-            </div>
-            <div class="course-outcomes-block">
-                <div class="course-outcomes-title">Course Learning Outcomes (CLOs)</div>
-                <ul class="course-outcomes-list">
-                    <li><span class="co-tag">CO1</span> Formulate and solve first-order differential equations using separation of variables, integrating factors, and exact differential methods for continuous computational processes.</li>
-                    <li><span class="co-tag">CO2</span> Solve second-order and higher-order homogeneous and non-homogeneous linear differential equations using characteristic roots, undetermined coefficients, and variation of parameters.</li>
-                    <li><span class="co-tag">CO3</span> Model coupled multi-variable linear dynamic systems \(\mathbf{\dot{x}} = A\mathbf{x}\) and compute continuous-time state trajectories via the matrix exponential \(e^{At}\).</li>
-                    <li><span class="co-tag">CO4</span> Conduct phase-portrait analysis, identify fixed equilibrium points (nodes, saddles, spirals, centers), and evaluate asymptotic stability from system eigenvalue spectra.</li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- Pillar 4: Integral Transforms -->
-        <div class="teaching-course-card">
-            <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 0.4rem;">
-                <h3>Integral Transforms</h3>
-                <span style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: #4338ca; background: #e0e7ff; padding: 0.2rem 0.5rem; border-radius: 3px;">
-                    Core Course
-                </span>
-            </div>
-            <p>
-                Laplace transform definitions, linearity, shifting properties, transforms of derivatives and integrals, unit step (Heaviside) and Dirac delta functions, convolution theorem, algebraic transfer functions for initial-value ODEs, Fourier series orthogonal expansions, continuous Fourier transforms, and discrete Fourier transform (DFT / FFT).
-            </p>
-            <div style="font-size: 0.88rem; color: #3730a3; font-weight: 600; margin-bottom: 0.6rem;">
-                <span>Key Topics:</span> Laplace Transforms &bull; Initial Value ODE Solutions &bull; Convolution &bull; Fourier Series &bull; Continuous &amp; Discrete Fourier Transforms
-            </div>
-            <div class="course-outcomes-block">
-                <div class="course-outcomes-title">Course Learning Outcomes (CLOs)</div>
-                <ul class="course-outcomes-list">
-                    <li><span class="co-tag">CO1</span> Compute Laplace and inverse Laplace transforms of standard, piecewise-defined, and impulsive functions using shifting theorems and partial fraction expansions.</li>
-                    <li><span class="co-tag">CO2</span> Solve initial-value ordinary differential equations and evaluate linear time-invariant system responses using convolution and transfer functions.</li>
-                    <li><span class="co-tag">CO3</span> Expand periodic waveforms into orthogonal trigonometric and complex exponential Fourier series, evaluating harmonic coefficients and Dirichlet conditions.</li>
-                    <li><span class="co-tag">CO4</span> Apply continuous and discrete Fourier transforms (DFT/FFT) for spectral analysis, harmonic filtering, and digital signal representation in computer science.</li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- Pillar 5: Numerical Methods -->
-        <div class="teaching-course-card">
-            <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 0.4rem;">
-                <h3>Numerical Methods</h3>
-                <span style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: #475569; background: #f1f5f9; padding: 0.2rem 0.5rem; border-radius: 3px;">
-                    Core Course
-                </span>
-            </div>
-            <p>
-                Floating-point arithmetic, truncation and round-off error propagation, numerical root finding (bisection, secant, Newton-Raphson methods), numerical linear algebra (Gaussian elimination with pivoting, condition numbers, Jacobi and Gauss-Seidel iterative methods), polynomial interpolation, numerical integration, and numerical ODE solvers (Euler, Runge-Kutta RK4).
-            </p>
-            <div style="font-size: 0.88rem; color: #334155; font-weight: 600; margin-bottom: 0.6rem;">
-                <span>Key Topics:</span> Error Propagation &bull; Root Finding &bull; Iterative Linear Solvers &bull; Numerical Quadrature &bull; Runge-Kutta Methods
-            </div>
-            <div class="course-outcomes-block">
-                <div class="course-outcomes-title">Course Learning Outcomes (CLOs)</div>
-                <ul class="course-outcomes-list">
-                    <li><span class="co-tag">CO1</span> Analyze floating-point precision, machine epsilon, condition numbers, and error propagation in scientific computing pipelines.</li>
-                    <li><span class="co-tag">CO2</span> Implement and evaluate convergence rates of root-finding algorithms (Newton-Raphson, secant) and iterative linear system solvers (Jacobi, Gauss-Seidel).</li>
-                    <li><span class="co-tag">CO3</span> Construct Lagrange and Newton interpolating polynomials and approximate definite integrals using composite Newton-Cotes quadrature rules (Trapezoidal and Simpson's formulas).</li>
-                    <li><span class="co-tag">CO4</span> Formulate and implement single-step numerical integrators (Forward Euler, Modified Euler, and 4th-order Runge-Kutta RK4) for initial-value differential equations.</li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- Pillar 6: Probability & Statistics -->
-        <div class="teaching-course-card">
-            <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 0.4rem;">
-                <h3>Probability &amp; Statistics</h3>
-                <span style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: #047857; background: #ecfdf5; padding: 0.2rem 0.5rem; border-radius: 3px;">
-                    Core Course
-                </span>
-            </div>
-            <p>
-                Stevens' four scales of measurement, axiomatic probability, conditional probability, Bayes' theorem, discrete and continuous random variables, joint distributions, expectation, variance, covariance, Central Limit Theorem, hypothesis testing, and discrete-time Markov chains with transition matrices.
-            </p>
-            <div style="font-size: 0.88rem; color: #047857; font-weight: 600; margin-bottom: 0.6rem;">
-                <span>Key Topics:</span> Stevens' Measurement Scales &bull; Bayes' Theorem &bull; Probability Distributions &bull; Statistical Inference &bull; Markov Chains
-            </div>
-            <div class="course-outcomes-block">
-                <div class="course-outcomes-title">Course Learning Outcomes (CLOs)</div>
-                <ul class="course-outcomes-list">
-                    <li><span class="co-tag">CO1</span> Classify variable types across Stevens' measurement scales (nominal, ordinal, interval, ratio) and evaluate exploratory summary statistics.</li>
-                    <li><span class="co-tag">CO2</span> Apply axiomatic probability, compute conditional probabilities and Bayes' updates, and model engineering phenomena with standard distributions.</li>
-                    <li><span class="co-tag">CO3</span> Formulate joint distributions, compute covariances and correlations, and apply the Central Limit Theorem to construct confidence intervals and execute hypothesis tests.</li>
-                    <li><span class="co-tag">CO4</span> Model multi-state stochastic processes via discrete-time Markov chains, evaluate Chapman-Kolmogorov transition probabilities, and compute stationary limit distributions.</li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- Pillar 7: Quantum Computing -->
-        <div class="teaching-course-card">
-            <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 0.4rem;">
-                <h3>Quantum Computing</h3>
-                <span style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: #0369a1; background: #e0f2fe; padding: 0.2rem 0.5rem; border-radius: 3px;">
-                    Advanced Elective
-                </span>
-            </div>
-            <p>
-                Postulates of quantum mechanics, qubit state vectors, density operators, reversible logic, universal unitary gate sets, quantum entanglement, quantum teleportation, quantum Fourier transform (QFT), Grover's search algorithm, Shor's factoring algorithm, and hands-on quantum circuit implementation directly on IBM's Qiskit SDK.
-            </p>
-            <div style="font-size: 0.88rem; color: #0369a1; font-weight: 600; margin-bottom: 0.6rem;">
-                <span>Key Topics:</span> Quantum Postulates &bull; Reversible Logic &bull; Unitary Gates &bull; Quantum Algorithms &bull; IBM Qiskit Implementation
-            </div>
-            <div class="course-outcomes-block">
-                <div class="course-outcomes-title">Course Learning Outcomes (CLOs)</div>
-                <ul class="course-outcomes-list">
-                    <li><span class="co-tag">CO1</span> Formulate quantum state vectors and density operators in complex Hilbert spaces, evaluating unitary evolution and Born rule measurement probabilities.</li>
-                    <li><span class="co-tag">CO2</span> Synthesize reversible quantum logic circuits using universal single-qubit and multi-qubit unitary gate sets (Hadamard, Pauli, Phase, CNOT, Toffoli).</li>
-                    <li><span class="co-tag">CO3</span> Analyze quantum entanglement, verify Bell inequality violations, and construct protocols for quantum teleportation and superdense coding.</li>
-                    <li><span class="co-tag">CO4</span> Implement and benchmark quantum algorithms (Deutsch-Jozsa, Grover search, and Quantum Fourier Transform) using the IBM Qiskit platform.</li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- Pillar 8: Cryptography -->
-        <div class="teaching-course-card">
-            <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 0.4rem;">
-                <h3>Cryptography</h3>
-                <span style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: #7c2d12; background: #ffedd5; padding: 0.2rem 0.5rem; border-radius: 3px;">
-                    Elective
-                </span>
-            </div>
-            <p>
-                Modular arithmetic, Euclidean algorithm and extended GCD, Euler's totient function, Chinese Remainder Theorem, discrete logarithms, symmetric cryptography, asymmetric public-key cryptosystems (RSA, Diffie-Hellman, Elliptic Curve Cryptography), cryptographic hash functions, and post-quantum security foundations.
-            </p>
-            <div style="font-size: 0.88rem; color: #7c2d12; font-weight: 600; margin-bottom: 0.6rem;">
-                <span>Key Topics:</span> Modular Number Theory &bull; RSA &bull; Elliptic Curve Cryptography &bull; Cryptographic Hash Functions &bull; Post-Quantum Security
-            </div>
-            <div class="course-outcomes-block">
-                <div class="course-outcomes-title">Course Learning Outcomes (CLOs)</div>
-                <ul class="course-outcomes-list">
-                    <li><span class="co-tag">CO1</span> Formalize cryptosystems as 5-tuples \((P, C, K, E, D)\) and analyze Shannon's perfect secrecy alongside modern computational security models.</li>
-                    <li><span class="co-tag">CO2</span> Apply modular arithmetic, Extended Euclidean Algorithm, Euler's totient theorem, and Chinese Remainder Theorem for cryptographic computations.</li>
-                    <li><span class="co-tag">CO3</span> Design and evaluate symmetric block cipher architectures (Feistel networks, AES) and asymmetric cryptosystems (RSA, Diffie-Hellman, Elliptic Curve Cryptography).</li>
-                    <li><span class="co-tag">CO4</span> Formulate cryptographic hash functions (SHA-2/SHA-3), HMAC, and digital signature algorithms (RSA-PSS, ECDSA) for message integrity and identity authentication.</li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- ==================================================================
-             LECTURE NOTES & MATHEMATICAL EXPOSITIONS
-             ================================================================== -->
-        <div style="margin-top: 5rem;">
-
-            <div style="font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; color: var(--theme-brand-title, #064e3b); text-transform: uppercase; margin-bottom: 0.5rem; letter-spacing: 0.04em;">
-                Pedagogical Materials &bull; Study Resources
-            </div>
-            <h2 style="font-size: 1.85rem; color: #0f172a; margin-bottom: 1.5rem; letter-spacing: -0.02em;">
-                Course Lecture Notes &amp; Expositions
-            </h2>
-
-            <div style="display: flex; flex-direction: column; gap: 1.4rem;">
-
-                <!-- Note 1: SVD and Eigenvalues -->
-                <div style="background: #ffffff; border: 1px solid var(--theme-header-border, #ebdcd0); border-left: 4px solid var(--theme-brand-title, #064e3b); border-radius: 6px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);">
-                    <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 0.4rem;">
-                        <h3 style="font-size: 1.15rem; color: #0f172a; margin: 0;">
-                            Eigenvalues &amp; Singular Value Decomposition
-                        </h3>
-                        <span style="font-family: var(--font-mono); font-size: 0.80rem; color: var(--theme-brand-title, #064e3b); font-weight: 700; background: var(--theme-nav-hover-bg, #fbf0e8); padding: 0.2rem 0.5rem; border-radius: 3px;">
-                            Lecture Note &bull; Linear Algebra
-                        </span>
+            <!-- Units with Interactive Carousel -->
+            <div style="margin-top: 1rem; border-top: 1px solid #e2e8f0; padding-top: 0.9rem;">
+                <!-- Units Carousel Header -->
+                <div class="acm-carousel-wrapper">
+                    <div class="acm-carousel-header">
+                        <div class="acm-carousel-title">
+                            Course Units
+                            <span style="color: #64748b; font-weight: 500; font-size: 0.78rem; text-transform: none;">(6 Units &bull; Scroll to explore)</span>
+                        </div>
+                        <div class="acm-carousel-controls">
+                            <div class="acm-carousel-dots">
+                                <span class="acm-carousel-dot active" onclick="scrollAcmToCard(0)" title="Unit 1: Linear Algebra"></span>
+                                <span class="acm-carousel-dot" onclick="scrollAcmToCard(1)" title="Unit 2: Differential Calculus"></span>
+                                <span class="acm-carousel-dot" onclick="scrollAcmToCard(2)" title="Unit 3: Vector Calculus"></span>
+                                <span class="acm-carousel-dot" onclick="scrollAcmToCard(3)" title="Unit 4: Ordinary Differential Equations"></span>
+                                <span class="acm-carousel-dot" onclick="scrollAcmToCard(4)" title="Unit 5: Fourier Analysis &amp; Transforms"></span>
+                                <span class="acm-carousel-dot" onclick="scrollAcmToCard(5)" title="Unit 6: Numerical Methods"></span>
+                            </div>
+                            <button id="acm-prev-btn" class="acm-nav-btn" onclick="scrollAcmCarousel(-1)" aria-label="Previous Units" disabled>&lsaquo;</button>
+                            <button id="acm-next-btn" class="acm-nav-btn" onclick="scrollAcmCarousel(1)" aria-label="Next Units">&rsaquo;</button>
+                        </div>
                     </div>
-                    <p style="font-size: 0.94rem; color: #57534e; line-height: 1.6; margin-bottom: 0.6rem;">
-                        Singular Value Decomposition (SVD), spectral theorem, dimensionality reduction, principal components, and low-rank matrix approximations.
-                    </p>
-                    <div style="font-size: 0.85rem; color: var(--theme-brand-title, #064e3b); font-weight: 600;">
-                        <span>Core Topics:</span> Orthonormal Bases &bull; Outer Product Expansions &bull; Low-Rank Approximations
+
+                    <!-- 3-Unit Horizontal Carousel Track -->
+                    <div id="acm-carousel-track" class="acm-carousel-track">
+
+                        <!-- Card 1: Linear Algebra -->
+                        <div class="acm-unit-card" id="card-u1">
+                            <div>
+                                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.35rem;">
+                                    <div>
+                                        <div style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: #064e3b; text-transform: uppercase;">Unit 1 &bull; 13 Modules</div>
+                                        <h4 style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin: 0.15rem 0 0 0;">Linear Algebra</h4>
+                                    </div>
+                                    <a href="acm-linear-algebra.html" style="display: inline-flex; align-items: center; gap: 0.25rem; background: #fef3c7; color: #92400e !important; border: 1px solid #f59e0b; padding: 0.35rem 0.65rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; font-family: var(--font-mono); text-decoration: none; box-shadow: 0 2px 4px rgba(6, 78, 59, 0.2); white-space: nowrap;">
+                                        Open Unit &nearr;
+                                    </a>
+                                </div>
+                                <div style="font-size: 0.78rem; font-family: var(--font-mono); color: #64748b; margin-bottom: 0.65rem;">
+                                    Space Transformations &bull; Eigenspaces &bull; Projections
+                                </div>
+                                <div style="height: 140px; background: #ffffff; border-radius: 6px; border: 1px solid #e2e8f0; position: relative; overflow: hidden; margin-bottom: 0.65rem;">
+                                    <canvas id="matrixCanvas" style="width: 100%; height: 100%; display: block;"></canvas>
+                                </div>
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem 0.75rem; font-size: 0.76rem; font-family: var(--font-mono); margin-bottom: 0.5rem;">
+                                    <label style="display: flex; justify-content: space-between; align-items: center;">
+                                        <span>a=<strong id="val-a">1.0</strong></span>
+                                        <input type="range" id="slider-a" min="-2" max="2" step="0.1" value="1.0" style="width: 58px; height: 4px; accent-color: #064e3b;">
+                                    </label>
+                                    <label style="display: flex; justify-content: space-between; align-items: center;">
+                                        <span>b=<strong id="val-b">0.5</strong></span>
+                                        <input type="range" id="slider-b" min="-2" max="2" step="0.1" value="0.5" style="width: 58px; height: 4px; accent-color: #064e3b;">
+                                    </label>
+                                    <label style="display: flex; justify-content: space-between; align-items: center;">
+                                        <span>c=<strong id="val-c">0.0</strong></span>
+                                        <input type="range" id="slider-c" min="-2" max="2" step="0.1" value="0.0" style="width: 58px; height: 4px; accent-color: #064e3b;">
+                                    </label>
+                                    <label style="display: flex; justify-content: space-between; align-items: center;">
+                                        <span>d=<strong id="val-d">1.0</strong></span>
+                                        <input type="range" id="slider-d" min="-2" max="2" step="0.1" value="1.0" style="width: 58px; height: 4px; accent-color: #064e3b;">
+                                    </label>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; font-family: var(--font-mono); color: #334155; border-top: 1px solid #f1f5f9; padding-top: 0.45rem;">
+                                    <span>\(\det(A)=\)<strong id="matrix-det" style="color: #064e3b;">1.00</strong></span>
+                                    <span id="matrix-eig" style="color: #0f172a;">λ₁=1.0, λ₂=1.0</span>
+                                    <button onclick="resetMatrix()" style="background: #f1f5f9; color: #064e3b; border: 1px solid #cbd5e1; padding: 0.15rem 0.45rem; border-radius: 3px; cursor: pointer; font-size: 0.72rem; font-family: var(--font-mono);">↺</button>
+                                </div>
+                            </div>
+                            <p style="font-size: 0.82rem; color: #475569; line-height: 1.45; margin: 0.65rem 0 0 0; border-top: 1px solid #f1f5f9; padding-top: 0.5rem;">
+                                Matrix \(A\) transforms coordinate grids; reveals area scaling \(\det(A)\) and invariant eigenspaces.
+                            </p>
+                        </div>
+
+                        <!-- Card 2: Differential Calculus -->
+                        <div class="acm-unit-card" id="card-u2">
+                            <div>
+                                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.35rem;">
+                                    <div>
+                                        <div style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: #c2410c; text-transform: uppercase;">Unit 2 &bull; 6 Modules</div>
+                                        <h4 style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin: 0.15rem 0 0 0;">Differential Calculus</h4>
+                                    </div>
+                                    <a href="acm-differential-calculus.html" style="display: inline-flex; align-items: center; gap: 0.25rem; background: #fef3c7; color: #92400e !important; border: 1px solid #f59e0b; padding: 0.35rem 0.65rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; font-family: var(--font-mono); text-decoration: none; box-shadow: 0 2px 4px rgba(194, 65, 12, 0.2); white-space: nowrap;">
+                                        Open Unit &nearr;
+                                    </a>
+                                </div>
+                                <div style="font-size: 0.78rem; font-family: var(--font-mono); color: #64748b; margin-bottom: 0.65rem;">
+                                    Contours &bull; Gradients &bull; Hessian &amp; Extrema
+                                </div>
+                                <div style="height: 140px; background: #ffffff; border-radius: 6px; border: 1px solid #e2e8f0; position: relative; overflow: hidden; margin-bottom: 0.65rem;">
+                                    <canvas id="mvcCanvas" style="width: 100%; height: 100%; display: block;"></canvas>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; font-family: var(--font-mono); color: #334155; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 4px; padding: 0.4rem 0.55rem;">
+                                    <span>Loss: <strong id="mvc-stat-loss" style="color: #c2410c;">0.00</strong></span>
+                                    <span>\(\|\nabla f\|\): <strong id="mvc-stat-grad" style="color: #0284c7;">0.00</strong></span>
+                                    <span>Step: <strong id="mvc-stat-step" style="color: #0f172a;">0</strong></span>
+                                    <button onclick="resetMvcParticle()" style="background: #ffffff; color: #c2410c; border: 1px solid #cbd5e1; padding: 0.15rem 0.45rem; border-radius: 3px; cursor: pointer; font-size: 0.72rem; font-family: var(--font-mono);">↺ Drop</button>
+                                </div>
+                            </div>
+                            <p style="font-size: 0.82rem; color: #475569; line-height: 1.45; margin: 0.65rem 0 0 0; border-top: 1px solid #f1f5f9; padding-top: 0.5rem;">
+                                Particle executes iterative gradient descent steps (\(-\eta \nabla f\)) down curvature contours toward minimum.
+                            </p>
+                        </div>
+
+                        <!-- Card 3: Vector Calculus -->
+                        <div class="acm-unit-card" id="card-u3">
+                            <div>
+                                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.35rem;">
+                                    <div>
+                                        <div style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: #059669; text-transform: uppercase;">Unit 3 &bull; 5 Modules</div>
+                                        <h4 style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin: 0.15rem 0 0 0;">Vector Calculus</h4>
+                                    </div>
+                                    <a href="acm-vector-calculus.html" style="display: inline-flex; align-items: center; gap: 0.25rem; background: #fef3c7; color: #92400e !important; border: 1px solid #f59e0b; padding: 0.35rem 0.65rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; font-family: var(--font-mono); text-decoration: none; box-shadow: 0 2px 4px rgba(5, 150, 105, 0.2); white-space: nowrap;">
+                                        Open Unit &nearr;
+                                    </a>
+                                </div>
+                                <div style="font-size: 0.78rem; font-family: var(--font-mono); color: #64748b; margin-bottom: 0.65rem;">
+                                    Divergence &bull; Curl &bull; Green's &amp; Stokes' Theorems
+                                </div>
+                                <div style="height: 140px; background: #ffffff; border-radius: 6px; border: 1px solid #e2e8f0; position: relative; overflow: hidden; margin-bottom: 0.65rem;">
+                                    <canvas id="vcCanvas" style="width: 100%; height: 100%; display: block;"></canvas>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; font-family: var(--font-mono); color: #334155; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 4px; padding: 0.4rem 0.55rem;">
+                                    <span>Field: \(\mathbf{F}(x,y)\)</span>
+                                    <span>Circ: <strong style="color: #0284c7;">\(\oint \mathbf{F}{\cdot}d\mathbf{r}\)</strong></span>
+                                    <span style="color: #059669; font-weight: 600;">\(\nabla \times \mathbf{F}\) (Vortex)</span>
+                                </div>
+                            </div>
+                            <p style="font-size: 0.82rem; color: #475569; line-height: 1.45; margin: 0.65rem 0 0 0; border-top: 1px solid #f1f5f9; padding-top: 0.5rem;">
+                                Particle tracers circulate along field streamlines exhibiting rotational curl vorticity and divergence.
+                            </p>
+                        </div>
+
+                        <!-- Card 4: Ordinary Differential Equations -->
+                        <div class="acm-unit-card" id="card-u4">
+                            <div>
+                                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.35rem;">
+                                    <div>
+                                        <div style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: #0284c7; text-transform: uppercase;">Unit 4 &bull; 4 Modules</div>
+                                        <h4 style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin: 0.15rem 0 0 0;">Ordinary Differential Equations</h4>
+                                    </div>
+                                    <a href="acm-ordinary-differential-equations.html" style="display: inline-flex; align-items: center; gap: 0.25rem; background: #fef3c7; color: #92400e !important; border: 1px solid #f59e0b; padding: 0.35rem 0.65rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; font-family: var(--font-mono); text-decoration: none; box-shadow: 0 2px 4px rgba(2, 132, 199, 0.2); white-space: nowrap;">
+                                        Open Unit &nearr;
+                                    </a>
+                                </div>
+                                <div style="font-size: 0.78rem; font-family: var(--font-mono); color: #64748b; margin-bottom: 0.65rem;">
+                                    Damping &bull; Resonance &bull; Phase Portraits
+                                </div>
+                                <div style="height: 140px; background: #ffffff; border-radius: 6px; border: 1px solid #e2e8f0; position: relative; overflow: hidden; margin-bottom: 0.65rem;">
+                                    <canvas id="odeCanvas" style="width: 100%; height: 100%; display: block;"></canvas>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; font-family: var(--font-mono); color: #334155; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 4px; padding: 0.4rem 0.55rem;">
+                                    <span>\(\mathbf{\dot{x}} = A\mathbf{x}\)</span>
+                                    <span>Tr: <strong style="color: #064e3b;">-0.40</strong></span>
+                                    <span>Det: <strong style="color: #064e3b;">1.04</strong></span>
+                                    <span style="color: #0f172a; font-weight: 600;">Stable Spiral</span>
+                                </div>
+                            </div>
+                            <p style="font-size: 0.82rem; color: #475569; line-height: 1.45; margin: 0.65rem 0 0 0; border-top: 1px solid #f1f5f9; padding-top: 0.5rem;">
+                                Phase portrait trajectories continuously spiral into a stable attractor equilibrium focus.
+                            </p>
+                        </div>
+
+                        <!-- Card 5: Fourier Analysis & Transforms -->
+                        <div class="acm-unit-card" id="card-u5">
+                            <div>
+                                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.35rem;">
+                                    <div>
+                                        <div style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: #4f46e5; text-transform: uppercase;">Unit 5 &bull; 4 Modules</div>
+                                        <h4 style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin: 0.15rem 0 0 0;">Fourier &amp; Laplace Transforms</h4>
+                                    </div>
+                                    <a href="acm-fourier-transforms.html" style="display: inline-flex; align-items: center; gap: 0.25rem; background: #fef3c7; color: #92400e !important; border: 1px solid #f59e0b; padding: 0.35rem 0.65rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; font-family: var(--font-mono); text-decoration: none; box-shadow: 0 2px 4px rgba(79, 70, 229, 0.2); white-space: nowrap;">
+                                        Open Unit &nearr;
+                                    </a>
+                                </div>
+                                <div style="font-size: 0.78rem; font-family: var(--font-mono); color: #64748b; margin-bottom: 0.65rem;">
+                                    Fourier Series &bull; DFT / FFT &bull; Laplace &amp; Convolution
+                                </div>
+                                <div style="height: 140px; background: #ffffff; border-radius: 6px; border: 1px solid #e2e8f0; position: relative; overflow: hidden; margin-bottom: 0.65rem;">
+                                    <canvas id="fourierCanvas" style="width: 100%; height: 100%; display: block;"></canvas>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; font-family: var(--font-mono); color: #334155; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 4px; padding: 0.35rem 0.55rem;">
+                                    <span>Harmonics N: <strong id="fourier-n-val" style="color: #4f46e5;">5</strong></span>
+                                    <input type="range" id="fourier-n-slider" min="1" max="15" step="2" value="5" style="width: 90px; accent-color: #4f46e5;">
+                                    <span style="color: #64748b;">Gibbs ~9%</span>
+                                </div>
+                            </div>
+                            <p style="font-size: 0.82rem; color: #475569; line-height: 1.45; margin: 0.65rem 0 0 0; border-top: 1px solid #f1f5f9; padding-top: 0.5rem;">
+                                Odd harmonic sine sum \(\sum \frac{\sin(n x)}{n}\) synthesizing a square wave in the frequency domain.
+                            </p>
+                        </div>
+
+                        <!-- Card 6: Numerical Methods -->
+                        <div class="acm-unit-card" id="card-u6">
+                            <div>
+                                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.35rem;">
+                                    <div>
+                                        <div style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: #334155; text-transform: uppercase;">Unit 6 &bull; 4 Modules</div>
+                                        <h4 style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin: 0.15rem 0 0 0;">Numerical Methods</h4>
+                                    </div>
+                                    <a href="acm-numerical-methods.html" style="display: inline-flex; align-items: center; gap: 0.25rem; background: #fef3c7; color: #92400e !important; border: 1px solid #f59e0b; padding: 0.35rem 0.65rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; font-family: var(--font-mono); text-decoration: none; box-shadow: 0 2px 4px rgba(51, 65, 85, 0.2); white-space: nowrap;">
+                                        Open Unit &nearr;
+                                    </a>
+                                </div>
+                                <div style="font-size: 0.78rem; font-family: var(--font-mono); color: #64748b; margin-bottom: 0.65rem;">
+                                    Conditioning &bull; Root Finding &bull; Quadrature &amp; RK4
+                                </div>
+                                <div style="height: 140px; background: #ffffff; border-radius: 6px; border: 1px solid #e2e8f0; position: relative; overflow: hidden; margin-bottom: 0.65rem;">
+                                    <canvas id="numCanvas" style="width: 100%; height: 100%; display: block;"></canvas>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; font-family: var(--font-mono); color: #334155; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 4px; padding: 0.4rem 0.55rem;">
+                                    <span>Newton: \(x^2 - 2 = 0\)</span>
+                                    <span>\(x_k\): <strong id="num-stat-xk" style="color: #064e3b;">1.4142</strong></span>
+                                </div>
+                            </div>
+                            <p style="font-size: 0.82rem; color: #475569; line-height: 1.45; margin: 0.65rem 0 0 0; border-top: 1px solid #f1f5f9; padding-top: 0.5rem;">
+                                Quadratic tangent-line convergence of Newton-Raphson iterates toward \(\sqrt{2} \approx 1.4142\).
+                            </p>
+                        </div>
+
                     </div>
                 </div>
 
-                <!-- Note 2: Quantum Unitary Transformations -->
-                <div style="background: #ffffff; border: 1px solid var(--theme-header-border, #ebdcd0); border-left: 4px solid var(--theme-brand-title, #064e3b); border-radius: 6px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);">
-                    <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 0.4rem;">
-                        <h3 style="font-size: 1.15rem; color: #0f172a; margin: 0;">
-                            Unitary Gates &amp; Quantum Circuits
-                        </h3>
-                        <span style="font-family: var(--font-mono); font-size: 0.80rem; color: var(--theme-brand-title, #064e3b); font-weight: 700; background: var(--theme-nav-hover-bg, #fbf0e8); padding: 0.2rem 0.5rem; border-radius: 3px;">
-                            Lecture Note &bull; Quantum Computing
-                        </span>
-                    </div>
-                    <p style="font-size: 0.94rem; color: #57534e; line-height: 1.6; margin-bottom: 0.6rem;">
-                        Complex Hilbert spaces, tensor products, unitary state preservation, and multi-qubit circuit synthesis.
-                    </p>
-                    <div style="font-size: 0.85rem; color: var(--theme-brand-title, #064e3b); font-weight: 600;">
-                        <span>Core Topics:</span> Unitary Operators &bull; Reversible Logic &bull; Pauli Matrices &bull; Qiskit Implementation
-                    </div>
-                </div>
+            </div>
 
-                <!-- Note 3: Transforms -->
-                <div style="background: #ffffff; border: 1px solid var(--theme-header-border, #ebdcd0); border-left: 4px solid var(--theme-brand-title, #064e3b); border-radius: 6px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);">
-                    <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 0.4rem;">
-                        <h3 style="font-size: 1.15rem; color: #0f172a; margin: 0;">
-                            Laplace &amp; Fourier Transforms
-                        </h3>
-                        <span style="font-family: var(--font-mono); font-size: 0.80rem; color: var(--theme-brand-title, #064e3b); font-weight: 700; background: var(--theme-nav-hover-bg, #fbf0e8); padding: 0.2rem 0.5rem; border-radius: 3px;">
-                            Lecture Note &bull; Integral Transforms
-                        </span>
-                    </div>
-                    <p style="font-size: 0.94rem; color: #57534e; line-height: 1.6; margin-bottom: 0.6rem;">
-                        Laplace operational calculus for differential equations, convolution, Fourier series, and harmonic decomposition.
-                    </p>
-                    <div style="font-size: 0.85rem; color: var(--theme-brand-title, #064e3b); font-weight: 600;">
-                        <span>Core Topics:</span> Shifting Theorems &bull; Convolution &bull; Dirac Delta &bull; Fourier Inversion
-                    </div>
-                </div>
-                </div>
+        </div>
 
+        <!-- Course 2: Cryptography -->
+        <div class="teaching-course-card" style="border-left: 5px solid #b45309; background: #fffdf9; margin-bottom: 1.8rem; padding: 1.45rem 1.6rem;">
+
+            <h3 style="font-size: 1.45rem; color: #0f172a; margin-bottom: 0.45rem;">Cryptography</h3>
+
+            <p style="font-size: 0.96rem; color: #334155; line-height: 1.58; margin-bottom: 0.65rem;">
+                Number theory, modular algebra, finite fields \(\mathrm{GF}(2^8)\), elliptic curve cryptography, probabilistic cryptanalysis, information-theoretic secrecy, and digital signatures.
+            </p>
+
+            <details class="clo-accordion" style="margin-bottom: 1rem;">
+                <summary>Course Learning Outcomes (CLOs 1–5)</summary>
+                <ul class="course-outcomes-list">
+                    <li><span class="co-tag">CLO 1</span> Prove and execute divisibility, modular congruences, Extended Euclidean Algorithm, Chinese Remainder Theorem, Euler's totient theorem, and Miller-Rabin primality testing for Classical Ciphers and RSA.</li>
+                    <li><span class="co-tag">CLO 2</span> Analyze cyclic groups, primitive roots, polynomial rings, Galois Fields \(\mathrm{GF}(2^8)\), and LFSRs; evaluate SPN/Feistel confusion-diffusion and AES transformations.</li>
+                    <li><span class="co-tag">CLO 3</span> Apply quadratic residuosity and elliptic curve chord-and-tangent group laws over \(\mathbb{R}\) and \(E(\mathbb{F}_p)\) to Rabin, Goldwasser-Micali, DLP/ElGamal, and ECDH.</li>
+                    <li><span class="co-tag">CLO 4</span> Apply Bayes' theorem, concentration bounds, Birthday collision bounds, and Matsui's Piling-Up Lemma to frequency analysis, hash security reductions, and linear/differential cryptanalysis.</li>
+                    <li><span class="co-tag">CLO 5</span> Prove Shannon's entropy bounds, perfect secrecy, and unicity distance; analyze EUF-CMA digital signatures (RSA-FDH, ECDSA) and nonce-reuse vulnerabilities.</li>
+                </ul>
+            </details>
+
+            <!-- Units with Interactive Carousel -->
+            <div style="margin-top: 1rem; border-top: 1px solid #e2e8f0; padding-top: 0.9rem;">
+                <div class="acm-carousel-wrapper">
+                    <div class="acm-carousel-header">
+                        <div class="acm-carousel-title">
+                            Course Units
+                            <span style="color: #64748b; font-weight: 500; font-size: 0.78rem; text-transform: none;">(4 Units &bull; Scroll to explore)</span>
+                        </div>
+                        <div class="acm-carousel-controls">
+                            <div class="acm-carousel-dots">
+                                <span class="acm-carousel-dot crypto-carousel-dot active" onclick="scrollCryptoToCard(0)" title="Unit 1: Number Theory &amp; Modular Algebra"></span>
+                                <span class="acm-carousel-dot crypto-carousel-dot" onclick="scrollCryptoToCard(1)" title="Unit 2: Finite Fields &amp; Elliptic Curves"></span>
+                                <span class="acm-carousel-dot crypto-carousel-dot" onclick="scrollCryptoToCard(2)" title="Unit 3: Probability &amp; Cryptanalytic Bias"></span>
+                                <span class="acm-carousel-dot crypto-carousel-dot" onclick="scrollCryptoToCard(3)" title="Unit 4: Information Theory &amp; Digital Signatures"></span>
+                            </div>
+                            <button id="crypto-prev-btn" class="acm-nav-btn" onclick="scrollCryptoCarousel(-1)" aria-label="Previous Units" disabled>&lsaquo;</button>
+                            <button id="crypto-next-btn" class="acm-nav-btn" onclick="scrollCryptoCarousel(1)" aria-label="Next Units">&rsaquo;</button>
+                        </div>
+                    </div>
+
+                    <div id="crypto-carousel-track" class="acm-carousel-track">
+
+                        <!-- Unit 1 -->
+                        <div class="acm-unit-card">
+                            <div>
+                                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.35rem;">
+                                    <div>
+                                        <div style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: #92400e; text-transform: uppercase;">Unit 1 &bull; 3 Modules</div>
+                                        <h4 style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin: 0.15rem 0 0 0;">Number Theory &amp; Modular Algebra</h4>
+                                    </div>
+                                    <a href="cryptography.html#u1" style="display: inline-flex; align-items: center; gap: 0.25rem; background: #fef3c7; color: #92400e !important; border: 1px solid #f59e0b; padding: 0.35rem 0.65rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; font-family: var(--font-mono); text-decoration: none; box-shadow: 0 2px 4px rgba(146, 64, 14, 0.2); white-space: nowrap;">
+                                        Open Unit &nearr;
+                                    </a>
+                                </div>
+                                <div style="font-size: 0.78rem; font-family: var(--font-mono); color: #64748b; margin-bottom: 0.65rem;">
+                                    Modular Rings &bull; EEA &amp; CRT &bull; RSA
+                                </div>
+                                <div style="height: 140px; background: #ffffff; border-radius: 6px; border: 1px solid #e2e8f0; position: relative; overflow: hidden; margin-bottom: 0.65rem;">
+                                    <canvas id="cryptoU1Canvas" style="width: 100%; height: 100%; display: block;"></canvas>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; font-family: var(--font-mono); color: #334155; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 4px; padding: 0.35rem 0.55rem;">
+                                    <span>Modulus m: <strong id="crypto-u1-m-val" style="color: #92400e;">17</strong></span>
+                                    <input type="range" id="crypto-u1-m" min="7" max="31" step="2" value="17" style="width: 95px; accent-color: #92400e;" oninput="drawCryptoU1()">
+                                    <span>\(x \mapsto 3x \bmod m\)</span>
+                                </div>
+                            </div>
+                            <p style="font-size: 0.82rem; color: #475569; line-height: 1.45; margin: 0.65rem 0 0 0; border-top: 1px solid #f1f5f9; padding-top: 0.5rem;">
+                                Modular multiplication orbits on \(\mathbb{Z}_m\), B&eacute;zout inverses, CRT, and RSA trapdoors.
+                            </p>
+                        </div>
+
+                        <!-- Unit 2 -->
+                        <div class="acm-unit-card">
+                            <div>
+                                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.35rem;">
+                                    <div>
+                                        <div style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: #064e3b; text-transform: uppercase;">Unit 2 &bull; 4 Modules</div>
+                                        <h4 style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin: 0.15rem 0 0 0;">Finite Fields &amp; Elliptic Curves</h4>
+                                    </div>
+                                    <a href="cryptography.html#u2" style="display: inline-flex; align-items: center; gap: 0.25rem; background: #fef3c7; color: #92400e !important; border: 1px solid #f59e0b; padding: 0.35rem 0.65rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; font-family: var(--font-mono); text-decoration: none; box-shadow: 0 2px 4px rgba(6, 78, 59, 0.2); white-space: nowrap;">
+                                        Open Unit &nearr;
+                                    </a>
+                                </div>
+                                <div style="font-size: 0.78rem; font-family: var(--font-mono); color: #64748b; margin-bottom: 0.65rem;">
+                                    DLP &bull; GF(2^8) &amp; AES &bull; ECC
+                                </div>
+                                <div style="height: 140px; background: #ffffff; border-radius: 6px; border: 1px solid #e2e8f0; position: relative; overflow: hidden; margin-bottom: 0.65rem;">
+                                    <canvas id="cryptoU2Canvas" style="width: 100%; height: 100%; display: block;"></canvas>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; font-family: var(--font-mono); color: #334155; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 4px; padding: 0.35rem 0.55rem;">
+                                    <span>a = <strong id="crypto-u2-a-val" style="color: #064e3b;">-2.0</strong></span>
+                                    <input type="range" id="crypto-u2-a" min="-3" max="1" step="0.5" value="-2" style="width: 90px; accent-color: #064e3b;" oninput="drawCryptoU2()">
+                                    <span>\(y^2 = x^3+ax+2\)</span>
+                                </div>
+                            </div>
+                            <p style="font-size: 0.82rem; color: #475569; line-height: 1.45; margin: 0.65rem 0 0 0; border-top: 1px solid #f1f5f9; padding-top: 0.5rem;">
+                                Elliptic curve chord-and-tangent group law, Galois field arithmetic, SPN/Feistel, and AES.
+                            </p>
+                        </div>
+
+                        <!-- Unit 3 -->
+                        <div class="acm-unit-card">
+                            <div>
+                                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.35rem;">
+                                    <div>
+                                        <div style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: #0284c7; text-transform: uppercase;">Unit 3 &bull; 3 Modules</div>
+                                        <h4 style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin: 0.15rem 0 0 0;">Probability &amp; Cryptanalysis</h4>
+                                    </div>
+                                    <a href="cryptography.html#u3" style="display: inline-flex; align-items: center; gap: 0.25rem; background: #fef3c7; color: #92400e !important; border: 1px solid #f59e0b; padding: 0.35rem 0.65rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; font-family: var(--font-mono); text-decoration: none; box-shadow: 0 2px 4px rgba(2, 132, 199, 0.2); white-space: nowrap;">
+                                        Open Unit &nearr;
+                                    </a>
+                                </div>
+                                <div style="font-size: 0.78rem; font-family: var(--font-mono); color: #64748b; margin-bottom: 0.65rem;">
+                                    Bayes &bull; Birthday Bounds &bull; LAT / DDT
+                                </div>
+                                <div style="height: 140px; background: #ffffff; border-radius: 6px; border: 1px solid #e2e8f0; position: relative; overflow: hidden; margin-bottom: 0.65rem;">
+                                    <canvas id="cryptoU3Canvas" style="width: 100%; height: 100%; display: block;"></canvas>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; font-family: var(--font-mono); color: #334155; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 4px; padding: 0.4rem 0.55rem;">
+                                    <span>Birthday Bound:</span>
+                                    <span style="color: #0284c7; font-weight: 700;">\(k \approx 1.177\sqrt{N}\)</span>
+                                </div>
+                            </div>
+                            <p style="font-size: 0.82rem; color: #475569; line-height: 1.45; margin: 0.65rem 0 0 0; border-top: 1px solid #f1f5f9; padding-top: 0.5rem;">
+                                Birthday collision threshold, hash reductions, Matsui's Piling-Up Lemma, and block cipher modes.
+                            </p>
+                        </div>
+
+                        <!-- Unit 4 -->
+                        <div class="acm-unit-card">
+                            <div>
+                                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.35rem;">
+                                    <div>
+                                        <div style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: #4f46e5; text-transform: uppercase;">Unit 4 &bull; 2 Modules</div>
+                                        <h4 style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin: 0.15rem 0 0 0;">Info Theory &amp; Digital Signatures</h4>
+                                    </div>
+                                    <a href="cryptography.html#u4" style="display: inline-flex; align-items: center; gap: 0.25rem; background: #fef3c7; color: #92400e !important; border: 1px solid #f59e0b; padding: 0.35rem 0.65rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; font-family: var(--font-mono); text-decoration: none; box-shadow: 0 2px 4px rgba(79, 70, 229, 0.2); white-space: nowrap;">
+                                        Open Unit &nearr;
+                                    </a>
+                                </div>
+                                <div style="font-size: 0.78rem; font-family: var(--font-mono); color: #64748b; margin-bottom: 0.65rem;">
+                                    Entropy &bull; Perfect Secrecy &bull; ECDSA
+                                </div>
+                                <div style="height: 140px; background: #ffffff; border-radius: 6px; border: 1px solid #e2e8f0; position: relative; overflow: hidden; margin-bottom: 0.65rem;">
+                                    <canvas id="cryptoU4Canvas" style="width: 100%; height: 100%; display: block;"></canvas>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; font-family: var(--font-mono); color: #334155; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 4px; padding: 0.35rem 0.55rem;">
+                                    <span>p = <strong id="crypto-u4-p-val" style="color: #4f46e5;">0.50</strong></span>
+                                    <input type="range" id="crypto-u4-p" min="0" max="1" step="0.02" value="0.5" style="width: 75px; accent-color: #4f46e5;" oninput="drawCryptoU4()">
+                                    <span>\(H_2 = \) <strong id="crypto-u4-h-val" style="color: #064e3b;">1.00</strong></span>
+                                </div>
+                            </div>
+                            <p style="font-size: 0.82rem; color: #475569; line-height: 1.45; margin: 0.65rem 0 0 0; border-top: 1px solid #f1f5f9; padding-top: 0.5rem;">
+                                Binary Shannon entropy, One-Time Pad secrecy, and ECDSA digital signatures.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
             </div>
 
         </div>
@@ -424,12 +741,13 @@
 <footer class="site-footer">
 
     <div class="container">
-        <p>&copy; 2026 Dr. Rishikant Rajdeepak &bull; School of Computer Science Engineering and Applications, DYPIU Pune</p>
+        <p>&copy; 2026 Dr. Rishikant Rajdeepak &bull; D Y Patil International University, Akurdi, Pune</p>
     </div>
 
 </footer>
 
-<script src="assets/js/matrix-sim.js"></script>
+<script src="assets/js/matrix-sim.js?v=20261127b"></script>
+<script src="assets/js/crypto-sim.js?v=20261128c"></script>
 
 </body>
 

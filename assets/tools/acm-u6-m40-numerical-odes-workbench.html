@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U6 M40: Numerical ODE Solvers (Euler vs. RK4) Workbench | Dr. Rishikant Rajdeepak</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+    <script src="../js/math-eval.js"></script>
+    <style>
+        :root { --navy:#0D233A; --navy2:#1E3A5F; --bg:#F8FAFC; --card:#FFF; --bd:#E2E8F0; --txt:#1E293B; --acc:#334155; }
+        * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+        body { background:var(--bg); color:var(--txt); padding:20px; line-height:1.5; }
+        .container { max-width:1240px; margin:0 auto; }
+        header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .inst { font-size:0.76rem; letter-spacing:1.2px; text-transform:uppercase; color:#B45309; font-weight:700; }
+        .ct { font-size:1.4rem; font-weight:800; }
+        .sub { font-size:0.98rem; color:#B45309; font-weight:700; }
+        .auth { font-size:0.84rem; color:#475569; margin-top:3px; }
+        .back { background:#FFFFFF; color:#0F172A; text-decoration:none; padding:7px 13px; border-radius:6px; font-size:0.83rem; font-weight:700; border:1px solid #CBD5E1; }
+        .card { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:18px; margin-bottom:18px; }
+        .ctitle { font-size:1.05rem; font-weight:700; color:var(--navy); border-bottom:2px solid var(--bg); padding-bottom:8px; margin-bottom:12px; }
+        .grid2 { display:grid; grid-template-columns:1.15fr 0.85fr; gap:20px; }
+        @media(max-width:900px){ .grid2 { grid-template-columns:1fr; } }
+        canvas { width:100%; height:360px; background:#fff; border:1px solid var(--bd); border-radius:8px; display:block; }
+        .panel { background:#F8FAFC; border:1px solid var(--bd); border-radius:8px; padding:14px; font-family:monospace; font-size:0.84rem; }
+        .panel input[type="number"] { width:56px; padding:4px; border:1px solid #cbd5e1; border-radius:4px; text-align:center; font-weight:700; }
+        .expr-in { width:100%; padding:6px 10px; border:1.5px solid #94a3b8; border-radius:6px; font-family:monospace; font-size:0.9rem; font-weight:700; margin:3px 0 8px 0; }
+        .step { background:#fff; border:1px solid var(--bd); border-left:3px solid var(--acc); padding:10px 12px; border-radius:6px; margin-top:10px; line-height:1.6; }
+        .tabs { display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
+        .tbtn { padding:7px 14px; border:1px solid #cbd5e1; background:#f1f5f9; color:#334155; border-radius:6px; font-weight:700; font-size:0.84rem; cursor:pointer; }
+        .tbtn.active { background:var(--navy); color:#fff; border-color:var(--navy); }
+        .mat-grid { display:inline-grid; grid-template-columns:repeat(3, 52px); gap:4px; vertical-align:middle; }
+        .mat-grid input { width:52px !important; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div>
+            <div class="inst">D Y Patil International University, Akurdi, Pune</div>
+            <div class="ct">Applied Computational Mathematics &bull; Unit 6: Numerical Methods</div>
+            <div class="sub">M40: Jacobi / Gauss-Seidel Linear Solvers &amp; Euler vs. RK4 Workbench</div>
+            <div class="auth">Dr. Rishikant Rajdeepak &bull; School of Computer Science Engineering &amp; Applications</div>
+        </div>
+        <a href="../../acm-numerical-methods.html#module-u6m40" class="back">&larr; Back to Unit 6</a>
+    </header>
+    <div class="tabs">
+        <button type="button" class="tbtn active" id="tab-ode" onclick="setMode('ode')">ODE Solvers: Forward Euler vs. RK4</button>
+        <button type="button" class="tbtn" id="tab-iter" onclick="setMode('iter')">Iterative Linear Solvers: Jacobi vs. Gauss-Seidel</button>
+    </div>
+    <div class="card" id="card-ode">
+        <div class="ctitle"><span>Compare Reference Solution vs. Forward Euler (\(\mathcal{O}(h)\)) vs. RK4 (\(\mathcal{O}(h^4)\))</span></div>
+        <div class="grid2">
+            <canvas id="odeNumCanvas"></canvas>
+            <div class="panel">
+                <div><strong>dy/dt = f(t, y) =</strong></div>
+                <input type="text" id="expr" class="expr-in" value="-y + sin(t)" oninput="solveODE()">
+                <div style="margin-bottom:8px;">Initial \(y(0) = \) <input type="number" id="y0" value="1" step="0.5" oninput="solveODE()"> &nbsp; End \(T = \) <input type="number" id="T" value="3" min="1" max="8" step="0.5" oninput="solveODE()"></div>
+                <div style="margin-bottom:8px;">Step Size \(h\): <strong id="hv">0.40</strong> <input type="range" id="h" min="0.1" max="1.0" step="0.05" value="0.4" style="width:160px;" oninput="solveODE()"></div>
+                <div id="out" class="step"></div>
+            </div>
+        </div>
+    </div>
+    <div class="card" id="card-iter" style="display:none;">
+        <div class="ctitle"><span>3&times;3 Linear System \(Ax = b\) — Jacobi vs. Gauss-Seidel Convergence</span></div>
+        <div class="grid2">
+            <canvas id="iterCanvas"></canvas>
+            <div class="panel">
+                <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin-bottom:10px;">
+                    <div>
+                        <div style="margin-bottom:4px;"><strong>Matrix A (3&times;3):</strong></div>
+                        <div class="mat-grid">
+                            <input type="number" id="a00" value="4" oninput="solveIter()">
+                            <input type="number" id="a01" value="-1" oninput="solveIter()">
+                            <input type="number" id="a02" value="0" oninput="solveIter()">
+                            <input type="number" id="a10" value="-1" oninput="solveIter()">
+                            <input type="number" id="a11" value="4" oninput="solveIter()">
+                            <input type="number" id="a12" value="-1" oninput="solveIter()">
+                            <input type="number" id="a20" value="0" oninput="solveIter()">
+                            <input type="number" id="a21" value="-1" oninput="solveIter()">
+                            <input type="number" id="a22" value="4" oninput="solveIter()">
+                        </div>
+                    </div>
+                    <div>
+                        <div style="margin-bottom:4px;"><strong>RHS b:</strong></div>
+                        <div style="display:flex; flex-direction:column; gap:4px;">
+                            <input type="number" id="b0" value="2" oninput="solveIter()">
+                            <input type="number" id="b1" value="6" oninput="solveIter()">
+                            <input type="number" id="b2" value="2" oninput="solveIter()">
+                        </div>
+                    </div>
+                </div>
+                <div style="margin-bottom:8px;">
+                    Iterations \(K\): <strong id="kv">12</strong> <input type="range" id="K" min="3" max="25" step="1" value="12" style="width:160px;" oninput="solveIter()">
+                </div>
+                <div id="iter-out" class="step"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+function setMode(m) {
+    document.getElementById('card-ode').style.display = m === 'ode' ? 'block' : 'none';
+    document.getElementById('card-iter').style.display = m === 'iter' ? 'block' : 'none';
+    document.getElementById('tab-ode').classList.toggle('active', m === 'ode');
+    document.getElementById('tab-iter').classList.toggle('active', m === 'iter');
+    if(m === 'ode') solveODE(); else solveIter();
+}
+
+function solveODE() {
+    const f = MathEval.compile(document.getElementById('expr').value, ['t','y']);
+    const out = document.getElementById('out');
+    if(!f) { out.innerHTML = `<span style="color:#B91C1C;font-weight:700;">Syntax error in f(t,y).</span>`; return; }
+    const h=+document.getElementById('h').value, y0=+document.getElementById('y0').value, T=+document.getElementById('T').value;
+    document.getElementById('hv').textContent=h.toFixed(2);
+
+    let refPts=[[0,y0]], yr=y0, dr=0.02;
+    for(let tr=0; tr<T-1e-6; tr+=dr) {
+        const dt=Math.min(dr,T-tr);
+        const k1=f(tr,yr), k2=f(tr+dt/2,yr+dt*k1/2), k3=f(tr+dt/2,yr+dt*k2/2), k4=f(tr+dt,yr+dt*k3);
+        yr += (dt/6)*(k1+2*k2+2*k3+k4); refPts.push([tr+dt, yr]);
+    }
+    let t=0, yE=y0, yR=y0, ptsE=[[0,y0]], ptsR=[[0,y0]];
+    while(t < T - 1e-6) {
+        const dt = Math.min(h, T-t);
+        yE = yE + dt*f(t,yE);
+        const k1=f(t,yR), k2=f(t+dt/2,yR+dt*k1/2), k3=f(t+dt/2,yR+dt*k2/2), k4=f(t+dt,yR+dt*k3);
+        yR = yR + (dt/6)*(k1+2*k2+2*k3+k4);
+        t += dt; ptsE.push([t,yE]); ptsR.push([t,yR]);
+    }
+
+    out.innerHTML = `
+        <div><strong>At t = ${T.toFixed(1)}:</strong></div>
+        <div style="color:#064E3B;">Reference (h=0.02): <strong>${yr.toFixed(6)}</strong></div>
+        <div style="color:#DC2626;">Forward Euler: ${yE.toFixed(6)} (Err = ${Math.abs(yr-yE).toExponential(2)})</div>
+        <div style="color:#2563EB; font-weight:700;">RK4 (h=${h.toFixed(2)}): ${yR.toFixed(6)} (Err = ${Math.abs(yr-yR).toExponential(2)})</div>
+    `;
+
+    const cv=document.getElementById('odeNumCanvas'), ctx=cv.getContext('2d'), w=cv.parentElement.clientWidth, hPx=360, dpr=window.devicePixelRatio||1;
+    cv.width=w*dpr; cv.height=hPx*dpr; ctx.scale(dpr,dpr); ctx.clearRect(0,0,w,hPx);
+    let maxY = 1.5; refPts.forEach(([,yy])=>maxY=Math.max(maxY, Math.abs(yy)));
+    const toX=tt=>25+(tt/T)*(w-50), toY=yy=>hPx/2 - (yy/(maxY*1.2))*(hPx*0.42);
+    ctx.strokeStyle='#cbd5e1'; ctx.beginPath(); ctx.moveTo(0,toY(0)); ctx.lineTo(w,toY(0)); ctx.stroke();
+
+    ctx.strokeStyle='#064E3B'; ctx.lineWidth=2.5; ctx.beginPath();
+    refPts.forEach(([tt,yy],i)=>i===0?ctx.moveTo(toX(tt),toY(yy)):ctx.lineTo(toX(tt),toY(yy))); ctx.stroke();
+    ctx.strokeStyle='#DC2626'; ctx.lineWidth=2; ctx.beginPath();
+    ptsE.forEach(([tt,yy],i)=>i===0?ctx.moveTo(toX(tt),toY(yy)):ctx.lineTo(toX(tt),toY(yy))); ctx.stroke();
+    ctx.strokeStyle='#2563EB'; ctx.lineWidth=2; ctx.setLineDash([5,3]); ctx.beginPath();
+    ptsR.forEach(([tt,yy],i)=>i===0?ctx.moveTo(toX(tt),toY(yy)):ctx.lineTo(toX(tt),toY(yy))); ctx.stroke(); ctx.setLineDash([]);
+}
+
+function solveIter() {
+    const A = [
+        [+document.getElementById('a00').value, +document.getElementById('a01').value, +document.getElementById('a02').value],
+        [+document.getElementById('a10').value, +document.getElementById('a11').value, +document.getElementById('a12').value],
+        [+document.getElementById('a20').value, +document.getElementById('a21').value, +document.getElementById('a22').value]
+    ];
+    const b = [+document.getElementById('b0').value, +document.getElementById('b1').value, +document.getElementById('b2').value];
+    const K = +document.getElementById('K').value;
+    document.getElementById('kv').textContent = K;
+    const out = document.getElementById('iter-out');
+
+    for(let i=0;i<3;i++) {
+        if(Math.abs(A[i][i]) < 1e-12) {
+            out.innerHTML = `<span style="color:#B91C1C;font-weight:700;">Zero diagonal entry A[${i}][${i}] &mdash; cannot divide.</span>`;
+            return;
+        }
+    }
+    const diagDom = A.every((row, i) => Math.abs(row[i]) > row.reduce((s, v, j) => j===i ? s : s + Math.abs(v), 0));
+
+    function resNorm(x) {
+        let s = 0;
+        for(let i=0;i<3;i++) {
+            const ax = A[i][0]*x[0] + A[i][1]*x[1] + A[i][2]*x[2];
+            s += (ax - b[i])**2;
+        }
+        return Math.sqrt(s);
+    }
+
+    let xJ = [0,0,0], xGS = [0,0,0];
+    const rJ = [resNorm(xJ)], rGS = [resNorm(xGS)];
+    for(let k=0; k<K; k++) {
+        const nextJ = [0,0,0];
+        for(let i=0;i<3;i++) {
+            let sum = b[i];
+            for(let j=0;j<3;j++) if(j!==i) sum -= A[i][j]*xJ[j];
+            nextJ[i] = sum / A[i][i];
+        }
+        xJ = nextJ;
+        rJ.push(resNorm(xJ));
+
+        for(let i=0;i<3;i++) {
+            let sum = b[i];
+            for(let j=0;j<3;j++) if(j!==i) sum -= A[i][j]*xGS[j];
+            xGS[i] = sum / A[i][i];
+        }
+        rGS.push(resNorm(xGS));
+    }
+
+    out.innerHTML = `
+        <div><strong>Strict Diagonal Dominance:</strong> <span style="color:${diagDom ? '#064E3B' : '#B91C1C'}; font-weight:700;">${diagDom ? 'Yes (Guaranteed Convergence)' : 'No (May Diverge)'}</span></div>
+        <div style="margin-top:6px; color:#DC2626;"><strong>Jacobi (k=${K}):</strong> x = [${xJ.map(v=>v.toFixed(4)).join(', ')}]<br>||Ax - b||<sub>2</sub> = ${rJ[K].toExponential(2)}</div>
+        <div style="margin-top:6px; color:#064E3B; font-weight:700;"><strong>Gauss-Seidel (k=${K}):</strong> x = [${xGS.map(v=>v.toFixed(4)).join(', ')}]<br>||Ax - b||<sub>2</sub> = ${rGS[K].toExponential(2)}</div>
+    `;
+
+    const cv=document.getElementById('iterCanvas'), ctx=cv.getContext('2d'), w=cv.parentElement.clientWidth, hPx=360, dpr=window.devicePixelRatio||1;
+    cv.width=w*dpr; cv.height=hPx*dpr; ctx.scale(dpr,dpr); ctx.clearRect(0,0,w,hPx);
+    const maxR = Math.max(1e-6, ...rJ.filter(Number.isFinite), ...rGS.filter(Number.isFinite));
+    const toX=k=>35+(k/K)*(w-70), toY=r=>hPx-35 - (Math.min(maxR, r)/maxR)*(hPx-70);
+    ctx.strokeStyle='#cbd5e1'; ctx.beginPath(); ctx.moveTo(35,hPx-35); ctx.lineTo(w-35,hPx-35); ctx.stroke();
+
+    ctx.strokeStyle='#DC2626'; ctx.lineWidth=2.5; ctx.beginPath();
+    rJ.forEach((r,k)=>k===0?ctx.moveTo(toX(k),toY(r)):ctx.lineTo(toX(k),toY(r))); ctx.stroke();
+    ctx.strokeStyle='#064E3B'; ctx.lineWidth=2.5; ctx.beginPath();
+    rGS.forEach((r,k)=>k===0?ctx.moveTo(toX(k),toY(r)):ctx.lineTo(toX(k),toY(r))); ctx.stroke();
+
+    ctx.fillStyle='#334155'; ctx.font='12px monospace';
+    ctx.fillText('Red: Jacobi ||Ax-b||   |   Green: Gauss-Seidel ||Ax-b||', 36, 22);
+}
+solveODE();
+</script>
+</body>
+</html>

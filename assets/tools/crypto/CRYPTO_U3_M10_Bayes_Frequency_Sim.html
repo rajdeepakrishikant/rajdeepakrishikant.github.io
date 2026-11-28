@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bayes Inference & Index of Coincidence Simulator | CRYPTO U3_M10</title>
+    <style>
+        :root { --navy:#0F172A; --gold:#D97706; --bg:#F8FAFC; --card:#FFFFFF; --border:#E2E8F0; --green:#15803D; --green-bg:#DCFCE7; }
+        * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+        body { background:var(--bg); color:#1E293B; padding:24px; }
+        .container { max-width:1100px; margin:0 auto; }
+        header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        header p { color:#475569; font-size:0.9rem; margin-top:4px; }
+        .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(350px,1fr)); gap:20px; }
+        .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:20px; }
+        .card h2 { font-size:1.08rem; color:var(--navy); margin-bottom:10px; border-bottom:2px solid #FEF3C7; padding-bottom:6px; }
+        textarea, input { width:100%; padding:8px; border:1px solid var(--border); border-radius:6px; font-family:ui-monospace,monospace; }
+        label { display:block; font-size:0.8rem; font-weight:600; color:#64748B; margin:8px 0 4px; }
+        button { margin-top:10px; background:var(--navy); color:#fff; border:none; padding:9px 14px; border-radius:6px; font-weight:600; cursor:pointer; }
+        button:hover { background:var(--gold); }
+        .out { margin-top:12px; padding:10px; border-radius:6px; background:var(--green-bg); color:var(--green); font-family:ui-monospace,monospace; font-size:0.84rem; white-space:pre-wrap; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>CRYPTO U3_M10: Bayesian Updating &amp; Index of Coincidence Simulator</h1>
+        <p>Dr. Rishikant Rajdeepak | Cryptography (MQC1002) | rajdeepakrishikant.github.io</p>
+    </header>
+    <div class="grid">
+        <div class="card">
+            <h2>1. Index of Coincidence (Vigen&egrave;re Key Length Estimator)</h2>
+            <label>Ciphertext (A-Z)</label>
+            <textarea id="ic-txt" rows="4">NLAZEIIBLJJINLAZEIIBLJJICRYPTOGRAPHY</textarea>
+            <label>Max Key Length m to Test</label>
+            <input id="ic-m" type="number" value="8">
+            <button onclick="runIC()">Compute Coset I_c</button>
+            <div id="ic-out" class="out"></div>
+        </div>
+        <div class="card">
+            <h2>2. Bayes' Theorem Prior &rarr; Posterior Updater</h2>
+            <label>Priors P(S₁), P(S₂), P(S₃)</label>
+            <input id="b-pri" type="text" value="0.50, 0.30, 0.20">
+            <label>Likelihoods P(E|S₁), P(E|S₂), P(E|S₃)</label>
+            <input id="b-lik" type="text" value="0.01, 0.05, 0.20">
+            <button onclick="runBayes()">Update Posteriors</button>
+            <div id="b-out" class="out"></div>
+        </div>
+    </div>
+</div>
+<script>
+function ic(str) {
+    const n = str.length;
+    if (n < 2) return 0;
+    const cnt = new Array(26).fill(0);
+    for (const c of str) cnt[c.charCodeAt(0) - 65]++;
+    const num = cnt.reduce((s, f) => s + f * (f - 1), 0);
+    return num / (n * (n - 1));
+}
+function runIC() {
+    const txt = document.getElementById('ic-txt').value.toUpperCase().replace(/[^A-Z]/g, '');
+    const maxM = parseInt(document.getElementById('ic-m').value, 10);
+    const lines = [`Overall I_c = ${ic(txt).toFixed(4)} (English ≈ 0.065, Random ≈ 0.0385)`];
+    for (let m = 1; m <= maxM; m++) {
+        let sum = 0;
+        for (let r = 0; r < m; r++) {
+            let sub = '';
+            for (let i = r; i < txt.length; i += m) sub += txt[i];
+            sum += ic(sub);
+        }
+        lines.push(`m = ${m}: avg coset I_c = ${(sum / m).toFixed(4)}`);
+    }
+    document.getElementById('ic-out').textContent = lines.join('\n');
+}
+function runBayes() {
+    const pri = document.getElementById('b-pri').value.split(',').map(Number);
+    const lik = document.getElementById('b-lik').value.split(',').map(Number);
+    const joints = pri.map((p, i) => p * lik[i]);
+    const ev = joints.reduce((a, b) => a + b, 0);
+    const post = joints.map(j => j / (ev || 1));
+    document.getElementById('b-out').textContent =
+        `Step 1 (Joints P(Sᵢ)·P(E|Sᵢ)):\n  ` +
+        joints.map((j, i) => `${pri[i].toFixed(2)}×${lik[i].toFixed(2)} = ${j.toFixed(4)}`).join(' | ') +
+        `\nStep 2 (Marginal P(E) = Σ joints): ${ev.toFixed(4)}\n` +
+        `Step 3 (Posteriors P(Sᵢ|E) = jointᵢ / P(E)):\n  ` +
+        post.map((p, i) => `P(S_${i+1}|E) = ${p.toFixed(4)} (${(p*100).toFixed(1)}%)`).join('\n  ');
+}
+runIC(); runBayes();
+</script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M80: Coordinate Systems &amp; Change of Basis Workbench | Dr. Rishikant Rajdeepak</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+            onload="renderMathInElement(document.body);"></script>
+    <style>
+        :root {
+            --navy-deep: #0D233A; --navy-light: #1E3A5F; --slate-bg: #F8FAFC;
+            --card-bg: #FFFFFF; --border-color: #E2E8F0; --text-main: #1E293B;
+            --green-accent: #064E3B; --blue-accent: #2563EB;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background: var(--slate-bg); color: var(--text-main); line-height: 1.5; padding: 20px; }
+        .container { max-width: 1220px; margin: 0 auto; }
+        header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .inst-title { font-size: 0.78rem; letter-spacing: 1.4px; text-transform: uppercase; color: #FBBF24; font-weight: 700; margin-bottom: 3px; }
+        .course-title { font-size: 1.45rem; font-weight: 800; }
+        .module-subtitle { font-size: 1rem; color: #93C5FD; font-weight: 600; margin-bottom: 4px; }
+        .author-line { font-size: 0.86rem; color: #CBD5E1; }
+        .back-link { background: rgba(255,255,255,0.12); color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; border: 1px solid rgba(255,255,255,0.25); }
+        .card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 18px; margin-bottom: 20px; }
+        .card-title { font-size: 1.08rem; font-weight: 700; color: var(--navy-deep); margin-bottom: 12px; border-bottom: 2px solid var(--slate-bg); padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+        .workbench-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; }
+        @media (max-width: 920px) { .workbench-grid { grid-template-columns: 1fr; } }
+        canvas { width: 100%; height: 370px; background: #fff; border: 1px solid var(--border-color); border-radius: 8px; display: block; }
+        .control-panel { background: #F8FAFC; border: 1px solid var(--border-color); border-radius: 8px; padding: 14px; }
+        .in-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+        .box { background: #fff; border: 1px solid var(--border-color); border-radius: 6px; padding: 8px 10px; font-family: monospace; font-size: 0.82rem; }
+        .box input { width: 48px; padding: 3px; border: 1px solid #cbd5e1; border-radius: 4px; text-align: center; font-weight: 700; }
+        .step-box { background: #fff; border: 1px solid var(--border-color); border-radius: 6px; padding: 12px; font-family: monospace; font-size: 0.82rem; overflow-x: auto; }
+        .btn { background: var(--navy-deep); color: white; border: none; padding: 6px 11px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.82rem; }
+        .btn-outline { background: transparent; color: var(--navy-deep); border: 1px solid var(--border-color); }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div>
+            <div class="inst-title">D Y Patil International University, Akurdi, Pune</div>
+            <div class="course-title">Applied Computational Mathematics &bull; Unit 1: Linear Algebra</div>
+            <div class="module-subtitle">M80: Coordinate Systems &amp; Change of Basis Workbench (Sim + Tool)</div>
+            <div class="author-line">Dr. Rishikant Rajdeepak &bull; School of Computer Science Engineering &amp; Applications</div>
+        </div>
+        <a href="../../acm-linear-algebra.html#module-m80" class="back-link">&larr; Back to Unit 1</a>
+    </header>
+
+    <div class="card">
+        <div class="card-title">
+            <span>Skewed Basis Grid &amp; Transition Matrix \(P_{\mathcal{C} \leftarrow \mathcal{B}} = C^{-1}B\)</span>
+            <div style="display:flex; gap:6px;">
+                <button class="btn btn-outline" onclick="loadEx('shear')">Skewed Basis</button>
+                <button class="btn btn-outline" onclick="loadEx('rot')">Rotated 45° Basis</button>
+            </div>
+        </div>
+
+        <div class="workbench-grid">
+            <canvas id="coordCanvas"></canvas>
+            <div class="control-panel">
+                <div class="in-row">
+                    <div class="box">
+                        <div style="font-weight:700; color:#2563EB; margin-bottom:4px;">Basis \(\mathcal{B} = [\mathbf{b}_1 \mid \mathbf{b}_2]\)</div>
+                        b₁: [<input type="number" id="b1x" value="2" step="0.5" oninput="solveAll()">, <input type="number" id="b1y" value="0.5" step="0.5" oninput="solveAll()">]<br>
+                        b₂: [<input type="number" id="b2x" value="0.5" step="0.5" oninput="solveAll()">, <input type="number" id="b2y" value="1.5" step="0.5" oninput="solveAll()">]
+                    </div>
+                    <div class="box">
+                        <div style="font-weight:700; color:#064E3B; margin-bottom:4px;">Basis \(\mathcal{C} = [\mathbf{c}_1 \mid \mathbf{c}_2]\)</div>
+                        c₁: [<input type="number" id="c1x" value="1" step="0.5" oninput="solveAll()">, <input type="number" id="c1y" value="0" step="0.5" oninput="solveAll()">]<br>
+                        c₂: [<input type="number" id="c2x" value="0" step="0.5" oninput="solveAll()">, <input type="number" id="c2y" value="1" step="0.5" oninput="solveAll()">]
+                    </div>
+                </div>
+                <div class="box" style="margin-bottom:10px;">
+                    <strong style="color:#7C3AED;">Vector Coordinates in \(\mathcal{B}\):</strong>
+                    \([\mathbf{x}]_\mathcal{B} = \) [<input type="number" id="xb1" value="1.5" step="0.5" oninput="solveAll()">, <input type="number" id="xb2" value="1.0" step="0.5" oninput="solveAll()">]ᵀ
+                </div>
+                <div id="coordOut" class="step-box"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title"><span>Matrix Similarity Invariance Check \(B = P^{-1} A P\)</span></div>
+        <div class="in-row">
+            <div class="box">
+                <strong>Standard Operator \(A\):</strong>
+                [<input type="number" id="a11" value="3" step="0.5" oninput="solveAll()"> <input type="number" id="a12" value="1" step="0.5" oninput="solveAll()">] /
+                [<input type="number" id="a21" value="0" step="0.5" oninput="solveAll()"> <input type="number" id="a22" value="2" step="0.5" oninput="solveAll()">]
+            </div>
+        </div>
+        <div id="simOut" class="step-box"></div>
+    </div>
+</div>
+
+<script>
+function loadEx(name) {
+    if (name === 'shear') {
+        document.getElementById('b1x').value=2; document.getElementById('b1y').value=0.5;
+        document.getElementById('b2x').value=0.5; document.getElementById('b2y').value=1.5;
+        document.getElementById('c1x').value=1; document.getElementById('c1y').value=0;
+        document.getElementById('c2x').value=0; document.getElementById('c2y').value=1;
+    } else {
+        document.getElementById('b1x').value=0.71; document.getElementById('b1y').value=0.71;
+        document.getElementById('b2x').value=-0.71; document.getElementById('b2y').value=0.71;
+        document.getElementById('c1x').value=1; document.getElementById('c1y').value=1;
+        document.getElementById('c2x').value=-1; document.getElementById('c2y').value=1;
+    }
+    solveAll();
+}
+
+function inv2(M) {
+    const det = M[0][0]*M[1][1] - M[0][1]*M[1][0];
+    if (Math.abs(det) < 1e-9) return null;
+    return [[M[1][1]/det, -M[0][1]/det], [-M[1][0]/det, M[0][0]/det]];
+}
+
+function mul2(A, B) {
+    return [
+        [A[0][0]*B[0][0] + A[0][1]*B[1][0], A[0][0]*B[0][1] + A[0][1]*B[1][1]],
+        [A[1][0]*B[0][0] + A[1][1]*B[1][0], A[1][0]*B[0][1] + A[1][1]*B[1][1]]
+    ];
+}
+
+function solveAll() {
+    const b1 = [+document.getElementById('b1x').value, +document.getElementById('b1y').value];
+    const b2 = [+document.getElementById('b2x').value, +document.getElementById('b2y').value];
+    const c1 = [+document.getElementById('c1x').value, +document.getElementById('c1y').value];
+    const c2 = [+document.getElementById('c2x').value, +document.getElementById('c2y').value];
+    const xb = [+document.getElementById('xb1').value, +document.getElementById('xb2').value];
+
+    const Bmat = [[b1[0], b2[0]], [b1[1], b2[1]]];
+    const Cmat = [[c1[0], c2[0]], [c1[1], c2[1]]];
+    const Cinv = inv2(Cmat);
+    const Binv = inv2(Bmat);
+
+    const xStd = [Bmat[0][0]*xb[0] + Bmat[0][1]*xb[1], Bmat[1][0]*xb[0] + Bmat[1][1]*xb[1]];
+
+    const out = document.getElementById('coordOut');
+    if (!Binv || !Cinv) {
+        out.innerHTML = `<span style="color:#B91C1C; font-weight:700;">Singular matrix: columns of B or C are linearly dependent (not a basis).</span>`;
+    } else {
+        const P_CB = mul2(Cinv, Bmat);
+        const xC = [P_CB[0][0]*xb[0] + P_CB[0][1]*xb[1], P_CB[1][0]*xb[0] + P_CB[1][1]*xb[1]];
+        out.innerHTML = `
+            <div><strong>Standard Vector x</strong> = B [x]_B = [${xStd[0].toFixed(2)}, ${xStd[1].toFixed(2)}]ᵀ</div>
+            <div style="margin-top:6px;"><strong>Transition Matrix P_{C←B} = C⁻¹B:</strong><br>
+            [ ${P_CB[0][0].toFixed(3)}  ${P_CB[0][1].toFixed(3)} ]<br>
+            [ ${P_CB[1][0].toFixed(3)}  ${P_CB[1][1].toFixed(3)} ]</div>
+            <div style="margin-top:6px; color:#064E3B; font-weight:700;">
+                <strong>[x]_C = P_{C←B} [x]_B</strong> = [${xC[0].toFixed(3)}, ${xC[1].toFixed(3)}]ᵀ
+            </div>
+        `;
+    }
+
+    // Similarity
+    const A = [[+document.getElementById('a11').value, +document.getElementById('a12').value],
+               [+document.getElementById('a21').value, +document.getElementById('a22').value]];
+    const simDiv = document.getElementById('simOut');
+    if (Binv) {
+        const Bsim = mul2(Binv, mul2(A, Bmat));
+        const detA = A[0][0]*A[1][1]-A[0][1]*A[1][0], detB = Bsim[0][0]*Bsim[1][1]-Bsim[0][1]*Bsim[1][0];
+        const trA = A[0][0]+A[1][1], trB = Bsim[0][0]+Bsim[1][1];
+        simDiv.innerHTML = `
+            <strong>B = P⁻¹ A P</strong> (with P = Bmat) = [ ${Bsim[0][0].toFixed(3)}, ${Bsim[0][1].toFixed(3)} ; ${Bsim[1][0].toFixed(3)}, ${Bsim[1][1].toFixed(3)} ]<br>
+            <strong>Invariants:</strong> det(A) = ${detA.toFixed(3)} == det(B) = ${detB.toFixed(3)} &bull; tr(A) = ${trA.toFixed(3)} == tr(B) = ${trB.toFixed(3)}
+        `;
+    } else {
+        simDiv.innerHTML = `Basis B must be invertible to compute P⁻¹AP.`;
+    }
+
+    drawCanvas(b1, b2, xb, xStd);
+}
+
+function drawCanvas(b1, b2, xb, xStd) {
+    const canvas = document.getElementById('coordCanvas');
+    const ctx = canvas.getContext('2d');
+    const w = canvas.parentElement.clientWidth, h = 370, dpr = window.devicePixelRatio || 1;
+    canvas.width = w*dpr; canvas.height = h*dpr; ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, w, h);
+    const ox = w/2, oy = h/2, unit = 40;
+
+    // Standard light grid
+    ctx.strokeStyle = '#f1f5f9'; ctx.lineWidth = 1;
+    for (let i = -8; i <= 8; i++) {
+        ctx.beginPath(); ctx.moveTo(ox+i*unit, 0); ctx.lineTo(ox+i*unit, h); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, oy+i*unit); ctx.lineTo(w, oy+i*unit); ctx.stroke();
+    }
+
+    // Skewed B-grid
+    ctx.strokeStyle = 'rgba(37, 99, 235, 0.25)'; ctx.lineWidth = 1;
+    for (let i = -6; i <= 6; i++) {
+        ctx.beginPath();
+        ctx.moveTo(ox + (i*b1[0] - 6*b2[0])*unit, oy - (i*b1[1] - 6*b2[1])*unit);
+        ctx.lineTo(ox + (i*b1[0] + 6*b2[0])*unit, oy - (i*b1[1] + 6*b2[1])*unit);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(ox + (-6*b1[0] + i*b2[0])*unit, oy - (-6*b1[1] + i*b2[1])*unit);
+        ctx.lineTo(ox + (6*b1[0] + i*b2[0])*unit, oy - (6*b1[1] + i*b2[1])*unit);
+        ctx.stroke();
+    }
+
+    // Standard axes
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(w, oy); ctx.moveTo(ox, 0); ctx.lineTo(ox, h); ctx.stroke();
+
+    drawArrow(ctx, ox, oy, ox+b1[0]*unit, oy-b1[1]*unit, '#2563EB', 'b₁');
+    drawArrow(ctx, ox, oy, ox+b2[0]*unit, oy-b2[1]*unit, '#059669', 'b₂');
+    drawArrow(ctx, ox, oy, ox+xStd[0]*unit, oy-xStd[1]*unit, '#7C3AED', `x (${xStd[0].toFixed(1)}, ${xStd[1].toFixed(1)})`);
+}
+
+function drawArrow(ctx, x1, y1, x2, y2, color, lbl) {
+    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+    const a = Math.atan2(y2-y1, x2-x1);
+    if (Math.hypot(x2-x1,y2-y1)>4) {
+        ctx.beginPath(); ctx.moveTo(x2,y2);
+        ctx.lineTo(x2-8*Math.cos(a-0.45), y2-8*Math.sin(a-0.45));
+        ctx.lineTo(x2-8*Math.cos(a+0.45), y2-8*Math.sin(a+0.45)); ctx.fill();
+    }
+    ctx.font = 'bold 11px monospace'; ctx.fillText(lbl, x2+6, y2-4);
+}
+
+solveAll();
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U3 M40: Green's Theorem Mesh Cancellation Workbench | Dr. Rishikant Rajdeepak</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+    <script src="../js/math-eval.js"></script>
+    <style>
+        :root { --navy:#0D233A; --navy2:#1E3A5F; --bg:#F8FAFC; --card:#FFF; --bd:#E2E8F0; --txt:#1E293B; --acc:#059669; }
+        * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+        body { background:var(--bg); color:var(--txt); padding:20px; line-height:1.5; }
+        .container { max-width:1240px; margin:0 auto; }
+        header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .inst { font-size:0.76rem; letter-spacing:1.2px; text-transform:uppercase; color:#B45309; font-weight:700; }
+        .ct { font-size:1.4rem; font-weight:800; }
+        .sub { font-size:0.98rem; color:#B45309; font-weight:700; }
+        .auth { font-size:0.84rem; color:#475569; margin-top:3px; }
+        .back { background:#FFFFFF; color:#0F172A; text-decoration:none; padding:7px 13px; border-radius:6px; font-size:0.83rem; font-weight:700; border:1px solid #CBD5E1; }
+        .card { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:18px; margin-bottom:18px; }
+        .ctitle { font-size:1.05rem; font-weight:700; color:var(--navy); border-bottom:2px solid var(--bg); padding-bottom:8px; margin-bottom:12px; }
+        .grid2 { display:grid; grid-template-columns:1.1fr 0.9fr; gap:20px; }
+        @media(max-width:900px){ .grid2 { grid-template-columns:1fr; } }
+        canvas { width:100%; height:360px; background:#fff; border:1px solid var(--bd); border-radius:8px; display:block; }
+        .panel { background:#F8FAFC; border:1px solid var(--bd); border-radius:8px; padding:14px; font-family:monospace; font-size:0.84rem; }
+        .expr-in { width:100%; padding:6px 10px; border:1.5px solid #94a3b8; border-radius:6px; font-family:monospace; font-size:0.9rem; font-weight:700; margin:3px 0 8px 0; }
+        .step { background:#fff; border:1px solid var(--bd); border-left:3px solid var(--acc); padding:10px 12px; border-radius:6px; margin-top:10px; line-height:1.6; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div>
+            <div class="inst">D Y Patil International University, Akurdi, Pune</div>
+            <div class="ct">Applied Computational Mathematics &bull; Unit 3: Vector Calculus</div>
+            <div class="sub">M40: Green's Theorem Numerical Verifier on Arbitrary \(\mathbf{F} = (P, Q)\)</div>
+            <div class="auth">Dr. Rishikant Rajdeepak &bull; School of Computer Science Engineering &amp; Applications</div>
+        </div>
+        <a href="../../acm-vector-calculus.html#module-u3m40" class="back">&larr; Back to Unit 3</a>
+    </header>
+    <div class="card">
+        <div class="ctitle"><span>Verify \(\oint_{\partial D} (P\,dx + Q\,dy) = \iint_D (\partial_x Q - \partial_y P)\,dA\) on \(D = [-1, 1]^2\)</span></div>
+        <div class="grid2">
+            <canvas id="grCanvas"></canvas>
+            <div class="panel">
+                <div><strong>P(x, y) =</strong></div>
+                <input type="text" id="pExpr" class="expr-in" value="-y + 0.5*x^2" oninput="solve()">
+                <div><strong>Q(x, y) =</strong></div>
+                <input type="text" id="qExpr" class="expr-in" value="x + y^2" oninput="solve()">
+                <div style="margin-bottom:8px;">Subdivision Grid \(N \times N\): <strong id="nv">4</strong> <input type="range" id="N" min="2" max="8" step="1" value="4" oninput="solve()"></div>
+                <div id="out" class="step"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+function solve() {
+    const P = MathEval.compile(document.getElementById('pExpr').value, ['x','y']);
+    const Q = MathEval.compile(document.getElementById('qExpr').value, ['x','y']);
+    const N=+document.getElementById('N').value;
+    document.getElementById('nv').textContent=N;
+    const out = document.getElementById('out');
+    if(!P || !Q) { out.innerHTML = `<span style="color:#B91C1C;font-weight:700;">Syntax error in P or Q.</span>`; return; }
+
+    // Boundary circulation on [-1, 1]^2
+    const b1 = MathEval.simpson1D(x => P(x, -1), -1, 1, 60);
+    const b2 = MathEval.simpson1D(y => Q(1, y), -1, 1, 60);
+    const b3 = MathEval.simpson1D(x => -P(x, 1), -1, 1, 60);
+    const b4 = MathEval.simpson1D(y => -Q(-1, y), -1, 1, 60);
+    const lhs = b1 + b2 + b3 + b4;
+
+    // Interior double integral of (dQ/dx - dP/dy)
+    const rhs = MathEval.simpson1D(x => MathEval.simpson1D(y => MathEval.partialX(Q,x,y) - MathEval.partialY(P,x,y), -1, 1, 30), -1, 1, 30);
+
+    const curl0 = MathEval.partialX(Q,0,0) - MathEval.partialY(P,0,0);
+    out.innerHTML = `
+        <div><strong>Step 1 (Scalar Curl at Origin):</strong> (&part;Q/&part;x - &part;P/&part;y)|(0,0) = ${curl0.toFixed(4)}</div>
+        <div><strong>Step 2 (LHS Boundary Circulation &oint; P dx + Q dy):</strong> ${b1.toFixed(3)} + ${b2.toFixed(3)} + ${b3.toFixed(3)} + ${b4.toFixed(3)} = <strong>${lhs.toFixed(5)}</strong></div>
+        <div style="color:#064E3B; font-weight:700; margin-top:4px;"><strong>Step 3 (RHS Interior Double Integral):</strong> &iint;<sub>[-1,1]&sup2;</sub> (&part;Q/&part;x - &part;P/&part;y) dA = ${rhs.toFixed(5)}</div>
+        <div style="margin-top:4px;"><strong>Step 4 (Green's Theorem Verification):</strong> |LHS - RHS| = ${Math.abs(lhs-rhs).toExponential(2)}</div>
+    `;
+
+    const cv = document.getElementById('grCanvas'), ctx = cv.getContext('2d');
+    const w = cv.parentElement.clientWidth, h = 360, dpr = window.devicePixelRatio||1;
+    cv.width=w*dpr; cv.height=h*dpr; ctx.scale(dpr,dpr); ctx.clearRect(0,0,w,h);
+    const size = 240, x0 = (w-size)/2, y0 = (h-size)/2, cell = size/N;
+    for(let i=0;i<N;i++) for(let j=0;j<N;j++) {
+        const cx = x0 + (i+0.5)*cell, cy = y0 + (j+0.5)*cell, r = cell*0.32;
+        ctx.strokeStyle='#94a3b8'; ctx.lineWidth=1; ctx.strokeRect(x0+i*cell, y0+j*cell, cell, cell);
+        ctx.strokeStyle='#2563EB'; ctx.lineWidth=1.5;
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*1.65); ctx.stroke();
+    }
+    ctx.strokeStyle='#059669'; ctx.lineWidth=3.5; ctx.strokeRect(x0, y0, size, size);
+}
+solve();
+</script>
+</body>
+</html>

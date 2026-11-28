@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyclic Groups, BSGS DLP & Diffie-Hellman | CRYPTO U2_M10</title>
+    <style>
+        :root { --navy:#0F172A; --gold:#D97706; --bg:#F8FAFC; --card:#FFFFFF; --border:#E2E8F0; --green:#15803D; --green-bg:#DCFCE7; --red:#DC2626; --red-bg:#FEE2E2; }
+        * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+        body { background:var(--bg); color:#1E293B; padding:24px; }
+        .container { max-width:1150px; margin:0 auto; }
+        header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        header p { color:#475569; font-size:0.9rem; margin-top:4px; }
+        .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:20px; }
+        .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:20px; }
+        .card h2 { font-size:1.08rem; color:var(--navy); margin-bottom:10px; border-bottom:2px solid #FEF3C7; padding-bottom:6px; }
+        .row { display:flex; gap:10px; margin-bottom:10px; }
+        .row > div { flex:1; }
+        label { display:block; font-size:0.8rem; font-weight:600; color:#64748B; margin-bottom:4px; }
+        input { width:100%; padding:8px; border:1px solid var(--border); border-radius:6px; }
+        button { background:var(--navy); color:#fff; border:none; padding:9px 14px; border-radius:6px; font-weight:600; cursor:pointer; }
+        button:hover { background:var(--gold); }
+        .out { margin-top:12px; padding:10px; border-radius:6px; background:#F1F5F9; font-family:ui-monospace,monospace; font-size:0.84rem; white-space:pre-wrap; }
+        .ok { background:var(--green-bg); color:var(--green); }
+        .err { background:var(--red-bg); color:var(--red); }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>CRYPTO U2_M10: Cyclic Groups, Shanks' BSGS &amp; Diffie–Hellman Workbench</h1>
+        <p>Dr. Rishikant Rajdeepak | Cryptography (MQC1002) | rajdeepakrishikant.github.io</p>
+    </header>
+    <div class="grid">
+        <div class="card">
+            <h2>1. Primitive Roots &amp; Element Orders in &#8484;<sub>p</sub>*</h2>
+            <label>Prime p (e.g. 11, 13, 23)</label>
+            <input id="pr-p" type="number" value="11">
+            <button style="margin-top:10px" onclick="runPR()">Analyze Group &#8484;<sub>p</sub>*</button>
+            <div id="pr-out" class="out"></div>
+        </div>
+        <div class="card">
+            <h2>2. Shanks' Baby-Step Giant-Step: gˣ &equiv; h (mod p)</h2>
+            <div class="row">
+                <div><label>g</label><input id="bs-g" type="number" value="2"></div>
+                <div><label>h</label><input id="bs-h" type="number" value="18"></div>
+                <div><label>Prime p</label><input id="bs-p" type="number" value="29"></div>
+            </div>
+            <button onclick="runBSGS()">Solve DLP</button>
+            <div id="bs-out" class="out"></div>
+        </div>
+        <div class="card">
+            <h2>3. Diffie–Hellman Key Exchange</h2>
+            <div class="row">
+                <div><label>Prime p</label><input id="dh-p" type="number" value="23"></div>
+                <div><label>Generator g</label><input id="dh-g" type="number" value="5"></div>
+                <div><label>Alice a</label><input id="dh-a" type="number" value="6"></div>
+                <div><label>Bob b</label><input id="dh-b" type="number" value="15"></div>
+            </div>
+            <button onclick="runDH()">Run Exchange</button>
+            <div id="dh-out" class="out"></div>
+        </div>
+    </div>
+</div>
+<script>
+function modPow(a, e, m) {
+    let r = 1n, b = BigInt(a) % BigInt(m), ex = BigInt(e), mo = BigInt(m);
+    while (ex > 0n) { if (ex & 1n) r = (r * b) % mo; b = (b * b) % mo; ex >>= 1n; }
+    return Number(r);
+}
+function runPR() {
+    const p = parseInt(document.getElementById('pr-p').value, 10);
+    const out = document.getElementById('pr-out');
+    const gens = [], orders = [];
+    for (let g = 1; g < p; g++) {
+        let cur = g % p, ord = 1;
+        while (cur !== 1 && ord <= p) { cur = (cur * g) % p; ord++; }
+        orders.push(`${g}:${ord}`);
+        if (ord === p - 1) gens.push(g);
+    }
+    out.className = 'out ok';
+    out.textContent = `|Z_${p}*| = ${p-1}\nPrimitive roots (${gens.length}): { ${gens.join(', ')} }\nOrders: ${orders.slice(0,14).join(', ')}${orders.length>14?' ...':''}`;
+}
+function runBSGS() {
+    const g = parseInt(document.getElementById('bs-g').value, 10);
+    const h = parseInt(document.getElementById('bs-h').value, 10);
+    const p = parseInt(document.getElementById('bs-p').value, 10);
+    const n = p - 1, m = Math.ceil(Math.sqrt(n));
+    const table = new Map();
+    let cur = 1;
+    for (let j = 0; j < m; j++) { table.set(cur, j); cur = (cur * g) % p; }
+    const gmInv = modPow(g, n - (m % n), p);
+    let gamma = h % p;
+    const out = document.getElementById('bs-out');
+    for (let i = 0; i < m; i++) {
+        if (table.has(gamma)) {
+            const j = table.get(gamma), x = i * m + j;
+            out.className = 'out ok';
+            out.textContent = `m = ⌈√${n}⌉ = ${m}\nBaby steps: ${m} entries, g⁻ᵐ ≡ ${gmInv} (mod ${p})\nMatch at i=${i}, j=${j} => x = ${x}\nCheck: ${g}^${x} mod ${p} = ${modPow(g, x, p)}`;
+            return;
+        }
+        gamma = (gamma * gmInv) % p;
+    }
+    out.className = 'out err';
+    out.textContent = 'No discrete logarithm found (check if g is a generator).';
+}
+function runDH() {
+    const p = parseInt(document.getElementById('dh-p').value, 10);
+    const g = parseInt(document.getElementById('dh-g').value, 10);
+    const a = parseInt(document.getElementById('dh-a').value, 10);
+    const b = parseInt(document.getElementById('dh-b').value, 10);
+    const A = modPow(g, a, p), B = modPow(g, b, p);
+    const KA = modPow(B, a, p), KB = modPow(A, b, p);
+    const out = document.getElementById('dh-out');
+    out.className = 'out ok';
+    out.textContent = `Alice public A = ${g}^${a} mod ${p} = ${A}\nBob   public B = ${g}^${b} mod ${p} = ${B}\nShared K_A = ${KA}, K_B = ${KB}`;
+}
+runPR(); runBSGS(); runDH();
+</script>
+</body>
+</html>

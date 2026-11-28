@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U4 M10: First-Order ODEs &amp; Slope Fields Workbench | Dr. Rishikant Rajdeepak</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+    <script src="../js/math-eval.js"></script>
+    <style>
+        :root { --navy:#0D233A; --navy2:#1E3A5F; --bg:#F8FAFC; --card:#FFF; --bd:#E2E8F0; --txt:#1E293B; --acc:#0284C7; }
+        * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+        body { background:var(--bg); color:var(--txt); padding:20px; line-height:1.5; }
+        .container { max-width:1240px; margin:0 auto; }
+        header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .inst { font-size:0.76rem; letter-spacing:1.2px; text-transform:uppercase; color:#B45309; font-weight:700; }
+        .ct { font-size:1.4rem; font-weight:800; }
+        .sub { font-size:0.98rem; color:#B45309; font-weight:700; }
+        .auth { font-size:0.84rem; color:#475569; margin-top:3px; }
+        .back { background:#FFFFFF; color:#0F172A; text-decoration:none; padding:7px 13px; border-radius:6px; font-size:0.83rem; font-weight:700; border:1px solid #CBD5E1; }
+        .card { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:18px; margin-bottom:18px; }
+        .ctitle { font-size:1.05rem; font-weight:700; color:var(--navy); border-bottom:2px solid var(--bg); padding-bottom:8px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+        .grid2 { display:grid; grid-template-columns:1.15fr 0.85fr; gap:20px; }
+        @media(max-width:900px){ .grid2 { grid-template-columns:1fr; } }
+        canvas { width:100%; height:370px; background:#fff; border:1px solid var(--bd); border-radius:8px; display:block; cursor:crosshair; }
+        .panel { background:#F8FAFC; border:1px solid var(--bd); border-radius:8px; padding:14px; font-family:monospace; font-size:0.84rem; }
+        .panel input[type="number"] { width:54px; padding:4px; border:1px solid #cbd5e1; border-radius:4px; text-align:center; font-weight:700; }
+        .expr-in { width:100%; padding:6px 10px; border:1.5px solid #94a3b8; border-radius:6px; font-family:monospace; font-size:0.9rem; font-weight:700; margin:3px 0 8px 0; }
+        .btn { background:var(--navy); color:#fff; border:none; padding:6px 11px; border-radius:6px; font-weight:600; cursor:pointer; font-size:0.82rem; }
+        .btn-out { background:#fff; color:var(--navy); border:1px solid var(--bd); }
+        .btn.active { background:var(--acc); color:#fff; border-color:var(--acc); }
+        .step { background:#fff; border:1px solid var(--bd); border-left:3px solid var(--acc); padding:10px 12px; border-radius:6px; margin-top:10px; line-height:1.6; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div>
+            <div class="inst">D Y Patil International University, Akurdi, Pune</div>
+            <div class="ct">Applied Computational Mathematics &bull; Unit 4: Ordinary Differential Equations</div>
+            <div class="sub">M10: Custom Slope Field \(y' = f(x,y)\) &amp; RK4 Trajectory Solver</div>
+            <div class="auth">Dr. Rishikant Rajdeepak &bull; School of Computer Science Engineering &amp; Applications</div>
+        </div>
+        <a href="../../acm-ordinary-differential-equations.html#module-u4m10" class="back">&larr; Back to Unit 4</a>
+    </header>
+    <div class="card">
+        <div class="ctitle">
+            <span>Enter Any \(y' = f(x,y)\) — Click Canvas to Plot Solution Curve through \((x_0, y_0)\)</span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn btn-out active" onclick="preset('-0.8*y', this)">Decay</button>
+                <button class="btn btn-out" onclick="preset('y*(1 - y/2.5)', this)">Logistic</button>
+                <button class="btn btn-out" onclick="preset('x^2 - y', this)">Linear Forced</button>
+                <button class="btn btn-out" onclick="preset('sin(x)*cos(y)', this)">Nonlinear</button>
+            </div>
+        </div>
+        <div class="grid2">
+            <canvas id="sfCanvas" onclick="pickIC(event)"></canvas>
+            <div class="panel">
+                <div><strong>dy/dx = f(x, y) =</strong></div>
+                <input type="text" id="expr" class="expr-in" value="-0.8*y" oninput="solve()">
+                <div style="margin-bottom:8px;">
+                    Initial Condition: \(y(\)<input type="number" id="x0" value="0" step="0.5" oninput="solve()">\() = \) <input type="number" id="y0" value="2" step="0.5" oninput="solve()">
+                </div>
+                <div id="out" class="step"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+function preset(e, btn){
+    document.querySelectorAll('.ctitle .btn').forEach(x=>x.classList.remove('active'));
+    if(btn) btn.classList.add('active');
+    document.getElementById('expr').value=e; solve();
+}
+function pickIC(e){
+    const c=document.getElementById('sfCanvas'), r=c.getBoundingClientRect();
+    document.getElementById('x0').value = (((e.clientX-r.left)-r.width/2)/50).toFixed(2);
+    document.getElementById('y0').value = (-((e.clientY-r.top)-r.height/2)/50).toFixed(2);
+    solve();
+}
+function solve() {
+    const f = MathEval.compile(document.getElementById('expr').value, ['x','y']);
+    const out = document.getElementById('out');
+    if(!f) { out.innerHTML = `<span style="color:#B91C1C;font-weight:700;">Syntax error in f(x,y).</span>`; return; }
+    const x0=+document.getElementById('x0').value, y0=+document.getElementById('y0').value;
+    out.innerHTML = `
+        <div><strong>Slope at (${x0}, ${y0}):</strong> y' = ${f(x0,y0).toFixed(4)}</div>
+        <div style="color:#064E3B; font-weight:700; margin-top:4px;">Integral curve traced forward &amp; backward via 4th-order Runge-Kutta.</div>
+    `;
+
+    const cv = document.getElementById('sfCanvas'), ctx = cv.getContext('2d');
+    const w = cv.parentElement.clientWidth, h = 370, dpr = window.devicePixelRatio||1;
+    cv.width=w*dpr; cv.height=h*dpr; ctx.scale(dpr,dpr); ctx.clearRect(0,0,w,h);
+    const ox=w/2, oy=h/2, sc=50;
+    ctx.strokeStyle='#cbd5e1'; ctx.beginPath(); ctx.moveTo(0,oy); ctx.lineTo(w,oy); ctx.moveTo(ox,0); ctx.lineTo(ox,h); ctx.stroke();
+
+    ctx.strokeStyle='#94a3b8'; ctx.lineWidth=1.2;
+    for(let px=24; px<w; px+=28) for(let py=24; py<h; py+=28) {
+        const x=(px-ox)/sc, y=(oy-py)/sc, ang=Math.atan(f(x,y));
+        ctx.beginPath(); ctx.moveTo(px-8*Math.cos(ang), py+8*Math.sin(ang)); ctx.lineTo(px+8*Math.cos(ang), py-8*Math.sin(ang)); ctx.stroke();
+    }
+    for(const dir of [1, -1]) {
+        let x=x0, y=y0, dt=0.04*dir;
+        ctx.strokeStyle='#0284C7'; ctx.lineWidth=2.5; ctx.beginPath();
+        for(let i=0; i<160; i++) {
+            const px=ox+x*sc, py=oy-y*sc;
+            i===0 ? ctx.moveTo(px,py) : ctx.lineTo(px,py);
+            const k1=f(x,y), k2=f(x+dt/2,y+dt*k1/2), k3=f(x+dt/2,y+dt*k2/2), k4=f(x+dt,y+dt*k3);
+            x += dt; y += (dt/6)*(k1+2*k2+2*k3+k4);
+            if(!isFinite(y) || Math.abs(y)>8 || Math.abs(x)>8) break;
+        }
+        ctx.stroke();
+    }
+    ctx.fillStyle='#C2410C'; ctx.beginPath(); ctx.arc(ox+x0*sc, oy-y0*sc, 5, 0, Math.PI*2); ctx.fill();
+}
+solve();
+</script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U3 M20: Line Integrals &amp; Conservative Fields Workbench | Dr. Rishikant Rajdeepak</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+    <script src="../js/math-eval.js"></script>
+    <style>
+        :root { --navy:#0D233A; --navy2:#1E3A5F; --bg:#F8FAFC; --card:#FFF; --bd:#E2E8F0; --txt:#1E293B; --acc:#059669; }
+        * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+        body { background:var(--bg); color:var(--txt); padding:20px; line-height:1.5; }
+        .container { max-width:1240px; margin:0 auto; }
+        header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .inst { font-size:0.76rem; letter-spacing:1.2px; text-transform:uppercase; color:#B45309; font-weight:700; }
+        .ct { font-size:1.4rem; font-weight:800; }
+        .sub { font-size:0.98rem; color:#B45309; font-weight:700; }
+        .auth { font-size:0.84rem; color:#475569; margin-top:3px; }
+        .back { background:#FFFFFF; color:#0F172A; text-decoration:none; padding:7px 13px; border-radius:6px; font-size:0.83rem; font-weight:700; border:1px solid #CBD5E1; }
+        .card { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:18px; margin-bottom:18px; }
+        .ctitle { font-size:1.05rem; font-weight:700; color:var(--navy); border-bottom:2px solid var(--bg); padding-bottom:8px; margin-bottom:12px; }
+        .grid2 { display:grid; grid-template-columns:1.1fr 0.9fr; gap:20px; }
+        @media(max-width:900px){ .grid2 { grid-template-columns:1fr; } }
+        canvas { width:100%; height:360px; background:#fff; border:1px solid var(--bd); border-radius:8px; display:block; }
+        .panel { background:#F8FAFC; border:1px solid var(--bd); border-radius:8px; padding:14px; font-family:monospace; font-size:0.84rem; }
+        .expr-in { width:100%; padding:6px 10px; border:1.5px solid #94a3b8; border-radius:6px; font-family:monospace; font-size:0.9rem; font-weight:700; margin:3px 0 8px 0; }
+        .step { background:#fff; border:1px solid var(--bd); border-left:3px solid var(--acc); padding:10px 12px; border-radius:6px; margin-top:10px; line-height:1.6; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div>
+            <div class="inst">D Y Patil International University, Akurdi, Pune</div>
+            <div class="ct">Applied Computational Mathematics &bull; Unit 3: Vector Calculus</div>
+            <div class="sub">M20: Line Integrals \(\int_C \mathbf{F} \cdot d\mathbf{r}\) &amp; Path Independence Tester</div>
+            <div class="auth">Dr. Rishikant Rajdeepak &bull; School of Computer Science Engineering &amp; Applications</div>
+        </div>
+        <a href="../../acm-vector-calculus.html#module-u3m20" class="back">&larr; Back to Unit 3</a>
+    </header>
+    <div class="card">
+        <div class="ctitle"><span>Evaluate Work \(\int_C (P\,dx + Q\,dy)\) Along Straight vs. Parabolic Paths from \((0,0)\) to \((2,2)\)</span></div>
+        <div class="grid2">
+            <canvas id="liCanvas"></canvas>
+            <div class="panel">
+                <div><strong>P(x, y) =</strong></div>
+                <input type="text" id="pExpr" class="expr-in" value="2*x*y" oninput="solve()">
+                <div><strong>Q(x, y) =</strong></div>
+                <input type="text" id="qExpr" class="expr-in" value="x^2 + cos(y)" oninput="solve()">
+                <div id="out" class="step"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+function solve() {
+    const P = MathEval.compile(document.getElementById('pExpr').value, ['x','y']);
+    const Q = MathEval.compile(document.getElementById('qExpr').value, ['x','y']);
+    const out = document.getElementById('out');
+    if(!P || !Q) { out.innerHTML = `<span style="color:#B91C1C;font-weight:700;">Syntax error in P or Q.</span>`; return; }
+
+    // Path 1: r(t) = (t, t), dr = (1, 1) dt, t in [0, 2]
+    const w1 = MathEval.simpson1D(t => P(t,t)*1 + Q(t,t)*1, 0, 2, 100);
+    // Path 2: r(t) = (t, 0.5*t^2), dr = (1, t) dt, t in [0, 2]
+    const w2 = MathEval.simpson1D(t => P(t,0.5*t*t)*1 + Q(t,0.5*t*t)*t, 0, 2, 100);
+
+    // Check curl at sample points
+    let maxCurl = 0;
+    for(const [x,y] of [[0.5,0.5],[1,1.2],[1.5,0.8]]) {
+        const c = Math.abs(MathEval.partialX(Q,x,y) - MathEval.partialY(P,x,y));
+        if(c > maxCurl) maxCurl = c;
+    }
+    const isCons = maxCurl < 1e-4;
+
+    out.innerHTML = `
+        <div><strong>Curl Test max|∂Q/∂x - ∂P/∂y|:</strong> ${maxCurl.toFixed(4)}</div>
+        <div style="font-weight:700; color:${isCons?'#064E3B':'#B91C1C'}; margin:4px 0;">
+            ${isCons ? '✓ Conservative (Path Independent!)' : '✗ Non-Conservative (Path Dependent)'}
+        </div>
+        <div><strong>Path 1 (Line y = x):</strong> W₁ = ${w1.toFixed(4)}</div>
+        <div><strong>Path 2 (Parabola y = x²/2):</strong> W₂ = ${w2.toFixed(4)}</div>
+        <div style="margin-top:6px; border-top:1px solid #e2e8f0; padding-top:6px;">
+            Closed Loop Work (C₁ - C₂) = <strong>${(w1 - w2).toFixed(4)}</strong>
+        </div>
+    `;
+
+    const cv = document.getElementById('liCanvas'), ctx = cv.getContext('2d');
+    const w = cv.parentElement.clientWidth, h = 360, dpr = window.devicePixelRatio||1;
+    cv.width=w*dpr; cv.height=h*dpr; ctx.scale(dpr,dpr); ctx.clearRect(0,0,w,h);
+    const ox=70, oy=h-60, sc=100;
+    ctx.strokeStyle='#cbd5e1'; ctx.beginPath(); ctx.moveTo(0,oy); ctx.lineTo(w,oy); ctx.moveTo(ox,0); ctx.lineTo(ox,h); ctx.stroke();
+    ctx.strokeStyle='#2563EB'; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(ox,oy); ctx.lineTo(ox+2*sc, oy-2*sc); ctx.stroke();
+    ctx.strokeStyle='#059669'; ctx.lineWidth=2.5; ctx.beginPath();
+    for(let t=0; t<=2.01; t+=0.05) { const px=ox+t*sc, py=oy-(0.5*t*t)*sc; t===0?ctx.moveTo(px,py):ctx.lineTo(px,py); }
+    ctx.stroke();
+    ctx.fillStyle='#0F172A'; ctx.font='bold 12px monospace';
+    ctx.fillText('Path 1 (y=x)', ox+sc*0.8, oy-sc*1.1); ctx.fillText('Path 2 (y=x²/2)', ox+sc*1.2, oy-sc*0.5);
+}
+solve();
+</script>
+</body>
+</html>

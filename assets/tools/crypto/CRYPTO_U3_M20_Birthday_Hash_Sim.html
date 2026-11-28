@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Collision & Hash Security Simulator | CRYPTO U3_M20</title>
+    <style>
+        :root { --navy:#0F172A; --gold:#D97706; --bg:#F8FAFC; --card:#FFFFFF; --border:#E2E8F0; --green:#15803D; --green-bg:#DCFCE7; }
+        * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+        body { background:var(--bg); color:#1E293B; padding:24px; }
+        .container { max-width:1100px; margin:0 auto; }
+        header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        header p { color:#475569; font-size:0.9rem; margin-top:4px; }
+        .grid { display:grid; grid-template-columns:1.1fr 1fr; gap:20px; }
+        @media(max-width:850px){ .grid{ grid-template-columns:1fr; } }
+        .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:20px; }
+        .card h2 { font-size:1.08rem; color:var(--navy); margin-bottom:10px; border-bottom:2px solid #FEF3C7; padding-bottom:6px; }
+        label { display:block; font-size:0.82rem; font-weight:600; color:#64748B; margin:8px 0 4px; }
+        input { width:100%; padding:8px; border:1px solid var(--border); border-radius:6px; }
+        button { margin-top:10px; background:var(--navy); color:#fff; border:none; padding:9px 14px; border-radius:6px; font-weight:600; cursor:pointer; }
+        button:hover { background:var(--gold); }
+        canvas { width:100%; border:1px solid var(--border); border-radius:8px; background:#FFFDF9; margin-top:10px; }
+        .out { margin-top:10px; padding:10px; border-radius:6px; background:var(--green-bg); color:var(--green); font-family:ui-monospace,monospace; font-size:0.84rem; white-space:pre-wrap; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>CRYPTO U3_M20: Birthday Collision Curve &amp; Statistical Distance Lab</h1>
+        <p>Dr. Rishikant Rajdeepak | Cryptography (MQC1002) | rajdeepakrishikant.github.io</p>
+    </header>
+    <div class="grid">
+        <div class="card">
+            <h2>1. Birthday Collision Probability P(coll) &approx; 1 - e^(-k&#178;/2N)</h2>
+            <label>Universe Size N (e.g. 365, 256, 65536)</label>
+            <input id="bd-n" type="number" value="365">
+            <label>Sample Count k</label>
+            <input id="bd-k" type="number" value="23">
+            <button onclick="runBD()">Plot &amp; Simulate (1000 Monte Carlo Trials)</button>
+            <canvas id="bd-canvas" width="500" height="260"></canvas>
+            <div id="bd-out" class="out"></div>
+        </div>
+        <div class="card">
+            <h2>2. Statistical Distance &Delta;(D₁, D₂)</h2>
+            <label>Distribution D₁ (comma-separated probabilities)</label>
+            <input id="sd-1" type="text" value="0.25, 0.25, 0.25, 0.25">
+            <label>Distribution D₂ (comma-separated probabilities)</label>
+            <input id="sd-2" type="text" value="0.40, 0.30, 0.20, 0.10">
+            <button onclick="runSD()">Compute &Delta;(D₁, D₂)</button>
+            <div id="sd-out" class="out"></div>
+        </div>
+    </div>
+</div>
+<script>
+function runBD() {
+    const N = parseInt(document.getElementById('bd-n').value, 10);
+    const k = parseInt(document.getElementById('bd-k').value, 10);
+    const approx = 1 - Math.exp(-(k * k) / (2 * N));
+    let exactNo = 1;
+    for (let i = 0; i < k; i++) exactNo *= Math.max(0, 1 - i / N);
+    const exact = 1 - exactNo;
+
+    let hits = 0, trials = 1000;
+    for (let t = 0; t < trials; t++) {
+        const seen = new Set();
+        for (let i = 0; i < k; i++) {
+            const v = Math.floor(Math.random() * N);
+            if (seen.has(v)) { hits++; break; }
+            seen.add(v);
+        }
+    }
+    const k50 = Math.sqrt(2 * Math.LN2 * N);
+    const canvas = document.getElementById('bd-canvas'), ctx = canvas.getContext('2d');
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    const maxK = Math.max(k * 1.5, Math.ceil(k50 * 2.5));
+    ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 2; ctx.beginPath();
+    for (let px = 0; px <= W; px += 2) {
+        const kk = (px / W) * maxK;
+        const p = 1 - Math.exp(-(kk * kk) / (2 * N));
+        const py = H - 20 - p * (H - 40);
+        if (px === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    ctx.strokeStyle = '#D97706'; ctx.setLineDash([4,4]);
+    ctx.beginPath(); ctx.moveTo(0, H - 20 - 0.5*(H-40)); ctx.lineTo(W, H - 20 - 0.5*(H-40)); ctx.stroke();
+    ctx.setLineDash([]);
+    const kx = (k / maxK) * W, ky = H - 20 - exact * (H - 40);
+    ctx.fillStyle = '#15803D'; ctx.beginPath(); ctx.arc(kx, ky, 5, 0, 2*Math.PI); ctx.fill();
+
+    document.getElementById('bd-out').textContent =
+        `50% threshold k₀.₅ ≈ 1.1774√${N} = ${k50.toFixed(2)}\nAt k = ${k}:\n  Exact P(coll)      = ${(exact*100).toFixed(2)}%\n  Taylor 1-e^(-k²/2N)= ${(approx*100).toFixed(2)}%\n  Monte Carlo (1000) = ${((hits/trials)*100).toFixed(1)}%`;
+}
+function runSD() {
+    const d1 = document.getElementById('sd-1').value.split(',').map(Number);
+    const d2 = document.getElementById('sd-2').value.split(',').map(Number);
+    const diffs = [];
+    let sum = 0;
+    for (let i = 0; i < Math.min(d1.length, d2.length); i++) {
+        const diff = Math.abs(d1[i] - d2[i]);
+        diffs.push(diff.toFixed(3));
+        sum += diff;
+    }
+    const tv = 0.5 * sum;
+    document.getElementById('sd-out').textContent =
+        `Step 1 (|D₁[i] - D₂[i]|): [${diffs.join(', ')}]\n` +
+        `Step 2 (L₁ Sum): Σ = ${sum.toFixed(4)}\n` +
+        `Step 3 (Total Variation Δ = ½ Σ): ${tv.toFixed(4)} (Max distinguisher adv ≤ ${tv.toFixed(4)})`;
+}
+runBD(); runSD();
+</script>
+</body>
+</html>

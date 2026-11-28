@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piling-Up Lemma, LAT/DDT & Modes Lab | CRYPTO U3_M30</title>
+    <style>
+        :root { --navy:#0F172A; --gold:#D97706; --bg:#F8FAFC; --card:#FFFFFF; --border:#E2E8F0; --green:#15803D; --green-bg:#DCFCE7; }
+        * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+        body { background:var(--bg); color:#1E293B; padding:24px; }
+        .container { max-width:1150px; margin:0 auto; }
+        header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        header p { color:#475569; font-size:0.9rem; margin-top:4px; }
+        .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(350px,1fr)); gap:20px; }
+        .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:20px; }
+        .card h2 { font-size:1.08rem; color:var(--navy); margin-bottom:10px; border-bottom:2px solid #FEF3C7; padding-bottom:6px; }
+        label { display:block; font-size:0.8rem; font-weight:600; color:#64748B; margin:8px 0 4px; }
+        input { width:100%; padding:8px; border:1px solid var(--border); border-radius:6px; font-family:ui-monospace,monospace; }
+        button { margin-top:10px; background:var(--navy); color:#fff; border:none; padding:9px 14px; border-radius:6px; font-weight:600; cursor:pointer; }
+        button:hover { background:var(--gold); }
+        table { width:100%; border-collapse:collapse; margin-top:10px; font-family:ui-monospace,monospace; font-size:0.75rem; }
+        th, td { border:1px solid var(--border); padding:3px 4px; text-align:center; }
+        th { background:#F1F5F9; }
+        .out { margin-top:10px; padding:10px; border-radius:6px; background:var(--green-bg); color:var(--green); font-family:ui-monospace,monospace; font-size:0.84rem; white-space:pre-wrap; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>CRYPTO U3_M30: Matsui's Piling-Up Lemma &amp; S-Box LAT/DDT Analyzer</h1>
+        <p>Dr. Rishikant Rajdeepak | Cryptography (MQC1002) | rajdeepakrishikant.github.io</p>
+    </header>
+    <div class="grid">
+        <div class="card">
+            <h2>1. Matsui's Piling-Up Lemma Calculator</h2>
+            <label>Individual Biases &epsilon;ᵢ (comma-separated fractions or decimals)</label>
+            <input id="pu-eps" type="text" value="0.25, -0.125, 0.25, 0.125">
+            <button onclick="runPU()">Compute Combined Bias</button>
+            <div id="pu-out" class="out"></div>
+        </div>
+        <div class="card">
+            <h2>2. 4-Bit S-Box DDT &amp; LAT Max Bias</h2>
+            <label>16-Entry Hex S-Box</label>
+            <input id="sb-in" type="text" value="E,4,D,1,2,F,B,8,3,A,6,C,5,9,0,7">
+            <button onclick="runSBox()">Compute DDT &amp; Max Bias</button>
+            <div id="sb-out" class="out"></div>
+        </div>
+    </div>
+</div>
+<script>
+function runPU() {
+    const eps = document.getElementById('pu-eps').value.split(',').map(Number);
+    const n = eps.length;
+    const prod = eps.reduce((a, b) => a * b, 1);
+    const total = Math.pow(2, n - 1) * prod;
+    const p0 = 0.5 + total;
+    const needed = total !== 0 ? Math.ceil(1 / (total * total)) : Infinity;
+    document.getElementById('pu-out').textContent =
+        `Step 1 (Product ∏εᵢ): ${eps.join(' × ')} = ${prod.toExponential(3)}\n` +
+        `Step 2 (Piling-Up 2^${n-1} · ∏εᵢ): ${Math.pow(2,n-1)} × ${prod.toExponential(3)} = ${total.toFixed(6)}\n` +
+        `Step 3 (Pr[⊕Xᵢ=0] & Data): ${p0.toFixed(6)} | Plaintexts ≈ 1/ε² = ${needed}`;
+}
+const pop = x => { let c=0; while(x){c+=x&1; x>>=1;} return c; };
+function runSBox() {
+    const s = document.getElementById('sb-in').value.split(',').map(x => parseInt(x.trim(), 16));
+    let maxDDT = 0, bestDx = 0, bestDy = 0, maxLAT = 0, bestA = 0, bestB = 0;
+    for (let dx = 1; dx < 16; dx++) {
+        const cnt = new Array(16).fill(0);
+        for (let x = 0; x < 16; x++) cnt[s[x ^ dx] ^ s[x]]++;
+        for (let dy = 0; dy < 16; dy++) if (cnt[dy] > maxDDT) { maxDDT = cnt[dy]; bestDx = dx; bestDy = dy; }
+    }
+    for (let a = 1; a < 16; a++) {
+        for (let b = 1; b < 16; b++) {
+            let z = 0;
+            for (let x = 0; x < 16; x++) if ((pop(a & x) ^ pop(b & s[x])) % 2 === 0) z++;
+            const bias = Math.abs(z - 8);
+            if (bias > maxLAT) { maxLAT = bias; bestA = a; bestB = b; }
+        }
+    }
+    document.getElementById('sb-out').textContent =
+        `Step 1 (Best Differential): Δx=0x${bestDx.toString(16).toUpperCase()} → Δy=0x${bestDy.toString(16).toUpperCase()} | DDT=${maxDDT}/16 (p=${(maxDDT/16).toFixed(4)})\n` +
+        `Step 2 (Best Linear Mask): a=0x${bestA.toString(16).toUpperCase()}, b=0x${bestB.toString(16).toUpperCase()} | |LAT|=${maxLAT}/16 (|ε|=${(maxLAT/16).toFixed(4)})`;
+}
+runPU(); runSBox();
+</script>
+</body>
+</html>

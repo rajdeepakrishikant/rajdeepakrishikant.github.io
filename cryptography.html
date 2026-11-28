@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cryptography | Dr. Rishikant Rajdeepak</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+    <style>
+        .acm-breadcrumb { font-family: var(--font-mono); font-size: 0.85rem; color: #64748b; margin-bottom: 1.5rem; }
+        .acm-breadcrumb a { color: #92400e; text-decoration: none; font-weight: 600; }
+        .acm-breadcrumb a:hover { text-decoration: underline; }
+        .module-stack { display: flex; flex-direction: column; gap: 1.75rem; }
+        .module-card { background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 10px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03); overflow: hidden; }
+        .module-card-header { background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 0.9rem 1.35rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+        .module-header-left { display: flex; align-items: center; gap: 0.75rem; }
+        .module-num-badge { color: #ffffff; font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 4px; }
+        .module-topic-title { font-size: 1.15rem; font-weight: 700; color: #0f172a; margin: 0; }
+        .module-header-right { display: flex; align-items: center; gap: 0.45rem; }
+        .module-view-btn { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; padding: 0.35rem 0.75rem; border-radius: 4px; border: 1px solid #cbd5e1; background: #ffffff; color: #334155; cursor: pointer; transition: all 0.2s ease; }
+        .module-view-btn.active { background: #fef3c7; color: #92400e; border-color: #d97706; }
+        .module-card-body { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; padding: 1.35rem; align-items: stretch; }
+        .module-left-col { display: flex; flex-direction: column; justify-content: flex-start; gap: 0.6rem; }
+        .module-points-title { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.5rem; }
+        .module-points-list { margin: 0; padding-left: 1.15rem; color: #334155; font-size: 0.92rem; line-height: 1.55; }
+        .module-points-list li { margin-bottom: 0.45rem; }
+        .module-right-col { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.9rem; display: flex; flex-direction: column; justify-content: space-between; }
+        .compact-sim-pane { display: flex; flex-direction: column; height: 100%; }
+        .sim-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; gap: 0.4rem; }
+        .sim-title { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; color: #0f172a; text-transform: uppercase; }
+        .sim-expand-link { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: #0f172a; background: #ffffff; border: 1px solid #cbd5e1; padding: 0.18rem 0.48rem; border-radius: 4px; text-decoration: none; white-space: nowrap; }
+        .sim-expand-link:hover { background: #fef3c7; color: #92400e; border-color: #d97706; }
+        .sim-controls-row { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin-bottom: 0.55rem; background: #ffffff; padding: 0.45rem 0.55rem; border-radius: 6px; border: 1px solid #e2e8f0; font-family: var(--font-mono); font-size: 0.75rem; }
+        .sim-slider-label { display: flex; align-items: center; gap: 0.3rem; font-size: 0.74rem; color: #334155; }
+        .sim-slider-label input[type="range"] { width: 90px; accent-color: #92400e; }
+        .v-step-box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.65rem 0.75rem; font-family: var(--font-mono); font-size: 0.76rem; color: #1e293b; line-height: 1.55; margin-top: 0.25rem; }
+        .clo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-bottom: 2.25rem; }
+        .clo-card { display: block; text-decoration: none; background: #ffffff; border: 1px solid #e2e8f0; border-top: 3px solid #92400e; border-radius: 8px; padding: 1.05rem 1.2rem; box-shadow: 0 1px 4px rgba(0,0,0,0.03); transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease; }
+        .clo-card:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(146, 64, 14, 0.1); border-color: #92400e; }
+        .clo-card h4 { font-size: 0.96rem; color: #0f172a; margin: 0 0 0.45rem 0; display: flex; align-items: center; gap: 0.45rem; }
+        .clo-tag { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: #92400e; background: #fef3c7; padding: 0.15rem 0.45rem; border-radius: 4px; white-space: nowrap; flex-shrink: 0; }
+        .module-pdf-container { border-top: 1px solid #e2e8f0; background: #f1f5f9; padding: 1rem 1.35rem; }
+        .module-pdf-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+        .pdf-back-btn { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; color: #0f172a; background: #ffffff; border: 1px solid #cbd5e1; padding: 0.25rem 0.65rem; border-radius: 4px; cursor: pointer; }
+        .pdf-download-link { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: #0f172a; text-decoration: none; }
+        .module-pdf-frame { width: 100%; height: 540px; border: 1px solid #cbd5e1; border-radius: 6px; background: #ffffff; }
+        @media (max-width: 900px) { .module-card-body { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body class="theme-teaching">
+
+<header class="site-header">
+    <div class="container header-inner">
+        <div class="site-brand">
+            <a href="index.html" class="site-title">Dr. Rishikant Rajdeepak</a>
+            <span class="site-tagline">D Y Patil International University, Akurdi, Pune</span>
+        </div>
+        <nav class="main-nav site-nav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="research.html">Research</a></li>
+                <li><a href="teaching.html" class="active">Teaching</a></li>
+                <li><a href="activities.html">Activities</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="container" style="padding: 2.2rem 0 4rem;">
+    <div class="acm-breadcrumb">
+        <a href="index.html">Home</a> &gt;
+        <a href="teaching.html">Teaching</a> &gt;
+        <span>Cryptography</span>
+    </div>
+
+    <div style="margin-bottom: 2.5rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 1.75rem;">
+        <h1 style="font-size: 2.4rem; color: #0f172a; margin-bottom: 0.6rem; letter-spacing: -0.02em;">Cryptography</h1>
+        <p style="font-size: 1.03rem; color: #475569; max-width: 880px; line-height: 1.65;">
+            Number theory, modular algebra, finite fields \(\mathrm{GF}(2^8)\), elliptic curve cryptography, probabilistic cryptanalysis, information-theoretic secrecy, and digital signatures.
+        </p>
+        <div style="margin-top: 1.15rem; font-size: 0.92rem; color: #64748b; border-left: 3px solid #92400e; padding-left: 0.8rem;">
+            <strong>Instructor:</strong> Dr. Rishikant Rajdeepak<br>
+            <strong>University:</strong> D Y Patil International University, Akurdi, Pune
+        </div>
+    </div>
+
+    <section style="margin-bottom: 2.5rem;">
+        <h2 style="font-size: 1.55rem; color: #0f172a; margin-bottom: 0.85rem;">Learning Outcomes</h2>
+        <div class="clo-grid">
+            <a href="#u1" class="clo-card">
+                <h4><span class="clo-tag">CLO 1</span> Number Theory &amp; Modular Algebra</h4>
+                <p style="font-size:0.88rem;color:#475569;line-height:1.55;margin:0;">Execute modular congruences, Extended Euclidean Algorithm, CRT, Euler's totient theorem, and Miller-Rabin primality testing for Classical Ciphers and RSA.</p>
+            </a>
+            <a href="#u2" class="clo-card">
+                <h4><span class="clo-tag">CLO 2</span> Finite Fields &amp; Block Ciphers</h4>
+                <p style="font-size:0.88rem;color:#475569;line-height:1.55;margin:0;">Analyze cyclic groups, \(\mathrm{GF}(2^8)\) arithmetic, and LFSRs; evaluate SPN/Feistel confusion-diffusion and AES transformations.</p>
+            </a>
+            <a href="#u2" class="clo-card">
+                <h4><span class="clo-tag">CLO 3</span> Elliptic Curves &amp; Residuosity</h4>
+                <p style="font-size:0.88rem;color:#475569;line-height:1.55;margin:0;">Apply quadratic residuosity and elliptic curve chord-and-tangent group laws over \(\mathbb{R}\) and \(E(\mathbb{F}_p)\) to Rabin, DLP/ElGamal, and ECDH.</p>
+            </a>
+            <a href="#u3" class="clo-card">
+                <h4><span class="clo-tag">CLO 4</span> Probability &amp; Cryptanalytic Bias</h4>
+                <p style="font-size:0.88rem;color:#475569;line-height:1.55;margin:0;">Apply Bayes' theorem, Birthday collision bounds, and Matsui's Piling-Up Lemma to frequency analysis, hash security, and linear/differential cryptanalysis.</p>
+            </a>
+            <a href="#u4" class="clo-card">
+                <h4><span class="clo-tag">CLO 5</span> Information Theory &amp; Digital Signatures</h4>
+                <p style="font-size:0.88rem;color:#475569;line-height:1.55;margin:0;">Prove Shannon's entropy bounds, perfect secrecy, and unicity distance; analyze EUF-CMA digital signatures (RSA-FDH, ECDSA) and nonce-reuse vulnerabilities.</p>
+            </a>
+        </div>
+    </section>
+
+    <h2 style="font-size: 1.75rem; color: #0f172a; margin-bottom: 1.25rem;">Modules</h2>
+
+    
+    <section id="u1" style="margin-bottom: 3rem; scroll-margin-top: 80px;">
+        <div style="border-left: 4px solid #92400e; padding-left: 0.9rem; margin-bottom: 1.25rem;">
+            <div style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: #92400e; text-transform: uppercase;">Unit 1 &bull; 3 Modules</div>
+            <h2 style="font-size: 1.6rem; color: #0f172a; margin: 0.15rem 0 0 0;">Number Theory &amp; Modular Algebra</h2>
+        </div>
+        <div class="module-stack">
+            
+            <!-- M10 -->
+            <div class="module-card" id="module-c1m10">
+                <div class="module-card-header">
+                    <div class="module-header-left">
+                        <span class="module-num-badge" style="background:#fef3c7;color:#92400e;border:1px solid #fcd34d;">M10</span>
+                        <h3 class="module-topic-title">Modular Arithmetic, Residue Rings &amp; Classical Ciphers</h3>
+                    </div>
+                    <div class="module-header-right">
+                        <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('c1m10', 'sim')">Lab</button>
+                        <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('c1m10', 'pdf')">PDF</button>
+                    </div>
+                </div>
+                <div class="module-card-body">
+                    <div class="module-left-col">
+                        <div class="module-points-title" style="color:#92400e;">Key Concepts</div>
+                        <ul class="module-points-list">
+                            <li>Division algorithm, residue ring \(\mathbb{Z}_m\), units \(\mathbb{Z}_m^*\) (\(\gcd(a,m)=1\)) vs. zero divisors</li>
+                            <li>Linear congruence \(ax \equiv b \pmod m\) solvable \(\iff d = \gcd(a,m) \mid b\)</li>
+                            <li>Classical ciphers: Affine \(E(x)=ax+b \bmod 26\), Vigen&egrave;re (\(\mathbb{Z}_{26}^m\)), Hill matrix (\(\det K \in \mathbb{Z}_{26}^*\)), Permutation</li>
+                        </ul>
+                    </div>
+                    <div class="module-right-col">
+                        <div class="compact-sim-pane" id="sim-c1m10">
+                            <div class="sim-header-row">
+                                <div class="sim-title">&#9881; Modular Clock &amp; Affine Map</div>
+                                <a href="assets/tools/crypto/CRYPTO_U1_M10_Modular_Cipher_Tool.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
+                            </div>
+                            <div class="sim-controls-row">
+                    <label class="sim-slider-label">a: <input type="number" id="c1m10-a" value="5" style="width:44px;" oninput="renderC1M10()"></label>
+                    <label class="sim-slider-label">b: <input type="number" id="c1m10-b" value="8" style="width:44px;" oninput="renderC1M10()"></label>
+                    <label class="sim-slider-label">m: <input type="number" id="c1m10-m" value="26" min="5" max="36" style="width:44px;" oninput="renderC1M10()"></label>
+                            </div>
+                            <div style="height:145px; background:#fff; border-radius:4px; border:1px solid #e2e8f0; margin-bottom:0.35rem; overflow:hidden;"><canvas id="c1m10-canvas" style="width:100%; height:100%; display:block;"></canvas></div>
+                            <div id="c1m10-out" style="font-family:var(--font-mono); font-size:0.76rem; color:#1e293b;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-pdf-container" style="display: none;">
+                    <div class="module-pdf-toolbar">
+                        <button type="button" class="pdf-back-btn" onclick="toggleModuleView('c1m10', 'sim')">&larr; Back to Lab</button>
+                        <a href="assets/docs/teaching/crypto/CRYPTO_U1_M10_Modular_Arithmetic.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
+                    </div>
+                    <iframe data-src="assets/docs/teaching/crypto/CRYPTO_U1_M10_Modular_Arithmetic.pdf" class="module-pdf-frame"></iframe>
+                </div>
+            </div>
+            <!-- M20 -->
+            <div class="module-card" id="module-c1m20">
+                <div class="module-card-header">
+                    <div class="module-header-left">
+                        <span class="module-num-badge" style="background:#fef3c7;color:#92400e;border:1px solid #fcd34d;">M20</span>
+                        <h3 class="module-topic-title">Euclidean Algorithm, B&eacute;zout's Identity &amp; CRT</h3>
+                    </div>
+                    <div class="module-header-right">
+                        <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('c1m20', 'sim')">Lab</button>
+                        <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('c1m20', 'pdf')">PDF</button>
+                    </div>
+                </div>
+                <div class="module-card-body">
+                    <div class="module-left-col">
+                        <div class="module-points-title" style="color:#92400e;">Key Concepts</div>
+                        <ul class="module-points-list">
+                            <li>Euclidean invariance \(\gcd(a,b) = \gcd(b, a \bmod b)\) and Lam&eacute;'s \(\mathcal{O}(\log b)\) bound</li>
+                            <li>Extended Euclidean Algorithm: \(ax + by = \gcd(a,b)\) and modular inverse \(a^{-1} \bmod m\)</li>
+                            <li>Chinese Remainder Theorem (CRT): unique solution mod \(M = \prod m_i\) for pairwise coprime moduli</li>
+                        </ul>
+                    </div>
+                    <div class="module-right-col">
+                        <div class="compact-sim-pane" id="sim-c1m20">
+                            <div class="sim-header-row">
+                                <div class="sim-title">&#9881; B&eacute;zout &amp; Modular Inverse Solver</div>
+                                <a href="assets/tools/crypto/CRYPTO_U1_M20_EEA_CRT_Tool.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
+                            </div>
+                            <div class="sim-controls-row">
+                    <label class="sim-slider-label">a: <input type="number" id="c1m20-a" value="17" style="width:48px;" oninput="renderC1M20()"></label>
+                    <label class="sim-slider-label">m: <input type="number" id="c1m20-m" value="43" min="2" style="width:48px;" oninput="renderC1M20()"></label>
+                            </div>
+                            <div style="height:145px; background:#fff; border-radius:4px; border:1px solid #e2e8f0; margin-bottom:0.35rem; overflow:hidden;"><canvas id="c1m20-canvas" style="width:100%; height:100%; display:block;"></canvas></div>
+                            <div id="c1m20-out" style="font-family:var(--font-mono); font-size:0.76rem; color:#1e293b;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-pdf-container" style="display: none;">
+                    <div class="module-pdf-toolbar">
+                        <button type="button" class="pdf-back-btn" onclick="toggleModuleView('c1m20', 'sim')">&larr; Back to Lab</button>
+                        <a href="assets/docs/teaching/crypto/CRYPTO_U1_M20_Euclidean_CRT.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
+                    </div>
+                    <iframe data-src="assets/docs/teaching/crypto/CRYPTO_U1_M20_Euclidean_CRT.pdf" class="module-pdf-frame"></iframe>
+                </div>
+            </div>
+            <!-- M30 -->
+            <div class="module-card" id="module-c1m30">
+                <div class="module-card-header">
+                    <div class="module-header-left">
+                        <span class="module-num-badge" style="background:#fef3c7;color:#92400e;border:1px solid #fcd34d;">M30</span>
+                        <h3 class="module-topic-title">Euler's Totient, Modular Exponentiation &amp; RSA</h3>
+                    </div>
+                    <div class="module-header-right">
+                        <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('c1m30', 'sim')">Lab</button>
+                        <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('c1m30', 'pdf')">PDF</button>
+                    </div>
+                </div>
+                <div class="module-card-body">
+                    <div class="module-left-col">
+                        <div class="module-points-title" style="color:#92400e;">Key Concepts</div>
+                        <ul class="module-points-list">
+                            <li>Euler's totient \(\phi(n)\), Fermat's Little Theorem, and Euler's Theorem (\(a^{\phi(n)}\equiv 1 \bmod n\))</li>
+                            <li>Square-and-Multiply \(\mathcal{O}(\log e)\) exponentiation and Miller-Rabin primality test (error \(\le 4^{-t}\))</li>
+                            <li>RSA trapdoor: \(ed \equiv 1 \pmod{\phi(n)}\), CRT speedup, and Pollard's \(p-1\) / \(\rho\) factorization</li>
+                        </ul>
+                    </div>
+                    <div class="module-right-col">
+                        <div class="compact-sim-pane" id="sim-c1m30">
+                            <div class="sim-header-row">
+                                <div class="sim-title">&#9881; Square-and-Multiply ModExp</div>
+                                <a href="assets/tools/crypto/CRYPTO_U1_M30_Primality_RSA_Tool.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
+                            </div>
+                            <div class="sim-controls-row">
+                    <label class="sim-slider-label">b: <input type="number" id="c1m30-b" value="7" style="width:44px;" oninput="renderC1M30()"></label>
+                    <label class="sim-slider-label">e: <input type="number" id="c1m30-e" value="13" min="0" style="width:48px;" oninput="renderC1M30()"></label>
+                    <label class="sim-slider-label">n: <input type="number" id="c1m30-n" value="77" min="2" style="width:48px;" oninput="renderC1M30()"></label>
+                            </div>
+                            <div style="height:145px; background:#fff; border-radius:4px; border:1px solid #e2e8f0; margin-bottom:0.35rem; overflow:hidden;"><canvas id="c1m30-canvas" style="width:100%; height:100%; display:block;"></canvas></div>
+                            <div id="c1m30-out" style="font-family:var(--font-mono); font-size:0.76rem; color:#1e293b;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-pdf-container" style="display: none;">
+                    <div class="module-pdf-toolbar">
+                        <button type="button" class="pdf-back-btn" onclick="toggleModuleView('c1m30', 'sim')">&larr; Back to Lab</button>
+                        <a href="assets/docs/teaching/crypto/CRYPTO_U1_M30_Totient_Primality_RSA.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
+                    </div>
+                    <iframe data-src="assets/docs/teaching/crypto/CRYPTO_U1_M30_Totient_Primality_RSA.pdf" class="module-pdf-frame"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="u2" style="margin-bottom: 3rem; scroll-margin-top: 80px;">
+        <div style="border-left: 4px solid #064e3b; padding-left: 0.9rem; margin-bottom: 1.25rem;">
+            <div style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: #064e3b; text-transform: uppercase;">Unit 2 &bull; 4 Modules</div>
+            <h2 style="font-size: 1.6rem; color: #0f172a; margin: 0.15rem 0 0 0;">Algebraic Structures, Finite Fields &amp; Elliptic Curves</h2>
+        </div>
+        <div class="module-stack">
+            
+            <!-- M40 -->
+            <div class="module-card" id="module-c2m10">
+                <div class="module-card-header">
+                    <div class="module-header-left">
+                        <span class="module-num-badge" style="background:#fef3c7;color:#92400e;border:1px solid #fcd34d;">M40</span>
+                        <h3 class="module-topic-title">Groups, Cosets, Lagrange's Theorem &amp; Cyclic DLP</h3>
+                    </div>
+                    <div class="module-header-right">
+                        <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('c2m10', 'sim')">Lab</button>
+                        <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('c2m10', 'pdf')">PDF</button>
+                    </div>
+                </div>
+                <div class="module-card-body">
+                    <div class="module-left-col">
+                        <div class="module-points-title" style="color:#064e3b;">Key Concepts</div>
+                        <ul class="module-points-list">
+                            <li>Group axioms, subgroups, cosets, and Lagrange's Theorem (\(|H| \mid |G|\), \(\text{ord}(g) \mid |G|\))</li>
+                            <li>Cyclic groups &amp; primitive roots in \(\mathbb{Z}_p^*\) (\(\phi(p-1)\) generators)</li>
+                            <li>Discrete Logarithm Problem (DLP), Baby-Step Giant-Step \(\mathcal{O}(\sqrt{p})\), Diffie-Hellman, ElGamal</li>
+                        </ul>
+                    </div>
+                    <div class="module-right-col">
+                        <div class="compact-sim-pane" id="sim-c2m10">
+                            <div class="sim-header-row">
+                                <div class="sim-title">&#9881; Cyclic Subgroup Orbit Visualizer</div>
+                                <a href="assets/tools/crypto/CRYPTO_U2_M10_Cyclic_DLP_Tool.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
+                            </div>
+                            <div class="sim-controls-row">
+                    <label class="sim-slider-label">g: <input type="number" id="c2m10-g" value="3" min="1" style="width:44px;" oninput="renderC2M10()"></label>
+                    <label class="sim-slider-label">p: <input type="number" id="c2m10-p" value="17" min="3" max="47" style="width:44px;" oninput="renderC2M10()"></label>
+                            </div>
+                            <div style="height:145px; background:#fff; border-radius:4px; border:1px solid #e2e8f0; margin-bottom:0.35rem; overflow:hidden;"><canvas id="c2m10-canvas" style="width:100%; height:100%; display:block;"></canvas></div>
+                            <div id="c2m10-out" style="font-family:var(--font-mono); font-size:0.76rem; color:#1e293b;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-pdf-container" style="display: none;">
+                    <div class="module-pdf-toolbar">
+                        <button type="button" class="pdf-back-btn" onclick="toggleModuleView('c2m10', 'sim')">&larr; Back to Lab</button>
+                        <a href="assets/docs/teaching/crypto/CRYPTO_U2_M10_Groups_Cyclic_DLP.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
+                    </div>
+                    <iframe data-src="assets/docs/teaching/crypto/CRYPTO_U2_M10_Groups_Cyclic_DLP.pdf" class="module-pdf-frame"></iframe>
+                </div>
+            </div>
+            <!-- M50 -->
+            <div class="module-card" id="module-c2m20">
+                <div class="module-card-header">
+                    <div class="module-header-left">
+                        <span class="module-num-badge" style="background:#fef3c7;color:#92400e;border:1px solid #fcd34d;">M50</span>
+                        <h3 class="module-topic-title">Polynomial Rings, Galois Fields GF(2^n) &amp; LFSRs</h3>
+                    </div>
+                    <div class="module-header-right">
+                        <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('c2m20', 'sim')">Lab</button>
+                        <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('c2m20', 'pdf')">PDF</button>
+                    </div>
+                </div>
+                <div class="module-card-body">
+                    <div class="module-left-col">
+                        <div class="module-points-title" style="color:#064e3b;">Key Concepts</div>
+                        <ul class="module-points-list">
+                            <li>Polynomial rings \(\mathbb{F}_p[x]\), irreducibility, and quotient fields \(\mathbb{F}_{p^k} \cong \mathbb{F}_p[x]/\langle m(x)\rangle\)</li>
+                            <li>\(\mathrm{GF}(2^8)\) XOR addition, <code>xtime</code> modular reduction, polynomial EEA &amp; \(a^{254}\) inversion</li>
+                            <li>Linear Feedback Shift Registers (LFSRs): primitive polynomials and maximal period \(2^m - 1\)</li>
+                        </ul>
+                    </div>
+                    <div class="module-right-col">
+                        <div class="compact-sim-pane" id="sim-c2m20">
+                            <div class="sim-header-row">
+                                <div class="sim-title">&#9881; GF(2^8) Byte Arithmetic</div>
+                                <a href="assets/tools/crypto/CRYPTO_U2_M20_GF28_LFSR_Tool.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
+                            </div>
+                            <div class="sim-controls-row">
+                    <label class="sim-slider-label">A (hex): <input type="text" id="c2m20-a" value="57" maxlength="2" style="width:38px;font-family:monospace;" oninput="renderC2M20()"></label>
+                    <label class="sim-slider-label">B (hex): <input type="text" id="c2m20-b" value="83" maxlength="2" style="width:38px;font-family:monospace;" oninput="renderC2M20()"></label>
+                            </div>
+                            <div style="height:145px; background:#fff; border-radius:4px; border:1px solid #e2e8f0; margin-bottom:0.35rem; overflow:hidden;"><canvas id="c2m20-canvas" style="width:100%; height:100%; display:block;"></canvas></div>
+                            <div id="c2m20-out" style="font-family:var(--font-mono); font-size:0.76rem; color:#1e293b;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-pdf-container" style="display: none;">
+                    <div class="module-pdf-toolbar">
+                        <button type="button" class="pdf-back-btn" onclick="toggleModuleView('c2m20', 'sim')">&larr; Back to Lab</button>
+                        <a href="assets/docs/teaching/crypto/CRYPTO_U2_M20_Finite_Fields_LFSR.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
+                    </div>
+                    <iframe data-src="assets/docs/teaching/crypto/CRYPTO_U2_M20_Finite_Fields_LFSR.pdf" class="module-pdf-frame"></iframe>
+                </div>
+            </div>
+            <!-- M60 -->
+            <div class="module-card" id="module-c2m30">
+                <div class="module-card-header">
+                    <div class="module-header-left">
+                        <span class="module-num-badge" style="background:#fef3c7;color:#92400e;border:1px solid #fcd34d;">M60</span>
+                        <h3 class="module-topic-title">Iterated Ciphers, SPN, Feistel Networks &amp; AES</h3>
+                    </div>
+                    <div class="module-header-right">
+                        <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('c2m30', 'sim')">Lab</button>
+                        <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('c2m30', 'pdf')">PDF</button>
+                    </div>
+                </div>
+                <div class="module-card-body">
+                    <div class="module-left-col">
+                        <div class="module-points-title" style="color:#064e3b;">Key Concepts</div>
+                        <ul class="module-points-list">
+                            <li>Shannon's confusion &amp; diffusion, Substitution-Permutation Networks (SPN), avalanche effect</li>
+                            <li>Feistel cipher structure and Luby-Rackoff pseudorandomness</li>
+                            <li>AES <code>SubBytes</code> (\(\mathrm{GF}(2^8)\) inversion + affine map) and <code>MixColumns</code> MDS matrix (branch number 5)</li>
+                        </ul>
+                    </div>
+                    <div class="module-right-col">
+                        <div class="compact-sim-pane" id="sim-c2m30">
+                            <div class="sim-header-row">
+                                <div class="sim-title">&#9881; SPN Round Avalanche Growth</div>
+                                <a href="assets/tools/crypto/CRYPTO_U2_M30_SPN_AES_Tool.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
+                            </div>
+                            <div class="sim-controls-row">
+                    <label class="sim-slider-label">Rounds: <strong id="val-c2m30-r">4</strong> <input type="range" id="c2m30-r" min="1" max="6" step="1" value="4" oninput="renderC2M30()"></label>
+                            </div>
+                            <div style="height:145px; background:#fff; border-radius:4px; border:1px solid #e2e8f0; margin-bottom:0.35rem; overflow:hidden;"><canvas id="c2m30-canvas" style="width:100%; height:100%; display:block;"></canvas></div>
+                            <div id="c2m30-out" style="font-family:var(--font-mono); font-size:0.76rem; color:#1e293b;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-pdf-container" style="display: none;">
+                    <div class="module-pdf-toolbar">
+                        <button type="button" class="pdf-back-btn" onclick="toggleModuleView('c2m30', 'sim')">&larr; Back to Lab</button>
+                        <a href="assets/docs/teaching/crypto/CRYPTO_U2_M30_SPN_Feistel_AES.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
+                    </div>
+                    <iframe data-src="assets/docs/teaching/crypto/CRYPTO_U2_M30_SPN_Feistel_AES.pdf" class="module-pdf-frame"></iframe>
+                </div>
+            </div>
+            <!-- M70 -->
+            <div class="module-card" id="module-c2m40">
+                <div class="module-card-header">
+                    <div class="module-header-left">
+                        <span class="module-num-badge" style="background:#fef3c7;color:#92400e;border:1px solid #fcd34d;">M70</span>
+                        <h3 class="module-topic-title">Quadratic Residues, Reciprocity &amp; Elliptic Curves</h3>
+                    </div>
+                    <div class="module-header-right">
+                        <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('c2m40', 'sim')">Lab</button>
+                        <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('c2m40', 'pdf')">PDF</button>
+                    </div>
+                </div>
+                <div class="module-card-body">
+                    <div class="module-left-col">
+                        <div class="module-points-title" style="color:#064e3b;">Key Concepts</div>
+                        <ul class="module-points-list">
+                            <li>Euler's criterion, Legendre/Jacobi symbols, Quadratic Reciprocity, Rabin &amp; Goldwasser-Micali</li>
+                            <li>Weierstrass curve \(y^2 = x^3 + ax + b\) (\(\Delta \neq 0\)), chord-and-tangent group law, Hasse's bound</li>
+                            <li>Double-and-Add scalar multiplication \(kP\), ECDLP hardness, and ECDH key exchange</li>
+                        </ul>
+                    </div>
+                    <div class="module-right-col">
+                        <div class="compact-sim-pane" id="sim-c2m40">
+                            <div class="sim-header-row">
+                                <div class="sim-title">&#9881; Elliptic Curve Geometry</div>
+                                <a href="assets/tools/crypto/CRYPTO_U2_M40_ECC_Geometry_Sim.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
+                            </div>
+                            <div class="sim-controls-row">
+                    <label class="sim-slider-label">a (y²=x³+ax+2): <input type="number" id="c2m40-a" value="-2" step="0.5" style="width:48px;" oninput="renderC2M40()"></label>
+                            </div>
+                            <div style="height:145px; background:#fff; border-radius:4px; border:1px solid #e2e8f0; margin-bottom:0.35rem; overflow:hidden;"><canvas id="c2m40-canvas" style="width:100%; height:100%; display:block;"></canvas></div>
+                            <div id="c2m40-out" style="font-family:var(--font-mono); font-size:0.76rem; color:#1e293b;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-pdf-container" style="display: none;">
+                    <div class="module-pdf-toolbar">
+                        <button type="button" class="pdf-back-btn" onclick="toggleModuleView('c2m40', 'sim')">&larr; Back to Lab</button>
+                        <a href="assets/docs/teaching/crypto/CRYPTO_U2_M40_QR_Elliptic_Curves.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
+                    </div>
+                    <iframe data-src="assets/docs/teaching/crypto/CRYPTO_U2_M40_QR_Elliptic_Curves.pdf" class="module-pdf-frame"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="u3" style="margin-bottom: 3rem; scroll-margin-top: 80px;">
+        <div style="border-left: 4px solid #0284c7; padding-left: 0.9rem; margin-bottom: 1.25rem;">
+            <div style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: #0284c7; text-transform: uppercase;">Unit 3 &bull; 3 Modules</div>
+            <h2 style="font-size: 1.6rem; color: #0f172a; margin: 0.15rem 0 0 0;">Probability, Concentration &amp; Cryptanalytic Bias</h2>
+        </div>
+        <div class="module-stack">
+            
+            <!-- M80 -->
+            <div class="module-card" id="module-c3m10">
+                <div class="module-card-header">
+                    <div class="module-header-left">
+                        <span class="module-num-badge" style="background:#fef3c7;color:#92400e;border:1px solid #fcd34d;">M80</span>
+                        <h3 class="module-topic-title">Probability Spaces, Bayes' Theorem &amp; Statistical Cryptanalysis</h3>
+                    </div>
+                    <div class="module-header-right">
+                        <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('c3m10', 'sim')">Lab</button>
+                        <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('c3m10', 'pdf')">PDF</button>
+                    </div>
+                </div>
+                <div class="module-card-body">
+                    <div class="module-left-col">
+                        <div class="module-points-title" style="color:#0284c7;">Key Concepts</div>
+                        <ul class="module-points-list">
+                            <li>Kolmogorov axioms, union bound, Bayes' theorem, pairwise vs. mutual independence</li>
+                            <li>Discrete RVs, expectation linearity, variance, cryptographic probability triples \((\mathcal{P},\mathcal{K},\mathcal{C})\)</li>
+                            <li>Frequency analysis, Kasiski examination, and Index of Coincidence \(I_c\)</li>
+                        </ul>
+                    </div>
+                    <div class="module-right-col">
+                        <div class="compact-sim-pane" id="sim-c3m10">
+                            <div class="sim-header-row">
+                                <div class="sim-title">&#9881; Index of Coincidence Estimator</div>
+                                <a href="assets/tools/crypto/CRYPTO_U3_M10_Bayes_Frequency_Sim.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
+                            </div>
+                            <div class="sim-controls-row">
+                    <label class="sim-slider-label">Key Length m: <input type="number" id="c3m10-k" value="4" min="1" max="20" style="width:45px;" oninput="renderC3M10()"></label>
+                            </div>
+                            <div style="height:145px; background:#fff; border-radius:4px; border:1px solid #e2e8f0; margin-bottom:0.35rem; overflow:hidden;"><canvas id="c3m10-canvas" style="width:100%; height:100%; display:block;"></canvas></div>
+                            <div id="c3m10-out" style="font-family:var(--font-mono); font-size:0.76rem; color:#1e293b;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-pdf-container" style="display: none;">
+                    <div class="module-pdf-toolbar">
+                        <button type="button" class="pdf-back-btn" onclick="toggleModuleView('c3m10', 'sim')">&larr; Back to Lab</button>
+                        <a href="assets/docs/teaching/crypto/CRYPTO_U3_M10_Probability_Bayes.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
+                    </div>
+                    <iframe data-src="assets/docs/teaching/crypto/CRYPTO_U3_M10_Probability_Bayes.pdf" class="module-pdf-frame"></iframe>
+                </div>
+            </div>
+            <!-- M90 -->
+            <div class="module-card" id="module-c3m20">
+                <div class="module-card-header">
+                    <div class="module-header-left">
+                        <span class="module-num-badge" style="background:#fef3c7;color:#92400e;border:1px solid #fcd34d;">M90</span>
+                        <h3 class="module-topic-title">Concentration Bounds, Birthday Paradox &amp; Hash Security</h3>
+                    </div>
+                    <div class="module-header-right">
+                        <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('c3m20', 'sim')">Lab</button>
+                        <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('c3m20', 'pdf')">PDF</button>
+                    </div>
+                </div>
+                <div class="module-card-body">
+                    <div class="module-left-col">
+                        <div class="module-points-title" style="color:#0284c7;">Key Concepts</div>
+                        <ul class="module-points-list">
+                            <li>Markov, Chebyshev, Chernoff-Hoeffding bounds; total variation distance \(\Delta(X,Y)\), negligible functions</li>
+                            <li>Birthday Collision Theorem: \(k \approx 1.177\sqrt{N}\) queries for \(50\%\) collision probability</li>
+                            <li>Hash security reductions (\(\mathbf{Adv}^{\text{sec-pre}} \le \mathbf{Adv}^{\text{coll}}\)), Merkle-Damg&aring;rd vs. Sponge (SHA-3), HMAC</li>
+                        </ul>
+                    </div>
+                    <div class="module-right-col">
+                        <div class="compact-sim-pane" id="sim-c3m20">
+                            <div class="sim-header-row">
+                                <div class="sim-title">&#9881; Birthday Collision Bound</div>
+                                <a href="assets/tools/crypto/CRYPTO_U3_M20_Birthday_Hash_Sim.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
+                            </div>
+                            <div class="sim-controls-row">
+                    <label class="sim-slider-label">Digest Bits n: <input type="number" id="c3m20-b" value="16" min="4" max="256" step="4" style="width:48px;" oninput="renderC3M20()"></label>
+                            </div>
+                            <div style="height:145px; background:#fff; border-radius:4px; border:1px solid #e2e8f0; margin-bottom:0.35rem; overflow:hidden;"><canvas id="c3m20-canvas" style="width:100%; height:100%; display:block;"></canvas></div>
+                            <div id="c3m20-out" style="font-family:var(--font-mono); font-size:0.76rem; color:#1e293b;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-pdf-container" style="display: none;">
+                    <div class="module-pdf-toolbar">
+                        <button type="button" class="pdf-back-btn" onclick="toggleModuleView('c3m20', 'sim')">&larr; Back to Lab</button>
+                        <a href="assets/docs/teaching/crypto/CRYPTO_U3_M20_Collision_Bounds_Hashes.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
+                    </div>
+                    <iframe data-src="assets/docs/teaching/crypto/CRYPTO_U3_M20_Collision_Bounds_Hashes.pdf" class="module-pdf-frame"></iframe>
+                </div>
+            </div>
+            <!-- M100 -->
+            <div class="module-card" id="module-c3m30">
+                <div class="module-card-header">
+                    <div class="module-header-left">
+                        <span class="module-num-badge" style="background:#fef3c7;color:#92400e;border:1px solid #fcd34d;">M100</span>
+                        <h3 class="module-topic-title">Linear Bias, Matsui's Piling-Up Lemma &amp; Modes of Operation</h3>
+                    </div>
+                    <div class="module-header-right">
+                        <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('c3m30', 'sim')">Lab</button>
+                        <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('c3m30', 'pdf')">PDF</button>
+                    </div>
+                </div>
+                <div class="module-card-body">
+                    <div class="module-left-col">
+                        <div class="module-points-title" style="color:#0284c7;">Key Concepts</div>
+                        <ul class="module-points-list">
+                            <li>Linear bias \(\epsilon_i = \Pr[X_i=0] - \frac{1}{2}\) and Matsui's Piling-Up Lemma (\(\epsilon_{1\cdots k} = 2^{k-1}\prod \epsilon_i\))</li>
+                            <li>Linear Approximation Table (LAT) and Difference Distribution Table (DDT)</li>
+                            <li>Block cipher modes: ECB structural leakage vs. randomized CBC and CTR</li>
+                        </ul>
+                    </div>
+                    <div class="module-right-col">
+                        <div class="compact-sim-pane" id="sim-c3m30">
+                            <div class="sim-header-row">
+                                <div class="sim-title">&#9881; Piling-Up Bias Calculator</div>
+                                <a href="assets/tools/crypto/CRYPTO_U3_M30_LAT_DDT_Modes_Tool.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
+                            </div>
+                            <div class="sim-controls-row">
+                    <label class="sim-slider-label">&epsilon;: <input type="number" id="c3m30-e" value="0.25" step="0.05" min="0" max="0.5" style="width:52px;" oninput="renderC3M30()"></label>
+                    <label class="sim-slider-label">k: <input type="number" id="c3m30-k" value="3" min="1" max="10" style="width:42px;" oninput="renderC3M30()"></label>
+                            </div>
+                            <div style="height:145px; background:#fff; border-radius:4px; border:1px solid #e2e8f0; margin-bottom:0.35rem; overflow:hidden;"><canvas id="c3m30-canvas" style="width:100%; height:100%; display:block;"></canvas></div>
+                            <div id="c3m30-out" style="font-family:var(--font-mono); font-size:0.76rem; color:#1e293b;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-pdf-container" style="display: none;">
+                    <div class="module-pdf-toolbar">
+                        <button type="button" class="pdf-back-btn" onclick="toggleModuleView('c3m30', 'sim')">&larr; Back to Lab</button>
+                        <a href="assets/docs/teaching/crypto/CRYPTO_U3_M30_Piling_Up_Cryptanalysis.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
+                    </div>
+                    <iframe data-src="assets/docs/teaching/crypto/CRYPTO_U3_M30_Piling_Up_Cryptanalysis.pdf" class="module-pdf-frame"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="u4" style="margin-bottom: 3rem; scroll-margin-top: 80px;">
+        <div style="border-left: 4px solid #4f46e5; padding-left: 0.9rem; margin-bottom: 1.25rem;">
+            <div style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: #4f46e5; text-transform: uppercase;">Unit 4 &bull; 2 Modules</div>
+            <h2 style="font-size: 1.6rem; color: #0f172a; margin: 0.15rem 0 0 0;">Information Theory &amp; Digital Signatures</h2>
+        </div>
+        <div class="module-stack">
+            
+            <!-- M110 -->
+            <div class="module-card" id="module-c4m10">
+                <div class="module-card-header">
+                    <div class="module-header-left">
+                        <span class="module-num-badge" style="background:#fef3c7;color:#92400e;border:1px solid #fcd34d;">M110</span>
+                        <h3 class="module-topic-title">Shannon Entropy, Perfect Secrecy &amp; Unicity Distance</h3>
+                    </div>
+                    <div class="module-header-right">
+                        <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('c4m10', 'sim')">Lab</button>
+                        <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('c4m10', 'pdf')">PDF</button>
+                    </div>
+                </div>
+                <div class="module-card-body">
+                    <div class="module-left-col">
+                        <div class="module-points-title" style="color:#4f46e5;">Key Concepts</div>
+                        <ul class="module-points-list">
+                            <li>Shannon entropy \(H(X)\), binary entropy \(H_2(p)\), Maximum Entropy Theorem, mutual information \(I(X;Y)\)</li>
+                            <li>Shannon's Perfect Secrecy (\(|\mathcal{K}| \ge |\mathcal{M}|\)), One-Time Pad, Two-Time Pad key-reuse attack</li>
+                            <li>Key equivocation \(H(K|C)\) and unicity distance \(U = H(K)/(R_L R_0)\)</li>
+                        </ul>
+                    </div>
+                    <div class="module-right-col">
+                        <div class="compact-sim-pane" id="sim-c4m10">
+                            <div class="sim-header-row">
+                                <div class="sim-title">&#9881; Binary Entropy Curve H₂(p)</div>
+                                <a href="assets/tools/crypto/CRYPTO_U4_M10_Entropy_OTP_Sim.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
+                            </div>
+                            <div class="sim-controls-row">
+                    <label class="sim-slider-label">p: <strong id="val-c4m10-p">0.50</strong> <input type="range" id="c4m10-p" min="0" max="1" step="0.02" value="0.5" oninput="renderC4M10()"></label>
+                            </div>
+                            <div style="height:145px; background:#fff; border-radius:4px; border:1px solid #e2e8f0; margin-bottom:0.35rem; overflow:hidden;"><canvas id="c4m10-canvas" style="width:100%; height:100%; display:block;"></canvas></div>
+                            <div id="c4m10-out" style="font-family:var(--font-mono); font-size:0.76rem; color:#1e293b;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-pdf-container" style="display: none;">
+                    <div class="module-pdf-toolbar">
+                        <button type="button" class="pdf-back-btn" onclick="toggleModuleView('c4m10', 'sim')">&larr; Back to Lab</button>
+                        <a href="assets/docs/teaching/crypto/CRYPTO_U4_M10_Entropy_Perfect_Secrecy.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
+                    </div>
+                    <iframe data-src="assets/docs/teaching/crypto/CRYPTO_U4_M10_Entropy_Perfect_Secrecy.pdf" class="module-pdf-frame"></iframe>
+                </div>
+            </div>
+            <!-- M120 -->
+            <div class="module-card" id="module-c4m20">
+                <div class="module-card-header">
+                    <div class="module-header-left">
+                        <span class="module-num-badge" style="background:#fef3c7;color:#92400e;border:1px solid #fcd34d;">M120</span>
+                        <h3 class="module-topic-title">Digital Signatures &amp; Authentication</h3>
+                    </div>
+                    <div class="module-header-right">
+                        <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('c4m20', 'sim')">Lab</button>
+                        <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('c4m20', 'pdf')">PDF</button>
+                    </div>
+                </div>
+                <div class="module-card-body">
+                    <div class="module-left-col">
+                        <div class="module-points-title" style="color:#4f46e5;">Key Concepts</div>
+                        <ul class="module-points-list">
+                            <li>One-way trapdoor functions, existential unforgeability (EUF-CMA), and hash-then-sign (RSA-FDH)</li>
+                            <li>ECDSA signing \((r, s)\) and verification equations over \(E(\mathbb{F}_p)\)</li>
+                            <li>Nonce-reuse vulnerability: recovering private key \(d\) from two signatures sharing \(k\)</li>
+                        </ul>
+                    </div>
+                    <div class="module-right-col">
+                        <div class="compact-sim-pane" id="sim-c4m20">
+                            <div class="sim-header-row">
+                                <div class="sim-title">&#9881; ECDSA Nonce-Reuse Key Recovery</div>
+                                <a href="assets/tools/crypto/CRYPTO_U4_M20_ECDSA_LWE_Tool.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
+                            </div>
+                            <div class="sim-controls-row">
+                    <label class="sim-slider-label">q: <input type="number" id="c4m20-q" value="23" min="5" max="97" style="width:45px;" oninput="renderC4M20()"></label>
+                    <label class="sim-slider-label">k: <input type="number" id="c4m20-k" value="7" min="1" max="96" style="width:45px;" oninput="renderC4M20()"></label>
+                            </div>
+                            <div style="height:145px; background:#fff; border-radius:4px; border:1px solid #e2e8f0; margin-bottom:0.35rem; overflow:hidden;"><canvas id="c4m20-canvas" style="width:100%; height:100%; display:block;"></canvas></div>
+                            <div id="c4m20-out" style="font-family:var(--font-mono); font-size:0.76rem; color:#1e293b;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-pdf-container" style="display: none;">
+                    <div class="module-pdf-toolbar">
+                        <button type="button" class="pdf-back-btn" onclick="toggleModuleView('c4m20', 'sim')">&larr; Back to Lab</button>
+                        <a href="assets/docs/teaching/crypto/CRYPTO_U4_M20_Signatures_PQC_Math.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
+                    </div>
+                    <iframe data-src="assets/docs/teaching/crypto/CRYPTO_U4_M20_Signatures_PQC_Math.pdf" class="module-pdf-frame"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <p>&copy; 2026 Dr. Rishikant Rajdeepak &bull; D Y Patil International University, Akurdi, Pune</p>
+    </div>
+</footer>
+
+<script>
+function toggleModuleView(modId, targetMode) {
+    const card = document.getElementById('module-' + modId);
+    if (!card) return;
+    const body = card.querySelector('.module-card-body');
+    const pdfBox = card.querySelector('.module-pdf-container');
+    const simBtn = card.querySelector('.btn-view-sim');
+    const pdfBtn = card.querySelector('.btn-view-pdf');
+    if (targetMode === 'pdf') {
+        body.style.display = 'none';
+        pdfBox.style.display = 'block';
+        if (simBtn) simBtn.classList.remove('active');
+        if (pdfBtn) pdfBtn.classList.add('active');
+        const iframe = pdfBox.querySelector('iframe');
+        if (iframe && !iframe.getAttribute('src')) iframe.setAttribute('src', iframe.getAttribute('data-src'));
+    } else {
+        pdfBox.style.display = 'none';
+        body.style.display = 'grid';
+        if (pdfBtn) pdfBtn.classList.remove('active');
+        if (simBtn) simBtn.classList.add('active');
+    }
+}
+</script>
+<script src="assets/js/crypto-units-labs.js?v=20261128c"></script>
+</body>
+</html>

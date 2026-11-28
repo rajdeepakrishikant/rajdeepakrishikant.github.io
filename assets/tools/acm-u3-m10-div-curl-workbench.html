@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U3 M10: Vector Fields, Divergence &amp; Curl Workbench | Dr. Rishikant Rajdeepak</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+    <script src="../js/math-eval.js"></script>
+    <style>
+        :root { --navy:#0D233A; --navy2:#1E3A5F; --bg:#F8FAFC; --card:#FFF; --bd:#E2E8F0; --txt:#1E293B; --acc:#059669; }
+        * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+        body { background:var(--bg); color:var(--txt); padding:20px; line-height:1.5; }
+        .container { max-width:1240px; margin:0 auto; }
+        header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .inst { font-size:0.76rem; letter-spacing:1.2px; text-transform:uppercase; color:#B45309; font-weight:700; }
+        .ct { font-size:1.4rem; font-weight:800; }
+        .sub { font-size:0.98rem; color:#B45309; font-weight:700; }
+        .auth { font-size:0.84rem; color:#475569; margin-top:3px; }
+        .back { background:#FFFFFF; color:#0F172A; text-decoration:none; padding:7px 13px; border-radius:6px; font-size:0.83rem; font-weight:700; border:1px solid #CBD5E1; }
+        .card { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:18px; margin-bottom:18px; }
+        .ctitle { font-size:1.05rem; font-weight:700; color:var(--navy); border-bottom:2px solid var(--bg); padding-bottom:8px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+        .grid2 { display:grid; grid-template-columns:1.15fr 0.85fr; gap:20px; }
+        @media(max-width:900px){ .grid2 { grid-template-columns:1fr; } }
+        canvas { width:100%; height:380px; background:#fff; border:1px solid var(--bd); border-radius:8px; display:block; cursor:crosshair; }
+        .panel { background:#F8FAFC; border:1px solid var(--bd); border-radius:8px; padding:14px; font-family:monospace; font-size:0.84rem; }
+        .expr-in { width:100%; padding:6px 10px; border:1.5px solid #94a3b8; border-radius:6px; font-family:monospace; font-size:0.9rem; font-weight:700; margin:3px 0 8px 0; }
+        .btn { background:var(--navy); color:#fff; border:none; padding:6px 11px; border-radius:6px; font-weight:600; cursor:pointer; font-size:0.82rem; }
+        .btn-out { background:#fff; color:var(--navy); border:1px solid var(--bd); }
+        .btn.active { background:var(--acc); color:#fff; border-color:var(--acc); }
+        .step { background:#fff; border:1px solid var(--bd); border-left:3px solid var(--acc); padding:10px 12px; border-radius:6px; margin-top:10px; line-height:1.6; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div>
+            <div class="inst">D Y Patil International University, Akurdi, Pune</div>
+            <div class="ct">Applied Computational Mathematics &bull; Unit 3: Vector Calculus</div>
+            <div class="sub">M10: Custom Vector Field \(\mathbf{F}(x,y) = (P, Q)\) Divergence &amp; Curl Probe</div>
+            <div class="auth">Dr. Rishikant Rajdeepak &bull; School of Computer Science Engineering &amp; Applications</div>
+        </div>
+        <a href="../../acm-vector-calculus.html#module-u3m10" class="back">&larr; Back to Unit 3</a>
+    </header>
+    <div class="card">
+        <div class="ctitle">
+            <span>Enter Any \(\mathbf{F}(x,y) = (P(x,y),\, Q(x,y))\) — Click Canvas to Move Probe</span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn btn-out active" onclick="preset('-y','x',this)">Vortex</button>
+                <button class="btn btn-out" onclick="preset('x','y',this)">Source</button>
+                <button class="btn btn-out" onclick="preset('x^2 - y','x*y + cos(x)',this)">Nonlinear</button>
+                <button class="btn btn-out" onclick="preset('sin(y)','cos(x)',this)">Periodic</button>
+            </div>
+        </div>
+        <div class="grid2">
+            <canvas id="vfCanvas" onclick="moveProbe(event)"></canvas>
+            <div class="panel">
+                <div><strong>P(x, y) =</strong></div>
+                <input type="text" id="pExpr" class="expr-in" value="-y" oninput="updateDiag()">
+                <div><strong>Q(x, y) =</strong></div>
+                <input type="text" id="qExpr" class="expr-in" value="x" oninput="updateDiag()">
+                <div style="margin-bottom:6px;">Probe \((x_0, y_0)\): <strong id="pLoc">(0.0, 0.0)</strong></div>
+                <div id="out" class="step"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+let angle = 0, px0 = 0, py0 = 0, Pfn = null, Qfn = null;
+function preset(p,q,btn){
+    document.querySelectorAll('.ctitle .btn').forEach(x=>x.classList.remove('active'));
+    if(btn) btn.classList.add('active');
+    document.getElementById('pExpr').value=p; document.getElementById('qExpr').value=q;
+    updateDiag();
+}
+function moveProbe(e){
+    const cv=document.getElementById('vfCanvas'), r=cv.getBoundingClientRect();
+    px0 = ((e.clientX-r.left)-r.width/2)/48;
+    py0 = -((e.clientY-r.top)-r.height/2)/48;
+    document.getElementById('pLoc').textContent = `(${px0.toFixed(2)}, ${py0.toFixed(2)})`;
+    updateDiag();
+}
+function updateDiag(){
+    Pfn = MathEval.compile(document.getElementById('pExpr').value, ['x','y']);
+    Qfn = MathEval.compile(document.getElementById('qExpr').value, ['x','y']);
+    const out = document.getElementById('out');
+    if(!Pfn || !Qfn) { out.innerHTML = `<span style="color:#B91C1C;font-weight:700;">Syntax error in P(x,y) or Q(x,y).</span>`; return; }
+    const dPx = MathEval.partialX(Pfn, px0, py0), dQy = MathEval.partialY(Qfn, px0, py0);
+    const dQx = MathEval.partialX(Qfn, px0, py0), dPy = MathEval.partialY(Pfn, px0, py0);
+    const div = dPx + dQy, curl = dQx - dPy;
+    out.innerHTML = `
+        <div><strong>At (${px0.toFixed(2)}, ${py0.toFixed(2)}):</strong></div>
+        <div><strong>Divergence (∇·F):</strong> ∂P/∂x + ∂Q/∂y = <strong>${div.toFixed(3)}</strong></div>
+        <div>${div>1e-4?'Source (Expansion)':(div<-1e-4?'Sink (Compression)':'Solenoidal (∇·F = 0)')}</div>
+        <div style="margin-top:8px;"><strong>Curl (∇×F)_z:</strong> ∂Q/∂x - ∂P/∂y = <strong>${curl.toFixed(3)}</strong></div>
+        <div>${Math.abs(curl)<1e-4?'Irrotational (∇×F = 0)':(curl>0?'CCW Vorticity':'CW Vorticity')}</div>
+    `;
+}
+function loop(){
+    const cv = document.getElementById('vfCanvas'), ctx = cv.getContext('2d');
+    const w = cv.parentElement.clientWidth, h = 380, dpr = window.devicePixelRatio||1;
+    cv.width=w*dpr; cv.height=h*dpr; ctx.scale(dpr,dpr); ctx.clearRect(0,0,w,h);
+    const ox=w/2, oy=h/2;
+    if(Pfn && Qfn) {
+        for(let gx=-4; gx<=4; gx++) for(let gy=-3; gy<=3; gy++) {
+            const px=ox+gx*48, py=oy-gy*48, fx=Pfn(gx,gy), fy=Qfn(gx,gy);
+            const m=Math.hypot(fx,fy)||1, len=Math.min(24, m*6);
+            ctx.strokeStyle='#059669'; ctx.fillStyle='#059669'; ctx.lineWidth=1.5;
+            ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(px+fx/m*len, py-fy/m*len); ctx.stroke();
+            ctx.beginPath(); ctx.arc(px+fx/m*len, py-fy/m*len, 2, 0, Math.PI*2); ctx.fill();
+        }
+        const div = MathEval.partialX(Pfn,px0,py0)+MathEval.partialY(Qfn,px0,py0);
+        const curl = MathEval.partialX(Qfn,px0,py0)-MathEval.partialY(Pfn,px0,py0);
+        angle += curl * 0.03;
+        const rad = 24 + Math.sin(Date.now()*0.004)*Math.sign(div)*5;
+        const cx = ox+px0*48, cy = oy-py0*48;
+        ctx.strokeStyle='#C2410C'; ctx.lineWidth=2.5;
+        ctx.beginPath(); ctx.arc(cx, cy, Math.max(12, rad), 0, Math.PI*2); ctx.stroke();
+        for(let k=0; k<4; k++) {
+            const th = angle + k*Math.PI/2;
+            ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+Math.cos(th)*rad, cy-Math.sin(th)*rad); ctx.stroke();
+        }
+    }
+    requestAnimationFrame(loop);
+}
+updateDiag(); loop();
+</script>
+</body>
+</html>

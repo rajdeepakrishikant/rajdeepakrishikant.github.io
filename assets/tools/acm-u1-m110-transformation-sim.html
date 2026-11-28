@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linear Transformation &amp; Basis Mapping Simulator | Dr. Rishikant Rajdeepak</title>
+    <!-- KaTeX -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+            onload="renderMathInElement(document.body);"></script>
+    <style>
+        :root {
+            --navy-deep: #0D233A;
+            --navy-light: #1E3A5F;
+            --gold-warm: #D97706;
+            --slate-bg: #F8FAFC;
+            --card-bg: #FFFFFF;
+            --border-color: #E2E8F0;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --green-accent: #0F5132;
+            --blue-accent: #2563EB;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        body { background-color: var(--slate-bg); color: var(--text-main); line-height: 1.5; padding: 24px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .inst-title { font-size: 0.82rem; letter-spacing: 1.5px; text-transform: uppercase; color: #FBBF24; font-weight: 700; margin-bottom: 4px; }
+        .course-title { font-size: 1.65rem; font-weight: 800; margin-bottom: 4px; }
+        .module-subtitle { font-size: 1.1rem; color: #93C5FD; font-weight: 600; margin-bottom: 8px; }
+        .author-line { font-size: 0.9rem; color: #CBD5E1; line-height: 1.4; }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+        .card-title {
+            font-size: 1.15rem; font-weight: 700; color: var(--navy-deep);
+            margin-bottom: 14px; border-bottom: 2px solid var(--slate-bg);
+            padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .presets-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+        .btn {
+            background: var(--navy-deep); color: white; border: none; padding: 8px 16px;
+            border-radius: 6px; font-weight: 600; cursor: pointer; transition: all 0.15s ease; font-size: 0.88rem;
+        }
+        .btn:hover { background: var(--navy-light); }
+        .btn-outline { background: transparent; color: var(--navy-deep); border: 1px solid var(--border-color); }
+        .btn-outline:hover { background: var(--slate-bg); border-color: var(--navy-light); }
+
+        .sim-grid { display: grid; grid-template-columns: 1fr 340px; gap: 24px; }
+        @media(max-width: 900px) { .sim-grid { grid-template-columns: 1fr; } }
+
+        canvas {
+            width: 100%; height: 440px; background: white; border: 1px solid var(--border-color);
+            border-radius: 8px; display: block;
+        }
+
+        .slider-group { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; }
+        .slider-row { display: flex; justify-content: space-between; align-items: center; }
+        .slider-row span { font-weight: 600; font-family: monospace; font-size: 0.95rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="inst-title">D Y Patil International University, Akurdi, Pune</div>
+        <div class="course-title">Applied Computational Mathematics</div>
+        <div class="module-subtitle">Module M110: Linear Transformations &amp; Basis Mapping Simulator</div>
+        <div class="author-line">
+            <strong>Dr. Rishikant Rajdeepak</strong> &bull; School of Computer Science Engineering &amp; Applications
+        </div>
+        <a href="../../acm-linear-algebra.html#module-m110" style="display:inline-block; margin-top:10px; background:rgba(255,255,255,0.14); color:#ffffff; text-decoration:none; padding:6px 12px; border-radius:6px; font-size:0.82rem; font-weight:600; border:1px solid rgba(255,255,255,0.28);">&larr; Back to Unit 1</a>
+    </header>
+
+    <div class="card">
+        <div class="card-title">
+            <span>2D Linear Transformation Visualizer $T(\mathbf{x}) = A\mathbf{x}$</span>
+            <div id="det-badge" style="font-family:monospace; font-weight:700; color:#0F5132; background:#DCFCE7; padding:4px 10px; border-radius:6px; font-size:0.85rem;">
+                det(A) = 1.00
+            </div>
+        </div>
+
+        <div class="presets-bar">
+            <span style="font-size:0.85rem; font-weight:600; align-self:center; color:var(--text-muted);">Canonical Transformations:</span>
+            <button class="btn btn-outline" onclick="loadTransform(0, 1, -1, 0, 'Rotation 90°')">Rotate 90&deg;</button>
+            <button class="btn btn-outline" onclick="loadTransform(0.707, -0.707, 0.707, 0.707, 'Rotation 45°')">Rotate 45&deg;</button>
+            <button class="btn btn-outline" onclick="loadTransform(1, 1.2, 0, 1, 'Horizontal Shear')">Horizontal Shear</button>
+            <button class="btn btn-outline" onclick="loadTransform(1, 0, 0, -1, 'Reflection over X')">Reflection (X-axis)</button>
+            <button class="btn btn-outline" onclick="loadTransform(1, 0, 0, 0, 'Projection to X-axis')">Projection (det = 0)</button>
+            <button class="btn btn-outline" onclick="loadTransform(1, 0, 0, 1, 'Identity')">Reset Identity</button>
+        </div>
+
+        <div class="sim-grid">
+            <div>
+                <canvas id="transCanvas"></canvas>
+            </div>
+            <div>
+                <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:16px;">
+                    <div style="font-weight:700; color:var(--navy-deep); margin-bottom:10px;">Transformation Matrix $A$</div>
+                    <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;">
+                        Columns of $A$ represent the transformed basis vectors: $T(\mathbf{\hat{i}}) = [a, c]^T$ (Red) and $T(\mathbf{\hat{j}}) = [b, d]^T$ (Blue).
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-row">
+                            <span>a = <strong id="val-a">1.0</strong></span>
+                            <input type="range" id="sl-a" min="-2.5" max="2.5" step="0.05" value="1.0" oninput="updateMatrix()">
+                        </div>
+                        <div class="slider-row">
+                            <span>b = <strong id="val-b">0.0</strong></span>
+                            <input type="range" id="sl-b" min="-2.5" max="2.5" step="0.05" value="0.0" oninput="updateMatrix()">
+                        </div>
+                        <div class="slider-row">
+                            <span>c = <strong id="val-c">0.0</strong></span>
+                            <input type="range" id="sl-c" min="-2.5" max="2.5" step="0.05" value="0.0" oninput="updateMatrix()">
+                        </div>
+                        <div class="slider-row">
+                            <span>d = <strong id="val-d">1.0</strong></span>
+                            <input type="range" id="sl-d" min="-2.5" max="2.5" step="0.05" value="1.0" oninput="updateMatrix()">
+                        </div>
+                    </div>
+
+                    <div style="margin-top:20px; padding-top:14px; border-top:1px solid #E2E8F0; font-family:monospace; font-size:0.88rem;">
+                        <div>Oriented Area Scaling: <strong id="scale-text" style="color:#0F5132;">1.00&times;</strong></div>
+                        <div style="margin-top:4px;">Orientation: <strong id="orient-text" style="color:#2563EB;">Preserved</strong></div>
+                        <div style="margin-top:4px;">Invertible: <strong id="invert-text" style="color:#0F5132;">Yes (Non-Singular)</strong></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const canvas = document.getElementById('transCanvas');
+const ctx = canvas.getContext('2d');
+let a = 1.0, b = 0.0, c = 0.0, d = 1.0;
+
+function resize() {
+    canvas.width = canvas.parentElement.clientWidth * (window.devicePixelRatio || 1);
+    canvas.height = 440 * (window.devicePixelRatio || 1);
+    ctx.scale(window.devicePixelRatio || 1, window.devicePixelRatio || 1);
+    draw();
+}
+window.addEventListener('resize', resize);
+
+function loadTransform(na, nb, nc, nd, label) {
+    a = na; b = nb; c = nc; d = nd;
+    document.getElementById('sl-a').value = a;
+    document.getElementById('sl-b').value = b;
+    document.getElementById('sl-c').value = c;
+    document.getElementById('sl-d').value = d;
+    updateDisplay();
+}
+
+function updateMatrix() {
+    a = parseFloat(document.getElementById('sl-a').value);
+    b = parseFloat(document.getElementById('sl-b').value);
+    c = parseFloat(document.getElementById('sl-c').value);
+    d = parseFloat(document.getElementById('sl-d').value);
+    updateDisplay();
+}
+
+function updateDisplay() {
+    document.getElementById('val-a').textContent = a.toFixed(2);
+    document.getElementById('val-b').textContent = b.toFixed(2);
+    document.getElementById('val-c').textContent = c.toFixed(2);
+    document.getElementById('val-d').textContent = d.toFixed(2);
+
+    const det = a * d - b * c;
+    document.getElementById('det-badge').textContent = `det(A) = ${det.toFixed(2)}`;
+    document.getElementById('scale-text').textContent = `${Math.abs(det).toFixed(2)}x`;
+    document.getElementById('orient-text').textContent = det > 0.001 ? 'Preserved (+)' : (det < -0.001 ? 'Reversed (Flipped -)' : 'Collapsed (Zero Area)');
+    document.getElementById('invert-text').textContent = Math.abs(det) > 0.001 ? 'Yes (Non-Singular)' : 'No (Singular Projection)';
+
+    draw();
+}
+
+function draw() {
+    const width = canvas.parentElement.clientWidth;
+    const height = 440;
+    const originX = width / 2;
+    const originY = height / 2;
+    const unit = 45;
+
+    ctx.clearRect(0, 0, width, height);
+
+    // Original Grid (faint)
+    ctx.lineWidth = 0.5;
+    ctx.strokeStyle = '#F1F5F9';
+    for (let i = -10; i <= 10; i++) {
+        ctx.beginPath(); ctx.moveTo(originX + i * unit, 0); ctx.lineTo(originX + i * unit, height); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, originY + i * unit); ctx.lineTo(width, originY + i * unit); ctx.stroke();
+    }
+
+    // Transformed Grid
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = '#E2E8F0';
+    for (let i = -7; i <= 7; i++) {
+        // x = const
+        const p1x = originX + (a * i + b * -7) * unit;
+        const p1y = originY - (c * i + d * -7) * unit;
+        const p2x = originX + (a * i + b * 7) * unit;
+        const p2y = originY - (c * i + d * 7) * unit;
+        ctx.beginPath(); ctx.moveTo(p1x, p1y); ctx.lineTo(p2x, p2y); ctx.stroke();
+
+        // y = const
+        const q1x = originX + (a * -7 + b * i) * unit;
+        const q1y = originY - (c * -7 + d * i) * unit;
+        const q2x = originX + (a * 7 + b * i) * unit;
+        const q2y = originY - (c * 7 + d * i) * unit;
+        ctx.beginPath(); ctx.moveTo(q1x, q1y); ctx.lineTo(q2x, q2y); ctx.stroke();
+    }
+
+    // Transformed Unit Square Shading
+    ctx.fillStyle = 'rgba(217, 119, 6, 0.18)';
+    ctx.beginPath();
+    ctx.moveTo(originX, originY);
+    ctx.lineTo(originX + a * unit, originY - c * unit);
+    ctx.lineTo(originX + (a + b) * unit, originY - (c + d) * unit);
+    ctx.lineTo(originX + b * unit, originY - d * unit);
+    ctx.closePath();
+    ctx.fill();
+
+    // Standard Coordinate Axes
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = '#94A3B8';
+    ctx.beginPath(); ctx.moveTo(0, originY); ctx.lineTo(width, originY); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(originX, 0); ctx.lineTo(originX, height); ctx.stroke();
+
+    // Basis Vectors
+    drawArrow(originX, originY, originX + a * unit, originY - c * unit, '#DC2626', 'T(î)');
+    drawArrow(originX, originY, originX + b * unit, originY - d * unit, '#2563EB', 'T(ĵ)');
+}
+
+function drawArrow(fromX, fromY, toX, toY, color, label) {
+    ctx.lineWidth = 3; ctx.strokeStyle = color; ctx.fillStyle = color;
+    ctx.beginPath(); ctx.moveTo(fromX, fromY); ctx.lineTo(toX, toY); ctx.stroke();
+    const angle = Math.atan2(toY - fromY, toX - fromX);
+    const headlen = 9;
+    ctx.beginPath();
+    ctx.moveTo(toX, toY);
+    ctx.lineTo(toX - headlen * Math.cos(angle - Math.PI / 6), toY - headlen * Math.sin(angle - Math.PI / 6));
+    ctx.lineTo(toX - headlen * Math.cos(angle + Math.PI / 6), toY - headlen * Math.sin(angle + Math.PI / 6));
+    ctx.fill();
+    ctx.font = 'bold 12px monospace';
+    ctx.fillText(label, toX + 6, toY - 6);
+}
+
+window.addEventListener('DOMContentLoaded', () => { resize(); updateDisplay(); });
+</script>
+
+</body>
+</html>

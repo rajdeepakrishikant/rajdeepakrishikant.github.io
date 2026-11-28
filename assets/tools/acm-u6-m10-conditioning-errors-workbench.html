@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U6 M10: Conditioning &amp; Floating-Point Error Workbench | Dr. Rishikant Rajdeepak</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+    <style>
+        :root { --navy:#0D233A; --navy2:#1E3A5F; --bg:#F8FAFC; --card:#FFF; --bd:#E2E8F0; --txt:#1E293B; --acc:#334155; }
+        * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+        body { background:var(--bg); color:var(--txt); padding:20px; line-height:1.5; }
+        .container { max-width:1240px; margin:0 auto; }
+        header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .inst { font-size:0.76rem; letter-spacing:1.2px; text-transform:uppercase; color:#B45309; font-weight:700; }
+        .ct { font-size:1.4rem; font-weight:800; }
+        .sub { font-size:0.98rem; color:#B45309; font-weight:700; }
+        .auth { font-size:0.84rem; color:#475569; margin-top:3px; }
+        .back { background:#FFFFFF; color:#0F172A; text-decoration:none; padding:7px 13px; border-radius:6px; font-size:0.83rem; font-weight:700; border:1px solid #CBD5E1; }
+        .card { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:18px; margin-bottom:18px; }
+        .ctitle { font-size:1.05rem; font-weight:700; color:var(--navy); border-bottom:2px solid var(--bg); padding-bottom:8px; margin-bottom:12px; }
+        .grid2 { display:grid; grid-template-columns:1.1fr 0.9fr; gap:20px; }
+        @media(max-width:900px){ .grid2 { grid-template-columns:1fr; } }
+        canvas { width:100%; height:350px; background:#fff; border:1px solid var(--bd); border-radius:8px; display:block; }
+        .panel { background:#F8FAFC; border:1px solid var(--bd); border-radius:8px; padding:14px; font-family:monospace; font-size:0.84rem; }
+        .step { background:#fff; border:1px solid var(--bd); border-left:3px solid var(--acc); padding:10px 12px; border-radius:6px; margin-top:10px; line-height:1.6; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div>
+            <div class="inst">D Y Patil International University, Akurdi, Pune</div>
+            <div class="ct">Applied Computational Mathematics &bull; Unit 6: Numerical Methods</div>
+            <div class="sub">M10: Ill-Conditioned Systems, \(\kappa(A)\) &amp; Rounding Sensitivity Workbench</div>
+            <div class="auth">Dr. Rishikant Rajdeepak &bull; School of Computer Science Engineering &amp; Applications</div>
+        </div>
+        <a href="../../acm-numerical-methods.html#module-u6m10" class="back">&larr; Back to Unit 6</a>
+    </header>
+    <div class="card">
+        <div class="ctitle"><span>Near-Parallel Line Intersection Instability &amp; Condition Number \(\kappa_\infty(A)\)</span></div>
+        <div class="grid2">
+            <canvas id="cCanvas"></canvas>
+            <div class="panel">
+                <div style="margin-bottom:6px;"><strong>Custom 2&times;2 System \(Ax = b\) &amp; Perturbed \(b + \Delta b\):</strong></div>
+                <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:8px;">
+                    <div>
+                        A = [<input type="number" id="a00" value="1" step="0.1" style="width:46px;" oninput="solve()"> <input type="number" id="a01" value="1" step="0.1" style="width:46px;" oninput="solve()"><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input type="number" id="a10" value="1" step="0.1" style="width:46px;" oninput="solve()"> <input type="number" id="a11" value="1.1" step="0.01" style="width:46px;" oninput="solve()">]
+                    </div>
+                    <div>
+                        b = [<input type="number" id="b0" value="2" step="0.5" style="width:46px;" oninput="solve()">, <input type="number" id="b1" value="2" step="0.5" style="width:46px;" oninput="solve()">]<br>
+                        &Delta;b = [<input type="number" id="db0" value="0" step="0.01" style="width:46px;" oninput="solve()">, <input type="number" id="db1" value="0.01" step="0.01" style="width:46px;" oninput="solve()">]
+                    </div>
+                </div>
+                <div style="margin-bottom:8px;">Quick Perturb &epsilon; (sets A[1][1] = 1+&epsilon;): <strong id="ev">0.10</strong> <input type="range" id="eps" min="0.01" max="1.0" step="0.01" value="0.1" style="width:140px;" oninput="document.getElementById('a11').value=(1+parseFloat(this.value)).toFixed(2); solve()"></div>
+                <div id="out" class="step"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+function solve() {
+    const a00=+document.getElementById('a00').value, a01=+document.getElementById('a01').value;
+    const a10=+document.getElementById('a10').value, a11=+document.getElementById('a11').value;
+    const b0=+document.getElementById('b0').value, b1=+document.getElementById('b1').value;
+    const db0=+document.getElementById('db0').value, db1=+document.getElementById('db1').value;
+    document.getElementById('ev').textContent=(a11-1).toFixed(2);
+    const out = document.getElementById('out');
+    const det = a00*a11 - a01*a10;
+    if(Math.abs(det) < 1e-10) { out.innerHTML = `<span style="color:#B91C1C;font-weight:700;">Singular matrix (det = 0)!</span>`; return; }
+
+    const x0 = (b0*a11 - a01*b1)/det, y0 = (a00*b1 - b0*a10)/det;
+    const bp0 = b0+db0, bp1 = b1+db1;
+    const xP = (bp0*a11 - a01*bp1)/det, yP = (a00*bp1 - bp0*a10)/det;
+    const normA = Math.max(Math.abs(a00)+Math.abs(a01), Math.abs(a10)+Math.abs(a11));
+    const normAinv = Math.max(Math.abs(a11)+Math.abs(a01), Math.abs(a10)+Math.abs(a00)) / Math.abs(det);
+    const cond = normA * normAinv;
+    const shift = Math.hypot(xP-x0, yP-y0);
+    out.innerHTML = `
+        <div><strong>Unperturbed x:</strong> [${x0.toFixed(3)}, ${y0.toFixed(3)}]</div>
+        <div><strong>Perturbed x':</strong> [${xP.toFixed(3)}, ${yP.toFixed(3)}]</div>
+        <div style="margin-top:6px;"><strong>Condition Number κ∞(A):</strong> ${cond.toFixed(2)}</div>
+        <div style="color:${cond>100?'#B91C1C':'#064E3B'}; font-weight:700;">
+            ||Δx||₂ = ${shift.toFixed(4)}
+        </div>
+    `;
+
+    const cv=document.getElementById('cCanvas'), ctx=cv.getContext('2d'), w=cv.parentElement.clientWidth, h=350, dpr=window.devicePixelRatio||1;
+    cv.width=w*dpr; cv.height=h*dpr; ctx.scale(dpr,dpr); ctx.clearRect(0,0,w,h);
+    const ox=w/2, oy=h/2, sc=45;
+    ctx.strokeStyle='#cbd5e1'; ctx.beginPath(); ctx.moveTo(0,oy); ctx.lineTo(w,oy); ctx.moveTo(ox,0); ctx.lineTo(ox,h); ctx.stroke();
+    if(Math.abs(a01)>1e-6) {
+        ctx.strokeStyle='#2563EB'; ctx.lineWidth=2; ctx.beginPath();
+        ctx.moveTo(ox-3*sc, oy-((b0 - a00*(-3))/a01)*sc); ctx.lineTo(ox+4*sc, oy-((b0 - a00*4)/a01)*sc); ctx.stroke();
+    }
+    if(Math.abs(a11)>1e-6) {
+        ctx.strokeStyle='#DC2626'; ctx.lineWidth=2; ctx.beginPath();
+        ctx.moveTo(ox-3*sc, oy-((bp1 - a10*(-3))/a11)*sc); ctx.lineTo(ox+4*sc, oy-((bp1 - a10*4)/a11)*sc); ctx.stroke();
+    }
+    ctx.fillStyle='#064E3B'; ctx.beginPath(); ctx.arc(ox+xP*sc, oy-yP*sc, 5, 0, Math.PI*2); ctx.fill();
+}
+solve();
+</script>
+</body>
+</html>

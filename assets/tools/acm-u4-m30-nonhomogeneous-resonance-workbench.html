@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U4 M30: Nonhomogeneous ODEs &amp; Resonance Workbench | Dr. Rishikant Rajdeepak</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+    <style>
+        :root { --navy:#0D233A; --navy2:#1E3A5F; --bg:#F8FAFC; --card:#FFF; --bd:#E2E8F0; --txt:#1E293B; --acc:#0284C7; }
+        * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+        body { background:var(--bg); color:var(--txt); padding:20px; line-height:1.5; }
+        .container { max-width:1240px; margin:0 auto; }
+        header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .inst { font-size:0.76rem; letter-spacing:1.2px; text-transform:uppercase; color:#B45309; font-weight:700; }
+        .ct { font-size:1.4rem; font-weight:800; }
+        .sub { font-size:0.98rem; color:#B45309; font-weight:700; }
+        .auth { font-size:0.84rem; color:#475569; margin-top:3px; }
+        .back { background:#FFFFFF; color:#0F172A; text-decoration:none; padding:7px 13px; border-radius:6px; font-size:0.83rem; font-weight:700; border:1px solid #CBD5E1; }
+        .card { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:18px; margin-bottom:18px; }
+        .ctitle { font-size:1.05rem; font-weight:700; color:var(--navy); border-bottom:2px solid var(--bg); padding-bottom:8px; margin-bottom:12px; }
+        .grid2 { display:grid; grid-template-columns:1.15fr 0.85fr; gap:20px; }
+        @media(max-width:900px){ .grid2 { grid-template-columns:1fr; } }
+        canvas { width:100%; height:360px; background:#fff; border:1px solid var(--bd); border-radius:8px; display:block; }
+        .panel { background:#F8FAFC; border:1px solid var(--bd); border-radius:8px; padding:14px; font-family:monospace; font-size:0.84rem; }
+        .step { background:#fff; border:1px solid var(--bd); border-left:3px solid var(--acc); padding:10px 12px; border-radius:6px; margin-top:10px; line-height:1.6; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div>
+            <div class="inst">D Y Patil International University, Akurdi, Pune</div>
+            <div class="ct">Applied Computational Mathematics &bull; Unit 4: Ordinary Differential Equations</div>
+            <div class="sub">M30: Forced Oscillations, Beating &amp; Pure Resonance Workbench</div>
+            <div class="auth">Dr. Rishikant Rajdeepak &bull; School of Computer Science Engineering &amp; Applications</div>
+        </div>
+        <a href="../../acm-ordinary-differential-equations.html#module-u4m30" class="back">&larr; Back to Unit 4</a>
+    </header>
+    <div class="card">
+        <div class="ctitle"><span>Forced System \(y'' + \omega_0^2 y = \cos(\omega t)\) with \(y(0)=0, y'(0)=0\)</span></div>
+        <div class="grid2">
+            <canvas id="resCanvas"></canvas>
+            <div class="panel">
+                <div style="margin-bottom:10px;">Natural Frequency \(\omega_0\): <strong id="w0v">3.0</strong> <input type="range" id="w0" min="1" max="5" step="0.25" value="3" oninput="solve()"></div>
+                <div style="margin-bottom:10px;">Forcing Frequency \(\omega\): <strong id="wfv">2.5</strong> <input type="range" id="wf" min="1" max="5" step="0.1" value="2.5" oninput="solve()"></div>
+                <div id="out" class="step"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+function solve() {
+    const w0=+document.getElementById('w0').value, wf=+document.getElementById('wf').value;
+    document.getElementById('w0v').textContent=w0.toFixed(2); document.getElementById('wfv').textContent=wf.toFixed(2);
+    const nearRes = Math.abs(w0 - wf) < 0.08;
+    const denom = w0*w0 - wf*wf;
+    document.getElementById('out').innerHTML = nearRes
+        ? `<div style="font-weight:700; color:#B91C1C; margin-bottom:4px;">Step-by-Step Solution (Pure Resonance):</div>
+           <div><strong>Step 1 (Homogeneous):</strong> y_c(t) = c₁ cos(${w0}t) + c₂ sin(${w0}t)</div>
+           <div><strong>Step 2 (Modified Trial):</strong> Since ω = ω₀ = ${w0}, multiply by t: y_p(t) = t(A cos(${w0}t) + B sin(${w0}t))</div>
+           <div><strong>Step 3 (Particular):</strong> y_p(t) = (t / ${(2*w0).toFixed(2)}) sin(${w0}t)</div>
+           <div style="color:#B91C1C; font-weight:700; margin-top:4px;"><strong>Step 4 (IVP Result):</strong> y(t) = (t / ${(2*w0).toFixed(2)}) sin(${w0}t) &rarr; Unbounded growth!</div>`
+        : `<div style="font-weight:700; color:#0D233A; margin-bottom:4px;">Step-by-Step Solution (Undetermined Coefficients):</div>
+           <div><strong>Step 1 (Homogeneous):</strong> y_c(t) = c₁ cos(${w0}t) + c₂ sin(${w0}t)</div>
+           <div><strong>Step 2 (Particular Trial):</strong> y_p(t) = A cos(${wf}t) &rArr; (${w0}² - ${wf}²)A = 1 &rArr; A = ${(1/denom).toFixed(4)}</div>
+           <div><strong>Step 3 (Apply y(0)=0, y'(0)=0):</strong> c₁ = -A = ${(-1/denom).toFixed(4)}, c₂ = 0</div>
+           <div style="color:#064E3B; font-weight:700; margin-top:4px;"><strong>Step 4 (Complete Solution):</strong> y(t) = [cos(${wf}t) - cos(${w0}t)] / ${denom.toFixed(2)}</div>`;
+
+    const cv=document.getElementById('resCanvas'), ctx=cv.getContext('2d'), w=cv.parentElement.clientWidth, h=360, dpr=window.devicePixelRatio||1;
+    cv.width=w*dpr; cv.height=h*dpr; ctx.scale(dpr,dpr); ctx.clearRect(0,0,w,h);
+    ctx.strokeStyle='#cbd5e1'; ctx.beginPath(); ctx.moveTo(0,h/2); ctx.lineTo(w,h/2); ctx.stroke();
+    ctx.strokeStyle = nearRes ? '#DC2626' : '#0284C7'; ctx.lineWidth=2; ctx.beginPath();
+    for(let px=0; px<=w; px+=2) {
+        const t=(px/w)*24;
+        const y = nearRes ? (t/(2*w0))*Math.sin(w0*t) : (Math.cos(wf*t)-Math.cos(w0*t))/(w0*w0-wf*wf);
+        const py = h/2 - Math.max(-3.5, Math.min(3.5, y))*45;
+        px===0 ? ctx.moveTo(px,py) : ctx.lineTo(px,py);
+    }
+    ctx.stroke();
+}
+solve();
+</script>
+</body>
+</html>

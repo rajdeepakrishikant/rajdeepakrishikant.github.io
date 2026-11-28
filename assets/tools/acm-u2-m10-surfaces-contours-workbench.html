@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U2 M10: Multivariable Surfaces &amp; Contours Workbench | Dr. Rishikant Rajdeepak</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+    <script src="../js/math-eval.js"></script>
+    <script src="../js/orbit3d.js"></script>
+    <style>
+        :root { --navy:#0D233A; --navy2:#1E3A5F; --bg:#F8FAFC; --card:#FFF; --bd:#E2E8F0; --txt:#1E293B; --acc:#C2410C; }
+        * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+        body { background:var(--bg); color:var(--txt); padding:20px; line-height:1.5; }
+        .container { max-width:1240px; margin:0 auto; }
+        header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .inst { font-size:0.76rem; letter-spacing:1.2px; text-transform:uppercase; color:#B45309; font-weight:700; }
+        .ct { font-size:1.4rem; font-weight:800; }
+        .sub { font-size:0.98rem; color:#B45309; font-weight:700; }
+        .auth { font-size:0.84rem; color:#475569; margin-top:3px; }
+        .back { background:#FFFFFF; color:#0F172A; text-decoration:none; padding:7px 13px; border-radius:6px; font-size:0.83rem; font-weight:700; border:1px solid #CBD5E1; }
+        .card { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:18px; margin-bottom:18px; }
+        .ctitle { font-size:1.05rem; font-weight:700; color:var(--navy); border-bottom:2px solid var(--bg); padding-bottom:8px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+        .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+        @media(max-width:900px){ .grid2 { grid-template-columns:1fr; } }
+        canvas { width:100%; height:360px; background:#fff; border:1px solid var(--bd); border-radius:8px; display:block; }
+        .btn { background:var(--navy); color:#fff; border:none; padding:6px 12px; border-radius:6px; font-weight:600; cursor:pointer; font-size:0.82rem; }
+        .btn-out { background:#fff; color:var(--navy); border:1px solid var(--bd); }
+        .btn.active { background:var(--acc); color:#fff; border-color:var(--acc); }
+        .ctrl { display:flex; flex-wrap:wrap; gap:12px; align-items:center; background:#F8FAFC; padding:10px 14px; border-radius:8px; border:1px solid var(--bd); margin-bottom:12px; font-family:monospace; font-size:0.84rem; }
+        .expr-in { flex:1; min-width:220px; padding:6px 10px; border:1.5px solid #94a3b8; border-radius:6px; font-family:monospace; font-size:0.9rem; font-weight:700; color:#0F172A; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div>
+            <div class="inst">D Y Patil International University, Akurdi, Pune</div>
+            <div class="ct">Applied Computational Mathematics &bull; Unit 2: Differential Calculus</div>
+            <div class="sub">M10: Multivariable Functions, 3D Surfaces &amp; Level-Set Contours</div>
+            <div class="auth">Dr. Rishikant Rajdeepak &bull; School of Computer Science Engineering &amp; Applications</div>
+        </div>
+        <a href="../../acm-differential-calculus.html#module-u2m10" class="back">&larr; Back to Unit 2</a>
+    </header>
+    <div class="card">
+        <div class="ctitle">
+            <span>Enter Any Function \(z = f(x,y)\)</span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn btn-out active" onclick="setExpr('x^2 + 1.5*y^2',this)">Paraboloid</button>
+                <button class="btn btn-out" onclick="setExpr('x^2 - y^2',this)">Saddle</button>
+                <button class="btn btn-out" onclick="setExpr('3*exp(-0.6*(x^2+y^2))',this)">Gaussian Bell</button>
+                <button class="btn btn-out" onclick="setExpr('sin(x)*cos(y)*2',this)">Trig Surface</button>
+            </div>
+        </div>
+        <div class="ctrl">
+            <span><strong>f(x, y) =</strong></span>
+            <input type="text" id="expr" class="expr-in" value="x^2 + 1.5*y^2" oninput="draw()">
+            <span>Level c: <strong id="cval">2.0</strong> <input type="range" id="clevel" min="-4" max="6" step="0.25" value="2" oninput="document.getElementById('cval').textContent=this.value; draw()"></span>
+            <button type="button" class="btn btn-out" onclick="view3d.yaw=0.65; view3d.pitch=0.55; view3d.zoom=1; draw()">↺ Reset 3D View</button>
+        </div>
+        <div class="grid2">
+            <div><div style="font-size:0.82rem; font-weight:700; margin-bottom:4px; color:var(--navy);">3D Wireframe Surface \(z = f(x,y)\) <span style="font-weight:500; color:#64748b;">(Drag to rotate &bull; Scroll to zoom)</span></div><canvas id="c3d"></canvas></div>
+            <div><div style="font-size:0.82rem; font-weight:700; margin-bottom:4px; color:var(--acc);">2D Contour Projection \(f(x,y) = c\)</div><canvas id="c2d"></canvas></div>
+        </div>
+        <div id="diag" style="margin-top:12px; font-family:monospace; font-size:0.84rem; background:#F8FAFC; padding:10px 14px; border-radius:6px; border:1px solid var(--bd);"></div>
+    </div>
+</div>
+<script>
+const view3d = { yaw: 0.65, pitch: 0.55, zoom: 1.0 };
+function setExpr(e, btn) {
+    document.querySelectorAll('.ctitle .btn').forEach(b=>b.classList.remove('active'));
+    if(btn) btn.classList.add('active');
+    document.getElementById('expr').value = e;
+    draw();
+}
+function draw() {
+    const fn = MathEval.compile(document.getElementById('expr').value, ['x','y']);
+    const diag = document.getElementById('diag');
+    if(!fn) { diag.innerHTML = `<span style="color:#B91C1C; font-weight:700;">Syntax error in f(x,y). Example: sin(x)*cos(y) + 0.5*x^2</span>`; return; }
+    const cLvl = +document.getElementById('clevel').value;
+
+    const c3 = document.getElementById('c3d'), ctx3 = c3.getContext('2d');
+    Orbit3D.attach(c3, view3d, draw);
+    const w3 = c3.parentElement.clientWidth, h3 = 360, dpr = window.devicePixelRatio||1;
+    c3.width=w3*dpr; c3.height=h3*dpr; ctx3.scale(dpr,dpr); ctx3.clearRect(0,0,w3,h3);
+    const ox=w3/2, oy=h3*0.58, sc=46, zs=0.45;
+    Orbit3D.drawAxes(ctx3, view3d, ox, oy, sc, 2.5, zs);
+
+    const N = 18, lim = 2.4;
+    for(let i=0; i<=N; i++) {
+        const u = -lim + (2*lim*i)/N;
+        ctx3.strokeStyle = 'rgba(13,35,58,0.45)'; ctx3.lineWidth = 1;
+        ctx3.beginPath();
+        for(let j=0; j<=N; j++) {
+            const v = -lim + (2*lim*j)/N;
+            const z = Math.max(-5, Math.min(6, fn(u,v)||0));
+            const [px,py] = Orbit3D.project(u, v, z, view3d, ox, oy, sc, zs);
+            j===0 ? ctx3.moveTo(px,py) : ctx3.lineTo(px,py);
+        } ctx3.stroke();
+        ctx3.beginPath();
+        for(let j=0; j<=N; j++) {
+            const v = -lim + (2*lim*j)/N;
+            const z = Math.max(-5, Math.min(6, fn(v,u)||0));
+            const [px,py] = Orbit3D.project(v, u, z, view3d, ox, oy, sc, zs);
+            j===0 ? ctx3.moveTo(px,py) : ctx3.lineTo(px,py);
+        } ctx3.stroke();
+    }
+    // Highlight level plane z = cLvl outline
+    const cPts = [[-lim,-lim],[lim,-lim],[lim,lim],[-lim,lim]].map(([x,y])=>Orbit3D.project(x,y,cLvl,view3d,ox,oy,sc,zs));
+    ctx3.strokeStyle='rgba(194,65,12,0.55)'; ctx3.setLineDash([4,3]); ctx3.lineWidth=1.5;
+    ctx3.beginPath(); ctx3.moveTo(cPts[0][0],cPts[0][1]); cPts.slice(1).forEach(p=>ctx3.lineTo(p[0],p[1])); ctx3.closePath(); ctx3.stroke(); ctx3.setLineDash([]);
+
+    const c2 = document.getElementById('c2d'), ctx2 = c2.getContext('2d');
+    const w2 = c2.parentElement.clientWidth, h2 = 360;
+    c2.width=w2*dpr; c2.height=h2*dpr; ctx2.scale(dpr,dpr); ctx2.clearRect(0,0,w2,h2);
+    const step = 4;
+    for(let px=0; px<w2; px+=step) {
+        for(let py=0; py<h2; py+=step) {
+            const x = ((px - w2/2)/w2)*6, y = -((py - h2/2)/h2)*6;
+            const val = fn(x,y);
+            if(Math.abs(val - cLvl) < 0.18) ctx2.fillStyle = '#C2410C';
+            else {
+                const n = Math.max(0, Math.min(1, (val + 3)/8));
+                ctx2.fillStyle = `rgb(${Math.round(235-140*n)}, ${Math.round(245-100*n)}, ${Math.round(255-60*n)})`;
+            }
+            ctx2.fillRect(px, py, step, step);
+        }
+    }
+    ctx2.strokeStyle='rgba(15,23,42,0.35)'; ctx2.beginPath(); ctx2.moveTo(0,h2/2); ctx2.lineTo(w2,h2/2); ctx2.moveTo(w2/2,0); ctx2.lineTo(w2/2,h2); ctx2.stroke();
+    diag.innerHTML = `<strong>f(0,0) =</strong> ${(fn(0,0)).toFixed(3)} &bull; <strong>Highlighted Orange Level:</strong> z = ${cLvl.toFixed(2)} &bull; <strong>3D View:</strong> Drag mouse to orbit, scroll to zoom`;
+}
+draw();
+</script>
+</body>
+</html>

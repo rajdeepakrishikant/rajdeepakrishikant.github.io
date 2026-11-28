@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U6 M30: Interpolation &amp; Composite Quadrature Workbench | Dr. Rishikant Rajdeepak</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+    <script src="../js/math-eval.js"></script>
+    <style>
+        :root { --navy:#0D233A; --navy2:#1E3A5F; --bg:#F8FAFC; --card:#FFF; --bd:#E2E8F0; --txt:#1E293B; --acc:#334155; }
+        * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+        body { background:var(--bg); color:var(--txt); padding:20px; line-height:1.5; }
+        .container { max-width:1240px; margin:0 auto; }
+        header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .inst { font-size:0.76rem; letter-spacing:1.2px; text-transform:uppercase; color:#B45309; font-weight:700; }
+        .ct { font-size:1.4rem; font-weight:800; }
+        .sub { font-size:0.98rem; color:#B45309; font-weight:700; }
+        .auth { font-size:0.84rem; color:#475569; margin-top:3px; }
+        .back { background:#FFFFFF; color:#0F172A; text-decoration:none; padding:7px 13px; border-radius:6px; font-size:0.83rem; font-weight:700; border:1px solid #CBD5E1; }
+        .card { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:18px; margin-bottom:18px; }
+        .ctitle { font-size:1.05rem; font-weight:700; color:var(--navy); border-bottom:2px solid var(--bg); padding-bottom:8px; margin-bottom:12px; }
+        .grid2 { display:grid; grid-template-columns:1.1fr 0.9fr; gap:20px; }
+        @media(max-width:900px){ .grid2 { grid-template-columns:1fr; } }
+        canvas { width:100%; height:360px; background:#fff; border:1px solid var(--bd); border-radius:8px; display:block; }
+        .panel { background:#F8FAFC; border:1px solid var(--bd); border-radius:8px; padding:14px; font-family:monospace; font-size:0.84rem; }
+        .panel input[type="number"] { width:54px; padding:4px; border:1px solid #cbd5e1; border-radius:4px; text-align:center; font-weight:700; }
+        .expr-in { width:100%; padding:6px 10px; border:1.5px solid #94a3b8; border-radius:6px; font-family:monospace; font-size:0.9rem; font-weight:700; margin:3px 0 8px 0; }
+        .step { background:#fff; border:1px solid var(--bd); border-left:3px solid var(--acc); padding:10px 12px; border-radius:6px; margin-top:10px; line-height:1.6; }
+        .tabs { display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
+        .tbtn { padding:7px 14px; border:1px solid #cbd5e1; background:#f1f5f9; color:#334155; border-radius:6px; font-weight:700; font-size:0.84rem; cursor:pointer; }
+        .tbtn.active { background:var(--navy); color:#fff; border-color:var(--navy); }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div>
+            <div class="inst">D Y Patil International University, Akurdi, Pune</div>
+            <div class="ct">Applied Computational Mathematics &bull; Unit 6: Numerical Methods</div>
+            <div class="sub">M30: Lagrange Interpolation (Runge's Phenomenon) &amp; Composite Quadrature Workbench</div>
+            <div class="auth">Dr. Rishikant Rajdeepak &bull; School of Computer Science Engineering &amp; Applications</div>
+        </div>
+        <a href="../../acm-numerical-methods.html#module-u6m30" class="back">&larr; Back to Unit 6</a>
+    </header>
+    <div class="tabs">
+        <button type="button" class="tbtn active" id="tab-quad" onclick="setMode('quad')">Composite Quadrature (\(\int_a^b f(x)\,dx\))</button>
+        <button type="button" class="tbtn" id="tab-lag" onclick="setMode('lagrange')">Lagrange Interpolation &amp; Runge's Phenomenon</button>
+    </div>
+    <div class="card" id="card-quad">
+        <div class="ctitle"><span>Enter Any Integrand \(f(x)\) &amp; Bounds \([a, b]\)</span></div>
+        <div class="grid2">
+            <canvas id="qCanvas"></canvas>
+            <div class="panel">
+                <div><strong>f(x) =</strong></div>
+                <input type="text" id="expr" class="expr-in" value="x^3 + 0.5" oninput="solveQuad()">
+                <div style="margin-bottom:8px;">
+                    Bounds [a, b]: [<input type="number" id="a" value="0" step="0.5" oninput="solveQuad()">, <input type="number" id="b" value="2" step="0.5" oninput="solveQuad()">]
+                </div>
+                <div style="margin-bottom:10px;">Even Panels \(n\): <strong id="nv">4</strong> <input type="range" id="N" min="2" max="24" step="2" value="4" style="width:160px;" oninput="solveQuad()"></div>
+                <div id="out" class="step"></div>
+            </div>
+        </div>
+    </div>
+    <div class="card" id="card-lag" style="display:none;">
+        <div class="ctitle"><span>Lagrange Polynomial \(P_N(x)\) vs. \(f(x)\) — Equispaced vs. Chebyshev Nodes</span></div>
+        <div class="grid2">
+            <canvas id="lagCanvas"></canvas>
+            <div class="panel">
+                <div><strong>Target f(x) =</strong> (Runge classic: <code>1 / (1 + 25*x^2)</code>)</div>
+                <input type="text" id="lag-expr" class="expr-in" value="1 / (1 + 25*x^2)" oninput="solveLag()">
+                <div style="margin-bottom:8px;">
+                    Interval [a, b]: [<input type="number" id="la" value="-1" step="0.5" oninput="solveLag()">, <input type="number" id="lb" value="1" step="0.5" oninput="solveLag()">]
+                </div>
+                <div style="margin-bottom:8px;">
+                    Polynomial Degree \(N\): <strong id="lNv">10</strong> <input type="range" id="lN" min="2" max="16" step="1" value="10" style="width:150px;" oninput="solveLag()">
+                </div>
+                <div style="margin-bottom:8px;">
+                    Node Distribution:
+                    <select id="nodeType" onchange="solveLag()" style="padding:4px 8px; border:1px solid #cbd5e1; border-radius:4px; font-weight:700;">
+                        <option value="equi" selected>Equispaced Nodes (Runge Oscillation)</option>
+                        <option value="cheb">Chebyshev Nodes (Minimax Suppression)</option>
+                    </select>
+                </div>
+                <div id="lag-out" class="step"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+let mode = 'quad';
+function setMode(m) {
+    mode = m;
+    document.getElementById('card-quad').style.display = m === 'quad' ? 'block' : 'none';
+    document.getElementById('card-lag').style.display = m === 'lagrange' ? 'block' : 'none';
+    document.getElementById('tab-quad').classList.toggle('active', m === 'quad');
+    document.getElementById('tab-lag').classList.toggle('active', m === 'lagrange');
+    if(m === 'quad') solveQuad(); else solveLag();
+}
+
+function solveQuad() {
+    const f = MathEval.compile(document.getElementById('expr').value, ['x']);
+    const out = document.getElementById('out');
+    if(!f) { out.innerHTML = `<span style="color:#B91C1C;font-weight:700;">Syntax error in f(x).</span>`; return; }
+    const n=+document.getElementById('N').value, a=+document.getElementById('a').value, b=+document.getElementById('b').value;
+    document.getElementById('nv').textContent=n;
+    const h=(b-a)/n;
+    let trap = 0.5*(f(a)+f(b)), simp = f(a)+f(b);
+    for(let i=1;i<n;i++) { const xi=a+i*h; trap += f(xi); simp += (i%2===1?4:2)*f(xi); }
+    trap *= h; simp *= h/3;
+    const ref = MathEval.simpson1D(f, a, b, 200);
+
+    out.innerHTML = `
+        <div><strong>Reference Integral (n=200):</strong> ${ref.toFixed(6)}</div>
+        <div style="margin-top:6px;"><strong>Trapezoidal (n=${n}):</strong> ${trap.toFixed(6)} (Err = ${Math.abs(ref-trap).toExponential(2)})</div>
+        <div style="margin-top:6px; color:#064E3B; font-weight:700;"><strong>Simpson's 1/3 (n=${n}):</strong> ${simp.toFixed(6)} (Err = ${Math.abs(ref-simp).toExponential(2)})</div>
+    `;
+
+    const cv=document.getElementById('qCanvas'), ctx=cv.getContext('2d'), w=cv.parentElement.clientWidth, hPx=360, dpr=window.devicePixelRatio||1;
+    cv.width=w*dpr; cv.height=hPx*dpr; ctx.scale(dpr,dpr); ctx.clearRect(0,0,w,hPx);
+    let maxY = 1;
+    for(let i=0;i<=40;i++) maxY = Math.max(maxY, Math.abs(f(a + (b-a)*i/40)));
+    const toX=x=>30+((x-a)/(b-a||1))*(w-60), toY=y=>hPx-40 - (y/(maxY*1.1))*(hPx-80);
+    ctx.strokeStyle='#cbd5e1'; ctx.beginPath(); ctx.moveTo(0,toY(0)); ctx.lineTo(w,toY(0)); ctx.stroke();
+
+    ctx.fillStyle='rgba(37,99,235,0.15)'; ctx.strokeStyle='#2563EB'; ctx.lineWidth=1.5;
+    for(let i=0;i<n;i++) {
+        const x1=a+i*h, x2=a+(i+1)*h;
+        ctx.beginPath(); ctx.moveTo(toX(x1),toY(0)); ctx.lineTo(toX(x1),toY(f(x1))); ctx.lineTo(toX(x2),toY(f(x2))); ctx.lineTo(toX(x2),toY(0)); ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+    ctx.strokeStyle='#0F172A'; ctx.lineWidth=2.5; ctx.beginPath();
+    for(let i=0;i<=80;i++) { const x=a+(b-a)*i/80; i===0?ctx.moveTo(toX(x),toY(f(x))):ctx.lineTo(toX(x),toY(f(x))); }
+    ctx.stroke();
+}
+
+function lagrangeEval(nodes, vals, x) {
+    let sum = 0;
+    for(let i=0; i<nodes.length; i++) {
+        let li = 1;
+        for(let j=0; j<nodes.length; j++) {
+            if(i !== j) li *= (x - nodes[j]) / (nodes[i] - nodes[j]);
+        }
+        sum += vals[i] * li;
+    }
+    return sum;
+}
+
+function solveLag() {
+    const f = MathEval.compile(document.getElementById('lag-expr').value, ['x']);
+    const out = document.getElementById('lag-out');
+    if(!f) { out.innerHTML = `<span style="color:#B91C1C;font-weight:700;">Syntax error in f(x).</span>`; return; }
+    const N = +document.getElementById('lN').value;
+    const a = +document.getElementById('la').value, b = +document.getElementById('lb').value;
+    const ntype = document.getElementById('nodeType').value;
+    document.getElementById('lNv').textContent = N;
+    if(!(b > a)) { out.innerHTML = `<span style="color:#B91C1C;font-weight:700;">Require b &gt; a.</span>`; return; }
+
+    const nodes = [], vals = [];
+    for(let k=0; k<=N; k++) {
+        const xk = ntype === 'equi'
+            ? a + (b - a) * (k / N)
+            : 0.5*(a + b) + 0.5*(b - a) * Math.cos(((2*k + 1) * Math.PI) / (2*(N + 1)));
+        nodes.push(xk);
+        vals.push(f(xk));
+    }
+
+    let maxErr = 0, minY = Infinity, maxY = -Infinity;
+    const samples = 160, fPts = [], pPts = [];
+    for(let i=0; i<=samples; i++) {
+        const x = a + (b - a) * (i / samples);
+        const fx = f(x), px = lagrangeEval(nodes, vals, x);
+        fPts.push([x, fx]); pPts.push([x, px]);
+        if(Number.isFinite(fx) && Number.isFinite(px)) {
+            maxErr = Math.max(maxErr, Math.abs(fx - px));
+            minY = Math.min(minY, fx, Math.max(-3, Math.min(3, px)));
+            maxY = Math.max(maxY, fx, Math.max(-3, Math.min(3, px)));
+        }
+    }
+    const pad = Math.max(0.4, (maxY - minY) * 0.15);
+    minY -= pad; maxY += pad;
+
+    out.innerHTML = `
+        <div><strong>Nodes:</strong> ${N + 1} (${ntype === 'equi' ? 'Equispaced' : 'Chebyshev'})</div>
+        <div style="margin-top:6px; color:${maxErr > 0.25 ? '#DC2626' : '#064E3B'}; font-weight:700;">
+            <strong>Max Error ||f - P<sub>${N}</sub>||<sub>&infin;</sub>:</strong> ${maxErr.toFixed(5)}
+        </div>
+        <div style="margin-top:6px; font-size:0.78rem; color:#475569;">
+            Navy = f(x) &bull; Red = P<sub>N</sub>(x) &bull; Dots = Interpolation Nodes
+        </div>
+    `;
+
+    const cv=document.getElementById('lagCanvas'), ctx=cv.getContext('2d'), w=cv.parentElement.clientWidth, hPx=360, dpr=window.devicePixelRatio||1;
+    cv.width=w*dpr; cv.height=hPx*dpr; ctx.scale(dpr,dpr); ctx.clearRect(0,0,w,hPx);
+    const toX=x=>30+((x-a)/(b-a))*(w-60), toY=y=>hPx-30 - ((y-minY)/(maxY-minY||1))*(hPx-60);
+    ctx.strokeStyle='#cbd5e1'; ctx.beginPath(); ctx.moveTo(0,toY(0)); ctx.lineTo(w,toY(0)); ctx.stroke();
+
+    ctx.strokeStyle='#0D233A'; ctx.lineWidth=2.5; ctx.beginPath();
+    fPts.forEach(([x,y],i)=>i===0?ctx.moveTo(toX(x),toY(y)):ctx.lineTo(toX(x),toY(y))); ctx.stroke();
+
+    ctx.strokeStyle='#DC2626'; ctx.lineWidth=2; ctx.beginPath();
+    pPts.forEach(([x,y],i)=>i===0?ctx.moveTo(toX(x),toY(y)):ctx.lineTo(toX(x),toY(y))); ctx.stroke();
+
+    ctx.fillStyle='#D97706';
+    nodes.forEach((x,i)=>{ ctx.beginPath(); ctx.arc(toX(x), toY(vals[i]), 4, 0, Math.PI*2); ctx.fill(); });
+}
+solveQuad();
+</script>
+</body>
+</html>

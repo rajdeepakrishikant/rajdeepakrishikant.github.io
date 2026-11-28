@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U5 M40: Convolution &amp; Transfer Functions Workbench | Dr. Rishikant Rajdeepak</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+    <script src="../js/math-eval.js"></script>
+    <style>
+        :root { --navy:#0D233A; --navy2:#1E3A5F; --bg:#F8FAFC; --card:#FFF; --bd:#E2E8F0; --txt:#1E293B; --acc:#4F46E5; }
+        * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+        body { background:var(--bg); color:var(--txt); padding:20px; line-height:1.5; }
+        .container { max-width:1240px; margin:0 auto; }
+        header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .inst { font-size:0.76rem; letter-spacing:1.2px; text-transform:uppercase; color:#B45309; font-weight:700; }
+        .ct { font-size:1.4rem; font-weight:800; }
+        .sub { font-size:0.98rem; color:#B45309; font-weight:700; }
+        .auth { font-size:0.84rem; color:#475569; margin-top:3px; }
+        .back { background:#FFFFFF; color:#0F172A; text-decoration:none; padding:7px 13px; border-radius:6px; font-size:0.83rem; font-weight:700; border:1px solid #CBD5E1; }
+        .card { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:18px; margin-bottom:18px; }
+        .ctitle { font-size:1.05rem; font-weight:700; color:var(--navy); border-bottom:2px solid var(--bg); padding-bottom:8px; margin-bottom:12px; }
+        .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+        @media(max-width:900px){ .grid2 { grid-template-columns:1fr; } }
+        canvas { width:100%; height:330px; background:#fff; border:1px solid var(--bd); border-radius:8px; display:block; }
+        .ctrl { display:flex; flex-wrap:wrap; gap:14px; align-items:center; background:#F8FAFC; padding:10px 14px; border-radius:8px; border:1px solid var(--bd); margin-bottom:12px; font-family:monospace; font-size:0.84rem; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div>
+            <div class="inst">D Y Patil International University, Akurdi, Pune</div>
+            <div class="ct">Applied Computational Mathematics &bull; Unit 5: Fourier Analysis &amp; Transforms</div>
+            <div class="sub">M40: Sliding Convolution Integral \((f * g)(t)\) &amp; LTI System Response</div>
+            <div class="auth">Dr. Rishikant Rajdeepak &bull; School of Computer Science Engineering &amp; Applications</div>
+        </div>
+        <a href="../../acm-fourier-transforms.html#module-u5m40" class="back">&larr; Back to Unit 5</a>
+    </header>
+    <div class="card">
+        <div class="ctitle"><span>Custom Convolution \((f * g)(t) = \int_0^t f(\tau)\,g(t-\tau)\,d\tau\)</span></div>
+        <div class="ctrl">
+            <span><strong>f(t) =</strong> <input type="text" id="fExpr" value="t <= 1.5 ? 1 : 0" oninput="solve()" style="width:155px; padding:4px 8px; border:1.5px solid #94a3b8; border-radius:4px; font-family:monospace; font-weight:700;"></span>
+            <span><strong>g(t) =</strong> <input type="text" id="gExpr" value="exp(-1.2*t)" oninput="solve()" style="width:140px; padding:4px 8px; border:1.5px solid #94a3b8; border-radius:4px; font-family:monospace; font-weight:700;"></span>
+            <span>Shift Time t: <strong id="tv">1.50</strong> <input type="range" id="t" min="0" max="4" step="0.05" value="1.5" style="width:180px;" oninput="solve()"></span>
+        </div>
+        <div class="grid2">
+            <div><div style="font-size:0.82rem; font-weight:700; margin-bottom:4px;">Overlap of \(f(\tau)\) &amp; Flipped \(g(t-\tau)\)</div><canvas id="oCanvas"></canvas></div>
+            <div><div style="font-size:0.82rem; font-weight:700; margin-bottom:4px;">Convolution Output \(y(t) = (f*g)(t)\)</div><canvas id="yCanvas"></canvas></div>
+        </div>
+        <div id="out" style="margin-top:12px; font-family:monospace; font-size:0.84rem; background:#F8FAFC; padding:10px 14px; border-radius:6px; border:1px solid var(--bd); line-height:1.6;"></div>
+    </div>
+</div>
+<script>
+function solve() {
+    const fFn = MathEval.compile(document.getElementById('fExpr').value, ['t']);
+    const gFn = MathEval.compile(document.getElementById('gExpr').value, ['t']);
+    const out = document.getElementById('out');
+    if(!fFn || !gFn) { if(out) out.innerHTML = `<span style="color:#B91C1C;font-weight:700;">Syntax error in f(t) or g(t).</span>`; return; }
+    const t=+document.getElementById('t').value;
+    document.getElementById('tv').textContent=t.toFixed(2);
+    function convVal(tt) {
+        let sum=0, dt=0.04;
+        for(let tau=0; tau<=tt; tau+=dt) sum += (fFn(tau)||0)*(gFn(tt-tau)||0)*dt;
+        return sum;
+    }
+    const yNow = convVal(t);
+    let peakY = 0, peakT = 0;
+    for(let tt=0; tt<=4; tt+=0.06) { const v = convVal(tt); if(Math.abs(v) > Math.abs(peakY)) { peakY = v; peakT = tt; } }
+    if(out) out.innerHTML = `
+        <div><strong>Step 1 (Kernel Flip &amp; Shift):</strong> g(t - &tau;) evaluated at t = ${t.toFixed(2)} over &tau; &isin; [0, ${t.toFixed(2)}]</div>
+        <div><strong>Step 2 (Pointwise Overlap Integral):</strong> y(${t.toFixed(2)}) = &int;₀<sup>${t.toFixed(2)}</sup> f(&tau;) g(${t.toFixed(2)}-&tau;) d&tau; = <strong style="color:#064E3B;">${yNow.toFixed(5)}</strong></div>
+        <div><strong>Step 3 (Peak Output on [0, 4]):</strong> max |y(t)| &approx; ${Math.abs(peakY).toFixed(4)} at t = ${peakT.toFixed(2)}</div>
+    `;
+
+    const oc=document.getElementById('oCanvas'), octx=oc.getContext('2d'), w=oc.parentElement.clientWidth, h=330, dpr=window.devicePixelRatio||1;
+    oc.width=w*dpr; oc.height=h*dpr; octx.scale(dpr,dpr); octx.clearRect(0,0,w,h);
+    const oy=h-40, toX=tau=>20+(tau/4.5)*(w-40), toY=y=>oy-y*140;
+    octx.strokeStyle='#cbd5e1'; octx.beginPath(); octx.moveTo(0,oy); octx.lineTo(w,oy); octx.stroke();
+
+    octx.fillStyle='rgba(79,70,229,0.22)'; octx.beginPath(); octx.moveTo(toX(0), oy);
+    for(let tau=0; tau<=t; tau+=0.03) octx.lineTo(toX(tau), toY((fFn(tau)||0)*(gFn(t-tau)||0)));
+    octx.lineTo(toX(t), oy); octx.closePath(); octx.fill();
+
+    octx.strokeStyle='#064E3B'; octx.lineWidth=2.5; octx.beginPath();
+    for(let tau=0; tau<=4.2; tau+=0.03) { const px=toX(tau), py=toY(fFn(tau)||0); tau===0?octx.moveTo(px,py):octx.lineTo(px,py); }
+    octx.stroke();
+
+    octx.strokeStyle='#C2410C'; octx.lineWidth=2; octx.beginPath();
+    for(let tau=0; tau<=t; tau+=0.03) { const px=toX(tau), py=toY(gFn(t-tau)||0); tau===0?octx.moveTo(px,py):octx.lineTo(px,py); }
+    octx.stroke();
+
+    const yc=document.getElementById('yCanvas'), yctx=yc.getContext('2d'), wy=yc.parentElement.clientWidth;
+    yc.width=wy*dpr; yc.height=h*dpr; yctx.scale(dpr,dpr); yctx.clearRect(0,0,wy,h);
+    yctx.strokeStyle='#cbd5e1'; yctx.beginPath(); yctx.moveTo(0,oy); yctx.lineTo(wy,oy); yctx.stroke();
+    yctx.strokeStyle='#4F46E5'; yctx.lineWidth=2.5; yctx.beginPath();
+    for(let tt=0; tt<=4; tt+=0.06) { const px=20+(tt/4.5)*(wy-40), py=oy-convVal(tt)*140; tt===0?yctx.moveTo(px,py):yctx.lineTo(px,py); }
+    yctx.stroke();
+    yctx.fillStyle='#C2410C'; yctx.beginPath(); yctx.arc(20+(t/4.5)*(wy-40), oy-convVal(t)*140, 5, 0, Math.PI*2); yctx.fill();
+}
+solve();
+</script>
+</body>
+</html>

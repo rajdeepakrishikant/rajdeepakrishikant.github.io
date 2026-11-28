@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gauss-Jordan Row Reducer &amp; Solvability Workbench | Dr. Rishikant Rajdeepak</title>
+    <!-- KaTeX -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+            onload="renderMathInElement(document.body);"></script>
+    <style>
+        :root {
+            --navy-deep: #0D233A;
+            --navy-light: #1E3A5F;
+            --gold-warm: #D97706;
+            --gold-light: #FEF3C7;
+            --slate-bg: #F8FAFC;
+            --card-bg: #FFFFFF;
+            --border-color: #E2E8F0;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --green-accent: #0F5132;
+            --green-light: #DCFCE7;
+            --red-accent: #7A1C1C;
+            --red-light: #FEE2E2;
+            --blue-accent: #2563EB;
+            --blue-light: #EFF6FF;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        body { background-color: var(--slate-bg); color: var(--text-main); line-height: 1.5; padding: 24px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .inst-title { font-size: 0.82rem; letter-spacing: 1.5px; text-transform: uppercase; color: #FBBF24; font-weight: 700; margin-bottom: 4px; }
+        .course-title { font-size: 1.65rem; font-weight: 800; margin-bottom: 4px; }
+        .module-subtitle { font-size: 1.1rem; color: #93C5FD; font-weight: 600; margin-bottom: 8px; }
+        .author-line { font-size: 0.9rem; color: #CBD5E1; line-height: 1.4; }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+        .card-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--navy-deep);
+            margin-bottom: 14px;
+            border-bottom: 2px solid var(--slate-bg);
+            padding-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .presets-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+        .btn {
+            background: var(--navy-deep);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-size: 0.88rem;
+        }
+        .btn:hover { background: var(--navy-light); }
+        .btn-outline { background: transparent; color: var(--navy-deep); border: 1px solid var(--border-color); }
+        .btn-outline:hover { background: var(--slate-bg); border-color: var(--navy-light); }
+
+        .matrix-table { border-collapse: separate; border-spacing: 6px; margin: 10px 0; }
+        .matrix-input {
+            width: 65px; height: 38px; text-align: center; font-family: monospace; font-size: 1rem;
+            font-weight: 600; border: 1.5px solid var(--border-color); border-radius: 6px;
+            background: #FAFAFA; transition: border-color 0.15s ease;
+        }
+        .matrix-input:focus { outline: none; border-color: var(--blue-accent); background: #FFFFFF; }
+        .aug-divider { border-right: 2px dashed #94A3B8; padding-right: 8px; }
+
+        .step-container {
+            max-height: 520px; overflow-y: auto; border: 1px solid var(--border-color);
+            border-radius: 8px; padding: 14px; background: #FAFAFA; font-family: monospace;
+        }
+        .step-card {
+            background: white; border: 1px solid var(--border-color); border-radius: 8px;
+            padding: 12px 16px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+        .step-label { color: var(--blue-accent); font-weight: 700; font-size: 0.92rem; margin-bottom: 6px; }
+
+        .stat-badge {
+            display: inline-block; padding: 6px 12px; border-radius: 6px; font-size: 0.82rem; font-weight: 700;
+            font-family: monospace; margin-right: 8px; margin-bottom: 8px;
+        }
+        .badge-consistent { background: var(--green-light); color: var(--green-accent); border: 1px solid #86EFAC; }
+        .badge-inconsistent { background: var(--red-light); color: var(--red-accent); border: 1px solid #FCA5A5; }
+        .badge-info { background: var(--blue-light); color: var(--blue-accent); border: 1px solid #BFDBFE; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="inst-title">D Y Patil International University, Akurdi, Pune</div>
+        <div class="course-title">Applied Computational Mathematics</div>
+        <div class="module-subtitle">Module M20: Gauss-Jordan Elimination &amp; Linear Systems Solver</div>
+        <div class="author-line">
+            <strong>Dr. Rishikant Rajdeepak</strong> &bull; School of Computer Science Engineering &amp; Applications
+        </div>
+        <a href="../../acm-linear-algebra.html#module-m20" style="display:inline-block; margin-top:10px; background:rgba(255,255,255,0.14); color:#ffffff; text-decoration:none; padding:6px 12px; border-radius:6px; font-size:0.82rem; font-weight:600; border:1px solid rgba(255,255,255,0.28);">&larr; Back to Unit 1</a>
+    </header>
+
+    <div class="card">
+        <div class="card-title">
+            <span>Augmented Matrix Input $[A \mid \mathbf{b}]$</span>
+            <div style="display:flex; align-items:center; gap:8px;">
+                <label style="font-size:0.85rem; font-weight:600; color:var(--text-muted);">Rows ($m$):</label>
+                <select id="sel-rows" onchange="buildInputGrid()" style="padding:4px 8px; border-radius:4px; font-weight:600;">
+                    <option value="2">2</option>
+                    <option value="3" selected>3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                </select>
+                <label style="font-size:0.85rem; font-weight:600; color:var(--text-muted);">Cols ($n$):</label>
+                <select id="sel-cols" onchange="buildInputGrid()" style="padding:4px 8px; border-radius:4px; font-weight:600;">
+                    <option value="2">2</option>
+                    <option value="3" selected>3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="presets-bar">
+            <span style="font-size:0.85rem; font-weight:600; align-self:center; color:var(--text-muted);">Curated Presets:</span>
+            <button class="btn btn-outline" onclick="loadPreset('unique')">Unique Solution (3&times;3)</button>
+            <button class="btn btn-outline" onclick="loadPreset('infinite')">Infinitely Many Solutions (1 Free Var)</button>
+            <button class="btn btn-outline" onclick="loadPreset('inconsistent')">Inconsistent System (0 = 1)</button>
+            <button class="btn btn-outline" onclick="loadPreset('underdet')">Underdetermined (2 Free Vars)</button>
+        </div>
+
+        <div id="grid-container" style="overflow-x:auto; margin-bottom:14px;"></div>
+
+        <div style="display:flex; gap:10px;">
+            <button class="btn" onclick="solveSystem()" style="background:#0F5132;">Execute Gauss-Jordan Elimination &rarr;</button>
+            <button class="btn btn-outline" onclick="clearGrid()">Clear Matrix</button>
+        </div>
+    </div>
+
+    <!-- Output & Step-by-Step Diagnostic Workbench -->
+    <div class="card" id="output-card" style="display:none;">
+        <div class="card-title">
+            <span>Elimination Steps &amp; Solvability Analysis</span>
+            <div id="status-badges"></div>
+        </div>
+
+        <div id="solvability-summary" style="margin-bottom:16px; padding:14px; background:#F8FAFC; border-radius:8px; border-left:4px solid var(--blue-accent);"></div>
+
+        <div class="step-container" id="steps-output"></div>
+    </div>
+</div>
+
+<script>
+let m = 3, n = 3;
+
+function buildInputGrid(presetData) {
+    m = parseInt(document.getElementById('sel-rows').value);
+    n = parseInt(document.getElementById('sel-cols').value);
+    const container = document.getElementById('grid-container');
+    let html = '<table class="matrix-table"><tbody>';
+
+    for (let i = 0; i < m; i++) {
+        html += '<tr>';
+        for (let j = 0; j < n; j++) {
+            const val = presetData ? (presetData[i] ? (presetData[i][j] !== undefined ? presetData[i][j] : 0) : 0) : (i === j ? 1 : 0);
+            html += `<td><input type="number" step="any" class="matrix-input" id="cell-${i}-${j}" value="${val}"></td>`;
+        }
+        const bVal = presetData ? (presetData[i] ? presetData[i][n] || 0 : 0) : (i + 1);
+        html += `<td class="aug-divider"></td><td><input type="number" step="any" class="matrix-input" style="background:#EFF6FF; border-color:#BFDBFE;" id="cell-${i}-${n}" value="${bVal}"></td>`;
+        html += '</tr>';
+    }
+    html += '</tbody></table>';
+    container.innerHTML = html;
+}
+
+function clearGrid() {
+    for (let i = 0; i < m; i++) {
+        for (let j = 0; j <= n; j++) {
+            const el = document.getElementById(`cell-${i}-${j}`);
+            if (el) el.value = 0;
+        }
+    }
+}
+
+function loadPreset(type) {
+    if (type === 'unique') {
+        document.getElementById('sel-rows').value = 3;
+        document.getElementById('sel-cols').value = 3;
+        buildInputGrid([
+            [1, 2, 1, 8],
+            [2, 5, 3, 21],
+            [3, 1, -1, 5]
+        ]);
+    } else if (type === 'infinite') {
+        document.getElementById('sel-rows').value = 3;
+        document.getElementById('sel-cols').value = 3;
+        buildInputGrid([
+            [1, 2, -1, 4],
+            [2, 4, -2, 8],
+            [3, 6, -3, 12]
+        ]);
+    } else if (type === 'inconsistent') {
+        document.getElementById('sel-rows').value = 3;
+        document.getElementById('sel-cols').value = 3;
+        buildInputGrid([
+            [1, 1, 1, 6],
+            [1, 2, 3, 14],
+            [2, 3, 4, 18]
+        ]);
+    } else if (type === 'underdet') {
+        document.getElementById('sel-rows').value = 2;
+        document.getElementById('sel-cols').value = 4;
+        buildInputGrid([
+            [1, 3, 0, 2, 5],
+            [0, 0, 1, -1, 3]
+        ]);
+    }
+    solveSystem();
+}
+
+function getMatrix() {
+    const M = [];
+    for (let i = 0; i < m; i++) {
+        const row = [];
+        for (let j = 0; j <= n; j++) {
+            const el = document.getElementById(`cell-${i}-${j}`);
+            row.push(parseFloat(el.value) || 0);
+        }
+        M.push(row);
+    }
+    return M;
+}
+
+function formatMatrix(M) {
+    let s = '<div style="display:inline-block; vertical-align:middle; border-left:2px solid #0D233A; border-right:2px solid #0D233A; padding:2px 8px; border-radius:4px;">';
+    for (let i = 0; i < M.length; i++) {
+        s += '<div style="margin:2px 0;">';
+        for (let j = 0; j < M[i].length - 1; j++) {
+            const v = Math.abs(M[i][j]) < 1e-9 ? 0 : M[i][j];
+            s += `<span style="display:inline-block; width:52px; text-align:right; margin-right:8px;">${Number(v.toFixed(3))}</span>`;
+        }
+        const b = Math.abs(M[i][M[i].length - 1]) < 1e-9 ? 0 : M[i][M[i].length - 1];
+        s += `<span style="border-left:1.5px dashed #94A3B8; padding-left:8px; display:inline-block; width:52px; text-align:right; color:#1E3A5F; font-weight:700;">${Number(b.toFixed(3))}</span>`;
+        s += '</div>';
+    }
+    s += '</div>';
+    return s;
+}
+
+function solveSystem() {
+    const A = getMatrix();
+    const rows = A.length;
+    const cols = A[0].length - 1;
+    const stepsDiv = document.getElementById('steps-output');
+    stepsDiv.innerHTML = '';
+
+    let steps = [];
+    steps.push({ label: 'Initial Augmented Matrix $[A \\mid \\mathbf{b}]$', mat: JSON.parse(JSON.stringify(A)) });
+
+    let lead = 0;
+    let pivots = [];
+
+    for (let r = 0; r < rows; r++) {
+        if (lead >= cols) break;
+        let i = r;
+        while (Math.abs(A[i][lead]) < 1e-9) {
+            i++;
+            if (i === rows) {
+                i = r;
+                lead++;
+                if (lead === cols) break;
+            }
+        }
+        if (lead >= cols) break;
+
+        // Row Swap
+        if (i !== r) {
+            let temp = A[i]; A[i] = A[r]; A[r] = temp;
+            steps.push({ label: `Row Swap: $R_{${r+1}} \\leftrightarrow R_{${i+1}}$`, mat: JSON.parse(JSON.stringify(A)) });
+        }
+
+        // Normalize Pivot Row to leading 1
+        const lv = A[r][lead];
+        if (Math.abs(lv - 1) > 1e-9 && Math.abs(lv) > 1e-9) {
+            for (let j = 0; j <= cols; j++) A[r][j] /= lv;
+            steps.push({ label: `Normalize Pivot: $R_{${r+1}} \\leftarrow \\frac{1}{${Number(lv.toFixed(3))}} R_{${r+1}}$`, mat: JSON.parse(JSON.stringify(A)) });
+        }
+
+        // Clear all other rows (Gauss-Jordan)
+        for (let k = 0; k < rows; k++) {
+            if (k !== r) {
+                const factor = A[k][lead];
+                if (Math.abs(factor) > 1e-9) {
+                    for (let j = 0; j <= cols; j++) {
+                        A[k][j] -= factor * A[r][j];
+                    }
+                    const sign = factor > 0 ? '-' : '+';
+                    steps.push({ label: `Elimination: $R_{${k+1}} \\leftarrow R_{${k+1}} ${sign} ${Number(Math.abs(factor).toFixed(3))} R_{${r+1}}$`, mat: JSON.parse(JSON.stringify(A)) });
+                }
+            }
+        }
+
+        pivots.push({ r: r, c: lead });
+        lead++;
+    }
+
+    // Clean small values
+    for (let i = 0; i < rows; i++) {
+        for (let j = 0; j <= cols; j++) {
+            if (Math.abs(A[i][j]) < 1e-9) A[i][j] = 0;
+        }
+    }
+
+    // Check Solvability
+    let inconsistent = false;
+    let rankA = 0;
+    let rankAug = 0;
+
+    for (let i = 0; i < rows; i++) {
+        let allZeroA = true;
+        for (let j = 0; j < cols; j++) {
+            if (Math.abs(A[i][j]) > 1e-9) allZeroA = false;
+        }
+        const bNonZero = Math.abs(A[i][cols]) > 1e-9;
+        if (!allZeroA) rankA++;
+        if (!allZeroA || bNonZero) rankAug++;
+        if (allZeroA && bNonZero) inconsistent = true;
+    }
+
+    // Render Steps
+    steps.forEach((st, idx) => {
+        const d = document.createElement('div');
+        d.className = 'step-card';
+        d.innerHTML = `<div class="step-label">Step ${idx+1}: ${st.label}</div>${formatMatrix(st.mat)}`;
+        stepsDiv.appendChild(d);
+    });
+
+    // Render Summary
+    const badgeContainer = document.getElementById('status-badges');
+    badgeContainer.innerHTML = '';
+    const summaryDiv = document.getElementById('solvability-summary');
+
+    if (inconsistent) {
+        badgeContainer.innerHTML = '<span class="stat-badge badge-inconsistent">● Regime 3: Inconsistent (No Solution)</span>';
+        summaryDiv.innerHTML = `<strong style="color:var(--red-accent);">Contradiction Detected:</strong> A row of the form $[0 \\dots 0 \\mid d]$ with $d \\neq 0$ was encountered.<br>
+        <strong>Rouché-Capelli Analysis:</strong> $\\text{rank}(A) = ${rankA} < \\text{rank}([A \\mid \\mathbf{b}]) = ${rankAug}$. The system has no valid solution vectors.`;
+    } else {
+        const freeVars = cols - rankA;
+        if (freeVars === 0) {
+            badgeContainer.innerHTML = '<span class="stat-badge badge-consistent">● Regime 1: Unique Solution</span>';
+            let solStr = '';
+            for (let i = 0; i < cols; i++) {
+                solStr += `x_{${i+1}} = ${Number(A[i][cols].toFixed(3))}${i < cols - 1 ? ',\\quad ' : ''}`;
+            }
+            summaryDiv.innerHTML = `<strong style="color:var(--green-accent);">Full Column Rank System:</strong> $\\text{rank}(A) = \\text{rank}([A \\mid \\mathbf{b}]) = ${rankA} = n$.<br>
+            <strong>Unique Solution Vector:</strong> $\\mathbf{x} = (${solStr})$.`;
+        } else {
+            badgeContainer.innerHTML = `<span class="stat-badge badge-info">● Regime 2: Infinitely Many Solutions (${freeVars} Free Variable${freeVars > 1 ? 's' : ''})</span>`;
+            summaryDiv.innerHTML = `<strong>Consistent Underdetermined System:</strong> $\\text{rank}(A) = \\text{rank}([A \\mid \\mathbf{b}]) = ${rankA} < n = ${cols}$.<br>
+            <strong>Degrees of Freedom (Free Variables):</strong> $n - \\text{rank}(A) = ${cols} - ${rankA} = ${freeVars}$.<br>
+            The general solution spans an affine subspace of dimension ${freeVars} in $\\mathbb{R}^${cols}$.`;
+        }
+    }
+
+    document.getElementById('output-card').style.display = 'block';
+    if (window.renderMathInElement) renderMathInElement(document.getElementById('output-card'));
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+    buildInputGrid();
+});
+</script>
+
+</body>
+</html>

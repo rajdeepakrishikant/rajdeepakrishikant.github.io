@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Square-and-Multiply, Miller-Rabin & RSA | CRYPTO U1_M30</title>
+    <style>
+        :root { --navy:#0F172A; --gold:#D97706; --bg:#F8FAFC; --card:#FFFFFF; --border:#E2E8F0; --green:#15803D; --green-bg:#DCFCE7; --red:#DC2626; --red-bg:#FEE2E2; }
+        * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+        body { background:var(--bg); color:#1E293B; padding:24px; }
+        .container { max-width:1150px; margin:0 auto; }
+        header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        header p { color:#475569; font-size:0.9rem; margin-top:4px; }
+        .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:20px; }
+        .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:20px; }
+        .card h2 { font-size:1.08rem; color:var(--navy); margin-bottom:10px; border-bottom:2px solid #FEF3C7; padding-bottom:6px; }
+        .row { display:flex; gap:10px; margin-bottom:10px; }
+        .row > div { flex:1; }
+        label { display:block; font-size:0.8rem; font-weight:600; color:#64748B; margin-bottom:4px; }
+        input { width:100%; padding:8px; border:1px solid var(--border); border-radius:6px; }
+        button { background:var(--navy); color:#fff; border:none; padding:9px 14px; border-radius:6px; font-weight:600; cursor:pointer; margin-top:4px; }
+        button:hover { background:var(--gold); }
+        .out { margin-top:12px; padding:10px; border-radius:6px; background:#F1F5F9; font-family:ui-monospace,monospace; font-size:0.84rem; white-space:pre-wrap; }
+        .ok { background:var(--green-bg); color:var(--green); }
+        .err { background:var(--red-bg); color:var(--red); }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>CRYPTO U1_M30: Fast Exponentiation, Miller–Rabin &amp; RSA Workbench</h1>
+        <p>Dr. Rishikant Rajdeepak | Cryptography (MQC1002) | rajdeepakrishikant.github.io</p>
+    </header>
+    <div class="grid">
+        <div class="card">
+            <h2>1. Square-and-Multiply: aᵉ mod n</h2>
+            <div class="row">
+                <div><label>Base a</label><input id="sm-a" type="number" value="11"></div>
+                <div><label>Exponent e</label><input id="sm-e" type="number" value="53"></div>
+                <div><label>Modulus n</label><input id="sm-n" type="number" value="100"></div>
+            </div>
+            <button onclick="runSM()">Trace Binary Exponentiation</button>
+            <div id="sm-out" class="out"></div>
+        </div>
+        <div class="card">
+            <h2>2. Miller–Rabin Primality Test</h2>
+            <div class="row">
+                <div><label>Odd Integer n</label><input id="mr-n" type="number" value="91"></div>
+                <div><label>Base a</label><input id="mr-a" type="number" value="2"></div>
+            </div>
+            <button onclick="runMR()">Run Witness Test</button>
+            <div id="mr-out" class="out"></div>
+        </div>
+        <div class="card">
+            <h2>3. RSA KeyGen, Encrypt &amp; Decrypt</h2>
+            <div class="row">
+                <div><label>Prime p</label><input id="r-p" type="number" value="7"></div>
+                <div><label>Prime q</label><input id="r-q" type="number" value="11"></div>
+                <div><label>Public e</label><input id="r-e" type="number" value="7"></div>
+                <div><label>Message M</label><input id="r-m" type="number" value="2"></div>
+            </div>
+            <button onclick="runRSA()">Execute RSA Cycle</button>
+            <div id="r-out" class="out"></div>
+        </div>
+    </div>
+</div>
+<script>
+function modPow(base, exp, mod) {
+    let res = 1n, b = BigInt(base) % BigInt(mod), e = BigInt(exp), m = BigInt(mod);
+    while (e > 0n) {
+        if (e & 1n) res = (res * b) % m;
+        b = (b * b) % m;
+        e >>= 1n;
+    }
+    return res;
+}
+function runSM() {
+    const a = BigInt(document.getElementById('sm-a').value);
+    const e = BigInt(document.getElementById('sm-e').value);
+    const n = BigInt(document.getElementById('sm-n').value);
+    const bits = e.toString(2);
+    let y = 1n, log = [`${e} = (${bits})₂\nBit | Square -> Multiply -> y`];
+    for (const bit of bits) {
+        const sq = (y * y) % n;
+        y = bit === '1' ? (sq * a) % n : sq;
+        log.push(` ${bit}  | ${sq} -> ${y}`);
+    }
+    const out = document.getElementById('sm-out');
+    out.className = 'out ok';
+    out.textContent = log.join('\n') + `\nResult: ${a}^${e} ≡ ${y} (mod ${n})`;
+}
+function runMR() {
+    const n = BigInt(document.getElementById('mr-n').value);
+    const a = BigInt(document.getElementById('mr-a').value);
+    const out = document.getElementById('mr-out');
+    if (n < 3n || n % 2n === 0n) { out.className='out err'; out.textContent='Enter odd n >= 3.'; return; }
+    let q = n - 1n, k = 0;
+    while (q % 2n === 0n) { q /= 2n; k++; }
+    let x = modPow(a, q, n);
+    let lines = [`n - 1 = 2^${k} · ${q}`, `x₀ = ${a}^${q} mod ${n} = ${x}`];
+    if (x === 1n || x === n - 1n) {
+        out.className = 'out ok';
+        out.textContent = lines.join('\n') + `\nPASS: ${n} is a probable prime to base ${a}.`;
+        return;
+    }
+    for (let j = 1; j < k; j++) {
+        x = (x * x) % n;
+        lines.push(`x_${j} = ${x}`);
+        if (x === n - 1n) {
+            out.className = 'out ok';
+            out.textContent = lines.join('\n') + `\nPASS: hit -1 (mod ${n}).`;
+            return;
+        }
+        if (x === 1n) {
+            out.className = 'out err';
+            out.textContent = lines.join('\n') + `\nCOMPOSITE: non-trivial square root of 1 encountered!`;
+            return;
+        }
+    }
+    out.className = 'out err';
+    out.textContent = lines.join('\n') + `\nCOMPOSITE: ${a} is a Miller–Rabin witness.`;
+}
+function egcd(a, b) {
+    let [r0, r1, t0, t1] = [a, b, 0n, 1n];
+    while (r1 !== 0n) { const q = r0 / r1; [r0, r1] = [r1, r0 - q * r1]; [t0, t1] = [t1, t0 - q * t1]; }
+    return [r0, t0];
+}
+function runRSA() {
+    const p = BigInt(document.getElementById('r-p').value);
+    const q = BigInt(document.getElementById('r-q').value);
+    const e = BigInt(document.getElementById('r-e').value);
+    const m = BigInt(document.getElementById('r-m').value);
+    const n = p * q, phi = (p - 1n) * (q - 1n);
+    const [g, t] = egcd(phi, e);
+    const out = document.getElementById('r-out');
+    if (g !== 1n) { out.className='out err'; out.textContent=`gcd(e, φ(n)) = ${g} ≠ 1`; return; }
+    const d = ((t % phi) + phi) % phi;
+    const c = modPow(m, e, n);
+    const dec = modPow(c, d, n);
+    out.className = 'out ok';
+    out.textContent = `n = ${n}, φ(n) = ${phi}, d = ${d}\nCiphertext C = ${m}^${e} mod ${n} = ${c}\nDecrypted  M = ${c}^${d} mod ${n} = ${dec}`;
+}
+runSM(); runMR(); runRSA();
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>16-Bit SPN & AES MixColumns Lab | CRYPTO U2_M30</title>
+    <style>
+        :root { --navy:#0F172A; --gold:#D97706; --bg:#F8FAFC; --card:#FFFFFF; --border:#E2E8F0; --green:#15803D; --green-bg:#DCFCE7; }
+        * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+        body { background:var(--bg); color:#1E293B; padding:24px; }
+        .container { max-width:1100px; margin:0 auto; }
+        header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        header p { color:#475569; font-size:0.9rem; margin-top:4px; }
+        .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(360px,1fr)); gap:20px; }
+        .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:20px; }
+        .card h2 { font-size:1.08rem; color:var(--navy); margin-bottom:10px; border-bottom:2px solid #FEF3C7; padding-bottom:6px; }
+        .row { display:flex; gap:10px; margin-bottom:10px; }
+        .row > div { flex:1; }
+        label { display:block; font-size:0.8rem; font-weight:600; color:#64748B; margin-bottom:4px; }
+        input { width:100%; padding:8px; border:1px solid var(--border); border-radius:6px; font-family:ui-monospace,monospace; }
+        button { background:var(--navy); color:#fff; border:none; padding:9px 14px; border-radius:6px; font-weight:600; cursor:pointer; }
+        button:hover { background:var(--gold); }
+        .out { margin-top:12px; padding:10px; border-radius:6px; background:var(--green-bg); color:var(--green); font-family:ui-monospace,monospace; font-size:0.83rem; white-space:pre-wrap; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>CRYPTO U2_M30: 16-Bit SPN Tracer &amp; AES MixColumns Workbench</h1>
+        <p>Dr. Rishikant Rajdeepak | Cryptography (MQC1002) | rajdeepakrishikant.github.io</p>
+    </header>
+    <div class="grid">
+        <div class="card">
+            <h2>1. 4-Round 16-Bit SPN Encryption Trace</h2>
+            <div class="row">
+                <div><label>16-bit Plaintext (hex)</label><input id="spn-x" type="text" value="26B7"></div>
+                <div><label>32-bit Key (hex)</label><input id="spn-k" type="text" value="3A94D63F"></div>
+            </div>
+            <button onclick="runSPN()">Trace 4 Rounds</button>
+            <div id="spn-out" class="out"></div>
+        </div>
+        <div class="card">
+            <h2>2. AES MixColumns MDS Transformation</h2>
+            <label>4-Byte Column (hex, comma-separated)</label>
+            <input id="mc-col" type="text" value="DB, 13, 53, 45">
+            <button style="margin-top:10px" onclick="runMC()">Apply MixColumns</button>
+            <div id="mc-out" class="out"></div>
+        </div>
+    </div>
+</div>
+<script>
+const SBOX = [0xE,0x4,0xD,0x1,0x2,0xF,0xB,0x8,0x3,0xA,0x6,0xC,0x5,0x9,0x0,0x7];
+const PBOX = [0,4,8,12,1,5,9,13,2,6,10,14,3,7,11,15]; // 0-indexed MSB..LSB
+const h4 = n => n.toString(16).toUpperCase().padStart(4, '0');
+function subNibbles(w) {
+    let res = 0;
+    for (let i = 0; i < 4; i++) {
+        const nib = (w >> (12 - 4*i)) & 0xF;
+        res |= (SBOX[nib] << (12 - 4*i));
+    }
+    return res;
+}
+function permBits(v) {
+    let w = 0;
+    for (let i = 0; i < 16; i++) {
+        const bit = (v >> (15 - i)) & 1;
+        w |= (bit << (15 - PBOX[i]));
+    }
+    return w;
+}
+function runSPN() {
+    let w = parseInt(document.getElementById('spn-x').value, 16) & 0xFFFF;
+    const K = BigInt('0x' + document.getElementById('spn-k').value.replace(/[^0-9a-fA-F]/g,'').padStart(8,'0'));
+    const keys = [0,1,2,3,4].map(r => Number((K >> BigInt(16 - 4*r)) & 0xFFFFn));
+    const lines = [`Plaintext w⁰ = ${h4(w)}`];
+    for (let r = 0; r < 3; r++) {
+        const u = w ^ keys[r], v = subNibbles(u);
+        w = permBits(v);
+        lines.push(`R${r+1}: K=${h4(keys[r])} u=${h4(u)} v=${h4(v)} w=${h4(w)}`);
+    }
+    const u4 = w ^ keys[3], v4 = subNibbles(u4), y = v4 ^ keys[4];
+    lines.push(`R4: K=${h4(keys[3])} u=${h4(u4)} v=${h4(v4)} (π_P omitted)`);
+    lines.push(`Ciphertext y = v⁴ ⊕ K⁵(${h4(keys[4])}) = ${h4(y)}`);
+    document.getElementById('spn-out').textContent = lines.join('\n');
+}
+const xtime = b => ((b << 1) & 0xFF) ^ ((b & 0x80) ? 0x1B : 0);
+const mul = (a, b) => a === 1 ? b : a === 2 ? xtime(b) : (xtime(b) ^ b);
+function runMC() {
+    const s = document.getElementById('mc-col').value.split(',').map(x => parseInt(x.trim(), 16) & 0xFF);
+    const M = [[2,3,1,1],[1,2,3,1],[1,1,2,3],[3,1,1,2]];
+    const out = M.map(row => row.reduce((acc, c, j) => acc ^ mul(c, s[j]), 0));
+    const fmt = arr => '[' + arr.map(x => x.toString(16).toUpperCase().padStart(2,'0')).join(', ') + ']';
+    document.getElementById('mc-out').textContent = `Input  s  = ${fmt(s)}\nOutput s' = ${fmt(out)}`;
+}
+runSPN(); runMC();
+</script>
+</body>
+</html>

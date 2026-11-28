@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Signatures &amp; ECDSA Workbench | Cryptography</title>
+    <style>
+        :root { --navy:#0F172A; --gold:#D97706; --bg:#F8FAFC; --card:#FFFFFF; --border:#E2E8F0; --green:#15803D; --green-bg:#DCFCE7; --red:#DC2626; --red-bg:#FEE2E2; }
+        * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+        body { background:var(--bg); color:#1E293B; padding:24px; }
+        .container { max-width:1100px; margin:0 auto; }
+        header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        header p { color:#475569; font-size:0.9rem; margin-top:4px; }
+        .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(350px,1fr)); gap:20px; }
+        .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:20px; }
+        .card h2 { font-size:1.08rem; color:var(--navy); margin-bottom:10px; border-bottom:2px solid #FEF3C7; padding-bottom:6px; }
+        .row { display:flex; gap:10px; margin-bottom:8px; }
+        .row > div { flex:1; }
+        label { display:block; font-size:0.8rem; font-weight:600; color:#64748B; margin-bottom:4px; }
+        input { width:100%; padding:8px; border:1px solid var(--border); border-radius:6px; font-family:ui-monospace,monospace; }
+        button { margin-top:8px; background:var(--navy); color:#fff; border:none; padding:9px 14px; border-radius:6px; font-weight:600; cursor:pointer; }
+        button:hover { background:var(--gold); }
+        .out { margin-top:10px; padding:10px; border-radius:6px; background:var(--green-bg); color:var(--green); font-family:ui-monospace,monospace; font-size:0.84rem; white-space:pre-wrap; }
+        .err { background:var(--red-bg); color:var(--red); }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>M120: Digital Signatures &amp; ECDSA Nonce-Reuse Workbench</h1>
+        <p>Dr. Rishikant Rajdeepak | Cryptography | rajdeepakrishikant.github.io</p>
+    </header>
+    <div class="grid">
+        <div class="card">
+            <h2>1. ECDSA Signature Generation &amp; Verification (mod n)</h2>
+            <div class="row">
+                <div><label>Subgroup Order n</label><input id="sig-n" type="number" value="19"></div>
+                <div><label>Private Key d</label><input id="sig-d" type="number" value="5"></div>
+            </div>
+            <div class="row">
+                <div><label>Hash z</label><input id="sig-z" type="number" value="10"></div>
+                <div><label>Nonce k</label><input id="sig-k" type="number" value="7"></div>
+                <div><label>x-coord r</label><input id="sig-r" type="number" value="7"></div>
+            </div>
+            <button onclick="runSign()">Sign &amp; Verify</button>
+            <div id="sig-out" class="out"></div>
+        </div>
+        <div class="card">
+            <h2>2. ECDSA Nonce-Reuse Key Recovery (PS3 Attack)</h2>
+            <div class="row">
+                <div><label>Order n</label><input id="ec-n" type="number" value="19"></div>
+                <div><label>Shared r</label><input id="ec-r" type="number" value="7"></div>
+            </div>
+            <div class="row">
+                <div><label>z₁ (hash 1)</label><input id="ec-z1" type="number" value="10"></div>
+                <div><label>s₁</label><input id="ec-s1" type="number" value="11"></div>
+            </div>
+            <div class="row">
+                <div><label>z₂ (hash 2)</label><input id="ec-z2" type="number" value="4"></div>
+                <div><label>s₂</label><input id="ec-s2" type="number" value="5"></div>
+            </div>
+            <button onclick="runECDSA()">Recover Nonce k &amp; Private Key d</button>
+            <div id="ec-out" class="out"></div>
+        </div>
+    </div>
+</div>
+<script>
+const mod = (n, m) => ((n % m) + m) % m;
+function modInv(a, m) {
+    let [r0, r1, t0, t1] = [m, mod(a, m), 0, 1];
+    while (r1 !== 0) { const q = Math.floor(r0/r1); [r0, r1] = [r1, r0 - q*r1]; [t0, t1] = [t1, t0 - q*t1]; }
+    return r0 === 1 ? mod(t0, m) : null;
+}
+function runSign() {
+    const n = parseInt(document.getElementById('sig-n').value, 10);
+    const d = parseInt(document.getElementById('sig-d').value, 10);
+    const z = parseInt(document.getElementById('sig-z').value, 10);
+    const k = parseInt(document.getElementById('sig-k').value, 10);
+    const r = parseInt(document.getElementById('sig-r').value, 10);
+    const kInv = modInv(k, n);
+    const out = document.getElementById('sig-out');
+    if (kInv === null) { out.className='out err'; out.textContent='Nonce k must be invertible mod n.'; return; }
+    const s = mod(kInv * (z + r * d), n);
+    const sInv = modInv(s, n);
+    const u1 = sInv !== null ? mod(z * sInv, n) : 0;
+    const u2 = sInv !== null ? mod(r * sInv, n) : 0;
+    out.className = 'out';
+    out.textContent = `Signature (r, s) = (${r}, ${s}) mod ${n}\nVerify weights: u₁ ≡ z·s⁻¹ ≡ ${u1}, u₂ ≡ r·s⁻¹ ≡ ${u2}\nCheck u₁ + u₂·d ≡ ${mod(u1 + u2*d, n)} ≡ k (${mod(k, n)})`;
+}
+function runECDSA() {
+    const n = parseInt(document.getElementById('ec-n').value, 10);
+    const r = parseInt(document.getElementById('ec-r').value, 10);
+    const z1 = parseInt(document.getElementById('ec-z1').value, 10);
+    const s1 = parseInt(document.getElementById('ec-s1').value, 10);
+    const z2 = parseInt(document.getElementById('ec-z2').value, 10);
+    const s2 = parseInt(document.getElementById('ec-s2').value, 10);
+    const dsInv = modInv(s1 - s2, n), rInv = modInv(r, n);
+    const out = document.getElementById('ec-out');
+    if (dsInv === null || rInv === null) { out.className='out err'; out.textContent='Invalid parameters (non-invertible mod n).'; return; }
+    const k = mod((z1 - z2) * dsInv, n);
+    const d = mod(rInv * (k * s1 - z1), n);
+    out.className = 'out';
+    out.textContent = `Recovered nonce k ≡ (z₁-z₂)(s₁-s₂)⁻¹ ≡ ${k} (mod ${n})\nRecovered private key d ≡ r⁻¹(k·s₁-z₁) ≡ ${d} (mod ${n})`;
+}
+runSign(); runECDSA();
+</script>
+</body>
+</html>

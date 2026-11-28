@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vector Spaces &amp; Subspaces Diagnostic Workbench | Dr. Rishikant Rajdeepak</title>
+    <!-- KaTeX -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+            onload="renderMathInElement(document.body);"></script>
+    <style>
+        :root {
+            --navy-deep: #0D233A;
+            --navy-light: #1E3A5F;
+            --gold-warm: #D97706;
+            --slate-bg: #F8FAFC;
+            --card-bg: #FFFFFF;
+            --border-color: #E2E8F0;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --green-accent: #0F5132;
+            --green-light: #DCFCE7;
+            --red-accent: #B91C1C;
+            --red-light: #FEE2E2;
+            --blue-accent: #2563EB;
+            --blue-light: #EFF6FF;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        body { background-color: var(--slate-bg); color: var(--text-main); line-height: 1.5; padding: 24px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .inst-title { font-size: 0.82rem; letter-spacing: 1.5px; text-transform: uppercase; color: #FBBF24; font-weight: 700; margin-bottom: 4px; }
+        .course-title { font-size: 1.65rem; font-weight: 800; margin-bottom: 4px; }
+        .module-subtitle { font-size: 1.1rem; color: #93C5FD; font-weight: 600; margin-bottom: 8px; }
+        .author-line { font-size: 0.9rem; color: #CBD5E1; line-height: 1.4; }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+        .card-title {
+            font-size: 1.15rem; font-weight: 700; color: var(--navy-deep);
+            margin-bottom: 14px; border-bottom: 2px solid var(--slate-bg);
+            padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .presets-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+        .btn {
+            background: var(--navy-deep); color: white; border: none; padding: 8px 14px;
+            border-radius: 6px; font-weight: 600; cursor: pointer; transition: all 0.15s ease; font-size: 0.86rem;
+        }
+        .btn:hover { background: var(--navy-light); }
+        .btn-outline { background: transparent; color: var(--navy-deep); border: 1px solid var(--border-color); }
+        .btn-outline:hover { background: var(--slate-bg); border-color: var(--navy-light); }
+        .btn.active { background: #064E3B; color: white; border-color: #064E3B; }
+
+        .workbench-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; }
+        @media (max-width: 900px) { .workbench-grid { grid-template-columns: 1fr; } }
+
+        canvas {
+            width: 100%; height: 380px; background: #FFFFFF; border: 1px solid var(--border-color);
+            border-radius: 8px; display: block;
+        }
+
+        .control-panel {
+            background: #F8FAFC; border: 1px solid var(--border-color); border-radius: 8px; padding: 14px;
+        }
+
+        .slider-row {
+            display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;
+            font-size: 0.88rem; font-family: monospace;
+        }
+        .slider-row input[type="range"] { flex: 1; margin: 0 12px; }
+
+        .test-card {
+            background: white; border: 1px solid var(--border-color); border-radius: 6px; padding: 10px 14px;
+            margin-bottom: 10px; font-family: monospace; font-size: 0.86rem;
+        }
+        .test-pass { border-left: 4px solid var(--green-accent); color: var(--green-accent); }
+        .test-fail { border-left: 4px solid var(--red-accent); color: var(--red-accent); }
+
+        .verdict-box {
+            padding: 12px 16px; border-radius: 8px; font-weight: 700; font-size: 0.92rem;
+            margin-top: 14px; font-family: monospace;
+        }
+        .verdict-subspace { background: var(--green-light); color: var(--green-accent); border: 1px solid #86EFAC; }
+        .verdict-nonsubspace { background: var(--red-light); color: var(--red-accent); border: 1px solid #FCA5A5; }
+
+        .theory-section {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 10px;
+        }
+        @media (max-width: 800px) { .theory-section { grid-template-columns: 1fr; } }
+        .theory-box {
+            background: #FAFAFA; border: 1px solid var(--border-color); border-radius: 8px; padding: 16px;
+        }
+        .theory-title {
+            font-weight: 700; color: var(--navy-deep); font-size: 0.98rem; margin-bottom: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="inst-title">D Y Patil International University, Akurdi, Pune</div>
+        <div class="course-title">Applied Computational Mathematics</div>
+        <div class="module-subtitle">Module M40: Vector Spaces &amp; Subspaces Diagnostic Workbench</div>
+        <div class="author-line">
+            Dr. Rishikant Rajdeepak &bull; School of Computer Science Engineering &amp; Applications &bull; D Y Patil International University, Akurdi, Pune
+        </div>
+        <a href="../../acm-linear-algebra.html#module-m40" style="display:inline-block; margin-top:10px; background:rgba(255,255,255,0.14); color:#ffffff; text-decoration:none; padding:6px 12px; border-radius:6px; font-size:0.82rem; font-weight:600; border:1px solid rgba(255,255,255,0.28);">&larr; Back to Unit 1</a>
+    </header>
+
+    <div class="card">
+        <div class="card-title">
+            <span>Interactive Subspace Geometry &amp; Axiom Verification</span>
+            <div style="display:flex; gap:6px;">
+                <button type="button" class="btn btn-outline" id="mode-2d-btn" onclick="setDimension('2d')">2D Geometry ($\mathbb{R}^2$)</button>
+                <button type="button" class="btn btn-outline" id="mode-3d-btn" onclick="setDimension('3d')">3D Plane Geometry ($\mathbb{R}^3$)</button>
+            </div>
+        </div>
+
+        <div class="presets-bar">
+            <span style="font-size:0.85rem; font-weight:600; align-self:center; color:var(--text-muted);">Candidate Sets $W$:</span>
+            <button class="btn btn-outline active" id="btn-p1" onclick="loadPreset('line0')">Line Through Origin ($y = mx$)</button>
+            <button class="btn btn-outline" id="btn-p2" onclick="loadPreset('affine')">Shifted Affine Line ($y = mx + c, c \neq 0$)</button>
+            <button class="btn btn-outline" id="btn-p3" onclick="loadPreset('quadrant1')">First Quadrant ($x \ge 0, y \ge 0$)</button>
+            <button class="btn btn-outline" id="btn-p4" onclick="loadPreset('plane3d')">3D Plane ($ax + by + cz = 0$)</button>
+            <button class="btn btn-outline" id="btn-p5" onclick="loadPreset('shiftedPlane3d')">Shifted 3D Plane ($ax + by + cz = d, d \neq 0$)</button>
+        </div>
+
+        <div class="workbench-grid">
+            <!-- Left: Interactive Canvas -->
+            <div>
+                <canvas id="subspaceCanvas"></canvas>
+                <div style="font-size:0.8rem; color:var(--text-muted); margin-top:8px; text-align:center;" id="canvas-hint">
+                    Blue: Vector $\mathbf{u}$ &bull; Green: Vector $\mathbf{v}$ &bull; Orange: Sum $\mathbf{u} + \mathbf{v}$ &bull; In 3D: Click &amp; drag to orbit rotate.
+                </div>
+            </div>
+
+            <!-- Right: Controls & Real-Time Axiom Verification -->
+            <div>
+                <div class="control-panel">
+                    <div style="font-weight:700; color:var(--navy-deep); font-size:0.95rem; margin-bottom:12px;">
+                        Set Parameters &amp; Test Vectors
+                    </div>
+
+                    <div id="controls-container">
+                        <!-- Dynamic sliders injected here -->
+                    </div>
+
+                    <div style="font-weight:700; color:var(--navy-deep); font-size:0.92rem; margin:16px 0 8px 0;">
+                        The Three Subspace Axioms (Two-Step Subspace Test):
+                    </div>
+
+                    <div class="test-card" id="test-zero">
+                        <strong>1. Zero Vector Property:</strong> $\mathbf{0} \in W$
+                        <div id="desc-zero" style="font-size:0.8rem; margin-top:3px;"></div>
+                    </div>
+
+                    <div class="test-card" id="test-add">
+                        <strong>2. Closure Under Addition:</strong> $\forall \mathbf{u}, \mathbf{v} \in W \implies \mathbf{u} + \mathbf{v} \in W$
+                        <div id="desc-add" style="font-size:0.8rem; margin-top:3px;"></div>
+                    </div>
+
+                    <div class="test-card" id="test-scalar">
+                        <strong>3. Closure Under Scalar Multiplication:</strong> $\forall c \in \mathbb{R}, \mathbf{u} \in W \implies c\mathbf{u} \in W$
+                        <div id="desc-scalar" style="font-size:0.8rem; margin-top:3px;"></div>
+                    </div>
+
+                    <div class="verdict-box" id="verdict-box">
+                        Evaluating Subspace Status...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Higher Dimensions & Abstract Function Spaces -->
+    <div class="card">
+        <div class="card-title">
+            <span>Higher-Dimensional Subspaces &amp; Abstract Function Spaces</span>
+            <span style="font-size:0.82rem; color:var(--text-muted); font-weight:600;">$\text{Null}(A) \subseteq \mathbb{R}^n$, $\mathcal{P}_n$, $\mathcal{C}[a,b]$</span>
+        </div>
+
+        <div class="theory-section">
+            <div class="theory-box">
+                <div class="theory-title">1. Solution Kernel of Linear Equations: $\text{Null}(A)$</div>
+                <p style="font-size:0.88rem; color:#475569; margin-bottom:8px;">
+                    For any matrix $A \in \mathbb{R}^{m \times n}$, the set of all solutions to the homogeneous equation:
+                </p>
+                <div style="font-family:monospace; font-size:0.9rem; background:white; padding:8px 12px; border-radius:6px; border:1px solid var(--border-color); margin-bottom:8px;">
+                    $\text{Null}(A) = \{\mathbf{x} \in \mathbb{R}^n : A\mathbf{x} = \mathbf{0}\}$
+                </div>
+                <p style="font-size:0.85rem; color:#475569;">
+                    is <strong>always a valid subspace of $\mathbb{R}^n$</strong>. Contrast with non-homogeneous $A\mathbf{x} = \mathbf{b}$ ($\mathbf{b} \neq \mathbf{0}$): since $A\mathbf{0} = \mathbf{0} \neq \mathbf{b}$, the zero vector is excluded, making the solution set an affine manifold rather than a subspace.
+                </p>
+            </div>
+
+            <div class="theory-box">
+                <div class="theory-title">2. Polynomial Function Spaces: $\mathcal{P}_n$</div>
+                <p style="font-size:0.88rem; color:#475569; margin-bottom:8px;">
+                    Vectors are not restricted to finite column tuples. The set $\mathcal{P}_n$ of polynomials of degree $\le n$:
+                </p>
+                <div style="font-family:monospace; font-size:0.9rem; background:white; padding:8px 12px; border-radius:6px; border:1px solid var(--border-color); margin-bottom:8px;">
+                    $p(t) = a_0 + a_1 t + a_2 t^2 + \cdots + a_n t^n, \quad a_i \in \mathbb{R}$
+                </div>
+                <p style="font-size:0.85rem; color:#475569;">
+                    satisfies all 10 vector space axioms under standard polynomial addition and scalar scaling with zero vector $\mathbf{0}(t) = 0$. The subset of polynomials satisfying $p(0) = 0$ forms an $n$-dimensional subspace; the subset satisfying $p(0) = 1$ fails the zero test.
+                </p>
+            </div>
+
+            <div class="theory-box">
+                <div class="theory-title">3. Solution Spaces of Linear Differential Equations</div>
+                <p style="font-size:0.88rem; color:#475569; margin-bottom:8px;">
+                    In continuous dynamical systems, the set of solutions to a homogeneous linear ODE:
+                </p>
+                <div style="font-family:monospace; font-size:0.9rem; background:white; padding:8px 12px; border-radius:6px; border:1px solid var(--border-color); margin-bottom:8px;">
+                    $y''(t) + \omega^2 y(t) = 0$
+                </div>
+                <p style="font-size:0.85rem; color:#475569;">
+                    is a 2-dimensional subspace of the smooth function space $\mathcal{C}^\infty(\mathbb{R})$, spanned by the orthogonal trigonometric basis functions $\{\cos(\omega t), \sin(\omega t)\}$.
+                </p>
+            </div>
+
+            <div class="theory-box">
+                <div class="theory-title">4. Continuous Function Space: $\mathcal{C}[a,b]$</div>
+                <p style="font-size:0.88rem; color:#475569; margin-bottom:8px;">
+                    The infinite-dimensional space of all real-valued continuous functions on interval $[a,b]$:
+                </p>
+                <div style="font-family:monospace; font-size:0.9rem; background:white; padding:8px 12px; border-radius:6px; border:1px solid var(--border-color); margin-bottom:8px;">
+                    $(f + g)(x) = f(x) + g(x), \quad (c f)(x) = c \cdot f(x)$
+                </div>
+                <p style="font-size:0.85rem; color:#475569;">
+                    Inner products are computed via continuous definite integrals: $\langle f, g \rangle = \int_a^b f(x)g(x)\,dx$, forming the mathematical backbone of Fourier analysis and functional analysis.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let state = {
+    dim: '2d',
+    preset: 'line0',
+    m: 1.0,
+    c: 0.0,
+    a3: 1, b3: -1, c3: 2, d3: 0,
+    u_val: 1.5,
+    v_val: -1.0,
+    scalar: -1.5,
+    rotX: 25,
+    rotY: -35
+};
+
+const canvas = document.getElementById('subspaceCanvas');
+const ctx = canvas.getContext('2d');
+
+let isDragging = false;
+let lastMouseX = 0, lastMouseY = 0;
+
+canvas.addEventListener('mousedown', e => {
+    isDragging = true;
+    lastMouseX = e.clientX;
+    lastMouseY = e.clientY;
+});
+window.addEventListener('mouseup', () => isDragging = false);
+canvas.addEventListener('mousemove', e => {
+    if (!isDragging || state.dim !== '3d') return;
+    const dx = e.clientX - lastMouseX;
+    const dy = e.clientY - lastMouseY;
+    state.rotY += dx * 0.7;
+    state.rotX += dy * 0.7;
+    lastMouseX = e.clientX;
+    lastMouseY = e.clientY;
+    render();
+});
+
+function setDimension(dim) {
+    state.dim = dim;
+    document.getElementById('mode-2d-btn').className = `btn btn-outline ${dim === '2d' ? 'active' : ''}`;
+    document.getElementById('mode-3d-btn').className = `btn btn-outline ${dim === '3d' ? 'active' : ''}`;
+    if (dim === '3d' && state.preset !== 'plane3d' && state.preset !== 'shiftedPlane3d') {
+        loadPreset('plane3d');
+    } else if (dim === '2d' && (state.preset === 'plane3d' || state.preset === 'shiftedPlane3d')) {
+        loadPreset('line0');
+    } else {
+        updateControls();
+        render();
+    }
+}
+
+function loadPreset(key) {
+    state.preset = key;
+    document.querySelectorAll('.presets-bar .btn').forEach(b => b.classList.remove('active'));
+    if (key === 'line0') {
+        state.dim = '2d'; state.m = 1.0; state.c = 0.0;
+        document.getElementById('btn-p1').classList.add('active');
+    } else if (key === 'affine') {
+        state.dim = '2d'; state.m = 1.0; state.c = 2.0;
+        document.getElementById('btn-p2').classList.add('active');
+    } else if (key === 'quadrant1') {
+        state.dim = '2d'; state.m = 1.0; state.c = 0.0;
+        document.getElementById('btn-p3').classList.add('active');
+    } else if (key === 'plane3d') {
+        state.dim = '3d'; state.a3 = 1; state.b3 = -1; state.c3 = 2; state.d3 = 0;
+        document.getElementById('btn-p4').classList.add('active');
+    } else if (key === 'shiftedPlane3d') {
+        state.dim = '3d'; state.a3 = 1; state.b3 = -1; state.c3 = 2; state.d3 = 3;
+        document.getElementById('btn-p5').classList.add('active');
+    }
+    document.getElementById('mode-2d-btn').className = `btn btn-outline ${state.dim === '2d' ? 'active' : ''}`;
+    document.getElementById('mode-3d-btn').className = `btn btn-outline ${state.dim === '3d' ? 'active' : ''}`;
+    updateControls();
+    render();
+}
+
+function updateControls() {
+    const c = document.getElementById('controls-container');
+    let html = '';
+    if (state.dim === '2d') {
+        if (state.preset === 'line0' || state.preset === 'affine') {
+            html += `<div class="slider-row">
+                <span>Slope m: <strong id="val-m">${state.m.toFixed(1)}</strong></span>
+                <input type="range" min="-3" max="3" step="0.2" value="${state.m}" oninput="state.m=parseFloat(this.value); document.getElementById('val-m').innerText=state.m.toFixed(1); render();">
+            </div>`;
+        }
+        if (state.preset === 'affine') {
+            html += `<div class="slider-row">
+                <span>Offset c: <strong id="val-c">${state.c.toFixed(1)}</strong></span>
+                <input type="range" min="-4" max="4" step="0.5" value="${state.c}" oninput="state.c=parseFloat(this.value); document.getElementById('val-c').innerText=state.c.toFixed(1); render();">
+            </div>`;
+        }
+        html += `<div class="slider-row">
+            <span>Scalar c: <strong id="val-s">${state.scalar.toFixed(1)}</strong></span>
+            <input type="range" min="-3" max="3" step="0.5" value="${state.scalar}" oninput="state.scalar=parseFloat(this.value); document.getElementById('val-s').innerText=state.scalar.toFixed(1); render();">
+        </div>`;
+    } else {
+        html += `<div class="slider-row">
+            <span>Plane Offset d: <strong id="val-d3">${state.d3.toFixed(1)}</strong></span>
+            <input type="range" min="-5" max="5" step="0.5" value="${state.d3}" oninput="state.d3=parseFloat(this.value); document.getElementById('val-d3').innerText=state.d3.toFixed(1); render();">
+        </div>`;
+    }
+    c.innerHTML = html;
+}
+
+function render() {
+    const w = canvas.parentElement.clientWidth || 500;
+    const h = 380;
+    canvas.width = w * (window.devicePixelRatio || 1);
+    canvas.height = h * (window.devicePixelRatio || 1);
+    ctx.scale(window.devicePixelRatio || 1, window.devicePixelRatio || 1);
+    ctx.clearRect(0, 0, w, h);
+
+    if (state.dim === '2d') render2D(w, h);
+    else render3D(w, h);
+
+    evaluateAxioms();
+}
+
+function render2D(w, h) {
+    const ox = w / 2;
+    const oy = h / 2;
+    const scale = 26;
+
+    // Grid
+    ctx.strokeStyle = '#F1F5F9';
+    ctx.lineWidth = 1;
+    for (let x = -10; x <= 10; x++) {
+        ctx.beginPath(); ctx.moveTo(ox + x * scale, 0); ctx.lineTo(ox + x * scale, h); ctx.stroke();
+    }
+    for (let y = -7; y <= 7; y++) {
+        ctx.beginPath(); ctx.moveTo(0, oy - y * scale); ctx.lineTo(w, oy - y * scale); ctx.stroke();
+    }
+
+    // Axes
+    ctx.strokeStyle = '#94A3B8';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(w, oy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ox, 0); ctx.lineTo(ox, h); ctx.stroke();
+
+    if (state.preset === 'quadrant1') {
+        // Shade 1st quadrant
+        ctx.fillStyle = 'rgba(59, 130, 246, 0.12)';
+        ctx.fillRect(ox, 0, w - ox, oy);
+
+        // Vector u and v
+        const u = [2, 1.5];
+        const v = [1, 2.5];
+        const sum = [u[0] + v[0], u[1] + v[1]];
+        const scaled = [state.scalar * u[0], state.scalar * u[1]];
+
+        drawArrow(ox, oy, ox + u[0]*scale, oy - u[1]*scale, '#2563EB', 'u [2, 1.5]');
+        drawArrow(ox, oy, ox + v[0]*scale, oy - v[1]*scale, '#059669', 'v [1, 2.5]');
+        drawArrow(ox, oy, ox + sum[0]*scale, oy - sum[1]*scale, '#D97706', 'u + v');
+        drawArrow(ox, oy, ox + scaled[0]*scale, oy - scaled[1]*scale, '#DC2626', `c · u (${state.scalar})`);
+
+    } else {
+        // Line y = mx + c
+        const m = state.m;
+        const c = state.c;
+
+        ctx.strokeStyle = (c === 0) ? '#059669' : '#DC2626';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        const xLeft = -10, yLeft = m * xLeft + c;
+        const xRight = 10, yRight = m * xRight + c;
+        ctx.moveTo(ox + xLeft * scale, oy - yLeft * scale);
+        ctx.lineTo(ox + xRight * scale, oy - yRight * scale);
+        ctx.stroke();
+
+        // Origin marker
+        const hasZero = Math.abs(c) < 1e-4;
+        ctx.fillStyle = hasZero ? '#15803D' : '#DC2626';
+        ctx.beginPath();
+        ctx.arc(ox, oy, 5, 0, 2 * Math.PI);
+        ctx.fill();
+
+        // Vectors on the line
+        const x1 = 1.5, y1 = m * x1 + c;
+        const x2 = -1.0, y2 = m * x2 + c;
+        const sum = [x1 + x2, y1 + y2];
+        const scaled = [state.scalar * x1, state.scalar * y1];
+
+        drawArrow(ox, oy, ox + x1 * scale, oy - y1 * scale, '#2563EB', 'u');
+        drawArrow(ox, oy, ox + x2 * scale, oy - y2 * scale, '#059669', 'v');
+        drawArrow(ox, oy, ox + sum[0] * scale, oy - sum[1] * scale, '#D97706', 'u + v');
+    }
+}
+
+function render3D(w, h) {
+    const ox = w / 2;
+    const oy = h / 2;
+    const scale = 30;
+
+    const radX = (state.rotX * Math.PI) / 180;
+    const radY = (state.rotY * Math.PI) / 180;
+
+    function project(x, y, z) {
+        // Rotate around Y
+        let x1 = x * Math.cos(radY) + z * Math.sin(radY);
+        let z1 = -x * Math.sin(radY) + z * Math.cos(radY);
+        // Rotate around X
+        let y2 = y * Math.cos(radX) - z1 * Math.sin(radX);
+        let z2 = y * Math.sin(radX) + z1 * Math.cos(radX);
+
+        return [ox + x1 * scale, oy - y2 * scale];
+    }
+
+    // 3D Axes
+    const o2d = project(0, 0, 0);
+    const x2d = project(5, 0, 0);
+    const y2d = project(0, 5, 0);
+    const z2d = project(0, 0, 5);
+
+    ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(o2d[0], o2d[1]); ctx.lineTo(x2d[0], x2d[1]); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(o2d[0], o2d[1]); ctx.lineTo(y2d[0], y2d[1]); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(o2d[0], o2d[1]); ctx.lineTo(z2d[0], z2d[1]); ctx.stroke();
+
+    ctx.fillStyle = '#64748B'; ctx.font = 'bold 11px monospace';
+    ctx.fillText('X', x2d[0] + 5, x2d[1]);
+    ctx.fillText('Y', y2d[0], y2d[1] - 5);
+    ctx.fillText('Z', z2d[0] - 10, z2d[1] + 10);
+
+    // Plane mesh ax + by + cz = d -> z = (d - ax - by)/c
+    const a = state.a3, b = state.b3, c = state.c3, d = state.d3;
+    const corners = [
+        [-3, -3], [3, -3], [3, 3], [-3, 3]
+    ].map(pt => {
+        const z = (d - a * pt[0] - b * pt[1]) / c;
+        return project(pt[0], pt[1], z);
+    });
+
+    const isThroughZero = Math.abs(d) < 1e-4;
+    ctx.fillStyle = isThroughZero ? 'rgba(16, 185, 129, 0.2)' : 'rgba(239, 68, 68, 0.2)';
+    ctx.strokeStyle = isThroughZero ? '#059669' : '#DC2626';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(corners[0][0], corners[0][1]);
+    for (let i = 1; i < 4; i++) ctx.lineTo(corners[i][0], corners[i][1]);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Origin
+    ctx.fillStyle = isThroughZero ? '#15803D' : '#DC2626';
+    ctx.beginPath(); ctx.arc(o2d[0], o2d[1], 5, 0, 2 * Math.PI); ctx.fill();
+}
+
+function drawArrow(x1, y1, x2, y2, color, label) {
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+
+    const angle = Math.atan2(y1 - y2, x2 - x1);
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - 8 * Math.cos(angle - Math.PI / 6), y2 + 8 * Math.sin(angle - Math.PI / 6));
+    ctx.lineTo(x2 - 8 * Math.cos(angle + Math.PI / 6), y2 + 8 * Math.sin(angle + Math.PI / 6));
+    ctx.fill();
+
+    ctx.font = 'bold 11px monospace';
+    ctx.fillText(label, x2 + 6, y2 - 4);
+}
+
+function evaluateAxioms() {
+    let pZero = false, pAdd = false, pScalar = false;
+    let dZero = '', dAdd = '', dScalar = '';
+    let isSub = false;
+
+    if (state.preset === 'line0') {
+        pZero = true; pAdd = true; pScalar = true;
+        dZero = `Passed: 0 = ${state.m.toFixed(1)}(0). Zero vector (0,0) lies on line.`;
+        dAdd = `Passed: (x₁+x₂, y₁+y₂) satisfies y = mx. Vectors remain on line.`;
+        dScalar = `Passed: (cx, cy) satisfies y = mx for all c ∈ ℝ. Closed under scaling.`;
+        isSub = true;
+    } else if (state.preset === 'affine') {
+        pZero = (Math.abs(state.c) < 1e-4);
+        pAdd = false; pScalar = false;
+        dZero = pZero ? 'Passed: c = 0.' : `Failed: (0,0) gives 0 ≠ ${state.c.toFixed(1)}. Line misses origin!`;
+        dAdd = `Failed: (y₁+y₂) = m(x₁+x₂) + 2c ≠ m(x₁+x₂) + c. Exits line.`;
+        dScalar = `Failed: c(y) = c(mx + d) ≠ m(cx) + d. Fails closure under scaling.`;
+        isSub = pZero;
+    } else if (state.preset === 'quadrant1') {
+        pZero = true; pAdd = true; pScalar = false;
+        dZero = `Passed: (0,0) satisfies x ≥ 0 and y ≥ 0.`;
+        dAdd = `Passed: Sum of two non-negative numbers remains non-negative.`;
+        dScalar = `Failed: Scaling by c = -1 flips vector into Quadrant 3 (negative).`;
+        isSub = false;
+    } else if (state.preset === 'plane3d') {
+        pZero = true; pAdd = true; pScalar = true;
+        dZero = `Passed: a(0) + b(0) + c(0) = 0. Contains origin (0,0,0).`;
+        dAdd = `Passed: Linearity ensures A(u+v) = Au + Av = 0 + 0 = 0.`;
+        dScalar = `Passed: A(c u) = c(Au) = c(0) = 0 for all c ∈ ℝ.`;
+        isSub = true;
+    } else if (state.preset === 'shiftedPlane3d') {
+        pZero = (Math.abs(state.d3) < 1e-4);
+        pAdd = false; pScalar = false;
+        dZero = pZero ? 'Passed: d = 0.' : `Failed: a(0) + b(0) + c(0) = 0 ≠ ${state.d3.toFixed(1)}. Misses (0,0,0)!`;
+        dAdd = `Failed: A(u+v) = Au + Av = d + d = 2d ≠ d.`;
+        dScalar = `Failed: A(c u) = c d ≠ d for c ≠ 1.`;
+        isSub = pZero;
+    }
+
+    const elZ = document.getElementById('test-zero');
+    const elA = document.getElementById('test-add');
+    const elS = document.getElementById('test-scalar');
+
+    elZ.className = `test-card ${pZero ? 'test-pass' : 'test-fail'}`;
+    elA.className = `test-card ${pAdd ? 'test-pass' : 'test-fail'}`;
+    elS.className = `test-card ${pScalar ? 'test-pass' : 'test-fail'}`;
+
+    document.getElementById('desc-zero').innerText = dZero;
+    document.getElementById('desc-add').innerText = dAdd;
+    document.getElementById('desc-scalar').innerText = dScalar;
+
+    const vBox = document.getElementById('verdict-box');
+    if (isSub) {
+        vBox.className = 'verdict-box verdict-subspace';
+        vBox.innerHTML = `✓ VALID SUBSPACE: All 3 closure criteria satisfied simultaneously. Closed under linear combinations!`;
+    } else {
+        vBox.className = 'verdict-box verdict-nonsubspace';
+        vBox.innerHTML = `✗ NOT A SUBSPACE: Fails one or more fundamental closure axioms. Cannot support linear algebraic operations!`;
+    }
+}
+
+window.addEventListener('load', () => {
+    updateControls();
+    render();
+});
+</script>
+
+<footer style="text-align:center; padding:24px 0 12px 0; font-size:0.85rem; color:#64748b; border-top:1px solid #e2e8f0; margin-top:32px;">
+    Dr. Rishikant Rajdeepak &bull; School of Computer Science Engineering &amp; Applications &bull; D Y Patil International University, Akurdi, Pune
+</footer>
+
+</body>
+</html>

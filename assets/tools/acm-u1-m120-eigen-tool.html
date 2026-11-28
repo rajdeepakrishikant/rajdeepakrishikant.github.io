@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eigenvalue &amp; Eigenspace Spectral Diagnostic Workbench | Dr. Rishikant Rajdeepak</title>
+    <!-- KaTeX -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+            onload="renderMathInElement(document.body);"></script>
+    <style>
+        :root {
+            --navy-deep: #0D233A;
+            --navy-light: #1E3A5F;
+            --gold-warm: #D97706;
+            --slate-bg: #F8FAFC;
+            --card-bg: #FFFFFF;
+            --border-color: #E2E8F0;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --green-accent: #0F5132;
+            --green-light: #DCFCE7;
+            --blue-accent: #2563EB;
+            --purple-accent: #7C3AED;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        body { background-color: var(--slate-bg); color: var(--text-main); line-height: 1.5; padding: 24px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .inst-title { font-size: 0.82rem; letter-spacing: 1.5px; text-transform: uppercase; color: #FBBF24; font-weight: 700; margin-bottom: 4px; }
+        .course-title { font-size: 1.65rem; font-weight: 800; margin-bottom: 4px; }
+        .module-subtitle { font-size: 1.1rem; color: #93C5FD; font-weight: 600; margin-bottom: 8px; }
+        .author-line { font-size: 0.9rem; color: #CBD5E1; line-height: 1.4; }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+        .card-title {
+            font-size: 1.15rem; font-weight: 700; color: var(--navy-deep);
+            margin-bottom: 14px; border-bottom: 2px solid var(--slate-bg);
+            padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .presets-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+        .btn {
+            background: var(--navy-deep); color: white; border: none; padding: 8px 16px;
+            border-radius: 6px; font-weight: 600; cursor: pointer; transition: all 0.15s ease; font-size: 0.88rem;
+        }
+        .btn:hover { background: var(--navy-light); }
+        .btn-outline { background: transparent; color: var(--navy-deep); border: 1px solid var(--border-color); }
+        .btn-outline:hover { background: var(--slate-bg); border-color: var(--navy-light); }
+
+        .eigen-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        @media(max-width: 900px) { .eigen-grid { grid-template-columns: 1fr; } }
+
+        canvas {
+            width: 100%; height: 380px; background: white; border: 1px solid var(--border-color);
+            border-radius: 8px; display: block;
+        }
+
+        .matrix-input {
+            width: 70px; height: 38px; text-align: center; font-family: monospace; font-size: 1rem;
+            font-weight: 600; border: 1.5px solid var(--border-color); border-radius: 6px; background: #FAFAFA;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="inst-title">D Y Patil International University, Akurdi, Pune</div>
+        <div class="course-title">Applied Computational Mathematics</div>
+        <div class="module-subtitle">Module M120: Eigenvalues &amp; Eigenvectors Spectral Diagnostic Workbench</div>
+        <div class="author-line">
+            <strong>Dr. Rishikant Rajdeepak</strong> &bull; School of Computer Science Engineering &amp; Applications
+        </div>
+        <a href="../../acm-linear-algebra.html#module-m120" style="display:inline-block; margin-top:10px; background:rgba(255,255,255,0.14); color:#ffffff; text-decoration:none; padding:6px 12px; border-radius:6px; font-size:0.82rem; font-weight:600; border:1px solid rgba(255,255,255,0.28);">&larr; Back to Unit 1</a>
+    </header>
+
+    <div class="card">
+        <div class="card-title">
+            <span>Matrix Configuration &amp; Spectral Presets</span>
+            <span style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">$A\mathbf{v} = \lambda\mathbf{v}$</span>
+        </div>
+
+        <div class="presets-bar">
+            <span style="font-size:0.85rem; font-weight:600; align-self:center; color:var(--text-muted);">Presets:</span>
+            <button class="btn btn-outline" onclick="loadMatrix(4, 2, 1, 3)">Distinct Real $\lambda=5, 2$</button>
+            <button class="btn btn-outline" onclick="loadMatrix(3, 1, 1, 3)">Symmetric (Orthogonal Eigenspaces)</button>
+            <button class="btn btn-outline" onclick="loadMatrix(2, 1, 0, 2)">Defective (Shear $\lambda=2, 2$)</button>
+            <button class="btn btn-outline" onclick="loadMatrix(0, -1, 1, 0)">Complex $\lambda=\pm i$ (Pure Rotation)</button>
+            <button class="btn btn-outline" onclick="loadMatrix(1, 2, 2, 4)">Singular Rank-1 ($\lambda=5, 0$)</button>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:20px; flex-wrap:wrap; margin-bottom:16px;">
+            <div style="border-left:2px solid var(--navy-deep); border-right:2px solid var(--navy-deep); padding:4px 10px; border-radius:4px; display:inline-block;">
+                <div style="display:flex; gap:8px; margin-bottom:6px;">
+                    <input type="number" step="any" class="matrix-input" id="m00" value="4" oninput="solveEigen()">
+                    <input type="number" step="any" class="matrix-input" id="m01" value="2" oninput="solveEigen()">
+                </div>
+                <div style="display:flex; gap:8px;">
+                    <input type="number" step="any" class="matrix-input" id="m10" value="1" oninput="solveEigen()">
+                    <input type="number" step="any" class="matrix-input" id="m11" value="3" oninput="solveEigen()">
+                </div>
+            </div>
+            <div>
+                <button class="btn" onclick="solveEigen()" style="background:#0F5132;">Recalculate Spectral Decomposition &rarr;</button>
+            </div>
+        </div>
+
+        <div class="eigen-grid">
+            <!-- Left: Geometric Eigenspace Visualizer -->
+            <div>
+                <div style="font-weight:700; color:var(--navy-deep); margin-bottom:8px;">Geometric Invariant Eigenspaces</div>
+                <canvas id="eigenCanvas"></canvas>
+                <div style="font-size:0.8rem; color:var(--text-muted); margin-top:6px; text-align:center;">
+                    Green line: Eigenspace $\mathbf{E}_{\lambda_1}$ &bull; Purple line: Eigenspace $\mathbf{E}_{\lambda_2}$ &bull; Vectors along lines only stretch, never rotate!
+                </div>
+            </div>
+
+            <!-- Right: Analytical Spectral Diagnostics -->
+            <div>
+                <div style="font-weight:700; color:var(--navy-deep); margin-bottom:8px;">Spectral Decomposition Diagnostics</div>
+                <div id="eigen-results" style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:16px; font-family:monospace; font-size:0.92rem; line-height:1.7;">
+                    <!-- Results populated dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const canvas = document.getElementById('eigenCanvas');
+const ctx = canvas.getContext('2d');
+let currentEigs = { l1: 5, l2: 2, v1: [2, 1], v2: [-1, 1], isReal: true };
+
+function loadMatrix(a, b, c, d) {
+    document.getElementById('m00').value = a;
+    document.getElementById('m01').value = b;
+    document.getElementById('m10').value = c;
+    document.getElementById('m11').value = d;
+    solveEigen();
+}
+
+function solveEigen() {
+    const a = parseFloat(document.getElementById('m00').value) || 0;
+    const b = parseFloat(document.getElementById('m01').value) || 0;
+    const c = parseFloat(document.getElementById('m10').value) || 0;
+    const d = parseFloat(document.getElementById('m11').value) || 0;
+
+    const tr = a + d;
+    const det = a * d - b * c;
+    const disc = tr * tr - 4 * det;
+
+    const out = document.getElementById('eigen-results');
+    let html = `<div><strong>Characteristic Equation:</strong> $\\lambda^2 - (${tr})\\lambda + (${det}) = 0$</div>`;
+    html += `<div><strong>Trace:</strong> $\\text{tr}(A) = ${tr.toFixed(3)}$ &bull; <strong>Determinant:</strong> $\\det(A) = ${det.toFixed(3)}$</div>`;
+    html += `<div style="margin:10px 0; border-top:1px solid #CBD5E1; padding-top:10px;">`;
+
+    if (disc >= 0) {
+        const l1 = (tr + Math.sqrt(disc)) / 2;
+        const l2 = (tr - Math.sqrt(disc)) / 2;
+
+        function findVec(lam) {
+            // (a - lam)*x + b*y = 0
+            if (Math.abs(b) > 1e-7) return [b, -(a - lam)];
+            if (Math.abs(c) > 1e-7) return [-(d - lam), c];
+            if (Math.abs(a - lam) > 1e-7) return [0, 1];
+            return [1, 0];
+        }
+
+        const v1 = findVec(l1);
+        const v2 = findVec(l2);
+        const norm1 = Math.sqrt(v1[0]*v1[0] + v1[1]*v1[1]) || 1;
+        const norm2 = Math.sqrt(v2[0]*v2[0] + v2[1]*v2[1]) || 1;
+
+        currentEigs = { l1: l1, l2: l2, v1: [v1[0]/norm1, v1[1]/norm1], v2: [v2[0]/norm2, v2[1]/norm2], isReal: true };
+
+        html += `<div style="color:var(--green-accent);"><strong>&lambda;<sub>1</sub> = ${l1.toFixed(3)}</strong> (Scale factor: ${l1.toFixed(3)}&times;)</div>`;
+        html += `<div>Eigenvector $\\mathbf{v}_1 \\approx [${(v1[0]/norm1).toFixed(3)}, ${(v1[1]/norm1).toFixed(3)}]^T$</div>`;
+        html += `<div style="color:var(--purple-accent); margin-top:8px;"><strong>&lambda;<sub>2</sub> = ${l2.toFixed(3)}</strong> (Scale factor: ${l2.toFixed(3)}&times;)</div>`;
+        html += `<div>Eigenvector $\\mathbf{v}_2 \\approx [${(v2[0]/norm2).toFixed(3)}, ${(v2[1]/norm2).toFixed(3)}]^T$</div>`;
+
+        const isDiag = Math.abs(l1 - l2) > 1e-5 || (Math.abs(b) < 1e-5 && Math.abs(c) < 1e-5);
+        html += `<div style="margin-top:10px; font-weight:700; color:${isDiag ? 'var(--green-accent)' : 'var(--gold-warm)'};">`;
+        html += isDiag ? '● Diagonalizable: Distinct eigenspaces form basis for &reals;<sup>2</sup>' : '▲ Defective: Geometric multiplicity < Algebraic multiplicity (Jordan form needed)';
+        html += `</div>`;
+    } else {
+        const re = (tr / 2).toFixed(3);
+        const im = (Math.sqrt(-disc) / 2).toFixed(3);
+        currentEigs = { isReal: false };
+        html += `<div style="color:var(--blue-accent);"><strong>Complex Conjugate Eigenvalues:</strong> &lambda; = ${re} &plusmn; ${im}i</div>`;
+        html += `<div style="margin-top:8px;">No real 1D invariant direction lines exist in &reals;<sup>2</sup>. The operator executes spiraling rotation and area scaling $|\det(A)|^{1/2}$.</div>`;
+    }
+
+    html += `</div>`;
+    out.innerHTML = html;
+    if (window.renderMathInElement) renderMathInElement(out);
+
+    draw();
+}
+
+function draw() {
+    canvas.width = canvas.parentElement.clientWidth * (window.devicePixelRatio || 1);
+    canvas.height = 380 * (window.devicePixelRatio || 1);
+    ctx.scale(window.devicePixelRatio || 1, window.devicePixelRatio || 1);
+
+    const width = canvas.parentElement.clientWidth;
+    const height = 380;
+    const originX = width / 2;
+    const originY = height / 2;
+    const scale = 50;
+
+    ctx.clearRect(0, 0, width, height);
+
+    // Axes
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = '#CBD5E1';
+    ctx.beginPath(); ctx.moveTo(0, originY); ctx.lineTo(width, originY); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(originX, 0); ctx.lineTo(originX, height); ctx.stroke();
+
+    if (currentEigs.isReal) {
+        // Line 1
+        const v1 = currentEigs.v1;
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#10B981';
+        ctx.beginPath();
+        ctx.moveTo(originX - v1[0] * 300, originY + v1[1] * 300);
+        ctx.lineTo(originX + v1[0] * 300, originY - v1[1] * 300);
+        ctx.stroke();
+
+        // Line 2
+        const v2 = currentEigs.v2;
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#8B5CF6';
+        ctx.beginPath();
+        ctx.moveTo(originX - v2[0] * 300, originY + v2[1] * 300);
+        ctx.lineTo(originX + v2[0] * 300, originY - v2[1] * 300);
+        ctx.stroke();
+
+        // Vector arrows
+        drawVec(originX, originY, originX + v1[0] * scale * 1.5, originY - v1[1] * scale * 1.5, '#059669', 'v₁');
+        drawVec(originX, originY, originX + v2[0] * scale * 1.5, originY - v2[1] * scale * 1.5, '#7C3AED', 'v₂');
+    } else {
+        // Ellipse
+        ctx.strokeStyle = '#0284C7';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(originX, originY, 80, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = '#64748B';
+        ctx.font = '12px monospace';
+        ctx.fillText('Rotational Vector Dynamics (No Real Invariant Lines)', originX - 160, originY - 100);
+    }
+}
+
+function drawVec(fromX, fromY, toX, toY, color, label) {
+    ctx.lineWidth = 3; ctx.strokeStyle = color; ctx.fillStyle = color;
+    ctx.beginPath(); ctx.moveTo(fromX, fromY); ctx.lineTo(toX, toY); ctx.stroke();
+    const angle = Math.atan2(toY - fromY, toX - fromX);
+    const headlen = 8;
+    ctx.beginPath();
+    ctx.moveTo(toX, toY);
+    ctx.lineTo(toX - headlen * Math.cos(angle - Math.PI / 6), toY - headlen * Math.sin(angle - Math.PI / 6));
+    ctx.lineTo(toX - headlen * Math.cos(angle + Math.PI / 6), toY - headlen * Math.sin(angle + Math.PI / 6));
+    ctx.fill();
+    ctx.font = 'bold 12px monospace';
+    ctx.fillText(label, toX + 6, toY - 6);
+}
+
+window.addEventListener('resize', draw);
+window.addEventListener('DOMContentLoaded', solveEigen);
+</script>
+
+</body>
+</html>

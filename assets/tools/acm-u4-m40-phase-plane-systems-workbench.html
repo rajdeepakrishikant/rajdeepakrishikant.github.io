@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U4 M40: Systems of ODEs &amp; Phase Plane Stability Workbench | Dr. Rishikant Rajdeepak</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+    <style>
+        :root { --navy:#0D233A; --navy2:#1E3A5F; --bg:#F8FAFC; --card:#FFF; --bd:#E2E8F0; --txt:#1E293B; --acc:#0284C7; }
+        * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+        body { background:var(--bg); color:var(--txt); padding:20px; line-height:1.5; }
+        .container { max-width:1240px; margin:0 auto; }
+        header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .inst { font-size:0.76rem; letter-spacing:1.2px; text-transform:uppercase; color:#B45309; font-weight:700; }
+        .ct { font-size:1.4rem; font-weight:800; }
+        .sub { font-size:0.98rem; color:#B45309; font-weight:700; }
+        .auth { font-size:0.84rem; color:#475569; margin-top:3px; }
+        .back { background:#FFFFFF; color:#0F172A; text-decoration:none; padding:7px 13px; border-radius:6px; font-size:0.83rem; font-weight:700; border:1px solid #CBD5E1; }
+        .card { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:18px; margin-bottom:18px; }
+        .ctitle { font-size:1.05rem; font-weight:700; color:var(--navy); border-bottom:2px solid var(--bg); padding-bottom:8px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+        .grid2 { display:grid; grid-template-columns:1.15fr 0.85fr; gap:20px; }
+        @media(max-width:900px){ .grid2 { grid-template-columns:1fr; } }
+        canvas { width:100%; height:380px; background:#fff; border:1px solid var(--bd); border-radius:8px; display:block; cursor:crosshair; }
+        .panel { background:#F8FAFC; border:1px solid var(--bd); border-radius:8px; padding:14px; font-family:monospace; font-size:0.84rem; }
+        .mat { display:inline-grid; grid-template-columns:60px 60px; gap:6px; margin:6px 0 10px 0; }
+        .mat input { width:60px; padding:5px; border:1px solid #cbd5e1; border-radius:4px; text-align:center; font-weight:700; }
+        .btn { background:var(--navy); color:#fff; border:none; padding:6px 11px; border-radius:6px; font-weight:600; cursor:pointer; font-size:0.82rem; }
+        .btn-out { background:#fff; color:var(--navy); border:1px solid var(--bd); }
+        .btn.active { background:var(--acc); color:#fff; border-color:var(--acc); }
+        .step { background:#fff; border:1px solid var(--bd); border-left:3px solid var(--acc); padding:10px 12px; border-radius:6px; margin-top:10px; line-height:1.6; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div>
+            <div class="inst">D Y Patil International University, Akurdi, Pune</div>
+            <div class="ct">Applied Computational Mathematics &bull; Unit 4: Ordinary Differential Equations</div>
+            <div class="sub">M40: Linear Systems \(\dot{\mathbf{x}} = A\mathbf{x}\) &amp; Phase Plane Stability Workbench</div>
+            <div class="auth">Dr. Rishikant Rajdeepak &bull; School of Computer Science Engineering &amp; Applications</div>
+        </div>
+        <a href="../../acm-ordinary-differential-equations.html#module-u4m40" class="back">&larr; Back to Unit 4</a>
+    </header>
+    <div class="card">
+        <div class="ctitle">
+            <span>Phase Portrait — Click Anywhere on Plane to Launch Trajectory</span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn btn-out active" onclick="preset(-0.3,1,-1,-0.3,this)">Stable Spiral</button>
+                <button class="btn btn-out" onclick="preset(1,0,0,-2,this)">Saddle Point</button>
+                <button class="btn btn-out" onclick="preset(-2,1,0,-1,this)">Stable Node</button>
+                <button class="btn btn-out" onclick="preset(0,1,-1,0,this)">Center Orbit</button>
+            </div>
+        </div>
+        <div class="grid2">
+            <canvas id="ppCanvas" onclick="addOrbit(event)"></canvas>
+            <div class="panel">
+                <div><strong>System Matrix \(A\):</strong></div>
+                <div class="mat">
+                    <input type="number" id="a" value="-0.3" step="0.2" oninput="solve()">
+                    <input type="number" id="b" value="1" step="0.2" oninput="solve()">
+                    <input type="number" id="c" value="-1" step="0.2" oninput="solve()">
+                    <input type="number" id="d" value="-0.3" step="0.2" oninput="solve()">
+                </div>
+                <div id="out" class="step"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+let seeds = [[-2.5, 2], [2.5, -2], [-2, -2.5], [2, 2.5]];
+function preset(a,b,c,d,btn){
+    document.querySelectorAll('.ctitle .btn').forEach(x=>x.classList.remove('active'));
+    if(btn) btn.classList.add('active');
+    document.getElementById('a').value=a; document.getElementById('b').value=b;
+    document.getElementById('c').value=c; document.getElementById('d').value=d;
+    solve();
+}
+function addOrbit(e){
+    const cv=document.getElementById('ppCanvas'), r=cv.getBoundingClientRect();
+    seeds.push([((e.clientX-r.left)-r.width/2)/45, -((e.clientY-r.top)-r.height/2)/45]);
+    solve();
+}
+function solve() {
+    const a=+document.getElementById('a').value, b=+document.getElementById('b').value;
+    const c=+document.getElementById('c').value, d=+document.getElementById('d').value;
+    const tr=a+d, det=a*d-b*c, disc=tr*tr-4*det;
+    const eig = disc>=0 ? `λ₁=${((tr+Math.sqrt(disc))/2).toFixed(2)}, λ₂=${((tr-Math.sqrt(disc))/2).toFixed(2)}`
+                        : `${(tr/2).toFixed(2)} ± ${(Math.sqrt(-disc)/2).toFixed(2)}i`;
+    const cls = det<0 ? 'Saddle (Unstable)' : (disc<0 ? (tr<0?'Stable Spiral':(tr>0?'Unstable Spiral':'Center')) : (tr<0?'Stable Node':'Unstable Node'));
+    document.getElementById('out').innerHTML = `
+        <div><strong>Trace tr(A):</strong> ${tr.toFixed(2)} &bull; <strong>det(A):</strong> ${det.toFixed(2)}</div>
+        <div><strong>Δ = tr² - 4·det:</strong> ${disc.toFixed(2)}</div>
+        <div><strong>Eigenvalues:</strong> ${eig}</div>
+        <div style="margin-top:6px; color:#064E3B; font-weight:700;">Classification: ${cls}</div>
+    `;
+
+    const cv=document.getElementById('ppCanvas'), ctx=cv.getContext('2d'), w=cv.parentElement.clientWidth, h=380, dpr=window.devicePixelRatio||1;
+    cv.width=w*dpr; cv.height=h*dpr; ctx.scale(dpr,dpr); ctx.clearRect(0,0,w,h);
+    const ox=w/2, oy=h/2, sc=45;
+    ctx.strokeStyle='#cbd5e1'; ctx.beginPath(); ctx.moveTo(0,oy); ctx.lineTo(w,oy); ctx.moveTo(ox,0); ctx.lineTo(ox,h); ctx.stroke();
+    seeds.forEach(([x0,y0]) => {
+        let x=x0, y=y0; ctx.strokeStyle='#0284C7'; ctx.lineWidth=1.8; ctx.beginPath();
+        for(let i=0;i<150;i++){
+            const px=ox+x*sc, py=oy-y*sc;
+            i===0?ctx.moveTo(px,py):ctx.lineTo(px,py);
+            x += (a*x+b*y)*0.04; y += (c*x+d*y)*0.04;
+            if(Math.hypot(x,y)>8) break;
+        }
+        ctx.stroke();
+        ctx.fillStyle='#C2410C'; ctx.beginPath(); ctx.arc(ox+x0*sc, oy-y0*sc, 3.5, 0, Math.PI*2); ctx.fill();
+    });
+}
+solve();
+</script>
+</body>
+</html>

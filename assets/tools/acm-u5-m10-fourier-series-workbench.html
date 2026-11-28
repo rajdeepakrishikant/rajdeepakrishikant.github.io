@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U5 M10: Fourier Series &amp; Harmonic Spectrum Workbench | Dr. Rishikant Rajdeepak</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+    <script src="../js/math-eval.js"></script>
+    <style>
+        :root { --navy:#0D233A; --navy2:#1E3A5F; --bg:#F8FAFC; --card:#FFF; --bd:#E2E8F0; --txt:#1E293B; --acc:#4F46E5; }
+        * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+        body { background:var(--bg); color:var(--txt); padding:20px; line-height:1.5; }
+        .container { max-width:1240px; margin:0 auto; }
+        header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .inst { font-size:0.76rem; letter-spacing:1.2px; text-transform:uppercase; color:#B45309; font-weight:700; }
+        .ct { font-size:1.4rem; font-weight:800; }
+        .sub { font-size:0.98rem; color:#B45309; font-weight:700; }
+        .auth { font-size:0.84rem; color:#475569; margin-top:3px; }
+        .back { background:#FFFFFF; color:#0F172A; text-decoration:none; padding:7px 13px; border-radius:6px; font-size:0.83rem; font-weight:700; border:1px solid #CBD5E1; }
+        .card { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:18px; margin-bottom:18px; }
+        .ctitle { font-size:1.05rem; font-weight:700; color:var(--navy); border-bottom:2px solid var(--bg); padding-bottom:8px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+        .grid2 { display:grid; grid-template-columns:1.3fr 0.7fr; gap:18px; }
+        @media(max-width:900px){ .grid2 { grid-template-columns:1fr; } }
+        canvas { width:100%; height:350px; background:#fff; border:1px solid var(--bd); border-radius:8px; display:block; }
+        .ctrl { display:flex; flex-wrap:wrap; gap:12px; align-items:center; background:#F8FAFC; padding:10px 14px; border-radius:8px; border:1px solid var(--bd); margin-bottom:12px; font-family:monospace; font-size:0.84rem; }
+        .expr-in { flex:1; min-width:200px; padding:6px 10px; border:1.5px solid #94a3b8; border-radius:6px; font-family:monospace; font-size:0.9rem; font-weight:700; }
+        .btn { background:var(--navy); color:#fff; border:none; padding:6px 11px; border-radius:6px; font-weight:600; cursor:pointer; font-size:0.82rem; }
+        .btn-out { background:#fff; color:var(--navy); border:1px solid var(--bd); }
+        .btn.active { background:var(--acc); color:#fff; border-color:var(--acc); }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div>
+            <div class="inst">D Y Patil International University, Akurdi, Pune</div>
+            <div class="ct">Applied Computational Mathematics &bull; Unit 5: Fourier Analysis &amp; Transforms</div>
+            <div class="sub">M10: Custom Periodic Function \(f(x)\) Fourier Series Synthesizer</div>
+            <div class="auth">Dr. Rishikant Rajdeepak &bull; School of Computer Science Engineering &amp; Applications</div>
+        </div>
+        <a href="../../acm-fourier-transforms.html#module-u5m10" class="back">&larr; Back to Unit 5</a>
+    </header>
+    <div class="card">
+        <div class="ctitle">
+            <span>Fourier Partial Sum \(S_N(x)\) for Any \(f(x)\) on \([-\pi, \pi]\)</span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn btn-out active" onclick="setF('x >= 0 ? 1 : -1',this)">Square</button>
+                <button class="btn btn-out" onclick="setF('x/pi',this)">Sawtooth</button>
+                <button class="btn btn-out" onclick="setF('abs(sin(x))',this)">Full-Wave Rectifier</button>
+                <button class="btn btn-out" onclick="setF('0.2*x^2 - 0.5',this)">Parabola</button>
+            </div>
+        </div>
+        <div class="ctrl">
+            <span><strong>f(x) =</strong></span>
+            <input type="text" id="expr" class="expr-in" value="x >= 0 ? 1 : -1" oninput="solve()">
+            <span>Harmonics N: <strong id="nv">7</strong> <input type="range" id="N" min="1" max="30" step="1" value="7" style="width:150px;" oninput="solve()"></span>
+        </div>
+        <div class="grid2">
+            <div><div style="font-size:0.82rem; font-weight:700; margin-bottom:4px;">Target \(f(x)\) (dashed) vs. Fourier Sum \(S_N(x)\)</div><canvas id="wCanvas"></canvas></div>
+            <div><div style="font-size:0.82rem; font-weight:700; margin-bottom:4px;">Harmonic Spectrum \(\sqrt{a_n^2 + b_n^2}\)</div><canvas id="sCanvas"></canvas></div>
+        </div>
+    </div>
+</div>
+<script>
+function setF(e, btn) {
+    document.querySelectorAll('.ctitle .btn').forEach(x=>x.classList.remove('active'));
+    if(btn) btn.classList.add('active');
+    document.getElementById('expr').value = e;
+    solve();
+}
+function solve() {
+    const fn = MathEval.compile(document.getElementById('expr').value, ['x']);
+    const N = +document.getElementById('N').value;
+    document.getElementById('nv').textContent = N;
+    if(!fn) return;
+
+    const a0 = (1/Math.PI)*MathEval.simpson1D(fn, -Math.PI, Math.PI, 80);
+    let an=[], bn=[];
+    for(let n=1; n<=N; n++) {
+        an.push((1/Math.PI)*MathEval.simpson1D(x => fn(x)*Math.cos(n*x), -Math.PI, Math.PI, 80));
+        bn.push((1/Math.PI)*MathEval.simpson1D(x => fn(x)*Math.sin(n*x), -Math.PI, Math.PI, 80));
+    }
+
+    const wc=document.getElementById('wCanvas'), wctx=wc.getContext('2d'), w=wc.parentElement.clientWidth, h=350, dpr=window.devicePixelRatio||1;
+    wc.width=w*dpr; wc.height=h*dpr; wctx.scale(dpr,dpr); wctx.clearRect(0,0,w,h);
+    wctx.strokeStyle='#cbd5e1'; wctx.beginPath(); wctx.moveTo(0,h/2); wctx.lineTo(w,h/2); wctx.stroke();
+
+    wctx.strokeStyle='rgba(148,163,184,0.6)'; wctx.setLineDash([4,4]); wctx.beginPath();
+    for(let px=0; px<=w; px+=2) {
+        const x = (px/w)*Math.PI*2 - Math.PI, py = h/2 - fn(x)*95;
+        px===0?wctx.moveTo(px,py):wctx.lineTo(px,py);
+    } wctx.stroke(); wctx.setLineDash([]);
+
+    wctx.strokeStyle='#4F46E5'; wctx.lineWidth=2.3; wctx.beginPath();
+    for(let px=0; px<=w; px+=2) {
+        const x = (px/w)*Math.PI*2 - Math.PI;
+        let s = a0/2;
+        for(let n=1; n<=N; n++) s += an[n-1]*Math.cos(n*x) + bn[n-1]*Math.sin(n*x);
+        const py = h/2 - s*95;
+        px===0?wctx.moveTo(px,py):wctx.lineTo(px,py);
+    } wctx.stroke();
+
+    const sc=document.getElementById('sCanvas'), sctx=sc.getContext('2d'), ws=sc.parentElement.clientWidth;
+    sc.width=ws*dpr; sc.height=h*dpr; sctx.scale(dpr,dpr); sctx.clearRect(0,0,ws,h);
+    const maxShow = Math.min(20, N), bw = (ws-30)/maxShow;
+    sctx.strokeStyle='#94a3b8'; sctx.beginPath(); sctx.moveTo(15,h-25); sctx.lineTo(ws-15,h-25); sctx.stroke();
+    for(let n=1; n<=maxShow; n++) {
+        const mag = Math.hypot(an[n-1], bn[n-1]);
+        const bh = Math.min(h-50, mag * 180);
+        sctx.fillStyle='#4F46E5'; sctx.fillRect(18+(n-1)*bw, h-25-bh, Math.max(4, bw*0.65), bh);
+    }
+}
+solve();
+</script>
+</body>
+</html>

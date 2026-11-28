@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U2 M60: Lagrange Multipliers Workbench | Dr. Rishikant Rajdeepak</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+    <script src="../js/math-eval.js"></script>
+    <style>
+        :root { --navy:#0D233A; --navy2:#1E3A5F; --bg:#F8FAFC; --card:#FFF; --bd:#E2E8F0; --txt:#1E293B; --acc:#C2410C; }
+        * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+        body { background:var(--bg); color:var(--txt); padding:20px; line-height:1.5; }
+        .container { max-width:1240px; margin:0 auto; }
+        header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .inst { font-size:0.76rem; letter-spacing:1.2px; text-transform:uppercase; color:#B45309; font-weight:700; }
+        .ct { font-size:1.4rem; font-weight:800; }
+        .sub { font-size:0.98rem; color:#B45309; font-weight:700; }
+        .auth { font-size:0.84rem; color:#475569; margin-top:3px; }
+        .back { background:#FFFFFF; color:#0F172A; text-decoration:none; padding:7px 13px; border-radius:6px; font-size:0.83rem; font-weight:700; border:1px solid #CBD5E1; }
+        .card { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:18px; margin-bottom:18px; }
+        .ctitle { font-size:1.05rem; font-weight:700; color:var(--navy); border-bottom:2px solid var(--bg); padding-bottom:8px; margin-bottom:12px; }
+        .grid2 { display:grid; grid-template-columns:1.1fr 0.9fr; gap:20px; }
+        @media(max-width:900px){ .grid2 { grid-template-columns:1fr; } }
+        canvas { width:100%; height:370px; background:#fff; border:1px solid var(--bd); border-radius:8px; display:block; }
+        .panel { background:#F8FAFC; border:1px solid var(--bd); border-radius:8px; padding:14px; font-family:monospace; font-size:0.84rem; }
+        .panel input[type="number"] { width:52px; padding:4px; border:1px solid #cbd5e1; border-radius:4px; text-align:center; font-weight:700; }
+        .step { background:#fff; border:1px solid var(--bd); border-left:3px solid var(--acc); padding:10px 12px; border-radius:6px; margin-top:10px; line-height:1.6; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div>
+            <div class="inst">D Y Patil International University, Akurdi, Pune</div>
+            <div class="ct">Applied Computational Mathematics &bull; Unit 2: Differential Calculus</div>
+            <div class="sub">M60: Constrained Optimization &amp; Lagrange Multipliers (\(\nabla f = \lambda \nabla g\))</div>
+            <div class="auth">Dr. Rishikant Rajdeepak &bull; School of Computer Science Engineering &amp; Applications</div>
+        </div>
+        <a href="../../acm-differential-calculus.html#module-u2m60" class="back">&larr; Back to Unit 2</a>
+    </header>
+    <div class="card">
+        <div class="ctitle"><span>Maximize / Minimize Any \(f(x,y)\) subject to \(x^2 + y^2 = R^2\)</span></div>
+        <div class="grid2">
+            <canvas id="lCanvas"></canvas>
+            <div class="panel">
+                <div style="margin-bottom:8px;"><strong>Objective f(x, y) =</strong></div>
+                <input type="text" id="expr" value="3*x + 4*y" oninput="solve()" style="width:100%; padding:6px 8px; border:1.5px solid #94a3b8; border-radius:6px; font-family:monospace; font-weight:700; margin-bottom:10px;">
+                <div style="margin-bottom:8px;">Constraint Circle Radius \(R\): <strong id="rv">2.00</strong> <input type="range" id="R" min="0.5" max="3" step="0.25" value="2" oninput="solve()"></div>
+                <div id="out" class="step"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+function solve() {
+    const fn = MathEval.compile(document.getElementById('expr').value, ['x','y']);
+    const out = document.getElementById('out');
+    if(!fn) { out.innerHTML = `<span style="color:#B91C1C;font-weight:700;">Syntax error in f(x,y).</span>`; return; }
+    const R=+document.getElementById('R').value;
+    document.getElementById('rv').textContent = R.toFixed(2);
+    let bestMax = -Infinity, bestMin = Infinity, pMax=[R,0], pMin=[-R,0];
+    for(let i=0; i<720; i++) {
+        const th = (2*Math.PI*i)/720, x = R*Math.cos(th), y = R*Math.sin(th), v = fn(x,y);
+        if(v > bestMax) { bestMax = v; pMax = [x,y]; }
+        if(v < bestMin) { bestMin = v; pMin = [x,y]; }
+    }
+    const fx = MathEval.partialX(fn, pMax[0], pMax[1]), fy = MathEval.partialY(fn, pMax[0], pMax[1]);
+    const lam = (fx*pMax[0] + fy*pMax[1]) / (2*R*R || 1);
+    out.innerHTML = `
+        <div><strong>Constraint:</strong> g(x,y) = x² + y² = ${(R*R).toFixed(2)}</div>
+        <div><strong>∇f at max:</strong> (${fx.toFixed(2)}, ${fy.toFixed(2)}) &approx; λ(2x, 2y)</div>
+        <div style="margin-top:6px; color:#064E3B; font-weight:700;">
+            Max at (${pMax[0].toFixed(3)}, ${pMax[1].toFixed(3)}) &rarr; f_max = ${bestMax.toFixed(3)} (λ &approx; ${lam.toFixed(3)})<br>
+            Min at (${pMin[0].toFixed(3)}, ${pMin[1].toFixed(3)}) &rarr; f_min = ${bestMin.toFixed(3)}
+        </div>
+    `;
+    const c = document.getElementById('lCanvas'), ctx = c.getContext('2d');
+    const w = c.parentElement.clientWidth, h = 370, dpr = window.devicePixelRatio||1;
+    c.width=w*dpr; c.height=h*dpr; ctx.scale(dpr,dpr); ctx.clearRect(0,0,w,h);
+    const ox=w/2, oy=h/2, sc=46;
+    const step = 4;
+    for(let px=0; px<w; px+=step) {
+        for(let py=0; py<h; py+=step) {
+            const x=(px-ox)/sc, y=-(py-oy)/sc, v=fn(x,y);
+            if(Math.abs(v - bestMax) < 0.22 || Math.abs(v - bestMin) < 0.22) ctx.fillStyle='rgba(194,65,12,0.35)';
+            else { const n = Math.max(0, Math.min(1, (v - bestMin)/(bestMax - bestMin || 1))); ctx.fillStyle=`rgb(${Math.round(240-70*n)},${Math.round(248-55*n)},255)`; }
+            ctx.fillRect(px, py, step, step);
+        }
+    }
+    ctx.strokeStyle='#94a3b8'; ctx.beginPath(); ctx.moveTo(0,oy); ctx.lineTo(w,oy); ctx.moveTo(ox,0); ctx.lineTo(ox,h); ctx.stroke();
+    ctx.strokeStyle='#2563EB'; ctx.lineWidth=2.5;
+    ctx.beginPath(); ctx.arc(ox, oy, R*sc, 0, Math.PI*2); ctx.stroke();
+    ctx.fillStyle='#064E3B'; ctx.beginPath(); ctx.arc(ox+pMax[0]*sc, oy-pMax[1]*sc, 6, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle='#B91C1C'; ctx.beginPath(); ctx.arc(ox+pMin[0]*sc, oy-pMin[1]*sc, 6, 0, Math.PI*2); ctx.fill();
+}
+solve();
+</script>
+</body>
+</html>

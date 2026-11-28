@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M130: Diagonalization &amp; Spectral Theorem Workbench | Dr. Rishikant Rajdeepak</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+            onload="renderMathInElement(document.body);"></script>
+    <style>
+        :root {
+            --navy-deep: #0D233A; --navy-light: #1E3A5F; --slate-bg: #F8FAFC;
+            --card-bg: #FFFFFF; --border-color: #E2E8F0; --text-main: #1E293B;
+            --green-accent: #064E3B; --red-accent: #B91C1C;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background: var(--slate-bg); color: var(--text-main); line-height: 1.5; padding: 20px; }
+        .container { max-width: 1220px; margin: 0 auto; }
+        header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .inst-title { font-size: 0.78rem; letter-spacing: 1.4px; text-transform: uppercase; color: #FBBF24; font-weight: 700; margin-bottom: 3px; }
+        .course-title { font-size: 1.45rem; font-weight: 800; }
+        .module-subtitle { font-size: 1rem; color: #93C5FD; font-weight: 600; margin-bottom: 4px; }
+        .author-line { font-size: 0.86rem; color: #CBD5E1; }
+        .back-link { background: rgba(255,255,255,0.12); color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; border: 1px solid rgba(255,255,255,0.25); }
+        .card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 18px; margin-bottom: 20px; }
+        .card-title { font-size: 1.08rem; font-weight: 700; color: var(--navy-deep); margin-bottom: 12px; border-bottom: 2px solid var(--slate-bg); padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+        .presets-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+        .btn { background: var(--navy-deep); color: white; border: none; padding: 6px 11px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.82rem; }
+        .btn-outline { background: transparent; color: var(--navy-deep); border: 1px solid var(--border-color); }
+        .btn.active { background: var(--green-accent); color: white; border-color: var(--green-accent); }
+        .workbench-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 20px; }
+        @media (max-width: 920px) { .workbench-grid { grid-template-columns: 1fr; } }
+        canvas { width: 100%; height: 370px; background: #fff; border: 1px solid var(--border-color); border-radius: 8px; display: block; }
+        .mat-grid { display: inline-grid; grid-template-columns: repeat(2, 60px); gap: 6px; background: #F8FAFC; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); margin-bottom: 12px; }
+        .mat-grid input { width: 60px; padding: 5px; text-align: center; font-family: monospace; font-weight: 700; border: 1px solid #cbd5e1; border-radius: 4px; }
+        .step-box { background: #fff; border: 1px solid var(--border-color); border-radius: 6px; padding: 12px; font-family: monospace; font-size: 0.82rem; overflow-x: auto; margin-top: 8px; }
+        .badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 0.78rem; font-weight: 700; font-family: monospace; }
+        .badge-ok { background: #DCFCE7; color: #064E3B; border: 1px solid #86EFAC; }
+        .badge-no { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div>
+            <div class="inst-title">D Y Patil International University, Akurdi, Pune</div>
+            <div class="course-title">Applied Computational Mathematics &bull; Unit 1: Linear Algebra</div>
+            <div class="module-subtitle">M130: Diagonalization, Spectral Theorem &amp; Matrix Powers Workbench (Sim + Tool)</div>
+            <div class="author-line">Dr. Rishikant Rajdeepak &bull; School of Computer Science Engineering &amp; Applications</div>
+        </div>
+        <a href="../../acm-linear-algebra.html#module-m130" class="back-link">&larr; Back to Unit 1</a>
+    </header>
+
+    <div class="card">
+        <div class="card-title">
+            <span>Eigenbasis Decoupling \(A = P D P^{-1}\) &amp; Spectral Theorem \(A = Q \Lambda Q^T\)</span>
+        </div>
+
+        <div class="presets-bar">
+            <button class="btn btn-outline active" onclick="loadPreset('sym', this)">Symmetric Spectral (\(A=A^T\))</button>
+            <button class="btn btn-outline" onclick="loadPreset('diag', this)">General Diagonalizable</button>
+            <button class="btn btn-outline" onclick="loadPreset('markov', this)">Markov Transition Matrix</button>
+            <button class="btn btn-outline" onclick="loadPreset('defective', this)">Defective Shear (Non-Diagonalizable)</button>
+        </div>
+
+        <div class="workbench-grid">
+            <canvas id="diagCanvas"></canvas>
+            <div>
+                <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap; margin-bottom:10px;">
+                    <div>
+                        <div style="font-size:0.8rem; font-weight:700; margin-bottom:4px;">Matrix \(A\):</div>
+                        <div class="mat-grid">
+                            <input type="number" id="a11" value="2" step="0.5" oninput="solveAll()">
+                            <input type="number" id="a12" value="1" step="0.5" oninput="solveAll()">
+                            <input type="number" id="a21" value="1" step="0.5" oninput="solveAll()">
+                            <input type="number" id="a22" value="2" step="0.5" oninput="solveAll()">
+                        </div>
+                    </div>
+                    <div style="flex:1; min-width:180px;">
+                        <label style="font-family:monospace; font-size:0.85rem; font-weight:700; display:block; margin-bottom:6px;">
+                            Matrix Power \(k = \) <span id="kVal">3</span>
+                        </label>
+                        <input type="range" id="kSlider" min="1" max="10" step="1" value="3" style="width:100%;" oninput="document.getElementById('kVal').textContent=this.value; solveAll()">
+                    </div>
+                </div>
+                <div id="diagStatus"></div>
+                <div id="diagFactor" class="step-box"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title"><span>Fast Matrix Power \(A^k = P D^k P^{-1}\) Calculation</span></div>
+        <div id="powerBox" class="step-box"></div>
+    </div>
+</div>
+
+<script>
+function loadPreset(name, btn) {
+    document.querySelectorAll('.presets-bar .btn').forEach(b=>b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    const set = (a,b,c,d) => {
+        document.getElementById('a11').value=a; document.getElementById('a12').value=b;
+        document.getElementById('a21').value=c; document.getElementById('a22').value=d;
+    };
+    if (name==='sym') set(2, 1, 1, 2);
+    else if (name==='diag') set(3, 1, 0, 2);
+    else if (name==='markov') set(0.8, 0.3, 0.2, 0.7);
+    else set(2, 1, 0, 2);
+    solveAll();
+}
+
+function mul2(A, B) {
+    return [
+        [A[0][0]*B[0][0]+A[0][1]*B[1][0], A[0][0]*B[0][1]+A[0][1]*B[1][1]],
+        [A[1][0]*B[0][0]+A[1][1]*B[1][0], A[1][0]*B[0][1]+A[1][1]*B[1][1]]
+    ];
+}
+const fmt2 = M => `[ ${M[0][0].toFixed(3).padStart(7)}  ${M[0][1].toFixed(3).padStart(7)} ]\n[ ${M[1][0].toFixed(3).padStart(7)}  ${M[1][1].toFixed(3).padStart(7)} ]`;
+
+function getEigVec(a,b,c,d, lam) {
+    let r1 = [a - lam, b], r2 = [c, d - lam];
+    let v;
+    if (Math.hypot(r1[0], r1[1]) >= Math.hypot(r2[0], r2[1])) {
+        v = Math.hypot(r1[0], r1[1]) > 1e-8 ? [-r1[1], r1[0]] : [1, 0];
+    } else {
+        v = [-r2[1], r2[0]];
+    }
+    const len = Math.hypot(v[0], v[1]) || 1;
+    return [v[0]/len, v[1]/len];
+}
+
+function solveAll() {
+    const a = +document.getElementById('a11').value, b = +document.getElementById('a12').value;
+    const c = +document.getElementById('a21').value, d = +document.getElementById('a22').value;
+    const k = +document.getElementById('kSlider').value;
+    const isSym = Math.abs(b - c) < 1e-9;
+
+    const tr = a + d, det = a*d - b*c;
+    const disc = tr*tr - 4*det;
+    const statusDiv = document.getElementById('diagStatus');
+    const facDiv = document.getElementById('diagFactor');
+    const powDiv = document.getElementById('powerBox');
+
+    if (disc < -1e-9) {
+        const re = tr/2, im = Math.sqrt(-disc)/2;
+        statusDiv.innerHTML = `<span class="badge badge-no">Complex Eigenvalues: ${re.toFixed(2)} ± ${im.toFixed(2)}i</span>`;
+        facDiv.innerHTML = `Not diagonalizable over ℝ (complex conjugate eigenpairs).`;
+        let Ak = [[a,b],[c,d]]; for (let i=1; i<k; i++) Ak = mul2(Ak, [[a,b],[c,d]]);
+        powDiv.innerHTML = `Direct A^${k}:\n${fmt2(Ak)}`;
+        drawCanvas(a,b,c,d, null);
+        return;
+    }
+
+    const l1 = (tr + Math.sqrt(Math.max(0, disc))) / 2;
+    const l2 = (tr - Math.sqrt(Math.max(0, disc))) / 2;
+
+    if (Math.abs(l1 - l2) < 1e-7) {
+        // Repeated eigenvalue: diagonalizable iff A == l1 * I
+        if (Math.abs(a-l1)<1e-7 && Math.abs(d-l1)<1e-7 && Math.abs(b)<1e-7 && Math.abs(c)<1e-7) {
+            statusDiv.innerHTML = `<span class="badge badge-ok">✓ Scalar Multiple of I (Diagonalizable)</span>`;
+            facDiv.innerHTML = `λ₁ = λ₂ = ${l1.toFixed(2)} (GM = 2 = AM). P = I, D = ${l1.toFixed(2)}I.`;
+        } else {
+            statusDiv.innerHTML = `<span class="badge badge-no">✗ Defective Matrix (Non-Diagonalizable)</span>`;
+            facDiv.innerHTML = `Repeated λ = ${l1.toFixed(2)} (AM = 2), but geometric multiplicity GM = 1 < 2.\nCannot form 2 linearly independent eigenvectors.`;
+            let Ak = [[a,b],[c,d]]; for (let i=1; i<k; i++) Ak = mul2(Ak, [[a,b],[c,d]]);
+            powDiv.innerHTML = `Computed directly via repeated multiplication A^${k}:\n${fmt2(Ak)}`;
+            drawCanvas(a,b,c,d, [getEigVec(a,b,c,d,l1)]);
+            return;
+        }
+    }
+
+    const v1 = getEigVec(a,b,c,d,l1);
+    const v2 = Math.abs(l1-l2) < 1e-7 ? [0,1] : getEigVec(a,b,c,d,l2);
+    const P = [[v1[0], v2[0]], [v1[1], v2[1]]];
+    const detP = P[0][0]*P[1][1] - P[0][1]*P[1][0];
+    const Pinv = [[P[1][1]/detP, -P[0][1]/detP], [-P[1][0]/detP, P[0][0]/detP]];
+    const D = [[l1, 0], [0, l2]];
+    const Dk = [[Math.pow(l1, k), 0], [0, Math.pow(l2, k)]];
+    const Ak = mul2(P, mul2(Dk, Pinv));
+
+    statusDiv.innerHTML = `
+        <span class="badge badge-ok">✓ Diagonalizable ${isSym ? '&amp; Orthogonally Diagonalizable (Spectral Theorem)' : ''}</span>
+        <div style="font-family:monospace; font-size:0.8rem; margin-top:6px;">
+            λ₁ = <strong>${l1.toFixed(3)}</strong>, λ₂ = <strong>${l2.toFixed(3)}</strong>
+            ${isSym ? ` &bull; v₁·v₂ = ${(v1[0]*v2[0]+v1[1]*v2[1]).toFixed(4)} (Orthogonal Q)` : ''}
+        </div>
+    `;
+    facDiv.innerHTML = `<pre style="margin:0;">${isSym ? 'Q' : 'P'} (Eigenvectors):\n${fmt2(P)}\n\nD (Eigenvalues):\n${fmt2(D)}</pre>`;
+    powDiv.innerHTML = `<pre style="margin:0;">A^${k} = ${isSym?'Q':'P'} D^${k} ${isSym?'Qᵀ':'P⁻¹'}:\n${fmt2(Ak)}</pre>`;
+    drawCanvas(a,b,c,d, [v1, v2], l1, l2);
+}
+
+function drawCanvas(a,b,c,d, eigVecs, l1, l2) {
+    const canvas = document.getElementById('diagCanvas');
+    const ctx = canvas.getContext('2d');
+    const w = canvas.parentElement.clientWidth, h = 370, dpr = window.devicePixelRatio || 1;
+    canvas.width = w*dpr; canvas.height = h*dpr; ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, w, h);
+    const ox = w/2, oy = h/2, unit = 45;
+
+    // Axes
+    ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(w, oy); ctx.moveTo(ox, 0); ctx.lineTo(ox, h); ctx.stroke();
+
+    // Unit circle
+    ctx.strokeStyle = '#94a3b8'; ctx.setLineDash([4,4]);
+    ctx.beginPath(); ctx.arc(ox, oy, unit, 0, Math.PI*2); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Transformed ellipse A(circle)
+    ctx.strokeStyle = '#2563EB'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let t=0; t<=64; t++) {
+        const th = (t/64)*Math.PI*2;
+        const cx = Math.cos(th), cy = Math.sin(th);
+        const tx = a*cx + b*cy, ty = c*cx + d*cy;
+        if (t===0) ctx.moveTo(ox+tx*unit, oy-ty*unit);
+        else ctx.lineTo(ox+tx*unit, oy-ty*unit);
+    }
+    ctx.stroke();
+
+    if (eigVecs) {
+        const colors = ['#064E3B', '#D97706'];
+        eigVecs.forEach((v, idx) => {
+            ctx.strokeStyle = colors[idx]; ctx.lineWidth = 1.5; ctx.setLineDash([5,4]);
+            ctx.beginPath(); ctx.moveTo(ox-v[0]*250, oy+v[1]*250); ctx.lineTo(ox+v[0]*250, oy-v[1]*250); ctx.stroke();
+            ctx.setLineDash([]);
+            const lam = idx===0 ? l1 : l2;
+            const sx = v[0]*(lam||1)*unit, sy = v[1]*(lam||1)*unit;
+            ctx.fillStyle = colors[idx]; ctx.beginPath(); ctx.arc(ox+sx, oy-sy, 5, 0, Math.PI*2); ctx.fill();
+            ctx.font = 'bold 11px monospace'; ctx.fillText(`λ${idx+1}v${idx+1}`, ox+sx+6, oy-sy-4);
+        });
+    }
+}
+
+solveAll();
+</script>
+</body>
+</html>

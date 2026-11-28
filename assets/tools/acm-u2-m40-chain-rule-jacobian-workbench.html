@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U2 M40: Chain Rule &amp; Jacobian Matrix Workbench | Dr. Rishikant Rajdeepak</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+    <script src="../js/math-eval.js"></script>
+    <style>
+        :root { --navy:#0D233A; --navy2:#1E3A5F; --bg:#F8FAFC; --card:#FFF; --bd:#E2E8F0; --txt:#1E293B; --acc:#C2410C; }
+        * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+        body { background:var(--bg); color:var(--txt); padding:20px; line-height:1.5; }
+        .container { max-width:1240px; margin:0 auto; }
+        header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .inst { font-size:0.76rem; letter-spacing:1.2px; text-transform:uppercase; color:#B45309; font-weight:700; }
+        .ct { font-size:1.4rem; font-weight:800; }
+        .sub { font-size:0.98rem; color:#B45309; font-weight:700; }
+        .auth { font-size:0.84rem; color:#475569; margin-top:3px; }
+        .back { background:#FFFFFF; color:#0F172A; text-decoration:none; padding:7px 13px; border-radius:6px; font-size:0.83rem; font-weight:700; border:1px solid #CBD5E1; }
+        .card { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:18px; margin-bottom:18px; }
+        .ctitle { font-size:1.05rem; font-weight:700; color:var(--navy); border-bottom:2px solid var(--bg); padding-bottom:8px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+        .grid2 { display:grid; grid-template-columns:1.1fr 0.9fr; gap:20px; }
+        @media(max-width:900px){ .grid2 { grid-template-columns:1fr; } }
+        canvas { width:100%; height:360px; background:#fff; border:1px solid var(--bd); border-radius:8px; display:block; }
+        .panel { background:#F8FAFC; border:1px solid var(--bd); border-radius:8px; padding:14px; font-family:monospace; font-size:0.84rem; }
+        .btn { background:var(--navy); color:#fff; border:none; padding:6px 12px; border-radius:6px; font-weight:600; cursor:pointer; font-size:0.82rem; }
+        .btn-out { background:#fff; color:var(--navy); border:1px solid var(--bd); }
+        .btn.active { background:var(--acc); color:#fff; border-color:var(--acc); }
+        .step { background:#fff; border:1px solid var(--bd); border-left:3px solid var(--acc); padding:10px 12px; border-radius:6px; margin-top:10px; line-height:1.6; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div>
+            <div class="inst">D Y Patil International University, Akurdi, Pune</div>
+            <div class="ct">Applied Computational Mathematics &bull; Unit 2: Differential Calculus</div>
+            <div class="sub">M40: Multivariable Chain Rule &amp; Nonlinear Jacobian Distortion</div>
+            <div class="auth">Dr. Rishikant Rajdeepak &bull; School of Computer Science Engineering &amp; Applications</div>
+        </div>
+        <a href="../../acm-differential-calculus.html#module-u2m40" class="back">&larr; Back to Unit 2</a>
+    </header>
+    <div class="card">
+        <div class="ctitle">
+            <span>Coordinate Mapping \((u,v) \mapsto (x(u,v), y(u,v))\) &amp; Jacobian Matrix \(J\)</span>
+            <div style="display:flex; gap:6px;">
+                <button class="btn btn-out active" onclick="setMap('polar',this)">Polar Map (r, &theta;)</button>
+                <button class="btn btn-out" onclick="setMap('parabolic',this)">Parabolic (u²-v², 2uv)</button>
+                <button class="btn btn-out" onclick="setMap('wave',this)">Nonlinear Warp</button>
+            </div>
+        </div>
+        <div class="grid2">
+            <canvas id="jCanvas"></canvas>
+            <div class="panel">
+                <div style="margin-bottom:6px;"><strong>Custom Coordinate Map:</strong></div>
+                <div style="margin-bottom:6px;">x(u,v) = <input type="text" id="xExpr" value="u*cos(v)" oninput="solve()" style="width:160px; padding:4px 6px; border:1.5px solid #94a3b8; border-radius:4px; font-family:monospace; font-weight:700;"></div>
+                <div style="margin-bottom:10px;">y(u,v) = <input type="text" id="yExpr" value="u*sin(v)" oninput="solve()" style="width:160px; padding:4px 6px; border:1.5px solid #94a3b8; border-radius:4px; font-family:monospace; font-weight:700;"></div>
+                <div style="margin-bottom:8px;">Point \((u_0, v_0)\):</div>
+                <div style="margin-bottom:8px;">u₀ = <strong id="uv">2.0</strong> <input type="range" id="u0" min="0.5" max="3" step="0.1" value="2.0" oninput="solve()"></div>
+                <div style="margin-bottom:8px;">v₀ = <strong id="vv">0.8</strong> <input type="range" id="v0" min="0.1" max="2.5" step="0.1" value="0.8" oninput="solve()"></div>
+                <div id="out" class="step"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+let xf = (u,v) => u*Math.cos(v), yf = (u,v) => u*Math.sin(v);
+function setMap(m, btn) {
+    document.querySelectorAll('.ctitle .btn').forEach(b=>b.classList.remove('active'));
+    if(btn) btn.classList.add('active');
+    if(m==='polar') { document.getElementById('xExpr').value='u*cos(v)'; document.getElementById('yExpr').value='u*sin(v)'; }
+    else if(m==='parabolic') { document.getElementById('xExpr').value='0.3*(u^2 - v^2)'; document.getElementById('yExpr').value='0.6*u*v'; }
+    else { document.getElementById('xExpr').value='u + 0.4*sin(v)'; document.getElementById('yExpr').value='v + 0.4*cos(u)'; }
+    solve();
+}
+function mapXY(u, v) { return [xf(u,v), yf(u,v)]; }
+function jacobian(u, v) {
+    const h = 1e-4;
+    return [
+        [(xf(u+h,v)-xf(u-h,v))/(2*h), (xf(u,v+h)-xf(u,v-h))/(2*h)],
+        [(yf(u+h,v)-yf(u-h,v))/(2*h), (yf(u,v+h)-yf(u,v-h))/(2*h)]
+    ];
+}
+function solve() {
+    const xc = MathEval.compile(document.getElementById('xExpr').value, ['u','v']);
+    const yc = MathEval.compile(document.getElementById('yExpr').value, ['u','v']);
+    const out = document.getElementById('out');
+    if(!xc || !yc) { out.innerHTML = `<span style="color:#B91C1C;font-weight:700;">Syntax error in x(u,v) or y(u,v).</span>`; return; }
+    xf = xc; yf = yc;
+    const u0=+document.getElementById('u0').value, v0=+document.getElementById('v0').value;
+    document.getElementById('uv').textContent=u0.toFixed(1); document.getElementById('vv').textContent=v0.toFixed(1);
+    const J = jacobian(u0, v0), det = J[0][0]*J[1][1] - J[0][1]*J[1][0];
+    const [x0, y0] = mapXY(u0, v0);
+    out.innerHTML = `
+        <div><strong>Mapped Point:</strong> (x, y) = (${x0.toFixed(2)}, ${y0.toFixed(2)})</div>
+        <div style="margin-top:6px;"><strong>Jacobian J(u₀, v₀):</strong><br>
+        [ ${J[0][0].toFixed(3)}   ${J[0][1].toFixed(3)} ]<br>
+        [ ${J[1][0].toFixed(3)}   ${J[1][1].toFixed(3)} ]</div>
+        <div style="margin-top:6px; color:#064E3B; font-weight:700;">Area Scaling |det(J)| = ${Math.abs(det).toFixed(3)}</div>
+    `;
+
+    const c = document.getElementById('jCanvas'), ctx = c.getContext('2d');
+    const w = c.parentElement.clientWidth, h = 360, dpr = window.devicePixelRatio||1;
+    c.width=w*dpr; c.height=h*dpr; ctx.scale(dpr,dpr); ctx.clearRect(0,0,w,h);
+    const ox=w/2, oy=h/2, sc=46;
+    ctx.strokeStyle='#cbd5e1'; ctx.beginPath(); ctx.moveTo(0,oy); ctx.lineTo(w,oy); ctx.moveTo(ox,0); ctx.lineTo(ox,h); ctx.stroke();
+
+    ctx.strokeStyle='rgba(37,99,235,0.35)'; ctx.lineWidth=1.2;
+    for(let u=0.5; u<=3; u+=0.5) {
+        ctx.beginPath();
+        for(let v=0; v<=2.6; v+=0.1) { const [x,y]=mapXY(u,v); v===0?ctx.moveTo(ox+x*sc,oy-y*sc):ctx.lineTo(ox+x*sc,oy-y*sc); }
+        ctx.stroke();
+    }
+    for(let v=0; v<=2.5; v+=0.4) {
+        ctx.beginPath();
+        for(let u=0.5; u<=3; u+=0.1) { const [x,y]=mapXY(u,v); u===0.5?ctx.moveTo(ox+x*sc,oy-y*sc):ctx.lineTo(ox+x*sc,oy-y*sc); }
+        ctx.stroke();
+    }
+    // Highlight local patch
+    const pts = [[0,0],[0.3,0],[0.3,0.3],[0,0.3]].map(([du,dv])=>mapXY(u0+du,v0+dv));
+    ctx.fillStyle='rgba(194,65,12,0.35)'; ctx.strokeStyle='#C2410C'; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.moveTo(ox+pts[0][0]*sc, oy-pts[0][1]*sc);
+    pts.slice(1).forEach(([x,y])=>ctx.lineTo(ox+x*sc, oy-y*sc)); ctx.closePath(); ctx.fill(); ctx.stroke();
+}
+solve();
+</script>
+</body>
+</html>

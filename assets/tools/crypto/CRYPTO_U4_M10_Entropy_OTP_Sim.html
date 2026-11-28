@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shannon Entropy, Unicity Distance & Two-Time Pad | CRYPTO U4_M10</title>
+    <style>
+        :root { --navy:#0F172A; --gold:#D97706; --bg:#F8FAFC; --card:#FFFFFF; --border:#E2E8F0; --green:#15803D; --green-bg:#DCFCE7; }
+        * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+        body { background:var(--bg); color:#1E293B; padding:24px; }
+        .container { max-width:1100px; margin:0 auto; }
+        header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        header p { color:#475569; font-size:0.9rem; margin-top:4px; }
+        .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(350px,1fr)); gap:20px; }
+        .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:20px; }
+        .card h2 { font-size:1.08rem; color:var(--navy); margin-bottom:10px; border-bottom:2px solid #FEF3C7; padding-bottom:6px; }
+        label { display:block; font-size:0.8rem; font-weight:600; color:#64748B; margin:8px 0 4px; }
+        input { width:100%; padding:8px; border:1px solid var(--border); border-radius:6px; font-family:ui-monospace,monospace; }
+        button { margin-top:10px; background:var(--navy); color:#fff; border:none; padding:9px 14px; border-radius:6px; font-weight:600; cursor:pointer; }
+        button:hover { background:var(--gold); }
+        canvas { width:100%; border:1px solid var(--border); border-radius:8px; background:#FFFDF9; margin-top:10px; }
+        .out { margin-top:10px; padding:10px; border-radius:6px; background:var(--green-bg); color:var(--green); font-family:ui-monospace,monospace; font-size:0.84rem; white-space:pre-wrap; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>CRYPTO U4_M10: Shannon Entropy, Unicity Distance &amp; Two-Time Pad Lab</h1>
+        <p>Dr. Rishikant Rajdeepak | Cryptography (MQC1002) | rajdeepakrishikant.github.io</p>
+    </header>
+    <div class="grid">
+        <div class="card">
+            <h2>1. Binary Entropy H₂(p) &amp; PMF Entropy</h2>
+            <label>Probability p (for H₂(p)): <span id="p-lbl">0.50</span></label>
+            <input id="h-p" type="range" min="0" max="1" step="0.01" value="0.5" oninput="drawH2()">
+            <canvas id="h-canvas" width="460" height="200"></canvas>
+            <label>Custom PMF (comma-separated)</label>
+            <input id="h-pmf" type="text" value="0.5, 0.25, 0.125, 0.125">
+            <button onclick="runPMF()">Compute H(X) &amp; Unicity</button>
+            <div id="h-out" class="out"></div>
+        </div>
+        <div class="card">
+            <h2>2. Two-Time Pad Crib-Dragging Simulator</h2>
+            <label>Message 1 (ASCII)</label>
+            <input id="otp-m1" type="text" value="ATTACK AT DAWN">
+            <label>Message 2 (ASCII)</label>
+            <input id="otp-m2" type="text" value="RETREAT AT 5PM">
+            <label>Crib Guess (dragged across c₁ &oplus; c₂)</label>
+            <input id="otp-crib" type="text" value="ATTACK">
+            <button onclick="runOTP()">XOR &amp; Crib-Drag</button>
+            <div id="otp-out" class="out"></div>
+        </div>
+    </div>
+</div>
+<script>
+const h2 = p => (p <= 0 || p >= 1) ? 0 : -p*Math.log2(p) - (1-p)*Math.log2(1-p);
+function drawH2() {
+    const p = parseFloat(document.getElementById('h-p').value);
+    document.getElementById('p-lbl').textContent = p.toFixed(2) + ` (H₂ = ${h2(p).toFixed(4)} bits)`;
+    const c = document.getElementById('h-canvas'), ctx = c.getContext('2d');
+    const W = c.width, H = c.height;
+    ctx.clearRect(0, 0, W, H);
+    ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 2; ctx.beginPath();
+    for (let px = 0; px <= W; px += 2) {
+        const x = px / W, y = H - 20 - h2(x)*(H - 40);
+        if (px === 0) ctx.moveTo(px, y); else ctx.lineTo(px, y);
+    }
+    ctx.stroke();
+    ctx.fillStyle = '#D97706'; ctx.beginPath(); ctx.arc(p*W, H-20-h2(p)*(H-40), 5, 0, 2*Math.PI); ctx.fill();
+}
+function runPMF() {
+    const pmf = document.getElementById('h-pmf').value.split(',').map(Number);
+    const terms = pmf.map(p => p > 0 ? -p * Math.log2(p) : 0);
+    const H = terms.reduce((s, v) => s + v, 0);
+    const Hmax = Math.log2(pmf.length);
+    const red = 1 - H / Hmax;
+    const uShift = Math.log2(26) / (0.75 * Math.log2(26));
+    const uAffine = Math.log2(312) / (0.75 * Math.log2(26));
+    document.getElementById('h-out').textContent =
+        `Step 1 (-pᵢ log₂ pᵢ): [${terms.map(v=>v.toFixed(3)).join(', ')}]\n` +
+        `Step 2 (H(X) = Σ): ${H.toFixed(4)} bits (H_max = ${Hmax.toFixed(4)}, redundancy = ${(red*100).toFixed(1)}%)\n` +
+        `Step 3 (Unicity R_L=0.75): Shift U = ${uShift.toFixed(2)} chars, Affine U = ${uAffine.toFixed(2)} chars`;
+}
+function runOTP() {
+    const m1 = document.getElementById('otp-m1').value;
+    const m2 = document.getElementById('otp-m2').value;
+    const crib = document.getElementById('otp-crib').value;
+    const len = Math.min(m1.length, m2.length);
+    const xored = [];
+    for (let i = 0; i < len; i++) xored.push(m1.charCodeAt(i) ^ m2.charCodeAt(i));
+    const hexStr = xored.map(b => b.toString(16).toUpperCase().padStart(2,'0')).join(' ');
+    let hits = [];
+    for (let pos = 0; pos <= len - crib.length; pos++) {
+        let dec = '';
+        for (let j = 0; j < crib.length; j++) {
+            const ch = xored[pos + j] ^ crib.charCodeAt(j);
+            dec += (ch >= 32 && ch <= 126) ? String.fromCharCode(ch) : '.';
+        }
+        hits.push(`pos ${pos}: "${dec}"`);
+    }
+    document.getElementById('otp-out').textContent =
+        `c₁ ⊕ c₂ = m₁ ⊕ m₂ (hex):\n${hexStr}\n\nCrib "${crib}" results:\n` + hits.slice(0, 6).join('\n');
+}
+drawH2(); runPMF(); runOTP();
+</script>
+</body>
+</html>

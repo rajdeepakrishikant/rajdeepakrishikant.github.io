@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrix Inverter & Determinant Workbench | ACM CSE1001 Module M30</title>
+    <style>
+        :root {
+            --navy-deep: #0D233A;
+            --navy-light: #1E3A5F;
+            --gold-warm: #D97706;
+            --gold-light: #FEF3C7;
+            --charcoal: #1A1A1A;
+            --slate-bg: #F8FAFC;
+            --card-bg: #FFFFFF;
+            --border-color: #E2E8F0;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --green-accent: #0F5132;
+            --green-light: #DCFCE7;
+            --red-accent: #7A1C1C;
+            --red-light: #FEE2E2;
+            --blue-accent: #2563EB;
+            --blue-light: #EFF6FF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--slate-bg);
+            color: var(--text-main);
+            line-height: 1.5;
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+
+        .inst-title {
+            font-size: 0.82rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #FBBF24;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .course-title {
+            font-size: 1.65rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .module-subtitle {
+            font-size: 1.1rem;
+            color: #93C5FD;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .author-line {
+            font-size: 0.9rem;
+            color: #CBD5E1;
+            line-height: 1.4;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+
+        .card-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--navy-deep);
+            margin-bottom: 14px;
+            border-bottom: 2px solid var(--slate-bg);
+            padding-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 860px) {
+            .grid-2col { grid-template-columns: 1fr; }
+        }
+
+        .presets-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .btn {
+            background: var(--navy-deep);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn:hover {
+            background: var(--navy-light);
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--navy-deep);
+            border: 1px solid var(--navy-deep);
+        }
+
+        .btn-outline:hover {
+            background: var(--blue-light);
+        }
+
+        .matrix-input-table {
+            border-collapse: collapse;
+            margin: 10px 0;
+        }
+
+        .matrix-input-table td {
+            padding: 5px;
+        }
+
+        .matrix-input-table input {
+            width: 70px;
+            height: 38px;
+            text-align: center;
+            font-size: 1rem;
+            font-weight: 600;
+            border: 1px solid #CBD5E1;
+            border-radius: 6px;
+            color: var(--navy-deep);
+        }
+
+        .matrix-input-table input:focus {
+            outline: none;
+            border-color: var(--blue-accent);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .stats-badge-container {
+            display: flex;
+            gap: 12px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+        }
+
+        .stat-badge {
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: var(--slate-bg);
+            border: 1px solid var(--border-color);
+        }
+
+        .badge-invertible {
+            background: var(--green-light);
+            color: var(--green-accent);
+            border-color: #86EFAC;
+        }
+
+        .badge-singular {
+            background: var(--red-light);
+            color: var(--red-accent);
+            border-color: #FCA5A5;
+        }
+
+        .step-container {
+            max-height: 440px;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px;
+            background: #FAFAFA;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+
+        .step-row {
+            padding: 8px 10px;
+            margin-bottom: 8px;
+            background: white;
+            border: 1px solid #E2E8F0;
+            border-radius: 6px;
+            line-height: 1.4;
+        }
+
+        .step-op {
+            color: var(--blue-accent);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .matrix-bracket {
+            display: inline-block;
+            vertical-align: middle;
+            border-left: 2px solid var(--navy-deep);
+            border-right: 2px solid var(--navy-deep);
+            padding: 2px 6px;
+            margin: 0 4px;
+            border-radius: 4px;
+        }
+
+        canvas {
+            background: #FFFFFF;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .slider-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 10px;
+            background: var(--slate-bg);
+            padding: 10px 14px;
+            border-radius: 8px;
+        }
+
+        .slider-box input[type="range"] {
+            flex-grow: 1;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="inst-title">D Y Patil International University, Akurdi, Pune</div>
+        <div class="course-title">Applied Computational Mathematics</div>
+        <div class="module-subtitle">Module M30: Matrix Inversion &amp; Determinant Workbench</div>
+        <div class="author-line">
+            <strong>Dr. Rishikant Rajdeepak</strong> &bull; School of Computer Science Engineering &amp; Applications
+        </div>
+        <a href="../../acm-linear-algebra.html#module-m30" style="display:inline-block; margin-top:10px; background:rgba(255,255,255,0.14); color:#ffffff; text-decoration:none; padding:6px 12px; border-radius:6px; font-size:0.82rem; font-weight:600; border:1px solid rgba(255,255,255,0.28);">&larr; Back to Unit 1</a>
+    </header>
+
+    <!-- Presets & Dimension Control -->
+    <div class="card">
+        <div class="card-title">
+            <span>Matrix Input Configuration</span>
+            <div>
+                <label style="font-size:0.85rem; font-weight:600; color:var(--text-muted); margin-right:8px;">Order $n$:</label>
+                <select id="matrix-size" onchange="changeSize(parseInt(this.value))" style="padding:4px 8px; border-radius:4px; font-weight:600;">
+                    <option value="2">2 &times; 2</option>
+                    <option value="3" selected>3 &times; 3</option>
+                    <option value="4">4 &times; 4</option>
+                    <option value="5">5 &times; 5</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="presets-bar">
+            <span style="font-size:0.85rem; font-weight:600; align-self:center; color:var(--text-muted);">Curated Presets:</span>
+            <button class="btn btn-outline" onclick="loadPreset('invertible3')">Ex 2.1 (Invertible 3&times;3)</button>
+            <button class="btn btn-outline" onclick="loadPreset('singular3')">Ex 2.2 (Singular 3&times;3)</button>
+            <button class="btn btn-outline" onclick="loadPreset('param3')">Parameter Matrix M(k)</button>
+            <button class="btn btn-outline" onclick="loadPreset('triangular4')">Ex 5.1 (4&times;4 Reduction)</button>
+            <button class="btn" onclick="computeAnalysis()">Compute Inversion & Determinant</button>
+        </div>
+
+        <div id="parameter-control" class="slider-box" style="display:none;">
+            <label style="font-weight:700; color:var(--navy-deep);">Parameter $k$:</label>
+            <input type="range" id="param-k-slider" min="-2.0" max="5.0" step="0.1" value="0.0" oninput="updateParamK(parseFloat(this.value))">
+            <span id="param-k-val" style="font-weight:800; color:var(--navy-deep); min-width:40px;">0.0</span>
+            <span style="font-size:0.8rem; color:var(--red-accent); font-weight:600;">(Singular at $k = 1$ and $k = 3$)</span>
+        </div>
+
+        <div id="matrix-grid-container" style="overflow-x:auto;">
+            <!-- Dynamically populated table inputs -->
+        </div>
+
+        <div class="stats-badge-container">
+            <div id="badge-det" class="stat-badge">Determinant: Calculating...</div>
+            <div id="badge-status" class="stat-badge">Status: Checking...</div>
+            <div id="badge-rank" class="stat-badge">Rank: --</div>
+        </div>
+    </div>
+
+    <!-- 2-Column Split: Step-by-Step Gauss-Jordan vs. Visual & Inverse -->
+    <div class="grid-2col">
+        <!-- Left: Procedural Steps -->
+        <div class="card">
+            <div class="card-title">
+                <span>Gauss-Jordan Block Reduction $[A \mid I_n]$</span>
+                <span id="step-count" style="font-size:0.8rem; font-weight:600; color:var(--text-muted);">-- steps</span>
+            </div>
+            <div class="step-container" id="steps-log">
+                Click "Compute Inversion & Determinant" to view step-by-step row operations.
+            </div>
+        </div>
+
+        <!-- Right: Results & 2D Area Visualizer -->
+        <div class="card">
+            <div class="card-title">
+                <span id="right-panel-title">Computed Inverse $A^{-1}$ & Geometry</span>
+            </div>
+
+            <div id="inverse-result-box" style="margin-bottom:16px;">
+                <!-- Computed Inverse Matrix -->
+            </div>
+
+            <!-- Dynamic Observation State Decoder Section -->
+            <div id="decoder-section" style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:14px; margin-bottom:16px; display:none;">
+                <div style="font-size:0.9rem; font-weight:700; color:var(--navy-deep); margin-bottom:8px;">
+                    Dynamic State Recovery: $\mathbf{x} = A^{-1}\mathbf{y}$ (Varying Output Stream)
+                </div>
+                <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">
+                    Enter observation $\mathbf{y}$ or click stream samples to observe real-time state decoding:
+                </div>
+                <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+                    <button class="btn btn-outline" style="padding:4px 10px; font-size:0.8rem;" onclick="loadStreamSample([4, 11, 2])">Sample 1: [4, 11, 2]</button>
+                    <button class="btn btn-outline" style="padding:4px 10px; font-size:0.8rem;" onclick="loadStreamSample([3, 8, 1])">Sample 2: [3, 8, 1]</button>
+                    <button class="btn btn-outline" style="padding:4px 10px; font-size:0.8rem;" onclick="loadRandomStream()">Random Stream Vector</button>
+                </div>
+                <div id="y-input-row" style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
+                    <!-- y inputs generated dynamically -->
+                </div>
+                <div id="decoded-x-result" style="font-size:0.95rem; font-weight:700; color:var(--green-accent);">
+                    <!-- Decoded State x -->
+                </div>
+            </div>
+
+            <div id="geometry-section">
+                <div style="font-size:0.85rem; font-weight:700; color:var(--navy-deep); margin-bottom:6px;">
+                    2D Column Parallelogram & Area Scaling
+                </div>
+                <canvas id="det-canvas" width="460" height="260"></canvas>
+                <div style="font-size:0.8rem; color:var(--text-muted); margin-top:6px; text-align:center;">
+                    Blue: $\mathbf{a}_1$ &bull; Steel: $\mathbf{a}_2$ &bull; Shaded: Area $= |\det(A)|$
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentN = 3;
+    let isParamMode = false;
+    let currentA_inv = null;
+
+    function initYInputs(n, defaultY = null) {
+        const row = document.getElementById('y-input-row');
+        let html = '<span style="font-weight:700; color:var(--navy-deep); font-size:0.85rem;">Input Output Vector \\(\\mathbf{y}\\):</span>';
+        for (let i = 0; i < n; i++) {
+            const val = (defaultY && defaultY[i] !== undefined) ? defaultY[i] : (i + 1);
+            html += `<input type="number" id="y-val-${i}" value="${val}" style="width:55px; height:32px; text-align:center; font-weight:700; border:1px solid #CBD5E1; border-radius:4px;" oninput="decodeStateY()">`;
+        }
+        row.innerHTML = html;
+        decodeStateY();
+    }
+
+    function decodeStateY() {
+        if (!currentA_inv) return;
+        const n = currentN;
+        const y = [];
+        for (let i = 0; i < n; i++) {
+            const el = document.getElementById(`y-val-${i}`);
+            y.push(el ? (parseFloat(el.value) || 0) : 0);
+        }
+        // Multiply x = A^{-1} * y
+        const x = [];
+        for (let i = 0; i < n; i++) {
+            let sum = 0;
+            for (let j = 0; j < n; j++) {
+                sum += currentA_inv[i][j] * y[j];
+            }
+            x.push(sum);
+        }
+        const xFormatted = x.map(v => formatNum(v)).join(', ');
+        document.getElementById('decoded-x-result').innerHTML = `Decoded State &mathbf;x = A<sup>-1</sup>&mathbf;y: &nbsp; [${xFormatted}]<sup>T</sup>`;
+    }
+
+    function loadStreamSample(yVals) {
+        initYInputs(currentN, yVals);
+    }
+
+    function loadRandomStream() {
+        const randY = [];
+        for (let i = 0; i < currentN; i++) {
+            randY.push(Math.round((Math.random() * 20 - 10)));
+        }
+        initYInputs(currentN, randY);
+    }
+
+    const PRESETS = {
+        invertible3: {
+            n: 3,
+            data: [[1, 2, 1], [2, 5, 4], [1, 1, 0]]
+        },
+        singular3: {
+            n: 3,
+            data: [[1, 3, -1], [2, 1, 3], [3, 4, 2]]
+        },
+        triangular4: {
+            n: 4,
+            data: [
+                [2, 1, 0, 4],
+                [-4, -1, 3, -7],
+                [4, 4, 4, 11],
+                [-2, 3, 11, 4]
+            ]
+        }
+    };
+
+    function initMatrix(n, values = null) {
+        currentN = n;
+        document.getElementById('matrix-size').value = n;
+        const container = document.getElementById('matrix-grid-container');
+        let html = '<table class="matrix-input-table"><tbody>';
+        for (let i = 0; i < n; i++) {
+            html += '<tr>';
+            for (let j = 0; j < n; j++) {
+                const val = (values && values[i] && values[i][j] !== undefined) ? values[i][j] : (i === j ? 1 : 0);
+                html += `<td><input type="number" step="any" id="cell-${i}-${j}" value="${val}" onchange="computeAnalysis()"></td>`;
+            }
+            html += '</tr>';
+        }
+        html += '</tbody></table>';
+        container.innerHTML = html;
+
+        document.getElementById('geometry-section').style.display = (n === 2) ? 'block' : 'none';
+        computeAnalysis();
+    }
+
+    function changeSize(n) {
+        isParamMode = false;
+        document.getElementById('parameter-control').style.display = 'none';
+        initMatrix(n);
+    }
+
+    function loadPreset(key) {
+        if (key === 'param3') {
+            isParamMode = true;
+            document.getElementById('parameter-control').style.display = 'flex';
+            currentN = 3;
+            document.getElementById('matrix-size').value = 3;
+            updateParamK(0.0);
+            return;
+        }
+        isParamMode = false;
+        document.getElementById('parameter-control').style.display = 'none';
+        const preset = PRESETS[key];
+        initMatrix(preset.n, preset.data);
+    }
+
+    function updateParamK(k) {
+        document.getElementById('param-k-val').innerText = k.toFixed(1);
+        const data = [
+            [1, 2, k],
+            [0, k - 1, 4],
+            [0, 0, k - 3]
+        ];
+        initMatrix(3, data);
+    }
+
+    function getMatrixValues() {
+        const A = [];
+        for (let i = 0; i < currentN; i++) {
+            const row = [];
+            for (let j = 0; j < currentN; j++) {
+                const val = parseFloat(document.getElementById(`cell-${i}-${j}`).value) || 0;
+                row.push(val);
+            }
+            A.push(row);
+        }
+        return A;
+    }
+
+    function formatNum(x) {
+        if (Math.abs(x) < 1e-10) return "0";
+        if (Math.abs(x - Math.round(x)) < 1e-6) return Math.round(x).toString();
+        return x.toFixed(3);
+    }
+
+    function computeAnalysis() {
+        const A = getMatrixValues();
+        const n = currentN;
+
+        // 1. Gauss-Jordan Block Reduction [A | I_n]
+        // Create augmented matrix [A | I]
+        let M = [];
+        for (let i = 0; i < n; i++) {
+            const row = [];
+            for (let j = 0; j < n; j++) row.push(A[i][j]);
+            for (let j = 0; j < n; j++) row.push(i === j ? 1 : 0);
+            M.push(row);
+        }
+
+        const steps = [];
+        let numSwaps = 0;
+        let isSingular = false;
+        const eps = 1e-9;
+
+        steps.push({
+            op: `Initial Augmented Block Matrix [A | I_${n}]`,
+            mat: JSON.parse(JSON.stringify(M))
+        });
+
+        // Forward elimination
+        for (let col = 0; col < n; col++) {
+            let maxRow = col;
+            let maxVal = Math.abs(M[col][col]);
+            for (let r = col + 1; r < n; r++) {
+                if (Math.abs(M[r][col]) > maxVal) {
+                    maxVal = Math.abs(M[r][col]);
+                    maxRow = r;
+                }
+            }
+
+            if (maxVal < eps) {
+                isSingular = true;
+                break;
+            }
+
+            if (maxRow !== col) {
+                const temp = M[col];
+                M[col] = M[maxRow];
+                M[maxRow] = temp;
+                numSwaps++;
+                steps.push({
+                    op: `Row Swap: R_${col+1} <-> R_${maxRow+1} (Sign flip)`,
+                    mat: JSON.parse(JSON.stringify(M))
+                });
+            }
+
+            // Normalize pivot to 1
+            const pivot = M[col][col];
+            if (Math.abs(pivot - 1.0) > eps) {
+                for (let c = 0; c < 2 * n; c++) M[col][c] /= pivot;
+                steps.push({
+                    op: `Normalize Pivot: R_${col+1} <- (1 / ${formatNum(pivot)}) * R_${col+1}`,
+                    mat: JSON.parse(JSON.stringify(M))
+                });
+            }
+
+            // Eliminate column entries in other rows
+            for (let r = 0; r < n; r++) {
+                if (r !== col && Math.abs(M[r][col]) > eps) {
+                    const factor = M[r][col];
+                    for (let c = 0; c < 2 * n; c++) {
+                        M[r][c] -= factor * M[col][c];
+                    }
+                    steps.push({
+                        op: `Elimination: R_${r+1} <- R_${r+1} - (${formatNum(factor)}) * R_${col+1}`,
+                        mat: JSON.parse(JSON.stringify(M))
+                    });
+                }
+            }
+        }
+
+        // Render Steps
+        const logBox = document.getElementById('steps-log');
+        let stepsHtml = '';
+        steps.forEach((s, idx) => {
+            stepsHtml += `<div class="step-row">
+                <div class="step-op">Step ${idx}: ${s.op}</div>
+                <div style="overflow-x:auto;">${renderMatrixBlock(s.mat, n)}</div>
+            </div>`;
+        });
+        logBox.innerHTML = stepsHtml;
+        document.getElementById('step-count').innerText = `${steps.length} operations`;
+
+        // Determinant evaluation via upper triangular product
+        let det = 0;
+        if (!isSingular) {
+            // Re-calculate pure triangular determinant of A
+            det = calculateDeterminant(A);
+        }
+
+        // Badges update
+        const detBadge = document.getElementById('badge-det');
+        const statusBadge = document.getElementById('badge-status');
+        const rankBadge = document.getElementById('badge-rank');
+        const decoderSec = document.getElementById('decoder-section');
+
+        if (isSingular) {
+            detBadge.innerText = `Determinant: 0`;
+            statusBadge.innerText = `Status: Singular (Non-Invertible)`;
+            statusBadge.className = 'stat-badge badge-singular';
+            rankBadge.innerText = `Rank: < ${n}`;
+            decoderSec.style.display = 'none';
+
+            document.getElementById('inverse-result-box').innerHTML = `
+                <div style="background:var(--red-light); color:var(--red-accent); padding:16px; border-radius:8px; font-weight:600;">
+                    Matrix is Singular (&det; = 0). Dimensional collapse detected. Inverse does not exist!
+                </div>
+            `;
+        } else {
+            detBadge.innerText = `Determinant: ${formatNum(det)}`;
+            statusBadge.innerText = `Status: Invertible`;
+            statusBadge.className = 'stat-badge badge-invertible';
+            rankBadge.innerText = `Rank: ${n} (Full Rank)`;
+
+            // Extract Inverse
+            const A_inv = [];
+            for (let i = 0; i < n; i++) {
+                A_inv.push(M[i].slice(n, 2 * n));
+            }
+            currentA_inv = A_inv;
+            renderInverseMatrix(A_inv);
+
+            // Enable and initialize dynamic decoder
+            decoderSec.style.display = 'block';
+            initYInputs(n);
+        }
+
+        if (n === 2) {
+            draw2DParallelogram(A);
+        }
+    }
+
+    function calculateDeterminant(A) {
+        const n = A.length;
+        const M = JSON.parse(JSON.stringify(A));
+        let swaps = 0;
+        for (let i = 0; i < n; i++) {
+            let maxRow = i;
+            for (let r = i + 1; r < n; r++) {
+                if (Math.abs(M[r][i]) > Math.abs(M[maxRow][i])) maxRow = r;
+            }
+            if (Math.abs(M[maxRow][i]) < 1e-10) return 0;
+            if (maxRow !== i) {
+                const temp = M[i];
+                M[i] = M[maxRow];
+                M[maxRow] = temp;
+                swaps++;
+            }
+            for (let r = i + 1; r < n; r++) {
+                const f = M[r][i] / M[i][i];
+                for (let c = i; c < n; c++) M[r][c] -= f * M[i][c];
+            }
+        }
+        let prod = (swaps % 2 === 1) ? -1 : 1;
+        for (let i = 0; i < n; i++) prod *= M[i][i];
+        return prod;
+    }
+
+    function matrixNorm(mat) {
+        let maxRowSum = 0;
+        for (let i = 0; i < mat.length; i++) {
+            let rowSum = 0;
+            for (let j = 0; j < mat[0].length; j++) rowSum += Math.abs(mat[i][j]);
+            if (rowSum > maxRowSum) maxRowSum = rowSum;
+        }
+        return maxRowSum;
+    }
+
+    function renderMatrixBlock(mat, n) {
+        let s = '<table style="border-collapse:collapse; display:inline-table; vertical-align:middle; margin:4px 0;">';
+        for (let i = 0; i < n; i++) {
+            s += '<tr>';
+            for (let j = 0; j < 2 * n; j++) {
+                const borderRight = (j === n - 1) ? 'border-right: 2px solid var(--navy-deep);' : '';
+                const bg = (j >= n) ? 'background:#F1F5F9;' : '';
+                s += `<td style="padding:3px 7px; text-align:right; font-weight:600; ${borderRight} ${bg}">${formatNum(mat[i][j])}</td>`;
+            }
+            s += '</tr>';
+        }
+        s += '</table>';
+        return s;
+    }
+
+    function renderInverseMatrix(A_inv) {
+        const n = A_inv.length;
+        let html = '<div style="font-weight:700; color:var(--navy-deep); margin-bottom:8px;">Explicit Inverse Matrix $A^{-1}$:</div>';
+        html += '<div style="background:var(--slate-bg); border:1px solid var(--border-color); border-radius:8px; padding:12px; display:inline-block;">';
+        html += '<table style="border-collapse:collapse;">';
+        for (let i = 0; i < n; i++) {
+            html += '<tr>';
+            for (let j = 0; j < n; j++) {
+                html += `<td style="padding:6px 12px; text-align:right; font-size:1.05rem; font-weight:700; color:var(--navy-deep);">${formatNum(A_inv[i][j])}</td>`;
+            }
+            html += '</tr>';
+        }
+        html += '</table></div>';
+        document.getElementById('inverse-result-box').innerHTML = html;
+    }
+
+    function draw2DParallelogram(A) {
+        const canvas = document.getElementById('det-canvas');
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        const a1 = [A[0][0], A[1][0]]; // col 1
+        const a2 = [A[0][1], A[1][1]]; // col 2
+        const det = a1[0] * a2[1] - a1[1] * a2[0];
+
+        // Origin at center
+        const cx = w / 2;
+        const cy = h / 2;
+        const scale = 25;
+
+        // Grid
+        ctx.strokeStyle = '#E2E8F0';
+        ctx.lineWidth = 1;
+        for (let x = 0; x < w; x += scale) {
+            ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+        }
+        for (let y = 0; y < h; y += scale) {
+            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+        }
+
+        // Axes
+        ctx.strokeStyle = '#64748B';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(w, cy); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx, 0); ctx.lineTo(cx, h); ctx.stroke();
+
+        // Parallelogram vertices
+        const p0 = [cx, cy];
+        const p1 = [cx + a1[0] * scale, cy - a1[1] * scale];
+        const p2 = [cx + (a1[0] + a2[0]) * scale, cy - (a1[1] + a2[1]) * scale];
+        const p3 = [cx + a2[0] * scale, cy - a2[1] * scale];
+
+        // Draw Parallelogram fill
+        ctx.fillStyle = (det >= 0) ? 'rgba(37, 99, 235, 0.18)' : 'rgba(220, 38, 38, 0.18)';
+        ctx.beginPath();
+        ctx.moveTo(p0[0], p0[1]);
+        ctx.lineTo(p1[0], p1[1]);
+        ctx.lineTo(p2[0], p2[1]);
+        ctx.lineTo(p3[0], p3[1]);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = (det >= 0) ? '#2563EB' : '#DC2626';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Draw vector a1 (Blue)
+        drawVector(ctx, cx, cy, p1[0], p1[1], '#0D233A', 'a1');
+        // Draw vector a2 (Steel)
+        drawVector(ctx, cx, cy, p3[0], p3[1], '#1E3A5F', 'a2');
+    }
+
+    function drawVector(ctx, fromX, fromY, toX, toY, color, label) {
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.lineWidth = 2.5;
+
+        ctx.beginPath();
+        ctx.moveTo(fromX, fromY);
+        ctx.lineTo(toX, toY);
+        ctx.stroke();
+
+        const angle = Math.atan2(toY - fromY, toX - fromX);
+        const headlen = 8;
+        ctx.beginPath();
+        ctx.moveTo(toX, toY);
+        ctx.lineTo(toX - headlen * Math.cos(angle - Math.PI / 6), toY - headlen * Math.sin(angle - Math.PI / 6));
+        ctx.lineTo(toX - headlen * Math.cos(angle + Math.PI / 6), toY - headlen * Math.sin(angle + Math.PI / 6));
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.font = 'bold 12px sans-serif';
+        ctx.fillText(label, toX + 6, toY - 6);
+    }
+
+    // Initialize with standard invertible 3x3
+    window.onload = function() {
+        loadPreset('invertible3');
+    };
+</script>
+
+</body>
+</html>

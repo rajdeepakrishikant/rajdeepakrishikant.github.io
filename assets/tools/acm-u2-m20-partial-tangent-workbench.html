@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U2 M20: Partial Derivatives &amp; Tangent Planes Workbench | Dr. Rishikant Rajdeepak</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+    <script src="../js/math-eval.js"></script>
+    <script src="../js/orbit3d.js"></script>
+    <style>
+        :root { --navy:#0D233A; --navy2:#1E3A5F; --bg:#F8FAFC; --card:#FFF; --bd:#E2E8F0; --txt:#1E293B; --acc:#C2410C; }
+        * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+        body { background:var(--bg); color:var(--txt); padding:20px; line-height:1.5; }
+        .container { max-width:1240px; margin:0 auto; }
+        header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .inst { font-size:0.76rem; letter-spacing:1.2px; text-transform:uppercase; color:#B45309; font-weight:700; }
+        .ct { font-size:1.4rem; font-weight:800; }
+        .sub { font-size:0.98rem; color:#B45309; font-weight:700; }
+        .auth { font-size:0.84rem; color:#475569; margin-top:3px; }
+        .back { background:#FFFFFF; color:#0F172A; text-decoration:none; padding:7px 13px; border-radius:6px; font-size:0.83rem; font-weight:700; border:1px solid #CBD5E1; }
+        .card { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:18px; margin-bottom:18px; }
+        .ctitle { font-size:1.05rem; font-weight:700; color:var(--navy); border-bottom:2px solid var(--bg); padding-bottom:8px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+        .grid2 { display:grid; grid-template-columns:1.1fr 0.9fr; gap:20px; }
+        @media(max-width:900px){ .grid2 { grid-template-columns:1fr; } }
+        canvas { width:100%; height:370px; background:#fff; border:1px solid var(--bd); border-radius:8px; display:block; }
+        .panel { background:#F8FAFC; border:1px solid var(--bd); border-radius:8px; padding:14px; font-family:monospace; font-size:0.84rem; }
+        .panel input[type="number"] { width:56px; padding:4px; border:1px solid #cbd5e1; border-radius:4px; text-align:center; font-weight:700; }
+        .expr-in { width:100%; padding:6px 10px; border:1.5px solid #94a3b8; border-radius:6px; font-family:monospace; font-size:0.9rem; font-weight:700; margin-top:4px; margin-bottom:10px; }
+        .step { background:#fff; border:1px solid var(--bd); border-left:3px solid var(--acc); padding:10px 12px; border-radius:6px; margin-top:10px; line-height:1.6; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div>
+            <div class="inst">D Y Patil International University, Akurdi, Pune</div>
+            <div class="ct">Applied Computational Mathematics &bull; Unit 2: Differential Calculus</div>
+            <div class="sub">M20: Partial Derivatives, Cross-Section Slopes &amp; Tangent Planes</div>
+            <div class="auth">Dr. Rishikant Rajdeepak &bull; School of Computer Science Engineering &amp; Applications</div>
+        </div>
+        <a href="../../acm-differential-calculus.html#module-u2m20" class="back">&larr; Back to Unit 2</a>
+    </header>
+    <div class="card">
+        <div class="ctitle"><span>Custom Surface \(z = f(x,y)\) &amp; Tangent Plane Approximation \(L(x,y)\)</span></div>
+        <div class="grid2">
+            <div>
+                <div style="font-size:0.82rem; font-weight:700; margin-bottom:4px; color:var(--navy);">3D Surface &amp; Tangent Plane <span style="font-weight:500; color:#64748b;">(Drag to rotate in all directions &bull; Scroll to zoom)</span></div>
+                <canvas id="tanCanvas"></canvas>
+                <div style="font-family:monospace; font-size:0.8rem; color:#64748b; margin-top:6px; display:flex; justify-content:space-between; align-items:center;">
+                    <span>Green = \((x_0, y_0, z_0)\) &bull; Blue = Test \((x, y)\)</span>
+                    <button type="button" onclick="view3d.yaw=0.6; view3d.pitch=0.52; view3d.zoom=1; solve();" style="padding:3px 9px; border:1px solid #cbd5e1; border-radius:4px; background:#fff; cursor:pointer; font-weight:700;">↺ Reset View</button>
+                </div>
+            </div>
+            <div class="panel">
+                <div><strong>Function f(x, y):</strong></div>
+                <input type="text" id="expr" class="expr-in" value="0.5*x^2 + 0.5*y^2" oninput="solve()">
+                <div style="margin-bottom:10px;">
+                    Tangency Point \((x_0, y_0)\): (<input type="number" id="x0" value="1.5" step="0.25" oninput="solve()">, <input type="number" id="y0" value="1.0" step="0.25" oninput="solve()">)
+                </div>
+                <div style="margin-bottom:10px;">
+                    Test Point \((x, y)\): (<input type="number" id="xt" value="1.7" step="0.1" oninput="solve()">, <input type="number" id="yt" value="1.2" step="0.1" oninput="solve()">)
+                </div>
+                <div id="out" class="step"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+const view3d = { yaw: 0.6, pitch: 0.52, zoom: 1.0 };
+function solve() {
+    const fn = MathEval.compile(document.getElementById('expr').value, ['x','y']);
+    const out = document.getElementById('out');
+    if(!fn) { out.innerHTML = `<span style="color:#B91C1C;font-weight:700;">Invalid expression. Try: 0.5*x^2 + sin(y)</span>`; return; }
+    const x0=+document.getElementById('x0').value, y0=+document.getElementById('y0').value;
+    const xt=+document.getElementById('xt').value, yt=+document.getElementById('yt').value;
+    const z0 = fn(x0,y0), fx = MathEval.partialX(fn,x0,y0), fy = MathEval.partialY(fn,x0,y0);
+    const fExact = fn(xt,yt), fLin = z0 + fx*(xt-x0) + fy*(yt-y0);
+    const err = Math.abs(fExact - fLin);
+
+    out.innerHTML = `
+        <div><strong>1. Height:</strong> z₀ = f(${x0}, ${y0}) = ${z0.toFixed(4)}</div>
+        <div><strong>2. Partials:</strong> f_x = ${fx.toFixed(4)}, f_y = ${fy.toFixed(4)}</div>
+        <div><strong>3. Tangent Plane L(x,y):</strong><br>z = ${z0.toFixed(3)} + ${fx.toFixed(3)}(x - ${x0}) + ${fy.toFixed(3)}(y - ${y0})</div>
+        <div style="margin-top:6px; border-top:1px solid #e2e8f0; padding-top:6px;">
+            <strong>4. At (${xt}, ${yt}):</strong> Exact = ${fExact.toFixed(4)} &bull; Linear = ${fLin.toFixed(4)}<br>
+            <span style="color:#064E3B; font-weight:700;">Error |f - L| = ${err.toFixed(5)}</span>
+        </div>
+    `;
+
+    const c = document.getElementById('tanCanvas'), ctx = c.getContext('2d');
+    Orbit3D.attach(c, view3d, solve);
+    const w = c.parentElement.clientWidth, h = 370, dpr = window.devicePixelRatio||1;
+    c.width=w*dpr; c.height=h*dpr; ctx.scale(dpr,dpr); ctx.clearRect(0,0,w,h);
+    const ox=w/2, oy=h*0.62, sc=44, zs=0.55;
+    Orbit3D.drawAxes(ctx, view3d, ox, oy, sc, 2.5, zs);
+
+    for(let i=-2.5; i<=2.5; i+=0.5) {
+        ctx.strokeStyle='rgba(13,35,58,0.34)'; ctx.lineWidth=1; ctx.beginPath();
+        for(let j=-2.5; j<=2.5; j+=0.25) {
+            const z = Math.max(-5, Math.min(6, fn(i,j)||0));
+            const [px,py]=Orbit3D.project(i,j,z,view3d,ox,oy,sc,zs);
+            j===-2.5?ctx.moveTo(px,py):ctx.lineTo(px,py);
+        } ctx.stroke();
+        ctx.beginPath();
+        for(let j=-2.5; j<=2.5; j+=0.25) {
+            const z = Math.max(-5, Math.min(6, fn(j,i)||0));
+            const [px,py]=Orbit3D.project(j,i,z,view3d,ox,oy,sc,zs);
+            j===-2.5?ctx.moveTo(px,py):ctx.lineTo(px,py);
+        } ctx.stroke();
+    }
+    const pts = [[-1,-1],[1,-1],[1,1],[-1,1]].map(([dx,dy])=>Orbit3D.project(x0+dx, y0+dy, z0 + fx*dx + fy*dy, view3d, ox, oy, sc, zs));
+    ctx.fillStyle='rgba(194,65,12,0.25)'; ctx.strokeStyle='#C2410C'; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]); pts.slice(1).forEach(p=>ctx.lineTo(p[0],p[1])); ctx.closePath(); ctx.fill(); ctx.stroke();
+    const [p0x,p0y] = Orbit3D.project(x0,y0,z0,view3d,ox,oy,sc,zs);
+    ctx.fillStyle='#064E3B'; ctx.beginPath(); ctx.arc(p0x,p0y,5,0,Math.PI*2); ctx.fill();
+    const [ptx,pty] = Orbit3D.project(xt,yt,fExact,view3d,ox,oy,sc,zs);
+    ctx.fillStyle='#2563EB'; ctx.beginPath(); ctx.arc(ptx,pty,4.5,0,Math.PI*2); ctx.fill();
+}
+solve();
+</script>
+</body>
+</html>

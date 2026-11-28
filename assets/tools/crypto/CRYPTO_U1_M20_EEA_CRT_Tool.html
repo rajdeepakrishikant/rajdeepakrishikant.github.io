@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabular EEA & CRT Solver | CRYPTO U1_M20</title>
+    <style>
+        :root { --navy:#0F172A; --gold:#D97706; --bg:#F8FAFC; --card:#FFFFFF; --border:#E2E8F0; --green:#15803D; --green-bg:#DCFCE7; --red:#DC2626; --red-bg:#FEE2E2; }
+        * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+        body { background:var(--bg); color:#1E293B; padding:24px; }
+        .container { max-width:1100px; margin:0 auto; }
+        header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        header p { color:#475569; font-size:0.9rem; margin-top:4px; }
+        .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(360px,1fr)); gap:20px; }
+        .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:20px; }
+        .card h2 { font-size:1.1rem; color:var(--navy); margin-bottom:10px; border-bottom:2px solid #FEF3C7; padding-bottom:6px; }
+        .row { display:flex; gap:10px; margin-bottom:10px; }
+        .row > div { flex:1; }
+        label { display:block; font-size:0.82rem; font-weight:600; color:#64748B; margin-bottom:4px; }
+        input { width:100%; padding:8px; border:1px solid var(--border); border-radius:6px; }
+        button { background:var(--navy); color:#fff; border:none; padding:9px 16px; border-radius:6px; font-weight:600; cursor:pointer; }
+        button:hover { background:var(--gold); }
+        table { width:100%; border-collapse:collapse; margin-top:12px; font-family:ui-monospace,monospace; font-size:0.86rem; }
+        th, td { border:1px solid var(--border); padding:6px 8px; text-align:right; }
+        th { background:#F1F5F9; color:var(--navy); }
+        .out { margin-top:12px; padding:10px; border-radius:6px; font-family:ui-monospace,monospace; font-size:0.88rem; white-space:pre-wrap; }
+        .ok { background:var(--green-bg); color:var(--green); }
+        .err { background:var(--red-bg); color:var(--red); }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>CRYPTO U1_M20: Tabular EEA &amp; Chinese Remainder Theorem Workbench</h1>
+        <p>Dr. Rishikant Rajdeepak | Cryptography (MQC1002) | rajdeepakrishikant.github.io</p>
+    </header>
+    <div class="grid">
+        <div class="card">
+            <h2>1. Tabular Extended Euclidean Algorithm (a⁻¹ mod m)</h2>
+            <div class="row">
+                <div><label>Element a</label><input id="eea-a" type="number" value="28"></div>
+                <div><label>Modulus m (&gt;0)</label><input id="eea-m" type="number" value="101"></div>
+            </div>
+            <button onclick="runEEA()">Compute Trace</button>
+            <div id="eea-table"></div>
+            <div id="eea-res" class="out"></div>
+        </div>
+        <div class="card">
+            <h2>2. Chinese Remainder Theorem (3 Congruences)</h2>
+            <div class="row"><div><label>a₁</label><input id="c-a1" type="number" value="2"></div><div><label>m₁</label><input id="c-m1" type="number" value="3"></div></div>
+            <div class="row"><div><label>a₂</label><input id="c-a2" type="number" value="3"></div><div><label>m₂</label><input id="c-m2" type="number" value="5"></div></div>
+            <div class="row"><div><label>a₃</label><input id="c-a3" type="number" value="2"></div><div><label>m₃</label><input id="c-m3" type="number" value="7"></div></div>
+            <button onclick="runCRT()">Solve CRT System</button>
+            <div id="crt-res" class="out"></div>
+        </div>
+    </div>
+</div>
+<script>
+const mod = (n, m) => ((n % m) + m) % m;
+function egcd(a, b) {
+    let [r0, r1, t0, t1] = [a, b, 0, 1];
+    const rows = [{i:-1, q:'—', r:r0, t:t0}, {i:0, q:'—', r:r1, t:t1}];
+    let i = 1;
+    while (r1 !== 0) {
+        const q = Math.floor(r0 / r1);
+        const r2 = r0 - q * r1;
+        const t2 = t0 - q * t1;
+        rows.push({i, q, r:r2, t:t2});
+        r0 = r1; r1 = r2; t0 = t1; t1 = t2; i++;
+    }
+    return {gcd: r0, t: t0, rows};
+}
+function runEEA() {
+    const a = parseInt(document.getElementById('eea-a').value, 10);
+    const m = parseInt(document.getElementById('eea-m').value, 10);
+    const res = document.getElementById('eea-res');
+    if (m <= 0) { res.className='out err'; res.textContent='m must be > 0'; return; }
+    const {gcd, t, rows} = egcd(m, mod(a, m));
+    let html = '<table><tr><th>i</th><th>qᵢ</th><th>rᵢ</th><th>tᵢ</th></tr>';
+    for (const rw of rows) html += `<tr><td>${rw.i}</td><td>${rw.q}</td><td>${rw.r}</td><td>${rw.t}</td></tr>`;
+    html += '</table>';
+    document.getElementById('eea-table').innerHTML = html;
+    if (gcd === 1) {
+        const inv = mod(t, m);
+        res.className = 'out ok';
+        res.textContent = `gcd(${a}, ${m}) = 1\n${a}⁻¹ ≡ ${t} ≡ ${inv} (mod ${m})`;
+    } else {
+        res.className = 'out err';
+        res.textContent = `gcd(${a}, ${m}) = ${gcd} ≠ 1 -> No modular inverse exists.`;
+    }
+}
+function runCRT() {
+    const a = [1,2,3].map(i => parseInt(document.getElementById('c-a'+i).value, 10));
+    const m = [1,2,3].map(i => parseInt(document.getElementById('c-m'+i).value, 10));
+    const res = document.getElementById('crt-res');
+    for (let i=0;i<3;i++) for (let j=i+1;j<3;j++) {
+        if (egcd(m[i], m[j]).gcd !== 1) {
+            res.className='out err'; res.textContent=`Moduli ${m[i]} and ${m[j]} are not coprime!`; return;
+        }
+    }
+    const M = m[0]*m[1]*m[2];
+    let x = 0, lines = [`M = ${M}`];
+    for (let i=0;i<3;i++) {
+        const Mi = M / m[i];
+        const yi = mod(egcd(m[i], mod(Mi, m[i])).t, m[i]);
+        lines.push(`M_${i+1}=${Mi}, y_${i+1}=${yi}`);
+        x += a[i] * Mi * yi;
+    }
+    x = mod(x, M);
+    res.className = 'out ok';
+    res.textContent = lines.join('\n') + `\nUnique solution: x ≡ ${x} (mod ${M})`;
+}
+runEEA(); runCRT();
+</script>
+</body>
+</html>

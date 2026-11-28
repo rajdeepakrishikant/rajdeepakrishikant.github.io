@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U3 M50: Stokes' &amp; Gauss's Divergence Theorems Workbench | Dr. Rishikant Rajdeepak</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+    <script src="../js/math-eval.js"></script>
+    <script src="../js/orbit3d.js"></script>
+    <style>
+        :root { --navy:#0D233A; --navy2:#1E3A5F; --bg:#F8FAFC; --card:#FFF; --bd:#E2E8F0; --txt:#1E293B; --acc:#059669; }
+        * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+        body { background:var(--bg); color:var(--txt); padding:20px; line-height:1.5; }
+        .container { max-width:1240px; margin:0 auto; }
+        header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .inst { font-size:0.76rem; letter-spacing:1.2px; text-transform:uppercase; color:#B45309; font-weight:700; }
+        .ct { font-size:1.4rem; font-weight:800; }
+        .sub { font-size:0.98rem; color:#B45309; font-weight:700; }
+        .auth { font-size:0.84rem; color:#475569; margin-top:3px; }
+        .back { background:#FFFFFF; color:#0F172A; text-decoration:none; padding:7px 13px; border-radius:6px; font-size:0.83rem; font-weight:700; border:1px solid #CBD5E1; }
+        .card { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:18px; margin-bottom:18px; }
+        .ctitle { font-size:1.05rem; font-weight:700; color:var(--navy); border-bottom:2px solid var(--bg); padding-bottom:8px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+        .grid2 { display:grid; grid-template-columns:1.1fr 0.9fr; gap:20px; }
+        @media(max-width:900px){ .grid2 { grid-template-columns:1fr; } }
+        canvas { width:100%; height:360px; background:#fff; border:1px solid var(--bd); border-radius:8px; display:block; }
+        .panel { background:#F8FAFC; border:1px solid var(--bd); border-radius:8px; padding:14px; font-family:monospace; font-size:0.84rem; }
+        .btn { background:var(--navy); color:#fff; border:none; padding:6px 11px; border-radius:6px; font-weight:600; cursor:pointer; font-size:0.82rem; }
+        .btn-out { background:#fff; color:var(--navy); border:1px solid var(--bd); }
+        .btn.active { background:var(--acc); color:#fff; border-color:var(--acc); }
+        .step { background:#fff; border:1px solid var(--bd); border-left:3px solid var(--acc); padding:10px 12px; border-radius:6px; margin-top:10px; line-height:1.6; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div>
+            <div class="inst">D Y Patil International University, Akurdi, Pune</div>
+            <div class="ct">Applied Computational Mathematics &bull; Unit 3: Vector Calculus</div>
+            <div class="sub">M50: Stokes' Theorem &amp; Gauss's Divergence Theorem Workbench</div>
+            <div class="auth">Dr. Rishikant Rajdeepak &bull; School of Computer Science Engineering &amp; Applications</div>
+        </div>
+        <a href="../../acm-vector-calculus.html#module-u3m50" class="back">&larr; Back to Unit 3</a>
+    </header>
+    <div class="card">
+        <div class="ctitle">
+            <span>3D Boundary-to-Interior Equivalence</span>
+            <div style="display:flex; gap:6px;">
+                <button class="btn btn-out active" onclick="setThm('gauss',this)">Gauss Divergence (Sphere Flux)</button>
+                <button class="btn btn-out" onclick="setThm('stokes',this)">Stokes Theorem (Hemisphere Loop)</button>
+            </div>
+        </div>
+        <div class="grid2">
+            <div>
+                <div style="font-size:0.82rem; font-weight:700; margin-bottom:4px; color:var(--navy);">Interactive 3D Surface &amp; Vector Field <span style="font-weight:500; color:#64748b;">(Drag to rotate in all directions &bull; Scroll to zoom)</span></div>
+                <canvas id="sgCanvas"></canvas>
+                <div style="font-family:monospace; font-size:0.78rem; color:#64748b; margin-top:6px; display:flex; justify-content:space-between; align-items:center;">
+                    <span>3D Lat/Lon Mesh + Flux / Curl Arrows</span>
+                    <button type="button" onclick="view3d.yaw=0.6; view3d.pitch=0.45; view3d.zoom=1; solve();" style="padding:3px 9px; border:1px solid #cbd5e1; border-radius:4px; background:#fff; cursor:pointer; font-weight:700;">↺ Reset 3D View</button>
+                </div>
+            </div>
+            <div class="panel">
+                <div style="margin-bottom:8px;"><strong>Custom Vector Field \(\mathbf{F}(x,y,z) = (P, Q, R)\):</strong></div>
+                <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; margin-bottom:10px;">
+                    <label>P=<input type="text" id="pExpr" value="x" oninput="solve()" style="width:100%; padding:4px 6px; border:1.5px solid #94a3b8; border-radius:4px; font-family:monospace; font-weight:700;"></label>
+                    <label>Q=<input type="text" id="qExpr" value="y" oninput="solve()" style="width:100%; padding:4px 6px; border:1.5px solid #94a3b8; border-radius:4px; font-family:monospace; font-weight:700;"></label>
+                    <label>R=<input type="text" id="rExpr" value="z" oninput="solve()" style="width:100%; padding:4px 6px; border:1.5px solid #94a3b8; border-radius:4px; font-family:monospace; font-weight:700;"></label>
+                </div>
+                <div style="margin-bottom:8px;">Radius \(R\): <strong id="rv">2.00</strong> <input type="range" id="R" min="0.5" max="3" step="0.25" value="2" oninput="solve()"></div>
+                <div id="out" class="step"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+let thm = 'gauss';
+const view3d = { yaw: 0.6, pitch: 0.45, zoom: 1.0 };
+function setThm(t, btn) {
+    thm = t;
+    document.querySelectorAll('.ctitle .btn').forEach(b=>b.classList.remove('active'));
+    if(btn) btn.classList.add('active');
+    if(t === 'gauss') {
+        document.getElementById('pExpr').value = 'x';
+        document.getElementById('qExpr').value = 'y';
+        document.getElementById('rExpr').value = 'z';
+    } else {
+        document.getElementById('pExpr').value = '-y';
+        document.getElementById('qExpr').value = 'x';
+        document.getElementById('rExpr').value = '0';
+    }
+    solve();
+}
+function arrow3D(ctx, p1, p2, col) {
+    ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke();
+    const ang = Math.atan2(p2[1]-p1[1], p2[0]-p1[0]);
+    ctx.beginPath();
+    ctx.moveTo(p2[0], p2[1]);
+    ctx.lineTo(p2[0]-7*Math.cos(ang-0.4), p2[1]-7*Math.sin(ang-0.4));
+    ctx.lineTo(p2[0]-7*Math.cos(ang+0.4), p2[1]-7*Math.sin(ang+0.4));
+    ctx.closePath(); ctx.fill();
+}
+function pd(fn, x, y, z, axis) {
+    const h = 1e-4;
+    if(axis === 0) return (fn(x+h,y,z) - fn(x-h,y,z)) / (2*h);
+    if(axis === 1) return (fn(x,y+h,z) - fn(x,y-h,z)) / (2*h);
+    return (fn(x,y,z+h) - fn(x,y,z-h)) / (2*h);
+}
+function solve() {
+    const R = +document.getElementById('R').value;
+    document.getElementById('rv').textContent = R.toFixed(2);
+    const P = MathEval.compile(document.getElementById('pExpr').value, ['x','y','z']);
+    const Q = MathEval.compile(document.getElementById('qExpr').value, ['x','y','z']);
+    const Rfn = MathEval.compile(document.getElementById('rExpr').value, ['x','y','z']);
+    const out = document.getElementById('out');
+    if(!P || !Q || !Rfn) {
+        out.innerHTML = `<span style="color:#B91C1C;font-weight:700;">Syntax error in P, Q, or R. Variables: x, y, z</span>`;
+        return;
+    }
+
+    if (thm === 'gauss') {
+        // Numerical surface flux over sphere radius R
+        let surfFlux = 0;
+        const nPhi = 18, nTh = 24, dPhi = Math.PI/nPhi, dTh = 2*Math.PI/nTh;
+        for(let i=0; i<nPhi; i++) {
+            const phi = -Math.PI/2 + (i+0.5)*dPhi;
+            const cPhi = Math.cos(phi), sPhi = Math.sin(phi);
+            for(let j=0; j<nTh; j++) {
+                const th = (j+0.5)*dTh;
+                const nx = cPhi*Math.cos(th), ny = cPhi*Math.sin(th), nz = sPhi;
+                const x = R*nx, y = R*ny, z = R*nz;
+                const fdotn = P(x,y,z)*nx + Q(x,y,z)*ny + Rfn(x,y,z)*nz;
+                surfFlux += fdotn * (R*R * cPhi * dPhi * dTh);
+            }
+        }
+        // Numerical volume divergence integral over sphere
+        let volDiv = 0;
+        const nR = 8, dr = R/nR;
+        for(let ir=0; ir<nR; ir++) {
+            const r = (ir+0.5)*dr;
+            for(let i=0; i<10; i++) {
+                const phi = -Math.PI/2 + (i+0.5)*(Math.PI/10);
+                const cPhi = Math.cos(phi), sPhi = Math.sin(phi);
+                for(let j=0; j<12; j++) {
+                    const th = (j+0.5)*(2*Math.PI/12);
+                    const x = r*cPhi*Math.cos(th), y = r*cPhi*Math.sin(th), z = r*sPhi;
+                    const div = pd(P,x,y,z,0) + pd(Q,x,y,z,1) + pd(Rfn,x,y,z,2);
+                    volDiv += div * (r*r*cPhi*dr*(Math.PI/10)*(2*Math.PI/12));
+                }
+            }
+        }
+        const div0 = pd(P,0,0,0,0) + pd(Q,0,0,0,1) + pd(Rfn,0,0,0,2);
+        out.innerHTML = `
+            <div><strong>(&nabla;&middot;F) at origin:</strong> ${div0.toFixed(3)}</div>
+            <div><strong>Surface Flux &iint; F&middot;n d&sigma;:</strong> ${surfFlux.toFixed(4)}</div>
+            <div style="color:#064E3B; font-weight:700; margin-top:4px;">Volume Integral &iiint; (&nabla;&middot;F) dV: ${volDiv.toFixed(4)}</div>
+        `;
+    } else {
+        // Numerical boundary circulation around z=0, r=R
+        let circ = 0;
+        const nTh = 60, dTh = 2*Math.PI/nTh;
+        for(let j=0; j<nTh; j++) {
+            const th = (j+0.5)*dTh;
+            const x = R*Math.cos(th), y = R*Math.sin(th);
+            const dx = -R*Math.sin(th)*dTh, dy = R*Math.cos(th)*dTh;
+            circ += P(x,y,0)*dx + Q(x,y,0)*dy;
+        }
+        // Numerical surface curl flux over upper hemisphere
+        let curlFlux = 0;
+        const nPhi = 12, dPhi = (Math.PI/2)/nPhi;
+        for(let i=0; i<nPhi; i++) {
+            const phi = (i+0.5)*dPhi;
+            const cPhi = Math.cos(phi), sPhi = Math.sin(phi);
+            for(let j=0; j<24; j++) {
+                const th = (j+0.5)*(2*Math.PI/24);
+                const nx = cPhi*Math.cos(th), ny = cPhi*Math.sin(th), nz = sPhi;
+                const x = R*nx, y = R*ny, z = R*nz;
+                const cx = pd(Rfn,x,y,z,1) - pd(Q,x,y,z,2);
+                const cy = pd(P,x,y,z,2) - pd(Rfn,x,y,z,0);
+                const cz = pd(Q,x,y,z,0) - pd(P,x,y,z,1);
+                curlFlux += (cx*nx + cy*ny + cz*nz) * (R*R*cPhi*dPhi*(2*Math.PI/24));
+            }
+        }
+        out.innerHTML = `
+            <div><strong>Boundary Circulation &oint; F&middot;dr:</strong> ${circ.toFixed(4)}</div>
+            <div style="color:#064E3B; font-weight:700; margin-top:4px;">Hemisphere Curl Flux &iint; (&nabla;&times;F)&middot;n d&sigma;: ${curlFlux.toFixed(4)}</div>
+        `;
+    }
+
+    const cv = document.getElementById('sgCanvas'), ctx = cv.getContext('2d');
+    Orbit3D.attach(cv, view3d, solve);
+    const w = cv.parentElement.clientWidth, h = 360, dpr = window.devicePixelRatio||1;
+    cv.width=w*dpr; cv.height=h*dpr; ctx.scale(dpr,dpr); ctx.clearRect(0,0,w,h);
+    const ox=w/2, oy=h/2, sc=44;
+    Orbit3D.drawAxes(ctx, view3d, ox, oy, sc, R + 0.8, 1);
+
+    const phiMin = thm === 'gauss' ? -Math.PI/2 : 0;
+    const phiSteps = thm === 'gauss' ? 8 : 5;
+    for(let i=0; i<=phiSteps; i++) {
+        const phi = phiMin + (Math.PI/2 - phiMin) * (i / phiSteps);
+        ctx.strokeStyle = i===0 && thm==='stokes' ? '#059669' : 'rgba(13,35,58,0.28)';
+        ctx.lineWidth = i===0 && thm==='stokes' ? 3 : 1;
+        ctx.beginPath();
+        for(let j=0; j<=32; j++) {
+            const th = (2*Math.PI*j)/32;
+            const p = Orbit3D.project(R*Math.cos(phi)*Math.cos(th), R*Math.cos(phi)*Math.sin(th), R*Math.sin(phi), view3d, ox, oy, sc, 1);
+            j===0 ? ctx.moveTo(p[0],p[1]) : ctx.lineTo(p[0],p[1]);
+        }
+        ctx.stroke();
+    }
+    for(let j=0; j<8; j++) {
+        const th = (2*Math.PI*j)/8;
+        ctx.strokeStyle = 'rgba(37,99,235,0.28)'; ctx.lineWidth = 1;
+        ctx.beginPath();
+        for(let i=0; i<=16; i++) {
+            const phi = phiMin + (Math.PI/2 - phiMin) * (i / 16);
+            const p = Orbit3D.project(R*Math.cos(phi)*Math.cos(th), R*Math.cos(phi)*Math.sin(th), R*Math.sin(phi), view3d, ox, oy, sc, 1);
+            i===0 ? ctx.moveTo(p[0],p[1]) : ctx.lineTo(p[0],p[1]);
+        }
+        ctx.stroke();
+    }
+    if(thm === 'gauss') {
+        const dirs = [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1],[0.7,0.7,0],[-0.7,0.7,0]];
+        dirs.forEach(([dx,dy,dz]) => {
+            const n = Math.hypot(dx,dy,dz), ux=dx/n, uy=dy/n, uz=dz/n;
+            const x=R*ux, y=R*uy, z=R*uz;
+            const fx=P(x,y,z), fy=Q(x,y,z), fz=Rfn(x,y,z), fn=Math.hypot(fx,fy,fz)||1;
+            const len = Math.min(0.9, fn*0.28);
+            const p1 = Orbit3D.project(x, y, z, view3d, ox, oy, sc, 1);
+            const p2 = Orbit3D.project(x + len*fx/fn, y + len*fy/fn, z + len*fz/fn, view3d, ox, oy, sc, 1);
+            arrow3D(ctx, p1, p2, '#C2410C');
+        });
+    } else {
+        for(let j=0; j<6; j++) {
+            const th = (2*Math.PI*j)/6;
+            const p1 = Orbit3D.project(R*Math.cos(th), R*Math.sin(th), 0, view3d, ox, oy, sc, 1);
+            const p2 = Orbit3D.project(R*Math.cos(th)-0.45*Math.sin(th), R*Math.sin(th)+0.45*Math.cos(th), 0, view3d, ox, oy, sc, 1);
+            arrow3D(ctx, p1, p2, '#059669');
+        }
+        const cz = pd(Q,0,0,R*0.35,0) - pd(P,0,0,R*0.35,1);
+        const c1 = Orbit3D.project(0, 0, R*0.35, view3d, ox, oy, sc, 1);
+        const c2 = Orbit3D.project(0, 0, R*0.35 + Math.max(-0.9, Math.min(0.9, cz*0.35)), view3d, ox, oy, sc, 1);
+        arrow3D(ctx, c1, c2, '#2563EB');
+    }
+}
+solve();
+</script>
+</body>
+</html>

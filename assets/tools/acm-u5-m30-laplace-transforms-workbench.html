@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U5 M30: Laplace Transforms &amp; s-Plane Poles Workbench | Dr. Rishikant Rajdeepak</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+    <style>
+        :root { --navy:#0D233A; --navy2:#1E3A5F; --bg:#F8FAFC; --card:#FFF; --bd:#E2E8F0; --txt:#1E293B; --acc:#4F46E5; }
+        * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+        body { background:var(--bg); color:var(--txt); padding:20px; line-height:1.5; }
+        .container { max-width:1240px; margin:0 auto; }
+        header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .inst { font-size:0.76rem; letter-spacing:1.2px; text-transform:uppercase; color:#B45309; font-weight:700; }
+        .ct { font-size:1.4rem; font-weight:800; }
+        .sub { font-size:0.98rem; color:#B45309; font-weight:700; }
+        .auth { font-size:0.84rem; color:#475569; margin-top:3px; }
+        .back { background:#FFFFFF; color:#0F172A; text-decoration:none; padding:7px 13px; border-radius:6px; font-size:0.83rem; font-weight:700; border:1px solid #CBD5E1; }
+        .card { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:18px; margin-bottom:18px; }
+        .ctitle { font-size:1.05rem; font-weight:700; color:var(--navy); border-bottom:2px solid var(--bg); padding-bottom:8px; margin-bottom:12px; }
+        .grid2 { display:grid; grid-template-columns:0.85fr 1.15fr; gap:18px; }
+        @media(max-width:900px){ .grid2 { grid-template-columns:1fr; } }
+        canvas { width:100%; height:340px; background:#fff; border:1px solid var(--bd); border-radius:8px; display:block; }
+        .ctrl { display:flex; flex-wrap:wrap; gap:14px; align-items:center; background:#F8FAFC; padding:10px 14px; border-radius:8px; border:1px solid var(--bd); margin-bottom:12px; font-family:monospace; font-size:0.84rem; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div>
+            <div class="inst">D Y Patil International University, Akurdi, Pune</div>
+            <div class="ct">Applied Computational Mathematics &bull; Unit 5: Fourier Analysis &amp; Transforms</div>
+            <div class="sub">M30: Laplace s-Plane Poles &amp; Time-Domain Inverse Transform Workbench</div>
+            <div class="auth">Dr. Rishikant Rajdeepak &bull; School of Computer Science Engineering &amp; Applications</div>
+        </div>
+        <a href="../../acm-fourier-transforms.html#module-u5m30" class="back">&larr; Back to Unit 5</a>
+    </header>
+    <div class="card">
+        <div class="ctitle"><span>Pole Location \(s = \sigma \pm i\omega\) &amp; Corresponding \(f(t) = e^{\sigma t}\cos(\omega t)\)</span></div>
+        <div class="ctrl">
+            <span>Real Part &sigma;: <strong id="sv">-0.6</strong> <input type="range" id="sig" min="-2.5" max="1" step="0.1" value="-0.6" oninput="solve()"></span>
+            <span>Imaginary &omega;: <strong id="wv">3.0</strong> <input type="range" id="om" min="0" max="6" step="0.25" value="3" oninput="solve()"></span>
+        </div>
+        <div class="grid2">
+            <div><div style="font-size:0.82rem; font-weight:700; margin-bottom:4px;">Complex s-Plane (LHP = Stable, RHP = Unstable)</div><canvas id="sCanvas"></canvas></div>
+            <div><div style="font-size:0.82rem; font-weight:700; margin-bottom:4px;">Inverse Laplace \(f(t) = \mathcal{L}^{-1}\{F(s)\}\)</div><canvas id="tCanvas"></canvas></div>
+        </div>
+        <div id="out" style="margin-top:12px; font-family:monospace; font-size:0.84rem; background:#F8FAFC; padding:10px 14px; border-radius:6px; border:1px solid var(--bd);"></div>
+    </div>
+</div>
+<script>
+function solve() {
+    const sig=+document.getElementById('sig').value, om=+document.getElementById('om').value;
+    document.getElementById('sv').textContent=sig.toFixed(1); document.getElementById('wv').textContent=om.toFixed(2);
+    const stab = sig<0 ? 'Left Half-Plane (Asymptotically Stable Decay)' : (sig>0 ? 'Right Half-Plane (Unstable Exponential Growth)' : 'Imaginary Axis (Undamped Sustained Oscillation)');
+    const sShift = sig >= 0 ? `(s - ${sig.toFixed(1)})` : `(s + ${Math.abs(sig).toFixed(1)})`;
+    document.getElementById('out').innerHTML = `
+        <div><strong>Step 1 (Conjugate Poles):</strong> s = ${sig.toFixed(1)} &plusmn; ${om.toFixed(2)}i</div>
+        <div><strong>Step 2 (First Shifting Theorem):</strong> ℒ{e^(${sig.toFixed(1)}t) cos(${om.toFixed(2)}t)} = ${sShift} / [${sShift}² + ${(om*om).toFixed(2)}]</div>
+        <div><strong>Step 3 (Inverse Transform):</strong> f(t) = e^(${sig.toFixed(1)}t) cos(${om.toFixed(2)}t)</div>
+        <div style="color:${sig<0?'#064E3B':'#B91C1C'}; font-weight:700;"><strong>Step 4 (Stability):</strong> ${stab}</div>
+    `;
+
+    const sc=document.getElementById('sCanvas'), sctx=sc.getContext('2d'), ws=sc.parentElement.clientWidth, h=340, dpr=window.devicePixelRatio||1;
+    sc.width=ws*dpr; sc.height=h*dpr; sctx.scale(dpr,dpr); sctx.clearRect(0,0,ws,h);
+    const ox=ws*0.65, oy=h/2, scale=42;
+    sctx.fillStyle='rgba(220,252,231,0.35)'; sctx.fillRect(0,0,ox,h);
+    sctx.fillStyle='rgba(254,226,226,0.35)'; sctx.fillRect(ox,0,ws-ox,h);
+    sctx.strokeStyle='#94a3b8'; sctx.beginPath(); sctx.moveTo(0,oy); sctx.lineTo(ws,oy); sctx.moveTo(ox,0); sctx.lineTo(ox,h); sctx.stroke();
+    [[sig, om], [sig, -om]].forEach(([r,im]) => {
+        const px=ox+r*scale, py=oy-im*scale;
+        sctx.strokeStyle='#DC2626'; sctx.lineWidth=2.5;
+        sctx.beginPath(); sctx.moveTo(px-6,py-6); sctx.lineTo(px+6,py+6); sctx.moveTo(px+6,py-6); sctx.lineTo(px-6,py+6); sctx.stroke();
+    });
+
+    const tc=document.getElementById('tCanvas'), tctx=tc.getContext('2d'), wt=tc.parentElement.clientWidth;
+    tc.width=wt*dpr; tc.height=h*dpr; tctx.scale(dpr,dpr); tctx.clearRect(0,0,wt,h);
+    tctx.strokeStyle='#cbd5e1'; tctx.beginPath(); tctx.moveTo(0,h/2); tctx.lineTo(wt,h/2); tctx.stroke();
+    tctx.strokeStyle='#4F46E5'; tctx.lineWidth=2.2; tctx.beginPath();
+    for(let px=0; px<=wt; px+=2) {
+        const t=(px/wt)*6, y=Math.exp(sig*t)*Math.cos(om*t);
+        const py=h/2 - Math.max(-2.5, Math.min(2.5, y))*60;
+        px===0?tctx.moveTo(px,py):tctx.lineTo(px,py);
+    }
+    tctx.stroke();
+}
+solve();
+</script>
+</body>
+</html>

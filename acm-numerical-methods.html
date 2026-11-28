@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Numerical Methods | Applied Computational Mathematics | Dr. Rishikant Rajdeepak</title>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KFVC3ZDESG"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-KFVC3ZDESG');
+    </script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+            onload="renderMathInElement(document.body);"></script>
+    <style>
+        .acm-hero-badge {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700;
+            color: #334155; background: #f1f5f9; padding: 0.35rem 0.75rem;
+            border-radius: 9999px; margin-bottom: 1rem; border: 1px solid #cbd5e1;
+        }
+        .acm-breadcrumb { font-family: var(--font-mono); font-size: 0.85rem; color: #64748b; margin-bottom: 1.5rem; }
+        .acm-breadcrumb a { color: #064e3b; text-decoration: none; font-weight: 600; }
+        .acm-breadcrumb a:hover { text-decoration: underline; }
+        .module-stack { display: flex; flex-direction: column; gap: 2rem; margin-top: 1.5rem; }
+        .module-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04); overflow: hidden; }
+        .module-card-header { display: flex; justify-content: flex-start; align-items: center; flex-wrap: wrap; gap: 1rem; padding: 1.15rem 1.5rem; background: #f8fafc; border-bottom: 1px solid #e2e8f0; }
+        .module-header-left { display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap; }
+        .module-num-badge { font-family: var(--font-mono); font-size: 0.82rem; font-weight: 800; color: #92400e; background: #fef3c7; border: 1px solid #fcd34d; padding: 0.25rem 0.6rem; border-radius: 5px; letter-spacing: 0.04em; }
+        .module-topic-title { font-size: 1.15rem; font-weight: 700; color: #0f172a; margin: 0; }
+        .module-header-right { display: flex; align-items: center; gap: 0.5rem; }
+        .module-view-btn { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; padding: 0.42rem 0.85rem; border-radius: 5px; cursor: pointer; border: 1px solid #cbd5e1; background: #ffffff; color: #334155; transition: all 0.15s ease; }
+        .module-view-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+        .module-view-btn.btn-view-sim.active { background: #334155; color: #ffffff; border-color: #334155; }
+        .module-view-btn.btn-view-pdf.active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+        .module-card-body { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 1.6rem; padding: 1.4rem 1.5rem; align-items: stretch; }
+        @media (max-width: 900px) { .module-card-body { grid-template-columns: 1fr; } }
+        .module-left-col { display: flex; flex-direction: column; justify-content: flex-start; }
+        .module-points-title { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; color: #334155; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.65rem; }
+        .module-points-list { margin: 0; padding-left: 1.15rem; color: #334155; font-size: 0.92rem; line-height: 1.6; }
+        .module-points-list li { margin-bottom: 0.45rem; }
+        .module-invariant-box { margin-top: 1.1rem; padding: 0.75rem 0.95rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 3px solid #334155; border-radius: 5px; }
+        .invariant-title { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 0.25rem; }
+        .invariant-content { font-size: 0.88rem; color: #0f172a; line-height: 1.5; }
+        .module-pdf-container { display: none; border-top: 1px solid #e2e8f0; background: #f1f5f9; }
+        .module-pdf-toolbar { display: flex; justify-content: flex-start; align-items: center; padding: 0.6rem 1.25rem; background: #e2e8f0; border-bottom: 1px solid #cbd5e1; }
+        .pdf-back-btn { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: #0f172a; background: #ffffff; border: 1px solid #94a3b8; padding: 0.3rem 0.75rem; border-radius: 4px; cursor: pointer; }
+        .pdf-download-link { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: #ffffff; background: #334155; padding: 0.35rem 0.85rem; border-radius: 4px; text-decoration: none; }
+        .module-pdf-frame { width: 100%; height: 680px; border: none; display: block; background: #ffffff; }
+        .compact-sim-pane { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.05rem; height: 100%; display: flex; flex-direction: column; justify-content: flex-start; }
+        .sim-header-row { display: flex; justify-content: flex-start; align-items: center; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 0.4rem; }
+        .sim-title { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: #0f172a; text-transform: uppercase; letter-spacing: 0.03em; }
+        .sim-controls-row { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center; margin-bottom: 0.65rem; }
+        .sim-slider-label { font-family: var(--font-mono); font-size: 0.75rem; color: #334155; display: inline-flex; align-items: center; gap: 0.35rem; }
+        .v-step-box { background: #ffffff; border: 1px solid #e2e8f0; border-left: 3px solid #334155; border-radius: 4px; padding: 0.55rem 0.7rem; margin-top: 0.35rem; font-family: var(--font-mono); font-size: 0.78rem; color: #1e293b; line-height: 1.5; }
+    
+        .sim-expand-link {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #0f172a;
+            text-decoration: none;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            padding: 0.22rem 0.55rem;
+            border-radius: 4px;
+            white-space: nowrap;
+            transition: all 0.15s ease;
+        }
+        .sim-expand-link:hover {
+            background: #e0f2fe;
+            color: #0284c7;
+            border-color: #38bdf8;
+        }
+    </style>
+</head>
+<body class="theme-teaching">
+
+<header class="site-header">
+    <div class="container header-inner">
+        <div class="site-brand">
+            <a href="index.html" class="site-title">Dr. Rishikant Rajdeepak</a>
+            <span class="site-tagline">D Y Patil International University, Akurdi, Pune</span>
+        </div>
+        <nav class="main-nav site-nav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="research.html">Research</a></li>
+                <li><a href="teaching.html" class="active">Teaching</a></li>
+                <li><a href="activities.html">Activities</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="container" style="padding: 2.5rem 0 4.5rem;">
+    <div class="acm-breadcrumb">
+        <a href="teaching.html">&larr; Back to Teaching</a> / Applied Computational Mathematics / <strong>Unit 6: Numerical Methods</strong>
+    </div>
+
+    <div style="margin-bottom: 2.2rem;">
+        <div class="acm-hero-badge">CSE1001 &bull; Applied Computational Mathematics &bull; Unit 6</div>
+        <h1 style="font-size: 2.3rem; color: #0f172a; margin-bottom: 0.6rem; letter-spacing: -0.02em;">Numerical Methods</h1>
+        <p style="font-size: 1.03rem; color: #475569; max-width: 880px; line-height: 1.65;">IEEE-754 floating-point error propagation, matrix conditioning, numerical root finding, polynomial interpolation, composite quadrature, and iterative linear & ODE solvers.</p>
+        <div style="margin-top: 1.15rem; font-size: 0.92rem; color: #64748b; border-left: 3px solid #334155; padding-left: 0.8rem;">
+            <strong>Instructor:</strong> Dr. Rishikant Rajdeepak<br>
+            <strong>University:</strong> D Y Patil International University, Akurdi, Pune
+        </div>
+    </div>
+
+    <section>
+        <h2 style="font-size: 1.75rem; color: #0f172a; margin-bottom: 0.8rem;">Modules</h2>
+        <div class="module-stack">
+            
+            <!-- M10 -->
+            <div class="module-card" id="module-u6m10">
+                <div class="module-card-header">
+                    <div class="module-header-left">
+                        <span class="module-num-badge">M10</span>
+                        <h3 class="module-topic-title">Floating-Point Arithmetic, Errors, and Conditioning</h3>
+                    </div>
+                    <div class="module-header-right">
+                        <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('u6m10', 'sim')">Lab</button>
+                        <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('u6m10', 'pdf')">PDF</button>
+                    </div>
+                </div>
+                <div class="module-card-body">
+                    <div class="module-left-col">
+                        <div class="module-points-title">Key Concepts</div>
+                        <ul class="module-points-list">
+                            <li>IEEE-754 floating-point arithmetic, machine epsilon \(\epsilon_{\text{mach}}\), round-off vs. truncation error, catastrophic cancellation</li>
+                            <li>Condition number \(\kappa(A) = \|A\|\|A^{-1}\|\) and perturbation bound \(\frac{\|\Delta\mathbf{x}\|}{\|\mathbf{x}\|} \le \kappa(A)\frac{\|\Delta\mathbf{b}\|}{\|\mathbf{b}\|}\)</li>
+                        </ul>
+                    </div>
+                    <div class="module-right-col">
+                        <div class="compact-sim-pane" id="sim-u6m10">
+                            <div class="sim-header-row">
+                                <div class="sim-title">&#9881; Matrix Conditioning Analyzer</div>
+                                <a href="assets/tools/acm-u6-m10-conditioning-errors-workbench.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
+                            </div>
+                            <div class="sim-controls-row">
+                        <label class="sim-slider-label">a: <input type="number" id="u6m10-a" value="1" step="0.5" style="width:45px;" oninput="renderU6M10()"></label>
+                        <label class="sim-slider-label">&epsilon;: <input type="number" id="u6m10-e" value="0.01" step="0.005" style="width:62px;" oninput="renderU6M10()"></label>
+                    </div>
+                    <div id="u6m10-out"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-pdf-container" style="display: none;">
+                    <div class="module-pdf-toolbar">
+                        <button type="button" class="pdf-back-btn" onclick="toggleModuleView('u6m10', 'sim')">&larr; Back to Lab</button>
+                        <a href="assets/docs/teaching/acm/ACM_U6_M10_Floating_Point_Errors_Conditioning.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
+                    </div>
+                    <iframe data-src="assets/docs/teaching/acm/ACM_U6_M10_Floating_Point_Errors_Conditioning.pdf" class="module-pdf-frame"></iframe>
+                </div>
+            </div>
+
+            <!-- M20 -->
+            <div class="module-card" id="module-u6m20">
+                <div class="module-card-header">
+                    <div class="module-header-left">
+                        <span class="module-num-badge">M20</span>
+                        <h3 class="module-topic-title">Numerical Root-Finding Algorithms</h3>
+                    </div>
+                    <div class="module-header-right">
+                        <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('u6m20', 'sim')">Lab</button>
+                        <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('u6m20', 'pdf')">PDF</button>
+                    </div>
+                </div>
+                <div class="module-card-body">
+                    <div class="module-left-col">
+                        <div class="module-points-title">Key Concepts</div>
+                        <ul class="module-points-list">
+                            <li>Bracketing solvers (Bisection, Regula Falsi) with guaranteed linear convergence</li>
+                            <li>Open solvers: Newton-Raphson \(x_{k+1} = x_k - \frac{f(x_k)}{f'(x_k)}\) (quadratic) and Secant method</li>
+                        </ul>
+                    </div>
+                    <div class="module-right-col">
+                        <div class="compact-sim-pane" id="sim-u6m20">
+                            <div class="sim-header-row">
+                                <div class="sim-title">&#9881; Newton-Raphson Iteration Solver</div>
+                                <a href="assets/tools/acm-u6-m20-root-finding-workbench.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
+                            </div>
+                            <div class="sim-controls-row">
+                        <label class="sim-slider-label">f(x): <input type="text" id="u6m20-expr" value="x^2 - 2" style="width:92px; font-family:monospace; font-size:0.74rem; padding:2px 4px; border:1px solid #cbd5e1; border-radius:4px;" oninput="renderU6M20()"></label>
+                        <label class="sim-slider-label">x₀: <input type="number" id="u6m20-x0" value="2" step="0.5" style="width:45px;" oninput="renderU6M20()"></label>
+                    </div>
+                    <div id="u6m20-out"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-pdf-container" style="display: none;">
+                    <div class="module-pdf-toolbar">
+                        <button type="button" class="pdf-back-btn" onclick="toggleModuleView('u6m20', 'sim')">&larr; Back to Lab</button>
+                        <a href="assets/docs/teaching/acm/ACM_U6_M20_Numerical_Root_Finding.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
+                    </div>
+                    <iframe data-src="assets/docs/teaching/acm/ACM_U6_M20_Numerical_Root_Finding.pdf" class="module-pdf-frame"></iframe>
+                </div>
+            </div>
+
+            <!-- M30 -->
+            <div class="module-card" id="module-u6m30">
+                <div class="module-card-header">
+                    <div class="module-header-left">
+                        <span class="module-num-badge">M30</span>
+                        <h3 class="module-topic-title">Interpolation and Numerical Quadrature</h3>
+                    </div>
+                    <div class="module-header-right">
+                        <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('u6m30', 'sim')">Lab</button>
+                        <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('u6m30', 'pdf')">PDF</button>
+                    </div>
+                </div>
+                <div class="module-card-body">
+                    <div class="module-left-col">
+                        <div class="module-points-title">Key Concepts</div>
+                        <ul class="module-points-list">
+                            <li>Lagrange / Newton polynomial interpolation and Runge's phenomenon (equispaced vs. Chebyshev nodes)</li>
+                            <li>Composite Trapezoidal (\(\mathcal{O}(h^2)\)) and Simpson's 1/3 (\(\mathcal{O}(h^4)\)) quadrature</li>
+                        </ul>
+                    </div>
+                    <div class="module-right-col">
+                        <div class="compact-sim-pane" id="sim-u6m30">
+                            <div class="sim-header-row">
+                                <div class="sim-title">&#9881; Composite Quadrature Error Lab</div>
+                                <a href="assets/tools/acm-u6-m30-interpolation-quadrature-workbench.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
+                            </div>
+                            <div class="sim-controls-row">
+                        <label class="sim-slider-label">f(x): <input type="text" id="u6m30-expr" value="x^2" style="width:70px; font-family:monospace; font-size:0.74rem; padding:2px 4px; border:1px solid #cbd5e1; border-radius:4px;" oninput="renderU6M30()"></label>
+                        <label class="sim-slider-label">[a,b]: [<input type="number" id="u6m30-a" value="0" step="0.5" style="width:36px;" oninput="renderU6M30()">,<input type="number" id="u6m30-b" value="2" step="0.5" style="width:36px;" oninput="renderU6M30()">]</label>
+                        <label class="sim-slider-label">n: <strong id="val-u6m30-n">4</strong> <input type="range" id="u6m30-n" min="2" max="20" step="2" value="4" oninput="renderU6M30()"></label>
+                    </div>
+                    <div id="u6m30-out"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-pdf-container" style="display: none;">
+                    <div class="module-pdf-toolbar">
+                        <button type="button" class="pdf-back-btn" onclick="toggleModuleView('u6m30', 'sim')">&larr; Back to Lab</button>
+                        <a href="assets/docs/teaching/acm/ACM_U6_M30_Interpolation_Numerical_Quadrature.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
+                    </div>
+                    <iframe data-src="assets/docs/teaching/acm/ACM_U6_M30_Interpolation_Numerical_Quadrature.pdf" class="module-pdf-frame"></iframe>
+                </div>
+            </div>
+
+            <!-- M40 -->
+            <div class="module-card" id="module-u6m40">
+                <div class="module-card-header">
+                    <div class="module-header-left">
+                        <span class="module-num-badge">M40</span>
+                        <h3 class="module-topic-title">Iterative Linear Solvers and Numerical ODEs</h3>
+                    </div>
+                    <div class="module-header-right">
+                        <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('u6m40', 'sim')">Lab</button>
+                        <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('u6m40', 'pdf')">PDF</button>
+                    </div>
+                </div>
+                <div class="module-card-body">
+                    <div class="module-left-col">
+                        <div class="module-points-title">Key Concepts</div>
+                        <ul class="module-points-list">
+                            <li>Jacobi and Gauss-Seidel iterative linear solvers (strict diagonal dominance sufficiency)</li>
+                            <li>ODE integrators: Forward Euler (\(\mathcal{O}(h)\)) vs. 4th-Order Runge-Kutta RK4 (\(\mathcal{O}(h^4)\))</li>
+                        </ul>
+                    </div>
+                    <div class="module-right-col">
+                        <div class="compact-sim-pane" id="sim-u6m40">
+                            <div class="sim-header-row">
+                                <div class="sim-title">&#9881; Euler Step-Size Stability Lab</div>
+                                <a href="assets/tools/acm-u6-m40-numerical-odes-workbench.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
+                            </div>
+                            <div class="sim-controls-row">
+                        <label class="sim-slider-label">y'=f(t,y): <input type="text" id="u6m40-expr" value="-y" style="width:74px; font-family:monospace; font-size:0.74rem; padding:2px 4px; border:1px solid #cbd5e1; border-radius:4px;" oninput="renderU6M40()"></label>
+                        <label class="sim-slider-label">y(0): <input type="number" id="u6m40-y0" value="1" step="0.5" style="width:42px;" oninput="renderU6M40()"></label>
+                        <label class="sim-slider-label">h: <input type="number" id="u6m40-h" value="0.25" min="0.05" max="1.0" step="0.05" style="width:48px;" oninput="renderU6M40()"></label>
+                    </div>
+                    <div style="height:145px; background:#fff; border-radius:4px; border:1px solid #e2e8f0; margin-bottom:0.35rem; overflow:hidden;">
+                        <canvas id="u6m40-canvas" style="width:100%; height:100%; display:block;"></canvas>
+                    </div>
+                    <div id="u6m40-out" style="font-family:var(--font-mono); font-size:0.76rem; color:#1e293b;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="module-pdf-container" style="display: none;">
+                    <div class="module-pdf-toolbar">
+                        <button type="button" class="pdf-back-btn" onclick="toggleModuleView('u6m40', 'sim')">&larr; Back to Lab</button>
+                        <a href="assets/docs/teaching/acm/ACM_U6_M40_Numerical_Linear_Solvers_ODEs.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
+                    </div>
+                    <iframe data-src="assets/docs/teaching/acm/ACM_U6_M40_Numerical_Linear_Solvers_ODEs.pdf" class="module-pdf-frame"></iframe>
+                </div>
+            </div>
+
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <p>&copy; 2026 Dr. Rishikant Rajdeepak &bull; D Y Patil International University, Akurdi, Pune</p>
+    </div>
+</footer>
+
+<script>
+function toggleModuleView(modId, mode) {
+    const card = document.getElementById('module-' + modId);
+    if (!card) return;
+    const body = card.querySelector('.module-card-body');
+    const pdfBox = card.querySelector('.module-pdf-container');
+    const simBtn = card.querySelector('.btn-view-sim');
+    const pdfBtn = card.querySelector('.btn-view-pdf');
+    if (mode === 'pdf') {
+        body.style.display = 'none';
+        pdfBox.style.display = 'block';
+        if (simBtn) simBtn.classList.remove('active');
+        if (pdfBtn) pdfBtn.classList.add('active');
+        const iframe = pdfBox.querySelector('iframe');
+        if (iframe && !iframe.getAttribute('src')) iframe.setAttribute('src', iframe.getAttribute('data-src'));
+    } else {
+        pdfBox.style.display = 'none';
+        body.style.display = 'grid';
+        if (pdfBtn) pdfBtn.classList.remove('active');
+        if (simBtn) simBtn.classList.add('active');
+    }
+}
+</script>
+<script src="assets/js/math-eval.js"></script>
+<script src="assets/js/acm-units-labs.js?v=20261127c"></script>
+</body>
+</html>

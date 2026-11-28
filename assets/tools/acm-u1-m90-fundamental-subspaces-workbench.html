@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M90: Four Fundamental Subspaces &amp; Rank-Nullity Workbench | Dr. Rishikant Rajdeepak</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+            onload="renderMathInElement(document.body);"></script>
+    <style>
+        :root {
+            --navy-deep: #0D233A; --navy-light: #1E3A5F; --slate-bg: #F8FAFC;
+            --card-bg: #FFFFFF; --border-color: #E2E8F0; --text-main: #1E293B;
+            --green-accent: #064E3B; --blue-accent: #2563EB;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background: var(--slate-bg); color: var(--text-main); line-height: 1.5; padding: 20px; }
+        .container { max-width: 1220px; margin: 0 auto; }
+        header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .inst-title { font-size: 0.78rem; letter-spacing: 1.4px; text-transform: uppercase; color: #FBBF24; font-weight: 700; margin-bottom: 3px; }
+        .course-title { font-size: 1.45rem; font-weight: 800; }
+        .module-subtitle { font-size: 1rem; color: #93C5FD; font-weight: 600; margin-bottom: 4px; }
+        .author-line { font-size: 0.86rem; color: #CBD5E1; }
+        .back-link { background: rgba(255,255,255,0.12); color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; border: 1px solid rgba(255,255,255,0.25); }
+        .card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 18px; margin-bottom: 20px; }
+        .card-title { font-size: 1.08rem; font-weight: 700; color: var(--navy-deep); margin-bottom: 12px; border-bottom: 2px solid var(--slate-bg); padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+        .workbench-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; }
+        @media (max-width: 920px) { .workbench-grid { grid-template-columns: 1fr; } }
+        canvas { width: 100%; height: 360px; background: #fff; border: 1px solid var(--border-color); border-radius: 8px; display: block; }
+        .mat-grid { display: inline-grid; gap: 6px; background: #F8FAFC; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); margin-bottom: 12px; }
+        .mat-grid input { width: 52px; padding: 5px; text-align: center; font-family: monospace; font-weight: 700; border: 1px solid #cbd5e1; border-radius: 4px; }
+        .sub-box { background: #F8FAFC; border: 1px solid var(--border-color); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; font-family: monospace; font-size: 0.81rem; }
+        .step-box { background: #fff; border: 1px solid var(--border-color); border-radius: 6px; padding: 12px; font-family: monospace; font-size: 0.82rem; overflow-x: auto; }
+        .btn { background: var(--navy-deep); color: white; border: none; padding: 6px 11px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.82rem; }
+        .btn-outline { background: transparent; color: var(--navy-deep); border: 1px solid var(--border-color); }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div>
+            <div class="inst-title">D Y Patil International University, Akurdi, Pune</div>
+            <div class="course-title">Applied Computational Mathematics &bull; Unit 1: Linear Algebra</div>
+            <div class="module-subtitle">M90: Four Fundamental Subspaces &amp; Rank-Nullity Workbench (Sim + Tool)</div>
+            <div class="author-line">Dr. Rishikant Rajdeepak &bull; School of Computer Science Engineering &amp; Applications</div>
+        </div>
+        <a href="../../acm-linear-algebra.html#module-m90" class="back-link">&larr; Back to Unit 1</a>
+    </header>
+
+    <div class="card">
+        <div class="card-title">
+            <span>Fundamental Theorem of Linear Algebra: \(\text{Row}(A) \perp \text{Null}(A)\) &amp; \(\text{Col}(A) \perp \text{Null}(A^T)\)</span>
+            <div style="display:flex; gap:8px;">
+                <select id="sz" onchange="setSize(this.value)" style="padding:5px 8px; border-radius:6px; border:1px solid #cbd5e1; font-weight:600;">
+                    <option value="2x2">2 &times; 2</option>
+                    <option value="2x3" selected>2 &times; 3</option>
+                    <option value="3x2">3 &times; 2</option>
+                    <option value="3x3">3 &times; 3</option>
+                </select>
+                <button class="btn btn-outline" onclick="loadRank1()">Rank-1 Example</button>
+            </div>
+        </div>
+
+        <div class="workbench-grid">
+            <canvas id="fsubCanvas"></canvas>
+            <div>
+                <div style="font-size:0.84rem; font-weight:700; margin-bottom:6px; color:var(--navy-deep);">Matrix \(A\) (\(m \times n\)):</div>
+                <div id="matInput" class="mat-grid"></div>
+                <div id="subResults"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title"><span>RREF of \(A\) and \(A^T\) (Step-by-Step Basis Derivation)</span></div>
+        <div id="rrefDetails" class="step-box"></div>
+    </div>
+</div>
+
+<script>
+let m = 2, n = 3;
+let A = [[1, 0, 2], [0, 1, 3]];
+
+function setSize(v) {
+    [m, n] = v.split('x').map(Number);
+    if (m===2 && n===2) A = [[1, 2], [2, 4]];
+    else if (m===2 && n===3) A = [[1, 0, 2], [0, 1, 3]];
+    else if (m===3 && n===2) A = [[1, 0], [0, 1], [1, 1]];
+    else A = [[1, 2, 1], [0, 1, 1], [1, 3, 2]];
+    buildMat(); solveAll();
+}
+
+function loadRank1() {
+    if (m===2 && n===2) A = [[1, 2], [2, 4]];
+    else if (m===2 && n===3) A = [[1, 2, 3], [2, 4, 6]];
+    else if (m===3 && n===2) A = [[1, 2], [2, 4], [-1, -2]];
+    else A = [[1, 2, 1], [2, 4, 2], [-1, -2, -1]];
+    buildMat(); solveAll();
+}
+
+function buildMat() {
+    const g = document.getElementById('matInput');
+    g.style.gridTemplateColumns = `repeat(${n}, 52px)`;
+    let h = '';
+    for (let r=0; r<m; r++) for (let c=0; c<n; c++) {
+        h += `<input type="number" step="0.5" value="${A[r][c]}" oninput="A[${r}][${c}]=parseFloat(this.value)||0; solveAll()">`;
+    }
+    g.innerHTML = h;
+}
+
+function rref(mat) {
+    const rows = mat.length, cols = mat[0].length;
+    let M = mat.map(r => [...r]), pr = 0, pivCols = [];
+    for (let c=0; c<cols && pr<rows; c++) {
+        let best = pr;
+        for (let r=pr+1; r<rows; r++) if (Math.abs(M[r][c]) > Math.abs(M[best][c])) best = r;
+        if (Math.abs(M[best][c]) < 1e-9) continue;
+        if (best !== pr) [M[pr], M[best]] = [M[best], M[pr]];
+        let piv = M[pr][c];
+        for (let j=c; j<cols; j++) M[pr][j] /= piv;
+        for (let r=0; r<rows; r++) {
+            if (r!==pr && Math.abs(M[r][c])>1e-9) {
+                let f = M[r][c];
+                for (let j=c; j<cols; j++) M[r][j] -= f*M[pr][j];
+            }
+        }
+        pivCols.push(c); pr++;
+    }
+    return { R: M, pivCols, rank: pivCols.length };
+}
+
+function nullSpace(R, pivCols, cols) {
+    const basis = [];
+    for (let c=0; c<cols; c++) {
+        if (!pivCols.includes(c)) {
+            let v = Array(cols).fill(0); v[c] = 1;
+            pivCols.forEach((pc, rIdx) => { v[pc] = -R[rIdx][c]; });
+            basis.push(v);
+        }
+    }
+    return basis;
+}
+
+const fmtV = v => `[${v.map(x => (Math.abs(x)<1e-9?0:x).toFixed(2)).join(', ')}]ᵀ`;
+const fmtM = M => M.map(r => '[ ' + r.map(v => (Math.abs(v)<1e-9?'0.00':v.toFixed(2)).padStart(6)).join(' ') + ' ]').join('\n');
+
+function solveAll() {
+    const resA = rref(A);
+    const AT = A[0].map((_, c) => A.map(r => r[c]));
+    const resAT = rref(AT);
+
+    const r = resA.rank;
+    const colBasis = resA.pivCols.map(c => A.map(row => row[c]));
+    const rowBasis = resA.R.slice(0, r);
+    const nullBasis = nullSpace(resA.R, resA.pivCols, n);
+    const leftNullBasis = nullSpace(resAT.R, resAT.pivCols, m);
+
+    document.getElementById('subResults').innerHTML = `
+        <div class="sub-box" style="border-left:4px solid #2563EB;">
+            <strong style="color:#2563EB;">1. Col(A) ⊆ ℝ^${m}</strong> (dim = ${r}): ${colBasis.map(fmtV).join(', ') || '{0}'}
+        </div>
+        <div class="sub-box" style="border-left:4px solid #064E3B;">
+            <strong style="color:#064E3B;">2. Row(A) ⊆ ℝ^${n}</strong> (dim = ${r}): ${rowBasis.map(fmtV).join(', ') || '{0}'}
+        </div>
+        <div class="sub-box" style="border-left:4px solid #D97706;">
+            <strong style="color:#D97706;">3. Null(A) ⊆ ℝ^${n}</strong> (dim = ${n-r}): ${nullBasis.map(fmtV).join(', ') || '{0}'}
+        </div>
+        <div class="sub-box" style="border-left:4px solid #B91C1C;">
+            <strong style="color:#B91C1C;">4. Null(Aᵀ) ⊆ ℝ^${m}</strong> (dim = ${m-r}): ${leftNullBasis.map(fmtV).join(', ') || '{0}'}
+        </div>
+        <div style="font-family:monospace; font-size:0.8rem; color:#0F172A; font-weight:700;">
+            Rank-Nullity: ${r} + ${n-r} = ${n} (domain) &bull; ${r} + ${m-r} = ${m} (codomain)
+        </div>
+    `;
+
+    document.getElementById('rrefDetails').innerHTML =
+        `<pre style="margin:0; white-space:pre-wrap;">RREF(A) [rank = ${r}]:\n${fmtM(resA.R)}\n\nRREF(Aᵀ) [rank = ${resAT.rank}]:\n${fmtM(resAT.R)}</pre>`;
+
+    drawDiagram(r, m, n);
+}
+
+function drawDiagram(r, m, n) {
+    const canvas = document.getElementById('fsubCanvas');
+    const ctx = canvas.getContext('2d');
+    const w = canvas.parentElement.clientWidth, h = 360, dpr = window.devicePixelRatio || 1;
+    canvas.width = w*dpr; canvas.height = h*dpr; ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, w, h);
+
+    // Strang-style Orthogonal Complement Diagram
+    const lx = w * 0.27, rx = w * 0.73, cy = h * 0.5;
+    ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#0D233A';
+    ctx.fillText(`Domain ℝ^${n}`, lx, 32);
+    ctx.fillText(`Codomain ℝ^${m}`, rx, 32);
+
+    // Left boxes: Row(A) top, Null(A) bottom
+    drawSubspaceBox(ctx, lx, cy - 65, 160, 100, '#DCFCE7', '#064E3B', `Row(A)`, `dim = ${r}`);
+    drawSubspaceBox(ctx, lx, cy + 65, 160, 100, '#FEF3C7', '#D97706', `Null(A)`, `dim = ${n-r}`);
+    ctx.fillStyle = '#0F172A'; ctx.font = 'bold 14px monospace';
+    ctx.fillText('⊥', lx, cy + 4);
+
+    // Right boxes: Col(A) top, Null(A^T) bottom
+    drawSubspaceBox(ctx, rx, cy - 65, 160, 100, '#DBEAFE', '#2563EB', `Col(A)`, `dim = ${r}`);
+    drawSubspaceBox(ctx, rx, cy + 65, 160, 100, '#FEE2E2', '#B91C1C', `Null(Aᵀ)`, `dim = ${m-r}`);
+    ctx.fillStyle = '#0F172A'; ctx.font = 'bold 14px monospace';
+    ctx.fillText('⊥', rx, cy + 4);
+
+    // Mapping arrow A: Row(A) <-> Col(A)
+    ctx.strokeStyle = '#064E3B'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(lx + 85, cy - 65); ctx.lineTo(rx - 85, cy - 65); ctx.stroke();
+    ctx.fillStyle = '#064E3B'; ctx.font = 'bold 11px monospace';
+    ctx.fillText('Invertible A (r ↔ r)', w/2, cy - 75);
+
+    // Null(A) -> 0
+    ctx.strokeStyle = '#D97706'; ctx.lineWidth = 1.8; ctx.setLineDash([5,4]);
+    ctx.beginPath(); ctx.moveTo(lx + 85, cy + 65); ctx.lineTo(rx - 95, cy - 12); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#D97706'; ctx.fillText('A·x = 0', w/2, cy + 45);
+}
+
+function drawSubspaceBox(ctx, cx, cy, bw, bh, bg, border, title, sub) {
+    ctx.fillStyle = bg; ctx.strokeStyle = border; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(cx - bw/2, cy - bh/2, bw, bh, 8); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = border; ctx.font = 'bold 13px monospace'; ctx.textAlign = 'center';
+    ctx.fillText(title, cx, cy - 6);
+    ctx.font = '12px monospace'; ctx.fillStyle = '#1E293B';
+    ctx.fillText(sub, cx, cy + 16);
+}
+
+buildMat(); solveAll();
+</script>
+</body>
+</html>

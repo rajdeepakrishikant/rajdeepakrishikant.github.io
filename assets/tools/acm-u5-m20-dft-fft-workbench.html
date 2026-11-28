@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U5 M20: DFT &amp; FFT Spectrum Analyzer Workbench | Dr. Rishikant Rajdeepak</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+    <script src="../js/math-eval.js"></script>
+    <style>
+        :root { --navy:#0D233A; --navy2:#1E3A5F; --bg:#F8FAFC; --card:#FFF; --bd:#E2E8F0; --txt:#1E293B; --acc:#4F46E5; }
+        * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+        body { background:var(--bg); color:var(--txt); padding:20px; line-height:1.5; }
+        .container { max-width:1240px; margin:0 auto; }
+        header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .inst { font-size:0.76rem; letter-spacing:1.2px; text-transform:uppercase; color:#B45309; font-weight:700; }
+        .ct { font-size:1.4rem; font-weight:800; }
+        .sub { font-size:0.98rem; color:#B45309; font-weight:700; }
+        .auth { font-size:0.84rem; color:#475569; margin-top:3px; }
+        .back { background:#FFFFFF; color:#0F172A; text-decoration:none; padding:7px 13px; border-radius:6px; font-size:0.83rem; font-weight:700; border:1px solid #CBD5E1; }
+        .card { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:18px; margin-bottom:18px; }
+        .ctitle { font-size:1.05rem; font-weight:700; color:var(--navy); border-bottom:2px solid var(--bg); padding-bottom:8px; margin-bottom:12px; }
+        .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+        @media(max-width:900px){ .grid2 { grid-template-columns:1fr; } }
+        canvas { width:100%; height:340px; background:#fff; border:1px solid var(--bd); border-radius:8px; display:block; }
+        .ctrl { display:flex; flex-wrap:wrap; gap:12px; align-items:center; background:#F8FAFC; padding:10px 14px; border-radius:8px; border:1px solid var(--bd); margin-bottom:12px; font-family:monospace; font-size:0.84rem; }
+        .expr-in { flex:1; min-width:240px; padding:6px 10px; border:1.5px solid #94a3b8; border-radius:6px; font-family:monospace; font-size:0.9rem; font-weight:700; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div>
+            <div class="inst">D Y Patil International University, Akurdi, Pune</div>
+            <div class="ct">Applied Computational Mathematics &bull; Unit 5: Fourier Analysis &amp; Transforms</div>
+            <div class="sub">M20: Custom Signal \(x(t)\) DFT &amp; FFT Frequency Spectrum Analyzer</div>
+            <div class="auth">Dr. Rishikant Rajdeepak &bull; School of Computer Science Engineering &amp; Applications</div>
+        </div>
+        <a href="../../acm-fourier-transforms.html#module-u5m20" class="back">&larr; Back to Unit 5</a>
+    </header>
+    <div class="card">
+        <div class="ctitle"><span>Enter Any Signal \(x(t)\) on \(t \in [0, 1]\) &rarr; 32-Point DFT Spectrum \(|X[k]|\)</span></div>
+        <div class="ctrl">
+            <span><strong>x(t) =</strong></span>
+            <input type="text" id="expr" class="expr-in" value="sin(2*pi*3*t) + 0.6*cos(2*pi*7*t)" oninput="solve()">
+        </div>
+        <div class="grid2">
+            <div><div style="font-size:0.82rem; font-weight:700; margin-bottom:4px;">Sampled Signal \(x[n] = x(n/32)\)</div><canvas id="tCanvas"></canvas></div>
+            <div><div style="font-size:0.82rem; font-weight:700; margin-bottom:4px;">DFT Magnitude Spectrum \(|X[k]|\) (k = 0..15)</div><canvas id="fCanvas"></canvas></div>
+        </div>
+        <div id="out" style="margin-top:12px; font-family:monospace; font-size:0.84rem; background:#F8FAFC; padding:10px 14px; border-radius:6px; border:1px solid var(--bd);"></div>
+    </div>
+</div>
+<script>
+function solve() {
+    const fn = MathEval.compile(document.getElementById('expr').value, ['t']);
+    const out = document.getElementById('out');
+    if(!fn) { out.innerHTML = `<span style="color:#B91C1C;font-weight:700;">Syntax error in x(t).</span>`; return; }
+    const N = 32;
+    let x = [];
+    for(let n=0; n<N; n++) x.push(fn(n/N));
+    let mag = [];
+    for(let k=0; k<N/2; k++) {
+        let re=0, im=0;
+        for(let n=0; n<N; n++) { const ang = 2*Math.PI*k*n/N; re += x[n]*Math.cos(ang); im -= x[n]*Math.sin(ang); }
+        mag.push(Math.hypot(re, im));
+    }
+    const maxM = Math.max(...mag, 1e-6);
+    const peaks = mag.map((m,k)=>[m,k]).filter(([m])=>m > 0.25*maxM).map(([m,k])=>`k=${k} (|X[${k}]|=${m.toFixed(2)})`).join(', ');
+    const timeEnergy = x.reduce((s,v)=>s+v*v, 0);
+    out.innerHTML = `
+        <div><strong>Step 1 (Uniform Sampling, N=32):</strong> x[0..3] = [${x.slice(0,4).map(v=>v.toFixed(3)).join(', ')}, ...]</div>
+        <div><strong>Step 2 (Complexity):</strong> Direct DFT = 1,024 ops vs. Radix-2 FFT = 160 ops</div>
+        <div><strong>Step 3 (Dominant Frequency Bins):</strong> ${peaks || 'DC (k=0)'}</div>
+        <div style="color:#064E3B; font-weight:700;"><strong>Step 4 (Signal Energy ∑|x[n]|²):</strong> ${timeEnergy.toFixed(3)}</div>
+    `;
+
+    const tc=document.getElementById('tCanvas'), tctx=tc.getContext('2d'), w=tc.parentElement.clientWidth, h=340, dpr=window.devicePixelRatio||1;
+    tc.width=w*dpr; tc.height=h*dpr; tctx.scale(dpr,dpr); tctx.clearRect(0,0,w,h);
+    tctx.strokeStyle='#cbd5e1'; tctx.beginPath(); tctx.moveTo(0,h/2); tctx.lineTo(w,h/2); tctx.stroke();
+    tctx.strokeStyle='#0284C7'; tctx.lineWidth=2; tctx.beginPath();
+    x.forEach((v,n)=>{ const px=15+(n/(N-1))*(w-30), py=h/2-v*75; n===0?tctx.moveTo(px,py):tctx.lineTo(px,py); tctx.fillStyle='#0F172A'; tctx.fillRect(px-2,py-2,4,4); });
+    tctx.stroke();
+
+    const fc=document.getElementById('fCanvas'), fctx=fc.getContext('2d'), wf=fc.parentElement.clientWidth;
+    fc.width=wf*dpr; fc.height=h*dpr; fctx.scale(dpr,dpr); fctx.clearRect(0,0,wf,h);
+    const bw=(wf-30)/16;
+    fctx.strokeStyle='#94a3b8'; fctx.beginPath(); fctx.moveTo(15,h-25); fctx.lineTo(wf-15,h-25); fctx.stroke();
+    mag.forEach((m, k)=>{
+        const bh=(m/maxM)*(h-60);
+        fctx.fillStyle = m > 0.25*maxM ? '#4F46E5' : '#CBD5E1';
+        fctx.fillRect(18+k*bw, h-25-bh, bw*0.68, bh);
+        fctx.fillStyle='#475569'; fctx.font='10px monospace'; fctx.fillText(k, 20+k*bw, h-10);
+    });
+}
+solve();
+</script>
+</body>
+</html>

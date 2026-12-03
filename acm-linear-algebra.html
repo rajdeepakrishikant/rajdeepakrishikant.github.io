@@ -114,7 +114,7 @@
         /* Top Header Row */
         .module-card-header {
             display: flex;
-            justify-content: flex-start;
+            justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 0.8rem;
@@ -217,7 +217,7 @@
         }
         .module-pdf-toolbar {
             display: flex;
-            justify-content: flex-start;
+            justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 0.6rem;
@@ -278,7 +278,7 @@
         }
         .sim-header-row {
             display: flex;
-            justify-content: flex-start;
+            justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 0.4rem;
@@ -315,11 +315,9 @@
             color: #064e3b;
         }
         .sim-tab-btn.active {
-            background: #064e3b;
-            color: #ffffff;
-            border-color: #064e3b;
+            background: #fef3c7; color: #92400e; border-color: #d97706;
         }
-        .sim-expand-link {
+        .sim-expand-link { margin-left: auto;
             font-family: var(--font-mono);
             font-size: 0.72rem;
             font-weight: 700;
@@ -558,6 +556,7 @@
                     <div class="module-header-right">
                         <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('m10', 'sim')">Lab</button>
                         <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('m10', 'pdf')">PDF</button>
+                        <button type="button" class="module-view-btn" disabled title="Video coming soon" style="opacity:0.45; cursor:not-allowed;">Video</button>
                     </div>
                 </div>
                 <div class="module-card-body">
@@ -572,7 +571,6 @@
                     <div class="module-right-col">
                         <div class="compact-sim-pane" id="sim-m10">
                             <div class="sim-header-row">
-                                <div class="sim-title">&#9881; Matrix Algebra Operations</div>
                                 <div style="display:flex; align-items:center; gap:0.4rem;">
                                     <div class="sim-tab-group">
                                         <button type="button" class="sim-tab-btn active" onclick="setM10Mode('add', this)">A + B</button>
@@ -580,7 +578,7 @@
                                         <button type="button" class="sim-tab-btn" onclick="setM10Mode('dot', this)">AB</button>
                                         <button type="button" class="sim-tab-btn" onclick="setM10Mode('transpose', this)">A&#7488;</button>
                                     </div>
-                                    <a href="assets/tools/acm-u1-m10-matrix-multiplier.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
+                                    
                                 </div>
                             </div>
                             <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap; margin-bottom:0.5rem; background:#ffffff; border:1px solid #e2e8f0; padding:0.35rem 0.55rem; border-radius:5px;">
@@ -609,9 +607,8 @@
                 <div class="module-pdf-container" style="display: none;">
                     <div class="module-pdf-toolbar">
                         <button type="button" class="pdf-back-btn" onclick="toggleModuleView('m10', 'sim')">&larr; Back to Lab</button>
-                        <a href="assets/docs/teaching/acm/ACM_U1_M10_Matrix_Algebra.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
                     </div>
-                    <iframe data-src="assets/docs/teaching/acm/ACM_U1_M10_Matrix_Algebra.pdf" class="module-pdf-frame"></iframe>
+                    <iframe data-src="assets/docs/teaching/acm/ACM_U1_M10_Matrix_Algebra.pdf#toolbar=0&navpanes=0" class="module-pdf-frame"></iframe>
                 </div>
             </div>
 
@@ -625,6 +622,7 @@
                     <div class="module-header-right">
                         <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('m20', 'sim')">Lab</button>
                         <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('m20', 'pdf')">PDF</button>
+                        <button type="button" class="module-view-btn" disabled title="Video coming soon" style="opacity:0.45; cursor:not-allowed;">Video</button>
                     </div>
                 </div>
                 <div class="module-card-body">
@@ -639,7 +637,6 @@
                     <div class="module-right-col">
                         <div class="compact-sim-pane" id="sim-m20">
                             <div class="sim-header-row">
-                                <div class="sim-title">&#9881; Gauss-Jordan Solvability Engine</div>
                                 <div style="display:flex; align-items:center; gap:0.4rem;">
                                     <div class="sim-tab-group">
                                         <button type="button" class="sim-tab-btn active" onclick="loadM20Preset('unique', this)">Unique</button>
@@ -669,9 +666,8 @@
                 <div class="module-pdf-container" style="display: none;">
                     <div class="module-pdf-toolbar">
                         <button type="button" class="pdf-back-btn" onclick="toggleModuleView('m20', 'sim')">&larr; Back to Lab</button>
-                        <a href="assets/docs/teaching/acm/ACM_U1_M20_Linear_Systems.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
                     </div>
-                    <iframe data-src="assets/docs/teaching/acm/ACM_U1_M20_Linear_Systems.pdf" class="module-pdf-frame"></iframe>
+                    <iframe data-src="assets/docs/teaching/acm/ACM_U1_M20_Linear_Systems.pdf#toolbar=0&navpanes=0" class="module-pdf-frame"></iframe>
                 </div>
             </div>
 
@@ -685,6 +681,7 @@
                     <div class="module-header-right">
                         <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('m30', 'sim')">Lab</button>
                         <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('m30', 'pdf')">PDF</button>
+                        <button type="button" class="module-view-btn" disabled title="Video coming soon" style="opacity:0.45; cursor:not-allowed;">Video</button>
                     </div>
                 </div>
                 <div class="module-card-body">
@@ -699,8 +696,7 @@
                     <div class="module-right-col">
                         <div class="compact-sim-pane" id="sim-m30">
                             <div class="sim-header-row">
-                                <div class="sim-title">&#9881; Gauss-Jordan [A | I] &amp; Pivot Determinant</div>
-                                <a href="assets/tools/acm-u1-m30-matrix-inverter.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
+                                
                             </div>
                             <div class="sim-controls-row">
                                 <label class="sim-slider-label">a: <input type="number" id="m30-a" value="2" step="0.5" style="width:45px;" oninput="solveM30()"></label>
@@ -715,9 +711,8 @@
                 <div class="module-pdf-container" style="display: none;">
                     <div class="module-pdf-toolbar">
                         <button type="button" class="pdf-back-btn" onclick="toggleModuleView('m30', 'sim')">&larr; Back to Lab</button>
-                        <a href="assets/docs/teaching/acm/ACM_U1_M30_Matrix_Inversion_Determinants.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
                     </div>
-                    <iframe data-src="assets/docs/teaching/acm/ACM_U1_M30_Matrix_Inversion_Determinants.pdf" class="module-pdf-frame"></iframe>
+                    <iframe data-src="assets/docs/teaching/acm/ACM_U1_M30_Matrix_Inversion_Determinants.pdf#toolbar=0&navpanes=0" class="module-pdf-frame"></iframe>
                 </div>
             </div>
 
@@ -731,6 +726,7 @@
                     <div class="module-header-right">
                         <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('m40', 'sim')">Lab</button>
                         <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('m40', 'pdf')">PDF</button>
+                        <button type="button" class="module-view-btn" disabled title="Video coming soon" style="opacity:0.45; cursor:not-allowed;">Video</button>
                     </div>
                 </div>
                 <div class="module-card-body">
@@ -744,14 +740,13 @@
                     <div class="module-right-col">
                         <div class="compact-sim-pane" id="sim-m40">
                             <div class="sim-header-row">
-                                <div class="sim-title">&#9881; Subspace Geometry &amp; Axiom Validator</div>
                                 <div style="display:flex; align-items:center; gap:0.4rem;">
                                     <div class="sim-tab-group">
                                         <button type="button" class="sim-tab-btn active" onclick="setM40Preset('line0', this)">Line 0</button>
                                         <button type="button" class="sim-tab-btn" onclick="setM40Preset('affine', this)">Affine</button>
                                         <button type="button" class="sim-tab-btn" onclick="setM40Preset('quadrant1', this)">Quadrant 1</button>
                                     </div>
-                                    <a href="assets/tools/acm-u1-m40-subspaces-visualizer.html" target="_blank" class="sim-expand-link" title="Open Full 2D/3D Workbench in New Tab">Full View &#8599;</a>
+                                    
                                 </div>
                             </div>
                             <div class="sim-controls-row" style="margin-bottom:0.4rem;">
@@ -769,9 +764,8 @@
                 <div class="module-pdf-container" style="display: none;">
                     <div class="module-pdf-toolbar">
                         <button type="button" class="pdf-back-btn" onclick="toggleModuleView('m40', 'sim')">&larr; Back to Lab</button>
-                        <a href="assets/docs/teaching/acm/ACM_U1_M40_Vector_Spaces_Subspaces.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
                     </div>
-                    <iframe data-src="assets/docs/teaching/acm/ACM_U1_M40_Vector_Spaces_Subspaces.pdf" class="module-pdf-frame"></iframe>
+                    <iframe data-src="assets/docs/teaching/acm/ACM_U1_M40_Vector_Spaces_Subspaces.pdf#toolbar=0&navpanes=0" class="module-pdf-frame"></iframe>
                 </div>
             </div>
 
@@ -785,6 +779,7 @@
                     <div class="module-header-right">
                         <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('m50', 'sim')">Lab</button>
                         <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('m50', 'pdf')">PDF</button>
+                        <button type="button" class="module-view-btn" disabled title="Video coming soon" style="opacity:0.45; cursor:not-allowed;">Video</button>
                     </div>
                 </div>
                 <div class="module-card-body">
@@ -798,14 +793,13 @@
                     <div class="module-right-col">
                         <div class="compact-sim-pane" id="sim-m50">
                             <div class="sim-header-row">
-                                <div class="sim-title">&#9881; Vector Span Visualizer</div>
                                 <div style="display:flex; gap:0.35rem; align-items:center; flex-wrap:wrap;">
                                 <div class="sim-tab-group">
                                     <button type="button" class="sim-tab-btn active" onclick="loadM50Preset('independent', this)">Span = ℝ² (Plane)</button>
                                     <button type="button" class="sim-tab-btn" onclick="loadM50Preset('collinear', this)">Span = 1D Line</button>
                                     <button type="button" class="sim-tab-btn" onclick="loadM50Preset('orthogonal', this)">Orthogonal Basis</button>
                                 </div>
-                                    <a href="assets/tools/acm-u1-m50-span-workbench.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
+                                    
                             
                                 </div></div>
                             <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:0.45rem 0.65rem; margin-bottom:0.45rem;">
@@ -854,9 +848,8 @@
                 <div class="module-pdf-container" style="display: none;">
                     <div class="module-pdf-toolbar">
                         <button type="button" class="pdf-back-btn" onclick="toggleModuleView('m50', 'sim')">&larr; Back to Lab</button>
-                        <a href="assets/docs/teaching/acm/ACM_U1_M50_Linear_Combinations_Span.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
                     </div>
-                    <iframe data-src="assets/docs/teaching/acm/ACM_U1_M50_Linear_Combinations_Span.pdf" class="module-pdf-frame"></iframe>
+                    <iframe data-src="assets/docs/teaching/acm/ACM_U1_M50_Linear_Combinations_Span.pdf#toolbar=0&navpanes=0" class="module-pdf-frame"></iframe>
                 </div>
             </div>
 
@@ -870,6 +863,7 @@
                     <div class="module-header-right">
                         <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('m60', 'sim')">Lab</button>
                         <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('m60', 'pdf')">PDF</button>
+                        <button type="button" class="module-view-btn" disabled title="Video coming soon" style="opacity:0.45; cursor:not-allowed;">Video</button>
                     </div>
                 </div>
                 <div class="module-card-body">
@@ -884,13 +878,12 @@
                     <div class="module-right-col">
                         <div class="compact-sim-pane" id="sim-m60">
                             <div class="sim-header-row">
-                                <div class="sim-title">&#9881; Linear Independence Tester</div>
                                 <div style="display:flex; gap:0.35rem; align-items:center; flex-wrap:wrap;">
                                 <div class="sim-tab-group">
                                     <button type="button" class="sim-tab-btn active" onclick="loadM60Preset('indep', this)">Independent</button>
                                     <button type="button" class="sim-tab-btn" onclick="loadM60Preset('dep', this)">Dependent</button>
                                 </div>
-                                    <a href="assets/tools/acm-u1-m60-independence-workbench.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
+                                    
                             
                                 </div></div>
                             <div style="display:flex; gap:0.4rem; align-items:center; margin-bottom:0.4rem; font-family:var(--font-mono); font-size:0.75rem;">
@@ -904,9 +897,8 @@
                 <div class="module-pdf-container" style="display: none;">
                     <div class="module-pdf-toolbar">
                         <button type="button" class="pdf-back-btn" onclick="toggleModuleView('m60', 'sim')">&larr; Back to Lab</button>
-                        <a href="assets/docs/teaching/acm/ACM_U1_M60_Linear_Independence_Dependence.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
                     </div>
-                    <iframe data-src="assets/docs/teaching/acm/ACM_U1_M60_Linear_Independence_Dependence.pdf" class="module-pdf-frame"></iframe>
+                    <iframe data-src="assets/docs/teaching/acm/ACM_U1_M60_Linear_Independence_Dependence.pdf#toolbar=0&navpanes=0" class="module-pdf-frame"></iframe>
                 </div>
             </div>
 
@@ -920,6 +912,7 @@
                     <div class="module-header-right">
                         <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('m70', 'sim')">Lab</button>
                         <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('m70', 'pdf')">PDF</button>
+                        <button type="button" class="module-view-btn" disabled title="Video coming soon" style="opacity:0.45; cursor:not-allowed;">Video</button>
                     </div>
                 </div>
                 <div class="module-card-body">
@@ -933,7 +926,6 @@
                     <div class="module-right-col">
                         <div class="compact-sim-pane" id="sim-m70">
                             <div class="sim-header-row">
-                                <div class="sim-title">&#9881; Basis &amp; Dimension Criterion</div>
                                 <div style="display:flex; gap:0.35rem; align-items:center; flex-wrap:wrap;">
                                 <div class="sim-tab-group">
                                     <button type="button" class="sim-tab-btn active" onclick="loadM70Preset('valid', this)">Valid Basis</button>
@@ -953,9 +945,8 @@
                 <div class="module-pdf-container" style="display: none;">
                     <div class="module-pdf-toolbar">
                         <button type="button" class="pdf-back-btn" onclick="toggleModuleView('m70', 'sim')">&larr; Back to Lab</button>
-                        <a href="assets/docs/teaching/acm/ACM_U1_M70_Bases_Dimension.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
                     </div>
-                    <iframe data-src="assets/docs/teaching/acm/ACM_U1_M70_Bases_Dimension.pdf" class="module-pdf-frame"></iframe>
+                    <iframe data-src="assets/docs/teaching/acm/ACM_U1_M70_Bases_Dimension.pdf#toolbar=0&navpanes=0" class="module-pdf-frame"></iframe>
                 </div>
             </div>
 
@@ -969,6 +960,7 @@
                     <div class="module-header-right">
                         <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('m80', 'sim')">Lab</button>
                         <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('m80', 'pdf')">PDF</button>
+                        <button type="button" class="module-view-btn" disabled title="Video coming soon" style="opacity:0.45; cursor:not-allowed;">Video</button>
                     </div>
                 </div>
                 <div class="module-card-body">
@@ -982,13 +974,12 @@
                     <div class="module-right-col">
                         <div class="compact-sim-pane" id="sim-m80">
                             <div class="sim-header-row">
-                                <div class="sim-title">&#9881; Coordinate Transformation Engine</div>
                                 <div class="sim-controls-row" style="margin:0;">
                                     <label class="sim-slider-label">c₁: <input type="number" id="m80-c1" value="2" step="1" style="width:38px;" oninput="solveM80()"></label>
                                     <label class="sim-slider-label">c₂: <input type="number" id="m80-c2" value="3" step="1" style="width:38px;" oninput="solveM80()"></label>
                                 </div>
                             
-                                <a href="assets/tools/acm-u1-m80-change-of-basis-workbench.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a></div>
+                                </div>
                             <div class="sim-controls-row" style="margin-bottom:0.35rem; font-family:var(--font-mono); font-size:0.74rem;">
                                 <span>b₁:[<input type="number" id="m80-b1x" value="2" step="0.5" style="width:34px;" oninput="solveM80()">,<input type="number" id="m80-b1y" value="1" step="0.5" style="width:34px;" oninput="solveM80()">]</span>
                                 <span>b₂:[<input type="number" id="m80-b2x" value="-1" step="0.5" style="width:34px;" oninput="solveM80()">,<input type="number" id="m80-b2y" value="1" step="0.5" style="width:34px;" oninput="solveM80()">]</span>
@@ -1000,9 +991,8 @@
                 <div class="module-pdf-container" style="display: none;">
                     <div class="module-pdf-toolbar">
                         <button type="button" class="pdf-back-btn" onclick="toggleModuleView('m80', 'sim')">&larr; Back to Lab</button>
-                        <a href="assets/docs/teaching/acm/ACM_U1_M80_Coordinate_Systems.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
                     </div>
-                    <iframe data-src="assets/docs/teaching/acm/ACM_U1_M80_Coordinate_Systems.pdf" class="module-pdf-frame"></iframe>
+                    <iframe data-src="assets/docs/teaching/acm/ACM_U1_M80_Coordinate_Systems.pdf#toolbar=0&navpanes=0" class="module-pdf-frame"></iframe>
                 </div>
             </div>
 
@@ -1016,6 +1006,7 @@
                     <div class="module-header-right">
                         <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('m90', 'sim')">Lab</button>
                         <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('m90', 'pdf')">PDF</button>
+                        <button type="button" class="module-view-btn" disabled title="Video coming soon" style="opacity:0.45; cursor:not-allowed;">Video</button>
                     </div>
                 </div>
                 <div class="module-card-body">
@@ -1030,13 +1021,12 @@
                     <div class="module-right-col">
                         <div class="compact-sim-pane" id="sim-m90">
                             <div class="sim-header-row">
-                                <div class="sim-title">&#9881; Subspace Dimensions &amp; Rank-Nullity</div>
                                 <div style="display:flex; gap:0.35rem; align-items:center; flex-wrap:wrap;">
                                 <div class="sim-tab-group">
                                     <button type="button" class="sim-tab-btn active" onclick="loadM90Preset('rank2', this)">Rank 2</button>
                                     <button type="button" class="sim-tab-btn" onclick="loadM90Preset('rank1', this)">Rank 1</button>
                                 </div>
-                                    <a href="assets/tools/acm-u1-m90-fundamental-subspaces-workbench.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
+                                    
                             
                                 </div></div>
                             <div style="display:flex; align-items:center; gap:0.35rem; margin-bottom:0.4rem; font-family:var(--font-mono); font-size:0.75rem;">
@@ -1057,9 +1047,8 @@
                 <div class="module-pdf-container" style="display: none;">
                     <div class="module-pdf-toolbar">
                         <button type="button" class="pdf-back-btn" onclick="toggleModuleView('m90', 'sim')">&larr; Back to Lab</button>
-                        <a href="assets/docs/teaching/acm/ACM_U1_M90_Fundamental_Subspaces.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
                     </div>
-                    <iframe data-src="assets/docs/teaching/acm/ACM_U1_M90_Fundamental_Subspaces.pdf" class="module-pdf-frame"></iframe>
+                    <iframe data-src="assets/docs/teaching/acm/ACM_U1_M90_Fundamental_Subspaces.pdf#toolbar=0&navpanes=0" class="module-pdf-frame"></iframe>
                 </div>
             </div>
 
@@ -1073,6 +1062,7 @@
                     <div class="module-header-right">
                         <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('m100', 'sim')">Lab</button>
                         <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('m100', 'pdf')">PDF</button>
+                        <button type="button" class="module-view-btn" disabled title="Video coming soon" style="opacity:0.45; cursor:not-allowed;">Video</button>
                     </div>
                 </div>
                 <div class="module-card-body">
@@ -1087,7 +1077,6 @@
                     <div class="module-right-col">
                         <div class="compact-sim-pane" id="sim-m100">
                             <div class="sim-header-row">
-                                <div class="sim-title">&#9881; Orthogonal Projection Visualizer</div>
                                 <div class="sim-controls-row" style="margin:0;">
                                     <label class="sim-slider-label">b_x: <strong id="val-m100-bx">2.5</strong> <input type="range" id="m100-bx" min="0" max="5" step="0.5" value="2.5" oninput="renderM100()"></label>
                                     <label class="sim-slider-label">b_y: <strong id="val-m100-by">3.0</strong> <input type="range" id="m100-by" min="0" max="5" step="0.5" value="3.0" oninput="renderM100()"></label>
@@ -1107,9 +1096,8 @@
                 <div class="module-pdf-container" style="display: none;">
                     <div class="module-pdf-toolbar">
                         <button type="button" class="pdf-back-btn" onclick="toggleModuleView('m100', 'sim')">&larr; Back to Lab</button>
-                        <a href="assets/docs/teaching/acm/ACM_U1_M100_Orthogonality_Projections.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
                     </div>
-                    <iframe data-src="assets/docs/teaching/acm/ACM_U1_M100_Orthogonality_Projections.pdf" class="module-pdf-frame"></iframe>
+                    <iframe data-src="assets/docs/teaching/acm/ACM_U1_M100_Orthogonality_Projections.pdf#toolbar=0&navpanes=0" class="module-pdf-frame"></iframe>
                 </div>
             </div>
 
@@ -1123,6 +1111,7 @@
                     <div class="module-header-right">
                         <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('m110', 'sim')">Lab</button>
                         <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('m110', 'pdf')">PDF</button>
+                        <button type="button" class="module-view-btn" disabled title="Video coming soon" style="opacity:0.45; cursor:not-allowed;">Video</button>
                     </div>
                 </div>
                 <div class="module-card-body">
@@ -1136,8 +1125,7 @@
                     <div class="module-right-col">
                         <div class="compact-sim-pane" id="sim-m110">
                             <div class="sim-header-row">
-                                <div class="sim-title">&#9881; 2D Space Transformation Warper</div>
-                                <a href="assets/tools/acm-u1-m110-transformation-sim.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
+                                
                             </div>
                             <div class="sim-controls-row">
                                 <label class="sim-slider-label">a: <strong id="val-m110-a">1.0</strong> <input type="range" id="m110-a" min="-2" max="2" step="0.2" value="1.0" oninput="renderM110()"></label>
@@ -1155,9 +1143,8 @@
                 <div class="module-pdf-container" style="display: none;">
                     <div class="module-pdf-toolbar">
                         <button type="button" class="pdf-back-btn" onclick="toggleModuleView('m110', 'sim')">&larr; Back to Lab</button>
-                        <a href="assets/docs/teaching/acm/ACM_U1_M110_Linear_Transformations.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
                     </div>
-                    <iframe data-src="assets/docs/teaching/acm/ACM_U1_M110_Linear_Transformations.pdf" class="module-pdf-frame"></iframe>
+                    <iframe data-src="assets/docs/teaching/acm/ACM_U1_M110_Linear_Transformations.pdf#toolbar=0&navpanes=0" class="module-pdf-frame"></iframe>
                 </div>
             </div>
 
@@ -1171,6 +1158,7 @@
                     <div class="module-header-right">
                         <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('m120', 'sim')">Lab</button>
                         <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('m120', 'pdf')">PDF</button>
+                        <button type="button" class="module-view-btn" disabled title="Video coming soon" style="opacity:0.45; cursor:not-allowed;">Video</button>
                     </div>
                 </div>
                 <div class="module-card-body">
@@ -1184,8 +1172,7 @@
                     <div class="module-right-col">
                         <div class="compact-sim-pane" id="sim-m120">
                             <div class="sim-header-row">
-                                <div class="sim-title">&#9881; Characteristic Polynomial &amp; Eigenspaces</div>
-                                <a href="assets/tools/acm-u1-m120-eigen-tool.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
+                                
                             </div>
                             <div class="sim-controls-row">
                                 <label class="sim-slider-label">a: <input type="number" id="m120-a" value="3" step="0.5" style="width:45px;" oninput="solveM120()"></label>
@@ -1200,9 +1187,8 @@
                 <div class="module-pdf-container" style="display: none;">
                     <div class="module-pdf-toolbar">
                         <button type="button" class="pdf-back-btn" onclick="toggleModuleView('m120', 'sim')">&larr; Back to Lab</button>
-                        <a href="assets/docs/teaching/acm/ACM_U1_M120_Eigenvalues_Eigenvectors.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
                     </div>
-                    <iframe data-src="assets/docs/teaching/acm/ACM_U1_M120_Eigenvalues_Eigenvectors.pdf" class="module-pdf-frame"></iframe>
+                    <iframe data-src="assets/docs/teaching/acm/ACM_U1_M120_Eigenvalues_Eigenvectors.pdf#toolbar=0&navpanes=0" class="module-pdf-frame"></iframe>
                 </div>
             </div>
 
@@ -1216,6 +1202,7 @@
                     <div class="module-header-right">
                         <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('m130', 'sim')">Lab</button>
                         <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('m130', 'pdf')">PDF</button>
+                        <button type="button" class="module-view-btn" disabled title="Video coming soon" style="opacity:0.45; cursor:not-allowed;">Video</button>
                     </div>
                 </div>
                 <div class="module-card-body">
@@ -1229,7 +1216,6 @@
                     <div class="module-right-col">
                         <div class="compact-sim-pane" id="sim-m130">
                             <div class="sim-header-row">
-                                <div class="sim-title">&#9881; Diagonalization &amp; Matrix Powers</div>
                                 <div class="sim-controls-row" style="margin:0;">
                                     <label class="sim-slider-label">Power k: <strong id="val-m130-k">3</strong> <input type="range" id="m130-k" min="1" max="10" step="1" value="3" oninput="solveM130()"></label>
                                 </div>
@@ -1242,9 +1228,8 @@
                 <div class="module-pdf-container" style="display: none;">
                     <div class="module-pdf-toolbar">
                         <button type="button" class="pdf-back-btn" onclick="toggleModuleView('m130', 'sim')">&larr; Back to Lab</button>
-                        <a href="assets/docs/teaching/acm/ACM_U1_M130_Diagonalization_Spectral_Applications.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
                     </div>
-                    <iframe data-src="assets/docs/teaching/acm/ACM_U1_M130_Diagonalization_Spectral_Applications.pdf" class="module-pdf-frame"></iframe>
+                    <iframe data-src="assets/docs/teaching/acm/ACM_U1_M130_Diagonalization_Spectral_Applications.pdf#toolbar=0&navpanes=0" class="module-pdf-frame"></iframe>
                 </div>
             </div>
 

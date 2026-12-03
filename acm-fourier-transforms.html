@@ -29,7 +29,7 @@
         .acm-breadcrumb a:hover { text-decoration: underline; }
         .module-stack { display: flex; flex-direction: column; gap: 2rem; margin-top: 1.5rem; }
         .module-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04); overflow: hidden; }
-        .module-card-header { display: flex; justify-content: flex-start; align-items: center; flex-wrap: wrap; gap: 1rem; padding: 1.15rem 1.5rem; background: #f8fafc; border-bottom: 1px solid #e2e8f0; }
+        .module-card-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding: 1.15rem 1.5rem; background: #f8fafc; border-bottom: 1px solid #e2e8f0; }
         .module-header-left { display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap; }
         .module-num-badge { font-family: var(--font-mono); font-size: 0.82rem; font-weight: 800; color: #92400e; background: #fef3c7; border: 1px solid #fcd34d; padding: 0.25rem 0.6rem; border-radius: 5px; letter-spacing: 0.04em; }
         .module-topic-title { font-size: 1.15rem; font-weight: 700; color: #0f172a; margin: 0; }
@@ -48,18 +48,18 @@
         .invariant-title { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 0.25rem; }
         .invariant-content { font-size: 0.88rem; color: #0f172a; line-height: 1.5; }
         .module-pdf-container { display: none; border-top: 1px solid #e2e8f0; background: #f1f5f9; }
-        .module-pdf-toolbar { display: flex; justify-content: flex-start; align-items: center; padding: 0.6rem 1.25rem; background: #e2e8f0; border-bottom: 1px solid #cbd5e1; }
+        .module-pdf-toolbar { display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 1.25rem; background: #e2e8f0; border-bottom: 1px solid #cbd5e1; }
         .pdf-back-btn { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: #0f172a; background: #ffffff; border: 1px solid #94a3b8; padding: 0.3rem 0.75rem; border-radius: 4px; cursor: pointer; }
         .pdf-download-link { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: #ffffff; background: #4f46e5; padding: 0.35rem 0.85rem; border-radius: 4px; text-decoration: none; }
         .module-pdf-frame { width: 100%; height: 680px; border: none; display: block; background: #ffffff; }
         .compact-sim-pane { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.05rem; height: 100%; display: flex; flex-direction: column; justify-content: flex-start; }
-        .sim-header-row { display: flex; justify-content: flex-start; align-items: center; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 0.4rem; }
+        .sim-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 0.4rem; }
         .sim-title { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: #0f172a; text-transform: uppercase; letter-spacing: 0.03em; }
         .sim-controls-row { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center; margin-bottom: 0.65rem; }
         .sim-slider-label { font-family: var(--font-mono); font-size: 0.75rem; color: #334155; display: inline-flex; align-items: center; gap: 0.35rem; }
         .v-step-box { background: #ffffff; border: 1px solid #e2e8f0; border-left: 3px solid #4f46e5; border-radius: 4px; padding: 0.55rem 0.7rem; margin-top: 0.35rem; font-family: var(--font-mono); font-size: 0.78rem; color: #1e293b; line-height: 1.5; }
     
-        .sim-expand-link {
+        .sim-expand-link { margin-left: auto;
             font-family: var(--font-mono);
             font-size: 0.72rem;
             font-weight: 700;
@@ -107,7 +107,7 @@
     <div style="margin-bottom: 2.2rem;">
         <div class="acm-hero-badge">CSE1001 &bull; Applied Computational Mathematics &bull; Unit 5</div>
         <h1 style="font-size: 2.3rem; color: #0f172a; margin-bottom: 0.6rem; letter-spacing: -0.02em;">Fourier Analysis &amp; Transforms</h1>
-        <p style="font-size: 1.03rem; color: #475569; max-width: 880px; line-height: 1.65;">Orthogonal harmonic decomposition via Fourier series, continuous and discrete Fourier transforms (DFT/FFT), Laplace operational calculus, and convolution transfer functions.</p>
+        <p style="font-size: 1.03rem; color: #475569; max-width: 880px; line-height: 1.65;">Transforms time-domain signals and differential equations into algebraic frequency representations—enabling spectral decomposition, fast filtering, and LTI system analysis.</p>
         <div style="margin-top: 1.15rem; font-size: 0.92rem; color: #64748b; border-left: 3px solid #4f46e5; padding-left: 0.8rem;">
             <strong>Instructor:</strong> Dr. Rishikant Rajdeepak<br>
             <strong>University:</strong> D Y Patil International University, Akurdi, Pune
@@ -128,6 +128,7 @@
                     <div class="module-header-right">
                         <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('u5m10', 'sim')">Lab</button>
                         <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('u5m10', 'pdf')">PDF</button>
+                        <button type="button" class="module-view-btn" disabled title="Video coming soon" style="opacity:0.45; cursor:not-allowed;">Video</button>
                     </div>
                 </div>
                 <div class="module-card-body">
@@ -141,7 +142,6 @@
                     <div class="module-right-col">
                         <div class="compact-sim-pane" id="sim-u5m10">
                             <div class="sim-header-row">
-                                <div class="sim-title">&#9881; Square-Wave Harmonic Synthesizer</div>
                                 <a href="assets/tools/acm-u5-m10-fourier-series-workbench.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
                             </div>
                             <div class="sim-controls-row">
@@ -157,9 +157,8 @@
                 <div class="module-pdf-container" style="display: none;">
                     <div class="module-pdf-toolbar">
                         <button type="button" class="pdf-back-btn" onclick="toggleModuleView('u5m10', 'sim')">&larr; Back to Lab</button>
-                        <a href="assets/docs/teaching/acm/ACM_U5_M10_Fourier_Series.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
                     </div>
-                    <iframe data-src="assets/docs/teaching/acm/ACM_U5_M10_Fourier_Series.pdf" class="module-pdf-frame"></iframe>
+                    <iframe data-src="assets/docs/teaching/acm/ACM_U5_M10_Fourier_Series.pdf#toolbar=0&navpanes=0" class="module-pdf-frame"></iframe>
                 </div>
             </div>
 
@@ -173,6 +172,7 @@
                     <div class="module-header-right">
                         <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('u5m20', 'sim')">Lab</button>
                         <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('u5m20', 'pdf')">PDF</button>
+                        <button type="button" class="module-view-btn" disabled title="Video coming soon" style="opacity:0.45; cursor:not-allowed;">Video</button>
                     </div>
                 </div>
                 <div class="module-card-body">
@@ -186,7 +186,6 @@
                     <div class="module-right-col">
                         <div class="compact-sim-pane" id="sim-u5m20">
                             <div class="sim-header-row">
-                                <div class="sim-title">&#9881; DFT Frequency Bin Analyzer</div>
                                 <a href="assets/tools/acm-u5-m20-dft-fft-workbench.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
                             </div>
                             <div class="sim-controls-row">
@@ -203,9 +202,8 @@
                 <div class="module-pdf-container" style="display: none;">
                     <div class="module-pdf-toolbar">
                         <button type="button" class="pdf-back-btn" onclick="toggleModuleView('u5m20', 'sim')">&larr; Back to Lab</button>
-                        <a href="assets/docs/teaching/acm/ACM_U5_M20_Fourier_Transform_DFT_FFT.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
                     </div>
-                    <iframe data-src="assets/docs/teaching/acm/ACM_U5_M20_Fourier_Transform_DFT_FFT.pdf" class="module-pdf-frame"></iframe>
+                    <iframe data-src="assets/docs/teaching/acm/ACM_U5_M20_Fourier_Transform_DFT_FFT.pdf#toolbar=0&navpanes=0" class="module-pdf-frame"></iframe>
                 </div>
             </div>
 
@@ -219,6 +217,7 @@
                     <div class="module-header-right">
                         <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('u5m30', 'sim')">Lab</button>
                         <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('u5m30', 'pdf')">PDF</button>
+                        <button type="button" class="module-view-btn" disabled title="Video coming soon" style="opacity:0.45; cursor:not-allowed;">Video</button>
                     </div>
                 </div>
                 <div class="module-card-body">
@@ -232,7 +231,6 @@
                     <div class="module-right-col">
                         <div class="compact-sim-pane" id="sim-u5m30">
                             <div class="sim-header-row">
-                                <div class="sim-title">&#9881; Laplace Pole &amp; Decay Lab</div>
                                 <a href="assets/tools/acm-u5-m30-laplace-transforms-workbench.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
                             </div>
                             <div class="sim-controls-row">
@@ -248,9 +246,8 @@
                 <div class="module-pdf-container" style="display: none;">
                     <div class="module-pdf-toolbar">
                         <button type="button" class="pdf-back-btn" onclick="toggleModuleView('u5m30', 'sim')">&larr; Back to Lab</button>
-                        <a href="assets/docs/teaching/acm/ACM_U5_M30_Laplace_Transforms.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
                     </div>
-                    <iframe data-src="assets/docs/teaching/acm/ACM_U5_M30_Laplace_Transforms.pdf" class="module-pdf-frame"></iframe>
+                    <iframe data-src="assets/docs/teaching/acm/ACM_U5_M30_Laplace_Transforms.pdf#toolbar=0&navpanes=0" class="module-pdf-frame"></iframe>
                 </div>
             </div>
 
@@ -264,6 +261,7 @@
                     <div class="module-header-right">
                         <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('u5m40', 'sim')">Lab</button>
                         <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('u5m40', 'pdf')">PDF</button>
+                        <button type="button" class="module-view-btn" disabled title="Video coming soon" style="opacity:0.45; cursor:not-allowed;">Video</button>
                     </div>
                 </div>
                 <div class="module-card-body">
@@ -277,23 +275,22 @@
                     <div class="module-right-col">
                         <div class="compact-sim-pane" id="sim-u5m40">
                             <div class="sim-header-row">
-                                <div class="sim-title">&#9881; Transfer Function Evaluator</div>
                                 <a href="assets/tools/acm-u5-m40-convolution-transfer-workbench.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
                             </div>
                             <div class="sim-controls-row">
                         <label class="sim-slider-label">a: <input type="number" id="u5m40-a" value="1" step="0.5" style="width:45px;" oninput="renderU5M40()"></label>
                         <label class="sim-slider-label">b: <input type="number" id="u5m40-b" value="2" step="0.5" style="width:45px;" oninput="renderU5M40()"></label>
                     </div>
-                    <div id="u5m40-out"></div>
+                    <div style="height:140px; background:#fff; border-radius:4px; border:1px solid #e2e8f0; margin-bottom:0.35rem; overflow:hidden;"><canvas id="u5m40-canvas" style="width:100%; height:100%; display:block;"></canvas></div>
+                    <div id="u5m40-out" style="font-family:var(--font-mono); font-size:0.76rem; color:#1e293b;"></div>
                         </div>
                     </div>
                 </div>
                 <div class="module-pdf-container" style="display: none;">
                     <div class="module-pdf-toolbar">
                         <button type="button" class="pdf-back-btn" onclick="toggleModuleView('u5m40', 'sim')">&larr; Back to Lab</button>
-                        <a href="assets/docs/teaching/acm/ACM_U5_M40_Convolution_Transfer_Functions.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
                     </div>
-                    <iframe data-src="assets/docs/teaching/acm/ACM_U5_M40_Convolution_Transfer_Functions.pdf" class="module-pdf-frame"></iframe>
+                    <iframe data-src="assets/docs/teaching/acm/ACM_U5_M40_Convolution_Transfer_Functions.pdf#toolbar=0&navpanes=0" class="module-pdf-frame"></iframe>
                 </div>
             </div>
 
@@ -331,6 +328,6 @@ function toggleModuleView(modId, mode) {
 }
 </script>
 <script src="assets/js/math-eval.js"></script>
-<script src="assets/js/acm-units-labs.js?v=20261127c"></script>
+<script src="assets/js/acm-units-labs.js?v=20261128d"></script>
 </body>
 </html>

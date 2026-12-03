@@ -143,6 +143,24 @@
         const th = parseFloat(document.getElementById('u2m40-th')?.value || 0.785);
         const j11 = Math.cos(th), j12 = -r * Math.sin(th), j21 = Math.sin(th), j22 = r * Math.cos(th);
         const detJ = j11 * j22 - j12 * j21;
+        const c = setupCanvas('u2m40-canvas', 140);
+        if (c) {
+            const { ctx, w, h } = c;
+            const ox = w * 0.28, oy = h * 0.75, sc = 22;
+            ctx.strokeStyle = '#cbd5e1'; ctx.beginPath(); ctx.moveTo(15, oy); ctx.lineTo(w - 15, oy); ctx.moveTo(ox, 10); ctx.lineTo(ox, h - 10); ctx.stroke();
+            const px = ox + r * Math.cos(th) * sc, py = oy - r * Math.sin(th) * sc;
+            // Polar cell patch around (r, th)
+            const dr = 0.55, dth = 0.25;
+            ctx.fillStyle = 'rgba(217, 119, 6, 0.22)'; ctx.strokeStyle = '#d97706'; ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(ox + (r - dr) * Math.cos(th - dth) * sc, oy - (r - dr) * Math.sin(th - dth) * sc);
+            ctx.lineTo(ox + (r + dr) * Math.cos(th - dth) * sc, oy - (r + dr) * Math.sin(th - dth) * sc);
+            ctx.lineTo(ox + (r + dr) * Math.cos(th + dth) * sc, oy - (r + dr) * Math.sin(th + dth) * sc);
+            ctx.lineTo(ox + (r - dr) * Math.cos(th + dth) * sc, oy - (r - dr) * Math.sin(th + dth) * sc);
+            ctx.closePath(); ctx.fill(); ctx.stroke();
+            arrow(ctx, px, py, px + j11 * 24, py - j21 * 24, '#064e3b', '∂/∂r');
+            arrow(ctx, px, py, px + j12 * 14, py - j22 * 14, '#1d4ed8', '∂/∂θ');
+        }
         const out = document.getElementById('u2m40-out');
         if (out) out.innerHTML = `
             <div class="v-step-box">
@@ -158,6 +176,30 @@
         const fyy = parseFloat(document.getElementById('u2m50-yy')?.value || 2);
         const D = fxx * fyy - fxy * fxy;
         let cls = D > 0 ? (fxx > 0 ? 'Local Minimum (Convex)' : 'Local Maximum (Concave)') : (D < 0 ? 'Saddle Point' : 'Inconclusive (D = 0)');
+        const c = setupCanvas('u2m50-canvas', 140);
+        if (c) {
+            const { ctx, w, h } = c;
+            const cx = w / 2, cy = h / 2;
+            ctx.strokeStyle = '#cbd5e1'; ctx.beginPath(); ctx.moveTo(15, cy); ctx.lineTo(w - 15, cy); ctx.moveTo(cx, 10); ctx.lineTo(cx, h - 10); ctx.stroke();
+            const levels = [0.4, 0.9, 1.5, 2.2];
+            levels.forEach((lv, idx) => {
+                ctx.strokeStyle = D > 0 ? (fxx > 0 ? '#064e3b' : '#b45309') : '#b91c1c';
+                ctx.lineWidth = idx === 1 ? 2 : 1.2;
+                ctx.beginPath();
+                let started = false;
+                for (let a = 0; a <= Math.PI * 2 + 0.05; a += 0.08) {
+                    const ux = Math.cos(a), uy = Math.sin(a);
+                    const q = 0.5 * (fxx * ux * ux + 2 * fxy * ux * uy + fyy * uy * uy);
+                    if (Math.abs(q) < 0.08) { started = false; continue; }
+                    const rad = Math.min(58, Math.sqrt(lv / Math.abs(q)) * 22);
+                    const px = cx + rad * ux, py = cy - rad * uy;
+                    if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
+                }
+                ctx.stroke();
+            });
+            ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(cx, cy, 4, 0, Math.PI * 2); ctx.fill();
+            ctx.font = 'bold 11px Inter'; ctx.fillStyle = '#334155'; ctx.fillText(`D = ${D.toFixed(1)}`, 14, 18);
+        }
         const out = document.getElementById('u2m50-out');
         if (out) out.innerHTML = `
             <div class="v-step-box">
@@ -210,27 +252,100 @@
     };
 
     window.renderU3M20 = function () {
+        const pathType = document.getElementById('u3m20-path')?.value || 'circle';
         const k = parseFloat(document.getElementById('u3m20-k')?.value || 1);
-        const c = parseFloat(document.getElementById('u3m20-c')?.value || 1);
-        const isCons = Math.abs(k - c) < 1e-6;
+        const cVal = parseFloat(document.getElementById('u3m20-c')?.value || 1);
+        const isCons = Math.abs(k - cVal) < 1e-6;
+        const cv = setupCanvas('u3m20-canvas', 140);
+        if (cv) {
+            const { ctx, w, h } = cv;
+            const cx = w / 2, cy = h / 2, rad = 44;
+            ctx.strokeStyle = '#cbd5e1'; ctx.beginPath(); ctx.moveTo(15, cy); ctx.lineTo(w - 15, cy); ctx.moveTo(cx, 10); ctx.lineTo(cx, h - 10); ctx.stroke();
+            for (let gx = -2; gx <= 2; gx++) {
+                for (let gy = -1; gy <= 1; gy++) {
+                    const vx = k * gy, vy = cVal * gx;
+                    const mag = Math.hypot(vx, vy) || 1;
+                    const px = cx + gx * 48, py = cy - gy * 40;
+                    arrow(ctx, px, py, px + (vx / mag) * 16, py - (vy / mag) * 16, isCons ? '#064e3b' : '#d97706');
+                }
+            }
+            ctx.strokeStyle = isCons ? '#064e3b' : '#b91c1c'; ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            if (pathType === 'circle') {
+                ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+            } else if (pathType === 'line') {
+                ctx.moveTo(cx, cy); ctx.lineTo(cx + rad, cy - rad);
+            } else {
+                for (let t = 0; t <= 1.001; t += 0.05) {
+                    const px = cx + t * rad, py = cy - (t * t) * rad;
+                    if (t === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+                }
+            }
+            ctx.stroke();
+        }
+        let work = 0, label = '';
+        if (pathType === 'circle') { work = Math.PI * (cVal - k); label = `∮_C F·dr = π(${cVal} - ${k})`; }
+        else if (pathType === 'line') { work = 0.5 * (k + cVal); label = `∫_line F·dr = (${k} + ${cVal})/2`; }
+        else { work = (k + 2 * cVal) / 3; label = `∫_parab F·dr = (${k} + 2·${cVal})/3`; }
         const out = document.getElementById('u3m20-out');
         if (out) out.innerHTML = `
             <div class="v-step-box">
-                F(x,y) = (${k}y, ${c}x) &rarr; ∂Q/∂x = ${c}, ∂P/∂y = ${k}<br>
-                <strong style="color:${isCons ? '#064e3b' : '#b91c1c'}">${isCons ? '✓ Conservative (∇×F = 0, Path Independent)' : '✗ Non-Conservative (∂Q/∂x ≠ ∂P/∂y)'}</strong><br>
-                Work along unit circle C: ∮ F·dr = π(${c} - ${k}) = <strong>${(Math.PI * (c - k)).toFixed(3)}</strong>
+                F(x,y) = (${k}y, ${cVal}x) &rarr; ∂Q/∂x = ${cVal}, ∂P/∂y = ${k}<br>
+                <strong style="color:${isCons ? '#064e3b' : '#b91c1c'}">${isCons ? '✓ Conservative (∇×F = 0, Path Independent)' : '✗ Non-Conservative (Path Dependent)'}</strong><br>
+                ${label} = <strong>${work.toFixed(3)}</strong>
             </div>`;
     };
 
     window.renderU3M30 = function () {
+        const dom = document.getElementById('u3m30-dom')?.value || 'rect';
         const L = parseFloat(document.getElementById('u3m30-l')?.value || 2);
         const H = parseFloat(document.getElementById('u3m30-h')?.value || 2);
-        const integral = (L * L * L * H) / 3 + (L * H * H * H) / 3;
+        let integral = 0, desc = '';
+        if (dom === 'rect') {
+            integral = (L * L * L * H) / 3 + (L * H * H * H) / 3;
+            desc = `∬_R (x² + y²) dA on [0, ${L}] × [0, ${H}]`;
+        } else if (dom === 'tri') {
+            integral = (L * H * (L * L + H * H)) / 12;
+            desc = `∫₀^${L} ∫₀^(${H}(1-x/${L})) (x² + y²) dy dx`;
+        } else if (dom === 'disk') {
+            integral = (Math.PI * Math.pow(L, 4)) / 8;
+            desc = `∫₀^(π/2) ∫₀^${L} r² · r dr dθ = πR⁴/8`;
+        } else {
+            integral = (L * L * L * H) / 5 + (L * Math.pow(H, 3)) / 21;
+            desc = `∫₀^${L} ∫₀^(${H}(x/${L})²) (x² + y²) dy dx`;
+        }
+        const cv = setupCanvas('u3m30-canvas', 140);
+        if (cv) {
+            const { ctx, w, h } = cv;
+            const maxDim = dom === 'disk' ? Math.max(L, 1) : Math.max(L, H, 1);
+            const ox = 45, oy = h - 22, sc = Math.min(28, (w - 110) / Math.max(L, 1), (h - 40) / maxDim);
+            ctx.strokeStyle = '#cbd5e1'; ctx.beginPath(); ctx.moveTo(20, oy); ctx.lineTo(w - 20, oy); ctx.moveTo(ox, 10); ctx.lineTo(ox, h - 10); ctx.stroke();
+            const rw = Math.max(12, L * sc), rh = Math.max(12, (dom === 'disk' ? L : H) * sc);
+            const grad = ctx.createLinearGradient(ox, oy, ox + rw, oy - rh);
+            grad.addColorStop(0, 'rgba(6, 78, 59, 0.15)');
+            grad.addColorStop(1, 'rgba(217, 119, 6, 0.45)');
+            ctx.fillStyle = grad; ctx.strokeStyle = '#064e3b'; ctx.lineWidth = 2;
+            ctx.beginPath();
+            if (dom === 'rect') {
+                ctx.rect(ox, oy - rh, rw, rh);
+            } else if (dom === 'tri') {
+                ctx.moveTo(ox, oy); ctx.lineTo(ox + rw, oy); ctx.lineTo(ox, oy - rh); ctx.closePath();
+            } else if (dom === 'disk') {
+                ctx.moveTo(ox, oy); ctx.arc(ox, oy, rw, 0, -Math.PI / 2, true); ctx.closePath();
+            } else {
+                ctx.moveTo(ox, oy); ctx.lineTo(ox + rw, oy); ctx.lineTo(ox + rw, oy - rh);
+                for (let t = 1; t >= 0; t -= 0.05) ctx.lineTo(ox + t * rw, oy - (t * t) * rh);
+                ctx.closePath();
+            }
+            ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11px Inter';
+            ctx.fillText(dom === 'disk' ? `R = ${L}, θ∈[0,π/2]` : `L=${L}, H=${H}`, ox + rw + 10, oy - rh / 2);
+        }
         const out = document.getElementById('u3m30-out');
         if (out) out.innerHTML = `
             <div class="v-step-box">
-                ∬_R (x² + y²) dA over [0, ${L}] × [0, ${H}]:<br>
-                = (L³H + LH³)/3 = <strong>${integral.toFixed(3)}</strong>
+                ${desc}:<br>
+                Exact Integral = <strong>${integral.toFixed(4)}</strong>
             </div>`;
     };
 
@@ -472,6 +587,32 @@
     window.renderU5M40 = function () {
         const a = parseFloat(document.getElementById('u5m40-a')?.value || 1);
         const b = parseFloat(document.getElementById('u5m40-b')?.value || 2);
+        const cv = setupCanvas('u5m40-canvas', 140);
+        if (cv) {
+            const { ctx, w, h } = cv;
+            const oy = h * 0.65;
+            ctx.strokeStyle = '#cbd5e1'; ctx.beginPath(); ctx.moveTo(15, oy); ctx.lineTo(w - 15, oy); ctx.stroke();
+            const disc = a * a - 4 * b;
+            ctx.strokeStyle = '#064e3b'; ctx.lineWidth = 2.2; ctx.beginPath();
+            for (let px = 15; px <= w - 15; px += 2) {
+                const t = ((px - 15) / (w - 30)) * 8;
+                let ht = 0;
+                if (disc < -1e-6) {
+                    const wd = Math.sqrt(-disc) / 2;
+                    ht = Math.exp(-a * t / 2) * Math.sin(wd * t) / wd;
+                } else if (Math.abs(disc) <= 1e-6) {
+                    ht = t * Math.exp(-a * t / 2);
+                } else {
+                    const sd = Math.sqrt(disc);
+                    ht = (Math.exp((-a + sd) * t / 2) - Math.exp((-a - sd) * t / 2)) / sd;
+                }
+                const py = oy - Math.max(-0.5, Math.min(1.2, ht)) * 75;
+                if (px === 15) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.stroke();
+            ctx.fillStyle = '#334155'; ctx.font = 'bold 11px Inter';
+            ctx.fillText('Impulse Response h(t)', 18, 18);
+        }
         const out = document.getElementById('u5m40-out');
         if (out) out.innerHTML = `
             <div class="v-step-box">
@@ -487,6 +628,20 @@
         const e = parseFloat(document.getElementById('u6m10-e')?.value || 0.01);
         // Matrix [[1, 1], [1, 1+e]]
         const condApprox = 4 / Math.abs(e || 1e-6);
+        const cv = setupCanvas('u6m10-canvas', 140);
+        if (cv) {
+            const { ctx, w, h } = cv;
+            const ox = w / 2, oy = h / 2;
+            ctx.strokeStyle = '#cbd5e1'; ctx.beginPath(); ctx.moveTo(15, oy); ctx.lineTo(w - 15, oy); ctx.moveTo(ox, 10); ctx.lineTo(ox, h - 10); ctx.stroke();
+            const slope1 = -1;
+            const slope2 = -a / ((a + e) || 1e-4);
+            ctx.strokeStyle = '#064e3b'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(20, oy - (-50 * slope1 + 15)); ctx.lineTo(w - 20, oy - (50 * slope1 + 15)); ctx.stroke();
+            ctx.strokeStyle = '#d97706'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(20, oy - (-50 * slope2 + 12)); ctx.lineTo(w - 20, oy - (50 * slope2 + 12)); ctx.stroke();
+            ctx.fillStyle = '#334155'; ctx.font = 'bold 11px Inter';
+            ctx.fillText(`Near-parallel lines (ε = ${e})`, 16, 18);
+        }
         const out = document.getElementById('u6m10-out');
         if (out) out.innerHTML = `
             <div class="v-step-box">
@@ -501,12 +656,37 @@
         const f = (window.MathEval && MathEval.compile(expr, ['x'])) || (x => x * x - 2);
         let x = parseFloat(document.getElementById('u6m20-x0')?.value || 2);
         let rows = [];
+        const steps = [];
         for (let k = 0; k < 4; k++) {
             const fx = f(x);
             const dfx = (f(x + 1e-5) - f(x - 1e-5)) / 2e-5;
+            steps.push({ x, fx, dfx });
             rows.push(`k=${k}: x=${x.toFixed(6)}, |f(x)|=${Math.abs(fx).toExponential(1)}`);
             if (Math.abs(dfx) < 1e-10) break;
             x = x - fx / dfx;
+        }
+        const cv = setupCanvas('u6m20-canvas', 140);
+        if (cv) {
+            const { ctx, w, h } = cv;
+            const xmin = -1, xmax = 3.5, oy = h * 0.68;
+            const toPx = vx => 20 + ((vx - xmin) / (xmax - xmin)) * (w - 40);
+            const toPy = vy => oy - Math.max(-4, Math.min(5, vy)) * 16;
+            ctx.strokeStyle = '#cbd5e1'; ctx.beginPath(); ctx.moveTo(15, oy); ctx.lineTo(w - 15, oy); ctx.stroke();
+            ctx.strokeStyle = '#064e3b'; ctx.lineWidth = 2; ctx.beginPath();
+            for (let px = 20; px <= w - 20; px += 2) {
+                const vx = xmin + ((px - 20) / (w - 40)) * (xmax - xmin);
+                const py = toPy(f(vx));
+                if (px === 20) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.stroke();
+            steps.slice(0, 3).forEach((s, i) => {
+                const px = toPx(s.x), py = toPy(s.fx);
+                const nx = s.x - s.fx / (s.dfx || 1);
+                ctx.strokeStyle = '#d97706'; ctx.lineWidth = 1.4;
+                ctx.beginPath(); ctx.moveTo(px, oy); ctx.lineTo(px, py); ctx.lineTo(toPx(nx), oy); ctx.stroke();
+                ctx.fillStyle = i === 0 ? '#b91c1c' : '#d97706';
+                ctx.beginPath(); ctx.arc(px, py, 3.5, 0, Math.PI * 2); ctx.fill();
+            });
         }
         const out = document.getElementById('u6m20-out');
         if (out) out.innerHTML = `<div class="v-step-box">Newton-Raphson for ${expr} = 0:<br>${rows.join('<br>')}</div>`;
@@ -519,15 +699,40 @@
         const b = parseFloat(document.getElementById('u6m30-b')?.value || 2);
         const n = parseInt(document.getElementById('u6m30-n')?.value || 4);
         const el = document.getElementById('val-u6m30-n'); if (el) el.textContent = n;
-        const h = (b - a) / n;
+        const hStep = (b - a) / n;
         let trap = 0.5 * (f(a) + f(b)), simp = f(a) + f(b);
         for (let i = 1; i < n; i++) {
-            const xi = a + i * h, yi = f(xi);
+            const xi = a + i * hStep, yi = f(xi);
             trap += yi;
             simp += (i % 2 === 1 ? 4 : 2) * yi;
         }
-        trap *= h; simp *= h / 3;
+        trap *= hStep; simp *= hStep / 3;
         const ref = window.MathEval ? MathEval.simpson1D(f, a, b, 100) : simp;
+        const cv = setupCanvas('u6m30-canvas', 140);
+        if (cv) {
+            const { ctx, w, h } = cv;
+            const oy = h - 20;
+            let maxY = 1;
+            for (let i = 0; i <= 40; i++) maxY = Math.max(maxY, Math.abs(f(a + (b - a) * (i / 40))));
+            const toPx = vx => 25 + ((vx - a) / ((b - a) || 1)) * (w - 50);
+            const toPy = vy => oy - (vy / maxY) * (h - 42);
+            ctx.strokeStyle = '#cbd5e1'; ctx.beginPath(); ctx.moveTo(15, oy); ctx.lineTo(w - 15, oy); ctx.stroke();
+            for (let i = 0; i < n; i++) {
+                const x0 = a + i * hStep, x1 = x0 + hStep;
+                ctx.fillStyle = 'rgba(217, 119, 6, 0.2)'; ctx.strokeStyle = '#d97706'; ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.moveTo(toPx(x0), oy); ctx.lineTo(toPx(x0), toPy(f(x0)));
+                ctx.lineTo(toPx(x1), toPy(f(x1))); ctx.lineTo(toPx(x1), oy);
+                ctx.closePath(); ctx.fill(); ctx.stroke();
+            }
+            ctx.strokeStyle = '#064e3b'; ctx.lineWidth = 2.2; ctx.beginPath();
+            for (let i = 0; i <= 50; i++) {
+                const vx = a + (b - a) * (i / 50);
+                const px = toPx(vx), py = toPy(f(vx));
+                if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.stroke();
+        }
         const out = document.getElementById('u6m30-out');
         if (out) out.innerHTML = `
             <div class="v-step-box">

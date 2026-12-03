@@ -14,7 +14,8 @@
   input { width: 70px; padding: 6px; text-align: center; font-family: monospace; border: 1px solid #CBD5E1; border-radius: 4px; margin: 4px; }
   button.primary { background: var(--indigo); color: #fff; border: none; padding: 9px 18px; border-radius: 6px; font-weight: 600; cursor: pointer; margin-top: 8px; }
   .out { margin-top: 16px; background: #F1F5F9; padding: 14px; border-radius: 6px; font-family: monospace; white-space: pre-wrap; }
-</style>
+        .back { background:#FFFFFF; color:#0F172A; text-decoration:none; padding:7px 13px; border-radius:6px; font-size:0.83rem; font-weight:700; border:1px solid #CBD5E1; }
+    </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
@@ -23,9 +24,12 @@
 <body>
 <div class="container">
   <header>
-    <h1>ECDSA Nonce-Reuse Private Key Recovery</h1>
+        <div>
+            <h1>ECDSA Nonce-Reuse Private Key Recovery</h1>
     <p>Cryptography Unit 4 (M20) &bull; Recover ephemeral nonce $k$ and private key $d \pmod{n}$ from two signatures sharing $r$</p>
-  </header>
+        </div>
+        <a href="../../../cryptography.html#module-c4m20" class="back">&larr; Back to Cryptography</a>
+    </header>
   <div class="card">
     <p>Prime Order $n$: <input id="n" value="19"> &nbsp; Shared $r$: <input id="r" value="7"></p>
     <p>Signature 1: $z_1$=<input id="z1" value="10"> $s_1$=<input id="s1" value="11"> &nbsp;|&nbsp; Signature 2: $z_2$=<input id="z2" value="4"> $s_2$=<input id="s2" value="5"></p>

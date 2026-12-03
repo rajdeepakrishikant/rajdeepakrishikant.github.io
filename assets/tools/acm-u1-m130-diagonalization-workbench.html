@@ -18,11 +18,11 @@
         body { background: var(--slate-bg); color: var(--text-main); line-height: 1.5; padding: 20px; }
         .container { max-width: 1220px; margin: 0 auto; }
         header { background: linear-gradient(135deg, #FFFDF9, #FEF3C7); color: #0F172A; padding: 18px 24px; border-radius: 10px; border: 1px solid #FDE68A; border-bottom: 3px solid #D97706; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-        .inst-title { font-size: 0.78rem; letter-spacing: 1.4px; text-transform: uppercase; color: #FBBF24; font-weight: 700; margin-bottom: 3px; }
+        .inst-title { font-size: 0.78rem; letter-spacing: 1.4px; text-transform: uppercase; color: #B45309; font-weight: 700; margin-bottom: 3px; }
         .course-title { font-size: 1.45rem; font-weight: 800; }
-        .module-subtitle { font-size: 1rem; color: #93C5FD; font-weight: 600; margin-bottom: 4px; }
-        .author-line { font-size: 0.86rem; color: #CBD5E1; }
-        .back-link { background: rgba(255,255,255,0.12); color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; border: 1px solid rgba(255,255,255,0.25); }
+        .module-subtitle { font-size: 1rem; color: #B45309; font-weight: 600; margin-bottom: 4px; }
+        .author-line { font-size: 0.86rem; color: #334155; }
+        .back-link { background: #FFFFFF; color: #0F172A; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; border: 1px solid #CBD5E1; }
         .card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 18px; margin-bottom: 20px; }
         .card-title { font-size: 1.08rem; font-weight: 700; color: var(--navy-deep); margin-bottom: 12px; border-bottom: 2px solid var(--slate-bg); padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
         .presets-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
@@ -182,13 +182,14 @@ function solveAll() {
 
     statusDiv.innerHTML = `
         <span class="badge badge-ok">✓ Diagonalizable ${isSym ? '&amp; Orthogonally Diagonalizable (Spectral Theorem)' : ''}</span>
-        <div style="font-family:monospace; font-size:0.8rem; margin-top:6px;">
-            λ₁ = <strong>${l1.toFixed(3)}</strong>, λ₂ = <strong>${l2.toFixed(3)}</strong>
-            ${isSym ? ` &bull; v₁·v₂ = ${(v1[0]*v2[0]+v1[1]*v2[1]).toFixed(4)} (Orthogonal Q)` : ''}
+        <div style="font-family:monospace; font-size:0.8rem; margin-top:6px; line-height:1.5;">
+            <strong>Step 1 (Char. Poly):</strong> &lambda;&sup2; - (${tr.toFixed(2)})&lambda; + (${det.toFixed(2)}) = 0<br>
+            <strong>Step 2 (Eigenvalues):</strong> &lambda;₁ = <strong>${l1.toFixed(3)}</strong>, &lambda;₂ = <strong>${l2.toFixed(3)}</strong>
+            ${isSym ? ` &bull; v₁&middot;v₂ = ${(v1[0]*v2[0]+v1[1]*v2[1]).toFixed(4)} (Orthogonal Q)` : ''}
         </div>
     `;
-    facDiv.innerHTML = `<pre style="margin:0;">${isSym ? 'Q' : 'P'} (Eigenvectors):\n${fmt2(P)}\n\nD (Eigenvalues):\n${fmt2(D)}</pre>`;
-    powDiv.innerHTML = `<pre style="margin:0;">A^${k} = ${isSym?'Q':'P'} D^${k} ${isSym?'Qᵀ':'P⁻¹'}:\n${fmt2(Ak)}</pre>`;
+    facDiv.innerHTML = `<pre style="margin:0;"><strong>Step 3 (Eigenvectors &rarr; ${isSym ? 'Q' : 'P'}, D):</strong>\n${isSym ? 'Q' : 'P'} = \n${fmt2(P)}\n\nD = \n${fmt2(D)}</pre>`;
+    powDiv.innerHTML = `<pre style="margin:0;"><strong>Step 4 (Matrix Power):</strong>\nA^${k} = ${isSym?'Q':'P'} D^${k} ${isSym?'Qᵀ':'P⁻¹'}:\n${fmt2(Ak)}</pre>`;
     drawCanvas(a,b,c,d, [v1, v2], l1, l2);
 }
 

@@ -31,7 +31,7 @@
         .compact-sim-pane { display: flex; flex-direction: column; height: 100%; }
         .sim-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; gap: 0.4rem; }
         .sim-title { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; color: #0f172a; text-transform: uppercase; }
-        .sim-expand-link { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: #0f172a; background: #ffffff; border: 1px solid #cbd5e1; padding: 0.18rem 0.48rem; border-radius: 4px; text-decoration: none; white-space: nowrap; }
+        .sim-expand-link { margin-left: auto; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: #0f172a; background: #ffffff; border: 1px solid #cbd5e1; padding: 0.18rem 0.48rem; border-radius: 4px; text-decoration: none; white-space: nowrap; }
         .sim-expand-link:hover { background: #fef3c7; color: #92400e; border-color: #d97706; }
         .sim-controls-row { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin-bottom: 0.55rem; background: #ffffff; padding: 0.45rem 0.55rem; border-radius: 6px; border: 1px solid #e2e8f0; font-family: var(--font-mono); font-size: 0.75rem; }
         .sim-slider-label { display: flex; align-items: center; gap: 0.3rem; font-size: 0.74rem; color: #334155; }
@@ -119,7 +119,7 @@
     
     <section id="u1" style="margin-bottom: 3rem; scroll-margin-top: 80px;">
         <div style="border-left: 4px solid #92400e; padding-left: 0.9rem; margin-bottom: 1.25rem;">
-            <div style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: #92400e; text-transform: uppercase;">Unit 1 &bull; 3 Modules</div>
+            <div style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: #92400e; text-transform: uppercase;">Unit 1</div>
             <h2 style="font-size: 1.6rem; color: #0f172a; margin: 0.15rem 0 0 0;">Number Theory &amp; Modular Algebra</h2>
         </div>
         <div class="module-stack">
@@ -134,6 +134,7 @@
                     <div class="module-header-right">
                         <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('c1m10', 'sim')">Lab</button>
                         <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('c1m10', 'pdf')">PDF</button>
+                        <button type="button" class="module-view-btn" disabled title="Video coming soon" style="opacity:0.45; cursor:not-allowed;">Video</button>
                     </div>
                 </div>
                 <div class="module-card-body">
@@ -148,7 +149,7 @@
                     <div class="module-right-col">
                         <div class="compact-sim-pane" id="sim-c1m10">
                             <div class="sim-header-row">
-                                <div class="sim-title">&#9881; Modular Clock &amp; Affine Map</div>
+                                <div class="sim-title"></div>
                                 <a href="assets/tools/crypto/CRYPTO_U1_M10_Modular_Cipher_Tool.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
                             </div>
                             <div class="sim-controls-row">
@@ -164,9 +165,8 @@
                 <div class="module-pdf-container" style="display: none;">
                     <div class="module-pdf-toolbar">
                         <button type="button" class="pdf-back-btn" onclick="toggleModuleView('c1m10', 'sim')">&larr; Back to Lab</button>
-                        <a href="assets/docs/teaching/crypto/CRYPTO_U1_M10_Modular_Arithmetic.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
                     </div>
-                    <iframe data-src="assets/docs/teaching/crypto/CRYPTO_U1_M10_Modular_Arithmetic.pdf" class="module-pdf-frame"></iframe>
+                    <iframe data-src="assets/docs/teaching/crypto/CRYPTO_U1_M10_Modular_Arithmetic.pdf#toolbar=0&navpanes=0" class="module-pdf-frame"></iframe>
                 </div>
             </div>
             <!-- M20 -->
@@ -179,6 +179,7 @@
                     <div class="module-header-right">
                         <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('c1m20', 'sim')">Lab</button>
                         <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('c1m20', 'pdf')">PDF</button>
+                        <button type="button" class="module-view-btn" disabled title="Video coming soon" style="opacity:0.45; cursor:not-allowed;">Video</button>
                     </div>
                 </div>
                 <div class="module-card-body">
@@ -193,7 +194,7 @@
                     <div class="module-right-col">
                         <div class="compact-sim-pane" id="sim-c1m20">
                             <div class="sim-header-row">
-                                <div class="sim-title">&#9881; B&eacute;zout &amp; Modular Inverse Solver</div>
+                                <div class="sim-title"></div>
                                 <a href="assets/tools/crypto/CRYPTO_U1_M20_EEA_CRT_Tool.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
                             </div>
                             <div class="sim-controls-row">
@@ -208,9 +209,8 @@
                 <div class="module-pdf-container" style="display: none;">
                     <div class="module-pdf-toolbar">
                         <button type="button" class="pdf-back-btn" onclick="toggleModuleView('c1m20', 'sim')">&larr; Back to Lab</button>
-                        <a href="assets/docs/teaching/crypto/CRYPTO_U1_M20_Euclidean_CRT.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
                     </div>
-                    <iframe data-src="assets/docs/teaching/crypto/CRYPTO_U1_M20_Euclidean_CRT.pdf" class="module-pdf-frame"></iframe>
+                    <iframe data-src="assets/docs/teaching/crypto/CRYPTO_U1_M20_Euclidean_CRT.pdf#toolbar=0&navpanes=0" class="module-pdf-frame"></iframe>
                 </div>
             </div>
             <!-- M30 -->
@@ -223,6 +223,7 @@
                     <div class="module-header-right">
                         <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('c1m30', 'sim')">Lab</button>
                         <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('c1m30', 'pdf')">PDF</button>
+                        <button type="button" class="module-view-btn" disabled title="Video coming soon" style="opacity:0.45; cursor:not-allowed;">Video</button>
                     </div>
                 </div>
                 <div class="module-card-body">
@@ -237,7 +238,7 @@
                     <div class="module-right-col">
                         <div class="compact-sim-pane" id="sim-c1m30">
                             <div class="sim-header-row">
-                                <div class="sim-title">&#9881; Square-and-Multiply ModExp</div>
+                                <div class="sim-title"></div>
                                 <a href="assets/tools/crypto/CRYPTO_U1_M30_Primality_RSA_Tool.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
                             </div>
                             <div class="sim-controls-row">
@@ -253,16 +254,15 @@
                 <div class="module-pdf-container" style="display: none;">
                     <div class="module-pdf-toolbar">
                         <button type="button" class="pdf-back-btn" onclick="toggleModuleView('c1m30', 'sim')">&larr; Back to Lab</button>
-                        <a href="assets/docs/teaching/crypto/CRYPTO_U1_M30_Totient_Primality_RSA.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
                     </div>
-                    <iframe data-src="assets/docs/teaching/crypto/CRYPTO_U1_M30_Totient_Primality_RSA.pdf" class="module-pdf-frame"></iframe>
+                    <iframe data-src="assets/docs/teaching/crypto/CRYPTO_U1_M30_Totient_Primality_RSA.pdf#toolbar=0&navpanes=0" class="module-pdf-frame"></iframe>
                 </div>
             </div>
         </div>
     </section>
     <section id="u2" style="margin-bottom: 3rem; scroll-margin-top: 80px;">
         <div style="border-left: 4px solid #064e3b; padding-left: 0.9rem; margin-bottom: 1.25rem;">
-            <div style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: #064e3b; text-transform: uppercase;">Unit 2 &bull; 4 Modules</div>
+            <div style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: #064e3b; text-transform: uppercase;">Unit 2</div>
             <h2 style="font-size: 1.6rem; color: #0f172a; margin: 0.15rem 0 0 0;">Algebraic Structures, Finite Fields &amp; Elliptic Curves</h2>
         </div>
         <div class="module-stack">
@@ -277,6 +277,7 @@
                     <div class="module-header-right">
                         <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('c2m10', 'sim')">Lab</button>
                         <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('c2m10', 'pdf')">PDF</button>
+                        <button type="button" class="module-view-btn" disabled title="Video coming soon" style="opacity:0.45; cursor:not-allowed;">Video</button>
                     </div>
                 </div>
                 <div class="module-card-body">
@@ -291,7 +292,7 @@
                     <div class="module-right-col">
                         <div class="compact-sim-pane" id="sim-c2m10">
                             <div class="sim-header-row">
-                                <div class="sim-title">&#9881; Cyclic Subgroup Orbit Visualizer</div>
+                                <div class="sim-title"></div>
                                 <a href="assets/tools/crypto/CRYPTO_U2_M10_Cyclic_DLP_Tool.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
                             </div>
                             <div class="sim-controls-row">
@@ -306,9 +307,8 @@
                 <div class="module-pdf-container" style="display: none;">
                     <div class="module-pdf-toolbar">
                         <button type="button" class="pdf-back-btn" onclick="toggleModuleView('c2m10', 'sim')">&larr; Back to Lab</button>
-                        <a href="assets/docs/teaching/crypto/CRYPTO_U2_M10_Groups_Cyclic_DLP.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
                     </div>
-                    <iframe data-src="assets/docs/teaching/crypto/CRYPTO_U2_M10_Groups_Cyclic_DLP.pdf" class="module-pdf-frame"></iframe>
+                    <iframe data-src="assets/docs/teaching/crypto/CRYPTO_U2_M10_Groups_Cyclic_DLP.pdf#toolbar=0&navpanes=0" class="module-pdf-frame"></iframe>
                 </div>
             </div>
             <!-- M50 -->
@@ -321,6 +321,7 @@
                     <div class="module-header-right">
                         <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('c2m20', 'sim')">Lab</button>
                         <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('c2m20', 'pdf')">PDF</button>
+                        <button type="button" class="module-view-btn" disabled title="Video coming soon" style="opacity:0.45; cursor:not-allowed;">Video</button>
                     </div>
                 </div>
                 <div class="module-card-body">
@@ -335,7 +336,7 @@
                     <div class="module-right-col">
                         <div class="compact-sim-pane" id="sim-c2m20">
                             <div class="sim-header-row">
-                                <div class="sim-title">&#9881; GF(2^8) Byte Arithmetic</div>
+                                <div class="sim-title"></div>
                                 <a href="assets/tools/crypto/CRYPTO_U2_M20_GF28_LFSR_Tool.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
                             </div>
                             <div class="sim-controls-row">
@@ -350,9 +351,8 @@
                 <div class="module-pdf-container" style="display: none;">
                     <div class="module-pdf-toolbar">
                         <button type="button" class="pdf-back-btn" onclick="toggleModuleView('c2m20', 'sim')">&larr; Back to Lab</button>
-                        <a href="assets/docs/teaching/crypto/CRYPTO_U2_M20_Finite_Fields_LFSR.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
                     </div>
-                    <iframe data-src="assets/docs/teaching/crypto/CRYPTO_U2_M20_Finite_Fields_LFSR.pdf" class="module-pdf-frame"></iframe>
+                    <iframe data-src="assets/docs/teaching/crypto/CRYPTO_U2_M20_Finite_Fields_LFSR.pdf#toolbar=0&navpanes=0" class="module-pdf-frame"></iframe>
                 </div>
             </div>
             <!-- M60 -->
@@ -365,6 +365,7 @@
                     <div class="module-header-right">
                         <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('c2m30', 'sim')">Lab</button>
                         <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('c2m30', 'pdf')">PDF</button>
+                        <button type="button" class="module-view-btn" disabled title="Video coming soon" style="opacity:0.45; cursor:not-allowed;">Video</button>
                     </div>
                 </div>
                 <div class="module-card-body">
@@ -379,7 +380,7 @@
                     <div class="module-right-col">
                         <div class="compact-sim-pane" id="sim-c2m30">
                             <div class="sim-header-row">
-                                <div class="sim-title">&#9881; SPN Round Avalanche Growth</div>
+                                <div class="sim-title"></div>
                                 <a href="assets/tools/crypto/CRYPTO_U2_M30_SPN_AES_Tool.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
                             </div>
                             <div class="sim-controls-row">
@@ -393,9 +394,8 @@
                 <div class="module-pdf-container" style="display: none;">
                     <div class="module-pdf-toolbar">
                         <button type="button" class="pdf-back-btn" onclick="toggleModuleView('c2m30', 'sim')">&larr; Back to Lab</button>
-                        <a href="assets/docs/teaching/crypto/CRYPTO_U2_M30_SPN_Feistel_AES.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
                     </div>
-                    <iframe data-src="assets/docs/teaching/crypto/CRYPTO_U2_M30_SPN_Feistel_AES.pdf" class="module-pdf-frame"></iframe>
+                    <iframe data-src="assets/docs/teaching/crypto/CRYPTO_U2_M30_SPN_Feistel_AES.pdf#toolbar=0&navpanes=0" class="module-pdf-frame"></iframe>
                 </div>
             </div>
             <!-- M70 -->
@@ -408,6 +408,7 @@
                     <div class="module-header-right">
                         <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('c2m40', 'sim')">Lab</button>
                         <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('c2m40', 'pdf')">PDF</button>
+                        <button type="button" class="module-view-btn" disabled title="Video coming soon" style="opacity:0.45; cursor:not-allowed;">Video</button>
                     </div>
                 </div>
                 <div class="module-card-body">
@@ -422,7 +423,7 @@
                     <div class="module-right-col">
                         <div class="compact-sim-pane" id="sim-c2m40">
                             <div class="sim-header-row">
-                                <div class="sim-title">&#9881; Elliptic Curve Geometry</div>
+                                <div class="sim-title"></div>
                                 <a href="assets/tools/crypto/CRYPTO_U2_M40_ECC_Geometry_Sim.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
                             </div>
                             <div class="sim-controls-row">
@@ -436,16 +437,15 @@
                 <div class="module-pdf-container" style="display: none;">
                     <div class="module-pdf-toolbar">
                         <button type="button" class="pdf-back-btn" onclick="toggleModuleView('c2m40', 'sim')">&larr; Back to Lab</button>
-                        <a href="assets/docs/teaching/crypto/CRYPTO_U2_M40_QR_Elliptic_Curves.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
                     </div>
-                    <iframe data-src="assets/docs/teaching/crypto/CRYPTO_U2_M40_QR_Elliptic_Curves.pdf" class="module-pdf-frame"></iframe>
+                    <iframe data-src="assets/docs/teaching/crypto/CRYPTO_U2_M40_QR_Elliptic_Curves.pdf#toolbar=0&navpanes=0" class="module-pdf-frame"></iframe>
                 </div>
             </div>
         </div>
     </section>
     <section id="u3" style="margin-bottom: 3rem; scroll-margin-top: 80px;">
         <div style="border-left: 4px solid #0284c7; padding-left: 0.9rem; margin-bottom: 1.25rem;">
-            <div style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: #0284c7; text-transform: uppercase;">Unit 3 &bull; 3 Modules</div>
+            <div style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: #0284c7; text-transform: uppercase;">Unit 3</div>
             <h2 style="font-size: 1.6rem; color: #0f172a; margin: 0.15rem 0 0 0;">Probability, Concentration &amp; Cryptanalytic Bias</h2>
         </div>
         <div class="module-stack">
@@ -460,6 +460,7 @@
                     <div class="module-header-right">
                         <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('c3m10', 'sim')">Lab</button>
                         <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('c3m10', 'pdf')">PDF</button>
+                        <button type="button" class="module-view-btn" disabled title="Video coming soon" style="opacity:0.45; cursor:not-allowed;">Video</button>
                     </div>
                 </div>
                 <div class="module-card-body">
@@ -474,7 +475,7 @@
                     <div class="module-right-col">
                         <div class="compact-sim-pane" id="sim-c3m10">
                             <div class="sim-header-row">
-                                <div class="sim-title">&#9881; Index of Coincidence Estimator</div>
+                                <div class="sim-title"></div>
                                 <a href="assets/tools/crypto/CRYPTO_U3_M10_Bayes_Frequency_Sim.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
                             </div>
                             <div class="sim-controls-row">
@@ -488,9 +489,8 @@
                 <div class="module-pdf-container" style="display: none;">
                     <div class="module-pdf-toolbar">
                         <button type="button" class="pdf-back-btn" onclick="toggleModuleView('c3m10', 'sim')">&larr; Back to Lab</button>
-                        <a href="assets/docs/teaching/crypto/CRYPTO_U3_M10_Probability_Bayes.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
                     </div>
-                    <iframe data-src="assets/docs/teaching/crypto/CRYPTO_U3_M10_Probability_Bayes.pdf" class="module-pdf-frame"></iframe>
+                    <iframe data-src="assets/docs/teaching/crypto/CRYPTO_U3_M10_Probability_Bayes.pdf#toolbar=0&navpanes=0" class="module-pdf-frame"></iframe>
                 </div>
             </div>
             <!-- M90 -->
@@ -503,6 +503,7 @@
                     <div class="module-header-right">
                         <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('c3m20', 'sim')">Lab</button>
                         <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('c3m20', 'pdf')">PDF</button>
+                        <button type="button" class="module-view-btn" disabled title="Video coming soon" style="opacity:0.45; cursor:not-allowed;">Video</button>
                     </div>
                 </div>
                 <div class="module-card-body">
@@ -517,7 +518,7 @@
                     <div class="module-right-col">
                         <div class="compact-sim-pane" id="sim-c3m20">
                             <div class="sim-header-row">
-                                <div class="sim-title">&#9881; Birthday Collision Bound</div>
+                                <div class="sim-title"></div>
                                 <a href="assets/tools/crypto/CRYPTO_U3_M20_Birthday_Hash_Sim.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
                             </div>
                             <div class="sim-controls-row">
@@ -531,9 +532,8 @@
                 <div class="module-pdf-container" style="display: none;">
                     <div class="module-pdf-toolbar">
                         <button type="button" class="pdf-back-btn" onclick="toggleModuleView('c3m20', 'sim')">&larr; Back to Lab</button>
-                        <a href="assets/docs/teaching/crypto/CRYPTO_U3_M20_Collision_Bounds_Hashes.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
                     </div>
-                    <iframe data-src="assets/docs/teaching/crypto/CRYPTO_U3_M20_Collision_Bounds_Hashes.pdf" class="module-pdf-frame"></iframe>
+                    <iframe data-src="assets/docs/teaching/crypto/CRYPTO_U3_M20_Collision_Bounds_Hashes.pdf#toolbar=0&navpanes=0" class="module-pdf-frame"></iframe>
                 </div>
             </div>
             <!-- M100 -->
@@ -546,6 +546,7 @@
                     <div class="module-header-right">
                         <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('c3m30', 'sim')">Lab</button>
                         <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('c3m30', 'pdf')">PDF</button>
+                        <button type="button" class="module-view-btn" disabled title="Video coming soon" style="opacity:0.45; cursor:not-allowed;">Video</button>
                     </div>
                 </div>
                 <div class="module-card-body">
@@ -560,7 +561,7 @@
                     <div class="module-right-col">
                         <div class="compact-sim-pane" id="sim-c3m30">
                             <div class="sim-header-row">
-                                <div class="sim-title">&#9881; Piling-Up Bias Calculator</div>
+                                <div class="sim-title"></div>
                                 <a href="assets/tools/crypto/CRYPTO_U3_M30_LAT_DDT_Modes_Tool.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
                             </div>
                             <div class="sim-controls-row">
@@ -575,16 +576,15 @@
                 <div class="module-pdf-container" style="display: none;">
                     <div class="module-pdf-toolbar">
                         <button type="button" class="pdf-back-btn" onclick="toggleModuleView('c3m30', 'sim')">&larr; Back to Lab</button>
-                        <a href="assets/docs/teaching/crypto/CRYPTO_U3_M30_Piling_Up_Cryptanalysis.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
                     </div>
-                    <iframe data-src="assets/docs/teaching/crypto/CRYPTO_U3_M30_Piling_Up_Cryptanalysis.pdf" class="module-pdf-frame"></iframe>
+                    <iframe data-src="assets/docs/teaching/crypto/CRYPTO_U3_M30_Piling_Up_Cryptanalysis.pdf#toolbar=0&navpanes=0" class="module-pdf-frame"></iframe>
                 </div>
             </div>
         </div>
     </section>
     <section id="u4" style="margin-bottom: 3rem; scroll-margin-top: 80px;">
         <div style="border-left: 4px solid #4f46e5; padding-left: 0.9rem; margin-bottom: 1.25rem;">
-            <div style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: #4f46e5; text-transform: uppercase;">Unit 4 &bull; 2 Modules</div>
+            <div style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: #4f46e5; text-transform: uppercase;">Unit 4</div>
             <h2 style="font-size: 1.6rem; color: #0f172a; margin: 0.15rem 0 0 0;">Information Theory &amp; Digital Signatures</h2>
         </div>
         <div class="module-stack">
@@ -599,6 +599,7 @@
                     <div class="module-header-right">
                         <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('c4m10', 'sim')">Lab</button>
                         <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('c4m10', 'pdf')">PDF</button>
+                        <button type="button" class="module-view-btn" disabled title="Video coming soon" style="opacity:0.45; cursor:not-allowed;">Video</button>
                     </div>
                 </div>
                 <div class="module-card-body">
@@ -613,7 +614,7 @@
                     <div class="module-right-col">
                         <div class="compact-sim-pane" id="sim-c4m10">
                             <div class="sim-header-row">
-                                <div class="sim-title">&#9881; Binary Entropy Curve H₂(p)</div>
+                                <div class="sim-title"></div>
                                 <a href="assets/tools/crypto/CRYPTO_U4_M10_Entropy_OTP_Sim.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
                             </div>
                             <div class="sim-controls-row">
@@ -627,9 +628,8 @@
                 <div class="module-pdf-container" style="display: none;">
                     <div class="module-pdf-toolbar">
                         <button type="button" class="pdf-back-btn" onclick="toggleModuleView('c4m10', 'sim')">&larr; Back to Lab</button>
-                        <a href="assets/docs/teaching/crypto/CRYPTO_U4_M10_Entropy_Perfect_Secrecy.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
                     </div>
-                    <iframe data-src="assets/docs/teaching/crypto/CRYPTO_U4_M10_Entropy_Perfect_Secrecy.pdf" class="module-pdf-frame"></iframe>
+                    <iframe data-src="assets/docs/teaching/crypto/CRYPTO_U4_M10_Entropy_Perfect_Secrecy.pdf#toolbar=0&navpanes=0" class="module-pdf-frame"></iframe>
                 </div>
             </div>
             <!-- M120 -->
@@ -642,6 +642,7 @@
                     <div class="module-header-right">
                         <button type="button" class="module-view-btn btn-view-sim active" onclick="toggleModuleView('c4m20', 'sim')">Lab</button>
                         <button type="button" class="module-view-btn btn-view-pdf" onclick="toggleModuleView('c4m20', 'pdf')">PDF</button>
+                        <button type="button" class="module-view-btn" disabled title="Video coming soon" style="opacity:0.45; cursor:not-allowed;">Video</button>
                     </div>
                 </div>
                 <div class="module-card-body">
@@ -656,7 +657,7 @@
                     <div class="module-right-col">
                         <div class="compact-sim-pane" id="sim-c4m20">
                             <div class="sim-header-row">
-                                <div class="sim-title">&#9881; ECDSA Nonce-Reuse Key Recovery</div>
+                                <div class="sim-title"></div>
                                 <a href="assets/tools/crypto/CRYPTO_U4_M20_ECDSA_LWE_Tool.html" target="_blank" class="sim-expand-link" title="Open Full Workbench in New Tab">Full View &#8599;</a>
                             </div>
                             <div class="sim-controls-row">
@@ -671,9 +672,8 @@
                 <div class="module-pdf-container" style="display: none;">
                     <div class="module-pdf-toolbar">
                         <button type="button" class="pdf-back-btn" onclick="toggleModuleView('c4m20', 'sim')">&larr; Back to Lab</button>
-                        <a href="assets/docs/teaching/crypto/CRYPTO_U4_M20_Signatures_PQC_Math.pdf" target="_blank" class="pdf-download-link">&#128196; Download PDF &#8599;</a>
                     </div>
-                    <iframe data-src="assets/docs/teaching/crypto/CRYPTO_U4_M20_Signatures_PQC_Math.pdf" class="module-pdf-frame"></iframe>
+                    <iframe data-src="assets/docs/teaching/crypto/CRYPTO_U4_M20_Signatures_PQC_Math.pdf#toolbar=0&navpanes=0" class="module-pdf-frame"></iframe>
                 </div>
             </div>
         </div>

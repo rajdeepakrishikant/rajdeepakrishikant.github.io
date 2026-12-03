@@ -20,14 +20,20 @@
         .auth { font-size:0.84rem; color:#475569; margin-top:3px; }
         .back { background:#FFFFFF; color:#0F172A; text-decoration:none; padding:7px 13px; border-radius:6px; font-size:0.83rem; font-weight:700; border:1px solid #CBD5E1; }
         .card { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:18px; margin-bottom:18px; }
-        .ctitle { font-size:1.05rem; font-weight:700; color:var(--navy); border-bottom:2px solid var(--bg); padding-bottom:8px; margin-bottom:12px; }
-        .grid2 { display:grid; grid-template-columns:1.1fr 0.9fr; gap:20px; }
+        .ctitle { font-size:1.05rem; font-weight:700; color:var(--navy); border-bottom:2px solid var(--bg); padding-bottom:8px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+        .grid2 { display:grid; grid-template-columns:1.05fr 0.95fr; gap:20px; }
         @media(max-width:900px){ .grid2 { grid-template-columns:1fr; } }
-        canvas { width:100%; height:360px; background:#fff; border:1px solid var(--bd); border-radius:8px; display:block; }
+        canvas { width:100%; height:380px; background:#fff; border:1px solid var(--bd); border-radius:8px; display:block; }
         .panel { background:#F8FAFC; border:1px solid var(--bd); border-radius:8px; padding:14px; font-family:monospace; font-size:0.84rem; }
-        .panel input[type="number"] { width:52px; padding:4px; border:1px solid #cbd5e1; border-radius:4px; text-align:center; font-weight:700; }
-        .expr-in { width:100%; padding:6px 10px; border:1.5px solid #94a3b8; border-radius:6px; font-family:monospace; font-size:0.9rem; font-weight:700; margin:3px 0 8px 0; }
-        .step { background:#fff; border:1px solid var(--bd); border-left:3px solid var(--acc); padding:10px 12px; border-radius:6px; margin-top:10px; line-height:1.6; }
+        .panel input[type="number"], .panel select { padding:5px 7px; border:1px solid #cbd5e1; border-radius:5px; font-weight:700; font-family:monospace; background:#fff; }
+        .panel input[type="number"] { width:62px; text-align:center; }
+        .expr-in { width:100%; padding:7px 10px; border:1.5px solid #94a3b8; border-radius:6px; font-family:monospace; font-size:0.9rem; font-weight:700; margin:4px 0 10px 0; }
+        .step { background:#fff; border:1px solid var(--bd); border-left:3px solid var(--acc); padding:11px 13px; border-radius:6px; margin-top:10px; line-height:1.65; }
+        .step-row { padding:5px 0; border-bottom:1px dashed #e2e8f0; }
+        .step-row:last-child { border-bottom:none; }
+        .tab-bar { display:flex; flex-wrap:wrap; gap:6px; }
+        .tab-btn { padding:6px 12px; border:1px solid #cbd5e1; border-radius:6px; background:#fff; color:#334155; font-size:0.8rem; font-weight:700; cursor:pointer; }
+        .tab-btn.active { background:#fef3c7; color:#92400e; border-color:#d97706; }
     </style>
 </head>
 <body>
@@ -36,64 +42,269 @@
         <div>
             <div class="inst">D Y Patil International University, Akurdi, Pune</div>
             <div class="ct">Applied Computational Mathematics &bull; Unit 3: Vector Calculus</div>
-            <div class="sub">M30: Double Integrals &amp; Riemann Partition Workbench</div>
+            <div class="sub">M30: Multiple Integrals, Coordinate Boundaries &amp; Surface Flux Workbench</div>
             <div class="auth">Dr. Rishikant Rajdeepak &bull; School of Computer Science Engineering &amp; Applications</div>
         </div>
         <a href="../../acm-vector-calculus.html#module-u3m30" class="back">&larr; Back to Unit 3</a>
     </header>
     <div class="card">
-        <div class="ctitle"><span>Custom Double Integral \(\iint_{[x_1, x_2]\times[y_1, y_2]} f(x,y)\,dA\)</span></div>
+        <div class="ctitle">
+            <span>Iterated Double Integral \(\iint_D f(x,y)\,dA\) &amp; Domain Partition</span>
+            <div class="tab-bar" id="domTabs">
+                <button class="tab-btn active" onclick="setDom('rect', this)">Rectangle</button>
+                <button class="tab-btn" onclick="setDom('tri', this)">Triangle</button>
+                <button class="tab-btn" onclick="setDom('polar', this)">Polar Disk / Annulus</button>
+                <button class="tab-btn" onclick="setDom('parab', this)">Parabolic Region</button>
+                <button class="tab-btn" onclick="setDom('flux', this)">Surface Flux</button>
+            </div>
+        </div>
         <div class="grid2">
             <canvas id="miCanvas"></canvas>
             <div class="panel">
-                <div><strong>Integrand f(x, y) =</strong></div>
+                <div id="exprLabel"><strong>Integrand f(x, y) =</strong></div>
                 <input type="text" id="expr" class="expr-in" value="x^2 + y^2" oninput="solve()">
-                <div style="margin-bottom:8px;">
-                    x ∈ [<input type="number" id="x1" value="0" step="0.5" oninput="solve()">, <input type="number" id="x2" value="2" step="0.5" oninput="solve()">] &nbsp;
-                    y ∈ [<input type="number" id="y1" value="0" step="0.5" oninput="solve()">, <input type="number" id="y2" value="2" step="0.5" oninput="solve()">]
-                </div>
-                <div style="margin-bottom:8px;">Grid N: <input type="number" id="N" value="8" min="2" max="24" step="1" oninput="solve()"></div>
+                <div id="boundsControls" style="margin-bottom:10px; line-height:2;"></div>
+                <div style="margin-bottom:8px;">Grid Resolution N: <input type="number" id="N" value="10" min="4" max="24" step="1" oninput="solve()"></div>
                 <div id="out" class="step"></div>
             </div>
         </div>
     </div>
 </div>
 <script>
+let currentDom = 'rect';
+
+function setDom(dom, btn) {
+    currentDom = dom;
+    document.querySelectorAll('#domTabs .tab-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    renderControls();
+    solve();
+}
+
+function renderControls() {
+    const bc = document.getElementById('boundsControls');
+    const lbl = document.getElementById('exprLabel');
+    const exprEl = document.getElementById('expr');
+    if (currentDom === 'rect') {
+        lbl.innerHTML = '<strong>Integrand f(x, y) =</strong>';
+        if (exprEl.value === 'z') exprEl.value = 'x^2 + y^2';
+        bc.innerHTML = `
+            x &isin; [<input type="number" id="p1" value="0" step="0.5" oninput="solve()">, <input type="number" id="p2" value="2" step="0.5" oninput="solve()">] &nbsp;
+            y &isin; [<input type="number" id="p3" value="0" step="0.5" oninput="solve()">, <input type="number" id="p4" value="2" step="0.5" oninput="solve()">]
+        `;
+    } else if (currentDom === 'tri') {
+        lbl.innerHTML = '<strong>Integrand f(x, y) =</strong>';
+        bc.innerHTML = `
+            x &isin; [0, a=<input type="number" id="p1" value="2" min="0.5" step="0.5" oninput="solve()">] &nbsp;
+            0 &le; y &le; b(1 &minus; x/a), b=<input type="number" id="p2" value="2" min="0.5" step="0.5" oninput="solve()">
+        `;
+    } else if (currentDom === 'polar') {
+        lbl.innerHTML = '<strong>Integrand f(x, y) =</strong>';
+        bc.innerHTML = `
+            r &isin; [<input type="number" id="p1" value="0" min="0" step="0.5" oninput="solve()">, <input type="number" id="p2" value="2" min="0.5" step="0.5" oninput="solve()">] &nbsp;
+            &theta; &isin; [<input type="number" id="p3" value="0" step="15" oninput="solve()">&deg;, <input type="number" id="p4" value="90" step="15" oninput="solve()">&deg;]
+        `;
+    } else if (currentDom === 'parab') {
+        lbl.innerHTML = '<strong>Integrand f(x, y) =</strong>';
+        bc.innerHTML = `
+            x &isin; [0, a=<input type="number" id="p1" value="2" min="0.5" step="0.5" oninput="solve()">] &nbsp;
+            0 &le; y &le; b(x/a)&sup2;, b=<input type="number" id="p2" value="2" min="0.5" step="0.5" oninput="solve()">
+        `;
+    } else {
+        lbl.innerHTML = '<strong>Flux Vector Field F = (x, y, c&middot;z) on Paraboloid z = k(x&sup2;+y&sup2;):</strong>';
+        bc.innerHTML = `
+            Disk Radius R: <input type="number" id="p1" value="1.5" min="0.5" step="0.25" oninput="solve()"> &nbsp;
+            Curvature k: <input type="number" id="p2" value="0.5" step="0.25" oninput="solve()"> &nbsp;
+            F_z coeff c: <input type="number" id="p3" value="1" step="0.5" oninput="solve()">
+        `;
+    }
+}
+
 function solve() {
-    const fn = MathEval.compile(document.getElementById('expr').value, ['x','y']);
+    const fn = MathEval.compile(document.getElementById('expr').value, ['x', 'y']);
     const out = document.getElementById('out');
-    if(!fn) { out.innerHTML = `<span style="color:#B91C1C;font-weight:700;">Syntax error in f(x,y).</span>`; return; }
-    const x1=+document.getElementById('x1').value, x2=+document.getElementById('x2').value;
-    const y1=+document.getElementById('y1').value, y2=+document.getElementById('y2').value;
-    const N=Math.max(2, parseInt(document.getElementById('N').value)||8);
-
-    let riemann = 0, dx=(x2-x1)/N, dy=(y2-y1)/N;
-    for(let i=0;i<N;i++) for(let j=0;j<N;j++) riemann += fn(x1+(i+0.5)*dx, y1+(j+0.5)*dy)*dx*dy;
-    const ref = MathEval.simpson1D(x => MathEval.simpson1D(y => fn(x,y), y1, y2, 40), x1, x2, 40);
-
-    const area = (x2-x1)*(y2-y1);
-    out.innerHTML = `
-        <div><strong>Step 1 (Domain &amp; Grid):</strong> [${x1}, ${x2}] &times; [${y1}, ${y2}], &Delta;x = ${dx.toFixed(3)}, &Delta;y = ${dy.toFixed(3)} (${N}&times;${N} cells)</div>
-        <div><strong>Step 2 (Midpoint Riemann Sum):</strong> &sum;&sum; f(xᵢ*, yⱼ*)&Delta;x&Delta;y = ${riemann.toFixed(5)}</div>
-        <div><strong>Step 3 (Average Value f&#772;):</strong> (1 / ${area.toFixed(2)}) &times; Integral = ${(ref/(area||1)).toFixed(5)}</div>
-        <div style="color:#064E3B; font-weight:700; margin-top:4px;"><strong>Step 4 (High-Precision Double Integral):</strong> ${ref.toFixed(5)} (Riemann Err: ${Math.abs(ref - riemann).toExponential(2)})</div>
-    `;
+    const N = Math.max(4, parseInt(document.getElementById('N').value) || 10);
+    if (!fn && currentDom !== 'flux') {
+        out.innerHTML = `<span style="color:#B91C1C;font-weight:700;">Syntax error in f(x,y).</span>`;
+        return;
+    }
 
     const cv = document.getElementById('miCanvas'), ctx = cv.getContext('2d');
-    const w = cv.parentElement.clientWidth, h = 360, dpr = window.devicePixelRatio||1;
-    cv.width=w*dpr; cv.height=h*dpr; ctx.scale(dpr,dpr); ctx.clearRect(0,0,w,h);
-    const L=Math.max(0.5, Math.abs(x2-x1)), H=Math.max(0.5, Math.abs(y2-y1));
-    const ox=50, oy=h-40, sc=Math.min((w-100)/L, (h-80)/H);
-    for(let i=0;i<N;i++) for(let j=0;j<N;j++) {
-        const v = fn(x1+(i+0.5)*dx, y1+(j+0.5)*dy);
-        const alpha = Math.min(0.85, Math.max(0.1, Math.abs(v)/12));
-        ctx.fillStyle = v>=0 ? `rgba(5,150,105,${alpha})` : `rgba(220,38,38,${alpha})`;
-        ctx.strokeStyle='#fff';
-        ctx.fillRect(ox+i*dx*sc, oy-(j+1)*dy*sc, dx*sc, dy*sc);
-        ctx.strokeRect(ox+i*dx*sc, oy-(j+1)*dy*sc, dx*sc, dy*sc);
+    const w = cv.parentElement.clientWidth, h = 380, dpr = window.devicePixelRatio || 1;
+    cv.width = w * dpr; cv.height = h * dpr; ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
+
+    if (currentDom === 'rect') {
+        const x1 = +document.getElementById('p1').value, x2 = +document.getElementById('p2').value;
+        const y1 = +document.getElementById('p3').value, y2 = +document.getElementById('p4').value;
+        const dx = (x2 - x1) / N, dy = (y2 - y1) / N;
+        let riemann = 0;
+        for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) riemann += fn(x1 + (i + 0.5) * dx, y1 + (j + 0.5) * dy) * dx * dy;
+        const inner1 = MathEval.simpson1D(y => fn(x1 + 0.25 * (x2 - x1), y), y1, y2, 40);
+        const inner2 = MathEval.simpson1D(y => fn(x1 + 0.75 * (x2 - x1), y), y1, y2, 40);
+        const ref = MathEval.simpson1D(x => MathEval.simpson1D(y => fn(x, y), y1, y2, 40), x1, x2, 40);
+        const area = Math.abs((x2 - x1) * (y2 - y1));
+
+        out.innerHTML = `
+            <div class="step-row"><strong>Step 1 (Iterated Limits):</strong> &int;<sub>${x1}</sub><sup>${x2}</sup> &int;<sub>${y1}</sub><sup>${y2}</sup> f(x,y) dy dx</div>
+            <div class="step-row"><strong>Step 2 (Inner Integral Samples G(x)=&int;f dy):</strong> G(${(x1 + 0.25 * (x2 - x1)).toFixed(2)}) = ${inner1.toFixed(4)}, G(${(x1 + 0.75 * (x2 - x1)).toFixed(2)}) = ${inner2.toFixed(4)}</div>
+            <div class="step-row"><strong>Step 3 (Riemann Sum ${N}&times;${N}):</strong> &Delta;x=${dx.toFixed(3)}, &Delta;y=${dy.toFixed(3)} &rarr; ${riemann.toFixed(5)}</div>
+            <div class="step-row" style="color:#064E3B;font-weight:700;"><strong>Step 4 (Exact / High-Precision Integral):</strong> ${ref.toFixed(5)} &bull; Area = ${area.toFixed(3)} &bull; Avg f&#772; = ${(ref / (area || 1)).toFixed(4)}</div>
+        `;
+        drawCartesian(ctx, w, h, x1, x2, y1, y2, N, fn, () => [y1, y2], `Rectangle [${x1},${x2}]×[${y1},${y2}]`);
+    } else if (currentDom === 'tri') {
+        const a = Math.max(0.5, +document.getElementById('p1').value);
+        const b = Math.max(0.5, +document.getElementById('p2').value);
+        const dx = a / N;
+        let riemann = 0;
+        for (let i = 0; i < N; i++) {
+            const xm = (i + 0.5) * dx, ymax = b * (1 - xm / a), dy = ymax / N;
+            for (let j = 0; j < N; j++) riemann += fn(xm, (j + 0.5) * dy) * dx * dy;
+        }
+        const innerMid = MathEval.simpson1D(y => fn(a * 0.5, y), 0, b * 0.5, 40);
+        const ref = MathEval.simpson1D(x => MathEval.simpson1D(y => fn(x, y), 0, b * (1 - x / a), 40), 0, a, 40);
+        const area = 0.5 * a * b;
+        out.innerHTML = `
+            <div class="step-row"><strong>Step 1 (Iterated Limits):</strong> &int;<sub>0</sub><sup>${a}</sup> &int;<sub>0</sub><sup>${b}(1-x/${a})</sup> f(x,y) dy dx</div>
+            <div class="step-row"><strong>Step 2 (Inner Slice at x=${(a * 0.5).toFixed(2)}):</strong> y &isin; [0, ${(b * 0.5).toFixed(2)}] &rarr; G(${(a * 0.5).toFixed(2)}) = ${innerMid.toFixed(4)}</div>
+            <div class="step-row"><strong>Step 3 (Adaptive Riemann Sum):</strong> ${riemann.toFixed(5)}</div>
+            <div class="step-row" style="color:#064E3B;font-weight:700;"><strong>Step 4 (High-Precision Integral):</strong> ${ref.toFixed(5)} &bull; Area = ${area.toFixed(3)} &bull; Avg f&#772; = ${(ref / area).toFixed(4)}</div>
+        `;
+        drawCartesian(ctx, w, h, 0, a, 0, b, N, fn, x => [0, b * (1 - x / a)], `Triangle 0≤y≤${b}(1-x/${a})`);
+    } else if (currentDom === 'polar') {
+        const r1 = Math.max(0, +document.getElementById('p1').value);
+        const r2 = Math.max(r1 + 0.25, +document.getElementById('p2').value);
+        const t1 = (+document.getElementById('p3').value) * Math.PI / 180;
+        const t2 = (+document.getElementById('p4').value) * Math.PI / 180;
+        const dr = (r2 - r1) / N, dt = (t2 - t1) / N;
+        let riemann = 0;
+        for (let i = 0; i < N; i++) {
+            const rm = r1 + (i + 0.5) * dr;
+            for (let j = 0; j < N; j++) {
+                const tm = t1 + (j + 0.5) * dt;
+                riemann += fn(rm * Math.cos(tm), rm * Math.sin(tm)) * rm * dr * dt;
+            }
+        }
+        const ref = MathEval.simpson1D(th => MathEval.simpson1D(r => fn(r * Math.cos(th), r * Math.sin(th)) * r, r1, r2, 40), t1, t2, 40);
+        const area = 0.5 * (r2 * r2 - r1 * r1) * Math.abs(t2 - t1);
+        out.innerHTML = `
+            <div class="step-row"><strong>Step 1 (Polar Jacobian dA = r dr d&theta;):</strong> &int;<sub>${(t1 * 180 / Math.PI).toFixed(0)}&deg;</sub><sup>${(t2 * 180 / Math.PI).toFixed(0)}&deg;</sup> &int;<sub>${r1}</sub><sup>${r2}</sup> f(r cos&theta;, r sin&theta;)&middot;r dr d&theta;</div>
+            <div class="step-row"><strong>Step 2 (Polar Grid ${N}&times;${N}):</strong> &Delta;r=${dr.toFixed(3)}, &Delta;&theta;=${dt.toFixed(3)} rad</div>
+            <div class="step-row"><strong>Step 3 (Polar Riemann Sum):</strong> ${riemann.toFixed(5)}</div>
+            <div class="step-row" style="color:#064E3B;font-weight:700;"><strong>Step 4 (High-Precision Integral):</strong> ${ref.toFixed(5)} &bull; Area = ${area.toFixed(3)} &bull; Avg f&#772; = ${(ref / (area || 1)).toFixed(4)}</div>
+        `;
+        drawPolar(ctx, w, h, r1, r2, t1, t2, N, fn);
+    } else if (currentDom === 'parab') {
+        const a = Math.max(0.5, +document.getElementById('p1').value);
+        const b = Math.max(0.5, +document.getElementById('p2').value);
+        const dx = a / N;
+        let riemann = 0;
+        for (let i = 0; i < N; i++) {
+            const xm = (i + 0.5) * dx, ymax = b * Math.pow(xm / a, 2), dy = ymax / N;
+            for (let j = 0; j < N; j++) riemann += fn(xm, (j + 0.5) * dy) * dx * dy;
+        }
+        const ref = MathEval.simpson1D(x => MathEval.simpson1D(y => fn(x, y), 0, b * Math.pow(x / a, 2), 40), 0, a, 40);
+        const area = (a * b) / 3;
+        out.innerHTML = `
+            <div class="step-row"><strong>Step 1 (Iterated Limits):</strong> &int;<sub>0</sub><sup>${a}</sup> &int;<sub>0</sub><sup>${b}(x/${a})&sup2;</sup> f(x,y) dy dx</div>
+            <div class="step-row"><strong>Step 2 (Vertical Strip Height):</strong> h(x) = ${b}(x/${a})&sup2; &rarr; Area = ab/3 = ${area.toFixed(4)}</div>
+            <div class="step-row"><strong>Step 3 (Riemann Sum ${N}&times;${N}):</strong> ${riemann.toFixed(5)}</div>
+            <div class="step-row" style="color:#064E3B;font-weight:700;"><strong>Step 4 (High-Precision Integral):</strong> ${ref.toFixed(5)} &bull; Avg f&#772; = ${(ref / area).toFixed(4)}</div>
+        `;
+        drawCartesian(ctx, w, h, 0, a, 0, b, N, fn, x => [0, b * Math.pow(x / a, 2)], `Parabolic 0≤y≤${b}(x/${a})²`);
+    } else {
+        const R = Math.max(0.5, +document.getElementById('p1').value);
+        const k = +document.getElementById('p2').value;
+        const c = +document.getElementById('p3').value;
+        // r(r, th) = (r cos th, r sin th, k r^2), upward normal = (-2kr cos th, -2kr sin th, 1) * r
+        // F . n dS = (r^2 * (-2k) + c * k * r^2) * r dr dth = k*(c - 2) * r^3 dr dth
+        const fluxExact = 2 * Math.PI * k * (c - 2) * Math.pow(R, 4) / 4;
+        const surfArea = (Math.PI / (6 * (k * k || 1e-6))) * (Math.pow(1 + 4 * k * k * R * R, 1.5) - 1);
+        out.innerHTML = `
+            <div class="step-row"><strong>Step 1 (Parametrization):</strong> r(x,y) = &langle;x, y, ${k}(x&sup2;+y&sup2;)&rangle;, x&sup2;+y&sup2; &le; ${R}&sup2;</div>
+            <div class="step-row"><strong>Step 2 (Normal Vector r_x &times; r_y):</strong> n&#770; d&sigma; = &langle;&minus;${2 * k}x, &minus;${2 * k}y, 1&rangle; dx dy</div>
+            <div class="step-row"><strong>Step 3 (Flux Integrand F&middot;n):</strong> ${k}(${c} &minus; 2)(x&sup2; + y&sup2;) = ${k}(${c} &minus; 2)r&sup2;</div>
+            <div class="step-row" style="color:#064E3B;font-weight:700;"><strong>Step 4 (Exact Surface Flux &Phi;):</strong> &int;<sub>0</sub><sup>2&pi;</sup>&int;<sub>0</sub><sup>${R}</sup> ${k}(${c}-2)r&sup3; dr d&theta; = <strong>${fluxExact.toFixed(5)}</strong> (Surface Area &approx; ${isFinite(surfArea) ? surfArea.toFixed(3) : (Math.PI * R * R).toFixed(3)})</div>
+        `;
+        drawPolar(ctx, w, h, 0, R, 0, Math.PI * 2, N, (x, y) => k * (c - 2) * (x * x + y * y));
     }
-    ctx.strokeStyle='#0D233A'; ctx.lineWidth=2; ctx.strokeRect(ox, oy-H*sc, L*sc, H*sc);
 }
+
+function drawCartesian(ctx, w, h, x1, x2, y1, y2, N, fn, yBoundsFn, label) {
+    const L = Math.max(0.5, x2 - x1), H = Math.max(0.5, y2 - y1);
+    const padL = 55, padB = 45, sc = Math.min((w - 110) / L, (h - 90) / H);
+    const ox = padL, oy = h - padB;
+    ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(25, oy); ctx.lineTo(w - 25, oy); ctx.moveTo(ox, 20); ctx.lineTo(ox, h - 20); ctx.stroke();
+
+    const dx = L / N;
+    for (let i = 0; i < N; i++) {
+        const xm = x1 + (i + 0.5) * dx;
+        const [ylo, yhi] = yBoundsFn(xm);
+        if (yhi <= ylo) continue;
+        const dy = (yhi - ylo) / N;
+        for (let j = 0; j < N; j++) {
+            const ym = ylo + (j + 0.5) * dy;
+            const v = fn(xm, ym);
+            const alpha = Math.min(0.82, Math.max(0.12, Math.abs(v) / 10));
+            ctx.fillStyle = v >= 0 ? `rgba(5,150,105,${alpha})` : `rgba(220,38,38,${alpha})`;
+            const px = ox + i * dx * sc, py = oy - (ylo - y1 + (j + 1) * dy) * sc;
+            ctx.fillRect(px, py, dx * sc, dy * sc);
+            ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.strokeRect(px, py, dx * sc, dy * sc);
+        }
+    }
+
+    ctx.strokeStyle = '#0D233A'; ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    for (let s = 0; s <= 60; s++) {
+        const xv = x1 + (s / 60) * L;
+        const [, yhi] = yBoundsFn(xv);
+        const px = ox + (xv - x1) * sc, py = oy - (yhi - y1) * sc;
+        if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    for (let s = 60; s >= 0; s--) {
+        const xv = x1 + (s / 60) * L;
+        const [ylo] = yBoundsFn(xv);
+        ctx.lineTo(ox + (xv - x1) * sc, oy - (ylo - y1) * sc);
+    }
+    ctx.closePath(); ctx.stroke();
+
+    ctx.fillStyle = '#0F172A'; ctx.font = 'bold 12px monospace';
+    ctx.fillText(label, ox, 26);
+    ctx.fillText(`x=${x1}`, ox - 10, oy + 18);
+    ctx.fillText(`x=${x2}`, ox + L * sc - 15, oy + 18);
+    ctx.fillText(`y=${y2}`, ox - 38, oy - H * sc + 5);
+}
+
+function drawPolar(ctx, w, h, r1, r2, t1, t2, N, fn) {
+    const cx = w / 2, cy = h / 2 + 10, sc = Math.min(w, h) * 0.36 / Math.max(r2, 1);
+    ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(25, cy); ctx.lineTo(w - 25, cy); ctx.moveTo(cx, 20); ctx.lineTo(cx, h - 20); ctx.stroke();
+    const dr = (r2 - r1) / N, dt = (t2 - t1) / N;
+    for (let i = 0; i < N; i++) {
+        const ra = r1 + i * dr, rb = ra + dr, rm = 0.5 * (ra + rb);
+        for (let j = 0; j < N; j++) {
+            const ta = t1 + j * dt, tb = ta + dt, tm = 0.5 * (ta + tb);
+            const v = fn(rm * Math.cos(tm), rm * Math.sin(tm));
+            const alpha = Math.min(0.82, Math.max(0.12, Math.abs(v) / 10));
+            ctx.fillStyle = v >= 0 ? `rgba(5,150,105,${alpha})` : `rgba(220,38,38,${alpha})`;
+            ctx.beginPath();
+            ctx.arc(cx, cy, rb * sc, -tb, -ta);
+            ctx.arc(cx, cy, ra * sc, -ta, -tb, true);
+            ctx.closePath(); ctx.fill();
+            ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.stroke();
+        }
+    }
+    ctx.strokeStyle = '#0D233A'; ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r2 * sc, -t2, -t1);
+    if (r1 > 0) ctx.arc(cx, cy, r1 * sc, -t1, -t2, true);
+    else ctx.lineTo(cx, cy);
+    ctx.closePath(); ctx.stroke();
+    ctx.fillStyle = '#0F172A'; ctx.font = 'bold 12px monospace';
+    ctx.fillText(`r∈[${r1},${r2}], θ∈[${(t1 * 180 / Math.PI).toFixed(0)}°,${(t2 * 180 / Math.PI).toFixed(0)}°]`, 22, 26);
+}
+
+renderControls();
 solve();
 </script>
 </body>

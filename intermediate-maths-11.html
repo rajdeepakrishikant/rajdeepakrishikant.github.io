@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mathematics Class XI | Dr. Rishikant Rajdeepak</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KFVC3ZDESG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KFVC3ZDESG');
+  </script>
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+  <script src="assets/js/book-covers.js"></script>
+
+  <style>
+    :root { --ink: #0F172A; --ink2: #334155; --mut: #64748B; --paper: #FFFDF8; --desk: #EDE6D6; --rule: #E6DCC4; --rh: #9A8458;
+            --gold: #D97706; --goldd: #B45309; --golds: #FDF0CF; --navy: #1E3A8A; --serif: Georgia, 'Times New Roman', serif; }
+    body.mbook { background: var(--desk); margin: 0; }
+    .book-topbar { max-width: 1600px; margin: 0 auto; padding: 6px 14px; height: 40px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .crumb { font-size: 0.86rem; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .crumb a { color: var(--goldd); text-decoration: none; font-weight: 700; }
+    .crumb b { color: var(--ink); }
+    .book-ctrls { display: flex; align-items: center; gap: 6px; flex: none; }
+    .bk-btn { cursor: pointer; border: 1px solid #CDBF9F; background: var(--paper); color: var(--ink); padding: 4px 11px; border-radius: 6px; font-size: 0.86rem; font-weight: 700; line-height: 1.2; font-family: inherit; }
+    .bk-btn:hover { background: var(--golds); border-color: var(--gold); }
+    .bk-count { font-size: 0.86rem; font-weight: 700; color: var(--ink); min-width: 68px; text-align: center; }
+    #bookWrap { display: flex; justify-content: center; padding: 0 12px 14px; }
+    #book { margin: 0 auto; transition: transform .7s ease; }
+    @media (prefers-reduced-motion: reduce) { #book { transition: none; } }
+
+    .page { background: var(--paper); color: var(--ink); overflow: hidden; font-size: var(--fs, 17px); }
+    .page.left  { background: linear-gradient(to left,  rgba(110,86,40,0.15), rgba(110,86,40,0) 5%), var(--paper); }
+    .page.right { background: linear-gradient(to right, rgba(110,86,40,0.15), rgba(110,86,40,0) 5%), var(--paper); }
+    .page.hard { background: transparent; }
+    .page.hard [data-cover] { height: 100%; }
+    .page.hard .bc { aspect-ratio: auto; height: 100%; border-radius: 3px 12px 12px 3px; }
+    .page-in { height: 100%; display: flex; flex-direction: column; padding: 1.1em 2.2em 0.6em; box-sizing: border-box; }
+    .pbody { flex: 1; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: #D9CDB0 transparent; }
+    .pfoot { font-size: 0.72em; color: var(--rh); padding-top: 0.3em; flex: none; text-align: center; letter-spacing: 0.1em; }
+
+    /* title page */
+    .tp { height: 100%; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+    .tp-k { font-family: system-ui, sans-serif; font-size: 0.8em; font-weight: 800; letter-spacing: 0.26em; text-transform: uppercase; color: var(--goldd); }
+    .tp-t { font-family: var(--serif); font-size: 2.8em; font-weight: 700; color: var(--navy); margin: 0.2em 0 0.1em; line-height: 1.05; }
+    .tp-r { width: 3.5em; height: 3px; border-radius: 2px; background: linear-gradient(90deg, #F9A8D4, #FDE68A, #86EFAC, #93C5FD); margin: 0.9em auto 1.6em; }
+    .tp-a { font-family: var(--serif); font-size: 1.2em; color: var(--ink); }
+    .tp-af { font-size: 0.86em; color: var(--ink2); line-height: 1.55; margin-top: 0.4em; }
+
+    /* preface */
+    .ph { font-family: var(--serif); font-size: 1.9em; font-weight: 700; color: var(--ink); margin: 0.2em 0 0.6em; }
+    .pre p { font-family: var(--serif); font-size: 1em; line-height: 1.68; color: var(--ink2); margin: 0 0 0.8em; text-align: justify; hyphens: auto; }
+    .pre p:first-of-type::first-letter { float: left; font-size: 3.1em; line-height: 0.85; padding: 0.06em 0.08em 0 0; color: var(--goldd); font-weight: 700; }
+    .sig { text-align: right; font-family: var(--serif); font-style: italic; color: var(--ink); margin-top: 1em; line-height: 1.5; }
+    .sig small { display: block; font-style: normal; font-size: 0.8em; color: var(--mut); }
+    .tag { font-size: 0.7em; font-weight: 800; color: #1E3A8A; background: #DCE5F7; border-radius: 0.3em; padding: 0.05em 0.4em; font-family: system-ui, sans-serif; letter-spacing: 0.05em; }
+
+    /* contents */
+    .ch { margin: 0 0 0.75em; }
+    .ch-h { display: flex; align-items: baseline; gap: 0.5em; text-decoration: none; color: var(--ink); padding: 0.18em 0.3em; border-radius: 0.35em; }
+    a.ch-h:hover { background: var(--golds); }
+    .ch-n { font-family: var(--serif); font-size: 1.35em; font-weight: 700; color: var(--gold); min-width: 1.3em; }
+    .ch-t { font-family: var(--serif); font-size: 1.08em; font-weight: 700; flex: 1; }
+    .badge { font-family: system-ui, sans-serif; font-size: 0.66em; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 999px; padding: 0.12em 0.6em; flex: none; }
+    .badge.open { background: #FEF3C7; color: var(--goldd); }
+    .badge.soon { background: #F1F5F9; color: var(--mut); }
+    .secs { list-style: none; margin: 0.1em 0 0; padding: 0 0 0 2.15em; }
+    .secs li { font-size: 0.86em; line-height: 1.5; color: var(--ink2); display: flex; gap: 0.55em; }
+    .secs .sn { min-width: 2.3em; color: var(--mut); flex: none; }
+    .secs a { color: var(--ink2); text-decoration: none; display: flex; gap: 0.55em; flex: 1; border-radius: 0.25em; }
+    .secs a:hover { color: var(--ink); background: var(--golds); }
+    .ch.soon .secs li { color: #94A3B8; }
+    .ch.soon .ch-t { color: #475569; }
+
+    /* back cover */
+    .back { height: 100%; position: relative; border-radius: 12px 3px 3px 12px; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 12% 12%; box-sizing: border-box; text-align: center;
+            background: radial-gradient(circle at 85% 12%, #FCE7F3 0, transparent 48%), radial-gradient(circle at 10% 20%, #FEF3C7 0, transparent 46%), radial-gradient(circle at 85% 88%, #DCFCE7 0, transparent 50%), radial-gradient(circle at 12% 85%, #E0F2FE 0, transparent 48%), #FFFDF7; }
+    .back::after { content: ''; position: absolute; inset: 3.2% 8.6% 3.2% 3.2%; border: 1px solid rgba(180,83,9,.38); border-radius: 8px 2px 2px 8px; pointer-events: none; }
+    .back p { font-family: var(--serif); font-size: 1.02em; line-height: 1.65; color: var(--ink2); margin: 0 0 1em; }
+    .go { display: inline-block; margin-top: 0.4em; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 700; border-radius: 0.5em; padding: 0.5em 1.1em; font-size: 0.95em; position: relative; z-index: 2; }
+    .go:hover { background: var(--goldd); }
+
+    @media (max-width: 899px) { .page-in { padding: 0.9em 1.3em 0.5em; } }
+  </style>
+</head>
+
+<body class="mbook">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="site-brand">
+        <a href="index.html" class="site-title">Dr. Rishikant Rajdeepak</a>
+        <span class="site-tagline">D Y Patil International University, Akurdi, Pune</span>
+      </div>
+      <nav class="main-nav site-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="teaching.html" class="active">Teaching</a></li>
+          <li><a href="activities.html">Activities</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="book-topbar">
+    <div class="crumb"><a href="teaching.html">Teaching</a> &rsaquo; <b>Mathematics Class XI</b></div>
+    <div class="book-ctrls">
+      <button class="bk-btn" id="btnToc" aria-label="Go to contents">Contents</button>
+      <button class="bk-btn" id="btnPrev" aria-label="Previous page">&larr;</button>
+      <span class="bk-count" id="pageCounter" aria-live="polite"></span>
+      <button class="bk-btn" id="btnNext" aria-label="Next page">&rarr;</button>
+    </div>
+  </div>
+
+  <div id="bookWrap"><div id="book"></div></div>
+
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+
+/* ---------------------------------------------------------------------
+   Chapters. Chapter 1 lists the sections of the finished chapter book
+   (each links to its page); the rest list the syllabus sections.
+   --------------------------------------------------------------------- */
+const SETS = 'intermediate-maths-sets.html';
+const setsSecs = ['What is a set?', 'Roster and set-builder form', 'Empty, finite and infinite sets', 'Equal sets', 'Subsets',
+  'Subsets of R', 'Intervals', 'Universal set and Venn diagrams', 'Union and intersection', 'Difference of sets',
+  'Complement of a set', 'Laws of union and intersection', "De Morgan's laws", 'Practice: shading expressions', 'Counting subsets'];
+const CHAPTERS = [
+  { n: 1, t: 'Sets', href: SETS + '#p2',
+    secs: setsSecs.map((s, k) => [`1.${k + 1}`, s, `${SETS}#p${3 + 2 * k}`]).concat([['', 'Summary and chapter check', `${SETS}#p33`]]) },
+  { n: 2, t: 'Relations and Functions', secs: [['2.1', 'Introduction'], ['2.2', 'Cartesian Product of Sets'], ['2.3', 'Relations'], ['2.4', 'Functions']] },
+  { n: 3, t: 'Trigonometric Functions', secs: [['3.1', 'Introduction'], ['3.2', 'Angles'], ['3.3', 'Trigonometric Functions'], ['3.4', 'Trigonometric Functions of Sum and Difference of Two Angles']] },
+  { n: 4, t: 'Complex Numbers and Quadratic Equations', secs: [['4.1', 'Introduction'], ['4.2', 'Complex Numbers'], ['4.3', 'Algebra of Complex Numbers'], ['4.4', 'The Modulus and the Conjugate of a Complex Number'], ['4.5', 'Argand Plane and Polar Representation']] },
+  { n: 5, t: 'Linear Inequalities', secs: [['5.1', 'Introduction'], ['5.2', 'Inequalities'], ['5.3', 'Algebraic Solutions of Linear Inequalities in One Variable']] },
+  { n: 6, t: 'Permutations and Combinations', secs: [['6.1', 'Introduction'], ['6.2', 'Fundamental Principle of Counting'], ['6.3', 'Permutations'], ['6.4', 'Combinations']] },
+  { n: 7, t: 'Binomial Theorem', secs: [['7.1', 'Introduction'], ['7.2', 'Binomial Theorem for Positive Integral Indices']] },
+  { n: 8, t: 'Sequences and Series', secs: [['8.1', 'Introduction'], ['8.2', 'Sequences'], ['8.3', 'Series'], ['8.4', 'Geometric Progression (G.P.)'], ['8.5', 'Relationship Between A.M. and G.M.']] },
+  { n: 9, t: 'Straight Lines', secs: [['9.1', 'Introduction'], ['9.2', 'Slope of a Line'], ['9.3', 'Various Forms of the Equation of a Line'], ['9.4', 'Distance of a Point From a Line']] },
+  { n: 10, t: 'Conic Sections', secs: [['10.1', 'Introduction'], ['10.2', 'Sections of a Cone'], ['10.3', 'Circle'], ['10.4', 'Parabola'], ['10.5', 'Ellipse'], ['10.6', 'Hyperbola']] },
+  { n: 11, t: 'Introduction to Three Dimensional Geometry', secs: [['11.1', 'Introduction'], ['11.2', 'Coordinate Axes and Coordinate Planes in Three Dimensional Space'], ['11.3', 'Coordinates of a Point in Space'], ['11.4', 'Distance between Two Points']] },
+  { n: 12, t: 'Limits and Derivatives', secs: [['12.1', 'Introduction'], ['12.2', 'Intuitive Idea of Derivatives'], ['12.3', 'Limits'], ['12.4', 'Limits of Trigonometric Functions'], ['12.5', 'Derivatives']] },
+  { n: 13, t: 'Statistics', secs: [['13.1', 'Introduction'], ['13.2', 'Measures of Dispersion'], ['13.3', 'Range'], ['13.4', 'Mean Deviation'], ['13.5', 'Variance and Standard Deviation']] },
+  { n: 14, t: 'Probability', secs: [['14.1', 'Event'], ['14.2', 'Axiomatic Approach to Probability']] },
+];
+const contentsPages = [[1, 2], [3, 4, 5, 6], [7, 8, 9, 10], [11, 12, 13, 14]];
+
+function chapterHTML(c) {
+  const ready = !!c.href;
+  const head = `<span class="ch-n">${c.n}</span><span class="ch-t">${c.t}</span><span class="badge ${ready ? 'open' : 'soon'}">${ready ? 'Open' : 'In preparation'}</span>`;
+  return `<div class="ch ${ready ? '' : 'soon'}">
+    ${ready ? `<a class="ch-h" href="${c.href}">${head}</a>` : `<div class="ch-h">${head}</div>`}
+    <ul class="secs">${c.secs.map(s => s[2]
+      ? `<li><a href="${s[2]}"><span class="sn">${s[0]}</span><span>${s[1]}</span></a></li>`
+      : `<li><span class="sn">${s[0]}</span><span>${s[1]}</span></li>`).join('')}</ul></div>`;
+}
+
+/* ---------------------------------------------------------------------
+   Pages: cover · title · preface · contents ×4 · back cover
+   --------------------------------------------------------------------- */
+const pages = [];
+pages.push({ hard: true, html: '<div data-cover></div>' });
+pages.push({ html: `<div class="tp">
+    <div class="tp-k">Class XI</div>
+    <div class="tp-t">Mathematics</div>
+    <div class="tp-r"></div>
+    <div class="tp-a">Dr. Rishikant Rajdeepak</div>
+    <div class="tp-af">School of Computer Science Engineering &amp; Applications<br>D Y Patil International University, Akurdi, Pune</div>
+  </div>` });
+pages.push({ foot: 'Preface', html: `<div class="ph">Preface</div><div class="pre">
+    <p>This book is written so that you can see mathematics, not only read it. Every idea in Class XI — a set, a function, an angle, a limit — has a picture behind it, and on these pages that picture moves when you touch it. Drag a point, change a number, shade a region: the mathematics answers at once.</p>
+    <p>Each chapter keeps one rhythm. The left page introduces an idea in plain words with a worked example. The right page lets you explore it yourself, and a short check tells you whether it has settled. Take the “Try this” goals seriously: each one leads to the single observation that makes an idea click.</p>
+    <p>The book follows the complete Class XI syllabus and builds the foundation for board examinations and competitive entrance tests alike. Material that matters mainly for competitive examinations is marked <span class="tag">JEE</span>.</p>
+    <p>Chapters are being added one at a time. Your questions and suggestions are always welcome.</p>
+    <div class="sig">Rishikant Rajdeepak<small>Pune</small></div></div>` });
+contentsPages.forEach((list, k) => pages.push({
+  foot: 'Contents', contents: true,
+  html: `${k === 0 ? '<div class="ph">Contents</div>' : ''}${list.map(n => chapterHTML(CHAPTERS[n - 1])).join('')}`,
+}));
+pages.push({ hard: true, back: true, html: `<div class="back">
+    <p>Fourteen chapters. Every definition with a picture, every picture something you can move.</p>
+    <p>Sets · Functions · Trigonometry · Complex numbers · Inequalities · Counting · Binomial theorem · Sequences · Straight lines · Conic sections · 3D geometry · Limits and derivatives · Statistics · Probability</p>
+    <div><a class="go" href="${SETS}#p2">Begin with Chapter 1: Sets →</a></div></div>` });
+
+const FIRST_CONTENTS = pages.findIndex(p => p.contents);
+const book = $('#book');
+const STOP = 'button, input, select, textarea, a, label, [data-interactive]';
+pages.forEach((p, i) => {
+  const page = document.createElement('div');
+  page.className = 'page' + (p.hard ? ' hard' : '');
+  if (p.hard) page.setAttribute('data-density', 'hard');
+  if (p.hard) page.innerHTML = p.html;
+  else page.innerHTML = `<div class="page-in"><div class="pbody">${p.html}</div><div class="pfoot">${p.foot ? p.foot : '&nbsp;'}</div></div>`;
+  page.addEventListener('mousedown', e => { if (e.target.closest(STOP)) e.stopPropagation(); });
+  page.addEventListener('touchstart', e => { if (e.target.closest(STOP)) e.stopPropagation(); }, { passive: true });
+  book.appendChild(page);
+});
+BookCover.mount(book.querySelector('[data-cover]'), 'math11');
+
+/* ---------------------------------------------------------------------
+   Size: pages are 5 : 6 (taller than wide); the cover stands alone
+   --------------------------------------------------------------------- */
+const wrap = $('#bookWrap');
+const availW = wrap.clientWidth - 24;
+const availH = window.innerHeight - Math.max(wrap.getBoundingClientRect().top, 0) - 14;
+const portrait = availW < 760;
+let pw, ph;
+if (portrait) { pw = Math.min(availW, 560); ph = Math.round(Math.max(pw * 1.2, Math.min(availH, pw * 1.65))); }
+else { ph = Math.max(Math.min(availH, 940), 520); pw = Math.min(Math.round(ph / 1.2), Math.floor(availW / 2)); ph = Math.round(pw * 1.2); }
+const fs = Math.max(13.5, Math.min(19, pw / 29));
+book.style.setProperty('--fs', fs.toFixed(2) + 'px');
+book.style.width = '100%';
+book.style.maxWidth = (portrait ? pw : pw * 2) + 'px';
+book.style.height = ph + 'px';
+book.querySelectorAll('.page').forEach(pg => {
+  const b = pg.querySelector('.pbody'), inn = pg.querySelector('.page-in');
+  if (!b) return;
+  pg.style.cssText = `position:absolute;left:-9999px;top:0;visibility:hidden;width:${pw}px;height:${ph}px`;
+  let f = fs;
+  while (b.scrollHeight > b.clientHeight + 2 && f > fs * 0.8) { f -= 0.25; inn.style.fontSize = f + 'px'; }
+  pg.style.cssText = '';
+});
+
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hashPage = (() => { const m = /^#p(\d+)$/.exec(location.hash); return m ? Math.min(Math.max(+m[1] - 1, 0), pages.length - 1) : 0; })();
+const pageFlip = new St.PageFlip(book, {
+  width: pw, height: ph, size: 'stretch',
+  minWidth: Math.ceil(pw * 0.55), maxWidth: pw, minHeight: 300, maxHeight: ph,
+  usePortrait: true, showCover: true, autoSize: true,
+  mobileScrollSupport: true, disableFlipByClick: true, showPageCorners: true,
+  flippingTime: reduce ? 350 : 900, maxShadowOpacity: 0.45, startPage: hashPage,
+});
+pageFlip.loadFromHTML(book.querySelectorAll('.page'));
+window.pageFlip = pageFlip;
+
+const pageEls = [...book.querySelectorAll('.page')];
+function sideClasses() {
+  const land = pageFlip.getOrientation() === 'landscape';
+  /* with a stand-alone cover, odd pages sit on the left */
+  pageEls.forEach((el, i) => { el.classList.toggle('left', land && i % 2 === 1); el.classList.toggle('right', !land || i % 2 === 0); });
+}
+let flipState = 'read';
+function onPage(i) {
+  const n = pages.length, land = pageFlip.getOrientation() === 'landscape';
+  let txt;
+  if (i === 0) txt = 'Cover';
+  else if (i === n - 1 && (!land || n % 2 === 0)) txt = 'Back cover';
+  else if (land) { const l = i % 2 === 1 ? i : i - 1; txt = `${l + 1}–${l + 2} / ${n}`; }
+  else txt = `${i + 1} / ${n}`;
+  $('#pageCounter').textContent = txt;
+  /* a closed book sits in one half of the spread: slide it to the centre */
+  book.style.transform = !land ? '' : i === 0 ? 'translateX(-25%)' : (i === n - 1 && n % 2 === 0) ? 'translateX(25%)' : '';
+  history.replaceState(null, '', '#p' + (i + 1));
+}
+pageFlip.on('flip', e => onPage(e.data));
+pageFlip.on('changeOrientation', () => { sideClasses(); onPage(pageFlip.getCurrentPageIndex()); });
+pageFlip.on('changeState', e => {
+  flipState = e.data;
+  /* opening from a closed cover: re-centre the spread while the page turns */
+  if (e.data !== 'read' && pageFlip.getOrientation() === 'landscape') {
+    const i = pageFlip.getCurrentPageIndex();
+    if (i === 0 || i === pages.length - 1) book.style.transform = '';
+  }
+});
+sideClasses();
+onPage(pageFlip.getCurrentPageIndex());
+
+$('#btnNext').addEventListener('click', () => pageFlip.flipNext('bottom'));
+$('#btnPrev').addEventListener('click', () => pageFlip.flipPrev('bottom'));
+$('#btnToc').addEventListener('click', () => pageFlip.flip(FIRST_CONTENTS, 'bottom'));
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input, textarea, select') || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); pageFlip.flipNext('bottom'); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); pageFlip.flipPrev('bottom'); }
+  else if (e.key === 'Home') { e.preventDefault(); pageFlip.flip(0, 'bottom'); }
+});
+function canScroll(t, dy) {
+  for (let n = t; n && n !== wrap; n = n.parentElement) {
+    if (n.scrollHeight > n.clientHeight + 2) {
+      const oy = getComputedStyle(n).overflowY;
+      if ((oy === 'auto' || oy === 'scroll') && ((dy > 0 && n.scrollTop + n.clientHeight < n.scrollHeight - 1) || (dy < 0 && n.scrollTop > 0))) return true;
+    }
+  }
+  return false;
+}
+let acc = 0, lock = 0;
+wrap.addEventListener('wheel', e => {
+  if (e.ctrlKey) return;
+  const d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+  if (canScroll(e.target, d)) return;
+  e.preventDefault();
+  const now = Date.now();
+  if (now < lock || flipState !== 'read') { acc = 0; return; }
+  acc += d;
+  if (Math.abs(acc) > 40) { acc > 0 ? pageFlip.flipNext('bottom') : pageFlip.flipPrev('bottom'); acc = 0; lock = now + (reduce ? 450 : 1000); }
+}, { passive: false });
+let rT, lastW = window.innerWidth;
+window.addEventListener('resize', () => {
+  clearTimeout(rT);
+  rT = setTimeout(() => { if (((wrap.clientWidth - 24) < 760) !== portrait || Math.abs(window.innerWidth - lastW) > 160) location.reload(); }, 400);
+});
+})();
+</script>
+</body>
+</html>

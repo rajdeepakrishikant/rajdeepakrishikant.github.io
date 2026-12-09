@@ -47,9 +47,9 @@
 
     /* title page */
     .tp { height: 100%; display: flex; flex-direction: column; justify-content: center; text-align: center; }
-    .tp-k { font-family: system-ui, sans-serif; font-size: 0.8em; font-weight: 800; letter-spacing: 0.26em; text-transform: uppercase; color: var(--goldd); }
-    .tp-t { font-family: var(--serif); font-size: 2.8em; font-weight: 700; color: var(--navy); margin: 0.2em 0 0.1em; line-height: 1.05; }
-    .tp-r { width: 3.5em; height: 3px; border-radius: 2px; background: linear-gradient(90deg, #F9A8D4, #FDE68A, #86EFAC, #93C5FD); margin: 0.9em auto 1.6em; }
+    .tp-k { font-family: ui-monospace, Consolas, monospace; font-size: 0.8em; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #1D4ED8; }
+    .tp-t { font-family: var(--serif); font-size: 2.6em; font-weight: 600; color: var(--ink); margin: 0.2em 0 0.1em; line-height: 1.05; }
+    .tp-r { width: 3.5em; height: 3px; border-radius: 2px; background: #BFDBFE; margin: 0.9em auto 1.6em; }
     .tp-a { font-family: var(--serif); font-size: 1.2em; color: var(--ink); }
     .tp-af { font-size: 0.86em; color: var(--ink2); line-height: 1.55; margin-top: 0.4em; }
 
@@ -80,11 +80,11 @@
 
     /* back cover */
     .back { height: 100%; position: relative; border-radius: 12px 3px 3px 12px; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 12% 12%; box-sizing: border-box; text-align: center;
-            background: radial-gradient(circle at 85% 12%, #FCE7F3 0, transparent 48%), radial-gradient(circle at 10% 20%, #FEF3C7 0, transparent 46%), radial-gradient(circle at 85% 88%, #DCFCE7 0, transparent 50%), radial-gradient(circle at 12% 85%, #E0F2FE 0, transparent 48%), #FFFDF7; }
-    .back::after { content: ''; position: absolute; inset: 3.2% 8.6% 3.2% 3.2%; border: 1px solid rgba(180,83,9,.38); border-radius: 8px 2px 2px 8px; pointer-events: none; }
+            border: 1px solid #BFDBFE; box-sizing: border-box; background: radial-gradient(circle at 22% 22%, rgba(255,255,255,.85) 0, transparent 55%), linear-gradient(200deg, #EFF6FF 0%, #F5F3FF 100%); }
+    
     .back p { font-family: var(--serif); font-size: 1.02em; line-height: 1.65; color: var(--ink2); margin: 0 0 1em; }
-    .go { display: inline-block; margin-top: 0.4em; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 700; border-radius: 0.5em; padding: 0.5em 1.1em; font-size: 0.95em; position: relative; z-index: 2; }
-    .go:hover { background: var(--goldd); }
+    .go { display: inline-block; margin-top: 0.4em; background: #1D4ED8; color: #fff; text-decoration: none; font-weight: 700; border-radius: 0.5em; padding: 0.5em 1.1em; font-size: 0.95em; position: relative; z-index: 2; }
+    .go:hover { background: #1E40AF; }
 
     @media (max-width: 899px) { .page-in { padding: 0.9em 1.3em 0.5em; } }
   </style>

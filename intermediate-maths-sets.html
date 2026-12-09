@@ -50,11 +50,12 @@
     .page { background: var(--paper); color: var(--ink); overflow: hidden; font-size: var(--fs, 17px); }
     .page.left  { background: linear-gradient(to left,  rgba(110,86,40,0.15), rgba(110,86,40,0) 5%), var(--paper); }
     .page.right { background: linear-gradient(to right, rgba(110,86,40,0.15), rgba(110,86,40,0) 5%), var(--paper); }
-    .page-in { height: 100%; display: flex; flex-direction: column; padding: 0.85em 2.1em 0.55em; box-sizing: border-box; }
+    .page-in { height: 100%; display: flex; flex-direction: column; padding: 1.2em 3.1em 1.15em; box-sizing: border-box; }
     .rh { display: flex; justify-content: space-between; font-size: 0.68em; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rh); border-bottom: 1px solid #CDBF9F; padding-bottom: 0.4em; margin-bottom: 0.9em; flex: none; }
     .pbody { flex: 1; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: #CDBF9F transparent; display: flex; flex-direction: column; }
+    .pbody > * { flex-shrink: 0; }
     .pbody > .grow { flex: 1; }
-    .pfoot { font-size: 0.72em; color: var(--rh); padding-top: 0.3em; flex: none; }
+    .pfoot { font-size: 0.72em; color: var(--rh); padding-top: 0.7em; flex: none; }
     .left .pfoot { text-align: left; } .right .pfoot { text-align: right; }
 
     .pt { font-family: var(--serif); font-size: 1.7em; line-height: 1.15; color: var(--ink); margin: 0 0 0.4em; font-weight: 700; }
@@ -93,7 +94,8 @@
     .kinds .cap { font-size: 0.78em; color: var(--ink2); margin-top: 0.2em; }
 
     /* activity pages */
-    .xt { font-family: var(--serif); font-size: 1.3em; font-weight: 700; color: var(--ink); margin: 0 0 0.35em; }
+    .xt { display: none; }
+    .xt.keep { display: block; font-family: var(--serif); font-size: 1.3em; font-weight: 700; color: var(--ink); margin: 0 0 0.35em; }
     .vz { width: 100%; height: auto; display: block; max-height: 14em; margin: 0.2em auto 0.3em; }
     .vz.click { cursor: pointer; }
     .vz-u { fill: #fff; stroke: #334155; stroke-width: 1.6; }
@@ -141,7 +143,8 @@
     .goal { display: flex; gap: 0.45em; font-size: 0.9em; color: var(--ink2); line-height: 1.4; margin: 0.12em 0; }
     .gk { width: 1em; flex: none; color: var(--ink2); font-weight: 800; }
     .goal.done .gk { color: var(--goldd); }
-    .why { display: block; color: var(--goldd); font-style: italic; font-size: 0.95em; }
+    .why { color: var(--goldd); font-style: italic; font-size: 0.95em; }
+    .why::before { content: ' — '; font-style: normal; }
 
     .qc { border-top: 1px solid #CDBF9F; padding-top: 0.5em; margin-top: 0.4em; }
     .qc-h { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); margin-bottom: 0.2em; }
@@ -193,7 +196,8 @@
 
     .cover-t { font-family: var(--serif); font-size: 2.1em; font-weight: 700; color: var(--ink); margin: 0 0 0.3em; line-height: 1.05; }
     .toc { list-style: none; margin: 0; padding: 0; }
-    .toc button { width: 100%; display: flex; align-items: baseline; gap: 0.4em; background: none; border: none; cursor: pointer; padding: 0.06em 0.15em; font-family: inherit; font-size: 0.88em; color: var(--ink); text-align: left; border-radius: 0.2em; }
+    .toc li { margin: 0 !important; }
+    .toc button { width: 100%; display: flex; align-items: baseline; gap: 0.4em; background: none; border: none; cursor: pointer; padding: 0 0.15em; line-height: 1.32; font-family: inherit; font-size: 0.84em; color: var(--ink); text-align: left; border-radius: 0.2em; }
     .toc button:hover { background: var(--golds); }
     .toc .tl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .toc .dl { flex: 1; border-bottom: 1px dotted #8A7A55; transform: translateY(-0.2em); min-width: 1em; }
@@ -210,8 +214,39 @@
     .sumlist { padding-left: 1.1em; margin: 0; }
     .sumlist li { margin-bottom: 0.4em !important; }
 
+    /* exercises */
+    .exq { margin-top: 0.7em; border-top: 1px solid #CDBF9F; padding-top: 0.5em; }
+    .exq.cont { margin-top: 0; border-top: none; padding-top: 0; }
+    .exq-h { font-size: 0.74em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); margin-bottom: 0.3em; }
+    .eql { margin: 0; padding-left: 1.6em; }
+    .eql > li { margin: 0 0 calc(0.65em + var(--gapx, 0px)) !important; color: var(--ink) !important; line-height: 1.45; }
+    .eql > li::marker { font-weight: 800; color: var(--goldd); }
+    .eq-q { color: var(--ink); margin-bottom: 0.25em; }
+    .eq-o { display: flex; flex-wrap: wrap; gap: 0.3em; }
+    .eq-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2em 0.6em; padding: 0.18em 0; border-bottom: 1px dotted #94A3B8; }
+    .eq-row:last-child { border-bottom: none; }
+    .eq-row .t { flex: 1 1 9em; font-family: var(--math); }
+    .qo.sm { padding: 0.05em 0.5em; font-size: 0.92em; }
+    .qo.show { background: var(--golds); border-color: var(--goldd); }
+    .eq-in { display: flex; gap: 0.35em; align-items: center; flex-wrap: wrap; margin: 0.2em 0; }
+    .eq-in .pre { flex: none; }
+    .eq-in .inp { flex: 1 1 7em; font-family: var(--math); font-weight: 500; }
+    .inp.good { border-color: var(--goldd); background: #FFFBF0; }
+    .inp.badv { border-color: var(--red); background: #FFF6F7; }
+    .eq-pr { font-size: 0.92em; }
+    .eq-r { font-size: 0.92em; margin-top: 0.2em; color: var(--ink2); min-height: 0; }
+    .eq-sol { font-size: 0.92em; margin-top: 0.3em; padding: 0.3em 0.7em; border-left: 3px solid var(--gold); background: #FFFBF0; color: var(--ink); line-height: 1.5; }
+    .lnk { background: none; border: none; padding: 0 0.15em; cursor: pointer; color: var(--B); font-weight: 700; font-size: 0.9em; text-decoration: underline; font-family: inherit; }
+    .qfig { margin: 0.25em 0 0.35em; }
+    .qfig svg { width: 100%; height: auto; display: block; max-height: 7.2em; margin: 0 auto; }
+    .eq-m { font-family: var(--math); max-width: 14em; }
+    .sel.ext .tg, .tg.x { height: 1.45em; min-width: 1.75em; font-size: 0.78em; }
+    .tg.faint { opacity: 0.3; border-style: dashed; }
+    .tg.faint:hover { opacity: 0.6; }
+    .sel-gap { width: 100%; height: 0; }
+
     @media (prefers-reduced-motion: reduce) { .vz circle, .vz-reg, .tok, .tok text, .gc, .tile { transition: none !important; } }
-    @media (max-width: 899px) { .page-in { padding: 0.7em 1.15em 0.45em; } .crumb .hide-s { display: none; } }
+    @media (max-width: 899px) { .page-in { padding: 0.95em 1.4em 0.9em; } .crumb .hide-s { display: none; } }
   </style>
 </head>
 
@@ -258,7 +293,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const uniq = a => [...new Set(a)];
 const roster = a => (a.length ? '{' + a.join(', ') + '}' : 'φ');
 const num = v => (v < 0 ? '−' + Math.abs(v) : String(v));
-const sorted = s => [...s].sort((a, b) => a - b);
+const cmp = (a, b) => (typeof a === 'number' && typeof b === 'number' ? a - b : String(a).localeCompare(String(b)));
+const sorted = s => [...s].sort(cmp);
 const range = (a, b) => Array.from({ length: Math.max(0, b - a + 1) }, (_, i) => a + i);
 const setEq = (A, B) => A.size === B.size && [...A].every(x => B.has(x));
 const subset = (A, B) => [...A].every(x => B.has(x));
@@ -283,19 +319,136 @@ function goalsHTML(goals, st) {
   }).join('')}</div>`;
 }
 
-function quick(host, q) {
-  let pick = null;
-  const draw = () => {
-    host.innerHTML = `<div class="qc"><div class="qc-h">Check</div><div class="qc-q">${q.q}</div>
-      <div class="qc-o">${q.o.map((o, k) => {
-        let c = '';
-        if (pick != null) c = k === q.a ? 'right' : (k === pick ? 'wrong' : '');
-        return `<button class="qo ${c}" data-k="${k}" ${pick != null ? 'disabled' : ''}>${o}</button>`;
-      }).join('')}</div>
-      ${pick != null ? `<div class="qc-f">${pick === q.a ? '<span class="ok">✓ Right.</span>' : '<span class="bad">✗ Not quite.</span>'} ${q.w}</div>` : ''}</div>`;
+/* ---------------------------------------------------------------------
+   Exercises
+   mc    : q, o[], a                one choice
+   rows  : q, opts[], items[[text, answer, why?]]
+   set   : typed set (any order)    num : typed number    iv : typed interval
+   parts : [{pre, t, a}] several typed answers under one question
+   match : pairs[[left, right]]
+   fig   : function drawing a picture for the question
+   sol   : explanation, shown only on request
+   --------------------------------------------------------------------- */
+const normEl = s => String(s).trim().replace(/[−–]/g, '-').replace(/\s+/g, ' ').toLowerCase();
+function parseSet(s) {
+  s = s.trim();
+  if (/^(\{\s*\}|φ|ϕ|∅|phi)$/i.test(s)) return [];
+  return uniq(s.replace(/[{}]/g, '').split(',').map(normEl).filter(Boolean));
+}
+const normIv = s => s.toLowerCase().replace(/\s+/g, '').replace(/[−–]/g, '-').replace(/\+?(infinity|inf|∞)/g, '∞');
+const showAns = p => (p.t === 'set' ? (p.a.length ? '{' + p.a.join(', ') + '}' : 'φ') : p.t === 'num' ? String(p.a) : [p.a].flat()[0]);
+function judge(p, v) {
+  if (p.t === 'set') { const g = parseSet(v), a = uniq(p.a.map(normEl)); return g.length === a.length && a.every(x => g.includes(x)); }
+  if (p.t === 'num') return Math.abs(parseFloat(v.replace(/[−–]/g, '-')) - p.a) < 1e-9;
+  return [p.a].flat().map(normIv).includes(normIv(v));
+}
+
+function renderQ(li, q) {
+  li.innerHTML = `<div class="eq-q">${q.q}</div>${q.fig ? '<div class="qfig"></div>' : ''}<div data-b></div><div class="eq-r" data-r></div><div data-s></div>`;
+  if (q.fig) q.fig(li.querySelector('.qfig'));
+  const B = li.querySelector('[data-b]'), R = li.querySelector('[data-r]'), S = li.querySelector('[data-s]');
+  let solOn = false, attempted = false, draw;
+  const solLine = () => {
+    R.innerHTML = q.sol && attempted ? `<button class="lnk" data-sol>${solOn ? 'Hide solution' : 'Solution'}</button>` : '';
+    S.innerHTML = solOn ? `<div class="eq-sol">${q.sol}</div>` : '';
   };
-  host.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b && pick == null) { pick = +b.dataset.k; draw(); } });
+
+  if (q.t === 'mc') {
+    let pick = null, ans = false;
+    draw = () => {
+      B.innerHTML = `<div class="eq-o">${q.o.map((o, k) => {
+        let c = '';
+        if (pick != null) { if (k === pick) c = k === q.a ? 'right' : 'wrong'; else if (k === q.a && ans) c = 'show'; }
+        return `<button class="qo ${c}" data-k="${k}" ${pick != null ? 'disabled' : ''}>${o}</button>`;
+      }).join('')}${pick != null && pick !== q.a && !ans ? '<button class="lnk" data-ans>Answer</button>' : ''}</div>`;
+      solLine();
+    };
+    li.addEventListener('click', e => {
+      const b = e.target.closest('[data-k]');
+      if (b && pick == null) { pick = +b.dataset.k; attempted = true; }
+      else if (e.target.closest('[data-ans]')) ans = true;
+      else if (e.target.closest('[data-sol]')) solOn = !solOn;
+      else return;
+      draw();
+    });
+  } else if (q.t === 'rows') {
+    const picks = q.items.map(() => null), why = q.items.map(() => false);
+    draw = () => {
+      B.innerHTML = q.items.map((it, i) => {
+        const p = picks[i];
+        return `<div class="eq-row"><span class="t">${it[0]}</span><span class="eq-o">${q.opts.map((o, k) => {
+          let c = '';
+          if (p != null) { if (k === p) c = k === it[1] ? 'right' : 'wrong'; else if (k === it[1]) c = 'show'; }
+          return `<button class="qo sm ${c}" data-i="${i}" data-k="${k}" ${p != null ? 'disabled' : ''}>${o}</button>`;
+        }).join('')}</span>${p != null && it[2] ? `<button class="lnk" data-why="${i}">${why[i] ? 'hide' : 'why'}</button>` : ''}${why[i] ? `<div class="eq-sol" style="flex-basis:100%">${it[2]}</div>` : ''}</div>`;
+      }).join('');
+      solLine();
+    };
+    li.addEventListener('click', e => {
+      const b = e.target.closest('[data-i]'), w = e.target.closest('[data-why]');
+      if (b && picks[+b.dataset.i] == null) { picks[+b.dataset.i] = +b.dataset.k; attempted = true; }
+      else if (w) why[+w.dataset.why] = !why[+w.dataset.why];
+      else if (e.target.closest('[data-sol]')) solOn = !solOn;
+      else return;
+      draw();
+    });
+  } else if (q.t === 'match') {
+    const order = q.pairs.map((_, i) => i).sort((a, b) => ((a * 7 + 3) % q.pairs.length) - ((b * 7 + 3) % q.pairs.length));
+    let res = null;
+    B.innerHTML = q.pairs.map((p, i) => `<div class="eq-row"><span class="t">${p[0]}</span><select class="inp eq-m" data-m="${i}" aria-label="Match for item ${i + 1}"><option value="">—</option>${order.map(j => `<option value="${j}">${q.pairs[j][1].replace(/<[^>]+>/g, '')}</option>`).join('')}</select><span data-mr="${i}" class="eq-pr"></span></div>`).join('')
+      + `<div class="eq-in"><button class="btn" data-chk>Check</button><span data-mt class="eq-pr"></span></div>`;
+    const sels = [...B.querySelectorAll('select')];
+    draw = () => {
+      sels.forEach((s, i) => {
+        const ok = res && +s.value === i && s.value !== '';
+        s.classList.toggle('good', !!(res && ok)); s.classList.toggle('badv', !!(res && !ok));
+      });
+      const allOk = res && sels.every((s, i) => s.value !== '' && +s.value === i);
+      B.querySelector('[data-mt]').innerHTML = res ? (allOk ? '<span class="ok">✓</span>' : '<span class="bad">✗</span> <button class="lnk" data-ans>Answer</button>') : '';
+      solLine();
+    };
+    li.addEventListener('change', () => { res = null; draw(); });
+    li.addEventListener('click', e => {
+      if (e.target.closest('[data-chk]')) { res = true; attempted = true; }
+      else if (e.target.closest('[data-ans]')) { sels.forEach((s, i) => { s.value = String(i); }); res = true; }
+      else if (e.target.closest('[data-sol]')) solOn = !solOn;
+      else return;
+      draw();
+    });
+  } else {
+    const parts = q.parts || [{ pre: q.pre, t: q.t, a: q.a }];
+    const ok = parts.map(() => null), ans = parts.map(() => false);
+    B.innerHTML = parts.map((p, j) => `<div class="eq-in">${p.pre ? `<span class="m pre">${p.pre}</span>` : ''}<input class="inp" data-j="${j}" autocomplete="off" spellcheck="false" aria-label="Answer${parts.length > 1 ? ' ' + (j + 1) : ''}"><button class="btn" data-chk="${j}">Check</button><span class="eq-pr" data-pr="${j}"></span></div>`).join('');
+    const inps = [...B.querySelectorAll('input')];
+    draw = () => {
+      parts.forEach((p, j) => {
+        inps[j].classList.toggle('good', ok[j] === true); inps[j].classList.toggle('badv', ok[j] === false);
+        B.querySelector(`[data-pr="${j}"]`).innerHTML = ok[j] == null ? '' : ok[j] ? '<span class="ok">✓</span>'
+          : `<span class="bad">✗</span> ${ans[j] ? `<span class="m">${showAns(p)}</span>` : `<button class="lnk" data-ans="${j}">Answer</button>`}`;
+      });
+      solLine();
+    };
+    const check = j => { if (!inps[j].value.trim()) return; ok[j] = judge(parts[j], inps[j].value); attempted = true; draw(); };
+    li.addEventListener('keydown', e => { const j = e.target.dataset && e.target.dataset.j; if (e.key === 'Enter' && j != null) check(+j); });
+    li.addEventListener('input', e => { const j = +e.target.dataset.j; if (ok[j] != null) { ok[j] = null; draw(); } });
+    li.addEventListener('click', e => {
+      const c = e.target.closest('[data-chk]'), a = e.target.closest('[data-ans]');
+      if (c) return check(+c.dataset.chk);
+      if (a) ans[+a.dataset.ans] = true;
+      else if (e.target.closest('[data-sol]')) solOn = !solOn;
+      else return;
+      draw();
+    });
+  }
   draw();
+}
+function exercises(host, list, opt = {}) {
+  const box = document.createElement('div');
+  box.className = 'exq' + (opt.title ? '' : ' cont') + (opt.first ? ' first' : '');
+  box.innerHTML = `${opt.title ? `<div class="exq-h">${opt.title}</div>` : ''}<ol class="eql" start="${opt.start || 1}"></ol>`;
+  host.appendChild(box);
+  const ol = box.querySelector('ol');
+  list.forEach(q => { const li = document.createElement('li'); ol.appendChild(li); renderQ(li, q); });
 }
 
 /* =====================================================================
@@ -449,23 +602,33 @@ function placeTokens(groups, anchors, outsideY) {
   Object.keys(groups).forEach(k => {
     const m = +k, items = groups[k];
     if (!items.length) return;
-    if (m === 0) { items.forEach((e, i) => out.push(Object.assign({}, e, { x: 40 + 30 * i, y: outsideY || 260 }))); return; }
+    if (m === 0) {
+      const per = 13, rowsO = Math.ceil(items.length / per), step = Math.min(30, 350 / Math.min(items.length, per));
+      items.forEach((e, i) => out.push(Object.assign({}, e, { x: 34 + step * (i % per), y: (outsideY || 260) - (rowsO - 1 - Math.floor(i / per)) * 21 })));
+      return;
+    }
     const an = anchors[m]; if (!an) return;
-    let [ax, ay, cols] = an;
+    let [ax, ay, cols] = an, sx = 30, sy = 27;
+    if (items.length > 6) { cols += 1; sx = 25; sy = 23; }
+    if (items.length > 12) { cols += 1; sx = 22; sy = 21; }
     cols = Math.min(cols, items.length);
     const rows = Math.ceil(items.length / cols);
     items.forEach((e, i) => {
       const r = Math.floor(i / cols), c = i % cols;
-      out.push(Object.assign({}, e, { x: ax + (c - (cols - 1) / 2) * 30, y: ay + (r - (rows - 1) / 2) * 27 }));
+      out.push(Object.assign({}, e, { x: ax + (c - (cols - 1) / 2) * sx, y: ay + (r - (rows - 1) / 2) * sy }));
     });
   });
   return out;
+}
+function selRow(key, pool, S, ext, wide) {
+  const chip = (v, i, faint, x) => `<button class="tg ${S.has(v) ? 'on' + key : ''} ${faint ? 'faint' : ''} ${x ? 'x' : ''}" data-s="${key}" data-i="${i}">${v}</button>`;
+  return `<div class="sel"><span class="sel-l" style="color:var(--${key})">${key}</span>${pool.map((v, i) => chip(v, i, false)).join('')}${ext ? `<span class="sel-gap"></span><span class="sel-l"></span>${ext.map((v, i) => chip(v, pool.length + i, !wide, true)).join('')}` : ''}</div>`;
 }
 function show2(vz, A, B, o = {}) {
   const rel = o.layout || rel2(A, B);
   vz.geom(geom2(rel));
   vz.fill(o.fill || null);
-  const pool = o.universe || uniq([...A, ...B]).sort((a, b) => a - b);
+  const pool = o.universe || uniq([...A, ...B]).sort(cmp);
   const groups = { 0: [], 1: [], 2: [], 3: [] };
   pool.forEach(v => {
     const m = (A.has(v) ? 1 : 0) | (B.has(v) ? 2 : 0);
@@ -475,9 +638,7 @@ function show2(vz, A, B, o = {}) {
   vz.tok.set(placeTokens(groups, L2[rel].a, vz.H - 20));
   return rel;
 }
-function selRow(key, pool, S) {
-  return `<div class="sel"><span class="sel-l" style="color:var(--${key})">${key}</span>${pool.map(v => `<button class="tg ${S.has(v) ? 'on' + key : ''}" data-s="${key}" data-v="${v}">${v}</button>`).join('')}</div>`;
-}
+
 
 /* =====================================================================
    Static figures for the concept pages
@@ -568,6 +729,40 @@ const FIGS = {
       ${T(110, 82, 15, '#334155')}·</text>${T(290, 82, 15, '#334155')}·</text>
       ${T(60, 150)}{a, b}</text>${T(160, 150)}{a}</text>${T(240, 150)}{b}</text>${T(340, 150)}φ</text></svg>
       <div class="figcap"><b>Fig. 1.15</b> Two in-or-out choices give 2 × 2 = 4 subsets of {a, b}.</div>`; },
+};
+
+/* pictures used inside exercises */
+const A3 = { 1: [116, 100], 2: [284, 100], 4: [200, 244], 3: [200, 74], 5: [148, 184], 6: [252, 184], 7: [200, 146] };
+const QF = {
+  line: (a, b, ac, bc, lo = -8, hi = 8) => h => {
+    const X = v => 24 + (v - lo) * (352 / (hi - lo));
+    let s = `<svg viewBox="0 0 400 74" role="img" aria-label="An interval on the number line"><line x1="10" y1="34" x2="390" y2="34" stroke="#334155" stroke-width="1.6"/>`;
+    for (let v = lo; v <= hi; v++) s += `<line x1="${X(v)}" y1="29" x2="${X(v)}" y2="39" stroke="#334155" stroke-width="1.1"/><text x="${X(v)}" y="58" text-anchor="middle" font-size="13" fill="#1E293B">${num(v)}</text>`;
+    const x1 = a == null ? 10 : X(a), x2 = b == null ? 390 : X(b);
+    s += `<line x1="${x1}" y1="34" x2="${x2}" y2="34" stroke="#F59E0B" stroke-width="7"/>`;
+    if (a == null) s += '<path d="M4 34 l14 -9 v18z" fill="#92400E"/>'; else s += `<circle cx="${X(a)}" cy="34" r="6.5" fill="${ac ? '#92400E' : '#fff'}" stroke="#92400E" stroke-width="2.5"/>`;
+    if (b == null) s += '<path d="M396 34 l-14 -9 v18z" fill="#92400E"/>'; else s += `<circle cx="${X(b)}" cy="34" r="6.5" fill="${bc ? '#92400E' : '#fff'}" stroke="#92400E" stroke-width="2.5"/>`;
+    h.innerHTML = s + '</svg>';
+  },
+  venn2: (U, A, B) => h => {
+    const v = new Venn(h, { U: true });
+    show2(v, new Set(A), new Set(B), { universe: U, layout: 'overlap', cls: (x, m) => ['dim', 'inA', 'inB', 'inAB'][m] });
+  },
+  venn3: (U, A, B, C) => h => {
+    const v = new Venn(h, { n: 3, H: 290 }); v.geom(GEOM3);
+    const S = [A, B, C].map(x => new Set(x)), groups = {};
+    U.forEach(x => { const m = S.reduce((mm, s, i) => mm | (s.has(x) ? 1 << i : 0), 0); (groups[m] = groups[m] || []).push(x); });
+    const toks = [];
+    Object.keys(groups).forEach(k => {
+      const m = +k, it = groups[k];
+      it.forEach((x, i) => {
+        if (m === 0) toks.push({ v: x, x: 36 + i * 26, y: 276, cls: 'dim' });
+        else { const [ax, ay] = A3[m]; toks.push({ v: x, x: ax + (i - (it.length - 1) / 2) * 24, y: ay, cls: '' }); }
+      });
+    });
+    v.tok.set(toks);
+  },
+  shade: (n, f) => h => { const d = document.createElement('div'); h.appendChild(d); miniVenn(d, n, m => (f(m) ? ANS : null)); },
 };
 
 /* =====================================================================
@@ -746,20 +941,23 @@ function simEqual(el) {
 
 /* 1.5 — subsets */
 function simSubset(el) {
-  const st = { A: new Set([2, 4]), B: new Set([1, 2, 3, 4, 5]) };
-  const pool = range(1, 10);
+  const st = { A: new Set([2, 4]), B: new Set([1, 2, 3, 4, 5]), wide: false };
+  const base = range(1, 10), ext = range(11, 20), all = base.concat(ext);
   const presets = [['A ⊂ B', [2, 4], [1, 2, 3, 4, 5]], ['B ⊂ A', [1, 2, 3, 4, 5, 6], [2, 3]], ['A = B', [1, 3, 5], [1, 3, 5]], ['overlapping', [1, 2, 3, 6], [3, 4, 6, 8]], ['disjoint', [1, 2], [7, 8, 9]], ['A = φ', [], [4, 5]]];
   const goals = [
     { id: 's1', text: 'Make A a proper subset of B.', test: s => subset(s.A, s.B) && !setEq(s.A, s.B), why: 'A ⊂ B and A ≠ B.' },
     { id: 's2', text: 'Make A = B with A non-empty.', test: s => s.A.size > 0 && setEq(s.A, s.B), why: 'A ⊂ B and B ⊂ A together give A = B.' },
     { id: 's3', text: 'Make A ⊄ B and B ⊄ A.', test: s => !subset(s.A, s.B) && !subset(s.B, s.A), why: 'Neither set fits inside the other.' },
+    { id: 's4', text: `Make B a singleton with ${M('B ⊂ A')}.`, test: s => s.B.size === 1 && s.A.size > 1 && subset(s.B, s.A), why: 'A one-element subset of a larger set.' },
+    { id: 's5', text: `Make ${M('A ⊂ B')} with ${M('n(A) = 4')} and ${M('n(B) = 12')}.`, test: s => s.A.size === 4 && s.B.size === 12 && subset(s.A, s.B), why: 'Any 4 of the 12 elements of B form such an A.' },
   ];
   el.innerHTML = `<div class="xt">Two sets side by side</div><div data-sel></div><div class="row">${presets.map((p, i) => `<button class="btn mth" data-p="${i}">${p[0]}</button>`).join('')}</div>
     <div data-vz></div><div class="out" data-out></div><div data-goals></div>`;
   const vz = new Venn(el.querySelector('[data-vz]'), { U: false, crop: '0 20 400 244' });
+  vz.svg.style.maxHeight = '9em';
   function draw() {
     const { A, B } = st, ab = subset(A, B), ba = subset(B, A);
-    el.querySelector('[data-sel]').innerHTML = selRow('A', pool, A) + selRow('B', pool, B);
+    el.querySelector('[data-sel]').innerHTML = selRow('A', base, A, ext, st.wide) + selRow('B', base, B, ext, st.wide);
     show2(vz, A, B, { cls: (v, m) => (m === 1 && !ab ? 'bad' : ['', 'inA', 'inB', 'inAB'][m]) });
     const off = sorted(A).filter(v => !B.has(v));
     let line;
@@ -774,11 +972,11 @@ function simSubset(el) {
     const p = e.target.closest('[data-p]');
     if (p) { const q = presets[+p.dataset.p]; st.A = new Set(q[1]); st.B = new Set(q[2]); draw(); return; }
     const b = e.target.closest('[data-s]'); if (!b) return;
-    const S = st[b.dataset.s], v = +b.dataset.v; S.has(v) ? S.delete(v) : S.add(v); draw();
+    const i = +b.dataset.i; if (i >= base.length) st.wide = true;
+    const S = st[b.dataset.s], v = all[i]; S.has(v) ? S.delete(v) : S.add(v); draw();
   });
   draw();
 }
-
 /* 1.6 — number family */
 function simReals(el) {
   const nums = [
@@ -922,6 +1120,7 @@ function simUniverse(el) {
     { id: 'u1', text: 'Make A and B disjoint, both non-empty.', test: s => s.A.size && s.B.size && ![...s.A].some(x => s.B.has(x)), why: 'No common element: the circles separate.' },
     { id: 'u2', text: 'Make B ⊂ A with B ≠ A.', test: s => s.B.size && subset(s.B, s.A) && !setEq(s.A, s.B), why: 'B’s circle moves inside A’s.' },
     { id: 'u3', text: 'Make A = U.', test: s => s.A.size === s.N, why: 'A set may be all of U; it is still a subset of U.' },
+    { id: 'u4', text: 'With n = 20, make A and B overlap in exactly 4 elements, leaving 5 elements outside both.', test: s => s.N === 20 && [...s.A].filter(x => s.B.has(x)).length === 4 && s.N - new Set([...s.A, ...s.B]).size === 5, why: 'n(A ∪ B) = 15, and the 5 outside make up (A ∪ B)′.' },
   ];
   el.innerHTML = `<div class="xt">Elements in U</div>
     <div class="row"><span class="lbl">${M('U = {1, 2, …, n}')}, n =</span><span class="step"><button data-d="-1" aria-label="decrease">−</button><span data-n></span><button data-d="1" aria-label="increase">+</button></span><button class="btn" data-rand>Random</button><button class="btn" data-clear>Clear</button></div>
@@ -938,7 +1137,7 @@ function simUniverse(el) {
   }
   el.addEventListener('click', e => {
     const d = e.target.closest('[data-d]');
-    if (d) { st.N = Math.max(6, Math.min(15, st.N + +d.dataset.d)); draw(); return; }
+    if (d) { st.N = Math.max(6, Math.min(20, st.N + +d.dataset.d)); draw(); return; }
     if (e.target.closest('[data-rand]')) { st.pos = {}; range(1, st.N).forEach(v => { st.pos[v] = Math.floor(Math.random() * 4); }); draw(); return; }
     if (e.target.closest('[data-clear]')) { st.pos = {}; draw(); return; }
     const t = e.target.closest('[data-el]'); if (!t) return;
@@ -949,33 +1148,45 @@ function simUniverse(el) {
 
 /* 1.9–1.11 — operations */
 function simOps(el, cfg) {
-  const st = { A: new Set(cfg.A), B: new Set(cfg.B), op: 0 };
-  const U = range(1, cfg.N);
+  const POOLS = {
+    n: { base: range(1, 10), ext: range(11, 20), A: cfg.A, B: cfg.B },
+    l: { base: 'abcdefghij'.split(''), ext: 'klmnopqrst'.split(''), A: cfg.LA, B: cfg.LB },
+  };
+  const st = { mode: 'n', wide: false, A: new Set(cfg.A), B: new Set(cfg.B), op: 0 };
+  const P = () => POOLS[st.mode];
+  const U = () => (st.wide ? P().base.concat(P().ext) : P().base);
   el.innerHTML = `<div class="xt">${cfg.title}</div><div data-sel></div>
-    <div class="row c" data-ops></div><div data-vz></div><div class="row c"><button class="btn" data-rand>Random sets</button></div><div class="out" data-out></div><div data-goals></div>`;
+    <div class="row c"><span data-ops style="display:contents"></span><span style="width:0.8em"></span><button class="btn mth" data-mode="n">1, 2, …</button><button class="btn mth" data-mode="l">a, b, …</button><button class="btn" data-rand>Random</button></div><div data-vz></div>
+    <div class="out" data-out></div><div data-goals></div>`;
   const vz = new Venn(el.querySelector('[data-vz]'), { U: true });
+  vz.svg.style.maxHeight = '10.5em';
   function draw() {
-    const op = cfg.ops[st.op];
-    el.querySelector('[data-sel]').innerHTML = selRow('A', U, st.A) + selRow('B', U, st.B);
+    const op = cfg.ops[st.op], u = U();
+    el.querySelector('[data-sel]').innerHTML = selRow('A', P().base, st.A, P().ext, st.wide) + selRow('B', P().base, st.B, P().ext, st.wide);
     el.querySelector('[data-ops]').innerHTML = cfg.ops.map((o, i) => `<button class="btn mth ${i === st.op ? 'on' : ''}" data-op="${i}">${o.l}</button>`).join('');
-    const res = U.filter(v => op.p((st.A.has(v) ? 1 : 0) | (st.B.has(v) ? 2 : 0)));
-    show2(vz, st.A, st.B, { universe: U, layout: 'overlap', fill: m => (op.p(m) ? ANS : null), cls: (v, m) => (op.p(m) ? 'hit' : 'dim') });
-    const s = { A: st.A, B: st.B, U: new Set(U), res: new Set(res) };
+    el.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === st.mode));
+    const res = u.filter(v => op.p((st.A.has(v) ? 1 : 0) | (st.B.has(v) ? 2 : 0)));
+    show2(vz, st.A, st.B, { universe: u, layout: 'overlap', fill: m => (op.p(m) ? ANS : null), cls: (v, m) => (op.p(m) ? 'hit' : 'dim') });
+    const s = { A: st.A, B: st.B, U: new Set(u), res: new Set(res) };
     const ex = cfg.extra ? cfg.extra(s, op) : '';
-    el.querySelector('[data-out]').innerHTML = `<span class="big">${op.l} = ${roster(res)}</span>${ex ? '<br>' + ex : ''}`;
+    el.querySelector('[data-out]').innerHTML = `${st.wide ? M(`U = {${u[0]}, ${u[1]}, …, ${u[u.length - 1]}}`) + '<br>' : ''}<span class="big">${op.l} = ${roster(res)}</span>${ex ? '<br>' + ex : ''}`;
     el.querySelector('[data-goals]').innerHTML = goalsHTML(cfg.goals, s);
   }
   el.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.op != null) st.op = +b.dataset.op;
-    else if (b.dataset.s) { const S = st[b.dataset.s], v = +b.dataset.v; S.has(v) ? S.delete(v) : S.add(v); }
-    else if (b.hasAttribute('data-rand')) { st.A = new Set(randSub(U, 0.45)); st.B = new Set(randSub(U, 0.45)); }
+    else if (b.dataset.s) {
+      const i = +b.dataset.i, all = P().base.concat(P().ext);
+      if (i >= P().base.length) st.wide = true;
+      const S = st[b.dataset.s], v = all[i]; S.has(v) ? S.delete(v) : S.add(v);
+    }
+    else if (b.dataset.mode) { st.mode = b.dataset.mode; st.wide = false; st.A = new Set(P().A); st.B = new Set(P().B); }
+    else if (b.hasAttribute('data-rand')) { st.A = new Set(randSub(U(), 0.45)); st.B = new Set(randSub(U(), 0.45)); }
     else return;
     draw();
   });
   draw();
 }
-
 /* 1.12–1.13 — laws with clickable steps */
 function simLaws(el, laws, title) {
   let li = 0, sL = Infinity, sR = Infinity, vzL = null, vzR = null, curN = 0;
@@ -1045,7 +1256,7 @@ function simShade(el) {
     { t: '(A ∪ B ∪ C)′', n: 3, p: m => !inA(m) && !inB(m) && !inC(m) },
   ];
   let r = 0, shaded = new Set(), checked = false, score = 0, first = true, vz = null, n = 0;
-  el.innerHTML = `<div class="xt" data-h></div>
+  el.innerHTML = `<div class="xt keep" data-h></div>
     <div style="text-align:center;font-family:var(--math);font-size:1.9em;font-weight:700;line-height:1.2;color:var(--ink)" data-e></div>
     <div data-vz></div><div class="out" data-out></div><div class="score" data-score></div>
     <div class="row c" data-jump></div>`;
@@ -1094,7 +1305,10 @@ function simPower(el) {
   el.innerHTML = `<div class="xt">All subsets</div>
     <div class="row"><span class="lbl">A =</span><input class="inp" data-t value="${text}" style="flex:1" aria-label="Elements of A, separated by commas"></div>
     <div class="row">${['x, y, z', 'a, b', '1, 2, 3, 4', 'red, blue', '1, 1, 2', ''].map(p => `<button class="btn mth" data-p="${p}">${p ? '{' + p + '}' : 'φ'}</button>`).join('')}</div>
-    <div data-res></div>`;
+    <div data-res></div>
+    <table class="lawtab" style="margin-top:0.7em"><thead><tr><th>n(A)</th>${range(0, 6).map(k => `<th>${k}</th>`).join('')}</tr></thead>
+      <tbody><tr><td>subsets, 2ⁿ</td>${range(0, 6).map(k => `<td>${2 ** k}</td>`).join('')}</tr>
+      <tr><td>proper subsets, 2ⁿ − 1</td>${range(0, 6).map(k => `<td>${2 ** k - 1}</td>`).join('')}</tr></tbody></table>`;
   function draw() {
     const raw = text.split(',').map(s => s.trim()).filter(Boolean), els = uniq(raw), msgs = [];
     if (raw.length !== els.length) msgs.push('A repeated element counts once.');
@@ -1112,50 +1326,6 @@ function simPower(el) {
   draw();
 }
 
-/* chapter check */
-function simQuiz(el) {
-  const Q = [
-    { q: 'Which of these is a set?', o: ['The friendliest people in a town', 'The planets of the solar system', 'The tastiest fruits', 'The hardest exams'], a: 1, w: 'Only the planets have a definite membership rule.' },
-    { q: `${M('{x ∈ N : x &lt; 3 and x &gt; 5}')} is`, o: ['φ', '{3, 4, 5}', '{4}', 'an infinite set'], a: 0, w: 'No natural number is below 3 and above 5.' },
-    { q: 'How many elements does the set of letters of COMMITTEE have?', o: ['9', '6', '5', '7'], a: 1, w: '{C, O, M, I, T, E}.' },
-    { q: `A = {2, 4, 6} and B = {x : x is an even natural number, x &lt; 7}. Then`, o: ['A ⊂ B, A ≠ B', 'A = B', 'A ⊄ B', 'A ∩ B = φ'], a: 1, w: 'B = {2, 4, 6} = A.' },
-    { q: `${M('{x ∈ R : −1 ≤ x &lt; 4}')} as an interval is`, o: ['(−1, 4]', '[−1, 4)', '(−1, 4)', '[−1, 4]'], a: 1, w: '−1 is included; 4 is not.' },
-    { q: 'A = {1, 3, 5, 7}, B = {5, 6, 7, 8}. Then A − B =', o: ['{6, 8}', '{5, 7}', '{1, 3}', '{1, 3, 6, 8}'], a: 2, w: 'Elements of A that are not in B.' },
-    { q: `${M('(A ∩ B)′')} equals`, o: ['A′ ∩ B′', 'A′ ∪ B′', 'A ∪ B', 'A − B'], a: 1, w: "De Morgan's law." },
-    { q: 'If A ⊂ B, then A ∪ B is', o: ['A', 'B', 'φ', 'U'], a: 1, w: 'A adds nothing new to B.' },
-    { q: 'Which statement is true?', o: ['Z ⊂ N', 'Q ⊂ T', 'N ⊂ Z ⊂ Q ⊂ R', 'R ⊂ Q'], a: 2, w: 'See section 1.6.' },
-    { q: 'A set with 4 elements has how many subsets?', o: ['4', '8', '15', '16'], a: 3, w: '2⁴ = 16.' },
-  ];
-  let i = 0, picks = [];
-  function draw() {
-    const dots = `<div class="dots">${Q.map((_, k) => `<i class="${k < picks.length ? (picks[k] === Q[k].a ? 'r' : 'w') : ''} ${k === i && i < Q.length ? 'c' : ''}"></i>`).join('')}</div>`;
-    if (i >= Q.length) {
-      const sc = picks.filter((p, k) => p === Q[k].a).length;
-      if (sc > progress.quiz) { progress.quiz = sc; save(); refreshContents(); }
-      el.innerHTML = `<div class="xt">Chapter check</div>${dots}
-        <div style="text-align:center;margin:0.6em 0"><div style="font-family:var(--serif);font-size:3em;font-weight:700">${sc} / ${Q.length}</div>
-        <div style="color:var(--ink2)">${sc === Q.length ? 'Every answer right.' : sc >= 7 ? 'Strong. Review the ones below.' : 'Revisit the sections for the ones below, then try again.'}</div>
-        <div class="lbl">Best: ${progress.quiz} / ${Q.length}</div></div>
-        ${Q.map((q, k) => (picks[k] === q.a ? '' : `<div class="qcard wrong"><div class="qt">${q.q}</div><div class="fb"><span class="ok">${q.o[q.a]}</span>: ${q.w}</div></div>`)).join('')}
-        <div class="row c"><button class="btn on" data-again>Try again</button></div>`;
-      return;
-    }
-    const q = Q[i], picked = picks[i];
-    el.innerHTML = `<div class="xt">Chapter check · ${i + 1} of ${Q.length}</div>${dots}
-      <div style="font-size:1.08em;font-weight:600;line-height:1.45;color:var(--ink)">${q.q}</div>
-      ${q.o.map((o, k) => { let c = ''; if (picked != null) { if (k === q.a) c = 'right'; else if (k === picked) c = 'wrong'; } return `<button class="opt ${c}" data-o="${k}" ${picked != null ? 'disabled' : ''}>${o}</button>`; }).join('')}
-      ${picked != null ? `<div class="out">${picked === q.a ? '<span class="ok">✓ Right.</span>' : '<span class="bad">✗ Not quite.</span>'} ${q.w}</div><div class="row" style="justify-content:flex-end"><button class="btn on" data-next>${i === Q.length - 1 ? 'Score' : 'Next ▸'}</button></div>` : ''}`;
-  }
-  el.addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.o != null && picks[i] == null) picks[i] = +b.dataset.o;
-    if (b.hasAttribute('data-next')) i++;
-    if (b.hasAttribute('data-again')) { i = 0; picks = []; }
-    draw();
-  });
-  draw();
-}
-
 /* =====================================================================
    Content
    ===================================================================== */
@@ -1165,7 +1335,6 @@ const sections = [
       <div class="def"><p>A <b>set</b> is a collection with a clear rule of membership: for any object, the rule says <i>yes</i> or <i>no</i>, and everyone applying it gets the same answer.</p><p>The objects that belong are the <b>elements</b> of the set: ${M('x ∈ A')} means <i>x is an element of A</i>; ${M('x ∉ A')} means it is not.</p></div>
       <div data-fig></div>
       <div class="ex"><p><b>Set:</b> the planets of the solar system, with ${M('Mars ∈ P')} and ${M('Moon ∉ P')}.</p><p><b>Not a set:</b> the most beautiful cities in India, since beauty is an opinion.</p></div>`,
-    quick: { q: 'Which of these is a set?', o: ['the hard problems in this book', 'the problems in this book whose answer is 0'], a: 1, w: '“Hard” is an opinion; “answer is 0” can be checked.' },
     sim: simMembership },
   { n: '1.2', t: 'Describing a Set', toc: 'Describing a set', fig: 'forms',
     left: `<p class="lead">Name the members, or state the rule they obey.</p>
@@ -1173,7 +1342,6 @@ const sections = [
       <div data-fig></div>
       <ul class="facts"><li>Each element is written once; the order does not matter.</li><li>A pattern that continues is shown with dots: ${M('{5, 10, 15, …}')}.</li></ul>
       <div class="ex"><div class="ex-h">Example</div><p>The solutions of ${M('x² = 9')}: roster ${M('{−3, 3}')}, set-builder ${M('{x ∈ R : x² = 9}')}.</p></div>`,
-    quick: { q: `Roster form of ${M('{x ∈ N : x &lt; 4}')}:`, o: ['{0, 1, 2, 3}', '{1, 2, 3}', '{1, 2, 3, 4}', '{4}'], a: 1, w: 'Natural numbers start at 1.' },
     sim: simRule },
   { n: '1.3', t: 'Empty, Finite and Infinite Sets', toc: 'Empty, finite and infinite sets', fig: 'kinds',
     left: `<div class="def"><p>The <b>empty set</b> ${M('φ')} has no elements.</p><p>A set is <b>finite</b> if its elements can be counted to an end; the count is ${M('n(A)')}. Otherwise it is <b>infinite</b>.</p><p>A <b>singleton</b> has exactly one element.</p></div>
@@ -1185,28 +1353,24 @@ const sections = [
     left: `<div class="def"><p>${M('A = B')} when A and B have exactly the same elements: nothing more, nothing less.</p></div>
       <div data-fig></div>
       <div class="ex"><div class="ex-h">Examples</div><p>${M('{2, 3, 5} = {5, 3, 2, 3}')}: order and repetition change nothing.</p><p>${M('{x ∈ N : x² = 16} = {4}')}.</p><p>${M('{1, 2} ≠ {1, 2, 3}')}: the element 3 has no partner.</p></div>`,
-    quick: { q: `Is the set of letters of NOON equal to ${M('{N, O}')}?`, o: ['Yes', 'No'], a: 0, w: 'NOON uses exactly the letters N and O.' },
     sim: simEqual },
   { n: '1.5', t: 'Subsets', toc: 'Subsets', fig: 'subset',
     left: `<div class="def"><p>${M('A ⊂ B')}, <i>A is a subset of B</i>, when every element of A is also an element of B. A single element of A outside B breaks it: ${M('A ⊄ B')}.</p></div>
       <div data-fig></div>
       <ul class="facts"><li>${M('A ⊂ A')} and ${M('φ ⊂ A')} for every set A.</li><li>${M('A ⊂ B')} and ${M('B ⊂ A')} together mean ${M('A = B')}.</li><li>If ${M('A ⊂ B')} and ${M('A ≠ B')}, A is a <b>proper subset</b> and B a <b>superset</b>.</li></ul>
       <div class="ex"><div class="ex-h">Example</div><p>Squares ${M('⊂')} rectangles: every square is a rectangle. But ${M('{1, 5} ⊄ {1, 2, 3}')}.</p></div>`,
-    quick: { q: `Is ${M('3 ⊂ {1, 3, 5}')} correct?`, o: ['Yes', 'No'], a: 1, w: `3 is an element: write ${M('3 ∈ {1, 3, 5}')} or ${M('{3} ⊂ {1, 3, 5}')}.` },
     sim: simSubset },
   { n: '1.6', t: 'Subsets of the Real Numbers', toc: 'Subsets of R', fig: 'nest',
     left: `<div class="def"><p>${M('N = {1, 2, 3, …}')} &nbsp; ${M('Z = {…, −1, 0, 1, …}')}</p><p>${M('Q = {p/q : p, q ∈ Z, q ≠ 0}')} &nbsp; ${M('T = R − Q')}, the irrationals</p></div>
       <div data-fig></div>
       <p>${M('N ⊂ Z ⊂ Q ⊂ R')} and ${M('T ⊂ R')}, while ${M('Q')} and ${M('T')} share nothing.</p>
       <div class="ex"><div class="ex-h">Example</div><p>${M('0.75 = 3/4')} and ${M('0.2727… = 3/11')} are rational; ${M('√3')} and ${M('π')} are irrational.</p></div>`,
-    quick: { q: `${M('√25')} belongs to`, o: ['T only', 'N, Z, Q and R', 'Q only', 'none of these'], a: 1, w: '√25 = 5.' },
     sim: simReals },
   { n: '1.7', t: 'Intervals', toc: 'Intervals', fig: 'line',
     left: `<div class="def"><p>For ${M('a &lt; b')}: &nbsp;${M('(a, b)')} excludes both ends, ${M('[a, b]')} includes both, ${M('[a, b)')} and ${M('(a, b]')} include one.</p><p>Each has <b>length</b> ${M('b − a')}.</p></div>
       <div data-fig></div>
       <p>Unbounded intervals use ${M('∞')}: ${M('(2, ∞) = {x : x &gt; 2}')}, ${M('(−∞, ∞) = R')}.</p>
       <div class="ex"><div class="ex-h">Example</div><p>Temperatures from ${M('−5 °C')} up to, but not including, ${M('10 °C')}: ${M('[−5, 10)')}, of length 15.</p></div>`,
-    quick: { q: `${M('{x : 1 &lt; x ≤ 6}')} is`, o: ['[1, 6)', '(1, 6]', '(1, 6)', '[1, 6]'], a: 1, w: '1 is excluded, 6 is included.' },
     sim: simInterval },
   { n: '1.8', t: 'Universal Set and Venn Diagrams', toc: 'Universal set and Venn diagrams', fig: 'venn8',
     left: `<div class="def"><p>The <b>universal set</b> ${M('U')} holds everything under discussion; every set in that discussion is a subset of U.</p><p>A <b>Venn diagram</b> draws U as a rectangle and its subsets as circles.</p></div>
@@ -1217,28 +1381,28 @@ const sections = [
     left: `<div class="def"><p>${M('A ∪ B = {x : x ∈ A or x ∈ B}')}</p><p>${M('A ∩ B = {x : x ∈ A and x ∈ B}')}</p><p>If ${M('A ∩ B = φ')}, A and B are <b>disjoint</b>.</p></div>
       <div data-fig></div>
       <div class="ex"><div class="ex-h">Example</div><p>${M('A = {1, 3, 5, 7}')}, ${M('B = {5, 6, 7, 8}')}: &nbsp;${M('A ∪ B = {1, 3, 5, 6, 7, 8}')}, ${M('A ∩ B = {5, 7}')}.</p></div>`,
-    quick: { q: `${M('{a, b} ∩ {c, d}')} =`, o: ['{a, b, c, d}', 'φ', '{0}', '{c, d}'], a: 1, w: 'No common element: the sets are disjoint.' },
     sim: el => simOps(el, {
-      title: 'Union and intersection', N: 12, A: [1, 3, 5, 7], B: [5, 6, 7, 8],
+      title: 'Union and intersection', A: [1, 3, 5, 7], B: [5, 6, 7, 8], LA: ['a', 'b', 'c', 'd', 'e'], LB: ['d', 'e', 'f', 'g', 'h'],
       ops: [{ l: 'A ∪ B', p: m => inA(m) || inB(m) }, { l: 'A ∩ B', p: m => inA(m) && inB(m) }],
       extra: (s, op) => {
         const i = [...s.A].filter(x => s.B.has(x)).length, u = new Set([...s.A, ...s.B]).size;
         if (op.l === 'A ∩ B' && !i && s.A.size && s.B.size) return '<span class="ok">A and B are disjoint.</span>';
-        if (op.l === 'A ∪ B') return `${M('n(A ∪ B) = n(A) + n(B) − n(A ∩ B)')}: ${M(`${u} = ${s.A.size} + ${s.B.size} − ${i}`)} <span class="tag">JEE</span>`;
+        if (op.l === 'A ∪ B') return `${M(`n(A ∪ B) = n(A) + n(B) − n(A ∩ B) = ${s.A.size} + ${s.B.size} − ${i} = ${u}`)} <span class="tag">JEE</span>`;
         return '';
       },
       goals: [
         { id: 'o1', text: 'Make A and B disjoint, both non-empty.', test: s => s.A.size && s.B.size && ![...s.A].some(x => s.B.has(x)), why: 'A ∩ B = φ.' },
         { id: 'o2', text: `Make ${M('A ∪ B = B')} with ${M('A ≠ B')}.`, test: s => s.A.size && !setEq(s.A, s.B) && setEq(new Set([...s.A, ...s.B]), s.B), why: 'This happens exactly when A ⊂ B.' },
+        { id: 'o3', text: `Make ${M('n(A) = 6')}, ${M('n(B) = 6')} and ${M('n(A ∪ B) = 9')}.`, test: s => s.A.size === 6 && s.B.size === 6 && new Set([...s.A, ...s.B]).size === 9, why: 'Then n(A ∩ B) = 6 + 6 − 9 = 3.' },
+        { id: 'o4', text: `Make ${M('A ∪ B = U')} with ${M('A ∩ B = φ')}.`, test: s => s.A.size && s.B.size && ![...s.A].some(x => s.B.has(x)) && new Set([...s.A, ...s.B]).size === s.U.size, why: 'B is then exactly the complement of A.' },
       ] }) },
   { n: '1.10', t: 'Difference of Sets', toc: 'Difference of sets', fig: 'diff',
     left: `<div class="def"><p>${M('A − B = {x : x ∈ A and x ∉ B}')}: what remains of A after removing B.</p></div>
       <div data-fig></div>
       <div class="ex"><div class="ex-h">Example</div><p>A = {red, orange, yellow, green}, B = {green, blue}:</p><p>A − B = {red, orange, yellow}, &nbsp;B − A = {blue}.</p></div>
       <p class="note">${M('A − B')}, ${M('A ∩ B')} and ${M('B − A')} share nothing, and together they make ${M('A ∪ B')}.</p>`,
-    quick: { q: `${M('{1, 2, 3, 4} − {2, 4, 6}')} =`, o: ['{6}', '{1, 3}', '{2, 4}', '{1, 3, 6}'], a: 1, w: '2 and 4 are removed; 6 was never in the first set.' },
     sim: el => simOps(el, {
-      title: 'Differences', N: 10, A: [1, 2, 3, 4, 5, 6], B: [2, 4, 6, 8],
+      title: 'Differences', A: [1, 2, 3, 4, 5, 6], B: [2, 4, 6, 8], LA: ['a', 'b', 'c', 'd', 'e', 'f'], LB: ['b', 'd', 'f', 'h'],
       ops: [{ l: 'A − B', p: m => inA(m) && !inB(m) }, { l: 'B − A', p: m => inB(m) && !inA(m) }, { l: '(A − B) ∪ (B − A)', p: m => inA(m) !== inB(m) }],
       extra: (s, op) => {
         const AmB = sorted(s.A).filter(x => !s.B.has(x)), BmA = sorted(s.B).filter(x => !s.A.has(x));
@@ -1246,18 +1410,21 @@ const sections = [
         if (setEq(new Set(AmB), new Set(BmA))) return `${M('A − B = B − A')}, which happens only when ${M('A = B')}.`;
         return op.l === 'A − B' ? `whereas ${M(`B − A = ${roster(BmA)}`)}` : `whereas ${M(`A − B = ${roster(AmB)}`)}`;
       },
-      goals: [{ id: 'd1', text: `Make ${M('A − B = φ')} with A non-empty.`, test: s => s.A.size && subset(s.A, s.B), why: 'A − B = φ exactly when A ⊂ B.' }] }) },
+      goals: [{ id: 'd1', text: `Make ${M('A − B = φ')} with A non-empty.`, test: s => s.A.size && subset(s.A, s.B), why: 'A − B = φ exactly when A ⊂ B.' },
+        { id: 'd2', text: `Make ${M('n(A − B) = 5')} and ${M('n(B − A) = 2')}.`, test: s => [...s.A].filter(x => !s.B.has(x)).length === 5 && [...s.B].filter(x => !s.A.has(x)).length === 2 },
+        { id: 'd3', text: `Make ${M('(A − B) ∪ (B − A) = A ∪ B')}, with A and B non-empty.`, test: s => s.A.size && s.B.size && ![...s.A].some(x => s.B.has(x)), why: 'This happens exactly when A ∩ B = φ.' }] }) },
   { n: '1.11', t: 'Complement of a Set', toc: 'Complement of a set', fig: 'comp',
     left: `<div class="def"><p>${M("A′ = {x ∈ U : x ∉ A} = U − A")}</p></div>
       <div data-fig></div>
       <div class="ex"><div class="ex-h">Example</div><p>${M('U = {1, …, 12}')}, A = multiples of 3 = ${M('{3, 6, 9, 12}')}:</p><p>${M("A′ = {1, 2, 4, 5, 7, 8, 10, 11}")}.</p></div>
       <p>${M("A ∪ A′ = U")} &nbsp; ${M("A ∩ A′ = φ")} &nbsp; ${M("(A′)′ = A")} &nbsp; ${M("φ′ = U")} &nbsp; ${M("U′ = φ")}</p>`,
-    quick: { q: `${M('U = {1, …, 6}')}, ${M('A = {1, 2}')}. ${M("A′")} =`, o: ['{3, 4, 5, 6}', '{1, 2}', 'φ', 'U'], a: 0, w: 'Everything in U outside A.' },
     sim: el => simOps(el, {
-      title: 'Complements', N: 12, A: [3, 6, 9, 12], B: [2, 3, 5, 7, 11],
+      title: 'Complements', A: [3, 6, 9], B: [2, 3, 5, 7], LA: ['a', 'e', 'i'], LB: ['a', 'b', 'c', 'd'],
       ops: [{ l: "A′", p: m => !inA(m) }, { l: "B′", p: m => !inB(m) }, { l: "(A ∪ B)′", p: m => !inA(m) && !inB(m) }, { l: "(A ∩ B)′", p: m => !(inA(m) && inB(m)) }],
       extra: (s, op) => (op.l.length <= 2 ? `${M(`${op.l[0]} ∪ ${op.l} = U`)}, ${M(`${op.l[0]} ∩ ${op.l} = φ`)}` : ''),
-      goals: [{ id: 'c1', text: `Make ${M("B = A′")} with A ≠ φ, A ≠ U.`, test: s => s.A.size && s.A.size < s.U.size && setEq(s.B, new Set([...s.U].filter(x => !s.A.has(x)))), why: 'A and B are disjoint and together fill U.' }] }) },
+      goals: [{ id: 'c1', text: `Make ${M("B = A′")} with A ≠ φ, A ≠ U.`, test: s => s.A.size && s.A.size < s.U.size && setEq(s.B, new Set([...s.U].filter(x => !s.A.has(x)))), why: 'A and B are disjoint and together fill U.' },
+        { id: 'c2', text: `Make ${M("n(A′) = 3")}.`, test: s => s.U.size - s.A.size === 3, why: 'n(A′) = n(U) − n(A).' },
+        { id: 'c3', text: `Make ${M("(A ∪ B)′ = φ")} with ${M('A ≠ U')} and ${M('B ≠ U')}.`, test: s => new Set([...s.A, ...s.B]).size === s.U.size && s.A.size < s.U.size && s.B.size < s.U.size, why: 'Together A and B cover U.' }] }) },
   { n: '1.12', t: 'Laws of Union and Intersection', toc: 'Laws of union and intersection', fig: 'distrib',
     left: `<table class="lawtab"><thead><tr><th>Law</th><th>Union</th><th>Intersection</th></tr></thead><tbody>
       <tr><td>Commutative</td><td>${M('A ∪ B = B ∪ A')}</td><td>${M('A ∩ B = B ∩ A')}</td></tr>
@@ -1267,7 +1434,6 @@ const sections = [
       <tr><td>Domination</td><td>${M('A ∪ U = U')}</td><td>${M('A ∩ φ = φ')}</td></tr></tbody></table>
       <div class="def"><p><b>Distributive</b> &nbsp;${M('A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)')}</p><p style="padding-left:6.2em">${M('A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C)')}</p></div>
       <div data-fig></div>`,
-    quick: { q: `${M('A ∪ (B ∩ C)')} equals`, o: ['(A ∪ B) ∩ (A ∪ C)', '(A ∩ B) ∪ C', 'A ∩ (B ∪ C)', '(A ∪ B) ∪ C'], a: 0, w: '∪ distributes over ∩.' },
     sim: el => simLaws(el, [
       { name: '∩ over ∪', n: 3, lhs: { t: 'A ∩ (B ∪ C)', steps: [['B ∪ C', m => inB(m) || inC(m)], ['A ∩ (B ∪ C)', m => inA(m) && (inB(m) || inC(m))]] }, rhs: { t: '(A ∩ B) ∪ (A ∩ C)', steps: [['A ∩ B', m => inA(m) && inB(m)], ['A ∩ C', m => inA(m) && inC(m)], ['(A ∩ B) ∪ (A ∩ C)', m => inA(m) && (inB(m) || inC(m))]] } },
       { name: '∪ over ∩', n: 3, lhs: { t: 'A ∪ (B ∩ C)', steps: [['B ∩ C', m => inB(m) && inC(m)], ['A ∪ (B ∩ C)', m => inA(m) || (inB(m) && inC(m))]] }, rhs: { t: '(A ∪ B) ∩ (A ∪ C)', steps: [['A ∪ B', m => inA(m) || inB(m)], ['A ∪ C', m => inA(m) || inC(m)], ['(A ∪ B) ∩ (A ∪ C)', m => (inA(m) || inB(m)) && (inA(m) || inC(m))]] } },
@@ -1280,7 +1446,6 @@ const sections = [
       <div data-fig></div>
       <p><i>Not in A or B</i> means <i>not in A and not in B</i>. <i>Not in both</i> means <i>outside A or outside B</i>.</p>
       <div class="ex"><div class="ex-h">Example</div><p>${M('U = {1, …, 8}')}, ${M('A = {1, 2, 3}')}, ${M('B = {3, 4, 5}')}:</p><p>${M("(A ∪ B)′ = {6, 7, 8}")}; &nbsp;${M("A′ ∩ B′ = {4, …, 8} ∩ {1, 2, 6, 7, 8} = {6, 7, 8}")}.</p></div>`,
-    quick: { q: `${M("(A ∩ B)′")} equals`, o: ["A′ ∩ B′", "A′ ∪ B′", "A ∪ B", "A′ − B′"], a: 1, w: "De Morgan's second law." },
     sim: el => simLaws(el, [
       { name: '(A ∪ B)′', n: 2, lhs: { t: "(A ∪ B)′", steps: [['A ∪ B', m => inA(m) || inB(m)], ["(A ∪ B)′", m => !(inA(m) || inB(m))]] }, rhs: { t: "A′ ∩ B′", steps: [["A′", m => !inA(m)], ["B′", m => !inB(m)], ["A′ ∩ B′", m => !inA(m) && !inB(m)]] } },
       { name: '(A ∩ B)′', n: 2, lhs: { t: "(A ∩ B)′", steps: [['A ∩ B', m => inA(m) && inB(m)], ["(A ∩ B)′", m => !(inA(m) && inB(m))]] }, rhs: { t: "A′ ∪ B′", steps: [["A′", m => !inA(m)], ["B′", m => !inB(m)], ["A′ ∪ B′", m => !inA(m) || !inB(m)]] } },
@@ -1293,7 +1458,6 @@ const sections = [
       <div data-fig></div>
       <ul class="facts"><li>Work from the innermost brackets outwards.</li><li>${M('∪')} keeps what is in <i>either</i>; ${M('∩')} keeps what is in <i>both</i>.</li><li>${M('− C')} erases everything inside C; ${M("′")} swaps inside and outside.</li><li>The region outside every circle belongs to U and counts too.</li></ul>
       <div class="ex"><div class="ex-h">Example</div><p>${M("A ∩ B′")}: keep A, then keep only what lies outside B. The result is the crescent ${M('A − B')}, so ${M("A ∩ B′ = A − B")}.</p></div>`,
-    quick: { q: 'The part of A that lies outside both B and C is', o: ['A − (B ∪ C)', 'A ∩ B ∩ C', '(A − B) ∪ C', 'A ∪ B ∪ C'], a: 0, w: 'Remove everything in B or C from A.' },
     sim: simShade },
   { n: '1.15', t: 'Counting Subsets', toc: 'Counting subsets', fig: 'tree',
     left: `<div class="def"><p>A set with ${M('n')} elements has exactly ${M('2ⁿ')} subsets, including ${M('φ')} and the set itself.</p></div>
@@ -1301,8 +1465,137 @@ const sections = [
       <p>Building a subset means deciding, element by element, <i>in</i> or <i>out</i>: two choices, ${M('n')} times.</p>
       <div class="ex"><div class="ex-h">Example</div><p>${M('{x, y, z}')} has ${M('2³ = 8')} subsets: ${M('φ, {x}, {y}, {z}, {x, y}, {x, z}, {y, z}, {x, y, z}')}.</p></div>
       <p><span class="tag">JEE</span> The set of all subsets of A is its <b>power set</b> ${M('P(A)')}, and ${M('n(P(A)) = 2ⁿ')}.</p>`,
-    quick: { q: `How many subsets does ${M('{p, q, r, s, t}')} have?`, o: ['5', '10', '25', '32'], a: 3, w: '2⁵ = 32.' },
     sim: simPower },
+];
+
+/* =====================================================================
+   Exercises: one set per section, then the Miscellaneous Exercise
+   ===================================================================== */
+const TF = ['T', 'F'];
+const EX = {
+  '1.1': [
+    { t: 'rows', q: 'Is the collection a set?', opts: ['Set', 'Not a set'], items: [
+      ['the vowels of the English alphabet', 0], ['the talented singers of your city', 1, '“Talented” is a matter of opinion.'],
+      ['the rivers flowing through India', 0], ['the even prime numbers', 0], ['the most difficult chapters of this book', 1]] },
+    { t: 'rows', q: `${M('A = {1, 2, 3, 4, 5, 6}')}. Fill in ∈ or ∉.`, opts: ['∈', '∉'], items: [['5 … A', 0], ['8 … A', 1], ['0 … A', 1], ['6 … A', 0]] },
+    { t: 'mc', q: `${M('P')} is the set of prime factors of 42. Which is true?`, o: ['6 ∈ P', '7 ∈ P', '1 ∈ P', '42 ∈ P'], a: 1, sol: `${M('42 = 2 × 3 × 7')}, so ${M('P = {2, 3, 7}')}.` },
+  ],
+  '1.2': [
+    { t: 'set', q: `Write in roster form: ${M('{x : x ∈ Z, −3 ≤ x &lt; 2}')}`, a: ['−3', '−2', '−1', '0', '1'] },
+    { t: 'set', q: `Write in roster form: ${M('{x : x = 2n − 1, n ∈ N, n ≤ 5}')}`, a: ['1', '3', '5', '7', '9'], sol: `Put ${M('n = 1, 2, 3, 4, 5')} in ${M('2n − 1')}.` },
+    { t: 'set', q: 'Write in roster form: the letters of the word APPLE.', a: ['A', 'P', 'L', 'E'], sol: 'P appears twice in the word but only once in the set.' },
+    { t: 'match', q: 'Match each set with its set-builder form.', pairs: [['{1, 4, 9, 16}', '{x : x = n², n ∈ N, n ≤ 4}'], ['{−2, 2}', '{x : x ∈ R, x² = 4}'], ['{1, 2, 3, 6}', '{x : x ∈ N, x divides 6}'], ['{2, 4, 8, 16}', '{x : x = 2ⁿ, n ∈ N, n ≤ 4}']] },
+  ],
+  '1.3': [
+    { t: 'rows', q: 'Empty, finite or infinite?', opts: ['φ', 'Finite', 'Infinite'], items: [
+      [M('{x ∈ N : x is a multiple of 5}'), 2], [M('{x ∈ N : 2x + 1 = 6}'), 0, 'x = 2.5 is not a natural number.'],
+      ['the lines through a given point', 2], ['the days of the week', 1],
+      [M('{x ∈ N : x is prime, 90 &lt; x &lt; 96}'), 0, '91 = 7 × 13, 93 = 3 × 31, 95 = 5 × 19, and 92, 94 are even.']] },
+    { t: 'num', q: `${M('n({x ∈ Z : −3 ≤ x ≤ 3})')} =`, a: 7 },
+    { t: 'mc', q: `Is ${M('{φ}')} the empty set?`, o: ['Yes', 'No'], a: 1, sol: `${M('{φ}')} has one element, namely ${M('φ')}.` },
+  ],
+  '1.4': [
+    { t: 'rows', q: 'Equal or not?', opts: ['=', '≠'], items: [
+      [M('{1, 2, 3}') + ' and ' + M('{3, 1, 2}'), 0], ['letters of FOLLOW and letters of WOLF', 0, 'Both are {F, O, L, W}.'],
+      [M('{x ∈ N : x² = 9}') + ' and ' + M('{−3, 3}'), 1, '−3 ∉ N, so the first set is {3}.'],
+      [M('{0}') + ' and ' + M('φ'), 1], ['letters of ASSET and letters of TEASE', 0, 'Both are {A, S, E, T}.']] },
+    { t: 'mc', q: `Which set equals ${M('{x : x² − 5x + 6 = 0}')}?`, o: ['{2, 3}', '{−2, −3}', '{1, 6}', '{6}'], a: 0, sol: `${M('x² − 5x + 6 = (x − 2)(x − 3)')}.` },
+  ],
+  '1.5': [
+    { t: 'rows', q: 'True or false?', opts: TF, items: [
+      [M('{a} ⊂ {a, b, c}'), 0], [M('a ⊂ {a, b, c}'), 1, 'a is an element: write a ∈ {a, b, c}.'], [M('φ ⊂ {0}'), 0],
+      [M('{1, 2} ⊂ {{1, 2}, 3}'), 1, 'The elements are {1, 2} and 3, so {1, 2} ∈ {{1, 2}, 3}; the number 1 is not an element.'], [M('{1, 2, 3} ⊂ {1, 2, 3}'), 0]] },
+    { t: 'mc', q: `If ${M('A ⊂ B')} and ${M('B ⊂ C')}, then`, o: ['A ⊂ C', 'C ⊂ A', 'A = C', 'A ∩ C = φ'], a: 0 },
+  ],
+  '1.6': [
+    { t: 'rows', q: 'Rational or irrational?', opts: ['Q', 'T'], items: [[M('√2'), 1], [M('π'), 1], [M('22/7'), 0], [M('√49'), 0, '√49 = 7.'], [M('0.101001000…'), 1, 'The decimal neither ends nor repeats.']] },
+    { t: 'rows', q: 'True or false?', opts: TF, items: [[M('N ⊂ Z'), 0], [M('Z ⊂ N'), 1, '−1 ∈ Z but −1 ∉ N.'], [M('Q ∩ T = φ'), 0]] },
+  ],
+  '1.7': [
+    { t: 'iv', q: `Write as an interval: ${M('{x : −4 &lt; x ≤ 6}')}`, a: ['(−4, 6]'] },
+    { t: 'iv', q: `Write as an interval: ${M('{x : x ≥ 0}')}`, a: ['[0, ∞)'] },
+    { t: 'iv', q: 'Write the interval shown.', fig: QF.line(1, 6, true, false), a: ['[1, 6)'] },
+    { t: 'num', q: `Length of ${M('[−2, 7)')}`, a: 9 },
+  ],
+  '1.8': [
+    { t: 'mc', q: `A universal set for ${M('A = {1, 3, 5}')}, ${M('B = {2, 4, 6}')} and ${M('C = {0, 2, 4, 6, 8}')}:`, o: ['{0, 1, 2, 3, 4, 5, 6}', '{0, 1, 2, …, 8}', '{1, 2, 3, 4, 5, 6, 8}', '{1, 3, 5}'], a: 1, sol: 'U must contain every element of A, B and C, including 0 and 8.' },
+    { t: 'set', q: 'From the diagram, write', fig: QF.venn2(range(1, 10), [1, 2, 3, 4, 6], [4, 5, 6, 7]), parts: [{ pre: 'A =', t: 'set', a: ['1', '2', '3', '4', '6'] }, { pre: 'the elements in neither A nor B:', t: 'set', a: ['8', '9', '10'] }] },
+  ],
+  '1.9': [
+    { t: 'set', q: `${M('A = {1, 2, 3, 4}')}, ${M('B = {3, 4, 5, 6}')}. Find`, parts: [{ pre: 'A ∪ B =', t: 'set', a: ['1', '2', '3', '4', '5', '6'] }, { pre: 'A ∩ B =', t: 'set', a: ['3', '4'] }] },
+    { t: 'set', q: `${M('X = {a, e, i, o, u}')}, ${M('Y = {a, b, c, d, e}')}. Find`, parts: [{ pre: 'X ∩ Y =', t: 'set', a: ['a', 'e'] }, { pre: 'X ∪ Y =', t: 'set', a: ['a', 'b', 'c', 'd', 'e', 'i', 'o', 'u'] }] },
+    { t: 'num', q: `<span class="tag">JEE</span> ${M('n(A) = 20')}, ${M('n(B) = 28')}, ${M('n(A ∪ B) = 42')}. Find ${M('n(A ∩ B)')}.`, a: 6, sol: `${M('n(A ∩ B) = n(A) + n(B) − n(A ∪ B) = 20 + 28 − 42 = 6')}.` },
+  ],
+  '1.10': [
+    { t: 'set', q: `${M('A = {a, b, c, d, e, f}')}, ${M('B = {b, d, f, h}')}. Find`, parts: [{ pre: 'A − B =', t: 'set', a: ['a', 'c', 'e'] }, { pre: 'B − A =', t: 'set', a: ['h'] }] },
+    { t: 'set', q: `${M('A = {x ∈ N : x ≤ 10}')} and B is the set of primes. Find ${M('A − B')}.`, a: ['1', '4', '6', '8', '9', '10'], sol: 'Remove the primes 2, 3, 5, 7. The number 1 is not prime, so it stays.' },
+    { t: 'rows', q: 'True or false, for all sets A and B?', opts: TF, items: [[M('A − B ⊂ A'), 0], [M('A − B = B − A'), 1, '{1} − φ = {1}, but φ − {1} = φ.'], [M('(A − B) ∩ B = φ'), 0]] },
+  ],
+  '1.11': [
+    { t: 'set', q: `${M('U = {1, 2, …, 10}')}, ${M('A = {2, 4, 6, 8}')}. Find ${M('A′')}.`, a: ['1', '3', '5', '7', '9', '10'] },
+    { t: 'set', q: `${M('U = {a, b, c, d, e, f, g, h}')}, ${M('B = {a, e, h}')}. Find ${M('B′')}.`, a: ['b', 'c', 'd', 'f', 'g'] },
+    { t: 'mc', q: 'U is the set of all triangles and A the set of triangles with at least one angle other than 60°. A′ is the set of', o: ['right triangles', 'equilateral triangles', 'isosceles triangles', 'φ'], a: 1, sol: 'A′ holds the triangles whose angles are all 60°.' },
+    { t: 'rows', q: 'True or false?', opts: TF, items: [[M("A ∪ A′ = U"), 0], [M("A ∩ A′ = U"), 1], [M("U′ = φ"), 0], [M("(A′)′ = A′"), 1]] },
+  ],
+  '1.12': [
+    { t: 'set', q: `${M('A = {1, 2, 3, 4}')}, ${M('B = {2, 4, 6, 8}')}, ${M('C = {3, 4, 5, 6}')}. Find`, parts: [{ pre: 'A ∩ (B ∪ C) =', t: 'set', a: ['2', '3', '4'] }, { pre: '(A ∩ B) ∪ (A ∩ C) =', t: 'set', a: ['2', '3', '4'] }],
+      sol: `${M('B ∪ C = {2, 3, 4, 5, 6, 8}')}, so ${M('A ∩ (B ∪ C) = {2, 3, 4}')}.<br>${M('A ∩ B = {2, 4}')} and ${M('A ∩ C = {3, 4}')}; their union is ${M('{2, 3, 4}')}.` },
+    { t: 'mc', q: `${M('A ∪ (A ∩ B)')} =`, o: ['A', 'B', 'A ∩ B', 'A ∪ B'], a: 0, sol: `${M('A ∩ B ⊂ A')}, so adding it to A changes nothing.` },
+    { t: 'mc', q: `${M('A ∩ (A ∪ B)')} =`, o: ['A ∪ B', 'B', 'A', 'φ'], a: 2 },
+    { t: 'rows', q: 'True or false, for every subset A of U?', opts: TF, items: [[M('A ∪ φ = A'), 0], [M('A ∩ φ = A'), 1, 'A ∩ φ = φ.'], [M('A ∪ U = U'), 0], [M('A ∩ A = φ'), 1, 'A ∩ A = A.']] },
+  ],
+  '1.13': [
+    { t: 'set', q: `${M('U = {1, …, 9}')}, ${M('A = {1, 2, 3, 4}')}, ${M('B = {2, 4, 6, 8}')}. Find`, parts: [{ pre: "(A ∪ B)′ =", t: 'set', a: ['5', '7', '9'] }, { pre: "A′ ∩ B′ =", t: 'set', a: ['5', '7', '9'] }, { pre: "(A ∩ B)′ =", t: 'set', a: ['1', '3', '5', '6', '7', '8', '9'] }],
+      sol: `${M('A ∪ B = {1, 2, 3, 4, 6, 8}')}. ${M("A′ = {5, 6, 7, 8, 9}")}, ${M("B′ = {1, 3, 5, 7, 9}")}. ${M('A ∩ B = {2, 4}')}.` },
+    { t: 'mc', q: `${M("(A′ ∪ B′)′")} =`, o: ['A ∪ B', 'A ∩ B', "A′ ∩ B′", 'φ'], a: 1, sol: `${M("(A′ ∪ B′)′ = (A′)′ ∩ (B′)′ = A ∩ B")}.` },
+    { t: 'set', q: `${M('U = {a, b, c, d, e, f, g, h}')}, ${M('A = {a, b, c}')}, ${M('B = {c, d, e}')}. Find`, parts: [{ pre: "(A ∪ B)′ =", t: 'set', a: ['f', 'g', 'h'] }, { pre: "A′ ∪ B′ =", t: 'set', a: ['a', 'b', 'd', 'e', 'f', 'g', 'h'] }] },
+  ],
+  '1.14': [
+    { t: 'mc', q: 'Name the shaded region.', fig: QF.shade(2, m => inA(m) !== inB(m)), o: ['A ∪ B', '(A ∪ B) − (A ∩ B)', 'A − B', "A′ ∩ B′"], a: 1 },
+    { t: 'mc', q: 'Name the shaded region.', fig: QF.shade(3, m => inA(m) && inB(m) && !inC(m)), o: ['A ∩ B ∩ C', '(A ∩ B) − C', '(A ∪ B) − C', 'A ∩ (B ∪ C)'], a: 1 },
+  ],
+  '1.15': [
+    { t: 'num', q: `Number of subsets of ${M('{1, 2, 3, 4, 5, 6}')}`, a: 64 },
+    { t: 'num', q: `Number of proper subsets of ${M('{a, b, c}')}`, a: 7, sol: 'All 2³ = 8 subsets except the set itself.' },
+    { t: 'num', q: `${M('n(P(A)) = 32')}. Find ${M('n(A)')}.`, a: 5 },
+    { t: 'num', q: `How many subsets of ${M('{p, q, r}')} have exactly two elements?`, a: 3 },
+    { t: 'num', q: `How many subsets of ${M('{1, 2, 3, 4}')} contain the element 1?`, a: 8, sol: 'Keep 1 in; each of 2, 3, 4 is in or out: 2 × 2 × 2 = 8.' },
+    { t: 'mc', q: `${M('P({1, 2})')} =`, o: ['{φ, {1}, {2}, {1, 2}}', '{{1}, {2}}', '{1, 2, {1, 2}}', '{φ, 1, 2}'], a: 0 },
+  ],
+};
+
+const MISC = [
+  [
+    { t: 'rows', q: `${M('A = {x ∈ R : x² − 8x + 12 = 0}')}, ${M('B = {2, 4, 6}')}, ${M('C = {2, 4, 6, 8, …}')}, ${M('D = {6}')}. Fill in ⊂ or ⊄.`, opts: ['⊂', '⊄'],
+      items: [['A … B', 0], ['A … C', 0], ['B … A', 1], ['D … A', 0], ['C … B', 1]], sol: `${M('x² − 8x + 12 = (x − 2)(x − 6)')}, so ${M('A = {2, 6}')}.` },
+    { t: 'rows', q: 'True or false, for all sets?', opts: TF, items: [
+      [`If ${M('A ⊂ B')} and ${M('x ∉ B')}, then ${M('x ∉ A')}`, 0],
+      [`If ${M('A ⊂ B')} and ${M('B ⊄ C')}, then ${M('A ⊄ C')}`, 1, 'A = {1}, B = {1, 2}, C = {1}: here A ⊂ C.'],
+      [`If ${M('A ∈ B')} and ${M('B ⊂ C')}, then ${M('A ∈ C')}`, 0],
+      [`If ${M('A ⊄ B')} and ${M('B ⊄ C')}, then ${M('A ⊄ C')}`, 1, 'A = {1}, B = {2}, C = {1}: here A ⊂ C.']] },
+    { t: 'set', q: 'For the letters of the word MATHEMATICS, write', parts: [{ pre: 'the set:', t: 'set', a: ['M', 'A', 'T', 'H', 'E', 'I', 'C', 'S'] }, { pre: 'n =', t: 'num', a: 8 }] },
+    { t: 'match', q: 'Match each interval with its set.', pairs: [['[−1, 3)', '{x : −1 ≤ x < 3}'], ['(0, ∞)', '{x : x > 0}'], ['(−∞, 2]', '{x : x ≤ 2}'], ['[4, 5]', '{x : 4 ≤ x ≤ 5}']] },
+  ],
+  [
+    { t: 'set', q: 'From the diagram, write', fig: QF.venn3(range(1, 12), [1, 2, 3, 4, 5], [4, 5, 6, 7], [2, 5, 7, 8, 9]),
+      parts: [{ pre: 'A ∩ B ∩ C =', t: 'set', a: ['5'] }, { pre: '(A ∪ B) − C =', t: 'set', a: ['1', '3', '4', '6'] }, { pre: 'A − (B ∪ C) =', t: 'set', a: ['1', '3'] }] },
+    { t: 'iv', q: 'Write as one interval:', parts: [{ pre: '(−∞, 3) ∩ [1, 5] =', t: 'iv', a: ['[1, 3)'] }, { pre: '[−2, 4] ∪ (4, 9) =', t: 'iv', a: ['[−2, 9)'] }] },
+    { t: 'mc', q: `If ${M('A ∪ B = A ∪ C')} and ${M('A ∩ B = A ∩ C')}, then`, o: ['B = C', 'A = B', 'A = C', 'B ⊂ A'], a: 0,
+      sol: `${M('B = B ∩ (A ∪ B) = B ∩ (A ∪ C) = (A ∩ B) ∪ (B ∩ C)')}<br>${M('= (A ∩ C) ∪ (B ∩ C) = C ∩ (A ∪ B) = C ∩ (A ∪ C) = C')}.` },
+  ],
+  [
+    { t: 'num', q: `How many elements does ${M('P(P(φ))')} have?`, a: 2, sol: `${M('P(φ) = {φ}')} has one element, so it has ${M('2¹ = 2')} subsets: ${M('φ')} and ${M('{φ}')}.` },
+    { t: 'set', q: `${M('A = {1, 2, 3, 4, 5}')}, ${M('B = {4, 5, 6}')}. Find ${M('A − (A − B)')}.`, a: ['4', '5'], sol: `${M('A − B = {1, 2, 3}')}; removing it from A leaves ${M('A ∩ B')}.` },
+    { t: 'num', q: `${M('n(A) = 3')} and ${M('n(B) = 6')}. Find`, parts: [{ pre: 'the least possible n(A ∪ B):', t: 'num', a: 6 }, { pre: 'the greatest possible n(A ∪ B):', t: 'num', a: 9 }], sol: 'Least when A ⊂ B; greatest when A and B are disjoint.' },
+    { t: 'rows', q: 'True or false, for all sets?', opts: TF, items: [[M('(A − B) ∪ (A ∩ B) = A'), 0], [M("A − B = A ∩ B′"), 0], [M('(A ∪ B) − B = A'), 1, 'It equals A − B.'], [`${M('A ∪ B = A ∩ B')} implies ${M('A = B')}`, 0]] },
+  ],
+  [
+    { t: 'num', q: '<span class="tag">JEE</span> In a class of 40, 25 students play cricket, 20 play football and 10 play both. How many play neither?', a: 5, sol: `${M('n(C ∪ F) = 25 + 20 − 10 = 35')}, so ${M('40 − 35 = 5')} play neither.` },
+    { t: 'num', q: '<span class="tag">JEE</span> Of 400 people, 210 read a Hindi paper, 180 an English paper and 70 both. Find', parts: [{ pre: 'readers of neither:', t: 'num', a: 80 }, { pre: 'readers of Hindi only:', t: 'num', a: 140 }], sol: `${M('n(H ∪ E) = 210 + 180 − 70 = 320')}, so ${M('400 − 320 = 80')}. Hindi only: ${M('210 − 70 = 140')}.` },
+    { t: 'num', q: '<span class="tag">JEE</span> Of 50 students, 26 study French, 20 German and 22 Spanish; 9 study French and German, 8 German and Spanish, 10 French and Spanish, and 3 all three. Find', parts: [{ pre: 'students studying none:', t: 'num', a: 6 }, { pre: 'students studying French only:', t: 'num', a: 10 }],
+      sol: `${M('n(F ∪ G ∪ S) = 26 + 20 + 22 − 9 − 8 − 10 + 3 = 44')}, so ${M('50 − 44 = 6')}.<br>French only: ${M('26 − 9 − 10 + 3 = 10')}.` },
+    { t: 'mc', q: `${M('n(U) = 50')}, ${M('n(A) = 30')}, ${M('n(B) = 25')}, ${M('n(A ∩ B) = 12')}. Then ${M("n(A′ ∩ B′)")} =`, o: ['7', '13', '5', '18'], a: 0, sol: `${M("A′ ∩ B′ = (A ∪ B)′")}, and ${M('n(A ∪ B) = 30 + 25 − 12 = 43')}.` },
+  ],
 ];
 
 const summaryHTML = `<h2 class="pt">Summary</h2>
@@ -1323,14 +1616,23 @@ const summaryHTML = `<h2 class="pt">Summary</h2>
 const pages = [];
 pages.push({ kind: 'toc' });
 pages.push({ kind: 'opener' });
-sections.forEach(s => { pages.push({ kind: 'concept', s }); pages.push({ kind: 'explore', s }); });
+const GROUPS = [
+  { n: '1.1', secs: ['1.1', '1.2'] }, { n: '1.2', secs: ['1.3', '1.4', '1.5'] }, { n: '1.3', secs: ['1.6', '1.7', '1.8'] },
+  { n: '1.4', secs: ['1.9', '1.10', '1.11'] }, { n: '1.5', secs: ['1.12', '1.13'] }, { n: '1.6', secs: ['1.14', '1.15'] },
+];
+sections.forEach(s => {
+  pages.push({ kind: 'concept', s }); pages.push({ kind: 'explore', s });
+  const g = GROUPS.find(q => q.secs[q.secs.length - 1] === s.n);
+  if (g) { pages.push({ kind: 'ex', g, part: 0 }); pages.push({ kind: 'ex', g, part: 1 }); }
+});
 pages.push({ kind: 'summary' });
-pages.push({ kind: 'quiz' });
+MISC.forEach((_, k) => pages.push({ kind: 'misc', part: k }));
 pages.push({ kind: 'refs' });
 pages.push({ kind: 'end' });
 
 const book = $('#book');
-const STOP = 'button, input, select, textarea, a, label, [data-interactive], .row, .sel, .steps, .two, .qc, .qcard, .toc, .goals, .grid, .tiles, .out, .opt';
+const chains = {};
+const STOP = 'button, input, select, textarea, a, label, [data-interactive], .row, .sel, .steps, .two, .qcard, .toc, .goals, .grid, .tiles, .out, .eq-o, .eq-in, .eq-row, .eq-sol';
 
 pages.forEach((p, i) => {
   const page = document.createElement('div');
@@ -1340,19 +1642,22 @@ pages.forEach((p, i) => {
   const isLeft = i % 2 === 0;
   let rh = '<span>&nbsp;</span>';
   if (p.kind === 'concept' || p.kind === 'explore') rh = isLeft ? '<span>Chapter 1 · Sets</span><span></span>' : `<span></span><span>${p.s.n} ${p.s.t}</span>`;
-  else if (p.kind === 'summary' || p.kind === 'quiz') rh = isLeft ? '<span>Chapter 1 · Sets</span><span></span>' : '<span></span><span>Chapter check</span>';
+  else if (p.kind === 'ex') rh = isLeft ? '<span>Chapter 1 · Sets</span><span></span>' : `<span></span><span>Exercise ${p.g.n}</span>`;
+  else if (p.kind === 'summary' || p.kind === 'misc') rh = isLeft ? '<span>Chapter 1 · Sets</span><span></span>' : `<span></span><span>${p.kind === 'misc' ? 'Miscellaneous Exercise' : 'Summary'}</span>`;
   inner.innerHTML = `<div class="rh">${rh}</div><div class="pbody"></div><div class="pfoot">${p.kind === 'toc' || p.kind === 'opener' || p.kind === 'end' ? '&nbsp;' : i + 1}</div>`;
   const body = inner.querySelector('.pbody');
   page.appendChild(inner);
   book.appendChild(page);
 
   if (p.kind === 'toc') {
-    const sum = pages.findIndex(q => q.kind === 'summary'), ref = pages.findIndex(q => q.kind === 'refs');
+    const sum = pages.findIndex(q => q.kind === 'summary'), mis = pages.findIndex(q => q.kind === 'misc'), ref = pages.findIndex(q => q.kind === 'refs');
     body.innerHTML = `<h1 class="cover-t">Contents</h1>
       <ol class="toc">
-        <li class="toc-ch"><button data-go="1"><span class="tk"></span><span class="tn">1</span><span class="tl">Sets</span><span class="dl"></span><span class="tp">3</span></button></li>
-        ${sections.map((s, k) => `<li><button data-go="${2 + 2 * k}"><span class="tk" data-tick="${k}"></span><span class="tn">${s.n}</span><span class="tl">${s.toc}</span><span class="dl"></span><span class="tp">${3 + 2 * k}</span></button></li>`).join('')}
-        <li><button data-go="${sum}"><span class="tk" data-tick="q"></span><span class="tn"></span><span class="tl">Summary and chapter check</span><span class="dl"></span><span class="tp">${sum + 1}</span></button></li>
+        <li class="toc-ch"><button data-go="1"><span class="tk"></span><span class="tn">1</span><span class="tl">Sets</span><span class="dl"></span><span class="tp">2</span></button></li>
+        ${pages.map((q, j) => q.kind === 'concept' ? `<li><button data-go="${j}"><span class="tk" data-tick="${sections.indexOf(q.s)}"></span><span class="tn">${q.s.n}</span><span class="tl">${q.s.toc}</span><span class="dl"></span><span class="tp">${j + 1}</span></button></li>`
+          : q.kind === 'ex' && q.part === 0 ? `<li><button data-go="${j}"><span class="tk"></span><span class="tn"></span><span class="tl"><i>Exercise ${q.g.n}</i></span><span class="dl"></span><span class="tp">${j + 1}</span></button></li>` : '').join('')}
+        <li><button data-go="${sum}"><span class="tk"></span><span class="tn"></span><span class="tl">Summary</span><span class="dl"></span><span class="tp">${sum + 1}</span></button></li>
+        <li><button data-go="${mis}"><span class="tk"></span><span class="tn"></span><span class="tl">Miscellaneous Exercise</span><span class="dl"></span><span class="tp">${mis + 1}</span></button></li>
         <li class="toc-ch"><button data-go="${ref}"><span class="tk"></span><span class="tn"></span><span class="tl">References</span><span class="dl"></span><span class="tp">${ref + 1}</span></button></li>
       </ol>`;
   } else if (p.kind === 'opener') {
@@ -1366,16 +1671,24 @@ pages.forEach((p, i) => {
       <p class="op-p">A set says “exactly these things, and nothing else”. Functions, probability, logic and every database query are built on that one idea. This chapter describes sets, compares them and combines them, and draws every operation as a region of a picture.</p></div>`;
   } else if (p.kind === 'concept') {
     const s = p.s;
-    body.innerHTML = `<h2 class="pt"><span class="pn">${s.n}</span>${s.t}</h2>${s.left}<div class="grow"></div><div data-q></div>`;
+    body.innerHTML = `<h2 class="pt"><span class="pn">${s.n}</span>${s.t}</h2>${s.left}`;
     const f = body.querySelector('[data-fig]');
     if (f && FIGS[s.fig]) { f.className = 'fig'; FIGS[s.fig](f); }
-    if (s.quick) quick(body.querySelector('[data-q]'), s.quick);
   } else if (p.kind === 'explore') {
     p.s.sim(body);
   } else if (p.kind === 'summary') {
     body.innerHTML = summaryHTML;
-  } else if (p.kind === 'quiz') {
-    simQuiz(body);
+  } else if (p.kind === 'ex' || p.kind === 'misc') {
+    /* questions flow across the pages of a chain; balanced once the page size is known */
+    const key = p.kind === 'ex' ? 'ex' + p.g.n : 'misc';
+    if (!chains[key]) chains[key] = [];
+    chains[key].push(body);
+    if (p.part === 0) {
+      body.innerHTML = p.kind === 'ex'
+        ? `<h2 class="pt">Exercise ${p.g.n}</h2><p class="note" style="margin:-0.2em 0 0.4em">Sections ${p.g.secs[0]}–${p.g.secs[p.g.secs.length - 1]}</p>`
+        : '<h2 class="pt">Miscellaneous Exercise</h2>';
+      exercises(body, p.kind === 'ex' ? p.g.secs.flatMap(k => EX[k] || []) : MISC.flat(), { start: 1, first: true });
+    } else exercises(body, [], { start: 1 });
   } else if (p.kind === 'refs') {
     body.innerHTML = `<h2 class="pt">References</h2><ol class="refs"><li><i>Mathematics: Textbook for Class XI</i>, Chapter 1 “Sets”. National Council of Educational Research and Training (NCERT), New Delhi. Reprint 2026–27.</li></ol>`;
   } else if (p.kind === 'end') {
@@ -1387,15 +1700,13 @@ pages.forEach((p, i) => {
   page.addEventListener('touchstart', e => { if (e.target.closest(STOP)) e.stopPropagation(); }, { passive: true });
 });
 
-const secGoals = { 0: ['m1'], 4: ['s1', 's2', 's3'], 6: ['i1', 'i2', 'i3'], 7: ['u1', 'u2', 'u3'], 8: ['o1', 'o2'], 9: ['d1'], 10: ['c1'] };
+const secGoals = { 0: ['m1'], 4: ['s1', 's2', 's3', 's4', 's5'], 6: ['i1', 'i2', 'i3'], 7: ['u1', 'u2', 'u3', 'u4'], 8: ['o1', 'o2', 'o3', 'o4'], 9: ['d1', 'd2', 'd3'], 10: ['c1', 'c2', 'c3'] };
 refreshContents = () => {
   sections.forEach((s, k) => {
     const t = book.querySelector(`[data-tick="${k}"]`); if (!t) return;
-    const pg = 2 + 2 * k, seen = progress.visited[pg] || progress.visited[pg + 1];
+    const pg = pages.findIndex(q => q.s === s), seen = progress.visited[pg] || progress.visited[pg + 1];
     t.textContent = secGoals[k] ? (secGoals[k].every(g => progress.goals[g]) ? '✓' : (seen ? '·' : '')) : (seen ? '✓' : '');
   });
-  const q = book.querySelector('[data-tick="q"]');
-  if (q) q.textContent = progress.quiz >= 7 ? '✓' : '';
 };
 refreshContents();
 
@@ -1421,12 +1732,63 @@ book.style.width = '100%';
 book.style.maxWidth = (portrait ? pw : pw * 2) + 'px';
 book.style.height = ph + 'px';
 /* fit each page: grow the type to fill the page (to 118%), or shrink it (to 86%) so nothing scrolls */
+/* natural content height vs. room available, keeping about 1.5 lines clear above the page number */
+function pageFits(pg) {
+  const b = pg.querySelector('.pbody'), inn = pg.querySelector('.page-in');
+  b.style.flex = ''; b.style.height = '';
+  const room = b.clientHeight;
+  b.style.flex = 'none'; b.style.height = 'auto';
+  const need = b.scrollHeight;
+  b.style.flex = ''; b.style.height = '';
+  return need <= room - parseFloat(getComputedStyle(inn).fontSize) * 2;
+}
+const offscreen = pg => { pg.style.cssText = `position:absolute;left:-9999px;top:0;visibility:hidden;width:${pw}px;height:${ph}px`; };
+/* exercise chains: move whole questions forward until each page fits at the normal type size */
+function flowChain(chain, f) {
+  const ols = chain.map(b => b.querySelector('ol.eql'));
+  ols.slice(1).forEach(ol => { while (ol.firstChild) ols[0].appendChild(ol.firstChild); });
+  chain.forEach(b => { b.closest('.page-in').style.fontSize = f + 'px'; });
+  for (let i = 0; i < chain.length - 1; i++) {
+    const pg = chain[i].closest('.page');
+    offscreen(pg);
+    const keep = [];
+    while (ols[i].children.length) { keep.push(ols[i].lastElementChild); ols[i].lastElementChild.remove(); }
+    while (keep.length) { ols[i].appendChild(keep.pop()); if (!pageFits(pg)) { const back = ols[i].lastElementChild; back.remove(); keep.push(back); break; } }
+    while (keep.length) ols[i + 1].insertBefore(keep.shift(), ols[i + 1].firstChild);
+    pg.style.cssText = '';
+    ols[i + 1].setAttribute('start', (+ols[i].getAttribute('start') || 1) + ols[i].children.length);
+  }
+  const lastPg = chain[chain.length - 1].closest('.page');
+  offscreen(lastPg); const ok = pageFits(lastPg); lastPg.style.cssText = '';
+  return ok;
+}
+/* exercise chains: the largest common type size at which the questions fit across the pages */
+Object.values(chains).forEach(chain => {
+  for (let f = fs * 1.12; f >= fs * 0.84; f -= 0.25) {
+    if (flowChain(chain, f)) {
+      chain.forEach((b, i) => {
+        const pg = b.closest('.page'); pg.dataset.fixed = f;
+        if (i === chain.length - 1) return;
+        /* spread the questions a little on a page that ends early, at most 1.4 lines more per gap */
+        const ol = b.querySelector('ol.eql'), n = ol.children.length;
+        offscreen(pg);
+        const room = b.clientHeight; b.style.flex = 'none'; b.style.height = 'auto';
+        const spare = room - b.scrollHeight - f * 1.5; b.style.flex = ''; b.style.height = '';
+        pg.style.cssText = '';
+        if (spare > 0 && n) ol.style.setProperty('--gapx', Math.min(spare / n, f * 1.4) + 'px');
+      });
+      return;
+    }
+  }
+  flowChain(chain, fs * 0.84);
+});
 book.querySelectorAll('.page').forEach(pg => {
-  pg.style.cssText = `position:absolute;left:-9999px;top:0;visibility:hidden;width:${pw}px;height:${ph}px`;
+  offscreen(pg);
   const b = pg.querySelector('.pbody'), inn = pg.querySelector('.page-in'), g = b.querySelector(':scope > .grow');
   if (g) g.style.flex = '0';
-  const fits = () => b.scrollHeight <= b.clientHeight - 28;   /* slack: live diagrams settle a little taller */
-  let f = fs * 1.18;
+  const fits = () => pageFits(pg);
+  if (pg.dataset.fixed) { inn.style.fontSize = pg.dataset.fixed + 'px'; pg.style.cssText = ''; return; }
+  let f = fs * 1.2;
   inn.style.fontSize = f + 'px';
   while (!fits() && f > fs * 0.86) { f -= 0.25; inn.style.fontSize = f + 'px'; }
   if (g) g.style.flex = '';

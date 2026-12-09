@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sets | Class 11 Mathematics | Dr. Rishikant Rajdeepak</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KFVC3ZDESG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KFVC3ZDESG');
+  </script>
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+
+  <style>
+    :root {
+      --ink: #0F172A; --ink2: #334155; --mut: #64748B;
+      --paper: #FFFDF9; --line: #E9E1CC; --rh: #9C8659;
+      --gold: #D97706; --goldd: #B45309; --golds: #FEF3C7;
+      --navy: #1E3A8A; --navys: #DBEAFE; --teal: #0F766E;
+      --red: #BE123C; --reds: #FFE4E6;
+      --mfont: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif;
+    }
+    body.sets-book { background: #F4EEE2; margin: 0; }
+
+    /* ---------- top bar ---------- */
+    .book-topbar {
+      max-width: 1200px; margin: 0 auto; padding: 0.55rem 1rem 0.45rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;
+    }
+    .crumb { font-size: 0.82rem; color: var(--mut); }
+    .crumb a { color: var(--goldd); text-decoration: none; font-weight: 600; }
+    .crumb a:hover { text-decoration: underline; }
+    .book-ctrls { display: flex; align-items: center; gap: 6px; }
+    .bk-btn {
+      cursor: pointer; border: 1px solid #D6CBB1; background: #FFFDF9; color: var(--ink);
+      padding: 5px 11px; border-radius: 6px; font-size: 0.82rem; font-weight: 600; line-height: 1.2;
+    }
+    .bk-btn:hover { background: var(--golds); border-color: var(--gold); }
+    .bk-count { font-size: 0.82rem; font-weight: 700; color: var(--ink); min-width: 62px; text-align: center; }
+    .bk-hint { font-size: 0.74rem; color: var(--mut); width: 100%; text-align: right; }
+
+    #bookWrap { display: flex; justify-content: center; padding: 0 8px 16px; }
+    #book { margin: 0 auto; }
+
+    /* ---------- paper ---------- */
+    .page { background: var(--paper); color: var(--ink); overflow: hidden; }
+    .page.left  { background: linear-gradient(to left,  rgba(120,96,48,0.16), rgba(120,96,48,0) 6%), var(--paper); }
+    .page.right { background: linear-gradient(to right, rgba(120,96,48,0.16), rgba(120,96,48,0) 6%), var(--paper); }
+    .page-in { height: 100%; display: flex; flex-direction: column; padding: 13px 22px 8px; box-sizing: border-box; }
+    .rh {
+      display: flex; justify-content: space-between; font-size: 0.66rem; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--rh); border-bottom: 1px solid var(--line); padding-bottom: 4px; margin-bottom: 8px;
+    }
+    .pbody { flex: 1; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; padding-right: 2px; }
+    .pfoot { text-align: center; font-size: 0.72rem; color: var(--rh); padding-top: 4px; }
+    .pt { font-family: Georgia, 'Times New Roman', serif; font-size: 1.36rem; color: var(--ink); margin: 0 0 6px; font-weight: 700; }
+    .pbody p { font-size: 0.85rem; line-height: 1.5; color: var(--ink2); margin: 0 0 6px; }
+    .def {
+      border-left: 3px solid var(--gold); background: #FFF7E8; padding: 5px 9px; border-radius: 0 6px 6px 0;
+      font-size: 0.84rem; line-height: 1.5; color: var(--ink); margin: 4px 0 7px;
+    }
+    .def div + div { margin-top: 2px; }
+    .m { font-family: var(--mfont); font-size: 1.04em; white-space: nowrap; }
+    .note { font-size: 0.74rem !important; color: var(--mut) !important; margin-top: 6px !important; }
+    .tag {
+      display: inline-block; font-size: 0.64rem; font-weight: 800; letter-spacing: 0.06em; color: var(--navy);
+      background: var(--navys); border-radius: 4px; padding: 1px 5px; vertical-align: middle;
+    }
+    .tool { margin-top: 6px; }
+    .tool-h { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); margin: 8px 0 5px; }
+
+    /* ---------- controls ---------- */
+    .chips { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 3px 0; }
+    .chip-lbl { font-family: var(--mfont); font-weight: 700; width: 18px; font-size: 1rem; }
+    .chip {
+      cursor: pointer; min-width: 27px; height: 26px; padding: 0 6px; border-radius: 13px; border: 1.5px solid #D6CBB1;
+      background: #fff; color: var(--ink2); font-size: 0.8rem; font-weight: 700; font-family: inherit;
+    }
+    .chip:hover { border-color: var(--gold); }
+    .chip.onA { background: var(--golds); border-color: var(--goldd); color: #7C2D12; }
+    .chip.onB { background: var(--navys); border-color: var(--navy); color: var(--navy); }
+    .chip.onAB { background: linear-gradient(135deg, var(--golds) 50%, var(--navys) 50%); border-color: var(--ink); color: var(--ink); }
+    .pill {
+      cursor: pointer; border: 1.5px solid #D6CBB1; background: #fff; color: var(--ink); border-radius: 6px;
+      padding: 3px 9px; font-size: 0.8rem; font-weight: 700; font-family: var(--mfont);
+    }
+    .pill.sans { font-family: inherit; }
+    .pill:hover { border-color: var(--gold); }
+    .pill.on { background: var(--ink); color: #FFFDF9; border-color: var(--ink); }
+    .row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin: 4px 0; }
+    .inp {
+      border: 1.5px solid #D6CBB1; border-radius: 6px; padding: 4px 8px; font-size: 0.85rem; font-weight: 600;
+      color: var(--ink); background: #fff; font-family: inherit; min-width: 0;
+    }
+    .inp:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(217,119,6,0.15); }
+    .step { display: inline-flex; align-items: center; border: 1.5px solid #D6CBB1; border-radius: 6px; overflow: hidden; background: #fff; }
+    .step button { border: none; background: #fff; cursor: pointer; width: 26px; height: 26px; font-size: 1rem; font-weight: 700; color: var(--ink); }
+    .step button:hover { background: var(--golds); }
+    .step span { min-width: 30px; text-align: center; font-weight: 800; font-size: 0.85rem; }
+    .out {
+      background: #fff; border: 1px solid var(--line); border-radius: 7px; padding: 6px 9px; margin: 6px 0;
+      font-size: 0.84rem; line-height: 1.55; color: var(--ink);
+    }
+    .out .big { font-family: var(--mfont); font-size: 1.06rem; font-weight: 700; }
+    .ok { color: var(--goldd); font-weight: 700; }
+    .bad { color: var(--red); font-weight: 700; }
+    .venn { width: 100%; height: auto; display: block; max-width: 400px; max-height: 210px; margin: 0 auto; }
+    .two .venn { max-height: 150px; }
+    .venn.click { cursor: pointer; touch-action: manipulation; }
+    .vl { font-family: var(--mfont); font-size: 19px; font-weight: 700; }
+    .ve { font-family: var(--mfont); font-size: 15px; font-weight: 700; fill: var(--ink); cursor: pointer; }
+    .ve.dim { fill: #A8A29E; font-weight: 500; }
+    .ve.hit { fill: #7C2D12; }
+    .ve.badv { fill: var(--red); }
+
+    /* goals */
+    .goals { margin-top: 8px; border-top: 1px dashed var(--line); padding-top: 6px; }
+    .gh { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mut); margin-bottom: 3px; }
+    .goal { display: flex; gap: 7px; font-size: 0.8rem; color: var(--ink2); line-height: 1.4; margin: 2px 0; }
+    .gk { width: 16px; flex: none; color: #C5B997; font-weight: 800; }
+    .goal.done .gk { color: var(--goldd); }
+    .goal.done > span:last-child { color: var(--ink); }
+    .why { display: block; color: var(--goldd); font-style: italic; font-size: 0.77rem; }
+
+    /* cards / quizzes */
+    .qcard { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 5px 8px; margin: 4px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+    .qcard .qt { font-size: 0.83rem; color: var(--ink); line-height: 1.35; flex: 1 1 180px; }
+    .qcard .qa { display: flex; gap: 4px; flex-wrap: wrap; margin-left: auto; }
+    .qcard .fb { font-size: 0.78rem; line-height: 1.4; flex: 1 1 100%; }
+    .qcard.right { border-color: var(--gold); background: #FFFBF0; }
+    .qcard.wrong { border-color: #FDA4AF; background: #FFF5F6; }
+    .score { font-size: 0.8rem; font-weight: 700; color: var(--ink); display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+    .opt {
+      display: block; width: 100%; text-align: left; cursor: pointer; border: 1.5px solid #D6CBB1; background: #fff;
+      border-radius: 7px; padding: 7px 10px; margin: 5px 0; font-size: 0.86rem; color: var(--ink); font-family: inherit;
+    }
+    .opt:hover { border-color: var(--gold); }
+    .opt.right { border-color: var(--goldd); background: var(--golds); font-weight: 700; }
+    .opt.wrong { border-color: var(--red); background: var(--reds); }
+    .opt:disabled { cursor: default; }
+    .dots { display: flex; gap: 4px; margin: 4px 0 8px; }
+    .dots i { width: 9px; height: 9px; border-radius: 50%; background: #E7DFC9; display: block; }
+    .dots i.r { background: var(--gold); } .dots i.w { background: var(--red); } .dots i.c { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+    /* contents */
+    .cover-k { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--goldd); font-weight: 800; margin-top: 4px; }
+    .cover-t { font-family: Georgia, 'Times New Roman', serif; font-size: 2.6rem; font-weight: 700; color: var(--ink); margin: 0; line-height: 1.1; }
+    .cover-q { font-family: Georgia, serif; font-style: italic; color: var(--ink2); font-size: 0.9rem; margin: 2px 0 8px; }
+    .toc { list-style: none; margin: 0; padding: 0; }
+    .toc button {
+      width: 100%; display: flex; align-items: baseline; gap: 6px; background: none; border: none; cursor: pointer;
+      padding: 3px 2px; font-family: inherit; font-size: 0.84rem; color: var(--ink); text-align: left; border-radius: 4px;
+    }
+    .toc button:hover { background: var(--golds); }
+    .toc .tl { white-space: nowrap; }
+    .toc .dl { flex: 1; border-bottom: 1px dotted #CDBF9C; transform: translateY(-3px); }
+    .toc .tp { color: var(--mut); font-weight: 700; min-width: 18px; text-align: right; }
+    .toc .tk { width: 14px; color: var(--goldd); font-weight: 800; }
+    .howto { margin-top: 8px; font-size: 0.76rem; color: var(--mut); line-height: 1.5; background: #fff; border: 1px solid var(--line); border-radius: 7px; padding: 6px 9px; }
+
+    .grid { display: grid; gap: 3px; margin: 4px 0; }
+    .gc {
+      cursor: pointer; height: 24px; border-radius: 4px; border: 1px solid #E7DFC9; background: #fff; font-size: 0.74rem;
+      font-weight: 700; color: #A8A29E; font-family: inherit; padding: 0;
+    }
+    .gc.in { background: var(--golds); border-color: var(--gold); color: #7C2D12; }
+    .gc.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .two .cap { text-align: center; font-family: var(--mfont); font-weight: 700; font-size: 0.95rem; }
+    .two .sub { text-align: center; font-size: 0.74rem; color: var(--mut); min-height: 1.1em; }
+
+    @media (max-width: 780px) {
+      .page-in { padding: 11px 15px 6px; }
+      .pt { font-size: 1.22rem; }
+      .bk-hint { text-align: left; }
+      .crumb { font-size: 0.76rem; }
+    }
+  </style>
+</head>
+
+<body class="sets-book">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="site-brand">
+        <a href="index.html" class="site-title">Dr. Rishikant Rajdeepak</a>
+        <span class="site-tagline">D Y Patil International University, Akurdi, Pune</span>
+      </div>
+      <nav class="main-nav site-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="teaching.html" class="active">Teaching</a></li>
+          <li><a href="activities.html">Activities</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="book-topbar">
+    <div class="crumb"><a href="teaching.html">Teaching</a> &rsaquo; Class 11 Mathematics &rsaquo; Sets</div>
+    <div class="book-ctrls">
+      <button class="bk-btn" id="btnToc" aria-label="Go to contents">Contents</button>
+      <button class="bk-btn" id="btnPrev" aria-label="Previous page">&larr;</button>
+      <span class="bk-count" id="pageCounter" aria-live="polite">1 / 16</span>
+      <button class="bk-btn" id="btnNext" aria-label="Next page">&rarr;</button>
+    </div>
+    <div class="bk-hint" id="bkHint">Drag a page corner to turn it &middot; scroll &middot; &larr; &rarr; keys</div>
+  </div>
+
+  <div id="bookWrap"><div id="book"></div></div>
+
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   Utilities
+   ===================================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uniq = a => [...new Set(a)];
+const roster = a => (a.length ? '{' + a.join(', ') + '}' : 'φ');
+const num = v => (v < 0 ? '−' + Math.abs(v) : String(v));
+const sorted = s => [...s].sort((a, b) => a - b);
+const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+const setEq = (A, B) => A.size === B.size && [...A].every(x => B.has(x));
+const subset = (A, B) => [...A].every(x => B.has(x));
+const M = s => `<span class="m">${s}</span>`;
+
+/* progress (goals reached, pages visited, best quiz score) */
+const STORE = 'intMathSetsV1';
+let progress;
+try { progress = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { progress = {}; }
+progress.goals = progress.goals || {}; progress.visited = progress.visited || {}; progress.quiz = progress.quiz || 0;
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(progress)); } catch (e) { /* private mode */ } };
+let refreshContents = () => {};
+
+function goalsHTML(goals, st) {
+  return `<div class="goals"><div class="gh">Try this</div>${goals.map(g => {
+    const now = g.test(st);
+    if (now && !progress.goals[g.id]) { progress.goals[g.id] = true; save(); setTimeout(() => refreshContents(), 0); }
+    const ok = now || progress.goals[g.id];
+    return `<div class="goal ${ok ? 'done' : ''}"><span class="gk">${ok ? '✓' : '○'}</span><span>${g.text}${ok && g.why ? `<span class="why">${g.why}</span>` : ''}</span></div>`;
+  }).join('')}</div>`;
+}
+
+/* =====================================================================
+   Venn engine — every region is built from clip-paths (inside circles)
+   and masks (outside circles), so any region combination shades exactly.
+   Region id m: bit0 = in A, bit1 = in B, bit2 = in C; m = 0 is outside all.
+   ===================================================================== */
+let VID = 0;
+const COL = { A: '#B45309', B: '#1E3A8A', C: '#0F766E' };
+const SHADE = 'rgba(217,119,6,0.42)';
+const SHADE_STEP = 'rgba(30,58,138,0.20)';
+const W2 = 400, H2 = 270;
+const UR = { x: 8, y: 8, w: 384, h: 254 };
+
+function venn(o) {
+  const id = 'vn' + (++VID);
+  const W = o.W || W2, H = o.H || H2, n = o.circles.length;
+  let defs = `<pattern id="${id}h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="rgba(190,18,60,0.08)"/><line x1="0" y1="0" x2="0" y2="8" stroke="#BE123C" stroke-width="2.5"/></pattern>`;
+  let body = '';
+  o.circles.forEach((c, i) => { defs += `<clipPath id="${id}c${i}"><circle cx="${c.cx}" cy="${c.cy}" r="${c.r}"/></clipPath>`; });
+  if (!o.noU) body += `<rect x="${UR.x}" y="${UR.y}" width="${UR.w}" height="${UR.h}" rx="10" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>`;
+  if (o.fill) {
+    for (let m = 0; m < (1 << n); m++) {
+      let col = o.fill(m);
+      if (!col || (o.noU && m === 0)) continue;
+      if (col === 'HATCH') col = `url(#${id}h)`;
+      const excl = o.circles.filter((c, i) => !((m >> i) & 1));
+      defs += `<mask id="${id}m${m}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/>${excl.map(c => `<circle cx="${c.cx}" cy="${c.cy}" r="${c.r}" fill="#000"/>`).join('')}</mask>`;
+      let inner = `<rect x="${UR.x}" y="${UR.y}" width="${UR.w}" height="${UR.h}" rx="10" fill="${col}"/>`;
+      o.circles.forEach((c, i) => { if ((m >> i) & 1) inner = `<g clip-path="url(#${id}c${i})">${inner}</g>`; });
+      body += `<g mask="url(#${id}m${m})">${inner}</g>`;
+    }
+  }
+  o.circles.forEach(c => {
+    body += `<circle cx="${c.cx}" cy="${c.cy}" r="${c.r}" fill="none" stroke="${COL[c.key]}" stroke-width="2.3"${c.dashed ? ' stroke-dasharray="5 4"' : ''}/>`;
+  });
+  o.circles.forEach(c => {
+    if (c.label === '') return;
+    const lx = c.lx != null ? c.lx : (c.key === 'B' ? c.cx + c.r * 0.72 + 6 : c.cx - c.r * 0.72 - 6);
+    const ly = c.ly != null ? c.ly : c.cy - c.r * 0.72 - 4;
+    body += `<text x="${lx}" y="${ly}" class="vl" fill="${COL[c.key]}" text-anchor="middle">${c.label || c.key}</text>`;
+  });
+  if (!o.noU) body += `<text x="${UR.x + 14}" y="${UR.y + 22}" class="vl" fill="#0F172A">${o.uLabel || 'U'}</text>`;
+  (o.els || []).forEach(e => {
+    if (e.ring) body += `<circle cx="${e.x}" cy="${e.y}" r="11" fill="#FFE4E6" stroke="#BE123C" stroke-width="1.5"/>`;
+    body += `<text x="${e.x}" y="${e.y}" class="ve ${e.cls || ''}" data-el="${esc(e.v)}" text-anchor="middle" dominant-baseline="central">${esc(e.v)}</text>`;
+  });
+  body += o.extra || '';
+  const vb = o.noU ? `0 14 ${W} ${H - 34}` : `0 0 ${W} ${H}`;
+  return `<svg viewBox="${vb}" class="venn ${o.cls || ''}"${o.interactive ? ' data-interactive' : ''} role="img" aria-label="${esc(o.aria || 'Venn diagram')}"><defs>${defs}</defs>${body}</svg>`;
+}
+
+/* two-set layouts that show the true relationship between A and B */
+const L2 = {
+  overlap:  { c: [[152, 124, 82], [248, 124, 82]],  a: { 1: [108, 124, 2], 3: [200, 124, 1], 2: [292, 124, 2] } },
+  AinB:     { c: [[168, 128, 56], [212, 124, 102]], a: { 3: [168, 128, 2], 2: [276, 124, 2] } },
+  BinA:     { c: [[188, 124, 102], [232, 128, 56]], a: { 3: [232, 128, 2], 1: [124, 124, 2] } },
+  equal:    { c: [[200, 124, 92], [200, 124, 92]],  a: { 3: [200, 124, 3] } },
+  disjoint: { c: [[106, 124, 80], [294, 124, 80]],  a: { 1: [106, 124, 2], 2: [294, 124, 2] } },
+  Aempty:   { c: [[150, 124, 22], [218, 124, 100]], a: { 2: [250, 124, 3] } },
+  Bempty:   { c: [[182, 124, 100], [250, 124, 22]], a: { 1: [150, 124, 3] } },
+  empty:    { c: [[168, 124, 26], [232, 124, 26]],  a: {} },
+};
+const C2 = L2.overlap.c.map((c, i) => ({ key: 'AB'[i], cx: c[0], cy: c[1], r: c[2] }));
+const C3 = [
+  { key: 'A', cx: 162, cy: 106, r: 74, lx: 92, ly: 50 },
+  { key: 'B', cx: 238, cy: 106, r: 74, lx: 308, ly: 50 },
+  { key: 'C', cx: 200, cy: 170, r: 74, lx: 112, ly: 238 },
+];
+
+function rel2(A, B) {
+  if (!A.size && !B.size) return 'empty';
+  if (!A.size) return 'Aempty';
+  if (!B.size) return 'Bempty';
+  const ab = subset(A, B), ba = subset(B, A);
+  if (ab && ba) return 'equal';
+  if (ab) return 'AinB';
+  if (ba) return 'BinA';
+  if (![...A].some(x => B.has(x))) return 'disjoint';
+  return 'overlap';
+}
+
+function placeEls(groups, anchors) {
+  const out = [];
+  Object.keys(groups).forEach(k => {
+    const m = +k, items = groups[k];
+    if (!items.length) return;
+    if (m === 0) { items.forEach((e, i) => out.push(Object.assign({}, e, { x: 36 + 30 * i, y: 248 }))); return; }
+    const an = anchors[m];
+    if (!an) return;
+    let [ax, ay, cols] = an;
+    if (items.length > 5 && cols === 1) cols = 2;
+    cols = Math.min(cols, items.length);
+    const rows = Math.ceil(items.length / cols);
+    items.forEach((e, i) => {
+      const r = Math.floor(i / cols), c = i % cols;
+      out.push(Object.assign({}, e, { x: ax + (c - (cols - 1) / 2) * 28, y: ay + (r - (rows - 1) / 2) * 22 }));
+    });
+  });
+  return out;
+}
+
+/* A, B: Sets; o.universe: array (draws U) ; o.layout forces a layout */
+function venn2(A, B, o = {}) {
+  const rel = o.layout || rel2(A, B);
+  const g = L2[rel];
+  const circles = g.c.map((c, i) => ({ key: 'AB'[i], cx: c[0], cy: c[1], r: c[2] }));
+  if (rel === 'equal') { circles[0].label = 'A = B'; circles[0].lx = 200; circles[0].ly = 22; circles[1].label = ''; circles[1].dashed = true; }
+  if (rel === 'Aempty' || rel === 'empty') { circles[0].dashed = true; circles[0].label = 'A = φ'; circles[0].lx = circles[0].cx; circles[0].ly = circles[0].cy - circles[0].r - 8; }
+  if (rel === 'Bempty' || rel === 'empty') { circles[1].dashed = true; circles[1].label = 'B = φ'; circles[1].lx = circles[1].cx; circles[1].ly = circles[1].cy - circles[1].r - 8; }
+  if (rel === 'AinB') { circles[0].lx = circles[0].cx; circles[0].ly = circles[0].cy - circles[0].r + 20; }
+  if (rel === 'BinA') { circles[1].lx = circles[1].cx; circles[1].ly = circles[1].cy - circles[1].r + 20; }
+  if (rel === 'disjoint') { circles[0].ly = 30; circles[0].lx = 106; circles[1].ly = 30; circles[1].lx = 294; }
+  const pool = o.universe || uniq([...A, ...B]).sort((a, b) => a - b);
+  const groups = { 0: [], 1: [], 2: [], 3: [] };
+  pool.forEach(v => {
+    const m = (A.has(v) ? 1 : 0) | (B.has(v) ? 2 : 0);
+    if (m === 0 && !o.universe) return;
+    groups[m].push({ v, cls: o.elCls ? o.elCls(v, m) : '', ring: o.ring ? o.ring(v, m) : false });
+  });
+  return venn({ circles, fill: o.fill, els: placeEls(groups, g.a), noU: !o.universe, interactive: o.interactive, cls: o.cls, aria: o.aria });
+}
+
+function svgPoint(svg, e) {
+  const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+  return p.matrixTransform(svg.getScreenCTM().inverse());
+}
+function regionAt(circles, x, y) {
+  let m = 0;
+  circles.forEach((c, i) => { if ((x - c.cx) ** 2 + (y - c.cy) ** 2 <= c.r * c.r) m |= 1 << i; });
+  return m;
+}
+const inA = m => !!(m & 1), inB = m => !!(m & 2), inC = m => !!(m & 4);
+
+/* =====================================================================
+   Page tools
+   ===================================================================== */
+
+/* §1.2 — well-defined or not */
+function toolSetOrNot(el) {
+  const items = [
+    { t: 'The months of a year whose names begin with J', a: true, why: 'Definite: January, June and July.' },
+    { t: 'The ten most talented writers of India', a: false, why: '“Most talented” is a matter of opinion.' },
+    { t: 'All natural numbers less than 100', a: true, why: 'Every number either is or is not less than 100.' },
+    { t: 'The most dangerous animals of the world', a: false, why: '“Most dangerous” has no definite test.' },
+    { t: 'All even integers', a: true, why: 'Well-defined — and infinite.' },
+    { t: 'The questions in this chapter', a: true, why: 'Each question is either in the chapter or not.' },
+  ];
+  const ans = items.map(() => null);
+  function render() {
+    const right = ans.filter((a, i) => a !== null && a === items[i].a).length;
+    const done = ans.filter(a => a !== null).length;
+    el.innerHTML = `<div class="tool-h">Set or not?</div>${items.map((it, i) => {
+      const a = ans[i];
+      if (a === null) return `<div class="qcard"><div class="qt">${it.t}</div><div class="qa"><button class="pill sans" data-i="${i}" data-v="1">Set</button><button class="pill sans" data-i="${i}" data-v="0">Not a set</button></div></div>`;
+      const ok = a === it.a;
+      return `<div class="qcard ${ok ? 'right' : 'wrong'}"><div class="qt">${it.t}</div><div class="fb"><span class="${ok ? 'ok' : 'bad'}">${ok ? '✓' : '✗'} ${it.a ? 'A set.' : 'Not a set.'}</span> ${it.why}</div></div>`;
+    }).join('')}<div class="score"><span>${done ? `${right} / ${done} correct` : 'Decide for each collection.'}</span>${done ? '<button class="pill sans" data-reset>Start again</button>' : ''}</div>`;
+  }
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.hasAttribute('data-reset')) ans.fill(null);
+    else if (b.dataset.i != null) ans[+b.dataset.i] = b.dataset.v === '1';
+    render();
+  });
+  render();
+}
+
+/* §1.2 — roster ↔ set-builder rule machine */
+function toolRule(el) {
+  const isPrime = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
+  const rules = {
+    div:   { name: 'Divisors', p: 42, lo: 1, hi: 50, b: n => `{x : x is a natural number and x divides ${n}}`, g: n => range(1, n).filter(x => n % x === 0) },
+    prime: { name: 'Primes',   p: 10, lo: 2, hi: 50, b: n => `{x : x is a prime number, x &lt; ${n}}`, g: n => range(1, n - 1).filter(isPrime) },
+    odd:   { name: 'Odd numbers', p: 10, lo: 1, hi: 30, b: n => `{x : x is an odd natural number, x &lt; ${n}}`, g: n => range(1, n - 1).filter(x => x % 2) },
+    sq:    { name: 'Squares',  p: 50, lo: 1, hi: 50, b: n => `{x : x = k², k ∈ N, x ≤ ${n}}`, g: n => range(1, 7).map(k => k * k).filter(x => x <= n) },
+    word:  { name: 'Letters of a word', w: 'MATHEMATICS', b: w => `{x : x is a letter of the word ${esc(w) || '…'}}`, g: w => uniq(w.split('')) },
+  };
+  let key = 'div', sel = null;
+  function render() {
+    const r = rules[key];
+    const isWord = key === 'word';
+    const arg = isWord ? r.w : r.p;
+    const els = r.g(arg);
+    const set = new Set(els);
+    const cells = isWord ? 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('') : range(1, 50);
+    const cols = isWord ? 13 : 10;
+    let verdict = 'Tap any cell to test membership.';
+    if (sel != null) verdict = set.has(sel) ? `<span class="ok">${M(`${sel} ∈ A`)}</span>` : `<span class="bad">${M(`${sel} ∉ A`)}</span>`;
+    el.innerHTML = `<div class="tool-h">Rule machine</div>
+      <div class="row">${Object.keys(rules).map(k => `<button class="pill sans ${k === key ? 'on' : ''}" data-rule="${k}">${rules[k].name}</button>`).join('')}</div>
+      <div class="row">${isWord
+        ? `<label style="font-size:.8rem;color:var(--mut)">Word</label><input class="inp" data-word maxlength="16" value="${esc(r.w)}" style="width:150px;text-transform:uppercase">`
+        : `<label style="font-size:.8rem;color:var(--mut)">n =</label><span class="step"><button data-d="-1" aria-label="decrease">−</button><span>${r.p}</span><button data-d="1" aria-label="increase">+</button></span>`}</div>
+      <div class="out"><div>Set-builder: ${M('A = ' + r.b(arg))}</div><div>Roster: <span class="big">A = ${esc(roster(els))}</span></div>
+      ${isWord ? `<div class="note" style="margin:2px 0 0!important">${r.w.length} letters, but n(A) = ${els.length}: each element is listed once.</div>` : `<div class="note" style="margin:2px 0 0!important">n(A) = ${els.length}</div>`}</div>
+      <div class="grid" style="grid-template-columns:repeat(${cols},1fr)">${cells.map(c => `<button class="gc ${set.has(c) ? 'in' : ''} ${c === sel ? 'sel' : ''}" data-c="${c}">${c}</button>`).join('')}</div>
+      <div style="font-size:.84rem;min-height:1.3em">${verdict}</div>`;
+  }
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.rule) { key = b.dataset.rule; sel = null; }
+    else if (b.dataset.d) { const r = rules[key]; r.p = Math.max(r.lo, Math.min(r.hi, r.p + +b.dataset.d)); }
+    else if (b.dataset.c != null) { sel = key === 'word' ? b.dataset.c : +b.dataset.c; }
+    render();
+  });
+  el.addEventListener('input', e => {
+    if (!e.target.hasAttribute('data-word')) return;
+    const pos = e.target.selectionStart;
+    rules.word.w = e.target.value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 16);
+    sel = null; render();
+    const inp = el.querySelector('[data-word]'); inp.focus(); inp.setSelectionRange(pos, pos);
+  });
+  render();
+}
+
+/* §1.3–1.4 — classify */
+function toolClassify(el) {
+  const items = [
+    { s: '{x : x ∈ N, 1 &lt; x &lt; 2}', a: 'empty', why: 'No natural number lies strictly between 1 and 2.' },
+    { s: '{x : x ∈ N, x² = 4}', a: 'finite', why: '= {2}, a singleton set (−2 ∉ N).' },
+    { s: '{x : x is a prime number}', a: 'infinite', why: 'There are infinitely many primes.' },
+    { s: '{x : x is an even prime greater than 2}', a: 'empty', why: '2 is the only even prime.' },
+    { s: 'The set of points on a line', a: 'infinite', why: 'A line contains infinitely many points.' },
+    { s: '{x : x ∈ Z, x² − 16 = 0}', a: 'finite', why: '= {−4, 4}, so n = 2.' },
+  ];
+  const lab = { empty: 'Empty (φ)', finite: 'Finite', infinite: 'Infinite' };
+  const ans = items.map(() => null);
+  function render() {
+    let right = 0, done = 0;
+    const html = items.map((it, i) => {
+      const a = ans[i];
+      if (a === null) return `<div class="qcard"><div class="qt">${M(it.s)}</div><div class="qa">${Object.keys(lab).map(k => `<button class="pill sans" data-i="${i}" data-v="${k}">${lab[k]}</button>`).join('')}</div></div>`;
+      done++;
+      let cls, msg;
+      if (a === it.a) { right++; cls = 'right'; msg = `<span class="ok">✓ ${lab[it.a]}.</span> ${it.why}`; }
+      else if (it.a === 'empty' && a === 'finite') { right++; cls = 'right'; msg = `<span class="ok">✓ True — φ is finite, n(φ) = 0.</span> Sharper answer: it is φ. ${it.why}`; }
+      else { cls = 'wrong'; msg = `<span class="bad">✗ It is ${lab[it.a].toLowerCase()}.</span> ${it.why}`; }
+      return `<div class="qcard ${cls}"><div class="qt">${M(it.s)}</div><div class="fb">${msg}</div></div>`;
+    }).join('');
+    el.innerHTML = `<div class="tool-h">Empty, finite or infinite?</div>${html}<div class="score"><span>${done ? `${right} / ${done} correct` : 'Classify each set.'}</span>${done ? '<button class="pill sans" data-reset>Start again</button>' : ''}</div>`;
+  }
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.hasAttribute('data-reset')) ans.fill(null); else if (b.dataset.i != null) ans[+b.dataset.i] = b.dataset.v;
+    render();
+  });
+  render();
+}
+
+/* §1.5 — equal sets */
+function toolEqual(el) {
+  const parse = t => {
+    t = t.trim();
+    if (/[,{}]/.test(t)) return uniq(t.replace(/[{}]/g, '').split(',').map(s => s.trim()).filter(Boolean));
+    return uniq(t.toUpperCase().replace(/[^A-Z0-9]/g, '').split('').filter(Boolean));
+  };
+  const presets = [['ALLOY', 'LOYAL'], ['CATARACT', 'TRACT'], ['FOLLOW', 'WOLF'], ['1, 2, 3', '3, 1, 2, 2'], ['4, 8, 12, 16', '8, 4, 16, 18']];
+  let x = 'ALLOY', y = 'LOYAL';
+  function result() {
+    const X = parse(x), Y = parse(y), sx = new Set(X), sy = new Set(Y);
+    const chips = (arr, other) => arr.map(v => `<span class="chip ${other.has(v) ? 'onA' : ''}" style="cursor:default;${other.has(v) ? '' : 'border-color:#BE123C;color:#BE123C;background:#FFE4E6'}">${esc(v)}</span>`).join('');
+    const onlyX = X.filter(v => !sy.has(v)), onlyY = Y.filter(v => !sx.has(v));
+    let verdict;
+    if (!X.length && !Y.length) verdict = '<span class="ok">Both are φ, so X = Y.</span>';
+    else if (!onlyX.length && !onlyY.length) verdict = `<span class="ok">✓ X = Y</span> — every element of X is in Y and every element of Y is in X.`;
+    else {
+      const w = onlyX.length ? `${esc(onlyX[0])} ∈ X but ${esc(onlyX[0])} ∉ Y` : `${esc(onlyY[0])} ∈ Y but ${esc(onlyY[0])} ∉ X`;
+      verdict = `<span class="bad">✗ X ≠ Y</span> because ${M(w)}.`;
+    }
+    return `<div class="out"><div class="chips"><span class="chip-lbl">X</span>${chips(X, sy) || '<span class="m">φ</span>'}</div>
+      <div class="chips"><span class="chip-lbl">Y</span>${chips(Y, sx) || '<span class="m">φ</span>'}</div>
+      <div style="margin-top:4px">${M(`X = ${esc(roster(X))}`)}, ${M(`Y = ${esc(roster(Y))}`)}</div><div>${verdict}</div></div>`;
+  }
+  el.innerHTML = `<div class="tool-h">Equal-set checker</div>
+    <p class="note" style="margin-top:0!important">Type a word (its letters form the set) or a list with commas.</p>
+    <div class="row"><span class="chip-lbl">X</span><input class="inp" data-x value="${x}" style="flex:1"><span class="chip-lbl">Y</span><input class="inp" data-y value="${y}" style="flex:1"></div>
+    <div class="row">${presets.map((p, i) => { const f = s => (s.includes(',') ? '{' + s + '}' : s); return `<button class="pill sans" data-p="${i}">${esc(f(p[0]))} / ${esc(f(p[1]))}</button>`; }).join('')}</div>
+    <div data-res></div>`;
+  const res = el.querySelector('[data-res]');
+  const draw = () => { res.innerHTML = result(); };
+  el.addEventListener('input', e => {
+    if (e.target.hasAttribute('data-x')) x = e.target.value;
+    if (e.target.hasAttribute('data-y')) y = e.target.value;
+    draw();
+  });
+  el.addEventListener('click', e => {
+    const b = e.target.closest('[data-p]'); if (!b) return;
+    [x, y] = presets[+b.dataset.p];
+    el.querySelector('[data-x]').value = x; el.querySelector('[data-y]').value = y; draw();
+  });
+  draw();
+}
+
+/* §1.6 — subsets with a relationship-aware Venn diagram */
+function toolSubset(el) {
+  const st = { A: new Set([1, 3]), B: new Set([1, 3, 5, 7, 9]) };
+  const pool = range(1, 9);
+  const goals = [
+    { id: 'p6a', text: 'Make A a proper subset of B.', test: s => subset(s.A, s.B) && !setEq(s.A, s.B), why: 'A ⊂ B and A ≠ B.' },
+    { id: 'p6b', text: 'Make A = B (both non-empty).', test: s => s.A.size > 0 && setEq(s.A, s.B), why: 'A ⊂ B and B ⊂ A ⇔ A = B.' },
+    { id: 'p6c', text: 'Make A ⊄ B and B ⊄ A.', test: s => !subset(s.A, s.B) && !subset(s.B, s.A), why: 'Neither set is contained in the other.' },
+  ];
+  function render() {
+    const { A, B } = st;
+    const ab = subset(A, B), ba = subset(B, A);
+    const offA = sorted(A).filter(v => !B.has(v));
+    let lines = [];
+    if (!A.size) lines.push(`${M('A = φ')}, and ${M('φ ⊂ B')} for every set B.`);
+    else if (ab && ba) lines.push(`<span class="ok">${M('A ⊂ B')} and ${M('B ⊂ A')}, so ${M('A = B')}.</span>`);
+    else if (ab) lines.push(`<span class="ok">${M('A ⊂ B')}</span> — A is a proper subset of B; B is a superset of A.`);
+    else lines.push(`<span class="bad">${M('A ⊄ B')}</span> because ${M(`${offA[0]} ∈ A but ${offA[0]} ∉ B`)}.`);
+    if (A.size && !ab && ba) lines.push(`But ${M('B ⊂ A')}: every element of B is in A.`);
+    el.innerHTML = `<div class="tool-h">Build A and B</div>
+      <div class="chips"><span class="chip-lbl" style="color:${COL.A}">A</span>${pool.map(v => `<button class="chip ${A.has(v) ? 'onA' : ''}" data-s="A" data-v="${v}">${v}</button>`).join('')}</div>
+      <div class="chips"><span class="chip-lbl" style="color:${COL.B}">B</span>${pool.map(v => `<button class="chip ${B.has(v) ? 'onB' : ''}" data-s="B" data-v="${v}">${v}</button>`).join('')}</div>
+      ${venn2(A, B, { ring: (v, m) => m === 1 && !ab, elCls: (v, m) => (m === 1 && !ab ? 'badv' : ''), aria: 'Venn diagram of A and B' })}
+      <div class="out">${M(`A = ${roster(sorted(A))}`)}, ${M(`B = ${roster(sorted(B))}`)}<br>${lines.join('<br>')}</div>
+      ${goalsHTML(goals, st)}`;
+  }
+  el.addEventListener('click', e => {
+    const b = e.target.closest('[data-s]'); if (!b) return;
+    const S = st[b.dataset.s], v = +b.dataset.v;
+    S.has(v) ? S.delete(v) : S.add(v); render();
+  });
+  render();
+}
+
+/* §1.6.1 — where does a number live? */
+function toolReals(el) {
+  const nums = [
+    { l: '5', k: 'N' }, { l: '√9', k: 'N', note: '√9 = 3, a natural number.' },
+    { l: '0', k: 'Z', note: '0 is an integer, but 0 ∉ N.' }, { l: '−3', k: 'Z' },
+    { l: '7/2', k: 'Q' }, { l: '−0.75', k: 'Q', note: '−0.75 = −3/4.' }, { l: '0.333…', k: 'Q', note: '0.333… = 1/3.' },
+    { l: '22/7', k: 'Q', note: '22/7 is close to π but is rational.' },
+    { l: '√2', k: 'T' }, { l: 'π', k: 'T' },
+  ];
+  const mem = { N: ['N', 'Z', 'Q', 'R'], Z: ['Z', 'Q', 'R'], Q: ['Q', 'R'], T: ['T', 'R'] };
+  const anchor = { N: [86, 137], Z: [164, 137], Q: [234, 137], T: [332, 128] };
+  const shown = new Set(['5', '√2']);
+  let last = '5';
+  function render() {
+    const lastN = nums.find(n => n.l === last);
+    const groups = { N: [], Z: [], Q: [], T: [] };
+    nums.forEach(n => { if (shown.has(n.l)) groups[n.k].push(n); });
+    let txt = '';
+    Object.keys(groups).forEach(k => {
+      const g = groups[k], [ax, ay] = anchor[k];
+      g.forEach((n, i) => {
+        const y = ay + (i - (g.length - 1) / 2) * 22;
+        txt += `<text x="${ax}" y="${y}" class="ve ${n.l === last ? 'hit' : ''}" text-anchor="middle" dominant-baseline="central">${esc(n.l)}</text>`;
+      });
+    });
+    const hl = k => (lastN && mem[lastN.k][0] === k ? 'stroke="#D97706" stroke-width="3"' : 'stroke-width="1.6"');
+    const svg = `<svg viewBox="0 0 400 230" class="venn" role="img" aria-label="Nested sets N, Z, Q inside R, with irrationals T">
+      <rect x="6" y="6" width="388" height="218" rx="10" fill="#fff" stroke="#0F172A" stroke-width="1.6"/>
+      <rect x="20" y="32" width="250" height="182" rx="9" fill="#FFF7E8" stroke="#1E3A8A" ${hl('Q')}/>
+      <rect x="32" y="58" width="168" height="146" rx="8" fill="#FEF3C7" stroke="#0F766E" ${hl('Z')}/>
+      <rect x="44" y="84" width="84" height="110" rx="7" fill="#FDE68A" stroke="#B45309" ${hl('N')}/>
+      <rect x="282" y="32" width="102" height="182" rx="9" fill="#F1F5F9" stroke="#64748B" stroke-dasharray="5 4" ${hl('T')}/>
+      <text x="18" y="25" class="vl" font-size="16">R</text><text x="30" y="52" class="vl" fill="#1E3A8A" font-size="16">Q</text>
+      <text x="42" y="78" class="vl" fill="#0F766E" font-size="16">Z</text><text x="54" y="104" class="vl" fill="#B45309" font-size="16">N</text>
+      <text x="292" y="52" class="vl" fill="#64748B" font-size="16">T</text>${txt}</svg>`;
+    let info = 'Tap a number to place it.';
+    if (lastN) {
+      const ins = mem[lastN.k], outs = ['N', 'Z', 'Q', 'T', 'R'].filter(s => !ins.includes(s));
+      info = `${M(`${lastN.l} ∈ ${ins.join(', ')}`)}${outs.length ? ` &nbsp;·&nbsp; ${M(`${lastN.l} ∉ ${outs.join(', ')}`)}` : ''}${lastN.note ? `<div class="note" style="margin:2px 0 0!important">${lastN.note}</div>` : ''}`;
+    }
+    el.innerHTML = `<div class="tool-h">Where does it live?</div>
+      <div class="chips">${nums.map(n => `<button class="chip ${shown.has(n.l) ? 'onA' : ''}" data-n="${esc(n.l)}" style="font-family:var(--mfont)">${esc(n.l)}</button>`).join('')}</div>
+      ${svg}<div class="out">${info}</div>`;
+  }
+  el.addEventListener('click', e => {
+    const b = e.target.closest('[data-n]'); if (!b) return;
+    const v = b.dataset.n;
+    if (shown.has(v) && last === v) { shown.delete(v); last = null; } else { shown.add(v); last = v; }
+    render();
+  });
+  render();
+}
+
+/* §1.6.2 — interval builder on a number line */
+function toolInterval(el) {
+  const st = { a: -3, b: 5, ac: false, bc: false, aInf: false, bInf: false, probe: null };
+  const X = v => 20 + (v + 10) * 18;
+  const goals = [
+    { id: 'p8a', text: `Make ${M('[0, ∞)')}.`, test: s => !s.aInf && s.a === 0 && s.ac && s.bInf, why: 'The set of non-negative real numbers.' },
+    { id: 'p8b', text: 'Make a closed interval of length 6.', test: s => !s.aInf && !s.bInf && s.ac && s.bc && s.b - s.a === 6, why: 'Length is b − a, whether the ends are open or closed.' },
+    { id: 'p8c', text: `Make ${M('(−∞, 0)')}.`, test: s => s.aInf && !s.bInf && s.b === 0 && !s.bc, why: 'The set of negative real numbers.' },
+  ];
+  const notation = () => `${st.aInf ? '(−∞' : (st.ac ? '[' : '(') + num(st.a)}, ${st.bInf ? '∞)' : num(st.b) + (st.bc ? ']' : ')')}`;
+  const builder = () => {
+    if (st.aInf && st.bInf) return 'R';
+    if (st.aInf) return `{x : x ${st.bc ? '≤' : '&lt;'} ${num(st.b)}}`;
+    if (st.bInf) return `{x : x ${st.ac ? '≥' : '&gt;'} ${num(st.a)}}`;
+    return `{x : ${num(st.a)} ${st.ac ? '≤' : '&lt;'} x ${st.bc ? '≤' : '&lt;'} ${num(st.b)}}`;
+  };
+  const contains = p => (st.aInf || (st.ac ? p >= st.a : p > st.a)) && (st.bInf || (st.bc ? p <= st.b : p < st.b));
+  el.innerHTML = `<div class="tool-h">Interval builder</div>
+    <p class="note" style="margin-top:0!important">Drag an endpoint. Tap an endpoint to open or close it. Tap the line to test a point.</p>
+    <svg viewBox="0 0 400 104" class="venn" data-interactive style="touch-action:none;cursor:pointer" role="img" aria-label="Number line interval"></svg>
+    <div class="row"><button class="pill sans" data-inf="a">Left end ↔ −∞</button><button class="pill sans" data-inf="b">Right end ↔ +∞</button></div>
+    <div class="row">${['(−3, 5)', '[−7, 9]', '[2, 4)', '(−∞, ∞)'].map((p, i) => `<button class="pill" data-pre="${i}">${p}</button>`).join('')}</div>
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg'), out = el.querySelector('[data-out]'), gl = el.querySelector('[data-goals]');
+  function draw() {
+    let s = `<line x1="8" y1="50" x2="392" y2="50" stroke="#94A3B8" stroke-width="2"/>
+      <path d="M8 50 l9 -5 v10z M392 50 l-9 -5 v10z" fill="#94A3B8"/>`;
+    for (let v = -10; v <= 10; v++) {
+      s += `<line x1="${X(v)}" y1="${v % 5 === 0 ? 43 : 46}" x2="${X(v)}" y2="${v % 5 === 0 ? 57 : 54}" stroke="#94A3B8" stroke-width="${v === 0 ? 2 : 1}"/>`;
+      if (v % 2 === 0) s += `<text x="${X(v)}" y="72" text-anchor="middle" font-size="11" fill="#64748B">${num(v)}</text>`;
+    }
+    const x1 = st.aInf ? 10 : X(st.a), x2 = st.bInf ? 390 : X(st.b);
+    s += `<line x1="${x1}" y1="50" x2="${x2}" y2="50" stroke="#D97706" stroke-width="7" stroke-linecap="${st.aInf || st.bInf ? 'butt' : 'round'}"/>`;
+    if (st.aInf) s += `<path d="M6 50 l14 -9 v18z" fill="#D97706"/>`;
+    if (st.bInf) s += `<path d="M394 50 l-14 -9 v18z" fill="#D97706"/>`;
+    const handle = (h, v, closed) => `<g data-h="${h}" style="cursor:grab"><circle cx="${X(v)}" cy="50" r="15" fill="transparent"/><circle cx="${X(v)}" cy="50" r="8" fill="${closed ? '#B45309' : '#fff'}" stroke="#B45309" stroke-width="3"/><text x="${X(v)}" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">${num(v)}</text></g>`;
+    if (!st.aInf) s += handle('a', st.a, st.ac);
+    if (!st.bInf) s += handle('b', st.b, st.bc);
+    if (st.probe != null) {
+      const inside = contains(st.probe);
+      s += `<path d="M${X(st.probe)} 60 l-6 12 h12z" fill="${inside ? '#B45309' : '#BE123C'}"/><text x="${X(st.probe)}" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="${inside ? '#B45309' : '#BE123C'}" font-family="Cambria Math, serif">${num(st.probe)} ${inside ? '∈' : '∉'} I</text>`;
+    }
+    svg.innerHTML = s;
+    const len = st.aInf || st.bInf ? 'unbounded — no finite length' : `b − a = ${num(st.b)} − ${st.a < 0 ? '(' + num(st.a) + ')' : st.a} = ${st.b - st.a}`;
+    out.innerHTML = `<div>Interval: <span class="big">I = ${notation()}</span></div><div>Set-builder: ${M(builder())}</div><div>Length: ${M(len)}</div>`;
+    gl.innerHTML = goalsHTML(goals, st);
+  }
+  let drag = null;
+  svg.addEventListener('pointerdown', e => {
+    const h = e.target.closest('[data-h]');
+    drag = { h: h ? h.dataset.h : null, x0: e.clientX, moved: false };
+    svg.setPointerCapture(e.pointerId);
+  });
+  svg.addEventListener('pointermove', e => {
+    if (!drag || !drag.h) return;
+    if (Math.abs(e.clientX - drag.x0) > 3) drag.moved = true;
+    if (!drag.moved) return;
+    const v = Math.max(-10, Math.min(10, Math.round((svgPoint(svg, e).x - 20) / 18 - 10)));
+    if (drag.h === 'a') st.a = Math.min(v, st.bInf ? 9 : st.b - 1);
+    else st.b = Math.max(v, st.aInf ? -9 : st.a + 1);
+    draw();
+  });
+  svg.addEventListener('pointerup', e => {
+    if (!drag) return;
+    if (drag.h && !drag.moved) { drag.h === 'a' ? (st.ac = !st.ac) : (st.bc = !st.bc); }
+    else if (!drag.h) { st.probe = Math.max(-10, Math.min(10, Math.round(((svgPoint(svg, e).x - 20) / 18 - 10) * 2) / 2)); }
+    drag = null; draw();
+  });
+  svg.addEventListener('pointercancel', () => { drag = null; });
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.inf === 'a') { st.aInf = !st.aInf; if (!st.aInf && !st.bInf && st.a >= st.b) st.a = st.b - 1; }
+    if (b.dataset.inf === 'b') { st.bInf = !st.bInf; if (!st.aInf && !st.bInf && st.b <= st.a) st.b = st.a + 1; }
+    if (b.dataset.pre != null) {
+      Object.assign(st, [
+        { a: -3, b: 5, ac: false, bc: false, aInf: false, bInf: false },
+        { a: -7, b: 9, ac: true, bc: true, aInf: false, bInf: false },
+        { a: 2, b: 4, ac: true, bc: false, aInf: false, bInf: false },
+        { a: -3, b: 5, ac: false, bc: false, aInf: true, bInf: true },
+      ][+b.dataset.pre]);
+    }
+    draw();
+  });
+  draw();
+}
+
+/* §1.7–1.8 — universal set: tap to move elements between regions */
+function toolUniverse(el) {
+  const st = { N: 10, pos: {} };
+  [2, 4, 6, 8, 10].forEach(v => { st.pos[v] = 1; }); [4, 6].forEach(v => { st.pos[v] = 3; });
+  const cycle = { 0: 1, 1: 3, 3: 2, 2: 0 };
+  const sets = () => {
+    const A = new Set(), B = new Set();
+    range(1, st.N).forEach(v => { const m = st.pos[v] || 0; if (m & 1) A.add(v); if (m & 2) B.add(v); });
+    return { A, B };
+  };
+  const goals = [
+    { id: 'p9a', text: 'Make A and B disjoint (both non-empty).', test: s => s.A.size && s.B.size && ![...s.A].some(x => s.B.has(x)), why: 'No common element: A ∩ B = φ.' },
+    { id: 'p9b', text: 'Make A = U.', test: s => s.A.size === s.N, why: 'A set may equal U; it is still a subset of U.' },
+  ];
+  function render() {
+    const { A, B } = sets();
+    const U = range(1, st.N);
+    const r = rel2(A, B);
+    const relTxt = { AinB: 'A ⊂ B', BinA: 'B ⊂ A', equal: 'A = B', disjoint: 'A and B are disjoint', overlap: 'A and B overlap', Aempty: 'A = φ', Bempty: 'B = φ', empty: 'A = B = φ' }[r];
+    el.innerHTML = `<div class="tool-h">Tap to move: outside → A → both → B</div>
+      <div class="row"><span style="font-size:.8rem;color:var(--mut)">${M('U = {1, 2, …, n}')}, n =</span><span class="step"><button data-d="-1" aria-label="decrease">−</button><span>${st.N}</span><button data-d="1" aria-label="increase">+</button></span></div>
+      <div class="chips">${U.map(v => { const m = st.pos[v] || 0; return `<button class="chip ${['', 'onA', 'onB', 'onAB'][m]}" data-v="${v}">${v}</button>`; }).join('')}</div>
+      ${venn2(A, B, { universe: U, interactive: true, cls: 'click', aria: 'Venn diagram of A and B inside U' })}
+      <div class="out">${M(`A = ${roster(sorted(A))}`)}, ${M(`B = ${roster(sorted(B))}`)}<br><span class="ok">${M(relTxt)}</span>; and ${M('A ⊂ U')}, ${M('B ⊂ U')}.</div>
+      ${goalsHTML(goals, { A, B, N: st.N })}`;
+  }
+  el.addEventListener('click', e => {
+    const d = e.target.closest('[data-d]');
+    if (d) { st.N = Math.max(6, Math.min(12, st.N + +d.dataset.d)); render(); return; }
+    const c = e.target.closest('[data-v], [data-el]');
+    if (!c) return;
+    const v = +(c.dataset.v || c.dataset.el);
+    st.pos[v] = cycle[st.pos[v] || 0]; render();
+  });
+  render();
+}
+
+/* §1.9–1.10 — operations lab (shared by two pages) */
+function toolOps(el, cfg) {
+  const st = { A: new Set(cfg.A), B: new Set(cfg.B), op: 0 };
+  const U = range(1, cfg.N);
+  function render() {
+    const op = cfg.ops[st.op];
+    const res = U.filter(v => op.p((st.A.has(v) ? 1 : 0) | (st.B.has(v) ? 2 : 0)));
+    const s = { A: st.A, B: st.B, U: new Set(U), res: new Set(res) };
+    el.innerHTML = `<div class="tool-h">Operations lab</div>
+      <div class="chips"><span class="chip-lbl" style="color:${COL.A}">A</span>${U.map(v => `<button class="chip ${st.A.has(v) ? 'onA' : ''}" data-s="A" data-v="${v}">${v}</button>`).join('')}</div>
+      <div class="chips"><span class="chip-lbl" style="color:${COL.B}">B</span>${U.map(v => `<button class="chip ${st.B.has(v) ? 'onB' : ''}" data-s="B" data-v="${v}">${v}</button>`).join('')}</div>
+      <div class="row">${cfg.ops.map((o, i) => `<button class="pill ${i === st.op ? 'on' : ''}" data-op="${i}">${o.l}</button>`).join('')}</div>
+      ${venn2(st.A, st.B, { universe: U, layout: 'overlap', fill: m => (op.p(m) ? SHADE : null), elCls: (v, m) => (op.p(m) ? 'hit' : 'dim'), aria: 'Venn diagram with ' + op.l + ' shaded' })}
+      <div class="out"><span class="big">${op.l} = ${roster(res)}</span>${cfg.extra(s, op) ? '<br>' + cfg.extra(s, op) : ''}</div>
+      ${goalsHTML(cfg.goals, s)}`;
+  }
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.op != null) st.op = +b.dataset.op;
+    else if (b.dataset.s) { const S = st[b.dataset.s], v = +b.dataset.v; S.has(v) ? S.delete(v) : S.add(v); }
+    render();
+  });
+  render();
+}
+
+/* law explorer — LHS and RHS built step by step */
+function toolLaws(el, laws) {
+  let li = 0, step = Infinity, timer = null;
+  function side(L, s, k) {
+    const steps = L.steps, i = Math.min(s, steps.length - 1), cur = steps[i], final = i === steps.length - 1;
+    const circles = (k === 3 ? C3 : C2).map(c => Object.assign({}, c));
+    return `<div><div class="cap">${L.t}</div>${venn({ circles, fill: m => (cur[1](m) ? (final ? SHADE : SHADE_STEP) : null), aria: cur[0] })}<div class="sub">${final ? '&nbsp;' : 'Step: ' + cur[0]}</div></div>`;
+  }
+  function render() {
+    const L = laws[li];
+    const total = Math.max(L.lhs.steps.length, L.rhs.steps.length);
+    const s = step === Infinity ? total : step;
+    const fl = L.lhs.steps[L.lhs.steps.length - 1][1], fr = L.rhs.steps[L.rhs.steps.length - 1][1];
+    const same = range(0, (1 << L.n) - 1).every(m => fl(m) === fr(m));
+    const atEnd = s >= total - 1;
+    el.innerHTML = `<div class="tool-h">Law explorer</div>
+      <div class="row">${laws.map((x, i) => `<button class="pill sans ${i === li ? 'on' : ''}" data-l="${i}">${x.name}</button>`).join('')}</div>
+      <div class="two">${side(L.lhs, s, L.n)}${side(L.rhs, s, L.n)}</div>
+      <div class="row" style="justify-content:center"><button class="pill sans" data-play>${timer ? 'Building…' : '▶ Build step by step'}</button></div>
+      <div class="out">${atEnd ? (same ? `<span class="ok">Same shaded region in every part of the diagram ⇒ ${M(L.lhs.t + ' = ' + L.rhs.t)}</span>` : '<span class="bad">The shadings differ.</span>') : 'Lighter blue = intermediate step. Gold = final set.'}${L.note ? `<div class="note" style="margin:3px 0 0!important">${L.note}</div>` : ''}</div>`;
+  }
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.l != null) { li = +b.dataset.l; step = Infinity; clearInterval(timer); timer = null; }
+    if (b.hasAttribute('data-play') && !timer) {
+      const L = laws[li], total = Math.max(L.lhs.steps.length, L.rhs.steps.length);
+      step = 0;
+      timer = setInterval(() => { step++; if (step >= total - 1) { clearInterval(timer); timer = null; step = Infinity; } render(); }, 1100);
+    }
+    render();
+  });
+  render();
+}
+
+/* practice — shade the region */
+function toolShade(el) {
+  const rounds = [
+    { t: 'A ∩ B', n: 2, p: m => inA(m) && inB(m) },
+    { t: 'A − B', n: 2, p: m => inA(m) && !inB(m) },
+    { t: '(A ∪ B)′', n: 2, p: m => !inA(m) && !inB(m) },
+    { t: 'A′ ∪ B', n: 2, p: m => !inA(m) || inB(m) },
+    { t: 'A ∩ B ∩ C', n: 3, p: m => inA(m) && inB(m) && inC(m) },
+    { t: '(A ∪ B) − C', n: 3, p: m => (inA(m) || inB(m)) && !inC(m) },
+    { t: 'A ∩ (B ∪ C)', n: 3, p: m => inA(m) && (inB(m) || inC(m)) },
+    { t: 'A′ ∩ (B ∪ C)', n: 3, p: m => !inA(m) && (inB(m) || inC(m)) },
+  ];
+  let r = 0, shaded = new Set(), checked = false, score = 0, firstTry = true;
+  function render() {
+    const R = rounds[r];
+    const circles = (R.n === 3 ? C3 : C2).map(c => Object.assign({}, c));
+    let wrong = 0;
+    const fill = m => {
+      const want = R.p(m), has = shaded.has(m);
+      if (!checked) return has ? SHADE : null;
+      if (want && has) return SHADE;
+      if (!want && has) { wrong++; return 'rgba(190,18,60,0.35)'; }
+      if (want && !has) { wrong++; return 'HATCH'; }
+      return null;
+    };
+    const svg = venn({ circles, fill, interactive: true, cls: 'click', aria: 'Tap regions to shade ' + R.t });
+    const done = r >= rounds.length - 1;
+    let fb = 'Tap regions to shade or unshade them. The region outside the circles counts too.';
+    if (checked) fb = wrong === 0
+      ? `<span class="ok">✓ Correct!</span> ${firstTry ? '' : '(after a fix)'}`
+      : `<span class="bad">✗ ${wrong} region${wrong > 1 ? 's' : ''} wrong.</span> Red = should not be shaded; striped = missing. Fix and check again.`;
+    el.innerHTML = `<div class="tool-h">Shade it! · ${r + 1} of ${rounds.length}</div>
+      <div style="text-align:center;font-family:var(--mfont);font-size:1.5rem;font-weight:700;margin:2px 0">${R.t}</div>
+      ${svg}
+      <div class="out">${fb}</div>
+      <div class="score"><span>Score: ${score} / ${rounds.length} first-try</span><span>
+        <button class="pill sans" data-clear>Clear</button>
+        ${checked && wrong === 0 ? (done ? '<button class="pill sans on" data-again>Play again</button>' : '<button class="pill sans on" data-next>Next ▶</button>') : '<button class="pill sans on" data-check>Check</button>'}
+      </span></div>`;
+  }
+  el.addEventListener('click', e => {
+    const svg = e.target.closest('svg.venn');
+    if (svg) {
+      const R = rounds[r], circles = R.n === 3 ? C3 : C2;
+      const pt = svgPoint(svg, e);
+      if (pt.x < UR.x || pt.x > UR.x + UR.w || pt.y < UR.y || pt.y > UR.y + UR.h) return;
+      const m = regionAt(circles, pt.x, pt.y);
+      shaded.has(m) ? shaded.delete(m) : shaded.add(m);
+      if (checked) { checked = false; }
+      render(); return;
+    }
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.hasAttribute('data-clear')) { shaded.clear(); checked = false; }
+    if (b.hasAttribute('data-check')) {
+      const R = rounds[r];
+      const ok = range(0, (1 << R.n) - 1).every(m => R.p(m) === shaded.has(m));
+      checked = true;
+      if (ok && firstTry) score++;
+      if (!ok) firstTry = false;
+    }
+    if (b.hasAttribute('data-next')) { r++; shaded = new Set(); checked = false; firstTry = true; }
+    if (b.hasAttribute('data-again')) { r = 0; score = 0; shaded = new Set(); checked = false; firstTry = true; }
+    render();
+  });
+  render();
+}
+
+/* all subsets / power set */
+function toolPower(el) {
+  let text = '−1, 0, 1';
+  const C = (n, k) => { let r = 1; for (let i = 1; i <= k; i++) r = r * (n - k + i) / i; return Math.round(r); };
+  function result() {
+    const raw = text.split(',').map(s => s.trim()).filter(Boolean);
+    const els = uniq(raw);
+    const msgs = [];
+    if (raw.length !== els.length) msgs.push('Repeated elements are counted once — a set has distinct elements.');
+    let use = els;
+    if (els.length > 5) { use = els.slice(0, 5); msgs.push(`Showing the first 5 elements (${esc(use.join(', '))}); 5 elements already give 32 subsets.`); }
+    const n = use.length;
+    const rows = [];
+    for (let k = 0; k <= n; k++) rows.push([]);
+    for (let mask = 0; mask < (1 << n); mask++) {
+      const sub = use.filter((_, i) => (mask >> i) & 1);
+      rows[sub.length].push(sub.length ? '{' + sub.join(', ') + '}' : 'φ');
+    }
+    return `${msgs.map(m => `<div class="note" style="margin:2px 0!important">${m}</div>`).join('')}
+      <div class="out">${M(`A = ${esc(roster(use))}`)}, ${M(`n(A) = ${n}`)}
+      ${rows.map((row, k) => `<div style="margin-top:3px"><span style="font-size:.72rem;color:var(--mut);font-weight:700">${k} element${k === 1 ? '' : 's'} (${row.length}):</span> ${M(esc(row.join(', ')))}</div>`).join('')}
+      <div style="margin-top:5px"><span class="big">Total = ${rows.map(r => r.length).join(' + ')} = ${1 << n} = 2<sup>${n}</sup></span></div></div>
+      <p class="note">The counts ${rows.map((_, k) => C(n, k)).join(', ')} form row ${n} of Pascal's triangle.</p>`;
+  }
+  el.innerHTML = `<div class="tool-h">Subset lister</div>
+    <div class="row"><label style="font-size:.8rem;color:var(--mut)">A =</label><input class="inp" data-t value="${text}" style="flex:1" aria-label="Elements of A, separated by commas"></div>
+    <div class="row">${['−1, 0, 1', 'a, b', 'a, e, i, o', '1, 1, 2', ''].map(p => `<button class="pill" data-p="${p}">${p ? '{' + p + '}' : 'φ'}</button>`).join('')}</div>
+    <div data-res></div>`;
+  const res = el.querySelector('[data-res]');
+  const draw = () => { res.innerHTML = result(); };
+  el.addEventListener('input', e => { if (e.target.hasAttribute('data-t')) { text = e.target.value; draw(); } });
+  el.addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; text = b.dataset.p; el.querySelector('[data-t]').value = text; draw(); });
+  draw();
+}
+
+/* chapter check */
+function toolQuiz(el) {
+  const Q = [
+    { q: 'Which of these is a set?', o: ['The five most talented singers of India', 'The vowels of the English alphabet', 'The tallest buildings of a city', 'The best books of the year'], a: 1, w: 'Only the vowels form a well-defined collection.' },
+    { q: `${M('{x : x ∈ N, x < 5 and x > 7}')} is`, o: ['φ', '{5, 6, 7}', '{6}', 'an infinite set'], a: 0, w: 'No natural number is both less than 5 and greater than 7.' },
+    { q: 'How many elements are in the set of letters of the word MISSISSIPPI?', o: ['11', '5', '4', '3'], a: 2, w: '{M, I, S, P}: repeated letters are listed once.' },
+    { q: `A = {1, 3, 5} and B = {x : x is an odd natural number, x < 6}. Then`, o: ['A ⊂ B but A ≠ B', 'A = B', 'A ⊄ B', 'A ∩ B = φ'], a: 1, w: 'B = {1, 3, 5} = A.' },
+    { q: `${M('{x : x ∈ R, −5 < x ≤ 7}')} in interval form is`, o: ['[−5, 7)', '(−5, 7]', '(−5, 7)', '[−5, 7]'], a: 1, w: '−5 excluded (open), 7 included (closed).' },
+    { q: 'A = {1, 2, 3, 4, 5, 6}, B = {2, 4, 6, 8}. Then A − B =', o: ['{8}', '{2, 4, 6}', '{1, 3, 5}', '{1, 3, 5, 8}'], a: 2, w: 'Elements of A that are not in B.' },
+    { q: `${M('(A ∪ B)′')} is equal to`, o: ['A′ ∪ B′', 'A′ ∩ B′', 'A ∩ B', 'A′ − B'], a: 1, w: "De Morgan's law." },
+    { q: 'If A ⊂ B, then A ∩ B is', o: ['A', 'B', 'φ', 'U'], a: 0, w: 'Every element of A is already in B.' },
+    { q: 'Which statement is true?', o: ['Z ⊂ N', 'Q ⊂ T', 'N ⊂ Z ⊂ Q ⊂ R', 'R ⊂ Q'], a: 2, w: 'NCERT §1.6.1.' },
+    { q: 'If A ∩ B = φ, then A and B are called', o: ['equal sets', 'disjoint sets', 'complements', 'universal sets'], a: 1, w: 'They have no element in common.' },
+  ];
+  let i = 0, picks = [];
+  function render() {
+    const dots = `<div class="dots">${Q.map((_, k) => `<i class="${k < picks.length ? (picks[k] === Q[k].a ? 'r' : 'w') : ''} ${k === i && i < Q.length ? 'c' : ''}"></i>`).join('')}</div>`;
+    if (i >= Q.length) {
+      const sc = picks.filter((p, k) => p === Q[k].a).length;
+      if (sc > progress.quiz) { progress.quiz = sc; save(); refreshContents(); }
+      el.innerHTML = `<div class="tool-h">Chapter check</div>${dots}
+        <div style="text-align:center;margin:10px 0"><div style="font-family:Georgia,serif;font-size:2.4rem;font-weight:700">${sc} / ${Q.length}</div>
+        <div style="font-size:.86rem;color:var(--ink2)">${sc === Q.length ? 'Perfect — every answer right.' : sc >= 7 ? 'Strong. Review the ones marked red.' : 'Go back through the pages for the red ones, then try again.'}</div>
+        <div style="font-size:.76rem;color:var(--mut);margin-top:4px">Best score: ${progress.quiz} / ${Q.length}</div></div>
+        ${Q.map((q, k) => picks[k] === q.a ? '' : `<div class="qcard wrong"><div class="qt">${q.q}</div><div class="fb"><span class="ok">${q.o[q.a]}</span> — ${q.w}</div></div>`).join('')}
+        <div class="row" style="justify-content:center"><button class="pill sans on" data-again>Try again</button></div>`;
+      return;
+    }
+    const q = Q[i], picked = picks[i];
+    el.innerHTML = `<div class="tool-h">Chapter check · question ${i + 1} of ${Q.length}</div>${dots}
+      <div style="font-size:.92rem;font-weight:600;color:var(--ink);line-height:1.45">${q.q}</div>
+      ${q.o.map((o, k) => {
+        let c = '';
+        if (picked != null) { if (k === q.a) c = 'right'; else if (k === picked) c = 'wrong'; }
+        return `<button class="opt ${c}" data-o="${k}" ${picked != null ? 'disabled' : ''}><span class="m">${o}</span></button>`;
+      }).join('')}
+      ${picked != null ? `<div class="out">${picked === q.a ? '<span class="ok">✓ Correct.</span>' : '<span class="bad">✗ Not quite.</span>'} ${q.w}</div><div class="row" style="justify-content:flex-end"><button class="pill sans on" data-next>${i === Q.length - 1 ? 'See score' : 'Next ▶'}</button></div>` : ''}`;
+  }
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.o != null && picks[i] == null) picks[i] = +b.dataset.o;
+    if (b.hasAttribute('data-next')) i++;
+    if (b.hasAttribute('data-again')) { i = 0; picks = []; }
+    render();
+  });
+  render();
+}
+
+/* =====================================================================
+   Pages
+   ===================================================================== */
+const pages = [
+  { toc: null, sec: 'Contents', build: null },
+  { toc: 'What is a set?', sec: 'NCERT §1.2', title: 'What is a Set?',
+    html: `<div class="def">A <b>set</b> is a <b>well-defined</b> collection of objects: for any object, we can decide definitely whether it belongs to the collection or not.</div>
+      <p>The objects are its <b>elements</b>. ${M('a ∈ A')} reads “a belongs to A”; ${M('b ∉ A')} reads “b does not belong to A”. For ${M('V = {a, e, i, o, u}')}: ${M('e ∈ V')}, ${M('b ∉ V')}.</p>
+      <p>Standard sets: ${M('N')} naturals, ${M('Z')} integers, ${M('Q')} rationals, ${M('R')} reals.</p>`,
+    tool: toolSetOrNot },
+  { toc: 'Roster and set-builder form', sec: 'NCERT §1.2', title: 'Roster and Set-builder Form',
+    html: `<div class="def"><div><b>Roster:</b> list the elements in ${M('{ }')}, separated by commas. Each element is written once; order does not matter.</div><div><b>Set-builder:</b> ${M('{x : x has property P}')}, read “the set of all x such that …”.</div></div>`,
+    tool: toolRule },
+  { toc: 'Empty, finite and infinite sets', sec: 'NCERT §1.3–1.4', title: 'Empty, Finite and Infinite Sets',
+    html: `<div class="def"><div><b>Empty set</b> ${M('φ')} or ${M('{ }')}: no elements.</div><div><b>Finite:</b> empty, or has a definite number ${M('n(A)')} of elements. <b>Infinite:</b> not finite.</div><div><b>Singleton:</b> exactly one element, e.g. ${M('{a}')}.</div></div>
+      <p>Infinite sets in roster form use dots: ${M('{1, 3, 5, …}')}.</p>`,
+    tool: toolClassify },
+  { toc: 'Equal sets', sec: 'NCERT §1.5', title: 'Equal Sets',
+    html: `<div class="def">${M('A = B')} if they have <b>exactly the same elements</b>. Repeating or reordering elements does not change a set: ${M('{1, 2, 3} = {3, 1, 2, 2}')}.</div>`,
+    tool: toolEqual },
+  { toc: 'Subsets', sec: 'NCERT §1.6', title: 'Subsets',
+    html: `<div class="def"><div>${M('A ⊂ B')} if every element of A is also in B: ${M('a ∈ A ⇒ a ∈ B')}.</div><div>${M('φ ⊂ A')} and ${M('A ⊂ A')} for every set A. &nbsp;${M('A ⊂ B')} and ${M('B ⊂ A ⇔ A = B')}.</div><div><b>Proper subset:</b> ${M('A ⊂ B')} and ${M('A ≠ B')}; then B is a <b>superset</b> of A.</div></div>`,
+    after: '<p class="note">NCERT writes ⊂ for “is a subset of”. Many other books write ⊆.</p>',
+    tool: toolSubset },
+  { toc: 'Subsets of R', sec: 'NCERT §1.6.1', title: 'Subsets of the Real Numbers',
+    html: `<div class="def"><div>${M('N = {1, 2, 3, …}')}, ${M('Z = {…, −2, −1, 0, 1, 2, …}')}</div><div>${M('Q = {x : x = p/q, p, q ∈ Z, q ≠ 0}')}, ${M('T = {x : x ∈ R, x ∉ Q}')}</div><div>${M('N ⊂ Z ⊂ Q ⊂ R')}, ${M('T ⊂ R')}, ${M('N ⊄ T')}</div></div>`,
+    tool: toolReals },
+  { toc: 'Intervals', sec: 'NCERT §1.6.2', title: 'Intervals as Subsets of R',
+    html: `<div class="def"><div>${M('(a, b) = {x : a < x < b}')} open; ${M('[a, b] = {x : a ≤ x ≤ b}')} closed.</div><div>${M('[a, b)')} and ${M('(a, b]')} include one end. The length of each is ${M('b − a')}.</div></div>`,
+    tool: toolInterval },
+  { toc: 'Universal set and Venn diagrams', sec: 'NCERT §1.7–1.8', title: 'Universal Set and Venn Diagrams',
+    html: `<div class="def"><div>The <b>universal set</b> U contains every element under consideration; each set in the context is a subset of U.</div><div>In a <b>Venn diagram</b>, U is a rectangle and its subsets are circles.</div></div>`,
+    tool: toolUniverse },
+  { toc: 'Union and intersection', sec: 'NCERT §1.9.1–1.9.2', title: 'Union and Intersection',
+    html: `<div class="def"><div>${M('A ∪ B = {x : x ∈ A or x ∈ B}')}, common elements taken once.</div><div>${M('A ∩ B = {x : x ∈ A and x ∈ B}')}. If ${M('A ∩ B = φ')}, A and B are <b>disjoint</b>.</div></div>`,
+    tool: el => toolOps(el, {
+      N: 12, A: [2, 4, 6, 8], B: [6, 8, 10, 12],
+      ops: [{ l: 'A ∪ B', p: m => inA(m) || inB(m) }, { l: 'A ∩ B', p: m => inA(m) && inB(m) }],
+      extra: (s, op) => {
+        const i = [...s.A].filter(x => s.B.has(x)).length, u = new Set([...s.A, ...s.B]).size;
+        const parts = [];
+        if (op.l === 'A ∪ B') parts.push(`${M(`n(A ∪ B) = n(A) + n(B) − n(A ∩ B)`)}: ${M(`${u} = ${s.A.size} + ${s.B.size} − ${i}`)} <span class="tag">JEE</span>`);
+        if (!i && s.A.size && s.B.size) parts.push(`<span class="ok">${M('A ∩ B = φ')}: A and B are disjoint.</span>`);
+        return parts.join('<br>');
+      },
+      goals: [
+        { id: 'p10a', text: 'Make A and B disjoint (both non-empty).', test: s => s.A.size && s.B.size && ![...s.A].some(x => s.B.has(x)), why: 'Then the two circles share no element.' },
+        { id: 'p10b', text: `Make ${M('A ∪ B = B')} with ${M('A ≠ B')} and A non-empty.`, test: s => s.A.size && !setEq(s.A, s.B) && setEq(new Set([...s.A, ...s.B]), s.B), why: 'A ∪ B = B exactly when A ⊂ B (and then A ∩ B = A).' },
+      ] }) },
+  { toc: 'Difference and complement', sec: 'NCERT §1.9.3, §1.10', title: 'Difference and Complement',
+    html: `<div class="def"><div>${M('A − B = {x : x ∈ A and x ∉ B}')}: in A but not in B.</div><div>${M("A′ = {x : x ∈ U and x ∉ A} = U − A")}.</div></div>`,
+    tool: el => toolOps(el, {
+      N: 10, A: [1, 2, 3, 4, 5, 6], B: [2, 4, 6, 8],
+      ops: [{ l: 'A − B', p: m => inA(m) && !inB(m) }, { l: 'B − A', p: m => inB(m) && !inA(m) }, { l: 'A′', p: m => !inA(m) }, { l: 'B′', p: m => !inB(m) }],
+      extra: (s, op) => {
+        const AmB = sorted(s.A).filter(x => !s.B.has(x)), BmA = sorted(s.B).filter(x => !s.A.has(x));
+        if (op.l === 'A − B' || op.l === 'B − A') return setEq(new Set(AmB), new Set(BmA)) ? `${M('A − B = B − A')} here — only possible when ${M('A = B')}.` : `${M(`A − B = ${roster(AmB)}`)} but ${M(`B − A = ${roster(BmA)}`)}: order matters.`;
+        const X = op.l === 'A′' ? 'A' : 'B';
+        return `${M(`${X} ∪ ${X}′ = U`)} and ${M(`${X} ∩ ${X}′ = φ`)}.`;
+      },
+      goals: [
+        { id: 'p11a', text: `Make ${M('A − B = φ')} with A non-empty.`, test: s => s.A.size && subset(s.A, s.B), why: 'A − B = φ exactly when A ⊂ B.' },
+        { id: 'p11b', text: `Make ${M("B = A′")} (A ≠ φ, A ≠ U).`, test: s => s.A.size && s.A.size < s.U.size && setEq(s.B, new Set([...s.U].filter(x => !s.A.has(x)))), why: 'Now A ∪ B = U and A ∩ B = φ.' },
+      ] }) },
+  { toc: 'Laws of union and intersection', sec: 'NCERT §1.9', title: 'Laws of Union and Intersection',
+    html: `<p>Each law says two expressions give the <b>same set</b> for <i>every</i> choice of sets. A Venn diagram shows every possible region at once — so if the shadings match, the law holds.</p>`,
+    tool: el => toolLaws(el, [
+      { name: 'Commutative', n: 2, lhs: { t: 'A ∪ B', steps: [['A ∪ B', m => inA(m) || inB(m)]] }, rhs: { t: 'B ∪ A', steps: [['B ∪ A', m => inB(m) || inA(m)]] }, note: 'Likewise A ∩ B = B ∩ A.' },
+      { name: 'Associative', n: 3, lhs: { t: '(A ∪ B) ∪ C', steps: [['A ∪ B', m => inA(m) || inB(m)], ['(A ∪ B) ∪ C', m => inA(m) || inB(m) || inC(m)]] }, rhs: { t: 'A ∪ (B ∪ C)', steps: [['B ∪ C', m => inB(m) || inC(m)], ['A ∪ (B ∪ C)', m => inA(m) || inB(m) || inC(m)]] }, note: 'Likewise (A ∩ B) ∩ C = A ∩ (B ∩ C).' },
+      { name: 'Distributive', n: 3, lhs: { t: 'A ∩ (B ∪ C)', steps: [['B ∪ C', m => inB(m) || inC(m)], ['A ∩ (B ∪ C)', m => inA(m) && (inB(m) || inC(m))]] }, rhs: { t: '(A ∩ B) ∪ (A ∩ C)', steps: [['A ∩ B', m => inA(m) && inB(m)], ['A ∩ C', m => inA(m) && inC(m)], ['(A ∩ B) ∪ (A ∩ C)', m => (inA(m) && inB(m)) || (inA(m) && inC(m))]] }, note: '∩ distributes over ∪ (NCERT Fig 1.7).' },
+      { name: 'Distributive (∪ over ∩)', n: 3, lhs: { t: 'A ∪ (B ∩ C)', steps: [['B ∩ C', m => inB(m) && inC(m)], ['A ∪ (B ∩ C)', m => inA(m) || (inB(m) && inC(m))]] }, rhs: { t: '(A ∪ B) ∩ (A ∪ C)', steps: [['A ∪ B', m => inA(m) || inB(m)], ['A ∪ C', m => inA(m) || inC(m)], ['(A ∪ B) ∩ (A ∪ C)', m => (inA(m) || inB(m)) && (inA(m) || inC(m))]] } },
+      { name: 'Idempotent', n: 2, lhs: { t: 'A ∪ A', steps: [['A ∪ A', inA]] }, rhs: { t: 'A', steps: [['A', inA]] }, note: 'Likewise A ∩ A = A.' },
+      { name: 'Identity', n: 2, lhs: { t: 'A ∪ φ', steps: [['A ∪ φ', inA]] }, rhs: { t: 'A', steps: [['A', inA]] }, note: 'φ is the identity for ∪; U is the identity for ∩: A ∩ U = A.' },
+      { name: 'Laws of U and φ', n: 2, lhs: { t: 'U ∪ A', steps: [['U ∪ A', () => true]] }, rhs: { t: 'U', steps: [['U', () => true]] }, note: 'Likewise φ ∩ A = φ.' },
+    ]) },
+  { toc: "Complement laws and De Morgan's laws", sec: 'NCERT §1.10', title: "Complement Laws and De Morgan's Laws",
+    html: `<div class="def"><div>${M("A ∪ A′ = U")}, ${M("A ∩ A′ = φ")}, ${M("(A′)′ = A")}, ${M("φ′ = U")}, ${M("U′ = φ")}</div><div><b>De Morgan:</b> ${M("(A ∪ B)′ = A′ ∩ B′")}, ${M("(A ∩ B)′ = A′ ∪ B′")}</div></div>`,
+    tool: el => toolLaws(el, [
+      { name: 'De Morgan (i)', n: 2, lhs: { t: '(A ∪ B)′', steps: [['A ∪ B', m => inA(m) || inB(m)], ['(A ∪ B)′', m => !(inA(m) || inB(m))]] }, rhs: { t: 'A′ ∩ B′', steps: [['A′', m => !inA(m)], ['B′', m => !inB(m)], ['A′ ∩ B′', m => !inA(m) && !inB(m)]] } },
+      { name: 'De Morgan (ii)', n: 2, lhs: { t: '(A ∩ B)′', steps: [['A ∩ B', m => inA(m) && inB(m)], ['(A ∩ B)′', m => !(inA(m) && inB(m))]] }, rhs: { t: 'A′ ∪ B′', steps: [['A′', m => !inA(m)], ['B′', m => !inB(m)], ['A′ ∪ B′', m => !inA(m) || !inB(m)]] } },
+      { name: 'A ∪ A′ = U', n: 2, lhs: { t: 'A ∪ A′', steps: [['A', inA], ['A′', m => !inA(m)], ['A ∪ A′', () => true]] }, rhs: { t: 'U', steps: [['U', () => true]] } },
+      { name: 'A ∩ A′ = φ', n: 2, lhs: { t: 'A ∩ A′', steps: [['A', inA], ['A′', m => !inA(m)], ['A ∩ A′', () => false]] }, rhs: { t: 'φ', steps: [['φ', () => false]] }, note: 'Nothing is shaded on either side: the empty set.' },
+      { name: '(A′)′ = A', n: 2, lhs: { t: '(A′)′', steps: [['A′', m => !inA(m)], ['(A′)′', inA]] }, rhs: { t: 'A', steps: [['A', inA]] } },
+    ]) },
+  { toc: 'Practice: shade it!', sec: 'Practice', title: 'Shade It!',
+    html: `<p>Read the expression, then shade exactly its region. Work from the innermost brackets outward.</p>`,
+    tool: toolShade },
+  { toc: 'All subsets of a set', sec: 'NCERT Misc. Ex. 24 · JEE', title: 'All Subsets of a Set',
+    html: `<div class="def"><div>A set with ${M('n')} elements has exactly ${M('2ⁿ')} subsets, counting ${M('φ')} and the set itself.</div><div><span class="tag">JEE</span> The set of all subsets of A is its <b>power set</b> ${M('P(A)')}, so ${M('n(P(A)) = 2ⁿ')}.</div></div>`,
+    tool: toolPower },
+  { toc: 'Chapter check', sec: 'Review', title: 'Chapter Check',
+    html: `<p>Ten questions in board-exam style. Each answer comes with the reason.</p>`,
+    tool: toolQuiz },
+];
+
+/* =====================================================================
+   Build pages
+   ===================================================================== */
+const book = $('#book');
+const STOP = 'button, input, select, textarea, a, label, [data-interactive]';
+
+pages.forEach((p, i) => {
+  const page = document.createElement('div');
+  page.className = 'page';
+  const inner = document.createElement('div');
+  inner.className = 'page-in';
+  inner.innerHTML = `<div class="rh"><span>Sets</span><span>${p.sec}</span></div><div class="pbody"></div><div class="pfoot">${i + 1}</div>`;
+  const body = inner.querySelector('.pbody');
+  if (i === 0) {
+    body.innerHTML = `<div class="cover-k">Class 11 Mathematics · NCERT Chapter 1</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <h1 class="cover-t">Sets</h1>
+        <svg viewBox="0 0 120 80" width="96" aria-hidden="true"><circle cx="45" cy="34" r="24" fill="rgba(217,119,6,.18)" stroke="#B45309" stroke-width="2"/><circle cx="75" cy="34" r="24" fill="rgba(30,58,138,.12)" stroke="#1E3A8A" stroke-width="2"/><circle cx="60" cy="56" r="24" fill="rgba(15,118,110,.12)" stroke="#0F766E" stroke-width="2"/></svg>
+      </div>
+      <p class="cover-q">The language in which the rest of mathematics is written.</p>
+      <ol class="toc">${pages.map((q, k) => q.toc ? `<li><button data-go="${k}"><span class="tk" data-tick="${k}"></span><span class="tl">${q.toc}</span><span class="dl"></span><span class="tp">${k + 1}</span></button></li>` : '').join('')}</ol>
+      <div class="howto"><b>Turning pages:</b> drag a page from its corner, scroll, or use the ← → keys. On a phone, swipe. Every page has something to try — your progress is kept on this device.</div>`;
+  } else {
+    body.innerHTML = `<h2 class="pt">${p.title}</h2>${p.html}<div class="tool"></div>${p.after || ''}`;
+    p.tool(body.querySelector('.tool'));
+  }
+  page.appendChild(inner);
+  /* interactive controls must not start a page turn */
+  page.addEventListener('mousedown', e => { if (e.target.closest(STOP)) e.stopPropagation(); });
+  page.addEventListener('touchstart', e => { if (e.target.closest(STOP)) e.stopPropagation(); }, { passive: true });
+  book.appendChild(page);
+});
+
+const pageGoals = { 5: ['p6a', 'p6b', 'p6c'], 7: ['p8a', 'p8b', 'p8c'], 8: ['p9a', 'p9b'], 9: ['p10a', 'p10b'], 10: ['p11a', 'p11b'] };
+refreshContents = () => {
+  pages.forEach((p, k) => {
+    const t = book.querySelector(`[data-tick="${k}"]`);
+    if (!t) return;
+    let mark = '';
+    if (pageGoals[k]) mark = pageGoals[k].every(g => progress.goals[g]) ? '✓' : (progress.visited[k] ? '·' : '');
+    else if (k === pages.length - 1) mark = progress.quiz >= 7 ? '✓' : (progress.visited[k] ? '·' : '');
+    else mark = progress.visited[k] ? '✓' : '';
+    t.textContent = mark;
+  });
+};
+refreshContents();
+
+/* =====================================================================
+   Page-turn engine
+   ===================================================================== */
+const wrap = $('#bookWrap');
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hashPage = (() => { const m = /^#p(\d+)$/.exec(location.hash); return m ? Math.min(Math.max(+m[1] - 1, 0), pages.length - 1) : 0; })();
+const availW = wrap.clientWidth - 16;
+const top = Math.max(wrap.getBoundingClientRect().top, 0);
+const availH = window.innerHeight - top - 16;
+const portrait = availW < 780;
+let pw, ph;
+if (portrait) { pw = Math.min(availW, 560); ph = Math.min(Math.max(availH, 560), 940); }
+else { ph = Math.min(Math.max(availH, 520), 800); pw = Math.min(Math.round(ph * 0.78), Math.floor(availW / 2)); }
+book.style.width = '100%';
+book.style.maxWidth = (portrait ? pw : pw * 2) + 'px';
+book.style.height = ph + 'px';
+if (portrait) $('#bkHint').textContent = 'Swipe or drag a corner to turn the page';
+
+const pageFlip = new St.PageFlip(book, {
+  width: pw, height: ph, size: 'stretch',
+  minWidth: portrait ? Math.ceil(pw * 0.55) : Math.floor(pw * 0.9), maxWidth: pw,
+  minHeight: 300, maxHeight: ph,
+  usePortrait: true, showCover: false, autoSize: true,
+  mobileScrollSupport: true, disableFlipByClick: true, showPageCorners: true,
+  flippingTime: reduce ? 350 : 800, maxShadowOpacity: 0.45, startPage: hashPage,
+});
+pageFlip.loadFromHTML(book.querySelectorAll('.page'));
+window.pageFlip = pageFlip;
+
+const pageEls = [...book.querySelectorAll('.page')];
+function sideClasses() {
+  const land = pageFlip.getOrientation() === 'landscape';
+  pageEls.forEach((el, i) => { el.classList.toggle('left', land && i % 2 === 0); el.classList.toggle('right', !land || i % 2 === 1); });
+}
+let flipState = 'read';
+function onPage(i) {
+  const n = pages.length;
+  const land = pageFlip.getOrientation() === 'landscape';
+  const l = land ? i - (i % 2) : i;
+  $('#pageCounter').textContent = land ? `${l + 1}–${Math.min(l + 2, n)} / ${n}` : `${i + 1} / ${n}`;
+  [l, land ? l + 1 : l].forEach(k => { if (k < n) progress.visited[k] = true; });
+  save(); refreshContents();
+  history.replaceState(null, '', '#p' + (i + 1));
+}
+pageFlip.on('flip', e => onPage(e.data));
+pageFlip.on('changeOrientation', () => { sideClasses(); onPage(pageFlip.getCurrentPageIndex()); });
+pageFlip.on('changeState', e => { flipState = e.data; });
+sideClasses();
+onPage(pageFlip.getCurrentPageIndex());
+
+$('#btnNext').addEventListener('click', () => pageFlip.flipNext('bottom'));
+$('#btnPrev').addEventListener('click', () => pageFlip.flipPrev('bottom'));
+$('#btnToc').addEventListener('click', () => pageFlip.flip(0, 'bottom'));
+book.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) pageFlip.flip(+g.dataset.go, 'bottom'); });
+
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input, textarea, select') || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); pageFlip.flipNext('bottom'); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); pageFlip.flipPrev('bottom'); }
+  else if (e.key === 'Home') { e.preventDefault(); pageFlip.flip(0, 'bottom'); }
+});
+
+/* scroll to turn — but let a page scroll first if its content is taller than the page */
+function canScroll(t, dy) {
+  for (let n = t; n && n !== wrap; n = n.parentElement) {
+    if (n.scrollHeight > n.clientHeight + 2) {
+      const oy = getComputedStyle(n).overflowY;
+      if (oy === 'auto' || oy === 'scroll') {
+        if (dy > 0 && n.scrollTop + n.clientHeight < n.scrollHeight - 1) return true;
+        if (dy < 0 && n.scrollTop > 0) return true;
+      }
+    }
+  }
+  return false;
+}
+let wheelAcc = 0, wheelLock = 0;
+wrap.addEventListener('wheel', e => {
+  if (e.ctrlKey) return;
+  const d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+  if (canScroll(e.target, d)) return;
+  e.preventDefault();
+  const now = Date.now();
+  if (now < wheelLock || flipState !== 'read') { wheelAcc = 0; return; }
+  wheelAcc += d;
+  if (Math.abs(wheelAcc) > 40) {
+    wheelAcc > 0 ? pageFlip.flipNext('bottom') : pageFlip.flipPrev('bottom');
+    wheelAcc = 0; wheelLock = now + (reduce ? 450 : 950);
+  }
+}, { passive: false });
+
+/* a different layout (phone ↔ desktop) needs different page proportions */
+let rT;
+window.addEventListener('resize', () => {
+  clearTimeout(rT);
+  rT = setTimeout(() => { if ((wrap.clientWidth - 16 < 780) !== portrait) location.reload(); }, 350);
+});
+})();
+</script>
+</body>
+</html>

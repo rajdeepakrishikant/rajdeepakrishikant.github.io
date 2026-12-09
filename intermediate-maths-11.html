@@ -133,7 +133,7 @@ const $ = s => document.querySelector(s);
 const SETS = 'intermediate-maths-sets.html';
 const setsSecs = ['What is a set?', 'Roster and set-builder form', 'Empty, finite and infinite sets', 'Equal sets', 'Subsets',
   'Subsets of R', 'Intervals', 'Universal set and Venn diagrams', 'Union and intersection', 'Difference of sets',
-  'Complement of a set', 'Laws of union and intersection', "De Morgan's laws", 'Practice: shading expressions', 'Counting subsets'];
+  'Complement of a set', 'Laws of union and intersection', "De Morgan's laws", 'Reading Venn regions', 'Counting subsets'];
 const CHAPTERS = [
   { n: 1, t: 'Sets', href: SETS + '#p2',
     secs: setsSecs.map((s, k) => [`1.${k + 1}`, s, `${SETS}#p${3 + 2 * k}`]).concat([['', 'Summary and chapter check', `${SETS}#p33`]]) },
@@ -192,7 +192,7 @@ pages.push({ hard: true, back: true, html: `<div class="back">
 
 const FIRST_CONTENTS = pages.findIndex(p => p.contents);
 const book = $('#book');
-const STOP = 'button, input, select, textarea, a, label, [data-interactive]';
+const STOP = 'button, input, select, textarea, a, label, [data-interactive], .row, .sel, .steps, .two, .qc, .qcard, .toc, .goals, .grid, .tiles, .out, .opt';
 pages.forEach((p, i) => {
   const page = document.createElement('div');
   page.className = 'page' + (p.hard ? ' hard' : '');
@@ -235,7 +235,7 @@ const pageFlip = new St.PageFlip(book, {
   width: pw, height: ph, size: 'stretch',
   minWidth: Math.ceil(pw * 0.55), maxWidth: pw, minHeight: 300, maxHeight: ph,
   usePortrait: true, showCover: true, autoSize: true,
-  mobileScrollSupport: true, disableFlipByClick: true, showPageCorners: true,
+  mobileScrollSupport: true, disableFlipByClick: true, showPageCorners: false,
   flippingTime: reduce ? 350 : 900, maxShadowOpacity: 0.45, startPage: hashPage,
 });
 pageFlip.loadFromHTML(book.querySelectorAll('.page'));

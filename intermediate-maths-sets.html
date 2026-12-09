@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sets | Mathematics Class 11 | Dr. Rishikant Rajdeepak</title>
+  <title>Sets | Mathematics Class XI | Dr. Rishikant Rajdeepak</title>
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-KFVC3ZDESG"></script>
@@ -20,195 +20,188 @@
 
   <style>
     /* ------------------------------------------------------------------
-       Palette — one meaning per colour
-       ink: text · A teal · B navy · C plum · gold: the answer / highlight · crimson: error
+       Text and lines are dark; filled areas are light.
+       A teal · B navy · C plum · gold fill = the result · crimson = error
        ------------------------------------------------------------------ */
     :root {
-      --ink: #0F172A; --ink2: #334155; --mut: #64748B;
-      --paper: #FFFDF8; --desk: #EDE6D6; --rule: #E6DCC4; --rh: #9A8458;
-      --A: #0F766E; --Af: rgba(15,118,110,0.10); --As: #CCEDE9;
-      --B: #1E3A8A; --Bf: rgba(30,58,138,0.09); --Bs: #DCE5F7;
-      --C: #7C3A6E; --Cf: rgba(124,58,110,0.09);
-      --gold: #D97706; --goldd: #B45309; --golds: #FDF0CF; --ans: rgba(245,190,70,0.62);
-      --red: #BE123C; --reds: #FFE4E6;
+      --ink: #0F172A; --ink2: #1E293B; --mut: #334155; --line: #334155;
+      --paper: #FFFDF8; --desk: #EDE6D6; --rh: #5B4A2A;
+      --A: #0F766E; --As: #DDF3EF; --B: #1E3A8A; --Bs: #E3EAFA; --C: #6B2F5F;
+      --gold: #D97706; --goldd: #92400E; --golds: #FEF3D6;
+      --red: #BE123C; --reds: #FFE8EB;
       --serif: Georgia, 'Times New Roman', serif;
       --math: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif;
     }
     body.sets-book { background: var(--desk); margin: 0; }
 
-    /* top bar — one compact row */
-    .book-topbar {
-      max-width: 1600px; margin: 0 auto; padding: 6px 14px; height: 40px; box-sizing: border-box;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    }
+    .book-topbar { max-width: 1600px; margin: 0 auto; padding: 6px 14px; height: 40px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .crumb { font-size: 0.86rem; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .crumb a { color: var(--goldd); text-decoration: none; font-weight: 700; }
     .crumb a:hover { text-decoration: underline; }
     .crumb b { color: var(--ink); }
     .book-ctrls { display: flex; align-items: center; gap: 6px; flex: none; }
-    .bk-btn {
-      cursor: pointer; border: 1px solid #CDBF9F; background: var(--paper); color: var(--ink);
-      padding: 4px 11px; border-radius: 6px; font-size: 0.86rem; font-weight: 700; line-height: 1.2; font-family: inherit;
-    }
-    .bk-btn:hover { background: var(--golds); border-color: var(--gold); }
+    .bk-btn { cursor: pointer; border: 1px solid var(--line); background: var(--paper); color: var(--ink); padding: 4px 11px; border-radius: 4px; font-size: 0.86rem; font-weight: 700; line-height: 1.2; font-family: inherit; }
+    .bk-btn:hover { background: var(--golds); }
     .bk-count { font-size: 0.86rem; font-weight: 700; color: var(--ink); min-width: 68px; text-align: center; }
-
     #bookWrap { display: flex; justify-content: center; padding: 0 12px 14px; }
     #book { margin: 0 auto; }
 
-    /* ------------------------------------------------------------------
-       Page — every size is in em, scaled from --fs (set from page width)
-       ------------------------------------------------------------------ */
+    /* page */
     .page { background: var(--paper); color: var(--ink); overflow: hidden; font-size: var(--fs, 17px); }
     .page.left  { background: linear-gradient(to left,  rgba(110,86,40,0.15), rgba(110,86,40,0) 5%), var(--paper); }
     .page.right { background: linear-gradient(to right, rgba(110,86,40,0.15), rgba(110,86,40,0) 5%), var(--paper); }
     .page-in { height: 100%; display: flex; flex-direction: column; padding: 0.85em 2.1em 0.55em; box-sizing: border-box; }
-    .rh {
-      display: flex; justify-content: space-between; font-size: 0.68em; letter-spacing: 0.14em; text-transform: uppercase;
-      color: var(--rh); border-bottom: 1px solid var(--rule); padding-bottom: 0.4em; margin-bottom: 0.9em; flex: none;
-    }
-    .pbody { flex: 1; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: #D9CDB0 transparent; }
+    .rh { display: flex; justify-content: space-between; font-size: 0.68em; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rh); border-bottom: 1px solid #CDBF9F; padding-bottom: 0.4em; margin-bottom: 0.9em; flex: none; }
+    .pbody { flex: 1; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: #CDBF9F transparent; display: flex; flex-direction: column; }
+    .pbody > .grow { flex: 1; }
     .pfoot { font-size: 0.72em; color: var(--rh); padding-top: 0.3em; flex: none; }
     .left .pfoot { text-align: left; } .right .pfoot { text-align: right; }
 
-    .pt { font-family: var(--serif); font-size: 1.7em; line-height: 1.15; color: var(--ink); margin: 0 0 0.35em; font-weight: 700; }
-    .pt .pn { color: var(--gold); margin-right: 0.35em; }
+    .pt { font-family: var(--serif); font-size: 1.7em; line-height: 1.15; color: var(--ink); margin: 0 0 0.4em; font-weight: 700; }
+    .pt .pn { color: var(--goldd); margin-right: 0.35em; }
     .lead { font-family: var(--serif); font-style: italic; font-size: 1.04em; color: var(--ink2); line-height: 1.45; margin: 0 0 0.7em; }
-    .pbody p, .pbody li { font-size: 1em; line-height: 1.55; color: var(--ink2); margin: 0 0 0.55em; }
-    .def {
-      border-left: 0.22em solid var(--gold); background: #FFF6E3; padding: 0.5em 0.8em; border-radius: 0 0.4em 0.4em 0;
-      line-height: 1.55; color: var(--ink); margin: 0.2em 0 0.75em;
-    }
+    .pbody p, .pbody li { font-size: 1em; line-height: 1.55; color: var(--ink2); margin: 0 0 0.5em; }
+    .def { border: 1px solid var(--B); border-left-width: 4px; background: #F1F5FD; padding: 0.5em 0.8em; border-radius: 0 0.35em 0.35em 0; color: var(--ink); margin: 0.2em 0 0.7em; }
     .def p { color: var(--ink) !important; margin: 0 0 0.3em !important; }
     .def p:last-child { margin-bottom: 0 !important; }
-    .ex { border: 1px solid var(--rule); border-radius: 0.45em; padding: 0.45em 0.8em; margin: 0 0 0.7em; background: #fff; }
-    .ex-h { font-size: 0.7em; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mut); margin-bottom: 0.15em; }
+    .ex { border: 1px solid var(--line); border-radius: 0.35em; padding: 0.45em 0.8em; margin: 0 0 0.7em; background: #FFFCF4; }
+    .ex-h { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); margin-bottom: 0.15em; }
     .ex p { margin: 0 0 0.25em !important; }
     .m { font-family: var(--math); font-size: 1.06em; white-space: nowrap; }
-    .note { font-size: 0.86em !important; color: var(--mut) !important; }
-    .tag { display: inline-block; font-size: 0.66em; font-weight: 800; letter-spacing: 0.06em; color: var(--B); background: var(--Bs); border-radius: 0.3em; padding: 0.05em 0.4em; vertical-align: 0.15em; }
+    .note { font-size: 0.9em !important; color: var(--ink2) !important; font-style: italic; }
+    .tag { display: inline-block; font-size: 0.66em; font-weight: 800; letter-spacing: 0.06em; color: var(--B); background: var(--Bs); border: 1px solid var(--B); border-radius: 0.2em; padding: 0 0.35em; vertical-align: 0.15em; font-style: normal; }
     .ok { color: var(--goldd); font-weight: 700; }
     .bad { color: var(--red); font-weight: 700; }
+    .facts { margin: 0 0 0.6em; padding-left: 1.1em; }
+    .facts li { margin-bottom: 0.2em !important; }
 
-    /* right (explore) pages */
-    .xh { font-size: 0.72em; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--goldd); margin: 0 0 0.25em; }
-    .xt { font-family: var(--serif); font-size: 1.25em; font-weight: 700; color: var(--ink); margin: 0 0 0.3em; }
-    .xs { font-size: 0.88em; color: var(--mut); margin: 0 0 0.5em; line-height: 1.45; }
-    .vz { width: 100%; height: auto; display: block; max-height: 15.5em; margin: 0.2em auto 0.3em; }
-    .vz.click, .vz [data-el] { cursor: pointer; }
-    .vz-u { fill: #fff; stroke: #CBBF9F; stroke-width: 1.5; }
+    /* figures on concept pages */
+    .fig { margin: 0.2em 0 0.7em; }
+    .fig svg { width: 100%; height: auto; display: block; max-height: 9.5em; margin: 0 auto; }
+    .figrow { display: grid; gap: 0.6em; }
+    .figrow .vz { max-height: 6.4em; }
+    .figcap { font-size: 0.82em; color: var(--ink2); text-align: center; margin-top: 0.25em; line-height: 1.35; }
+    .figcap b { color: var(--ink); }
+    .fc { text-align: center; font-family: var(--math); font-size: 1.02em; color: var(--ink); margin-top: 0.15em; }
+    .forms { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.5em; align-items: stretch; }
+    .forms .card { border: 1px solid var(--line); border-radius: 0.35em; padding: 0.45em 0.6em; background: #fff; }
+    .forms .card h4 { margin: 0 0 0.25em; font-size: 0.74em; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); }
+    .forms .arrow { align-self: center; font-size: 1.4em; color: var(--ink); }
+    .kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5em; }
+    .kinds .card { border: 1px solid var(--line); border-radius: 0.35em; padding: 0.4em 0.4em 0.35em; background: #fff; text-align: center; }
+    .kinds .big { font-family: var(--math); font-size: 1.15em; color: var(--ink); min-height: 1.6em; display: flex; align-items: center; justify-content: center; }
+    .kinds .cap { font-size: 0.78em; color: var(--ink2); margin-top: 0.2em; }
+
+    /* activity pages */
+    .xt { font-family: var(--serif); font-size: 1.3em; font-weight: 700; color: var(--ink); margin: 0 0 0.35em; }
+    .vz { width: 100%; height: auto; display: block; max-height: 14em; margin: 0.2em auto 0.3em; }
+    .vz.click { cursor: pointer; }
+    .vz-u { fill: #fff; stroke: #334155; stroke-width: 1.6; }
     .vz circle { transition: cx .55s ease, cy .55s ease, r .55s ease; }
-    .vz-o { stroke-width: 2.8; }
+    .vz-o { stroke-width: 2.4; }
     .vz-o.k0 { stroke: var(--A); } .vz-o.k1 { stroke: var(--B); } .vz-o.k2 { stroke: var(--C); }
     .vz-o.dash { stroke-dasharray: 6 5; }
-    .vz-t.k0 { fill: var(--Af); } .vz-t.k1 { fill: var(--Bf); } .vz-t.k2 { fill: var(--Cf); }
+    .vz-t.k0 { fill: rgba(15,118,110,0.07); } .vz-t.k1 { fill: rgba(30,58,138,0.06); } .vz-t.k2 { fill: rgba(107,47,95,0.06); }
     .vz-reg { transition: opacity .45s ease; }
-    .vz-l { font-family: var(--math); font-size: 22px; font-weight: 700; transition: x .55s, y .55s; }
-    .vz-l.k0 { fill: var(--A); } .vz-l.k1 { fill: var(--B); } .vz-l.k2 { fill: var(--C); } .vz-l.ku { fill: #8A7A55; }
-    .tok { transition: transform .6s cubic-bezier(.2,.8,.2,1); }
-    .tok rect { fill: #fff; stroke: #B9AE92; stroke-width: 1.4; transition: fill .3s, stroke .3s; }
-    .tok text { font-family: var(--math); font-size: 15px; font-weight: 700; fill: var(--ink); pointer-events: none; }
-    .tok.hit rect { fill: #FCE7B2; stroke: var(--goldd); stroke-width: 2; }
-    .tok.dim rect { fill: #F8F6F0; stroke: #DDD5C3; } .tok.dim text { fill: #A8A090; }
-    .tok.bad rect { fill: var(--reds); stroke: var(--red); stroke-width: 2; } .tok.bad text { fill: var(--red); }
-    .tok.inA rect { fill: var(--As); stroke: var(--A); } .tok.inB rect { fill: var(--Bs); stroke: var(--B); }
+    .vz-l { font-family: var(--math); font-size: 22px; font-weight: 700; }
+    .mini .vz-l { font-size: 34px; }
+    .vz-l.k0 { fill: var(--A); } .vz-l.k1 { fill: var(--B); } .vz-l.k2 { fill: var(--C); } .vz-l.ku { fill: #334155; }
+    .tok { transition: transform .6s cubic-bezier(.2,.8,.2,1); cursor: pointer; }
+    .tok rect { fill: transparent; stroke: none; }
+    .tok text { font-family: var(--math); font-size: 17px; font-weight: 500; fill: var(--ink); pointer-events: none; transition: fill .3s; }
+    .tok.hit text { font-weight: 700; fill: #0F172A; }
+    .tok.dim text { fill: #334155; }
+    .tok.inA text { fill: var(--A); font-weight: 700; } .tok.inB text { fill: var(--B); font-weight: 700; } .tok.inAB text { fill: #0F172A; font-weight: 700; }
+    .tok.bad text { fill: var(--red); font-weight: 700; text-decoration: underline; }
 
-    .chips { display: flex; flex-wrap: wrap; gap: 0.25em; align-items: center; margin: 0.2em 0; }
-    .chip-lbl { font-family: var(--math); font-weight: 700; width: 1.2em; font-size: 1.1em; }
-    .chip {
-      cursor: pointer; min-width: 1.75em; height: 1.75em; padding: 0 0.35em; border-radius: 0.9em; border: 1.5px solid #D6CBB1;
-      background: #fff; color: var(--ink2); font-size: 0.86em; font-weight: 700; font-family: inherit; transition: background .2s, border-color .2s;
-    }
-    .chip:hover { border-color: var(--gold); }
-    .chip.onA { background: var(--As); border-color: var(--A); color: var(--A); }
-    .chip.onB { background: var(--Bs); border-color: var(--B); color: var(--B); }
-    .chip.onAB { background: linear-gradient(135deg, var(--As) 50%, var(--Bs) 50%); border-color: var(--ink); color: var(--ink); }
-    .pill {
-      cursor: pointer; border: 1.5px solid #D6CBB1; background: #fff; color: var(--ink); border-radius: 0.4em;
-      padding: 0.2em 0.6em; font-size: 0.86em; font-weight: 700; font-family: inherit;
-    }
-    .pill.mth { font-family: var(--math); font-size: 0.95em; }
-    .pill:hover { border-color: var(--gold); }
-    .pill.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .sel { display: flex; flex-wrap: wrap; gap: 0.22em; align-items: center; margin: 0.18em 0; }
+    .sel-l { font-family: var(--math); font-weight: 700; width: 1.2em; font-size: 1.1em; }
+    .tg { cursor: pointer; min-width: 1.85em; height: 1.75em; padding: 0 0.3em; border-radius: 0.2em; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 0.86em; font-weight: 600; font-family: var(--math); transition: background .2s; }
+    .tg:hover { background: #F8F4EA; }
+    .tg.onA { background: var(--As); border-color: var(--A); color: #0B4F49; font-weight: 800; }
+    .tg.onB { background: var(--Bs); border-color: var(--B); color: #14286B; font-weight: 800; }
+    .btn { cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 0.25em; padding: 0.18em 0.55em; font-size: 0.86em; font-weight: 600; font-family: inherit; }
+    .btn.mth { font-family: var(--math); font-size: 0.95em; font-weight: 500; }
+    .btn:hover { background: #F8F4EA; }
+    .btn.on { background: var(--ink); color: #fff; border-color: var(--ink); }
     .row { display: flex; flex-wrap: wrap; gap: 0.3em; align-items: center; margin: 0.3em 0; }
     .row.c { justify-content: center; }
-    .inp { border: 1.5px solid #D6CBB1; border-radius: 0.4em; padding: 0.25em 0.5em; font-size: 0.92em; font-weight: 600; color: var(--ink); background: #fff; font-family: inherit; min-width: 0; }
-    .inp:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(217,119,6,0.15); }
-    .step { display: inline-flex; align-items: center; border: 1.5px solid #D6CBB1; border-radius: 0.4em; overflow: hidden; background: #fff; font-size: 0.9em; }
+    .inp { border: 1px solid var(--line); border-radius: 0.25em; padding: 0.22em 0.5em; font-size: 0.92em; font-weight: 600; color: var(--ink); background: #fff; font-family: inherit; min-width: 0; }
+    .inp:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+    .step { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 0.25em; overflow: hidden; background: #fff; font-size: 0.9em; }
     .step button { border: none; background: #fff; cursor: pointer; width: 1.7em; height: 1.7em; font-size: 1.05em; font-weight: 700; color: var(--ink); }
     .step button:hover { background: var(--golds); }
     .step span { min-width: 2em; text-align: center; font-weight: 800; }
-    .out { background: #fff; border: 1px solid var(--rule); border-radius: 0.45em; padding: 0.4em 0.7em; margin: 0.35em 0; font-size: 0.95em; line-height: 1.5; color: var(--ink); }
+    .out { background: #fff; border: 1px solid var(--line); border-radius: 0.3em; padding: 0.4em 0.7em; margin: 0.35em 0; font-size: 0.95em; line-height: 1.5; color: var(--ink); min-height: 1.5em; }
     .out .big { font-family: var(--math); font-size: 1.12em; font-weight: 700; }
-    .lbl { font-size: 0.86em; color: var(--mut); }
+    .lbl { font-size: 0.9em; color: var(--ink2); }
 
-    .goals { margin-top: 0.45em; border-top: 1px dashed var(--rule); padding-top: 0.35em; }
-    .gh { font-size: 0.68em; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mut); margin-bottom: 0.15em; }
-    .goal { display: flex; gap: 0.45em; font-size: 0.88em; color: var(--ink2); line-height: 1.4; margin: 0.1em 0; }
-    .gk { width: 1em; flex: none; color: #C5B997; font-weight: 800; }
+    .goals { margin-top: 0.5em; border-top: 1px solid #CDBF9F; padding-top: 0.35em; }
+    .gh { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); margin-bottom: 0.15em; }
+    .goal { display: flex; gap: 0.45em; font-size: 0.9em; color: var(--ink2); line-height: 1.4; margin: 0.12em 0; }
+    .gk { width: 1em; flex: none; color: var(--ink2); font-weight: 800; }
     .goal.done .gk { color: var(--goldd); }
     .why { display: block; color: var(--goldd); font-style: italic; font-size: 0.95em; }
 
-    /* quick check (concept pages) */
-    .qc { border-top: 1px solid var(--rule); padding-top: 0.5em; margin-top: 0.4em; }
-    .qc-h { font-size: 0.7em; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--goldd); margin-bottom: 0.2em; }
+    .qc { border-top: 1px solid #CDBF9F; padding-top: 0.5em; margin-top: 0.4em; }
+    .qc-h { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); margin-bottom: 0.2em; }
     .qc-q { font-size: 0.98em; color: var(--ink); line-height: 1.45; margin-bottom: 0.3em; }
     .qc-o { display: flex; flex-wrap: wrap; gap: 0.3em; }
-    .qo { cursor: pointer; border: 1.5px solid #D6CBB1; background: #fff; border-radius: 0.4em; padding: 0.2em 0.65em; font-family: var(--math); font-size: 0.98em; color: var(--ink); }
-    .qo:hover:not(:disabled) { border-color: var(--gold); }
+    .qo { cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 0.25em; padding: 0.18em 0.6em; font-family: var(--math); font-size: 0.98em; color: var(--ink); }
+    .qo:hover:not(:disabled) { background: #F8F4EA; }
     .qo.right { background: var(--golds); border-color: var(--goldd); font-weight: 700; }
     .qo.wrong { background: var(--reds); border-color: var(--red); }
     .qo:disabled { cursor: default; }
     .qc-f { font-size: 0.9em; margin-top: 0.3em; line-height: 1.45; color: var(--ink2); }
 
-    /* cards & quiz */
-    .qcard { border: 1px solid var(--rule); background: #fff; border-radius: 0.5em; padding: 0.4em 0.65em; margin: 0.3em 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25em 0.6em; }
+    .qcard { border: 1px solid var(--line); background: #fff; border-radius: 0.3em; padding: 0.35em 0.6em; margin: 0.25em 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.2em 0.6em; }
     .qcard .qt { font-size: 0.95em; color: var(--ink); line-height: 1.4; flex: 1 1 12em; }
     .qcard .qa { display: flex; gap: 0.25em; flex-wrap: wrap; margin-left: auto; }
     .qcard .fb { font-size: 0.88em; line-height: 1.4; flex: 1 1 100%; color: var(--ink2); }
-    .qcard.right { border-color: var(--gold); background: #FFFBF0; }
-    .qcard.wrong { border-color: #FDA4AF; background: #FFF6F7; }
-    .score { font-size: 0.9em; font-weight: 700; color: var(--ink); display: flex; justify-content: space-between; align-items: center; margin-top: 0.3em; gap: 0.5em; }
-    .opt { display: block; width: 100%; text-align: left; cursor: pointer; border: 1.5px solid #D6CBB1; background: #fff; border-radius: 0.45em; padding: 0.45em 0.75em; margin: 0.35em 0; font-size: 1em; color: var(--ink); font-family: var(--math); }
-    .opt:hover:not(:disabled) { border-color: var(--gold); }
+    .qcard.right { border-color: var(--goldd); background: #FFFBF0; }
+    .qcard.wrong { border-color: var(--red); background: #FFF6F7; }
+    .score { font-size: 0.92em; font-weight: 700; color: var(--ink); display: flex; justify-content: space-between; align-items: center; margin-top: 0.3em; gap: 0.5em; }
+    .opt { display: block; width: 100%; text-align: left; cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 0.3em; padding: 0.45em 0.75em; margin: 0.35em 0; font-size: 1em; color: var(--ink); font-family: var(--math); }
+    .opt:hover:not(:disabled) { background: #F8F4EA; }
     .opt.right { border-color: var(--goldd); background: var(--golds); font-weight: 700; }
     .opt.wrong { border-color: var(--red); background: var(--reds); }
     .opt:disabled { cursor: default; }
     .dots { display: flex; gap: 0.3em; margin: 0.2em 0 0.6em; }
-    .dots i { width: 0.6em; height: 0.6em; border-radius: 50%; background: #E7DFC9; display: block; }
-    .dots i.r { background: var(--gold); } .dots i.w { background: var(--red); } .dots i.c { outline: 2px solid var(--ink); outline-offset: 1px; }
+    .dots i { width: 0.6em; height: 0.6em; border-radius: 50%; background: #fff; border: 1px solid var(--line); display: block; }
+    .dots i.r { background: var(--gold); border-color: var(--goldd); } .dots i.w { background: var(--red); border-color: var(--red); } .dots i.c { outline: 2px solid var(--ink); outline-offset: 1px; }
 
-    /* grids & tiles */
     .grid { display: grid; gap: 0.2em; margin: 0.35em 0; }
-    .gc { cursor: pointer; height: 1.65em; border-radius: 0.3em; border: 1px solid #E7DFC9; background: #fff; font-size: 0.8em; font-weight: 700; color: #A8A090; font-family: inherit; padding: 0; transition: background .35s, color .35s, border-color .35s; }
-    .gc.in { background: #FCE7B2; border-color: var(--gold); color: #7C2D12; }
+    .gc { cursor: pointer; height: 1.65em; border-radius: 0.2em; border: 1px solid #94A3B8; background: #fff; font-size: 0.8em; font-weight: 600; color: var(--ink2); font-family: inherit; padding: 0; transition: background .35s, color .35s, border-color .35s; }
+    .gc.in { background: #FCE7B2; border-color: var(--goldd); color: #0F172A; font-weight: 800; }
     .gc.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
     .tiles { display: flex; flex-wrap: wrap; gap: 0.25em; margin: 0.35em 0; }
-    .tile { width: 1.9em; height: 1.9em; display: inline-flex; align-items: center; justify-content: center; border-radius: 0.3em; background: #FCE7B2; border: 1.5px solid var(--gold); font-weight: 800; color: #7C2D12; font-size: 0.95em; transition: opacity .4s, transform .4s; }
-    .tile.dup { opacity: 0.32; transform: translateY(0.35em) scale(0.88); background: #fff; border-style: dashed; border-color: #CDBF9F; color: var(--mut); text-decoration: line-through; }
+    .tile { min-width: 1.9em; height: 1.9em; display: inline-flex; align-items: center; justify-content: center; border-radius: 0.2em; background: #FCE7B2; border: 1px solid var(--goldd); font-weight: 800; color: var(--ink); font-size: 0.95em; padding: 0 0.3em; box-sizing: border-box; transition: opacity .4s, transform .4s; }
+    .tile.dup { opacity: 0.45; transform: translateY(0.35em) scale(0.9); background: #fff; border-style: dashed; color: var(--ink2); text-decoration: line-through; }
+    .tile.s { background: #fff; border-color: var(--line); font-weight: 500; font-family: var(--math); }
 
     .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6em; }
-    .two .vz { max-height: 9.5em; }
-    .two .cap { text-align: center; font-family: var(--math); font-weight: 700; font-size: 1.08em; }
-    .two .sub { text-align: center; font-size: 0.8em; color: var(--mut); min-height: 1.3em; }
-    .lawtab { width: 100%; border-collapse: collapse; font-size: 0.9em; margin: 0.2em 0 0.6em; }
-    .lawtab th { text-align: left; font-size: 0.78em; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mut); border-bottom: 1px solid var(--rule); padding: 0.2em 0.3em; }
-    .lawtab td { padding: 0.22em 0.3em; border-bottom: 1px solid #F1EADA; color: var(--ink); vertical-align: top; }
+    .two .vz { max-height: 11.5em; }
+    .two .cap { text-align: center; font-family: var(--math); font-weight: 700; font-size: 1.08em; color: var(--ink); }
+    .steps { display: flex; flex-wrap: wrap; gap: 0.2em; justify-content: center; margin-top: 0.2em; }
+    .steps .btn { font-family: var(--math); font-weight: 500; font-size: 0.82em; padding: 0.12em 0.4em; }
+    .steps .btn .sn { font-family: system-ui, sans-serif; font-size: 0.8em; font-weight: 800; margin-right: 0.3em; color: var(--goldd); }
+    .steps .btn.on .sn { color: #FCD34D; }
+    .lawtab { width: 100%; border-collapse: collapse; font-size: 0.86em; margin: 0.2em 0 0.6em; }
+    .lawtab th { text-align: left; font-size: 0.78em; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink2); border-bottom: 1.5px solid var(--line); padding: 0.2em 0.3em; }
+    .lawtab td { padding: 0.22em 0.3em; border-bottom: 1px solid #CBD5E1; color: var(--ink); vertical-align: top; }
     .lawtab td:first-child { color: var(--ink2); font-weight: 600; white-space: nowrap; }
 
-    /* contents, opener, end */
     .cover-t { font-family: var(--serif); font-size: 2.1em; font-weight: 700; color: var(--ink); margin: 0 0 0.3em; line-height: 1.05; }
     .toc { list-style: none; margin: 0; padding: 0; }
-    .toc button { width: 100%; display: flex; align-items: baseline; gap: 0.4em; background: none; border: none; cursor: pointer; padding: 0.06em 0.15em; font-family: inherit; font-size: 0.88em; color: var(--ink); text-align: left; border-radius: 0.25em; }
+    .toc button { width: 100%; display: flex; align-items: baseline; gap: 0.4em; background: none; border: none; cursor: pointer; padding: 0.06em 0.15em; font-family: inherit; font-size: 0.88em; color: var(--ink); text-align: left; border-radius: 0.2em; }
     .toc button:hover { background: var(--golds); }
     .toc .tl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .toc .dl { flex: 1; border-bottom: 1px dotted #CDBF9C; transform: translateY(-0.2em); min-width: 1em; }
-    .toc .tp { color: var(--mut); font-weight: 700; min-width: 1.4em; text-align: right; }
+    .toc .dl { flex: 1; border-bottom: 1px dotted #8A7A55; transform: translateY(-0.2em); min-width: 1em; }
+    .toc .tp { color: var(--ink2); font-weight: 700; min-width: 1.4em; text-align: right; }
     .toc .tk { width: 0.9em; color: var(--goldd); font-weight: 800; flex: none; }
-    .toc .tn { min-width: 2.1em; color: var(--mut); font-weight: 600; flex: none; }
+    .toc .tn { min-width: 2.1em; color: var(--ink2); font-weight: 600; flex: none; }
     .toc-ch button { font-weight: 800; font-size: 1.02em; margin-top: 0.3em; }
     .toc-ch .tn { color: var(--goldd); }
-    .howto { margin-top: 0.7em; font-size: 0.82em; color: var(--mut); line-height: 1.5; }
     .opener { display: flex; flex-direction: column; height: 100%; justify-content: center; }
     .op-k { font-size: 0.8em; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--goldd); }
     .op-t { font-family: var(--serif); font-size: 4em; font-weight: 700; line-height: 1; margin: 0.05em 0 0.25em; color: var(--ink); }
@@ -217,13 +210,8 @@
     .sumlist { padding-left: 1.1em; margin: 0; }
     .sumlist li { margin-bottom: 0.4em !important; }
 
-    @media (prefers-reduced-motion: reduce) {
-      .vz circle, .vz-reg, .tok, .tok rect, .vz-l, .gc, .tile { transition: none !important; }
-    }
-    @media (max-width: 899px) {
-      .page-in { padding: 0.7em 1.15em 0.45em; }
-      .crumb .hide-s { display: none; }
-    }
+    @media (prefers-reduced-motion: reduce) { .vz circle, .vz-reg, .tok, .tok text, .gc, .tile { transition: none !important; } }
+    @media (max-width: 899px) { .page-in { padding: 0.7em 1.15em 0.45em; } .crumb .hide-s { display: none; } }
   </style>
 </head>
 
@@ -249,7 +237,7 @@
   <div class="book-topbar">
     <div class="crumb"><a href="teaching.html">Teaching</a> <span class="hide-s">&rsaquo; <a href="intermediate-maths-11.html#p4">Mathematics Class XI</a></span> &rsaquo; <b>Chapter 1: Sets</b></div>
     <div class="book-ctrls">
-      <button class="bk-btn" id="btnToc" aria-label="Go to contents">Contents</button>
+      <button class="bk-btn" id="btnToc" aria-label="Go to chapter contents">Contents</button>
       <button class="bk-btn" id="btnPrev" aria-label="Previous page">&larr;</button>
       <span class="bk-count" id="pageCounter" aria-live="polite"></span>
       <button class="bk-btn" id="btnNext" aria-label="Next page">&rarr;</button>
@@ -276,9 +264,10 @@ const setEq = (A, B) => A.size === B.size && [...A].every(x => B.has(x));
 const subset = (A, B) => [...A].every(x => B.has(x));
 const M = s => `<span class="m">${s}</span>`;
 const inA = m => !!(m & 1), inB = m => !!(m & 2), inC = m => !!(m & 4);
-const ANS = 'rgba(245,190,70,0.62)', STEP = 'rgba(30,58,138,0.18)';
+const ANS = 'rgba(245,190,70,0.55)', STEP = 'rgba(96,165,250,0.28)', CUT = 'rgba(244,63,94,0.18)';
+const randSub = (pool, p) => pool.filter(() => Math.random() < p);
 
-const STORE = 'intMathSetsV2';
+const STORE = 'intMathSetsV3';
 let progress;
 try { progress = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { progress = {}; }
 progress.goals = progress.goals || {}; progress.visited = progress.visited || {}; progress.quiz = progress.quiz || 0;
@@ -286,18 +275,18 @@ const save = () => { try { localStorage.setItem(STORE, JSON.stringify(progress))
 let refreshContents = () => {};
 
 function goalsHTML(goals, st) {
-  return `<div class="goals"><div class="gh">Try this</div>${goals.map(g => {
+  return `<div class="goals"><div class="gh">Exercises</div>${goals.map(g => {
     const now = g.test(st);
     if (now && !progress.goals[g.id]) { progress.goals[g.id] = true; save(); setTimeout(() => refreshContents(), 0); }
     const ok = now || progress.goals[g.id];
-    return `<div class="goal ${ok ? 'done' : ''}"><span class="gk">${ok ? '✓' : '○'}</span><span>${g.text}${ok && g.why ? `<span class="why">${g.why}</span>` : ''}</span></div>`;
+    return `<div class="goal ${ok ? 'done' : ''}"><span class="gk">${ok ? '✓' : '□'}</span><span>${g.text}${ok && g.why ? `<span class="why">${g.why}</span>` : ''}</span></div>`;
   }).join('')}</div>`;
 }
 
 function quick(host, q) {
   let pick = null;
   const draw = () => {
-    host.innerHTML = `<div class="qc"><div class="qc-h">Quick check</div><div class="qc-q">${q.q}</div>
+    host.innerHTML = `<div class="qc"><div class="qc-h">Check</div><div class="qc-q">${q.q}</div>
       <div class="qc-o">${q.o.map((o, k) => {
         let c = '';
         if (pick != null) c = k === q.a ? 'right' : (k === pick ? 'wrong' : '');
@@ -310,7 +299,7 @@ function quick(host, q) {
 }
 
 /* =====================================================================
-   SVG engine: persistent shapes so every change animates
+   SVG engine — shapes persist, so every change animates
    ===================================================================== */
 const NS = 'http://www.w3.org/2000/svg';
 let VID = 0;
@@ -329,7 +318,7 @@ function svgPoint(svg, e) {
   return p.matrixTransform(svg.getScreenCTM().inverse());
 }
 
-/* Token pills that glide between positions */
+/* elements are plain text that glides between positions */
 class Tokens {
   constructor(svg) { this.g = sv('g', {}, svg); this.map = new Map(); }
   set(list) {
@@ -339,8 +328,8 @@ class Tokens {
       let g = this.map.get(key);
       if (!g) {
         g = sv('g', { class: 'tok', 'data-el': key }, this.g);
-        const w = Math.max(28, String(t.v).length * 8.6 + 12);
-        sv('rect', { x: -w / 2, y: -14, width: w, height: 28, rx: 14 }, g);
+        const w = Math.max(26, String(t.v).length * 9.5 + 8);
+        sv('rect', { x: -w / 2, y: -13, width: w, height: 26 }, g);
         const tx = sv('text', { 'text-anchor': 'middle', 'dominant-baseline': 'central', y: 1 }, g);
         tx.textContent = t.v;
         const f = t.from || t;
@@ -356,10 +345,9 @@ class Tokens {
   }
 }
 
-/* Venn diagram: n circles; every region (bit mask m) is a clip+mask group that can fade in/out */
 const UR = { x: 8, y: 8 };
 class Venn {
-  constructor(host, { n = 2, U = true, H = 280, crop = null } = {}) {
+  constructor(host, { n = 2, U = true, H = 280, crop = null, mini = false } = {}) {
     this.n = n; this.U = U; this.W = 400; this.H = H; this.id = 'vz' + (++VID);
     const W = this.W;
     this.svg = sv('svg', { viewBox: crop || `0 0 ${W} ${H}`, class: 'vz', role: 'img', 'aria-label': 'Venn diagram', 'data-interactive': '' }, host);
@@ -370,7 +358,7 @@ class Venn {
     this.nodes = Array.from({ length: n }, () => []);
     for (let i = 0; i < n; i++) { const cp = sv('clipPath', { id: `${this.id}c${i}` }, defs); this.nodes[i].push(sv('circle', {}, cp)); }
     this.uw = W - 16; this.uh = H - 16;
-    if (U) sv('rect', { x: UR.x, y: UR.y, width: this.uw, height: this.uh, rx: 12, class: 'vz-u' }, this.svg);
+    if (U) sv('rect', { x: UR.x, y: UR.y, width: this.uw, height: this.uh, rx: 10, class: 'vz-u' }, this.svg);
     for (let i = 0; i < n; i++) this.nodes[i].push(sv('circle', { class: `vz-t k${i}` }, this.svg));
     this.regions = [];
     for (let m = 0; m < (1 << n); m++) {
@@ -381,13 +369,13 @@ class Venn {
       g.style.opacity = 0;
       let inner = g;
       for (let i = 0; i < n; i++) if ((m >> i) & 1) inner = sv('g', { 'clip-path': `url(#${this.id}c${i})` }, inner);
-      const rect = sv('rect', { x: UR.x, y: UR.y, width: this.uw, height: this.uh, rx: 12, fill: ANS }, inner);
+      const rect = sv('rect', { x: UR.x, y: UR.y, width: this.uw, height: this.uh, rx: 10, fill: ANS }, inner);
       this.regions.push({ g, rect });
     }
     this.outl = []; this.lbls = [];
     for (let i = 0; i < n; i++) { const o = sv('circle', { class: `vz-o k${i}`, fill: 'none' }, this.svg); this.outl.push(o); this.nodes[i].push(o); }
-    for (let i = 0; i < n; i++) { const t = sv('text', { class: `vz-l k${i}`, 'text-anchor': 'middle' }, this.svg); this.lbls.push(t); }
-    if (U) { const t = sv('text', { x: 24, y: 34, class: 'vz-l ku' }, this.svg); t.textContent = 'U'; }
+    for (let i = 0; i < n; i++) this.lbls.push(sv('text', { class: `vz-l k${i}`, 'text-anchor': 'middle' }, this.svg));
+    if (U) { const t = sv('text', { x: 26, y: 36, class: 'vz-l ku' }, this.svg); t.textContent = 'U'; }
     this.tok = new Tokens(this.svg);
     this.cur = null;
   }
@@ -417,16 +405,15 @@ class Venn {
   }
 }
 
-/* two-set layouts that show the true relationship */
 const L2 = {
-  overlap:  { c: [[150, 128, 86], [250, 128, 86]],  a: { 1: [104, 128, 2], 3: [200, 128, 2], 2: [296, 128, 2] } },
-  AinB:     { c: [[170, 132, 58], [214, 128, 108]], a: { 3: [170, 136, 3], 2: [286, 128, 2] } },
-  BinA:     { c: [[186, 128, 108], [230, 132, 58]], a: { 3: [230, 136, 3], 1: [114, 128, 2] } },
-  equal:    { c: [[200, 128, 96], [200, 128, 96]],  a: { 3: [200, 128, 3] } },
-  disjoint: { c: [[108, 128, 84], [292, 128, 84]],  a: { 1: [108, 128, 2], 2: [292, 128, 2] } },
-  Aempty:   { c: [[148, 128, 24], [222, 128, 104]], a: { 2: [256, 128, 3] } },
-  Bempty:   { c: [[178, 128, 104], [252, 128, 24]], a: { 1: [144, 128, 3] } },
-  empty:    { c: [[168, 128, 28], [232, 128, 28]],  a: {} },
+  overlap:  { c: [[150, 140, 90], [250, 140, 90]],  a: { 1: [104, 140, 2], 3: [200, 140, 1], 2: [296, 140, 2] } },
+  AinB:     { c: [[168, 144, 60], [214, 140, 112]], a: { 3: [168, 148, 3], 2: [290, 140, 2] } },
+  BinA:     { c: [[186, 140, 112], [232, 144, 60]], a: { 3: [232, 148, 3], 1: [110, 140, 2] } },
+  equal:    { c: [[200, 140, 100], [200, 140, 100]], a: { 3: [200, 140, 3] } },
+  disjoint: { c: [[108, 140, 86], [292, 140, 86]],  a: { 1: [108, 140, 2], 2: [292, 140, 2] } },
+  Aempty:   { c: [[146, 140, 24], [224, 140, 108]], a: { 2: [258, 140, 3] } },
+  Bempty:   { c: [[176, 140, 108], [254, 140, 24]], a: { 1: [142, 140, 3] } },
+  empty:    { c: [[168, 140, 28], [232, 140, 28]],  a: {} },
 };
 function rel2(A, B) {
   if (!A.size && !B.size) return 'empty';
@@ -441,40 +428,39 @@ function rel2(A, B) {
 }
 function geom2(rel) {
   const g = L2[rel];
-  const c = g.c.map((q, i) => ({ cx: q[0], cy: q[1], r: q[2] }));
+  const c = g.c.map(q => ({ cx: q[0], cy: q[1], r: q[2] }));
   c[0].lx = c[0].cx - c[0].r * 0.72 - 8; c[0].ly = c[0].cy - c[0].r * 0.72 - 4;
   c[1].lx = c[1].cx + c[1].r * 0.72 + 8; c[1].ly = c[1].cy - c[1].r * 0.72 - 4;
   if (rel === 'AinB') { c[0].lx = c[0].cx; c[0].ly = c[0].cy - c[0].r + 24; }
   if (rel === 'BinA') { c[1].lx = c[1].cx; c[1].ly = c[1].cy - c[1].r + 24; }
-  if (rel === 'equal') { c[0].label = 'A = B'; c[0].lx = 200; c[0].ly = 22; c[1].label = ''; c[1].dashed = true; }
-  if (rel === 'disjoint') { c[0].lx = 108; c[0].ly = 32; c[1].lx = 292; c[1].ly = 32; }
+  if (rel === 'equal') { c[0].label = 'A = B'; c[0].lx = 200; c[0].ly = 32; c[1].label = ''; c[1].dashed = true; }
+  if (rel === 'disjoint') { c[0].lx = 108; c[0].ly = 44; c[1].lx = 292; c[1].ly = 44; }
   if (rel === 'Aempty' || rel === 'empty') Object.assign(c[0], { dashed: true, label: 'A = φ', lx: c[0].cx, ly: c[0].cy - c[0].r - 10 });
   if (rel === 'Bempty' || rel === 'empty') Object.assign(c[1], { dashed: true, label: 'B = φ', lx: c[1].cx, ly: c[1].cy - c[1].r - 10 });
   return c;
 }
 const GEOM3 = [
-  { cx: 160, cy: 114, r: 80, lx: 78, ly: 44 },
-  { cx: 240, cy: 114, r: 80, lx: 322, ly: 44 },
-  { cx: 200, cy: 184, r: 80, lx: 108, ly: 266 },
+  { cx: 160, cy: 118, r: 80, lx: 80, ly: 50 },
+  { cx: 240, cy: 118, r: 80, lx: 320, ly: 50 },
+  { cx: 200, cy: 186, r: 80, lx: 110, ly: 268 },
 ];
-function placeTokens(groups, anchors) {
+function placeTokens(groups, anchors, outsideY) {
   const out = [];
   Object.keys(groups).forEach(k => {
     const m = +k, items = groups[k];
     if (!items.length) return;
-    if (m === 0) { items.forEach((e, i) => out.push(Object.assign({}, e, { x: 36 + 30 * i, y: 254 }))); return; }
+    if (m === 0) { items.forEach((e, i) => out.push(Object.assign({}, e, { x: 40 + 30 * i, y: outsideY || 260 }))); return; }
     const an = anchors[m]; if (!an) return;
     let [ax, ay, cols] = an;
     cols = Math.min(cols, items.length);
     const rows = Math.ceil(items.length / cols);
     items.forEach((e, i) => {
       const r = Math.floor(i / cols), c = i % cols;
-      out.push(Object.assign({}, e, { x: ax + (c - (cols - 1) / 2) * 31, y: ay + (r - (rows - 1) / 2) * 30 }));
+      out.push(Object.assign({}, e, { x: ax + (c - (cols - 1) / 2) * 30, y: ay + (r - (rows - 1) / 2) * 27 }));
     });
   });
   return out;
 }
-/* draw sets A, B into a Venn with a given (or automatic) layout */
 function show2(vz, A, B, o = {}) {
   const rel = o.layout || rel2(A, B);
   vz.geom(geom2(rel));
@@ -486,96 +472,189 @@ function show2(vz, A, B, o = {}) {
     if (m === 0 && !o.universe) return;
     groups[m].push({ v, cls: o.cls ? o.cls(v, m) : '' });
   });
-  vz.tok.set(placeTokens(groups, L2[rel].a));
+  vz.tok.set(placeTokens(groups, L2[rel].a, vz.H - 20));
   return rel;
+}
+function selRow(key, pool, S) {
+  return `<div class="sel"><span class="sel-l" style="color:var(--${key})">${key}</span>${pool.map(v => `<button class="tg ${S.has(v) ? 'on' + key : ''}" data-s="${key}" data-v="${v}">${v}</button>`).join('')}</div>`;
 }
 
 /* =====================================================================
-   Simulations (right-hand pages)
+   Static figures for the concept pages
+   ===================================================================== */
+function miniVenn(host, n, fn, opt = {}) {
+  const v = new Venn(host, { n, H: n === 3 ? 290 : 280, mini: true });
+  host.classList.add('mini');
+  v.geom(n === 3 ? GEOM3 : geom2(opt.layout || 'overlap'));
+  v.fill(fn);
+  return v;
+}
+function figRow(host, items, n) {
+  host.innerHTML = `<div class="figrow" style="grid-template-columns:repeat(${items.length},1fr)">${items.map((it, i) => `<div><div data-mv="${i}"></div><div class="fc">${it.c}</div></div>`).join('')}</div>`;
+  items.forEach((it, i) => miniVenn(host.querySelector(`[data-mv="${i}"]`), it.n || n || 2, it.f, it));
+}
+const FIGS = {
+  days: h => { h.innerHTML = `<svg viewBox="0 0 400 150" role="img" aria-label="The set T of days whose names begin with T">
+      <ellipse cx="140" cy="75" rx="110" ry="58" fill="rgba(15,118,110,0.08)" stroke="#0F766E" stroke-width="2.4"/>
+      <text x="44" y="30" class="vz-l k0">T</text>
+      <text x="110" y="80" text-anchor="middle" font-family="Cambria Math, serif" font-size="18" fill="#0F172A" font-weight="700">Tuesday</text>
+      <text x="180" y="80" text-anchor="middle" font-family="Cambria Math, serif" font-size="18" fill="#0F172A" font-weight="700">Thursday</text>
+      <g font-family="Cambria Math, serif" font-size="16" fill="#334155"><text x="300" y="40">Monday</text><text x="318" y="78">Friday</text><text x="296" y="116">Sunday</text></g></svg>
+      <div class="figcap"><b>Fig. 1.1</b> Every day of the week is either inside T or outside it.</div>`; },
+  forms: h => { h.innerHTML = `<div class="forms">
+      <div class="card"><h4>List</h4><div class="m" style="white-space:normal">{1, 4, 9, 16, 25}</div></div>
+      <div class="arrow">⇄</div>
+      <div class="card"><h4>Rule</h4><div class="m" style="white-space:normal">{x : x = n², n ∈ N, n ≤ 5}</div></div></div>
+      <div class="figcap"><b>Fig. 1.2</b> One set, written two ways.</div>`; },
+  kinds: h => { h.innerHTML = `<div class="kinds">
+      <div class="card"><div class="big">{ } = φ</div><div class="cap">no element</div></div>
+      <div class="card"><div class="big">{♠, ♥, ♦, ♣}</div><div class="cap">finite, n = 4</div></div>
+      <div class="card"><div class="big">{2, 4, 6, …}</div><div class="cap">infinite</div></div></div>
+      <div class="figcap"><b>Fig. 1.3</b> Empty, finite and infinite.</div>`; },
+  team: h => {
+    const X = ['T', 'E', 'A', 'M'], Y = ['M', 'E', 'A', 'T'], px = i => 110 + i * 60;
+    h.innerHTML = `<svg viewBox="0 0 400 130" role="img" aria-label="Letters of TEAM matched with letters of MEAT">
+      <text x="30" y="34" class="vz-l k0">X</text><text x="30" y="112" class="vz-l k1">Y</text>
+      ${X.map((c, i) => `<line x1="${px(i)}" y1="40" x2="${px(Y.indexOf(c))}" y2="92" stroke="#92400E" stroke-width="1.8"/>`).join('')}
+      ${X.map((c, i) => `<text x="${px(i)}" y="34" text-anchor="middle" font-family="Cambria Math, serif" font-size="20" font-weight="700" fill="#0F766E">${c}</text>`).join('')}
+      ${Y.map((c, i) => `<text x="${px(i)}" y="112" text-anchor="middle" font-family="Cambria Math, serif" font-size="20" font-weight="700" fill="#1E3A8A">${c}</text>`).join('')}</svg>
+      <div class="figcap"><b>Fig. 1.4</b> X = letters of TEAM, Y = letters of MEAT: every element finds a partner.</div>`; },
+  subset: h => {
+    h.innerHTML = '<div data-v></div><div class="figcap"><b>Fig. 1.5</b> A = {2, 4} sits inside B = {1, 2, 3, 4, 5}.</div>';
+    const v = new Venn(h.querySelector('[data-v]'), { U: false, crop: '0 20 400 244' });
+    show2(v, new Set([2, 4]), new Set([1, 2, 3, 4, 5]), { cls: (x, m) => (m === 3 ? 'inA' : 'inB') });
+  },
+  nest: h => { h.innerHTML = `<svg viewBox="0 0 400 190" style="max-height:11em" role="img" aria-label="N inside Z inside Q inside R, with T inside R outside Q">
+      <rect x="6" y="6" width="388" height="178" rx="10" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+      <rect x="18" y="30" width="262" height="146" rx="8" fill="rgba(30,58,138,0.05)" stroke="#1E3A8A" stroke-width="2"/>
+      <rect x="30" y="54" width="160" height="114" rx="7" fill="rgba(107,47,95,0.05)" stroke="#6B2F5F" stroke-width="2"/>
+      <rect x="42" y="78" width="70" height="82" rx="6" fill="rgba(15,118,110,0.08)" stroke="#0F766E" stroke-width="2"/>
+      <rect x="292" y="30" width="92" height="146" rx="8" fill="#fff" stroke="#334155" stroke-width="1.6" stroke-dasharray="6 4"/>
+      <text x="14" y="24" class="vz-l ku" font-size="18">R</text><text x="26" y="48" class="vz-l k1" font-size="18">Q</text>
+      <text x="38" y="72" class="vz-l k2" font-size="18">Z</text><text x="50" y="98" class="vz-l k0" font-size="18">N</text><text x="300" y="50" class="vz-l ku" font-size="18">T</text>
+      <g font-family="Cambria Math, serif" font-size="17" fill="#0F172A" text-anchor="middle">
+        <text x="77" y="128">1, 2, 3</text><text x="151" y="120">0</text><text x="151" y="146">−5</text>
+        <text x="235" y="104">3/4</text><text x="235" y="130">−0.6</text><text x="338" y="96">√2</text><text x="338" y="128">π</text></g></svg>
+      <div class="figcap"><b>Fig. 1.6</b> Each number system contains the one before it.</div>`; },
+  line: h => {
+    const X = v => 40 + (v + 4) * 40;
+    h.innerHTML = `<svg viewBox="0 0 400 90" role="img" aria-label="The interval from minus 2 included to 3 excluded">
+      <line x1="16" y1="46" x2="384" y2="46" stroke="#334155" stroke-width="1.6"/>
+      ${range(-4, 4).map(v => `<line x1="${X(v)}" y1="40" x2="${X(v)}" y2="52" stroke="#334155" stroke-width="1.2"/><text x="${X(v)}" y="72" text-anchor="middle" font-size="14" fill="#1E293B">${num(v)}</text>`).join('')}
+      <line x1="${X(-2)}" y1="46" x2="${X(3)}" y2="46" stroke="#D97706" stroke-width="7"/>
+      <circle cx="${X(-2)}" cy="46" r="7" fill="#92400E" stroke="#92400E" stroke-width="2.5"/>
+      <circle cx="${X(3)}" cy="46" r="7" fill="#fff" stroke="#92400E" stroke-width="2.5"/>
+      <text x="${(X(-2) + X(3)) / 2}" y="26" text-anchor="middle" font-family="Cambria Math, serif" font-size="19" font-weight="700" fill="#0F172A">[−2, 3)</text></svg>
+      <div class="figcap"><b>Fig. 1.7</b> A filled dot is included; a hollow dot is not.</div>`; },
+  venn8: h => {
+    h.innerHTML = '<div data-v></div><div class="figcap"><b>Fig. 1.8</b> U = {1, …, 8}, A = {1, 2, 3, 4}, B = {3, 4, 5}.</div>';
+    const v = new Venn(h.querySelector('[data-v]'), { U: true });
+    show2(v, new Set([1, 2, 3, 4]), new Set([3, 4, 5]), { universe: range(1, 8), layout: 'overlap', cls: (x, m) => ['dim', 'inA', 'inB', 'inAB'][m] });
+  },
+  unionint: h => { figRow(h, [{ c: 'A ∪ B', f: m => (inA(m) || inB(m) ? ANS : null) }, { c: 'A ∩ B', f: m => (inA(m) && inB(m) ? ANS : null) }]); h.insertAdjacentHTML('beforeend', '<div class="figcap"><b>Fig. 1.9</b> Union: in either. Intersection: in both.</div>'); },
+  diff: h => { figRow(h, [{ c: 'A − B', f: m => (inA(m) && !inB(m) ? ANS : null) }, { c: 'B − A', f: m => (inB(m) && !inA(m) ? ANS : null) }]); h.insertAdjacentHTML('beforeend', '<div class="figcap"><b>Fig. 1.10</b> Each difference keeps one crescent.</div>'); },
+  comp: h => { figRow(h, [{ c: 'A', f: m => (inA(m) ? STEP : null), n: 2 }, { c: 'A′', f: m => (!inA(m) ? ANS : null) }]); h.insertAdjacentHTML('beforeend', '<div class="figcap"><b>Fig. 1.11</b> The complement is everything in U outside A.</div>'); },
+  demorgan: h => { figRow(h, [{ c: '(A ∪ B)′', f: m => (!inA(m) && !inB(m) ? ANS : null) }, { c: 'A′ ∩ B′', f: m => (!inA(m) && !inB(m) ? ANS : null) }]); h.insertAdjacentHTML('beforeend', '<div class="figcap"><b>Fig. 1.13</b> The same region, reached two ways.</div>'); },
+  distrib: h => { figRow(h, [{ c: 'A ∩ (B ∪ C)', n: 3, f: m => (inA(m) && (inB(m) || inC(m)) ? ANS : null) }, { c: '(A ∩ B) ∪ (A ∩ C)', n: 3, f: m => ((inA(m) && inB(m)) || (inA(m) && inC(m)) ? ANS : null) }]); h.insertAdjacentHTML('beforeend', '<div class="figcap"><b>Fig. 1.12</b> Both sides shade the same part of A.</div>'); },
+  steps3: h => { figRow(h, [{ c: '① A ∪ B', n: 3, f: m => (inA(m) || inB(m) ? STEP : null) }, { c: '② remove C', n: 3, f: m => (inC(m) ? CUT : (inA(m) || inB(m) ? STEP : null)) }, { c: '③ (A ∪ B) − C', n: 3, f: m => ((inA(m) || inB(m)) && !inC(m) ? ANS : null) }]); h.insertAdjacentHTML('beforeend', '<div class="figcap"><b>Fig. 1.14</b> Shading (A ∪ B) − C in three steps.</div>'); },
+  tree: h => {
+    const T = (x, y, s, c) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Cambria Math, serif" font-size="${s || 17}" fill="${c || '#0F172A'}" font-weight="700">`;
+    h.innerHTML = `<svg viewBox="0 0 400 170" role="img" aria-label="Decision tree for the subsets of a and b">
+      <g stroke="#334155" stroke-width="1.6"><line x1="200" y1="26" x2="110" y2="70"/><line x1="200" y1="26" x2="290" y2="70"/>
+      <line x1="110" y1="84" x2="60" y2="128"/><line x1="110" y1="84" x2="160" y2="128"/><line x1="290" y1="84" x2="240" y2="128"/><line x1="290" y1="84" x2="340" y2="128"/></g>
+      ${T(200, 20, 15, '#334155')}start</text>
+      <g font-size="13" fill="#92400E" font-family="system-ui, sans-serif" font-weight="700"><text x="138" y="42">a in</text><text x="236" y="42">a out</text>
+      <text x="64" y="104">b in</text><text x="138" y="104">b out</text><text x="244" y="104">b in</text><text x="318" y="104">b out</text></g>
+      ${T(110, 82, 15, '#334155')}·</text>${T(290, 82, 15, '#334155')}·</text>
+      ${T(60, 150)}{a, b}</text>${T(160, 150)}{a}</text>${T(240, 150)}{b}</text>${T(340, 150)}φ</text></svg>
+      <div class="figcap"><b>Fig. 1.15</b> Two in-or-out choices give 2 × 2 = 4 subsets of {a, b}.</div>`; },
+};
+
+/* =====================================================================
+   Activities (right-hand pages)
    ===================================================================== */
 
-/* 1.1 — sort objects: in the set or not? */
+/* 1.1 — membership */
 function simMembership(el) {
   const modes = {
     V: { name: 'Vowels', rule: 'V = {x : x is a vowel}', toks: ['a', 'b', 'e', 'k', 'i', 'o', 'm', 'u', 'z', 't'], isIn: v => 'aeiou'.includes(v) },
     P: { name: 'Primes', rule: 'P = {x : x is a prime number, x &lt; 20}', toks: ['1', '2', '3', '4', '7', '9', '11', '15', '17', '19'], isIn: v => [2, 3, 5, 7, 11, 13, 17, 19].includes(+v) },
+    F: { name: 'Multiples of 4', rule: 'F = {x : x = 4k, k ∈ N}', toks: ['2', '4', '6', '8', '12', '14', '16', '18', '20', '22'], isIn: v => +v % 4 === 0 },
+    S: { name: 'Squares', rule: 'S = {x : x = k², k ∈ N}', toks: ['1', '2', '4', '8', '9', '10', '16', '20', '25', '30'], isIn: v => Number.isInteger(Math.sqrt(+v)) },
+    D: { name: 'Days', rule: 'D = {x : x is a day whose name begins with S}', toks: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], isIn: v => v[0] === 'S' },
   };
-  let mode = 'V', place = {}, msg = 'Tap an object to test it.';
-  el.innerHTML = `<div class="xh">Explore</div><div class="xt">Does it belong?</div>
-    <p class="xs">A well-defined set gives every object a definite answer. Tap each object to send it where it belongs.</p>
-    <div class="row c" data-modes></div><div data-svg></div><div class="out" data-out></div><div data-goals></div>`;
-  const host = el.querySelector('[data-svg]');
-  const svg = sv('svg', { viewBox: '0 0 400 290', class: 'vz', 'data-interactive': '', role: 'img', 'aria-label': 'Sorting objects into a set' }, host);
-  sv('ellipse', { cx: 150, cy: 118, rx: 128, ry: 92, fill: 'rgba(15,118,110,0.10)', stroke: '#0F766E', 'stroke-width': 2.8 }, svg);
-  const setLbl = sv('text', { x: 40, y: 36, class: 'vz-l k0' }, svg);
-  sv('rect', { x: 296, y: 30, width: 96, height: 180, rx: 10, fill: '#FBF8F1', stroke: '#CBBF9F', 'stroke-dasharray': '6 5' }, svg);
-  const outLbl = sv('text', { x: 344, y: 52, 'text-anchor': 'middle', class: 'vz-l ku', 'font-size': '18' }, svg);
-  sv('line', { x1: 14, y1: 232, x2: 386, y2: 232, stroke: '#E6DCC4', 'stroke-width': 1.5 }, svg);
+  let mode = 'V', place = {}, msg = '';
+  el.innerHTML = `<div class="xt">Membership</div><div class="row" data-modes></div><div data-svg></div><div class="out" data-out></div><div data-goals></div>`;
+  const svg = sv('svg', { viewBox: '0 0 400 300', class: 'vz', 'data-interactive': '', role: 'img', 'aria-label': 'Objects sorted into a set' }, el.querySelector('[data-svg]'));
+  sv('ellipse', { cx: 150, cy: 118, rx: 130, ry: 94, fill: 'rgba(15,118,110,0.07)', stroke: '#0F766E', 'stroke-width': 2.4 }, svg);
+  const setLbl = sv('text', { x: 36, y: 38, class: 'vz-l k0' }, svg);
+  sv('rect', { x: 296, y: 28, width: 98, height: 186, rx: 8, fill: '#FFF8F8', stroke: '#BE123C', 'stroke-width': 1.4, 'stroke-dasharray': '6 4' }, svg);
+  const outLbl = sv('text', { x: 345, y: 52, 'text-anchor': 'middle', class: 'vz-l', fill: '#BE123C', 'font-size': '19' }, svg);
+  sv('line', { x1: 10, y1: 234, x2: 390, y2: 234, stroke: '#334155', 'stroke-width': 1.2 }, svg);
   const tok = new Tokens(svg);
-  const goals = [{ id: 'p11', text: 'Sort every object for both sets.', test: () => progress.goals['p11V'] && progress.goals['p11P'], why: 'Each object got a definite answer: that is what “well-defined” means.' }];
+  const goals = [{ id: 'm1', text: 'Sort every object for three different sets.', test: () => ['V', 'P', 'F', 'S', 'D'].filter(k => progress.goals['m1' + k]).length >= 3, why: 'Each object received a definite answer: that is what makes a collection a set.' }];
   function draw() {
-    const md = modes[mode];
+    const md = modes[mode], words = md.toks[0].length > 2;
     setLbl.textContent = mode; outLbl.textContent = '∉ ' + mode;
-    el.querySelector('[data-modes]').innerHTML = Object.keys(modes).map(k => `<button class="pill ${k === mode ? 'on' : ''}" data-mode="${k}">${modes[k].name}</button>`).join('');
+    el.querySelector('[data-modes]').innerHTML = Object.keys(modes).map(k => `<button class="btn ${k === mode ? 'on' : ''}" data-mode="${k}">${modes[k].name}</button>`).join('');
     let ni = 0, no = 0;
-    const list = md.toks.map((v, i) => {
+    const cols = words ? 3 : 4, gap = words ? 58 : 42, tray = i => ({ x: 30 + (i % 10) * (words ? 52 : 38), y: 262 });
+    tok.set(md.toks.map((v, i) => {
       const p = place[v];
-      if (p === 'in') { const k = ni++; return { v, x: 92 + (k % 4) * 38, y: 90 + Math.floor(k / 4) * 38, cls: 'hit', from: { x: 38 + 36 * i, y: 258 } }; }
-      if (p === 'out') { const k = no++; return { v, x: 326 + (k % 2) * 36, y: 84 + Math.floor(k / 2) * 34, cls: 'dim' }; }
-      return { v, x: 38 + 36 * i, y: 258, cls: '' };
-    });
-    tok.set(list);
-    const done = md.toks.every(v => place[v]);
-    if (done && !progress.goals['p11' + mode]) { progress.goals['p11' + mode] = true; save(); }
-    el.querySelector('[data-out]').innerHTML = `${M(md.rule)}<br>${msg}`;
+      if (p === 'in') { const k = ni++; return { v, x: 150 - (cols - 1) * gap / 2 + (k % cols) * gap, y: 84 + Math.floor(k / cols) * 34, cls: 'hit', from: tray(i) }; }
+      if (p === 'out') { const k = no++; return { v, x: words ? 345 : 326 + (k % 2) * 38, y: 84 + Math.floor(words ? k : k / 2) * 30, cls: 'bad' }; }
+      return Object.assign({ v, cls: '' }, tray(i));
+    }));
+    if (md.toks.every(v => place[v]) && !progress.goals['m1' + mode]) { progress.goals['m1' + mode] = true; save(); }
+    el.querySelector('[data-out]').innerHTML = `${M(md.rule)}${msg ? '<br>' + msg : ''}`;
     el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, {});
   }
   svg.addEventListener('click', e => {
     const t = e.target.closest('[data-el]'); if (!t) return;
     const v = t.dataset.el, md = modes[mode];
-    if (place[v]) { delete place[v]; msg = 'Back on the table.'; }
+    if (place[v]) { delete place[v]; msg = ''; }
     else { const isIn = md.isIn(v); place[v] = isIn ? 'in' : 'out'; msg = isIn ? `<span class="ok">${M(`${v} ∈ ${mode}`)}</span>` : `<span class="bad">${M(`${v} ∉ ${mode}`)}</span>`; }
     draw();
   });
   el.addEventListener('click', e => {
     const b = e.target.closest('[data-mode]'); if (!b) return;
-    mode = b.dataset.mode; place = {}; tok.set([]); msg = 'Tap an object to test it.'; draw();
+    mode = b.dataset.mode; place = {}; tok.set([]); msg = ''; draw();
   });
   draw();
 }
 
-/* 1.2 — rule machine */
+/* 1.2 — rule and roster */
 function simRule(el) {
   const isPrime = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
   const rules = {
-    div:   { name: 'Divisors of n', p: 42, lo: 1, hi: 50, b: n => `{x : x ∈ N, x divides ${n}}`, g: n => range(1, n).filter(x => n % x === 0) },
-    prime: { name: 'Primes', p: 20, lo: 2, hi: 50, b: n => `{x : x is prime, x &lt; ${n}}`, g: n => range(1, n - 1).filter(isPrime) },
+    div:   { name: 'Divisors', p: 36, lo: 1, hi: 50, b: n => `{x : x ∈ N, x divides ${n}}`, g: n => range(1, n).filter(x => n % x === 0) },
+    mult:  { name: 'Multiples', p: 7, lo: 1, hi: 25, b: k => `{x : x = ${k}m, m ∈ N, x ≤ 50}`, g: k => range(1, 50).filter(x => x % k === 0) },
+    prime: { name: 'Primes', p: 30, lo: 2, hi: 50, b: n => `{x : x is prime, x &lt; ${n}}`, g: n => range(1, n - 1).filter(isPrime) },
     sq:    { name: 'Squares', p: 50, lo: 1, hi: 50, b: n => `{x : x = k², k ∈ N, x ≤ ${n}}`, g: n => range(1, 7).map(k => k * k).filter(x => x <= n) },
-    word:  { name: 'Letters of a word', w: 'MATHEMATICS', b: w => `{x : x is a letter of ${esc(w) || '…'}}`, g: w => uniq(w.split('')) },
+    odd:   { name: 'Odd numbers', p: 15, lo: 1, hi: 50, b: n => `{x : x ∈ N, x is odd, x ≤ ${n}}`, g: n => range(1, n).filter(x => x % 2) },
+    word:  { name: 'Letters of a word', w: 'PROGRAMMING', b: w => `{x : x is a letter of ${esc(w) || '…'}}`, g: w => uniq(w.split('')) },
   };
   let key = 'div', sel = null;
-  el.innerHTML = `<div class="xh">Explore</div><div class="xt">From rule to roster</div>
-    <p class="xs">Change the rule and watch which elements qualify. Tap a number to test it.</p>
-    <div class="row" data-rules></div><div class="row" data-param></div><div class="out" data-out></div><div data-vis></div><div data-sel style="min-height:1.5em"></div>`;
+  const gridHTML = () => `<div class="grid" style="grid-template-columns:repeat(10,1fr)">${range(1, 50).map(c => `<button class="gc" data-c="${c}">${c}</button>`).join('')}</div>`;
+  el.innerHTML = `<div class="xt">Rule and roster</div><div class="row" data-rules></div><div class="row" data-param></div><div class="out" data-out></div><div data-vis></div><div data-sel style="min-height:1.5em"></div>`;
   const vis = el.querySelector('[data-vis]');
-  vis.innerHTML = `<div class="grid" style="grid-template-columns:repeat(10,1fr)">${range(1, 50).map(c => `<button class="gc" data-c="${c}">${c}</button>`).join('')}</div>`;
   function draw(keepParam) {
     const r = rules[key], isWord = key === 'word', arg = isWord ? r.w : r.p;
     const els = r.g(arg), set = new Set(els);
-    el.querySelector('[data-rules]').innerHTML = Object.keys(rules).map(k => `<button class="pill ${k === key ? 'on' : ''}" data-rule="${k}">${rules[k].name}</button>`).join('');
+    el.querySelector('[data-rules]').innerHTML = Object.keys(rules).map(k => `<button class="btn ${k === key ? 'on' : ''}" data-rule="${k}">${rules[k].name}</button>`).join('');
     if (!keepParam) el.querySelector('[data-param]').innerHTML = isWord
-      ? `<span class="lbl">Word</span><input class="inp" data-word maxlength="14" value="${esc(r.w)}" style="width:11em;text-transform:uppercase" aria-label="Word">`
-      : `<span class="lbl">n =</span><span class="step"><button data-d="-1" aria-label="decrease">−</button><span data-pv>${r.p}</span><button data-d="1" aria-label="increase">+</button></span>`;
+      ? `<span class="lbl">Word</span><input class="inp" data-word maxlength="16" value="${esc(r.w)}" style="width:12em;text-transform:uppercase" aria-label="Word">`
+      : `<span class="lbl">${key === 'mult' ? 'k' : 'n'} =</span><span class="step"><button data-d="-1" aria-label="decrease">−</button><span data-pv>${r.p}</span><button data-d="1" aria-label="increase">+</button></span>`;
     const pv = el.querySelector('[data-pv]'); if (pv) pv.textContent = r.p;
-    el.querySelector('[data-out]').innerHTML = `<div>${M('A = ' + r.b(arg))}</div><div class="big">A = ${esc(roster(els))}</div><div class="lbl">${isWord ? `${r.w.length} letters, but ${M(`n(A) = ${els.length}`)}: each element is listed once.` : M(`n(A) = ${els.length}`)}</div>`;
+    el.querySelector('[data-out]').innerHTML = `<div>${M('A = ' + r.b(arg))}</div><div class="big">A = ${esc(roster(els))}</div><div>${isWord ? `${r.w.length} letters, ${M(`n(A) = ${els.length}`)}` : M(`n(A) = ${els.length}`)}</div>`;
     if (isWord) {
       const seen = new Set();
       vis.innerHTML = `<div class="tiles">${r.w.split('').map(ch => { const d = seen.has(ch); seen.add(ch); return `<span class="tile ${d ? 'dup' : ''}">${ch}</span>`; }).join('')}</div>`;
-      el.querySelector('[data-sel]').innerHTML = '<span class="lbl">Crossed-out letters are repeats: a set lists each element once.</span>';
+      el.querySelector('[data-sel]').innerHTML = '';
     } else {
-      if (!vis.querySelector('.grid')) vis.innerHTML = `<div class="grid" style="grid-template-columns:repeat(10,1fr)">${range(1, 50).map(c => `<button class="gc" data-c="${c}">${c}</button>`).join('')}</div>`;
+      if (!vis.querySelector('.grid')) vis.innerHTML = gridHTML();
       vis.querySelectorAll('.gc').forEach(b => { const c = +b.dataset.c; b.classList.toggle('in', set.has(c)); b.classList.toggle('sel', c === sel); });
-      el.querySelector('[data-sel]').innerHTML = sel == null ? '<span class="lbl">Tap any number to test membership.</span>' : (set.has(sel) ? `<span class="ok">${M(`${sel} ∈ A`)}</span>` : `<span class="bad">${M(`${sel} ∉ A`)}</span>`);
+      el.querySelector('[data-sel]').innerHTML = sel == null ? '' : (set.has(sel) ? `<span class="ok">${M(`${sel} ∈ A`)}</span>` : `<span class="bad">${M(`${sel} ∉ A`)}</span>`);
     }
   }
   el.addEventListener('click', e => {
@@ -586,7 +665,7 @@ function simRule(el) {
   });
   el.addEventListener('input', e => {
     if (!e.target.hasAttribute('data-word')) return;
-    rules.word.w = e.target.value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 14);
+    rules.word.w = e.target.value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 16);
     draw(true);
   });
   draw();
@@ -595,12 +674,16 @@ function simRule(el) {
 /* 1.3 — classify */
 function simClassify(el) {
   const items = [
-    { s: '{x : x ∈ N, 1 &lt; x &lt; 2}', a: 'empty', why: 'No natural number lies strictly between 1 and 2.' },
-    { s: '{x : x ∈ N, x² = 4}', a: 'finite', why: '= {2}, a singleton (−2 ∉ N).' },
-    { s: '{x : x is a prime number}', a: 'infinite', why: 'There are infinitely many primes.' },
-    { s: '{x : x is an even prime, x &gt; 2}', a: 'empty', why: '2 is the only even prime.' },
-    { s: 'Points on a straight line', a: 'infinite', why: 'A line has infinitely many points.' },
-    { s: '{x : x ∈ Z, x² − 16 = 0}', a: 'finite', why: '= {−4, 4}, so n = 2.' },
+    { s: '{x ∈ N : x + 5 = 2}', a: 'empty', why: 'The only solution is −3, which is not a natural number.' },
+    { s: '{x ∈ Z : x² &lt; 4}', a: 'finite', why: '= {−1, 0, 1}, so n = 3.' },
+    { s: 'the multiples of 7', a: 'infinite', why: '7, 14, 21, … never stops.' },
+    { s: 'the months with 32 days', a: 'empty', why: 'No month has 32 days.' },
+    { s: '{x ∈ N : x divides 60}', a: 'finite', why: '60 has 12 divisors.' },
+    { s: 'the points on a circle', a: 'infinite', why: 'A circle has infinitely many points.' },
+    { s: '{x ∈ R : x² = −1}', a: 'empty', why: 'No real number has a negative square.' },
+    { s: 'the even prime numbers', a: 'finite', why: '= {2}: a singleton.' },
+    { s: '{x ∈ Q : 0 &lt; x &lt; 1}', a: 'infinite', why: '1/2, 1/3, 1/4, … all lie between 0 and 1.' },
+    { s: 'the letters of the word SETS', a: 'finite', why: '= {S, E, T}, so n = 3.' },
   ];
   const lab = { empty: 'φ', finite: 'Finite', infinite: 'Infinite' };
   const ans = items.map(() => null);
@@ -608,16 +691,16 @@ function simClassify(el) {
     let right = 0, done = 0;
     const html = items.map((it, i) => {
       const a = ans[i];
-      if (a === null) return `<div class="qcard"><div class="qt">${M(it.s)}</div><div class="qa">${Object.keys(lab).map(k => `<button class="pill" data-i="${i}" data-v="${k}">${lab[k]}</button>`).join('')}</div></div>`;
+      if (a === null) return `<div class="qcard"><div class="qt">${M(it.s)}</div><div class="qa">${Object.keys(lab).map(k => `<button class="btn" data-i="${i}" data-v="${k}">${lab[k]}</button>`).join('')}</div></div>`;
       done++;
       let cls, msg;
       if (a === it.a) { right++; cls = 'right'; msg = `<span class="ok">✓</span> ${it.why}`; }
-      else if (it.a === 'empty' && a === 'finite') { right++; cls = 'right'; msg = `<span class="ok">✓ True: φ is finite.</span> More precisely it is φ. ${it.why}`; }
+      else if (it.a === 'empty' && a === 'finite') { right++; cls = 'right'; msg = `<span class="ok">✓ φ is finite</span>, and more precisely it is φ. ${it.why}`; }
       else { cls = 'wrong'; msg = `<span class="bad">✗ ${it.a === 'empty' ? 'It is φ.' : 'It is ' + it.a + '.'}</span> ${it.why}`; }
       return `<div class="qcard ${cls}"><div class="qt">${M(it.s)}</div><div class="fb">${msg}</div></div>`;
     }).join('');
-    el.innerHTML = `<div class="xh">Practise</div><div class="xt">Empty, finite or infinite?</div>${html}
-      <div class="score"><span>${done ? `${right} of ${done} right` : 'Decide for each set.'}</span>${done ? '<button class="pill" data-reset>Start again</button>' : ''}</div>`;
+    el.innerHTML = `<div class="xt">Empty, finite or infinite?</div>${html}
+      <div class="score"><span>${done ? `${right} of ${done} right` : ''}</span>${done ? '<button class="btn" data-reset>Reset</button>' : ''}</div>`;
   }
   el.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
@@ -627,34 +710,33 @@ function simClassify(el) {
   draw();
 }
 
-/* 1.4 — equal sets: match the elements */
+/* 1.4 — equal sets */
 function simEqual(el) {
   const parse = t => {
     t = t.trim();
     if (/[,{}]/.test(t)) return uniq(t.replace(/[{}]/g, '').split(',').map(s => s.trim()).filter(Boolean));
     return uniq(t.toUpperCase().replace(/[^A-Z0-9]/g, '').split('').filter(Boolean));
   };
-  const presets = [['ALLOY', 'LOYAL'], ['CATARACT', 'TRACT'], ['FOLLOW', 'WOLF'], ['1, 2, 3', '3, 1, 2, 2'], ['4, 8, 12, 16', '8, 4, 16, 18']];
-  let x = 'ALLOY', y = 'LOYAL';
-  el.innerHTML = `<div class="xh">Explore</div><div class="xt">Pair up the elements</div>
-    <p class="xs">Type a word (its letters form the set) or a list with commas. Equal sets pair up completely.</p>
-    <div class="row"><span class="chip-lbl">X</span><input class="inp" data-x value="${x}" style="flex:1" aria-label="Set X"><span class="chip-lbl">Y</span><input class="inp" data-y value="${y}" style="flex:1" aria-label="Set Y"></div>
-    <div class="row">${presets.map((p, i) => { const f = s => (s.includes(',') ? '{' + s + '}' : s); return `<button class="pill" data-p="${i}">${esc(f(p[0]))} / ${esc(f(p[1]))}</button>`; }).join('')}</div>
+  const presets = [['TEAM', 'MEAT'], ['LISTEN', 'SILENT'], ['NOTE', 'TONE'], ['LOOP', 'POOL'], ['BANANA', 'NAB'], ['STAR', 'START'], ['2, 3, 5', '5, 3, 2, 3'], ['1, 2', '1, 2, 3']];
+  let x = 'LISTEN', y = 'SILENT';
+  const f = s => (s.includes(',') ? '{' + s + '}' : s);
+  el.innerHTML = `<div class="xt">Matching elements</div>
+    <div class="row"><span class="sel-l" style="color:var(--A)">X</span><input class="inp" data-x value="${x}" style="flex:1" aria-label="Set X"><span class="sel-l" style="color:var(--B)">Y</span><input class="inp" data-y value="${y}" style="flex:1" aria-label="Set Y"></div>
+    <div class="row">${presets.map((p, i) => `<button class="btn mth" data-p="${i}">${esc(f(p[0]))} · ${esc(f(p[1]))}</button>`).join('')}</div>
     <div data-vis></div><div class="out" data-out></div>`;
   function draw() {
     const X = parse(x), Y = parse(y), sx = new Set(X), sy = new Set(Y);
-    const pos = (arr, i) => 200 + (i - (arr.length - 1) / 2) * Math.min(44, 360 / Math.max(arr.length, 1));
-    let s = `<svg viewBox="0 0 400 170" class="vz" role="img" aria-label="Matching elements of X and Y">
-      <text x="12" y="44" class="vz-l k0">X</text><text x="12" y="138" class="vz-l k1">Y</text>`;
-    X.forEach((v, i) => { if (sy.has(v)) { const j = Y.indexOf(v); s += `<line x1="${pos(X, i)}" y1="54" x2="${pos(Y, j)}" y2="116" stroke="#D97706" stroke-width="2.5" opacity=".8"/>`; } });
-    const tokg = (arr, other, y) => arr.map((v, i) => { const w = Math.max(28, String(v).length * 8.6 + 12); const ok = other.has(v); return `<g transform="translate(${pos(arr, i)},${y})"><rect x="${-w / 2}" y="-14" width="${w}" height="28" rx="14" fill="${ok ? '#FCE7B2' : '#FFE4E6'}" stroke="${ok ? '#B45309' : '#BE123C'}" stroke-width="2"/><text text-anchor="middle" dominant-baseline="central" y="1" font-family="Cambria Math, serif" font-size="15" font-weight="700" fill="${ok ? '#0F172A' : '#BE123C'}">${esc(v)}</text></g>`; }).join('');
-    s += tokg(X, sy, 40) + tokg(Y, sx, 130) + '</svg>';
+    const pos = (arr, i) => 200 + (i - (arr.length - 1) / 2) * Math.min(44, 340 / Math.max(arr.length, 1));
+    let s = `<svg viewBox="0 0 400 160" class="vz" role="img" aria-label="Matching elements of X and Y"><text x="14" y="42" class="vz-l k0">X</text><text x="14" y="130" class="vz-l k1">Y</text>`;
+    X.forEach((v, i) => { if (sy.has(v)) s += `<line x1="${pos(X, i)}" y1="50" x2="${pos(Y, Y.indexOf(v))}" y2="106" stroke="#92400E" stroke-width="1.8"/>`; });
+    const row = (arr, other, yy, col) => arr.map((v, i) => `<text x="${pos(arr, i)}" y="${yy}" text-anchor="middle" font-family="Cambria Math, serif" font-size="19" font-weight="700" fill="${other.has(v) ? col : '#BE123C'}"${other.has(v) ? '' : ' text-decoration="underline"'}>${esc(v)}</text>`).join('');
+    s += row(X, sy, 40, '#0F766E') + row(Y, sx, 126, '#1E3A8A') + '</svg>';
     el.querySelector('[data-vis]').innerHTML = s;
     const onlyX = X.filter(v => !sy.has(v)), onlyY = Y.filter(v => !sx.has(v));
     let verdict;
     if (!X.length && !Y.length) verdict = '<span class="ok">Both are φ, so X = Y.</span>';
-    else if (!onlyX.length && !onlyY.length) verdict = `<span class="ok">✓ X = Y</span>: every element has a partner.`;
-    else { const v = onlyX.length ? `${esc(onlyX[0])} ∈ X, ${esc(onlyX[0])} ∉ Y` : `${esc(onlyY[0])} ∈ Y, ${esc(onlyY[0])} ∉ X`; verdict = `<span class="bad">✗ X ≠ Y</span> because ${M(v)}.`; }
+    else if (!onlyX.length && !onlyY.length) verdict = '<span class="ok">X = Y</span>: every element has a partner.';
+    else { const v = onlyX.length ? `${esc(onlyX[0])} ∈ X, ${esc(onlyX[0])} ∉ Y` : `${esc(onlyY[0])} ∈ Y, ${esc(onlyY[0])} ∉ X`; verdict = `<span class="bad">X ≠ Y</span> since ${M(v)}.`; }
     el.querySelector('[data-out]').innerHTML = `${M(`X = ${esc(roster(X))}`)} &nbsp; ${M(`Y = ${esc(roster(Y))}`)}<br>${verdict}`;
   }
   el.addEventListener('input', e => { if (e.target.hasAttribute('data-x')) x = e.target.value; if (e.target.hasAttribute('data-y')) y = e.target.value; draw(); });
@@ -662,73 +744,76 @@ function simEqual(el) {
   draw();
 }
 
-/* 1.5 — subsets: the diagram rearranges to show the relationship */
+/* 1.5 — subsets */
 function simSubset(el) {
-  const st = { A: new Set([1, 3]), B: new Set([1, 3, 5, 7, 9]) };
-  const pool = range(1, 9);
+  const st = { A: new Set([2, 4]), B: new Set([1, 2, 3, 4, 5]) };
+  const pool = range(1, 10);
+  const presets = [['A ⊂ B', [2, 4], [1, 2, 3, 4, 5]], ['B ⊂ A', [1, 2, 3, 4, 5, 6], [2, 3]], ['A = B', [1, 3, 5], [1, 3, 5]], ['overlapping', [1, 2, 3, 6], [3, 4, 6, 8]], ['disjoint', [1, 2], [7, 8, 9]], ['A = φ', [], [4, 5]]];
   const goals = [
-    { id: 'p15a', text: 'Make A a proper subset of B.', test: s => subset(s.A, s.B) && !setEq(s.A, s.B), why: 'A ⊂ B and A ≠ B.' },
-    { id: 'p15b', text: 'Make A = B (non-empty).', test: s => s.A.size > 0 && setEq(s.A, s.B), why: 'A ⊂ B and B ⊂ A together mean A = B.' },
-    { id: 'p15c', text: 'Make A ⊄ B and B ⊄ A.', test: s => !subset(s.A, s.B) && !subset(s.B, s.A), why: 'Neither set sits inside the other.' },
+    { id: 's1', text: 'Make A a proper subset of B.', test: s => subset(s.A, s.B) && !setEq(s.A, s.B), why: 'A ⊂ B and A ≠ B.' },
+    { id: 's2', text: 'Make A = B with A non-empty.', test: s => s.A.size > 0 && setEq(s.A, s.B), why: 'A ⊂ B and B ⊂ A together give A = B.' },
+    { id: 's3', text: 'Make A ⊄ B and B ⊄ A.', test: s => !subset(s.A, s.B) && !subset(s.B, s.A), why: 'Neither set fits inside the other.' },
   ];
-  el.innerHTML = `<div class="xh">Explore</div><div class="xt">Watch the circles rearrange</div>
-    <div data-chips></div><div data-vz></div><div class="out" data-out></div><div data-goals></div>`;
-  const vz = new Venn(el.querySelector('[data-vz]'), { U: false, crop: '0 14 400 244' });
+  el.innerHTML = `<div class="xt">Two sets side by side</div><div data-sel></div><div class="row">${presets.map((p, i) => `<button class="btn mth" data-p="${i}">${p[0]}</button>`).join('')}</div>
+    <div data-vz></div><div class="out" data-out></div><div data-goals></div>`;
+  const vz = new Venn(el.querySelector('[data-vz]'), { U: false, crop: '0 20 400 244' });
   function draw() {
     const { A, B } = st, ab = subset(A, B), ba = subset(B, A);
-    el.querySelector('[data-chips]').innerHTML = ['A', 'B'].map(k => `<div class="chips"><span class="chip-lbl" style="color:var(--${k})">${k}</span>${pool.map(v => `<button class="chip ${st[k].has(v) ? 'on' + k : ''}" data-s="${k}" data-v="${v}">${v}</button>`).join('')}</div>`).join('');
-    show2(vz, A, B, { cls: (v, m) => (m === 1 && !ab ? 'bad' : (m & 1 ? 'inA' : 'inB')) });
+    el.querySelector('[data-sel]').innerHTML = selRow('A', pool, A) + selRow('B', pool, B);
+    show2(vz, A, B, { cls: (v, m) => (m === 1 && !ab ? 'bad' : ['', 'inA', 'inB', 'inAB'][m]) });
     const off = sorted(A).filter(v => !B.has(v));
     let line;
-    if (!A.size) line = `${M('A = φ')}, and ${M('φ ⊂ B')} for every set B.`;
+    if (!A.size) line = `${M('A = φ')}, and ${M('φ ⊂ B')}.`;
     else if (ab && ba) line = `<span class="ok">${M('A ⊂ B')} and ${M('B ⊂ A')}, so ${M('A = B')}.</span>`;
-    else if (ab) line = `<span class="ok">${M('A ⊂ B')}</span>: A is a proper subset of B.`;
-    else line = `<span class="bad">${M('A ⊄ B')}</span> because ${M(`${off[0]} ∈ A, ${off[0]} ∉ B`)}.${ba ? ` But ${M('B ⊂ A')}.` : ''}`;
+    else if (ab) line = `<span class="ok">${M('A ⊂ B')}</span>, a proper subset.`;
+    else line = `<span class="bad">${M('A ⊄ B')}</span> since ${M(`${off[0]} ∈ A, ${off[0]} ∉ B`)}.${ba ? ` But ${M('B ⊂ A')}.` : ''}`;
     el.querySelector('[data-out]').innerHTML = `${M(`A = ${roster(sorted(A))}`)} &nbsp; ${M(`B = ${roster(sorted(B))}`)}<br>${line}`;
     el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st);
   }
-  el.addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; const S = st[b.dataset.s], v = +b.dataset.v; S.has(v) ? S.delete(v) : S.add(v); draw(); });
+  el.addEventListener('click', e => {
+    const p = e.target.closest('[data-p]');
+    if (p) { const q = presets[+p.dataset.p]; st.A = new Set(q[1]); st.B = new Set(q[2]); draw(); return; }
+    const b = e.target.closest('[data-s]'); if (!b) return;
+    const S = st[b.dataset.s], v = +b.dataset.v; S.has(v) ? S.delete(v) : S.add(v); draw();
+  });
   draw();
 }
 
-/* 1.6 — where does a number live? */
+/* 1.6 — number family */
 function simReals(el) {
   const nums = [
-    { l: '5', k: 'N' }, { l: '√9', k: 'N', note: '√9 = 3.' }, { l: '0', k: 'Z', note: '0 is an integer but not a natural number.' }, { l: '−3', k: 'Z' },
-    { l: '7/2', k: 'Q' }, { l: '−0.75', k: 'Q', note: '−0.75 = −3/4.' }, { l: '0.3̅', k: 'Q', note: '0.333… = 1/3.' }, { l: '22/7', k: 'Q', note: 'Close to π, but rational.' },
-    { l: '√2', k: 'T' }, { l: 'π', k: 'T' },
+    { l: '7', k: 'N' }, { l: '√16', k: 'N', note: '√16 = 4.' }, { l: '0', k: 'Z', note: '0 is an integer, not a natural number.' }, { l: '−4', k: 'Z' },
+    { l: '−2/3', k: 'Q' }, { l: '1.25', k: 'Q', note: '1.25 = 5/4.' }, { l: '0.3̅', k: 'Q', note: '0.333… = 1/3.' }, { l: '22/7', k: 'Q', note: 'Close to π, but a ratio of integers.' }, { l: '0.1', k: 'Q' },
+    { l: '√3', k: 'T' }, { l: 'π', k: 'T' }, { l: 'e', k: 'T' }, { l: '1 + √2', k: 'T' }, { l: '−√5', k: 'T' },
   ];
   const mem = { N: ['N', 'Z', 'Q', 'R'], Z: ['Z', 'Q', 'R'], Q: ['Q', 'R'], T: ['T', 'R'] };
-  const anchor = { N: [82, 140], Z: [168, 140], Q: [238, 140], T: [334, 130] };
+  const anchor = { N: [65, 150], Z: [114, 150], Q: [172, 128], T: [250, 128] };
   const placed = new Set(); let last = null;
-  el.innerHTML = `<div class="xh">Explore</div><div class="xt">Where does each number live?</div>
-    <p class="xs">Tap a number to drop it into the smallest set that contains it. Tap again to lift it out.</p>
-    <div data-svg></div><div class="out" data-out></div>`;
-  const svg = sv('svg', { viewBox: '0 0 400 300', class: 'vz', 'data-interactive': '', role: 'img', 'aria-label': 'Nested number sets' }, el.querySelector('[data-svg]'));
-  svg.innerHTML = `<rect x="6" y="6" width="388" height="222" rx="12" fill="#fff" stroke="#CBBF9F" stroke-width="1.5"/>
-    <rect x="18" y="32" width="256" height="186" rx="10" fill="rgba(30,58,138,0.05)" stroke="#1E3A8A" stroke-width="2"/>
-    <rect x="30" y="58" width="176" height="150" rx="9" fill="rgba(124,58,110,0.06)" stroke="#7C3A6E" stroke-width="2"/>
-    <rect x="42" y="84" width="82" height="114" rx="8" fill="rgba(15,118,110,0.09)" stroke="#0F766E" stroke-width="2"/>
-    <rect x="286" y="32" width="98" height="186" rx="10" fill="#FBF8F1" stroke="#9A8458" stroke-width="1.8" stroke-dasharray="6 5"/>
-    <text x="16" y="25" class="vz-l ku" font-size="18">R</text><text x="28" y="52" class="vz-l k1" font-size="18">Q</text>
-    <text x="40" y="78" class="vz-l k2" font-size="18">Z</text><text x="52" y="104" class="vz-l k0" font-size="18">N</text>
-    <text x="296" y="52" class="vz-l ku" font-size="18">T</text>`;
+  el.innerHTML = `<div class="xt">The number family</div><div data-svg></div><div class="row c"><button class="btn" data-all>Place all</button><button class="btn" data-clear>Clear</button></div><div class="out" data-out></div>`;
+  const svg = sv('svg', { viewBox: '0 0 400 310', class: 'vz', 'data-interactive': '', role: 'img', 'aria-label': 'Nested number sets', style: 'max-height:21em' }, el.querySelector('[data-svg]'));
+  svg.innerHTML = `<rect x="8" y="8" width="292" height="218" rx="10" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+    <rect x="18" y="34" width="190" height="184" rx="8" fill="rgba(30,58,138,0.05)" stroke="#1E3A8A" stroke-width="2"/>
+    <rect x="28" y="60" width="110" height="150" rx="7" fill="rgba(107,47,95,0.05)" stroke="#6B2F5F" stroke-width="2"/>
+    <rect x="38" y="86" width="54" height="116" rx="6" fill="rgba(15,118,110,0.08)" stroke="#0F766E" stroke-width="2"/>
+    <rect x="214" y="34" width="78" height="184" rx="8" fill="#fff" stroke="#334155" stroke-width="1.6" stroke-dasharray="6 4"/>
+    <text x="14" y="28" class="vz-l ku" font-size="18">R</text><text x="24" y="54" class="vz-l k1" font-size="18">Q</text>
+    <text x="34" y="80" class="vz-l k2" font-size="18">Z</text><text x="44" y="106" class="vz-l k0" font-size="18">N</text><text x="222" y="54" class="vz-l ku" font-size="18">T</text>
+    <line x1="6" y1="240" x2="394" y2="240" stroke="#334155" stroke-width="1.2"/>`;
   const tok = new Tokens(svg);
   function draw() {
     const groups = { N: [], Z: [], Q: [], T: [] };
     nums.forEach(n => { if (placed.has(n.l)) groups[n.k].push(n.l); });
-    const list = nums.map((n, i) => {
-      const tray = { x: 26 + i * 38, y: 266 };
+    tok.set(nums.map((n, i) => {
+      const tray = { x: 36 + (i % 7) * 54, y: i < 7 ? 262 : 292 };
       if (!placed.has(n.l)) return { v: n.l, x: tray.x, y: tray.y, cls: '' };
       const g = groups[n.k], k = g.indexOf(n.l), [ax, ay] = anchor[n.k];
-      return { v: n.l, x: ax, y: ay + (k - (g.length - 1) / 2) * 32, cls: n.l === last ? 'hit' : '' };
-    });
-    tok.set(list);
+      return { v: n.l, x: ax, y: ay + (k - (g.length - 1) / 2) * 27, cls: n.l === last ? 'hit' : '' };
+    }));
     const n = nums.find(q => q.l === last);
-    let info = 'Place a few numbers. Which sets contain each one?';
+    let info = `${M('N ⊂ Z ⊂ Q ⊂ R')}, &nbsp;${M('T ⊂ R')}, &nbsp;${M('Q ∩ T = φ')}`;
     if (n) {
       const ins = mem[n.k], outs = ['N', 'Z', 'Q', 'T', 'R'].filter(s => !ins.includes(s));
-      info = `${M(`${n.l} ∈ ${ins.join(', ')}`)} &nbsp;·&nbsp; ${M(`${n.l} ∉ ${outs.join(', ')}`)}${n.note ? `<br><span class="lbl">${n.note}</span>` : ''}`;
+      info = `${M(`${n.l} ∈ ${ins.join(', ')}`)} &nbsp;·&nbsp; ${M(`${n.l} ∉ ${outs.join(', ')}`)}${n.note ? `<br>${n.note}` : ''}`;
     }
     el.querySelector('[data-out]').innerHTML = info;
   }
@@ -738,17 +823,21 @@ function simReals(el) {
     if (placed.has(v)) { placed.delete(v); last = null; } else { placed.add(v); last = v; }
     draw();
   });
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-all]')) { nums.forEach(n => placed.add(n.l)); last = null; draw(); }
+    if (e.target.closest('[data-clear]')) { placed.clear(); last = null; draw(); }
+  });
   draw();
 }
 
-/* 1.7 — interval builder */
+/* 1.7 — intervals */
 function simInterval(el) {
-  const st = { a: -3, b: 5, ac: false, bc: false, aInf: false, bInf: false, probe: null };
+  const st = { a: -3, b: 5, ac: true, bc: false, aInf: false, bInf: false, probe: null };
   const X = v => 20 + (v + 10) * 18;
   const goals = [
-    { id: 'p17a', text: `Make ${M('[0, ∞)')}.`, test: s => !s.aInf && s.a === 0 && s.ac && s.bInf, why: 'The non-negative real numbers.' },
-    { id: 'p17b', text: 'Make a closed interval of length 6.', test: s => !s.aInf && !s.bInf && s.ac && s.bc && s.b - s.a === 6, why: 'Length is b − a, open or closed.' },
-    { id: 'p17c', text: `Make ${M('(−∞, 0)')}.`, test: s => s.aInf && !s.bInf && s.b === 0 && !s.bc, why: 'The negative real numbers.' },
+    { id: 'i1', text: `Make ${M('[0, ∞)')}.`, test: s => !s.aInf && s.a === 0 && s.ac && s.bInf, why: 'The non-negative real numbers.' },
+    { id: 'i2', text: 'Make a closed interval of length 6.', test: s => !s.aInf && !s.bInf && s.ac && s.bc && s.b - s.a === 6, why: 'Length is b − a, whether the ends are open or closed.' },
+    { id: 'i3', text: `Make ${M('(−∞, 0)')}.`, test: s => s.aInf && !s.bInf && s.b === 0 && !s.bc, why: 'The negative real numbers.' },
   ];
   const notation = () => `${st.aInf ? '(−∞' : (st.ac ? '[' : '(') + num(st.a)}, ${st.bInf ? '∞)' : num(st.b) + (st.bc ? ']' : ')')}`;
   const builder = () => {
@@ -758,33 +847,40 @@ function simInterval(el) {
     return `{x : ${num(st.a)} ${st.ac ? '≤' : '&lt;'} x ${st.bc ? '≤' : '&lt;'} ${num(st.b)}}`;
   };
   const contains = p => (st.aInf || (st.ac ? p >= st.a : p > st.a)) && (st.bInf || (st.bc ? p <= st.b : p < st.b));
-  el.innerHTML = `<div class="xh">Explore</div><div class="xt">Build an interval</div>
-    <p class="xs">Drag an endpoint. Tap it to switch open ○ / closed ●. Tap the line to test a point.</p>
+  const pre = [['(−3, 5)', { a: -3, b: 5, ac: false, bc: false, aInf: false, bInf: false }], ['[−7, 9]', { a: -7, b: 9, ac: true, bc: true, aInf: false, bInf: false }],
+    ['[2, 4)', { a: 2, b: 4, ac: true, bc: false, aInf: false, bInf: false }], ['(0, 6]', { a: 0, b: 6, ac: false, bc: true, aInf: false, bInf: false }],
+    ['[0, ∞)', { a: 0, b: 5, ac: true, bc: false, aInf: false, bInf: true }], ['(−∞, 1)', { a: -3, b: 1, ac: false, bc: false, aInf: true, bInf: false }], ['(−∞, ∞)', { a: -3, b: 5, ac: false, bc: false, aInf: true, bInf: true }]];
+  el.innerHTML = `<div class="xt">Intervals on the number line</div>
     <svg viewBox="0 0 400 110" class="vz" data-interactive style="touch-action:none;cursor:pointer;max-height:9em" role="img" aria-label="Number line"></svg>
-    <div class="row c"><button class="pill" data-inf="a">left end ↔ −∞</button><button class="pill" data-inf="b">right end ↔ +∞</button></div>
-    <div class="row c">${['(−3, 5)', '[−7, 9]', '[2, 4)', '(−∞, ∞)'].map((p, i) => `<button class="pill mth" data-pre="${i}">${p}</button>`).join('')}</div>
+    <div class="row c"><button class="btn" data-end="ao">left (</button><button class="btn" data-end="ac">left [</button><button class="btn" data-end="ai">−∞</button>
+      <span style="width:0.6em"></span><button class="btn" data-end="bo">right )</button><button class="btn" data-end="bc">right ]</button><button class="btn" data-end="bi">+∞</button></div>
+    <div class="row c">${pre.map((p, i) => `<button class="btn mth" data-pre="${i}">${p[0]}</button>`).join('')}</div>
     <div class="out" data-out></div><div data-goals></div>`;
   const svg = el.querySelector('svg'), out = el.querySelector('[data-out]'), gl = el.querySelector('[data-goals]');
   function draw() {
-    let s = `<line x1="8" y1="52" x2="392" y2="52" stroke="#94A3B8" stroke-width="2"/><path d="M6 52 l10 -5 v10z M394 52 l-10 -5 v10z" fill="#94A3B8"/>`;
+    let s = `<line x1="8" y1="52" x2="392" y2="52" stroke="#334155" stroke-width="1.6"/><path d="M6 52 l10 -5 v10z M394 52 l-10 -5 v10z" fill="#334155"/>`;
     for (let v = -10; v <= 10; v++) {
-      s += `<line x1="${X(v)}" y1="${v % 5 === 0 ? 44 : 47}" x2="${X(v)}" y2="${v % 5 === 0 ? 60 : 57}" stroke="#94A3B8" stroke-width="${v === 0 ? 2 : 1}"/>`;
-      if (v % 2 === 0) s += `<text x="${X(v)}" y="76" text-anchor="middle" font-size="12" fill="#64748B">${num(v)}</text>`;
+      s += `<line x1="${X(v)}" y1="${v % 5 === 0 ? 44 : 47}" x2="${X(v)}" y2="${v % 5 === 0 ? 60 : 57}" stroke="#334155" stroke-width="${v === 0 ? 2 : 1}"/>`;
+      if (v % 2 === 0) s += `<text x="${X(v)}" y="76" text-anchor="middle" font-size="12" fill="#1E293B">${num(v)}</text>`;
     }
     const x1 = st.aInf ? 10 : X(st.a), x2 = st.bInf ? 390 : X(st.b);
-    s += `<line x1="${x1}" y1="52" x2="${x2}" y2="52" stroke="#D97706" stroke-width="8" stroke-linecap="butt"/>`;
-    if (st.aInf) s += `<path d="M4 52 l16 -10 v20z" fill="#D97706"/>`;
-    if (st.bInf) s += `<path d="M396 52 l-16 -10 v20z" fill="#D97706"/>`;
-    const handle = (h, v, closed) => `<g data-h="${h}" style="cursor:grab"><circle cx="${X(v)}" cy="52" r="16" fill="transparent"/><circle cx="${X(v)}" cy="52" r="8.5" fill="${closed ? '#B45309' : '#fff'}" stroke="#B45309" stroke-width="3"/><text x="${X(v)}" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">${num(v)}</text></g>`;
+    s += `<line x1="${x1}" y1="52" x2="${x2}" y2="52" stroke="#F59E0B" stroke-width="8"/>`;
+    if (st.aInf) s += `<path d="M4 52 l16 -10 v20z" fill="#92400E"/>`;
+    if (st.bInf) s += `<path d="M396 52 l-16 -10 v20z" fill="#92400E"/>`;
+    const handle = (h, v, closed) => `<g data-h="${h}" style="cursor:grab"><circle cx="${X(v)}" cy="52" r="16" fill="transparent"/><circle cx="${X(v)}" cy="52" r="8.5" fill="${closed ? '#92400E' : '#fff'}" stroke="#92400E" stroke-width="3"/><text x="${X(v)}" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#0F172A">${num(v)}</text></g>`;
     if (!st.aInf) s += handle('a', st.a, st.ac);
     if (!st.bInf) s += handle('b', st.b, st.bc);
     if (st.probe != null) {
-      const ins = contains(st.probe), col = ins ? '#B45309' : '#BE123C';
+      const ins = contains(st.probe), col = ins ? '#92400E' : '#BE123C';
       s += `<path d="M${X(st.probe)} 62 l-6 12 h12z" fill="${col}"/><text x="${X(st.probe)}" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="${col}" font-family="Cambria Math, serif">${num(st.probe)} ${ins ? '∈' : '∉'} I</text>`;
     }
     svg.innerHTML = s;
     const len = st.aInf || st.bInf ? 'unbounded' : `b − a = ${num(st.b)} − ${st.a < 0 ? '(' + num(st.a) + ')' : st.a} = ${st.b - st.a}`;
-    out.innerHTML = `<span class="big">I = ${notation()}</span> &nbsp; ${M('= ' + builder())}<br><span class="lbl">Length:</span> ${M(len)}`;
+    out.innerHTML = `<span class="big">I = ${notation()}</span> &nbsp; ${M('= ' + builder())}<br>Length: ${M(len)}`;
+    el.querySelectorAll('[data-end]').forEach(b => {
+      const e = b.dataset.end, on = e === 'ao' ? !st.aInf && !st.ac : e === 'ac' ? !st.aInf && st.ac : e === 'ai' ? st.aInf : e === 'bo' ? !st.bInf && !st.bc : e === 'bc' ? !st.bInf && st.bc : st.bInf;
+      b.classList.toggle('on', on);
+    });
     gl.innerHTML = goalsHTML(goals, st);
   }
   let drag = null;
@@ -806,60 +902,62 @@ function simInterval(el) {
   svg.addEventListener('pointercancel', () => { drag = null; });
   el.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.inf === 'a') { st.aInf = !st.aInf; if (!st.aInf && !st.bInf && st.a >= st.b) st.a = st.b - 1; }
-    if (b.dataset.inf === 'b') { st.bInf = !st.bInf; if (!st.aInf && !st.bInf && st.b <= st.a) st.b = st.a + 1; }
-    if (b.dataset.pre != null) Object.assign(st, [
-      { a: -3, b: 5, ac: false, bc: false, aInf: false, bInf: false }, { a: -7, b: 9, ac: true, bc: true, aInf: false, bInf: false },
-      { a: 2, b: 4, ac: true, bc: false, aInf: false, bInf: false }, { a: -3, b: 5, ac: false, bc: false, aInf: true, bInf: true },
-    ][+b.dataset.pre]);
+    const en = b.dataset.end;
+    if (en) {
+      if (en[0] === 'a') { st.aInf = en === 'ai'; if (en !== 'ai') st.ac = en === 'ac'; if (!st.aInf && !st.bInf && st.a >= st.b) st.a = st.b - 1; }
+      else { st.bInf = en === 'bi'; if (en !== 'bi') st.bc = en === 'bc'; if (!st.aInf && !st.bInf && st.b <= st.a) st.b = st.a + 1; }
+    }
+    if (b.dataset.pre != null) Object.assign(st, pre[+b.dataset.pre][1]);
     draw();
   });
   draw();
 }
 
-/* 1.8 — universal set: tap to move elements */
+/* 1.8 — universal set */
 function simUniverse(el) {
   const st = { N: 10, pos: {} };
-  [2, 4, 6, 8, 10].forEach(v => { st.pos[v] = 1; }); [4, 6].forEach(v => { st.pos[v] = 3; });
+  [1, 2, 3, 4].forEach(v => { st.pos[v] = 1; }); [3, 4].forEach(v => { st.pos[v] = 3; }); st.pos[5] = 2;
   const cycle = { 0: 1, 1: 3, 3: 2, 2: 0 };
   const goals = [
-    { id: 'p18a', text: 'Make A and B disjoint (both non-empty).', test: s => s.A.size && s.B.size && ![...s.A].some(x => s.B.has(x)), why: 'No common element: the circles separate.' },
-    { id: 'p18b', text: 'Make A = U.', test: s => s.A.size === s.N, why: 'A set may be all of U; it is still a subset of U.' },
+    { id: 'u1', text: 'Make A and B disjoint, both non-empty.', test: s => s.A.size && s.B.size && ![...s.A].some(x => s.B.has(x)), why: 'No common element: the circles separate.' },
+    { id: 'u2', text: 'Make B ⊂ A with B ≠ A.', test: s => s.B.size && subset(s.B, s.A) && !setEq(s.A, s.B), why: 'B’s circle moves inside A’s.' },
+    { id: 'u3', text: 'Make A = U.', test: s => s.A.size === s.N, why: 'A set may be all of U; it is still a subset of U.' },
   ];
-  el.innerHTML = `<div class="xh">Explore</div><div class="xt">Move elements around U</div>
-    <p class="xs">Tap a number to move it: outside → A → A and B → B → outside.</p>
-    <div class="row"><span class="lbl">${M('U = {1, 2, …, n}')}, n =</span><span class="step"><button data-d="-1" aria-label="decrease">−</button><span data-n></span><button data-d="1" aria-label="increase">+</button></span></div>
+  el.innerHTML = `<div class="xt">Elements in U</div>
+    <div class="row"><span class="lbl">${M('U = {1, 2, …, n}')}, n =</span><span class="step"><button data-d="-1" aria-label="decrease">−</button><span data-n></span><button data-d="1" aria-label="increase">+</button></span><button class="btn" data-rand>Random</button><button class="btn" data-clear>Clear</button></div>
     <div data-vz></div><div class="out" data-out></div><div data-goals></div>`;
   const vz = new Venn(el.querySelector('[data-vz]'), { U: true });
   function draw() {
     const A = new Set(), B = new Set(), U = range(1, st.N);
     U.forEach(v => { const m = st.pos[v] || 0; if (m & 1) A.add(v); if (m & 2) B.add(v); });
     el.querySelector('[data-n]').textContent = st.N;
-    const rel = show2(vz, A, B, { universe: U, cls: (v, m) => ['', 'inA', 'inB', 'hit'][m] });
-    const relTxt = { AinB: 'A ⊂ B', BinA: 'B ⊂ A', equal: 'A = B', disjoint: 'A ∩ B = φ (disjoint)', overlap: 'A and B overlap', Aempty: 'A = φ', Bempty: 'B = φ', empty: 'A = B = φ' }[rel];
+    const rel = show2(vz, A, B, { universe: U, cls: (v, m) => ['dim', 'inA', 'inB', 'inAB'][m] });
+    const relTxt = { AinB: 'A ⊂ B', BinA: 'B ⊂ A', equal: 'A = B', disjoint: 'A ∩ B = φ', overlap: 'A and B overlap', Aempty: 'A = φ', Bempty: 'B = φ', empty: 'A = B = φ' }[rel];
     el.querySelector('[data-out]').innerHTML = `${M(`A = ${roster(sorted(A))}`)} &nbsp; ${M(`B = ${roster(sorted(B))}`)}<br><span class="ok">${M(relTxt)}</span>`;
     el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, { A, B, N: st.N });
   }
   el.addEventListener('click', e => {
     const d = e.target.closest('[data-d]');
-    if (d) { st.N = Math.max(6, Math.min(12, st.N + +d.dataset.d)); draw(); return; }
+    if (d) { st.N = Math.max(6, Math.min(15, st.N + +d.dataset.d)); draw(); return; }
+    if (e.target.closest('[data-rand]')) { st.pos = {}; range(1, st.N).forEach(v => { st.pos[v] = Math.floor(Math.random() * 4); }); draw(); return; }
+    if (e.target.closest('[data-clear]')) { st.pos = {}; draw(); return; }
     const t = e.target.closest('[data-el]'); if (!t) return;
     const v = +t.dataset.el; st.pos[v] = cycle[st.pos[v] || 0]; draw();
   });
   draw();
 }
 
-/* 1.9–1.11 — operations lab */
+/* 1.9–1.11 — operations */
 function simOps(el, cfg) {
   const st = { A: new Set(cfg.A), B: new Set(cfg.B), op: 0 };
   const U = range(1, cfg.N);
-  el.innerHTML = `<div class="xh">Explore</div><div class="xt">${cfg.title}</div>
-    <div data-chips></div><div class="row c" data-ops></div><div data-vz></div><div class="out" data-out></div><div data-goals></div>`;
+  el.innerHTML = `<div class="xt">${cfg.title}</div><div data-sel></div>
+    <div class="row c" data-ops></div><div data-vz></div><div class="row c"><button class="btn" data-rand>Random sets</button></div><div class="out" data-out></div><div data-goals></div>`;
   const vz = new Venn(el.querySelector('[data-vz]'), { U: true });
   function draw() {
     const op = cfg.ops[st.op];
-    el.querySelector('[data-chips]').innerHTML = ['A', 'B'].map(k => `<div class="chips"><span class="chip-lbl" style="color:var(--${k})">${k}</span>${U.map(v => `<button class="chip ${st[k].has(v) ? 'on' + k : ''}" data-s="${k}" data-v="${v}">${v}</button>`).join('')}</div>`).join('');
-    el.querySelector('[data-ops]').innerHTML = cfg.ops.map((o, i) => `<button class="pill mth ${i === st.op ? 'on' : ''}" data-op="${i}">${o.l}</button>`).join('');
+    el.querySelector('[data-sel]').innerHTML = selRow('A', U, st.A) + selRow('B', U, st.B);
+    el.querySelector('[data-ops]').innerHTML = cfg.ops.map((o, i) => `<button class="btn mth ${i === st.op ? 'on' : ''}" data-op="${i}">${o.l}</button>`).join('');
     const res = U.filter(v => op.p((st.A.has(v) ? 1 : 0) | (st.B.has(v) ? 2 : 0)));
     show2(vz, st.A, st.B, { universe: U, layout: 'overlap', fill: m => (op.p(m) ? ANS : null), cls: (v, m) => (op.p(m) ? 'hit' : 'dim') });
     const s = { A: st.A, B: st.B, U: new Set(U), res: new Set(res) };
@@ -871,20 +969,23 @@ function simOps(el, cfg) {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.op != null) st.op = +b.dataset.op;
     else if (b.dataset.s) { const S = st[b.dataset.s], v = +b.dataset.v; S.has(v) ? S.delete(v) : S.add(v); }
+    else if (b.hasAttribute('data-rand')) { st.A = new Set(randSub(U, 0.45)); st.B = new Set(randSub(U, 0.45)); }
     else return;
     draw();
   });
   draw();
 }
 
-/* 1.12–1.13 — laws, built step by step */
+/* 1.12–1.13 — laws with clickable steps */
 function simLaws(el, laws, title) {
-  let li = 0, step = Infinity, timer = null, vzL = null, vzR = null, curN = 0;
-  el.innerHTML = `<div class="xh">Explore</div><div class="xt">${title}</div>
-    <div class="row" data-laws></div>
-    <div class="two"><div><div class="cap" data-lt></div><div data-lv></div><div class="sub" data-ls></div></div><div><div class="cap" data-rt></div><div data-rv></div><div class="sub" data-rs></div></div></div>
-    <div class="row c"><button class="pill" data-play>▶ Build both sides step by step</button></div>
-    <div class="out" data-out></div>`;
+  let li = 0, sL = Infinity, sR = Infinity, vzL = null, vzR = null, curN = 0;
+  el.innerHTML = `<div class="xt">${title}</div><div class="row" data-laws></div>
+    <div class="two"><div><div class="cap" data-lt></div><div data-lv></div><div class="steps" data-ls></div></div><div><div class="cap" data-rt></div><div data-rv></div><div class="steps" data-rs></div></div></div>
+    <div class="out" data-out></div>
+    <div class="out" data-num></div>`;
+  let nums = null;
+  const rollNums = () => { const U = range(1, 10); nums = { U, S: [randSub(U, 0.45), randSub(U, 0.45), randSub(U, 0.45)].map(a => new Set(a)) }; };
+  rollNums();
   function build(n) {
     el.querySelector('[data-lv]').innerHTML = ''; el.querySelector('[data-rv]').innerHTML = '';
     const H = n === 3 ? 290 : 280;
@@ -892,59 +993,65 @@ function simLaws(el, laws, title) {
     const g = n === 3 ? GEOM3 : geom2('overlap');
     vzL.geom(g); vzR.geom(g); curN = n;
   }
-  function side(vz, L, s, capEl, subEl) {
-    const i = Math.min(s, L.steps.length - 1), cur = L.steps[i], fin = i === L.steps.length - 1;
-    vz.fill(m => (cur[1](m) ? (fin ? ANS : STEP) : null));
-    capEl.innerHTML = L.t; subEl.innerHTML = fin ? '&nbsp;' : 'step: ' + M(cur[0]);
+  function side(vz, Sd, s, capEl, stepsEl, key) {
+    const last = Sd.steps.length - 1, i = Math.min(s, last), cur = Sd.steps[i];
+    vz.fill(m => (cur[1](m) ? (i === last ? ANS : STEP) : null));
+    capEl.innerHTML = Sd.t;
+    stepsEl.innerHTML = Sd.steps.length > 1 ? Sd.steps.map((st, k) => `<button class="btn ${k === i ? 'on' : ''}" data-side="${key}" data-k="${k}"><span class="sn">${k + 1}</span>${st[0]}</button>`).join('') : '';
+    return i === last;
   }
   function draw() {
     const L = laws[li];
     if (curN !== L.n) build(L.n);
-    const total = Math.max(L.lhs.steps.length, L.rhs.steps.length);
-    const s = step === Infinity ? total : step;
-    el.querySelector('[data-laws]').innerHTML = laws.map((x, i) => `<button class="pill ${i === li ? 'on' : ''}" data-l="${i}">${x.name}</button>`).join('');
-    side(vzL, L.lhs, s, el.querySelector('[data-lt]'), el.querySelector('[data-ls]'));
-    side(vzR, L.rhs, s, el.querySelector('[data-rt]'), el.querySelector('[data-rs]'));
-    const fl = L.lhs.steps[L.lhs.steps.length - 1][1], fr = L.rhs.steps[L.rhs.steps.length - 1][1];
-    const same = range(0, (1 << L.n) - 1).every(m => fl(m) === fr(m));
-    const atEnd = s >= total - 1;
-    el.querySelector('[data-play]').textContent = timer ? 'Building…' : '▶ Build both sides step by step';
-    el.querySelector('[data-out]').innerHTML = atEnd
-      ? (same ? `<span class="ok">Identical shading in every region</span> ⇒ ${M(L.lhs.t + ' = ' + L.rhs.t)}` : '<span class="bad">The shadings differ.</span>')
-      : 'Blue = an intermediate step. Gold = the final set.';
+    el.querySelector('[data-laws]').innerHTML = laws.map((x, i) => `<button class="btn mth ${i === li ? 'on' : ''}" data-l="${i}">${x.name}</button>`).join('');
+    const fl = side(vzL, L.lhs, sL, el.querySelector('[data-lt]'), el.querySelector('[data-ls]'), 'L');
+    const fr = side(vzR, L.rhs, sR, el.querySelector('[data-rt]'), el.querySelector('[data-rs]'), 'R');
+    const a = L.lhs.steps[L.lhs.steps.length - 1][1], b = L.rhs.steps[L.rhs.steps.length - 1][1];
+    const same = range(0, (1 << L.n) - 1).every(m => a(m) === b(m));
+    const o = el.querySelector('[data-out]');
+    o.style.display = fl && fr && same ? '' : 'none';
+    o.innerHTML = `<span class="ok">Same region</span> ⇒ ${M(L.lhs.t + ' = ' + L.rhs.t)}`;
+    const mOf = v => nums.S.slice(0, L.n).reduce((m, S, i) => m | (S.has(v) ? 1 << i : 0), 0);
+    const val = f => roster(nums.U.filter(v => f(mOf(v))));
+    el.querySelector('[data-num]').innerHTML = `<b>With numbers</b>, ${M('U = {1, …, 10}')}: &nbsp;${nums.S.slice(0, L.n).map((S, i) => M(`${'ABC'[i]} = ${roster(sorted(S))}`)).join(' &nbsp;')}
+      <br>${M(`${L.lhs.t} = ${val(a)}`)}<br>${M(`${L.rhs.t} = ${val(b)}`)}
+      <div class="row" style="margin:0.25em 0 0"><button class="btn" data-roll>New sets</button></div>`;
   }
   el.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.l != null) { li = +b.dataset.l; step = Infinity; clearInterval(timer); timer = null; }
-    if (b.hasAttribute('data-play') && !timer) {
-      const L = laws[li], total = Math.max(L.lhs.steps.length, L.rhs.steps.length);
-      step = 0;
-      timer = setInterval(() => { step++; if (step >= total - 1) { clearInterval(timer); timer = null; step = Infinity; } draw(); }, 1300);
-    }
+    if (b.dataset.l != null) { li = +b.dataset.l; sL = sR = Infinity; }
+    if (b.dataset.side === 'L') sL = +b.dataset.k;
+    if (b.dataset.side === 'R') sR = +b.dataset.k;
+    if (b.hasAttribute('data-roll')) rollNums();
     draw();
   });
   draw();
 }
 
-/* practice — shade the region */
+/* 1.14 — find the region */
 function simShade(el) {
   const rounds = [
     { t: 'A ∩ B', n: 2, p: m => inA(m) && inB(m) },
     { t: 'A − B', n: 2, p: m => inA(m) && !inB(m) },
+    { t: 'B′', n: 2, p: m => !inB(m) },
     { t: '(A ∪ B)′', n: 2, p: m => !inA(m) && !inB(m) },
     { t: 'A′ ∪ B', n: 2, p: m => !inA(m) || inB(m) },
+    { t: '(A − B) ∪ (B − A)', n: 2, p: m => inA(m) !== inB(m) },
     { t: 'A ∩ B ∩ C', n: 3, p: m => inA(m) && inB(m) && inC(m) },
     { t: '(A ∪ B) − C', n: 3, p: m => (inA(m) || inB(m)) && !inC(m) },
     { t: 'A ∩ (B ∪ C)', n: 3, p: m => inA(m) && (inB(m) || inC(m)) },
     { t: 'A′ ∩ (B ∪ C)', n: 3, p: m => !inA(m) && (inB(m) || inC(m)) },
+    { t: '(A ∩ B) ∪ C', n: 3, p: m => (inA(m) && inB(m)) || inC(m) },
+    { t: '(A ∪ B ∪ C)′', n: 3, p: m => !inA(m) && !inB(m) && !inC(m) },
   ];
   let r = 0, shaded = new Set(), checked = false, score = 0, first = true, vz = null, n = 0;
-  el.innerHTML = `<div class="xh">Practise</div><div class="xt" data-h></div>
-    <div style="text-align:center;font-family:var(--math);font-size:1.9em;font-weight:700;line-height:1.2" data-e></div>
-    <div data-vz></div><div class="out" data-out></div><div class="score" data-score></div>`;
+  el.innerHTML = `<div class="xt" data-h></div>
+    <div style="text-align:center;font-family:var(--math);font-size:1.9em;font-weight:700;line-height:1.2;color:var(--ink)" data-e></div>
+    <div data-vz></div><div class="out" data-out></div><div class="score" data-score></div>
+    <div class="row c" data-jump></div>`;
   function draw() {
     const R = rounds[r];
-    if (n !== R.n) { el.querySelector('[data-vz]').innerHTML = ''; vz = new Venn(el.querySelector('[data-vz]'), { n: R.n, H: R.n === 3 ? 290 : 280 }); vz.geom(R.n === 3 ? GEOM3 : geom2('overlap')); vz.svg.classList.add('click'); n = R.n; }
+    if (n !== R.n) { el.querySelector('[data-vz]').innerHTML = ''; vz = new Venn(el.querySelector('[data-vz]'), { n: R.n, H: R.n === 3 ? 290 : 280 }); vz.geom(R.n === 3 ? GEOM3 : geom2('overlap')); vz.svg.classList.add('click'); vz.svg.style.maxHeight = '18em'; n = R.n; }
     let wrong = 0;
     vz.fill(m => {
       const want = R.p(m), has = shaded.has(m);
@@ -954,13 +1061,14 @@ function simShade(el) {
       if (want && !has) { wrong++; return 'HATCH'; }
       return null;
     });
-    el.querySelector('[data-h]').textContent = `Shade it · ${r + 1} of ${rounds.length}`;
+    el.querySelector('[data-h]').textContent = `Shade the region · ${r + 1} of ${rounds.length}`;
     el.querySelector('[data-e]').textContent = R.t;
-    el.querySelector('[data-out]').innerHTML = !checked ? 'Tap regions to shade them. The area outside the circles counts too.'
-      : wrong === 0 ? `<span class="ok">✓ Correct${first ? ' — first try!' : '.'}</span>`
-      : `<span class="bad">✗ ${wrong} region${wrong > 1 ? 's' : ''} wrong.</span> Red: should not be shaded. Striped: missing.`;
+    el.querySelector('[data-out]').innerHTML = !checked ? '&nbsp;'
+      : wrong === 0 ? `<span class="ok">✓ Correct${first ? ', first try' : ''}.</span>`
+      : `<span class="bad">✗ ${wrong} region${wrong > 1 ? 's' : ''} wrong.</span> Red: not part of it. Striped: missing.`;
     const done = r >= rounds.length - 1;
-    el.querySelector('[data-score]').innerHTML = `<span>Score ${score} / ${rounds.length}</span><span><button class="pill" data-clear>Clear</button> ${checked && wrong === 0 ? (done ? '<button class="pill on" data-again>Play again</button>' : '<button class="pill on" data-next>Next ▶</button>') : '<button class="pill on" data-check>Check</button>'}</span>`;
+    el.querySelector('[data-score]').innerHTML = `<span>Score ${score} / ${rounds.length}</span><span><button class="btn" data-clear>Clear</button> <button class="btn" data-show>Answer</button> ${checked && wrong === 0 ? (done ? '<button class="btn on" data-again>Again</button>' : '<button class="btn on" data-next>Next ▸</button>') : '<button class="btn on" data-check>Check</button>'}</span>`;
+    el.querySelector('[data-jump]').innerHTML = rounds.map((q, i) => `<button class="btn mth ${i === r ? 'on' : ''}" data-r="${i}" style="font-size:0.78em">${q.t}</button>`).join('');
   }
   el.addEventListener('click', e => {
     if (vz && e.target.closest('svg') === vz.svg) {
@@ -968,32 +1076,35 @@ function simShade(el) {
       shaded.has(m) ? shaded.delete(m) : shaded.add(m); checked = false; draw(); return;
     }
     const b = e.target.closest('button'); if (!b) return;
+    const R = rounds[r];
     if (b.hasAttribute('data-clear')) { shaded.clear(); checked = false; }
-    if (b.hasAttribute('data-check')) { const R = rounds[r]; const ok = range(0, (1 << R.n) - 1).every(m => R.p(m) === shaded.has(m)); checked = true; if (ok && first) score++; if (!ok) first = false; }
+    if (b.hasAttribute('data-show')) { shaded = new Set(range(0, (1 << R.n) - 1).filter(R.p)); checked = true; first = false; }
+    if (b.hasAttribute('data-check')) { const ok = range(0, (1 << R.n) - 1).every(m => R.p(m) === shaded.has(m)); checked = true; if (ok && first) score++; if (!ok) first = false; }
     if (b.hasAttribute('data-next')) { r++; shaded = new Set(); checked = false; first = true; }
     if (b.hasAttribute('data-again')) { r = 0; score = 0; shaded = new Set(); checked = false; first = true; }
+    if (b.dataset.r != null) { r = +b.dataset.r; shaded = new Set(); checked = false; first = true; }
     draw();
   });
   draw();
 }
 
-/* 1.14 — list all subsets */
+/* 1.15 — all subsets */
 function simPower(el) {
-  let text = '−1, 0, 1';
-  el.innerHTML = `<div class="xh">Explore</div><div class="xt">List every subset</div>
+  let text = 'x, y, z';
+  el.innerHTML = `<div class="xt">All subsets</div>
     <div class="row"><span class="lbl">A =</span><input class="inp" data-t value="${text}" style="flex:1" aria-label="Elements of A, separated by commas"></div>
-    <div class="row">${['−1, 0, 1', 'a, b', 'a, b, c, d', '1, 1, 2', ''].map(p => `<button class="pill mth" data-p="${p}">${p ? '{' + p + '}' : 'φ'}</button>`).join('')}</div>
+    <div class="row">${['x, y, z', 'a, b', '1, 2, 3, 4', 'red, blue', '1, 1, 2', ''].map(p => `<button class="btn mth" data-p="${p}">${p ? '{' + p + '}' : 'φ'}</button>`).join('')}</div>
     <div data-res></div>`;
   function draw() {
     const raw = text.split(',').map(s => s.trim()).filter(Boolean), els = uniq(raw), msgs = [];
-    if (raw.length !== els.length) msgs.push('Repeated elements count once: a set has distinct elements.');
+    if (raw.length !== els.length) msgs.push('A repeated element counts once.');
     let use = els;
-    if (els.length > 4) { use = els.slice(0, 4); msgs.push(`Showing subsets of the first 4 elements; ${els.length} elements would give ${2 ** els.length}.`); }
+    if (els.length > 4) { use = els.slice(0, 4); msgs.push(`Listing the subsets of the first 4 elements; all ${els.length} would give ${2 ** els.length}.`); }
     const n = use.length, rows = range(0, n).map(() => []);
     for (let mask = 0; mask < (1 << n); mask++) { const sub = use.filter((_, i) => (mask >> i) & 1); rows[sub.length].push(sub.length ? '{' + sub.join(', ') + '}' : 'φ'); }
     el.querySelector('[data-res]').innerHTML = `${msgs.map(m => `<p class="note" style="margin:0.2em 0">${m}</p>`).join('')}
       <div class="out">${M(`A = ${esc(roster(use))}`)}, ${M(`n(A) = ${n}`)}
-      ${rows.map((row, k) => `<div style="margin-top:0.25em"><span class="lbl">${k} element${k === 1 ? '' : 's'} · ${row.length}</span><br>${row.map(x => `<span class="tile" style="width:auto;padding:0 0.45em;font-family:var(--math)">${esc(x)}</span>`).join(' ')}</div>`).join('')}
+      ${rows.map((row, k) => `<div style="margin-top:0.3em"><span class="lbl">${k} element${k === 1 ? '' : 's'} · ${row.length}</span><br>${row.map(x => `<span class="tile s">${esc(x)}</span>`).join(' ')}</div>`).join('')}
       <div style="margin-top:0.4em" class="big">${rows.map(r => r.length).join(' + ')} = ${1 << n} = 2<sup>${n}</sup></div></div>`;
   }
   el.addEventListener('input', e => { if (e.target.hasAttribute('data-t')) { text = e.target.value; draw(); } });
@@ -1004,16 +1115,16 @@ function simPower(el) {
 /* chapter check */
 function simQuiz(el) {
   const Q = [
-    { q: 'Which of these is a set?', o: ['The five most talented singers of India', 'The vowels of the English alphabet', 'The tallest buildings of a city', 'The best books of the year'], a: 1, w: 'Only the vowels are well-defined.' },
-    { q: `${M('{x : x ∈ N, x &lt; 5 and x &gt; 7}')} is`, o: ['φ', '{5, 6, 7}', '{6}', 'an infinite set'], a: 0, w: 'No natural number is below 5 and above 7.' },
-    { q: 'How many elements does the set of letters of MISSISSIPPI have?', o: ['11', '5', '4', '3'], a: 2, w: '{M, I, S, P}.' },
-    { q: 'A = {1, 3, 5} and B = {x : x is an odd natural number, x &lt; 6}. Then', o: ['A ⊂ B, A ≠ B', 'A = B', 'A ⊄ B', 'A ∩ B = φ'], a: 1, w: 'B = {1, 3, 5} = A.' },
-    { q: `${M('{x : x ∈ R, −5 &lt; x ≤ 7}')} in interval form is`, o: ['[−5, 7)', '(−5, 7]', '(−5, 7)', '[−5, 7]'], a: 1, w: '−5 is excluded, 7 is included.' },
-    { q: 'A = {1, 2, 3, 4, 5, 6}, B = {2, 4, 6, 8}. Then A − B =', o: ['{8}', '{2, 4, 6}', '{1, 3, 5}', '{1, 3, 5, 8}'], a: 2, w: 'Elements of A that are not in B.' },
-    { q: `${M('(A ∪ B)′')} equals`, o: ['A′ ∪ B′', 'A′ ∩ B′', 'A ∩ B', 'A′ − B'], a: 1, w: "De Morgan's law." },
-    { q: 'If A ⊂ B, then A ∩ B is', o: ['A', 'B', 'φ', 'U'], a: 0, w: 'Every element of A is already in B.' },
+    { q: 'Which of these is a set?', o: ['The friendliest people in a town', 'The planets of the solar system', 'The tastiest fruits', 'The hardest exams'], a: 1, w: 'Only the planets have a definite membership rule.' },
+    { q: `${M('{x ∈ N : x &lt; 3 and x &gt; 5}')} is`, o: ['φ', '{3, 4, 5}', '{4}', 'an infinite set'], a: 0, w: 'No natural number is below 3 and above 5.' },
+    { q: 'How many elements does the set of letters of COMMITTEE have?', o: ['9', '6', '5', '7'], a: 1, w: '{C, O, M, I, T, E}.' },
+    { q: `A = {2, 4, 6} and B = {x : x is an even natural number, x &lt; 7}. Then`, o: ['A ⊂ B, A ≠ B', 'A = B', 'A ⊄ B', 'A ∩ B = φ'], a: 1, w: 'B = {2, 4, 6} = A.' },
+    { q: `${M('{x ∈ R : −1 ≤ x &lt; 4}')} as an interval is`, o: ['(−1, 4]', '[−1, 4)', '(−1, 4)', '[−1, 4]'], a: 1, w: '−1 is included; 4 is not.' },
+    { q: 'A = {1, 3, 5, 7}, B = {5, 6, 7, 8}. Then A − B =', o: ['{6, 8}', '{5, 7}', '{1, 3}', '{1, 3, 6, 8}'], a: 2, w: 'Elements of A that are not in B.' },
+    { q: `${M('(A ∩ B)′')} equals`, o: ['A′ ∩ B′', 'A′ ∪ B′', 'A ∪ B', 'A − B'], a: 1, w: "De Morgan's law." },
+    { q: 'If A ⊂ B, then A ∪ B is', o: ['A', 'B', 'φ', 'U'], a: 1, w: 'A adds nothing new to B.' },
     { q: 'Which statement is true?', o: ['Z ⊂ N', 'Q ⊂ T', 'N ⊂ Z ⊂ Q ⊂ R', 'R ⊂ Q'], a: 2, w: 'See section 1.6.' },
-    { q: 'A set with 3 elements has how many subsets?', o: ['3', '6', '8', '9'], a: 2, w: '2³ = 8.' },
+    { q: 'A set with 4 elements has how many subsets?', o: ['4', '8', '15', '16'], a: 3, w: '2⁴ = 16.' },
   ];
   let i = 0, picks = [];
   function draw() {
@@ -1021,19 +1132,19 @@ function simQuiz(el) {
     if (i >= Q.length) {
       const sc = picks.filter((p, k) => p === Q[k].a).length;
       if (sc > progress.quiz) { progress.quiz = sc; save(); refreshContents(); }
-      el.innerHTML = `<div class="xh">Chapter check</div>${dots}
+      el.innerHTML = `<div class="xt">Chapter check</div>${dots}
         <div style="text-align:center;margin:0.6em 0"><div style="font-family:var(--serif);font-size:3em;font-weight:700">${sc} / ${Q.length}</div>
-        <div style="color:var(--ink2)">${sc === Q.length ? 'Every answer right.' : sc >= 7 ? 'Strong. Review the red ones below.' : 'Revisit the sections for the red ones, then try again.'}</div>
+        <div style="color:var(--ink2)">${sc === Q.length ? 'Every answer right.' : sc >= 7 ? 'Strong. Review the ones below.' : 'Revisit the sections for the ones below, then try again.'}</div>
         <div class="lbl">Best: ${progress.quiz} / ${Q.length}</div></div>
-        ${Q.map((q, k) => (picks[k] === q.a ? '' : `<div class="qcard wrong"><div class="qt">${q.q}</div><div class="fb"><span class="ok">${q.o[q.a]}</span> — ${q.w}</div></div>`)).join('')}
-        <div class="row c"><button class="pill on" data-again>Try again</button></div>`;
+        ${Q.map((q, k) => (picks[k] === q.a ? '' : `<div class="qcard wrong"><div class="qt">${q.q}</div><div class="fb"><span class="ok">${q.o[q.a]}</span>: ${q.w}</div></div>`)).join('')}
+        <div class="row c"><button class="btn on" data-again>Try again</button></div>`;
       return;
     }
     const q = Q[i], picked = picks[i];
-    el.innerHTML = `<div class="xh">Chapter check · ${i + 1} of ${Q.length}</div>${dots}
-      <div style="font-size:1.08em;font-weight:600;line-height:1.45">${q.q}</div>
+    el.innerHTML = `<div class="xt">Chapter check · ${i + 1} of ${Q.length}</div>${dots}
+      <div style="font-size:1.08em;font-weight:600;line-height:1.45;color:var(--ink)">${q.q}</div>
       ${q.o.map((o, k) => { let c = ''; if (picked != null) { if (k === q.a) c = 'right'; else if (k === picked) c = 'wrong'; } return `<button class="opt ${c}" data-o="${k}" ${picked != null ? 'disabled' : ''}>${o}</button>`; }).join('')}
-      ${picked != null ? `<div class="out">${picked === q.a ? '<span class="ok">✓ Right.</span>' : '<span class="bad">✗ Not quite.</span>'} ${q.w}</div><div class="row" style="justify-content:flex-end"><button class="pill on" data-next>${i === Q.length - 1 ? 'See score' : 'Next ▶'}</button></div>` : ''}`;
+      ${picked != null ? `<div class="out">${picked === q.a ? '<span class="ok">✓ Right.</span>' : '<span class="bad">✗ Not quite.</span>'} ${q.w}</div><div class="row" style="justify-content:flex-end"><button class="btn on" data-next>${i === Q.length - 1 ? 'Score' : 'Next ▸'}</button></div>` : ''}`;
   }
   el.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
@@ -1046,150 +1157,163 @@ function simQuiz(el) {
 }
 
 /* =====================================================================
-   Content: one section per spread — concept (left) + explore (right)
+   Content
    ===================================================================== */
 const sections = [
-  { n: '1.1', t: 'What is a Set?', toc: 'What is a set?',
-    left: `<p class="lead">Your class, the vowels, the prime numbers: each is a collection we can describe exactly.</p>
-      <div class="def"><p>A <b>set</b> is a <b>well-defined</b> collection of objects: for any object, we can decide — without opinion — whether it belongs.</p></div>
-      <p>The objects are the <b>elements</b> of the set. We write ${M('a ∈ A')} for “a belongs to A” and ${M('b ∉ A')} for “b does not belong to A”.</p>
-      <div class="ex"><div class="ex-h">Example</div><p>${M('V')} = the vowels of the English alphabet: ${M('e ∈ V')}, ${M('b ∉ V')}.</p><p><b>Not a set:</b> “the five best cricketers in the world”. <i>Best</i> is a matter of opinion.</p></div>
-      <p>Standard sets: ${M('N')} natural numbers, ${M('Z')} integers, ${M('Q')} rational numbers, ${M('R')} real numbers.</p>`,
-    quick: { q: 'Is “the tallest students of your class” a set?', o: ['Yes', 'No'], a: 1, w: '“Tallest” has no fixed cut-off, so it is not well-defined.' },
+  { n: '1.1', t: 'What is a Set?', toc: 'What is a set?', fig: 'days',
+    left: `<p class="lead">Mathematics needs collections with sharp edges.</p>
+      <div class="def"><p>A <b>set</b> is a collection with a clear rule of membership: for any object, the rule says <i>yes</i> or <i>no</i>, and everyone applying it gets the same answer.</p><p>The objects that belong are the <b>elements</b> of the set: ${M('x ∈ A')} means <i>x is an element of A</i>; ${M('x ∉ A')} means it is not.</p></div>
+      <div data-fig></div>
+      <div class="ex"><p><b>Set:</b> the planets of the solar system, with ${M('Mars ∈ P')} and ${M('Moon ∉ P')}.</p><p><b>Not a set:</b> the most beautiful cities in India, since beauty is an opinion.</p></div>`,
+    quick: { q: 'Which of these is a set?', o: ['the hard problems in this book', 'the problems in this book whose answer is 0'], a: 1, w: '“Hard” is an opinion; “answer is 0” can be checked.' },
     sim: simMembership },
-  { n: '1.2', t: 'Roster and Set-builder Form', toc: 'Roster and set-builder form',
-    left: `<p class="lead">There are two ways to write a set down.</p>
-      <div class="def"><p><b>Roster form:</b> list every element between braces, separated by commas: ${M('{1, 2, 3, 6}')}.</p><p><b>Set-builder form:</b> state the property its elements share: ${M('{x : x ∈ N, x divides 6}')}, read “the set of all x such that …”.</p></div>
-      <p>In roster form each element is written <b>once</b>, and the <b>order does not matter</b>. Infinite sets use dots: ${M('{1, 3, 5, …}')}.</p>
-      <div class="ex"><div class="ex-h">Example</div><p>Solve ${M('x² + x − 2 = 0')}: ${M('(x + 2)(x − 1) = 0')}, so the solution set is ${M('{−2, 1}')}.</p></div>`,
-    quick: { q: `Roster form of ${M('{x : x ∈ N, x divides 6}')}:`, o: ['{2, 3}', '{1, 2, 3, 6}', '{1, 2, 3}', '{6, 12, 18, …}'], a: 1, w: 'The divisors of 6 are 1, 2, 3 and 6.' },
+  { n: '1.2', t: 'Describing a Set', toc: 'Describing a set', fig: 'forms',
+    left: `<p class="lead">Name the members, or state the rule they obey.</p>
+      <div class="def"><p><b>Roster form</b> lists the elements inside braces.</p><p><b>Set-builder form</b> states the property: ${M('{x : property of x}')}, where the colon reads <i>such that</i>.</p></div>
+      <div data-fig></div>
+      <ul class="facts"><li>Each element is written once; the order does not matter.</li><li>A pattern that continues is shown with dots: ${M('{5, 10, 15, …}')}.</li></ul>
+      <div class="ex"><div class="ex-h">Example</div><p>The solutions of ${M('x² = 9')}: roster ${M('{−3, 3}')}, set-builder ${M('{x ∈ R : x² = 9}')}.</p></div>`,
+    quick: { q: `Roster form of ${M('{x ∈ N : x &lt; 4}')}:`, o: ['{0, 1, 2, 3}', '{1, 2, 3}', '{1, 2, 3, 4}', '{4}'], a: 1, w: 'Natural numbers start at 1.' },
     sim: simRule },
-  { n: '1.3', t: 'Empty, Finite and Infinite Sets', toc: 'Empty, finite and infinite sets',
-    left: `<div class="def"><p><b>Empty set</b> ${M('φ')}: a set with no elements.</p><p><b>Finite set:</b> empty, or with a definite number of elements, written ${M('n(A)')}. Otherwise the set is <b>infinite</b>.</p><p><b>Singleton:</b> a set with exactly one element.</p></div>
-      <div class="ex"><div class="ex-h">Examples</div><p>${M('{x : x ∈ N, 1 &lt; x &lt; 2} = φ')} &nbsp;·&nbsp; ${M('n({a, e, i, o, u}) = 5')}</p><p>${M('{x : x ∈ N, x² = 4} = {2}')} is a singleton. The points on a line form an infinite set.</p></div>
-      <p class="note">${M('φ')} is finite, with ${M('n(φ) = 0')}. And ${M('φ ≠ {0}')}: the set ${M('{0}')} has one element.</p>`,
+  { n: '1.3', t: 'Empty, Finite and Infinite Sets', toc: 'Empty, finite and infinite sets', fig: 'kinds',
+    left: `<div class="def"><p>The <b>empty set</b> ${M('φ')} has no elements.</p><p>A set is <b>finite</b> if its elements can be counted to an end; the count is ${M('n(A)')}. Otherwise it is <b>infinite</b>.</p><p>A <b>singleton</b> has exactly one element.</p></div>
+      <div data-fig></div>
+      <div class="ex"><div class="ex-h">Examples</div><p>${M('{x ∈ N : x + 5 = 2} = φ')}, because ${M('x = −3 ∉ N')}.</p><p>${M('{x ∈ Z : x² &lt; 4} = {−1, 0, 1}')}, so ${M('n = 3')}.</p><p>The fractions between 0 and 1 form an infinite set.</p></div>
+      <p class="note">${M('φ ≠ {0}')}: the set ${M('{0}')} has one element, the number 0.</p>`,
     sim: simClassify },
-  { n: '1.4', t: 'Equal Sets', toc: 'Equal sets',
-    left: `<div class="def"><p>${M('A = B')} when every element of A is in B and every element of B is in A: they have <b>exactly the same elements</b>.</p></div>
-      <div class="ex"><div class="ex-h">Examples</div><p>The letters of ALLOY and of LOYAL give the same set ${M('{A, L, O, Y}')}.</p><p>${M('{1, 2, 3} = {3, 1, 2, 2}')}: repeating or reordering changes nothing.</p><p>${M('{−2, −1, 0, 1, 2} ≠ {1, 2}')}, because ${M('0')} is in the first set but not the second.</p></div>`,
-    quick: { q: `Is ${M('{a, b, c} = {c, a, b, a}')}?`, o: ['Yes', 'No'], a: 0, w: 'Same elements; the repeat of a does not count.' },
+  { n: '1.4', t: 'Equal Sets', toc: 'Equal sets', fig: 'team',
+    left: `<div class="def"><p>${M('A = B')} when A and B have exactly the same elements: nothing more, nothing less.</p></div>
+      <div data-fig></div>
+      <div class="ex"><div class="ex-h">Examples</div><p>${M('{2, 3, 5} = {5, 3, 2, 3}')}: order and repetition change nothing.</p><p>${M('{x ∈ N : x² = 16} = {4}')}.</p><p>${M('{1, 2} ≠ {1, 2, 3}')}: the element 3 has no partner.</p></div>`,
+    quick: { q: `Is the set of letters of NOON equal to ${M('{N, O}')}?`, o: ['Yes', 'No'], a: 0, w: 'NOON uses exactly the letters N and O.' },
     sim: simEqual },
-  { n: '1.5', t: 'Subsets', toc: 'Subsets',
-    left: `<div class="def"><p>A is a <b>subset</b> of B, written ${M('A ⊂ B')}, if every element of A is also an element of B: ${M('a ∈ A ⇒ a ∈ B')}.</p></div>
-      <p>Every set is a subset of itself, and ${M('φ')} is a subset of every set. ${M('A ⊂ B')} and ${M('B ⊂ A')} together mean ${M('A = B')}. If ${M('A ⊂ B')} and ${M('A ≠ B')}, A is a <b>proper subset</b> of B and B is a <b>superset</b> of A.</p>
-      <div class="ex"><div class="ex-h">Example</div><p>${M('{1, 3} ⊂ {1, 3, 5, 7, 9}')}, but ${M('{a, e} ⊄ {a, b, c}')} because ${M('e ∉ {a, b, c}')}.</p></div>
-      <p class="note">Here ${M('⊂')} means “is a subset of”; some books write ${M('⊆')}.</p>`,
+  { n: '1.5', t: 'Subsets', toc: 'Subsets', fig: 'subset',
+    left: `<div class="def"><p>${M('A ⊂ B')}, <i>A is a subset of B</i>, when every element of A is also an element of B. A single element of A outside B breaks it: ${M('A ⊄ B')}.</p></div>
+      <div data-fig></div>
+      <ul class="facts"><li>${M('A ⊂ A')} and ${M('φ ⊂ A')} for every set A.</li><li>${M('A ⊂ B')} and ${M('B ⊂ A')} together mean ${M('A = B')}.</li><li>If ${M('A ⊂ B')} and ${M('A ≠ B')}, A is a <b>proper subset</b> and B a <b>superset</b>.</li></ul>
+      <div class="ex"><div class="ex-h">Example</div><p>Squares ${M('⊂')} rectangles: every square is a rectangle. But ${M('{1, 5} ⊄ {1, 2, 3}')}.</p></div>`,
     quick: { q: `Is ${M('3 ⊂ {1, 3, 5}')} correct?`, o: ['Yes', 'No'], a: 1, w: `3 is an element: write ${M('3 ∈ {1, 3, 5}')} or ${M('{3} ⊂ {1, 3, 5}')}.` },
     sim: simSubset },
-  { n: '1.6', t: 'Subsets of the Real Numbers', toc: 'Subsets of R',
-    left: `<div class="def"><p>${M('N = {1, 2, 3, …}')} &nbsp; ${M('Z = {…, −2, −1, 0, 1, 2, …}')}</p><p>${M('Q = {x : x = p/q, p, q ∈ Z, q ≠ 0}')}</p><p>${M('T = {x : x ∈ R, x ∉ Q}')}, the irrational numbers.</p></div>
-      <p>These sets sit inside one another: ${M('N ⊂ Z ⊂ Q ⊂ R')}, ${M('T ⊂ R')}, and ${M('N ⊄ T')}.</p>
-      <div class="ex"><div class="ex-h">Example</div><p>${M('−5 = −5/1')} and ${M('0.333… = 1/3')} are rational. ${M('√2')} and ${M('π')} are irrational.</p></div>`,
-    quick: { q: 'Which is true?', o: ['√4 ∈ T', '√4 ∈ N', '√4 ∉ Q', '√4 ∈ T and √4 ∈ Q'], a: 1, w: '√4 = 2, a natural number.' },
+  { n: '1.6', t: 'Subsets of the Real Numbers', toc: 'Subsets of R', fig: 'nest',
+    left: `<div class="def"><p>${M('N = {1, 2, 3, …}')} &nbsp; ${M('Z = {…, −1, 0, 1, …}')}</p><p>${M('Q = {p/q : p, q ∈ Z, q ≠ 0}')} &nbsp; ${M('T = R − Q')}, the irrationals</p></div>
+      <div data-fig></div>
+      <p>${M('N ⊂ Z ⊂ Q ⊂ R')} and ${M('T ⊂ R')}, while ${M('Q')} and ${M('T')} share nothing.</p>
+      <div class="ex"><div class="ex-h">Example</div><p>${M('0.75 = 3/4')} and ${M('0.2727… = 3/11')} are rational; ${M('√3')} and ${M('π')} are irrational.</p></div>`,
+    quick: { q: `${M('√25')} belongs to`, o: ['T only', 'N, Z, Q and R', 'Q only', 'none of these'], a: 1, w: '√25 = 5.' },
     sim: simReals },
-  { n: '1.7', t: 'Intervals', toc: 'Intervals',
-    left: `<div class="def"><p>For real numbers ${M('a &lt; b')}:</p><p>${M('(a, b) = {x : a &lt; x &lt; b}')} &nbsp;open</p><p>${M('[a, b] = {x : a ≤ x ≤ b}')} &nbsp;closed</p><p>${M('[a, b)')} and ${M('(a, b]')} include one end only.</p></div>
-      <p>The <b>length</b> of each of these intervals is ${M('b − a')}. Intervals can be unbounded: ${M('[0, ∞)')} is the set of non-negative reals, ${M('(−∞, 0)')} the negative reals, and ${M('(−∞, ∞) = R')}.</p>
-      <div class="ex"><div class="ex-h">Example</div><p>${M('{x : −5 &lt; x ≤ 7} = (−5, 7]')} &nbsp;and&nbsp; ${M('[−3, 5) = {x : −3 ≤ x &lt; 5}')}.</p></div>`,
-    quick: { q: `${M('{x : −2 ≤ x &lt; 3}')} as an interval:`, o: ['(−2, 3)', '[−2, 3)', '(−2, 3]', '[−2, 3]'], a: 1, w: '−2 is included, 3 is not.' },
+  { n: '1.7', t: 'Intervals', toc: 'Intervals', fig: 'line',
+    left: `<div class="def"><p>For ${M('a &lt; b')}: &nbsp;${M('(a, b)')} excludes both ends, ${M('[a, b]')} includes both, ${M('[a, b)')} and ${M('(a, b]')} include one.</p><p>Each has <b>length</b> ${M('b − a')}.</p></div>
+      <div data-fig></div>
+      <p>Unbounded intervals use ${M('∞')}: ${M('(2, ∞) = {x : x &gt; 2}')}, ${M('(−∞, ∞) = R')}.</p>
+      <div class="ex"><div class="ex-h">Example</div><p>Temperatures from ${M('−5 °C')} up to, but not including, ${M('10 °C')}: ${M('[−5, 10)')}, of length 15.</p></div>`,
+    quick: { q: `${M('{x : 1 &lt; x ≤ 6}')} is`, o: ['[1, 6)', '(1, 6]', '(1, 6)', '[1, 6]'], a: 1, w: '1 is excluded, 6 is included.' },
     sim: simInterval },
-  { n: '1.8', t: 'Universal Set and Venn Diagrams', toc: 'Universal set and Venn diagrams',
-    left: `<div class="def"><p>The <b>universal set</b> ${M('U')} contains every element under discussion. Every other set in that discussion is a subset of ${M('U')}.</p></div>
-      <p>In a <b>Venn diagram</b>, ${M('U')} is a rectangle and its subsets are circles inside it, with each element written in its region.</p>
-      <div class="ex"><div class="ex-h">Example</div><p>${M('U = {1, 2, …, 10}')}, ${M('A = {2, 4, 6, 8, 10}')}, ${M('B = {4, 6}')}. Since ${M('B ⊂ A')}, the circle for B sits inside the circle for A.</p></div>
-      <p class="note">U depends on the context. When studying integers, U might be ${M('Q')} or ${M('R')}.</p>`,
+  { n: '1.8', t: 'Universal Set and Venn Diagrams', toc: 'Universal set and Venn diagrams', fig: 'venn8',
+    left: `<div class="def"><p>The <b>universal set</b> ${M('U')} holds everything under discussion; every set in that discussion is a subset of U.</p><p>A <b>Venn diagram</b> draws U as a rectangle and its subsets as circles.</p></div>
+      <div data-fig></div>
+      <div class="ex"><div class="ex-h">Reading the diagram</div><p>3 and 4 sit in the overlap: they belong to both A and B. 6, 7, 8 lie in U but in neither circle.</p></div>`,
     sim: simUniverse },
-  { n: '1.9', t: 'Union and Intersection', toc: 'Union and intersection',
-    left: `<div class="def"><p>${M('A ∪ B = {x : x ∈ A or x ∈ B}')}: everything in either set, common elements taken once.</p><p>${M('A ∩ B = {x : x ∈ A and x ∈ B}')}: only what the sets share.</p><p>If ${M('A ∩ B = φ')}, A and B are <b>disjoint</b>.</p></div>
-      <div class="ex"><div class="ex-h">Example</div><p>${M('A = {2, 4, 6, 8}')}, ${M('B = {6, 8, 10, 12}')}:</p><p>${M('A ∪ B = {2, 4, 6, 8, 10, 12}')}, &nbsp;${M('A ∩ B = {6, 8}')}.</p></div>
-      <p class="note">If ${M('B ⊂ A')}, then ${M('A ∪ B = A')} and ${M('A ∩ B = B')}.</p>`,
-    quick: { q: `${M('{1, 2, 3} ∩ {4, 5}')} =`, o: ['{1, 2, 3, 4, 5}', 'φ', '{0}', '{4, 5}'], a: 1, w: 'No common element: the sets are disjoint.' },
+  { n: '1.9', t: 'Union and Intersection', toc: 'Union and intersection', fig: 'unionint',
+    left: `<div class="def"><p>${M('A ∪ B = {x : x ∈ A or x ∈ B}')}</p><p>${M('A ∩ B = {x : x ∈ A and x ∈ B}')}</p><p>If ${M('A ∩ B = φ')}, A and B are <b>disjoint</b>.</p></div>
+      <div data-fig></div>
+      <div class="ex"><div class="ex-h">Example</div><p>${M('A = {1, 3, 5, 7}')}, ${M('B = {5, 6, 7, 8}')}: &nbsp;${M('A ∪ B = {1, 3, 5, 6, 7, 8}')}, ${M('A ∩ B = {5, 7}')}.</p></div>`,
+    quick: { q: `${M('{a, b} ∩ {c, d}')} =`, o: ['{a, b, c, d}', 'φ', '{0}', '{c, d}'], a: 1, w: 'No common element: the sets are disjoint.' },
     sim: el => simOps(el, {
-      title: 'Shade the union and intersection', N: 12, A: [2, 4, 6, 8], B: [6, 8, 10, 12],
+      title: 'Union and intersection', N: 12, A: [1, 3, 5, 7], B: [5, 6, 7, 8],
       ops: [{ l: 'A ∪ B', p: m => inA(m) || inB(m) }, { l: 'A ∩ B', p: m => inA(m) && inB(m) }],
       extra: (s, op) => {
         const i = [...s.A].filter(x => s.B.has(x)).length, u = new Set([...s.A, ...s.B]).size;
         if (op.l === 'A ∩ B' && !i && s.A.size && s.B.size) return '<span class="ok">A and B are disjoint.</span>';
-        if (op.l === 'A ∪ B') return `${M(`n(A ∪ B) = n(A) + n(B) − n(A ∩ B)`)}: ${M(`${u} = ${s.A.size} + ${s.B.size} − ${i}`)} <span class="tag">JEE</span>`;
+        if (op.l === 'A ∪ B') return `${M('n(A ∪ B) = n(A) + n(B) − n(A ∩ B)')}: ${M(`${u} = ${s.A.size} + ${s.B.size} − ${i}`)} <span class="tag">JEE</span>`;
         return '';
       },
       goals: [
-        { id: 'p19a', text: 'Make A and B disjoint (both non-empty).', test: s => s.A.size && s.B.size && ![...s.A].some(x => s.B.has(x)), why: 'A ∩ B = φ.' },
-        { id: 'p19b', text: `Make ${M('A ∪ B = B')} with ${M('A ≠ B')}.`, test: s => s.A.size && !setEq(s.A, s.B) && setEq(new Set([...s.A, ...s.B]), s.B), why: 'This happens exactly when A ⊂ B.' },
+        { id: 'o1', text: 'Make A and B disjoint, both non-empty.', test: s => s.A.size && s.B.size && ![...s.A].some(x => s.B.has(x)), why: 'A ∩ B = φ.' },
+        { id: 'o2', text: `Make ${M('A ∪ B = B')} with ${M('A ≠ B')}.`, test: s => s.A.size && !setEq(s.A, s.B) && setEq(new Set([...s.A, ...s.B]), s.B), why: 'This happens exactly when A ⊂ B.' },
       ] }) },
-  { n: '1.10', t: 'Difference of Sets', toc: 'Difference of sets',
-    left: `<div class="def"><p>${M('A − B = {x : x ∈ A and x ∉ B}')}, read “A minus B”: what is in A but not in B.</p></div>
-      <div class="ex"><div class="ex-h">Example</div><p>${M('A = {1, 2, 3, 4, 5, 6}')}, ${M('B = {2, 4, 6, 8}')}:</p><p>${M('A − B = {1, 3, 5}')}, &nbsp;${M('B − A = {8}')}.</p><p>So in general ${M('A − B ≠ B − A')}.</p></div>
-      <p class="note">${M('A − B')}, ${M('A ∩ B')} and ${M('B − A')} never share an element, and together they make up ${M('A ∪ B')}.</p>`,
-    quick: { q: `${M('V = {a, e, i, o, u}')}, ${M('B = {a, i, k, u}')}. ${M('B − V')} =`, o: ['{e, o}', '{k}', '{a, i, u}', 'φ'], a: 1, w: 'k is the only element of B that is not a vowel.' },
+  { n: '1.10', t: 'Difference of Sets', toc: 'Difference of sets', fig: 'diff',
+    left: `<div class="def"><p>${M('A − B = {x : x ∈ A and x ∉ B}')}: what remains of A after removing B.</p></div>
+      <div data-fig></div>
+      <div class="ex"><div class="ex-h">Example</div><p>A = {red, orange, yellow, green}, B = {green, blue}:</p><p>A − B = {red, orange, yellow}, &nbsp;B − A = {blue}.</p></div>
+      <p class="note">${M('A − B')}, ${M('A ∩ B')} and ${M('B − A')} share nothing, and together they make ${M('A ∪ B')}.</p>`,
+    quick: { q: `${M('{1, 2, 3, 4} − {2, 4, 6}')} =`, o: ['{6}', '{1, 3}', '{2, 4}', '{1, 3, 6}'], a: 1, w: '2 and 4 are removed; 6 was never in the first set.' },
     sim: el => simOps(el, {
-      title: 'Take one set away from another', N: 10, A: [1, 2, 3, 4, 5, 6], B: [2, 4, 6, 8],
-      ops: [{ l: 'A − B', p: m => inA(m) && !inB(m) }, { l: 'B − A', p: m => inB(m) && !inA(m) }],
-      extra: s => {
+      title: 'Differences', N: 10, A: [1, 2, 3, 4, 5, 6], B: [2, 4, 6, 8],
+      ops: [{ l: 'A − B', p: m => inA(m) && !inB(m) }, { l: 'B − A', p: m => inB(m) && !inA(m) }, { l: '(A − B) ∪ (B − A)', p: m => inA(m) !== inB(m) }],
+      extra: (s, op) => {
         const AmB = sorted(s.A).filter(x => !s.B.has(x)), BmA = sorted(s.B).filter(x => !s.A.has(x));
-        return setEq(new Set(AmB), new Set(BmA)) ? `Here ${M('A − B = B − A')}, which happens only when ${M('A = B')}.` : `${M(`A − B = ${roster(AmB)}`)} but ${M(`B − A = ${roster(BmA)}`)}.`;
+        if (op.l.length > 6) return 'Elements in exactly one of the two sets.';
+        if (setEq(new Set(AmB), new Set(BmA))) return `${M('A − B = B − A')}, which happens only when ${M('A = B')}.`;
+        return op.l === 'A − B' ? `whereas ${M(`B − A = ${roster(BmA)}`)}` : `whereas ${M(`A − B = ${roster(AmB)}`)}`;
       },
-      goals: [{ id: 'p110', text: `Make ${M('A − B = φ')} with A non-empty.`, test: s => s.A.size && subset(s.A, s.B), why: 'A − B = φ exactly when A ⊂ B.' }] }) },
-  { n: '1.11', t: 'Complement of a Set', toc: 'Complement of a set',
-    left: `<div class="def"><p>${M("A′ = {x : x ∈ U and x ∉ A} = U − A")}: everything in U outside A.</p></div>
-      <div class="ex"><div class="ex-h">Example</div><p>${M('U = {1, 2, …, 10}')}, ${M('A = {1, 3, 5, 7, 9}')}: &nbsp;${M("A′ = {2, 4, 6, 8, 10}")}.</p></div>
-      <p><b>Complement laws</b></p>
+      goals: [{ id: 'd1', text: `Make ${M('A − B = φ')} with A non-empty.`, test: s => s.A.size && subset(s.A, s.B), why: 'A − B = φ exactly when A ⊂ B.' }] }) },
+  { n: '1.11', t: 'Complement of a Set', toc: 'Complement of a set', fig: 'comp',
+    left: `<div class="def"><p>${M("A′ = {x ∈ U : x ∉ A} = U − A")}</p></div>
+      <div data-fig></div>
+      <div class="ex"><div class="ex-h">Example</div><p>${M('U = {1, …, 12}')}, A = multiples of 3 = ${M('{3, 6, 9, 12}')}:</p><p>${M("A′ = {1, 2, 4, 5, 7, 8, 10, 11}")}.</p></div>
       <p>${M("A ∪ A′ = U")} &nbsp; ${M("A ∩ A′ = φ")} &nbsp; ${M("(A′)′ = A")} &nbsp; ${M("φ′ = U")} &nbsp; ${M("U′ = φ")}</p>`,
-    quick: { q: `${M('U = {1, …, 6}')}, ${M('A = {2, 4, 6}')}. ${M("A′")} =`, o: ['{1, 3, 5}', '{2, 4, 6}', 'φ', 'U'], a: 0, w: 'The elements of U outside A.' },
+    quick: { q: `${M('U = {1, …, 6}')}, ${M('A = {1, 2}')}. ${M("A′")} =`, o: ['{3, 4, 5, 6}', '{1, 2}', 'φ', 'U'], a: 0, w: 'Everything in U outside A.' },
     sim: el => simOps(el, {
-      title: 'Everything outside the circle', N: 10, A: [1, 3, 5, 7, 9], B: [2, 3, 5, 7],
-      ops: [{ l: "A′", p: m => !inA(m) }, { l: "B′", p: m => !inB(m) }],
-      extra: (s, op) => { const X = op.l === "A′" ? 'A' : 'B'; return `${M(`${X} ∪ ${X}′ = U`)} and ${M(`${X} ∩ ${X}′ = φ`)}.`; },
-      goals: [{ id: 'p111', text: `Make ${M("B = A′")} (with A ≠ φ, A ≠ U).`, test: s => s.A.size && s.A.size < s.U.size && setEq(s.B, new Set([...s.U].filter(x => !s.A.has(x)))), why: 'Now A and B are disjoint and together fill U.' }] }) },
-  { n: '1.12', t: 'Laws of Union and Intersection', toc: 'Laws of union and intersection',
-    left: `<p class="lead">These hold for all sets A, B, C.</p>
-      <table class="lawtab"><thead><tr><th>Law</th><th>Union</th><th>Intersection</th></tr></thead><tbody>
+      title: 'Complements', N: 12, A: [3, 6, 9, 12], B: [2, 3, 5, 7, 11],
+      ops: [{ l: "A′", p: m => !inA(m) }, { l: "B′", p: m => !inB(m) }, { l: "(A ∪ B)′", p: m => !inA(m) && !inB(m) }, { l: "(A ∩ B)′", p: m => !(inA(m) && inB(m)) }],
+      extra: (s, op) => (op.l.length <= 2 ? `${M(`${op.l[0]} ∪ ${op.l} = U`)}, ${M(`${op.l[0]} ∩ ${op.l} = φ`)}` : ''),
+      goals: [{ id: 'c1', text: `Make ${M("B = A′")} with A ≠ φ, A ≠ U.`, test: s => s.A.size && s.A.size < s.U.size && setEq(s.B, new Set([...s.U].filter(x => !s.A.has(x)))), why: 'A and B are disjoint and together fill U.' }] }) },
+  { n: '1.12', t: 'Laws of Union and Intersection', toc: 'Laws of union and intersection', fig: 'distrib',
+    left: `<table class="lawtab"><thead><tr><th>Law</th><th>Union</th><th>Intersection</th></tr></thead><tbody>
       <tr><td>Commutative</td><td>${M('A ∪ B = B ∪ A')}</td><td>${M('A ∩ B = B ∩ A')}</td></tr>
       <tr><td>Associative</td><td>${M('(A ∪ B) ∪ C = A ∪ (B ∪ C)')}</td><td>${M('(A ∩ B) ∩ C = A ∩ (B ∩ C)')}</td></tr>
       <tr><td>Idempotent</td><td>${M('A ∪ A = A')}</td><td>${M('A ∩ A = A')}</td></tr>
       <tr><td>Identity</td><td>${M('A ∪ φ = A')}</td><td>${M('A ∩ U = A')}</td></tr>
-      <tr><td>U and φ</td><td>${M('U ∪ A = U')}</td><td>${M('φ ∩ A = φ')}</td></tr></tbody></table>
-      <div class="def"><p><b>Distributive laws</b></p><p>${M('A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)')}</p><p>${M('A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C)')}</p></div>`,
-    quick: { q: `${M('A ∩ (B ∪ C)')} equals`, o: ['(A ∩ B) ∪ (A ∩ C)', '(A ∪ B) ∩ C', 'A ∪ (B ∩ C)', '(A ∩ B) ∩ C'], a: 0, w: '∩ distributes over ∪.' },
+      <tr><td>Domination</td><td>${M('A ∪ U = U')}</td><td>${M('A ∩ φ = φ')}</td></tr></tbody></table>
+      <div class="def"><p><b>Distributive</b> &nbsp;${M('A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)')}</p><p style="padding-left:6.2em">${M('A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C)')}</p></div>
+      <div data-fig></div>`,
+    quick: { q: `${M('A ∪ (B ∩ C)')} equals`, o: ['(A ∪ B) ∩ (A ∪ C)', '(A ∩ B) ∪ C', 'A ∩ (B ∪ C)', '(A ∪ B) ∪ C'], a: 0, w: '∪ distributes over ∩.' },
     sim: el => simLaws(el, [
       { name: '∩ over ∪', n: 3, lhs: { t: 'A ∩ (B ∪ C)', steps: [['B ∪ C', m => inB(m) || inC(m)], ['A ∩ (B ∪ C)', m => inA(m) && (inB(m) || inC(m))]] }, rhs: { t: '(A ∩ B) ∪ (A ∩ C)', steps: [['A ∩ B', m => inA(m) && inB(m)], ['A ∩ C', m => inA(m) && inC(m)], ['(A ∩ B) ∪ (A ∩ C)', m => inA(m) && (inB(m) || inC(m))]] } },
       { name: '∪ over ∩', n: 3, lhs: { t: 'A ∪ (B ∩ C)', steps: [['B ∩ C', m => inB(m) && inC(m)], ['A ∪ (B ∩ C)', m => inA(m) || (inB(m) && inC(m))]] }, rhs: { t: '(A ∪ B) ∩ (A ∪ C)', steps: [['A ∪ B', m => inA(m) || inB(m)], ['A ∪ C', m => inA(m) || inC(m)], ['(A ∪ B) ∩ (A ∪ C)', m => (inA(m) || inB(m)) && (inA(m) || inC(m))]] } },
-      { name: 'Associative', n: 3, lhs: { t: '(A ∪ B) ∪ C', steps: [['A ∪ B', m => inA(m) || inB(m)], ['(A ∪ B) ∪ C', m => inA(m) || inB(m) || inC(m)]] }, rhs: { t: 'A ∪ (B ∪ C)', steps: [['B ∪ C', m => inB(m) || inC(m)], ['A ∪ (B ∪ C)', m => inA(m) || inB(m) || inC(m)]] } },
-    ], 'See the distributive laws') },
-  { n: '1.13', t: "De Morgan's Laws", toc: "De Morgan's laws",
+      { name: '(A ∪ B) ∪ C', n: 3, lhs: { t: '(A ∪ B) ∪ C', steps: [['A ∪ B', m => inA(m) || inB(m)], ['(A ∪ B) ∪ C', m => inA(m) || inB(m) || inC(m)]] }, rhs: { t: 'A ∪ (B ∪ C)', steps: [['B ∪ C', m => inB(m) || inC(m)], ['A ∪ (B ∪ C)', m => inA(m) || inB(m) || inC(m)]] } },
+      { name: '(A ∩ B) ∩ C', n: 3, lhs: { t: '(A ∩ B) ∩ C', steps: [['A ∩ B', m => inA(m) && inB(m)], ['(A ∩ B) ∩ C', m => inA(m) && inB(m) && inC(m)]] }, rhs: { t: 'A ∩ (B ∩ C)', steps: [['B ∩ C', m => inB(m) && inC(m)], ['A ∩ (B ∩ C)', m => inA(m) && inB(m) && inC(m)]] } },
+      { name: 'A ∪ B = B ∪ A', n: 2, lhs: { t: 'A ∪ B', steps: [['A', inA], ['A ∪ B', m => inA(m) || inB(m)]] }, rhs: { t: 'B ∪ A', steps: [['B', inB], ['B ∪ A', m => inA(m) || inB(m)]] } },
+    ], 'Laws in the diagram') },
+  { n: '1.13', t: "De Morgan's Laws", toc: "De Morgan's laws", fig: 'demorgan',
     left: `<div class="def"><p>${M("(A ∪ B)′ = A′ ∩ B′")}</p><p>${M("(A ∩ B)′ = A′ ∪ B′")}</p></div>
-      <p>In words: <i>not in (A or B)</i> means <i>not in A and not in B</i>; <i>not in both</i> means <i>outside A or outside B</i>.</p>
-      <div class="ex"><div class="ex-h">Example</div><p>${M('U = {1, …, 6}')}, ${M('A = {1, 2, 3}')}, ${M('B = {3, 4}')}:</p><p>${M("(A ∪ B)′ = {5, 6}")}; &nbsp;${M("A′ ∩ B′ = {4, 5, 6} ∩ {1, 2, 5, 6} = {5, 6}")}.</p></div>`,
+      <div data-fig></div>
+      <p><i>Not in A or B</i> means <i>not in A and not in B</i>. <i>Not in both</i> means <i>outside A or outside B</i>.</p>
+      <div class="ex"><div class="ex-h">Example</div><p>${M('U = {1, …, 8}')}, ${M('A = {1, 2, 3}')}, ${M('B = {3, 4, 5}')}:</p><p>${M("(A ∪ B)′ = {6, 7, 8}")}; &nbsp;${M("A′ ∩ B′ = {4, …, 8} ∩ {1, 2, 6, 7, 8} = {6, 7, 8}")}.</p></div>`,
     quick: { q: `${M("(A ∩ B)′")} equals`, o: ["A′ ∩ B′", "A′ ∪ B′", "A ∪ B", "A′ − B′"], a: 1, w: "De Morgan's second law." },
     sim: el => simLaws(el, [
       { name: '(A ∪ B)′', n: 2, lhs: { t: "(A ∪ B)′", steps: [['A ∪ B', m => inA(m) || inB(m)], ["(A ∪ B)′", m => !(inA(m) || inB(m))]] }, rhs: { t: "A′ ∩ B′", steps: [["A′", m => !inA(m)], ["B′", m => !inB(m)], ["A′ ∩ B′", m => !inA(m) && !inB(m)]] } },
       { name: '(A ∩ B)′', n: 2, lhs: { t: "(A ∩ B)′", steps: [['A ∩ B', m => inA(m) && inB(m)], ["(A ∩ B)′", m => !(inA(m) && inB(m))]] }, rhs: { t: "A′ ∪ B′", steps: [["A′", m => !inA(m)], ["B′", m => !inB(m)], ["A′ ∪ B′", m => !inA(m) || !inB(m)]] } },
-      { name: "A ∪ A′ = U", n: 2, lhs: { t: "A ∪ A′", steps: [['A', inA], ["A′", m => !inA(m)], ["A ∪ A′", () => true]] }, rhs: { t: 'U', steps: [['U', () => true]] } },
-    ], "See De Morgan's laws") },
-  { n: '1.14', t: 'Practice: Shading Expressions', toc: 'Practice: shading expressions',
-    left: `<p class="lead">Any expression in A, B, C names a region of the Venn diagram.</p>
-      <div class="def"><p><b>1.</b> Start with the innermost brackets.</p><p><b>2.</b> ${M('∪')} keeps what is in <i>either</i>; ${M('∩')} keeps what is in <i>both</i>.</p><p><b>3.</b> ${M('− C')} removes everything inside C; ${M("′")} swaps inside and outside.</p></div>
-      <div class="ex"><div class="ex-h">Example: ${M('(A ∪ B) − C')}</div><p>Shade A and B together. Then erase every part that lies inside C. What remains is the answer.</p></div>
-      <p class="note">Regions outside all the circles count too: they belong to U.</p>`,
+      { name: "A ∪ A′", n: 2, lhs: { t: "A ∪ A′", steps: [['A', inA], ["A′", m => !inA(m)], ["A ∪ A′", () => true]] }, rhs: { t: 'U', steps: [['U', () => true]] } },
+      { name: "A ∩ A′", n: 2, lhs: { t: "A ∩ A′", steps: [['A', inA], ["A′", m => !inA(m)], ["A ∩ A′", () => false]] }, rhs: { t: 'φ', steps: [['φ', () => false]] } },
+      { name: "(A′)′", n: 2, lhs: { t: "(A′)′", steps: [["A′", m => !inA(m)], ["(A′)′", inA]] }, rhs: { t: 'A', steps: [['A', inA]] } },
+    ], 'Complements in the diagram') },
+  { n: '1.14', t: 'Reading Venn Regions', toc: 'Reading Venn regions', fig: 'steps3',
+    left: `<p class="lead">Every expression in A, B and C names a region of the diagram.</p>
+      <div data-fig></div>
+      <ul class="facts"><li>Work from the innermost brackets outwards.</li><li>${M('∪')} keeps what is in <i>either</i>; ${M('∩')} keeps what is in <i>both</i>.</li><li>${M('− C')} erases everything inside C; ${M("′")} swaps inside and outside.</li><li>The region outside every circle belongs to U and counts too.</li></ul>
+      <div class="ex"><div class="ex-h">Example</div><p>${M("A ∩ B′")}: keep A, then keep only what lies outside B. The result is the crescent ${M('A − B')}, so ${M("A ∩ B′ = A − B")}.</p></div>`,
+    quick: { q: 'The part of A that lies outside both B and C is', o: ['A − (B ∪ C)', 'A ∩ B ∩ C', '(A − B) ∪ C', 'A ∪ B ∪ C'], a: 0, w: 'Remove everything in B or C from A.' },
     sim: simShade },
-  { n: '1.15', t: 'Counting Subsets', toc: 'Counting subsets',
+  { n: '1.15', t: 'Counting Subsets', toc: 'Counting subsets', fig: 'tree',
     left: `<div class="def"><p>A set with ${M('n')} elements has exactly ${M('2ⁿ')} subsets, including ${M('φ')} and the set itself.</p></div>
-      <p><b>Why?</b> To build a subset, decide for each element: in or out. That is 2 choices, ${M('n')} times: ${M('2 × 2 × … × 2 = 2ⁿ')}.</p>
-      <div class="ex"><div class="ex-h">Example</div><p>Subsets of ${M('{−1, 0, 1}')}: ${M('φ, {−1}, {0}, {1}, {−1, 0}, {−1, 1}, {0, 1}, {−1, 0, 1}')}, that is ${M('8 = 2³')}.</p></div>
-      <p><span class="tag">JEE</span> The set of all subsets of A is its <b>power set</b> ${M('P(A)')}; so ${M('n(P(A)) = 2ⁿ')}.</p>`,
-    quick: { q: `How many subsets does ${M('{a, b, c, d}')} have?`, o: ['4', '8', '16', '15'], a: 2, w: '2⁴ = 16.' },
+      <div data-fig></div>
+      <p>Building a subset means deciding, element by element, <i>in</i> or <i>out</i>: two choices, ${M('n')} times.</p>
+      <div class="ex"><div class="ex-h">Example</div><p>${M('{x, y, z}')} has ${M('2³ = 8')} subsets: ${M('φ, {x}, {y}, {z}, {x, y}, {x, z}, {y, z}, {x, y, z}')}.</p></div>
+      <p><span class="tag">JEE</span> The set of all subsets of A is its <b>power set</b> ${M('P(A)')}, and ${M('n(P(A)) = 2ⁿ')}.</p>`,
+    quick: { q: `How many subsets does ${M('{p, q, r, s, t}')} have?`, o: ['5', '10', '25', '32'], a: 3, w: '2⁵ = 32.' },
     sim: simPower },
 ];
 
 const summaryHTML = `<h2 class="pt">Summary</h2>
   <ul class="sumlist">
-    <li>A <b>set</b> is a well-defined collection; ${M('a ∈ A')} means a belongs to A.</li>
-    <li>Roster form lists elements once, in any order; set-builder form states a property.</li>
+    <li>A <b>set</b> has a clear membership rule; ${M('x ∈ A')} means x belongs to A.</li>
+    <li>Roster form lists the elements once, in any order; set-builder form states the rule.</li>
     <li>${M('φ')} has no elements; a finite set has ${M('n(A)')} elements; otherwise it is infinite.</li>
-    <li>${M('A = B')} when both have exactly the same elements.</li>
+    <li>${M('A = B')} when the two sets have exactly the same elements.</li>
     <li>${M('A ⊂ B')} when every element of A is in B; intervals are subsets of ${M('R')}.</li>
     <li>${M('A ∪ B')}: in either. ${M('A ∩ B')}: in both. ${M('A − B')}: in A, not in B. ${M("A′ = U − A")}.</li>
-    <li>De Morgan: ${M("(A ∪ B)′ = A′ ∩ B′")}, ${M("(A ∩ B)′ = A′ ∪ B′")}.</li>
+    <li>${M("(A ∪ B)′ = A′ ∩ B′")} and ${M("(A ∩ B)′ = A′ ∪ B′")}.</li>
     <li>A set with ${M('n')} elements has ${M('2ⁿ')} subsets.</li>
   </ul>`;
 
@@ -1206,8 +1330,7 @@ pages.push({ kind: 'refs' });
 pages.push({ kind: 'end' });
 
 const book = $('#book');
-const STOP = 'button, input, select, textarea, a, label, [data-interactive]';
-const goalPages = {};
+const STOP = 'button, input, select, textarea, a, label, [data-interactive], .row, .sel, .steps, .two, .qc, .qcard, .toc, .goals, .grid, .tiles, .out, .opt';
 
 pages.forEach((p, i) => {
   const page = document.createElement('div');
@@ -1215,35 +1338,37 @@ pages.forEach((p, i) => {
   const inner = document.createElement('div');
   inner.className = 'page-in';
   const isLeft = i % 2 === 0;
-  let rh = '';
+  let rh = '<span>&nbsp;</span>';
   if (p.kind === 'concept' || p.kind === 'explore') rh = isLeft ? '<span>Chapter 1 · Sets</span><span></span>' : `<span></span><span>${p.s.n} ${p.s.t}</span>`;
   else if (p.kind === 'summary' || p.kind === 'quiz') rh = isLeft ? '<span>Chapter 1 · Sets</span><span></span>' : '<span></span><span>Chapter check</span>';
-  else rh = '<span>&nbsp;</span>';
   inner.innerHTML = `<div class="rh">${rh}</div><div class="pbody"></div><div class="pfoot">${p.kind === 'toc' || p.kind === 'opener' || p.kind === 'end' ? '&nbsp;' : i + 1}</div>`;
   const body = inner.querySelector('.pbody');
+  page.appendChild(inner);
+  book.appendChild(page);
 
   if (p.kind === 'toc') {
-    const first = 2, sum = pages.findIndex(q => q.kind === 'summary'), ref = pages.findIndex(q => q.kind === 'refs');
+    const sum = pages.findIndex(q => q.kind === 'summary'), ref = pages.findIndex(q => q.kind === 'refs');
     body.innerHTML = `<h1 class="cover-t">Contents</h1>
       <ol class="toc">
-        <li class="toc-ch"><button data-go="1"><span class="tk"></span><span class="tn">1</span><span class="tl">Sets</span><span class="dl"></span><span class="tp">${first + 1}</span></button></li>
-        ${sections.map((s, k) => `<li><button data-go="${first + 2 * k}"><span class="tk" data-tick="${k}"></span><span class="tn">${s.n}</span><span class="tl">${s.toc}</span><span class="dl"></span><span class="tp">${first + 2 * k + 1}</span></button></li>`).join('')}
+        <li class="toc-ch"><button data-go="1"><span class="tk"></span><span class="tn">1</span><span class="tl">Sets</span><span class="dl"></span><span class="tp">3</span></button></li>
+        ${sections.map((s, k) => `<li><button data-go="${2 + 2 * k}"><span class="tk" data-tick="${k}"></span><span class="tn">${s.n}</span><span class="tl">${s.toc}</span><span class="dl"></span><span class="tp">${3 + 2 * k}</span></button></li>`).join('')}
         <li><button data-go="${sum}"><span class="tk" data-tick="q"></span><span class="tn"></span><span class="tl">Summary and chapter check</span><span class="dl"></span><span class="tp">${sum + 1}</span></button></li>
         <li class="toc-ch"><button data-go="${ref}"><span class="tk"></span><span class="tn"></span><span class="tl">References</span><span class="dl"></span><span class="tp">${ref + 1}</span></button></li>
       </ol>`;
   } else if (p.kind === 'opener') {
     body.innerHTML = `<div class="opener"><div class="op-k">Chapter 1</div><div class="op-t">Sets</div>
       <svg viewBox="0 0 400 230" class="vz" style="max-height:12em;margin:0.3em 0 0.8em" aria-hidden="true">
-        <circle cx="160" cy="92" r="72" fill="rgba(15,118,110,0.13)" stroke="#0F766E" stroke-width="3"/>
-        <circle cx="240" cy="92" r="72" fill="rgba(30,58,138,0.11)" stroke="#1E3A8A" stroke-width="3"/>
-        <circle cx="200" cy="154" r="72" fill="rgba(124,58,110,0.11)" stroke="#7C3A6E" stroke-width="3"/>
-        <circle cx="200" cy="114" r="14" fill="#F5BE46" stroke="#B45309" stroke-width="2"/>
+        <circle cx="160" cy="92" r="72" fill="rgba(15,118,110,0.10)" stroke="#0F766E" stroke-width="2.4"/>
+        <circle cx="240" cy="92" r="72" fill="rgba(30,58,138,0.08)" stroke="#1E3A8A" stroke-width="2.4"/>
+        <circle cx="200" cy="154" r="72" fill="rgba(107,47,95,0.08)" stroke="#6B2F5F" stroke-width="2.4"/>
+        <circle cx="200" cy="114" r="13" fill="#FCD34D" stroke="#92400E" stroke-width="2"/>
       </svg>
-      <p class="op-p">A set is how mathematics says “exactly these things, and nothing else”. Relations, functions, probability and database queries are all built on this one idea. In this chapter you will describe sets, compare them and combine them — and see every operation as a region of a picture.</p>
-      <p class="howto">Drag a page corner to turn it, or scroll, swipe, or use the ← → keys.</p></div>`;
+      <p class="op-p">A set says “exactly these things, and nothing else”. Functions, probability, logic and every database query are built on that one idea. This chapter describes sets, compares them and combines them, and draws every operation as a region of a picture.</p></div>`;
   } else if (p.kind === 'concept') {
     const s = p.s;
-    body.innerHTML = `<h2 class="pt"><span class="pn">${s.n}</span>${s.t}</h2>${s.left}<div data-q></div>`;
+    body.innerHTML = `<h2 class="pt"><span class="pn">${s.n}</span>${s.t}</h2>${s.left}<div class="grow"></div><div data-q></div>`;
+    const f = body.querySelector('[data-fig]');
+    if (f && FIGS[s.fig]) { f.className = 'fig'; FIGS[s.fig](f); }
     if (s.quick) quick(body.querySelector('[data-q]'), s.quick);
   } else if (p.kind === 'explore') {
     p.s.sim(body);
@@ -1252,22 +1377,17 @@ pages.forEach((p, i) => {
   } else if (p.kind === 'quiz') {
     simQuiz(body);
   } else if (p.kind === 'refs') {
-    body.innerHTML = `<h2 class="pt">References</h2><ol class="refs"><li><i>Mathematics: Textbook for Class XI</i>, Chapter 1 “Sets”. National Council of Educational Research and Training (NCERT), New Delhi. Reprint 2026–27.</li></ol>
-      <p class="note">Several examples and practice items are adapted from the textbook above. The explanations and interactive simulations are original to this book.</p>`;
+    body.innerHTML = `<h2 class="pt">References</h2><ol class="refs"><li><i>Mathematics: Textbook for Class XI</i>, Chapter 1 “Sets”. National Council of Educational Research and Training (NCERT), New Delhi. Reprint 2026–27.</li></ol>`;
   } else if (p.kind === 'end') {
     body.innerHTML = `<div class="opener" style="align-items:center;text-align:center"><svg viewBox="0 0 120 60" style="width:5em" aria-hidden="true"><circle cx="48" cy="30" r="22" fill="none" stroke="#0F766E" stroke-width="2.5"/><circle cx="72" cy="30" r="22" fill="none" stroke="#1E3A8A" stroke-width="2.5"/></svg>
-      <div class="op-k" style="margin-top:0.6em">End of Chapter 1</div><p class="note" style="margin-top:0.5em">Chapter 2 is in preparation.</p>
-      <div class="row c"><button class="pill" data-go="0">Chapter contents</button><a class="pill" href="intermediate-maths-11.html#p4" style="text-decoration:none">Book contents</a></div></div>`;
+      <div class="op-k" style="margin-top:0.6em">End of Chapter 1</div>
+      <div class="row c" style="margin-top:0.8em"><button class="btn" data-go="0">Chapter contents</button><a class="btn" href="intermediate-maths-11.html#p4" style="text-decoration:none">Book contents</a></div></div>`;
   }
-  page.appendChild(inner);
   page.addEventListener('mousedown', e => { if (e.target.closest(STOP)) e.stopPropagation(); });
   page.addEventListener('touchstart', e => { if (e.target.closest(STOP)) e.stopPropagation(); }, { passive: true });
-  book.appendChild(page);
 });
 
-const secGoals = {
-  0: ['p11'], 4: ['p15a', 'p15b', 'p15c'], 6: ['p17a', 'p17b', 'p17c'], 7: ['p18a', 'p18b'], 8: ['p19a', 'p19b'], 9: ['p110'], 10: ['p111'],
-};
+const secGoals = { 0: ['m1'], 4: ['s1', 's2', 's3'], 6: ['i1', 'i2', 'i3'], 7: ['u1', 'u2', 'u3'], 8: ['o1', 'o2'], 9: ['d1'], 10: ['c1'] };
 refreshContents = () => {
   sections.forEach((s, k) => {
     const t = book.querySelector(`[data-tick="${k}"]`); if (!t) return;
@@ -1297,24 +1417,28 @@ if (portrait) {
   fs = Math.max(15, Math.min(19.5, pw / 38, ph / 34));
 }
 book.style.setProperty('--fs', fs.toFixed(2) + 'px');
-/* fit: step a page's type down (to 86% at most) until its content fits without inner scrolling */
-book.querySelectorAll('.page').forEach(pg => {
-  pg.style.cssText = `position:absolute;left:-9999px;top:0;visibility:hidden;width:${pw}px;height:${ph}px`;
-  const b = pg.querySelector('.pbody'), inn = pg.querySelector('.page-in');
-  let f = fs;
-  while (b.scrollHeight > b.clientHeight + 2 && f > fs * 0.86) { f -= 0.25; inn.style.fontSize = f + 'px'; }
-  pg.style.cssText = '';
-});
 book.style.width = '100%';
 book.style.maxWidth = (portrait ? pw : pw * 2) + 'px';
 book.style.height = ph + 'px';
+/* fit each page: grow the type to fill the page (to 118%), or shrink it (to 86%) so nothing scrolls */
+book.querySelectorAll('.page').forEach(pg => {
+  pg.style.cssText = `position:absolute;left:-9999px;top:0;visibility:hidden;width:${pw}px;height:${ph}px`;
+  const b = pg.querySelector('.pbody'), inn = pg.querySelector('.page-in'), g = b.querySelector(':scope > .grow');
+  if (g) g.style.flex = '0';
+  const fits = () => b.scrollHeight <= b.clientHeight - 28;   /* slack: live diagrams settle a little taller */
+  let f = fs * 1.18;
+  inn.style.fontSize = f + 'px';
+  while (!fits() && f > fs * 0.86) { f -= 0.25; inn.style.fontSize = f + 'px'; }
+  if (g) g.style.flex = '';
+  pg.style.cssText = '';
+});
 
 const pageFlip = new St.PageFlip(book, {
   width: pw, height: ph, size: 'stretch',
   minWidth: portrait ? Math.ceil(pw * 0.55) : Math.floor(pw * 0.9), maxWidth: pw,
   minHeight: 300, maxHeight: ph,
   usePortrait: true, showCover: false, autoSize: true,
-  mobileScrollSupport: true, disableFlipByClick: true, showPageCorners: true,
+  mobileScrollSupport: true, disableFlipByClick: true, showPageCorners: false,
   flippingTime: reduce ? 350 : 850, maxShadowOpacity: 0.45, startPage: hashPage,
 });
 pageFlip.loadFromHTML(book.querySelectorAll('.page'));
@@ -1355,10 +1479,7 @@ function canScroll(t, dy) {
   for (let n = t; n && n !== wrap; n = n.parentElement) {
     if (n.scrollHeight > n.clientHeight + 2) {
       const oy = getComputedStyle(n).overflowY;
-      if (oy === 'auto' || oy === 'scroll') {
-        if (dy > 0 && n.scrollTop + n.clientHeight < n.scrollHeight - 1) return true;
-        if (dy < 0 && n.scrollTop > 0) return true;
-      }
+      if ((oy === 'auto' || oy === 'scroll') && ((dy > 0 && n.scrollTop + n.clientHeight < n.scrollHeight - 1) || (dy < 0 && n.scrollTop > 0))) return true;
     }
   }
   return false;

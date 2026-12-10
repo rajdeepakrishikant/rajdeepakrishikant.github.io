@@ -166,7 +166,7 @@
     .opt.right { border-color: var(--goldd); background: var(--golds); font-weight: 700; }
     .opt.wrong { border-color: var(--red); background: var(--reds); }
     .opt:disabled { cursor: default; }
-    .dots { display: flex; gap: 0.3em; margin: 0.2em 0 0.6em; }
+    .dots { display: flex; flex-wrap: wrap; gap: 0.35em; margin: 0.2em 0 0.6em; padding: 3px 0 3px 4px; }
     .dots i { width: 0.6em; height: 0.6em; border-radius: 50%; background: #fff; border: 1px solid var(--line); display: block; }
     .dots i.r { background: var(--gold); border-color: var(--goldd); } .dots i.w { background: var(--red); border-color: var(--red); } .dots i.c { outline: 2px solid var(--ink); outline-offset: 1px; }
 
@@ -497,8 +497,8 @@ const FIGS = {
   days: h => { h.innerHTML = `<svg viewBox="0 0 400 150" role="img" aria-label="The set T of days whose names begin with T">
       <ellipse cx="140" cy="75" rx="110" ry="58" fill="rgba(15,118,110,0.08)" stroke="#0F766E" stroke-width="2.4"/>
       <text x="44" y="30" class="vz-l k0">T</text>
-      <text x="110" y="80" text-anchor="middle" font-family="Cambria Math, serif" font-size="18" fill="#0F172A" font-weight="700">Tuesday</text>
-      <text x="180" y="80" text-anchor="middle" font-family="Cambria Math, serif" font-size="18" fill="#0F172A" font-weight="700">Thursday</text>
+      <text x="140" y="66" text-anchor="middle" font-family="Cambria Math, serif" font-size="18" fill="#0F172A" font-weight="700">Tuesday</text>
+      <text x="140" y="96" text-anchor="middle" font-family="Cambria Math, serif" font-size="18" fill="#0F172A" font-weight="700">Thursday</text>
       <g font-family="Cambria Math, serif" font-size="16" fill="#334155"><text x="300" y="40">Monday</text><text x="318" y="78">Friday</text><text x="296" y="116">Sunday</text></g></svg>
       <div class="figcap"><b>Fig. 1.1</b> Every day of the week is either inside T or outside it.</div>`; },
   forms: h => { h.innerHTML = `<div class="forms">
@@ -1115,42 +1115,63 @@ function simPower(el) {
 /* miscellaneous exercise */
 function simQuiz(el) {
   const Q = [
-    { q: 'Which of these is a set?', o: ['The friendliest people in a town', 'The planets of the solar system', 'The tastiest fruits', 'The hardest exams'], a: 1, w: 'Only the planets have a definite membership rule.' },
-    { q: `${M('{x ∈ N : x &lt; 3 and x &gt; 5}')} is`, o: ['φ', '{3, 4, 5}', '{4}', 'an infinite set'], a: 0, w: 'No natural number is below 3 and above 5.' },
-    { q: 'How many elements does the set of letters of COMMITTEE have?', o: ['9', '6', '5', '7'], a: 1, w: '{C, O, M, I, T, E}.' },
-    { q: `A = {2, 4, 6} and B = {x : x is an even natural number, x &lt; 7}. Then`, o: ['A ⊂ B, A ≠ B', 'A = B', 'A ⊄ B', 'A ∩ B = φ'], a: 1, w: 'B = {2, 4, 6} = A.' },
-    { q: `${M('{x ∈ R : −1 ≤ x &lt; 4}')} as an interval is`, o: ['(−1, 4]', '[−1, 4)', '(−1, 4)', '[−1, 4]'], a: 1, w: '−1 is included; 4 is not.' },
-    { q: 'A = {1, 3, 5, 7}, B = {5, 6, 7, 8}. Then A − B =', o: ['{6, 8}', '{5, 7}', '{1, 3}', '{1, 3, 6, 8}'], a: 2, w: 'Elements of A that are not in B.' },
-    { q: `${M('(A ∩ B)′')} equals`, o: ['A′ ∩ B′', 'A′ ∪ B′', 'A ∪ B', 'A − B'], a: 1, w: "De Morgan's law." },
-    { q: 'If A ⊂ B, then A ∪ B is', o: ['A', 'B', 'φ', 'U'], a: 1, w: 'A adds nothing new to B.' },
-    { q: 'Which statement is true?', o: ['Z ⊂ N', 'Q ⊂ T', 'N ⊂ Z ⊂ Q ⊂ R', 'R ⊂ Q'], a: 2, w: 'See section 1.6.' },
-    { q: 'A set with 4 elements has how many subsets?', o: ['4', '8', '15', '16'], a: 3, w: '2⁴ = 16.' },
+    /* sets and membership */
+    { q: 'Which of these is a set?', o: ['the talented singers of India', 'the planets of the solar system', 'the tastiest fruits', 'the difficult chapters of this book'], a: 1, w: 'Only the planets have a membership rule everyone agrees on.' },
+    { q: `${M('A = {1, 2, 3, 4, 5, 6}')}. Which is correct?`, o: ['0 ∈ A', '10 ∈ A', '5 ∉ A', '6 ∈ A'], a: 3 },
+    /* roster and set-builder form */
+    { q: `Roster form of ${M('{x : x ∈ Z, x² &lt; 4}')}:`, o: ['{−1, 0, 1}', '{0, 1}', '{−2, −1, 0, 1, 2}', '{1}'], a: 0, w: 'For x = ±2, x² = 4, which is not less than 4.' },
+    { q: `Set-builder form of ${M('{3, 6, 9, 12}')}:`, o: ['{x : x = 3n, n ∈ N, n ≤ 4}', '{x : x = 3n, n ∈ N}', '{x : x = n + 3, n ∈ N, n ≤ 4}', '{x : x ∈ N, x ≤ 12}'], a: 0 },
+    { q: 'The number of elements in the set of letters of EXCELLENCE is', o: ['10', '6', '5', '4'], a: 2, w: '{E, X, C, L, N}: each letter is counted once.' },
+    /* empty, finite, infinite, equal */
+    { q: 'Which set is empty?', o: ['{x ∈ N : 2x − 1 = 0}', '{0}', '{x ∈ N : x ≤ 1}', '{φ}'], a: 0, w: 'x = 1/2 is not a natural number. {0} and {φ} each have one element.' },
+    { q: 'Which set is infinite?', o: ['the lines parallel to the x-axis', 'the months of a year', '{x ∈ N : x &lt; 100}', 'the prime factors of 210'], a: 0 },
+    { q: 'Which pair of sets is equal?', o: ['{2, 3} and {x : x² + 5x + 6 = 0}', 'the letters of FOLLOW and the letters of WOLF', '{0} and φ', '{1, 2} and {{1}, {2}}'], a: 1, w: 'Both are {F, O, L, W}. The roots of x² + 5x + 6 = 0 are −2 and −3.' },
+    /* subsets, power set, intervals */
+    { q: `${M('A = {1, {2, 3}}')}. Which is correct?`, o: ['{2, 3} ⊂ A', '{2, 3} ∈ A', '2 ∈ A', '{1, 2} ⊂ A'], a: 1, w: '{2, 3} is itself an element of A; 2 and 3 are not.' },
+    { q: 'How many proper subsets does a set with 3 elements have?', o: ['3', '6', '7', '8'], a: 2, w: '2³ = 8 subsets, of which all but A itself are proper: 7.' },
+    { q: `The number of elements of ${M('P(φ)')} is`, o: ['0', '1', '2', 'not defined'], a: 1, w: 'P(φ) = {φ}: the empty set has one subset, itself.' },
+    { q: `${M('{x ∈ R : −1 ≤ x &lt; 4}')} as an interval:`, o: ['(−1, 4]', '[−1, 4)', '(−1, 4)', '[−1, 4]'], a: 1 },
+    { q: `A universal set for ${M('A = {1, 3, 5}')}, ${M('B = {2, 4, 6}')}, ${M('C = {0, 2, 4, 6, 8}')}:`, o: ['{0, 1, 2, 3, 4, 5, 6}', '{0, 1, 2, 3, 4, 5, 6, 7, 8}', '{1, 2, 3, 4, 5, 6}', '{1, 3, 5}'], a: 1, w: 'It must contain every element of A, B and C, including 0 and 8.' },
+    /* union, intersection, difference */
+    { q: `${M('A = {a, e, i, o, u}')}, ${M('B = {a, b, c}')}. Then ${M('A ∩ B')} =`, o: ['{a}', '{a, b, c, e, i, o, u}', 'φ', '{e, i, o, u}'], a: 0 },
+    { q: `${M('A = {1, 3, 5, 7}')}, ${M('B = {5, 6, 7, 8}')}. Then ${M('A − B')} =`, o: ['{6, 8}', '{5, 7}', '{1, 3}', '{1, 3, 6, 8}'], a: 2 },
+    { q: 'Which pair of sets is disjoint?', o: ['{1, 2, 3, 4} and {x ∈ N : 4 ≤ x ≤ 6}', '{a, e, i, o, u} and {c, d, e, f}', 'the even integers and the odd integers', '{2, 6, 10} and {3, 7, 10}'], a: 2, w: 'The other pairs share 4, e and 10.' },
+    { q: `If ${M('A ⊂ B')}, then ${M('A ∪ B')} =`, o: ['A', 'B', 'φ', 'A ∩ B'], a: 1 },
+    /* complement */
+    { q: `${M('U = {1, 2, …, 9}')}, ${M('A = {2, 4, 6, 8}')}. Then ${M("A′")} =`, o: ['{1, 3, 5, 7, 9}', '{2, 4, 6, 8}', '{1, 3, 5, 7}', 'φ'], a: 0 },
+    { q: `${M("(A ∩ B)′")} =`, o: ["A′ ∩ B′", "A′ ∪ B′", 'A ∪ B', 'A − B'], a: 1, w: "De Morgan's law." },
+    /* miscellaneous */
+    { q: `For all sets A and B, ${M('A − B')} =`, o: ["A ∩ B′", 'A ∩ B', "A′ ∩ B", 'B − A'], a: 0, w: 'Both keep what is in A and outside B.' },
+    { q: `If ${M('A ∪ B = A ∪ C')} and ${M('A ∩ B = A ∩ C')}, then`, o: ['B = C', 'A = B', 'A = φ', 'nothing follows'], a: 0, w: `${M('B = B ∩ (A ∪ B) = B ∩ (A ∪ C) = (A ∩ B) ∪ (B ∩ C) = (A ∩ C) ∪ (B ∩ C) = C ∩ (A ∪ B) = C ∩ (A ∪ C) = C')}.` },
+    { q: '<span class="tag">JEE</span> Of 40 students, 22 play cricket and 25 play football; each plays at least one. How many play both?', o: ['7', '3', '15', '47'], a: 0, w: 'n(C ∩ F) = n(C) + n(F) − n(C ∪ F) = 22 + 25 − 40 = 7.' },
   ];
-  let i = 0, picks = [];
+  let i = 0, picks = [], review = false;
   function draw() {
     const dots = `<div class="dots">${Q.map((_, k) => `<i class="${k < picks.length ? (picks[k] === Q[k].a ? 'r' : 'w') : ''} ${k === i && i < Q.length ? 'c' : ''}"></i>`).join('')}</div>`;
     if (i >= Q.length) {
       const sc = picks.filter((p, k) => p === Q[k].a).length;
       if (sc > progress.quiz) { progress.quiz = sc; save(); refreshContents(); }
-      el.innerHTML = `<div class="xt">Miscellaneous Exercise</div>${dots}
+      el.innerHTML = `<div class="xt">Exercise</div>${dots}
         <div style="text-align:center;margin:0.6em 0"><div style="font-family:var(--serif);font-size:3em;font-weight:700">${sc} / ${Q.length}</div>
-        <div style="color:var(--ink2)">${sc === Q.length ? 'Every answer right.' : sc >= 7 ? 'Strong. Review the ones below.' : 'Revisit the sections for the ones below, then try again.'}</div>
+        <div style="color:var(--ink2)">${sc === Q.length ? 'Every answer right.' : sc >= Math.ceil(Q.length * 0.7) ? 'Strong. Review the ones below.' : 'Revisit the sections for the ones below, then try again.'}</div>
         <div class="lbl">Best: ${progress.quiz} / ${Q.length}</div></div>
-        ${Q.map((q, k) => (picks[k] === q.a ? '' : `<div class="qcard wrong"><div class="qt">${q.q}</div><div class="fb"><span class="ok">${q.o[q.a]}</span>: ${q.w}</div></div>`)).join('')}
+        ${sc < Q.length ? `<div class="lbl" style="text-align:center">Missed: open one to see the answer</div>
+        <div class="row c">${Q.map((q, k) => (picks[k] === q.a ? '' : `<button class="btn mth" data-rev="${k}">${k + 1}</button>`)).join('')}</div>` : ''}
         <div class="row c"><button class="btn on" data-again>Try again</button></div>`;
       return;
     }
     const q = Q[i], picked = picks[i];
-    el.innerHTML = `<div class="xt">Miscellaneous Exercise · ${i + 1} of ${Q.length}</div>${dots}
+    el.innerHTML = `<div class="xt">Exercise · ${i + 1} of ${Q.length}</div>${dots}
       <div style="font-size:1.08em;font-weight:600;line-height:1.45;color:var(--ink)">${q.q}</div>
       ${q.o.map((o, k) => { let c = ''; if (picked != null) { if (k === q.a) c = 'right'; else if (k === picked) c = 'wrong'; } return `<button class="opt ${c}" data-o="${k}" ${picked != null ? 'disabled' : ''}>${o}</button>`; }).join('')}
-      ${picked != null ? `<div class="out">${picked === q.a ? '<span class="ok">✓ Right.</span>' : '<span class="bad">✗ Not quite.</span>'} ${q.w}</div><div class="row" style="justify-content:flex-end"><button class="btn on" data-next>${i === Q.length - 1 ? 'Score' : 'Next ▸'}</button></div>` : ''}`;
+      ${picked != null ? `<div class="out">${picked === q.a ? '<span class="ok">✓ Right.</span>' : '<span class="bad">✗ Not quite.</span>'} ${q.w || ''}</div><div class="row" style="justify-content:flex-end"><button class="btn on" data-next>${review ? '◂ Score' : i === Q.length - 1 ? 'Score' : 'Next ▸'}</button></div>` : ''}`;
   }
   el.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.o != null && picks[i] == null) picks[i] = +b.dataset.o;
-    if (b.hasAttribute('data-next')) i++;
-    if (b.hasAttribute('data-again')) { i = 0; picks = []; }
+    if (b.hasAttribute('data-next')) i = review ? Q.length : i + 1;
+    if (b.dataset.rev != null) { i = +b.dataset.rev; review = true; }
+    if (b.hasAttribute('data-again')) { i = 0; picks = []; review = false; }
     draw();
   });
   draw();
@@ -1347,7 +1368,7 @@ pages.forEach((p, i) => {
   const isLeft = i % 2 === 0;
   let rh = '<span>&nbsp;</span>';
   if (p.kind === 'concept' || p.kind === 'explore') rh = isLeft ? '<span>Chapter 1 · Sets</span><span></span>' : `<span></span><span>${p.s.n} ${p.s.t}</span>`;
-  else if (p.kind === 'summary' || p.kind === 'quiz') rh = isLeft ? '<span>Chapter 1 · Sets</span><span></span>' : '<span></span><span>Miscellaneous Exercise</span>';
+  else if (p.kind === 'summary' || p.kind === 'quiz') rh = isLeft ? '<span>Chapter 1 · Sets</span><span></span>' : '<span></span><span>Exercise</span>';
   inner.innerHTML = `<div class="rh">${rh}</div><div class="pbody"></div><div class="pfoot">${p.kind === 'toc' || p.kind === 'opener' || p.kind === 'end' ? '&nbsp;' : i + 1}</div>`;
   const body = inner.querySelector('.pbody');
   page.appendChild(inner);
@@ -1403,7 +1424,7 @@ refreshContents = () => {
     t.textContent = secGoals[k] ? (secGoals[k].every(g => progress.goals[g]) ? '✓' : (seen ? '·' : '')) : (seen ? '✓' : '');
   });
   const q = book.querySelector('[data-tick="q"]');
-  if (q) q.textContent = progress.quiz >= 7 ? '✓' : '';
+  if (q) q.textContent = progress.quiz >= 16 ? '✓' : '';
 };
 refreshContents();
 

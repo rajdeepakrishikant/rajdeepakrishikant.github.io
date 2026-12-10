@@ -45,6 +45,24 @@
     .bk-count { font-size: 0.86rem; font-weight: 700; color: var(--ink); min-width: 68px; text-align: center; }
     #bookWrap { display: flex; justify-content: center; padding: 0 12px 14px; }
     #book { margin: 0 auto; }
+    .bk-full { padding: 4px 8px; display: inline-flex; align-items: center; }
+    .bk-full svg { width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .bk-full .fs-out, body.focus .bk-full .fs-in { display: none; }
+    body.focus .bk-full .fs-out { display: inline; }
+    /* full screen: only the book and its controls */
+    body.focus .site-header { display: none; }
+    /* phones: the site header scrolls away instead of covering a quarter of the book */
+    @media (max-width: 699px), (max-height: 559px) { body.sets-book .site-header { position: static; } }
+    .rot-tip { display: none; margin: 0 0 6px; text-align: center; font-size: 0.8rem; color: var(--rh); }
+    @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) { .rot-tip { display: block; } }
+    body.focus .book-topbar { max-width: none; }
+    :root:fullscreen, :root:-webkit-full-screen { background: var(--desk); }
+    @media (max-width: 420px) {
+      .book-topbar { padding: 6px 8px; gap: 6px; }
+      .book-ctrls { gap: 4px; }
+      .bk-btn { padding: 4px 8px; }
+      .bk-count { min-width: 52px; }
+    }
 
     /* page */
     .page { background: var(--paper); color: var(--ink); overflow: hidden; font-size: var(--fs, 17px); }
@@ -196,6 +214,16 @@
     .lawtab th { text-align: left; font-size: 0.78em; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink2); border-bottom: 1.5px solid var(--line); padding: 0.2em 0.3em; }
     .lawtab td { padding: 0.22em 0.3em; border-bottom: 1px solid #CBD5E1; color: var(--ink); vertical-align: top; }
     .lawtab td:first-child { color: var(--ink2); font-weight: 600; white-space: nowrap; }
+    /* narrow pages: each law on its own, union and intersection forms one under the other */
+    .pbody { container-type: inline-size; }
+    @container (max-width: 470px) {
+      .lawtab thead { display: none; }
+      .lawtab, .lawtab tbody { display: block; }
+      .lawtab tr { display: flex; flex-wrap: wrap; column-gap: 1.1em; padding: 0.18em 0.3em; border-bottom: 1px solid #CBD5E1; }
+      .lawtab td { display: block; border: 0; padding: 0; }
+      .lawtab td:first-child { flex: 0 0 100%; }
+      .lawtab tr:not(:last-child) td:first-child { flex: 0 0 auto; min-width: 6.6em; }
+    }
     /* result blocks: click anywhere to open the proof */
     .res { border: 1px solid var(--line); border-left: 4px solid var(--goldd); background: #FFFCF4; border-radius: 0 0.35em 0.35em 0; padding: 0.38em 0.75em; margin: 0 0 0.5em; cursor: pointer; }
     .res-h { display: flex; gap: 0.5em; align-items: baseline; color: var(--ink); line-height: 1.45; }
@@ -203,6 +231,7 @@
     .res.open .res-k { transform: rotate(90deg); }
     .res-b { display: none; margin-top: 0.35em; padding-top: 0.35em; border-top: 1px dashed var(--line); color: var(--ink2); line-height: 1.5; }
     .res.open .res-b { display: block; }
+    .measuring .res.open .res-b, .measuring .sol { display: none !important; }
     .res-b p { margin: 0 0 0.3em !important; color: var(--ink2) !important; }
     .res-b p:last-child { margin-bottom: 0 !important; }
     .res-t { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); }
@@ -275,9 +304,11 @@
       <button class="bk-btn" id="btnPrev" aria-label="Previous page">&larr;</button>
       <span class="bk-count" id="pageCounter" aria-live="polite"></span>
       <button class="bk-btn" id="btnNext" aria-label="Next page">&rarr;</button>
+      <button class="bk-btn bk-full" id="btnFull" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="fs-in" d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4"/><path class="fs-out" d="M5.5 1.5v4h-4M14.5 5.5h-4v-4M10.5 14.5v-4h4M1.5 10.5h4v4"/></svg></button>
     </div>
   </div>
 
+  <p class="rot-tip">Turn your phone upright to see a whole page.</p>
   <div id="bookWrap"><div id="book"></div></div>
 
 <script>
@@ -1423,11 +1454,12 @@ EXERCISE.forEach((_, part) => pages.push({ kind: 'ex', part }));
 pages.push({ kind: 'refs' });
 pages.push({ kind: 'end' });
 
-const book = $('#book');
+let book = $('#book');
+const wrap = $('#bookWrap');
 const STOP = 'button, input, select, textarea, a, label, [data-interactive], .row, .sel, .steps, .two, .qc, .qcard, .toc, .goals, .grid, .tiles, .out, .opt, .res, .exl';
 
 /* result blocks open and close on a click anywhere in the block */
-book.addEventListener('click', e => {
+wrap.addEventListener('click', e => {
   const r = e.target.closest('.res'); if (!r) return;
   r.classList.toggle('open');
   if (r.classList.contains('open')) reveal(r); else markOpen(r.closest('.pbody'));
@@ -1489,14 +1521,15 @@ pages.forEach((p, i) => {
   page.addEventListener('touchstart', e => { if (e.target.closest(STOP)) e.stopPropagation(); }, { passive: true });
 });
 
+const pageEls = [...book.querySelectorAll('.page')];
 const secGoals = { 0: ['m1'], 4: ['s1', 's2', 's3'], 6: ['i1', 'i2', 'i3'], 7: ['u1', 'u2', 'u3'], 8: ['o1', 'o2'], 9: ['d1'], 10: ['c1'] };
 refreshContents = () => {
   sections.forEach((s, k) => {
-    const t = book.querySelector(`[data-tick="${k}"]`); if (!t) return;
+    const t = pageEls[0].querySelector(`[data-tick="${k}"]`); if (!t) return;
     const pg = 2 + 2 * k, seen = progress.visited[pg] || progress.visited[pg + 1];
     t.textContent = secGoals[k] ? (secGoals[k].every(g => progress.goals[g]) ? '✓' : (seen ? '·' : '')) : (seen ? '✓' : '');
   });
-  const q = book.querySelector('[data-tick="q"]');
+  const q = pageEls[0].querySelector('[data-tick="q"]');
   if (q) q.textContent = pages.some((p, k) => p.kind === 'ex' && progress.visited[k]) ? '✓' : '';
 };
 refreshContents();
@@ -1504,27 +1537,36 @@ refreshContents();
 /* =====================================================================
    Page-turn engine and sizing
    ===================================================================== */
-const wrap = $('#bookWrap');
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const coarse = window.matchMedia('(pointer: coarse)').matches;
 const hashPage = (() => { const m = /^#p(\d+)$/.exec(location.hash); return m ? Math.min(Math.max(+m[1] - 1, 0), pages.length - 1) : 0; })();
+let pageFlip = null, flipState = 'read', fitW = 0, fitH = 0, fitTop = 0;
+
+/* size the book to the space it has (window, rotated phone or full screen) and fit one type size to every page */
+function layout() {
 const availW = wrap.clientWidth - 24;
-const availH = window.innerHeight - Math.max(wrap.getBoundingClientRect().top, 0) - 14;
-const portrait = availW < 900;
+/* on phones (upright or turned) the site header scrolls away and the book fills the screen below its controls */
+const small = window.innerWidth < 700 || window.innerHeight < 560;
+const top = small ? $('.book-topbar').offsetHeight : Math.max(wrap.getBoundingClientRect().top + window.scrollY, 0);
+const availH = window.innerHeight - top - 14;
+/* two pages side by side only on a wide screen that is not taller than it is wide; otherwise one large page */
+const portrait = availW < 1076 || availH > availW;
 let pw, ph, fs;
 if (portrait) {
-  pw = Math.min(availW, 640); ph = Math.max(Math.min(availH, 1000), 580);
-  fs = Math.max(15, Math.min(17, pw / 23));
+  pw = Math.min(availW, 760); ph = Math.max(Math.min(availH, 1150), small ? 340 : 520);
+  fs = Math.max(14.5, Math.min(18.5, pw / 23, ph / 32));
 } else {
-  pw = Math.min(Math.floor(availW / 2), 780); ph = Math.max(Math.min(availH, 920, Math.round(pw * 1.42)), 540);
-  fs = Math.max(15, Math.min(19.5, pw / 38, ph / 34));
+  pw = Math.min(Math.floor(availW / 2), 960); ph = Math.max(Math.min(availH, 1240, Math.round(pw * 1.42)), 500);
+  fs = Math.max(14.5, Math.min(23, pw / 38, ph / 34));
 }
+fitW = wrap.clientWidth; fitH = window.innerHeight; fitTop = top;
 book.style.setProperty('--fs', fs.toFixed(2) + 'px');
 book.style.width = '100%';
 book.style.maxWidth = (portrait ? pw : pw * 2) + 'px';
 book.style.height = ph + 'px';
 /* one type size for the whole book: the largest at which every page fits, with a line to spare */
 {
-  const all = [...book.querySelectorAll('.page')];
+  const all = pageEls;
   const need = (pg, f) => {
     pg.style.cssText = `position:absolute;left:-9999px;top:0;visibility:hidden;width:${pw}px;height:${ph}px`;
     const b = pg.querySelector('.pbody');
@@ -1534,8 +1576,15 @@ book.style.height = ph + 'px';
     b.style.flex = ''; b.style.height = ''; pg.style.cssText = '';
     return r;
   };
+  /* measure with every proof and solution closed, and diagrams at their base size */
+  book.classList.add('measuring');
+  all.forEach(pg => pg.querySelector('.page-in').style.removeProperty('--vzh'));
   let f = fs * 1.1;
-  while (f > fs * 0.8 && all.some(pg => need(pg, f) > 1)) f -= 0.1;
+  const floor = Math.min(fs * 0.8, 13.5);
+  while (f > floor && all.some(pg => need(pg, f) > 1)) f -= 0.1;
+  /* a very small screen: rather than overflow, the page grows a little taller than the screen */
+  while (ph < 1600 && all.some(pg => need(pg, f) > 1)) ph += 16;
+  book.style.height = ph + 'px';
   all.forEach(pg => { pg.querySelector('.page-in').style.fontSize = f + 'px'; });
   /* a page with room to spare lets its diagrams grow into it, keeping two lines free for answers that appear */
   all.forEach(pg => {
@@ -1545,26 +1594,48 @@ book.style.height = ph + 'px';
     while (h < 19) { inn.style.setProperty('--vzh', (h + 0.5) + 'em'); if (need(pg, f) > 0.94) break; h += 0.5; }
     inn.style.setProperty('--vzh', h + 'em');
   });
+  book.classList.remove('measuring');
 }
 
-const pageFlip = new St.PageFlip(book, {
-  width: pw, height: ph, size: 'stretch',
-  /* in single-page mode the minimum must exceed half the available width, or the library shows two narrow pages */
-  minWidth: portrait ? Math.min(pw, Math.ceil(availW / 2) + 1) : Math.floor(pw * 0.9), maxWidth: pw,
-  minHeight: 300, maxHeight: ph,
-  usePortrait: true, showCover: false, autoSize: true,
-  mobileScrollSupport: true, disableFlipByClick: true, showPageCorners: false,
-  flippingTime: reduce ? 350 : 850, maxShadowOpacity: 0.45, startPage: hashPage,
-});
-pageFlip.loadFromHTML(book.querySelectorAll('.page'));
-window.pageFlip = pageFlip;
+return { pw, ph, portrait, availW };
+}
 
-const pageEls = [...book.querySelectorAll('.page')];
+function build(start) {
+  const { pw, ph, portrait, availW } = layout();
+  pageFlip = new St.PageFlip(book, {
+    width: pw, height: ph, size: 'stretch',
+    /* in single-page mode the minimum must exceed half the available width, or the library shows two narrow pages */
+    minWidth: portrait ? Math.min(pw, Math.ceil(availW / 2) + 1) : Math.floor(pw * 0.9), maxWidth: pw,
+    minHeight: 300, maxHeight: ph,
+    usePortrait: true, showCover: false, autoSize: true,
+    mobileScrollSupport: true, disableFlipByClick: true, showPageCorners: false,
+    flippingTime: reduce ? 350 : 850, maxShadowOpacity: 0.45, startPage: start,
+  });
+  pageFlip.loadFromHTML(pageEls);
+  window.pageFlip = pageFlip;
+  flipState = 'read';
+  pageFlip.on('flip', e => onPage(e.data));
+  pageFlip.on('changeOrientation', () => { sideClasses(); onPage(pageFlip.getCurrentPageIndex()); });
+  pageFlip.on('changeState', e => { flipState = e.data; });
+  sideClasses();
+  onPage(pageFlip.getCurrentPageIndex());
+}
+
+/* re-fit in place, keeping the open page and every activity as it is (a reload would also leave full screen) */
+function rebuild() {
+  if (flipState !== 'read') { setTimeout(rebuild, 300); return; }
+  const cur = pageFlip.getCurrentPageIndex();
+  pageFlip.destroy();
+  book = document.createElement('div'); book.id = 'book';
+  wrap.appendChild(book);
+  pageEls.forEach(el => { el.removeAttribute('style'); el.className = 'page'; book.appendChild(el); });
+  build(cur);
+}
+
 function sideClasses() {
   const land = pageFlip.getOrientation() === 'landscape';
   pageEls.forEach((el, i) => { el.classList.toggle('left', land && i % 2 === 0); el.classList.toggle('right', !land || i % 2 === 1); });
 }
-let flipState = 'read';
 function onPage(i) {
   const n = pages.length, land = pageFlip.getOrientation() === 'landscape';
   const l = land ? i - (i % 2) : i;
@@ -1573,18 +1644,15 @@ function onPage(i) {
   save(); refreshContents();
   history.replaceState(null, '', '#p' + (i + 1));
 }
-pageFlip.on('flip', e => onPage(e.data));
-pageFlip.on('changeOrientation', () => { sideClasses(); onPage(pageFlip.getCurrentPageIndex()); });
-pageFlip.on('changeState', e => { flipState = e.data; });
-sideClasses();
-onPage(pageFlip.getCurrentPageIndex());
+build(hashPage);
 
 $('#btnNext').addEventListener('click', () => pageFlip.flipNext('bottom'));
 $('#btnPrev').addEventListener('click', () => pageFlip.flipPrev('bottom'));
 $('#btnToc').addEventListener('click', () => pageFlip.flip(0, 'bottom'));
-book.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) pageFlip.flip(+g.dataset.go, 'bottom'); });
+wrap.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) pageFlip.flip(+g.dataset.go, 'bottom'); });
 document.addEventListener('keydown', e => {
-  if (e.target.closest('input, textarea, select') || e.altKey || e.ctrlKey || e.metaKey) return;
+  if ((e.target.closest && e.target.closest('input, textarea, select')) || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFull(); return; }
   if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); pageFlip.flipNext('bottom'); }
   else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); pageFlip.flipPrev('bottom'); }
   else if (e.key === 'Home') { e.preventDefault(); pageFlip.flip(0, 'bottom'); }
@@ -1611,16 +1679,48 @@ wrap.addEventListener('wheel', e => {
   if (Math.abs(wheelAcc) > 40) { wheelAcc > 0 ? pageFlip.flipNext('bottom') : pageFlip.flipPrev('bottom'); wheelAcc = 0; wheelLock = now + (reduce ? 450 : 1000); }
 }, { passive: false });
 
-/* pages are fitted to the window they were loaded in; when the window changes size, fit them again */
+/* when the window, the phone's orientation or full screen changes the space, fit the book again */
 let rT;
-const loadW = window.innerWidth, loadH = window.innerHeight;
-window.addEventListener('resize', () => {
+function refit(force) {
   clearTimeout(rT);
   rT = setTimeout(() => {
-    const hTol = window.matchMedia('(pointer: coarse)').matches ? 140 : 24;   /* phone address bars change the height while scrolling */
-    if (Math.abs(window.innerWidth - loadW) > 24 || Math.abs(window.innerHeight - loadH) > hTol) location.reload();
-  }, 350);
-});
+    const hTol = coarse && !force ? 140 : 24;   /* phone address bars change the height while scrolling */
+    const small = window.innerWidth < 700 || window.innerHeight < 560;
+    const top = small ? $('.book-topbar').offsetHeight : Math.max(wrap.getBoundingClientRect().top + window.scrollY, 0);
+    if (force || Math.abs(wrap.clientWidth - fitW) > 24 || Math.abs(window.innerHeight - fitH) > hTol || Math.abs(top - fitTop) > 8) rebuild();
+  }, 250);
+}
+window.addEventListener('resize', () => refit(false));
+/* the site header can settle a moment after the book (web fonts); check once more */
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => refit(false));
+window.addEventListener('load', () => refit(false));
+/* on a phone, open with the book's controls at the top of the screen */
+if (window.innerWidth < 700 || window.innerHeight < 560) requestAnimationFrame(() => $('.book-topbar').scrollIntoView({ block: 'start' }));
+window.addEventListener('orientationchange', () => refit(true));
+
+/* full screen: the book takes the whole screen; where the browser has no full-screen mode (iPhone), the site header is hidden instead */
+const root = document.documentElement;
+const fsOn = () => document.fullscreenElement || document.webkitFullscreenElement;
+const btnFull = $('#btnFull');
+function setFocus(on) {
+  document.body.classList.toggle('focus', on);
+  btnFull.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+  btnFull.title = on ? 'Exit full screen (F or Esc)' : 'Full screen (F)';
+  if (on) window.scrollTo(0, 0);
+  refit(true);
+}
+function toggleFull() {
+  if (document.body.classList.contains('focus')) {
+    if (fsOn()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else setFocus(false);
+  } else {
+    setFocus(true);
+    const req = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (req) { const p = req.call(root); if (p && p.catch) p.catch(() => {}); }
+  }
+}
+btnFull.addEventListener('click', toggleFull);
+['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => { if (!fsOn() && document.body.classList.contains('focus')) setFocus(false); else refit(true); }));
 })();
 </script>
 </body>

@@ -52,8 +52,14 @@
     .page.right { background: linear-gradient(to right, rgba(110,86,40,0.15), rgba(110,86,40,0) 5%), var(--paper); }
     .page-in { height: 100%; display: flex; flex-direction: column; padding: 1.1em 2.8em 1em; box-sizing: border-box; }
     .rh { display: flex; justify-content: space-between; font-size: 0.68em; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rh); border-bottom: 1px solid #CDBF9F; padding-bottom: 0.4em; margin-bottom: 0.75em; flex: none; }
-    .pbody { flex: 1; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: #CDBF9F transparent; display: flex; flex-direction: column; }
-    .pbody > .grow { flex: 1; }
+    .pbody { flex: 1; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; display: flex; flex-direction: column; }
+    .pbody::-webkit-scrollbar { display: none; }
+    /* the scrollbar shows only while a proof, answer or solution is open on the page */
+    .pbody.opened { scrollbar-width: thin; scrollbar-color: #CDBF9F transparent; }
+    .pbody.opened::-webkit-scrollbar { display: block; width: 6px; }
+    .pbody.opened::-webkit-scrollbar-thumb { background: #CDBF9F; border-radius: 3px; }
+    .pbody > * { flex-shrink: 0; }   /* blocks keep their height; they never squeeze into each other */
+    .pbody > .grow { flex: 1 1 0; }
     .pfoot { font-size: 0.72em; color: var(--rh); padding-top: 0.3em; flex: none; }
     .left .pfoot { text-align: left; } .right .pfoot { text-align: right; }
 
@@ -190,6 +196,34 @@
     .lawtab th { text-align: left; font-size: 0.78em; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink2); border-bottom: 1.5px solid var(--line); padding: 0.2em 0.3em; }
     .lawtab td { padding: 0.22em 0.3em; border-bottom: 1px solid #CBD5E1; color: var(--ink); vertical-align: top; }
     .lawtab td:first-child { color: var(--ink2); font-weight: 600; white-space: nowrap; }
+    /* result blocks: click anywhere to open the proof */
+    .res { border: 1px solid var(--line); border-left: 4px solid var(--goldd); background: #FFFCF4; border-radius: 0 0.35em 0.35em 0; padding: 0.38em 0.75em; margin: 0 0 0.5em; cursor: pointer; }
+    .res-h { display: flex; gap: 0.5em; align-items: baseline; color: var(--ink); line-height: 1.45; }
+    .res-k { color: var(--goldd); font-size: 0.75em; flex: none; transition: transform .2s ease; }
+    .res.open .res-k { transform: rotate(90deg); }
+    .res-b { display: none; margin-top: 0.35em; padding-top: 0.35em; border-top: 1px dashed var(--line); color: var(--ink2); line-height: 1.5; }
+    .res.open .res-b { display: block; }
+    .res-b p { margin: 0 0 0.3em !important; color: var(--ink2) !important; }
+    .res-b p:last-child { margin-bottom: 0 !important; }
+    .res-t { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); }
+    /* end exercise: problems with Answer / Solution */
+    .exl { margin: 0; padding-left: 1.7em; }
+    .exl > li { margin: 0 0 0.8em !important; color: var(--ink); line-height: 1.5; }
+    .exl > li::marker { color: var(--goldd); font-weight: 700; }
+    .exl .pp { display: block; }
+    .sol-b { font: inherit; font-size: 0.8em; font-weight: 700; letter-spacing: 0.04em; color: var(--B); background: none; border: none; padding: 0.1em 0; cursor: pointer; }
+    .sol-b::after { content: ' ▾'; }
+    .sol-b.on::after { content: ' ▴'; }
+    .sol { margin: 0.3em 0 0.1em; padding: 0.45em 0.75em; background: #F1F5FD; border-left: 3px solid var(--B); border-radius: 0 0.3em 0.3em 0; color: var(--ink); }
+    .sol .st { margin: 0 0 0.3em; }
+    .sol .st:last-of-type { margin-bottom: 0; }
+    .sol .nx { display: flex; gap: 1em; margin-top: 0.35em; }
+    .sol .nx button { font: inherit; font-size: 0.8em; font-weight: 700; color: var(--B); background: none; border: none; padding: 0; cursor: pointer; }
+    /* reset by clicking a task or an answered question */
+    .goal.rs { cursor: pointer; border-radius: 0.2em; }
+    .goal.rs:hover { background: var(--golds); }
+    .goal.rs:hover > span:last-child::after, .qc.done .qc-q:hover::after { content: ' ↺'; color: var(--goldd); font-weight: 700; }
+    .qc.done .qc-q { cursor: pointer; }
 
     .cover-t { font-family: var(--serif); font-size: 2.1em; font-weight: 700; color: var(--ink); margin: 0 0 0.3em; line-height: 1.05; }
     .toc { list-style: none; margin: 0; padding: 0; }
@@ -270,23 +304,35 @@ const randSub = (pool, p) => pool.filter(() => Math.random() < p);
 const STORE = 'intMathSetsV3';
 let progress;
 try { progress = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { progress = {}; }
-progress.goals = progress.goals || {}; progress.visited = progress.visited || {}; progress.quiz = progress.quiz || 0;
+progress.goals = progress.goals || {}; progress.visited = progress.visited || {};
 const save = () => { try { localStorage.setItem(STORE, JSON.stringify(progress)); } catch (e) { /* storage unavailable */ } };
 let refreshContents = () => {};
 
-function goalsHTML(goals, st) {
+/* bring an opened block fully into view; the page scrolls only while something is open */
+function markOpen(b) { if (b) b.classList.toggle('opened', !!b.querySelector('.res.open, .sol:not([hidden])')); }
+function reveal(el) {
+  const b = el.closest('.pbody'); if (!b) return;
+  markOpen(b);
+  requestAnimationFrame(() => {
+    const br = b.getBoundingClientRect(), er = el.getBoundingClientRect(), k = (br.height / b.clientHeight) || 1;
+    if (er.bottom > br.bottom - 6) b.scrollTop += (Math.min(er.bottom - br.bottom + 14, er.top - br.top)) / k;
+    else if (er.top < br.top) b.scrollTop -= (br.top - er.top + 8) / k;
+  });
+}
+
+function goalsHTML(goals, st, resettable) {
   return `<div class="goals"><div class="gh">Exercises</div>${goals.map(g => {
     const now = g.test(st);
     if (now && !progress.goals[g.id]) { progress.goals[g.id] = true; save(); setTimeout(() => refreshContents(), 0); }
     const ok = now || progress.goals[g.id];
-    return `<div class="goal ${ok ? 'done' : ''}"><span class="gk">${ok ? '✓' : '□'}</span><span>${g.text}${ok && g.why ? `<span class="why">${g.why}</span>` : ''}</span></div>`;
+    return `<div class="goal ${ok ? 'done' : ''} ${resettable ? 'rs' : ''}" ${resettable ? `data-goal="${g.id}" title="Start again"` : ''}><span class="gk">${ok ? '✓' : '□'}</span><span>${g.text}${ok && g.why ? `<span class="why">${g.why}</span>` : ''}</span></div>`;
   }).join('')}</div>`;
 }
 
 function quick(host, q) {
   let pick = null;
   const draw = () => {
-    host.innerHTML = `<div class="qc"><div class="qc-h">Question</div><div class="qc-q">${q.q}</div>
+    host.innerHTML = `<div class="qc ${pick != null ? 'done' : ''}"><div class="qc-h">Question</div><div class="qc-q" ${pick != null ? 'title="Try again"' : ''}>${q.q}</div>
       <div class="qc-o">${q.o.map((o, k) => {
         let c = '';
         if (pick != null) c = k === q.a ? 'right' : (k === pick ? 'wrong' : '');
@@ -294,7 +340,10 @@ function quick(host, q) {
       }).join('')}</div>
       ${pick != null ? `<div class="qc-f">${pick === q.a ? '<span class="ok">✓ Right.</span>' : '<span class="bad">✗ Not quite.</span>'} ${q.w}</div>` : ''}</div>`;
   };
-  host.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b && pick == null) { pick = +b.dataset.k; draw(); } });
+  host.addEventListener('click', e => {
+    if (pick != null && e.target.closest('.qc-q')) { pick = null; draw(); return; }   /* clicking the question starts it again */
+    const b = e.target.closest('[data-k]'); if (b && pick == null) { pick = +b.dataset.k; draw(); }
+  });
   draw();
 }
 
@@ -683,7 +732,6 @@ function simClassify(el) {
     { s: '{x ∈ R : x² = −1}', a: 'empty', why: 'No real number has a negative square.' },
     { s: 'the even prime numbers', a: 'finite', why: '= {2}: a singleton.' },
     { s: '{x ∈ Q : 0 &lt; x &lt; 1}', a: 'infinite', why: '1/2, 1/3, 1/4, … all lie between 0 and 1.' },
-    { s: 'the letters of the word SETS', a: 'finite', why: '= {S, E, T}, so n = 3.' },
   ];
   const lab = { empty: 'φ', finite: 'Finite', infinite: 'Infinite' };
   const ans = items.map(() => null);
@@ -768,9 +816,10 @@ function simSubset(el) {
     else if (ab) line = `<span class="ok">${M('A ⊂ B')}</span>, a proper subset.`;
     else line = `<span class="bad">${M('A ⊄ B')}</span> since ${M(`${off[0]} ∈ A, ${off[0]} ∉ B`)}.${ba ? ` But ${M('B ⊂ A')}.` : ''}`;
     el.querySelector('[data-out]').innerHTML = `${M(`A = ${roster(sorted(A))}`)} &nbsp; ${M(`B = ${roster(sorted(B))}`)}<br>${line}`;
-    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st);
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
   }
   el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { st.A = new Set(); st.B = new Set([1, 2, 3, 4, 5]); draw(); return; }   /* clicking a task starts again: A empty, B = {1, …, 5} */
     const p = e.target.closest('[data-p]');
     if (p) { const q = presets[+p.dataset.p]; st.A = new Set(q[1]); st.B = new Set(q[2]); draw(); return; }
     const b = e.target.closest('[data-s]'); if (!b) return;
@@ -1112,69 +1161,82 @@ function simPower(el) {
   draw();
 }
 
-/* miscellaneous exercise */
-function simQuiz(el) {
-  const Q = [
-    /* sets and membership */
-    { q: 'Which of these is a set?', o: ['the talented singers of India', 'the planets of the solar system', 'the tastiest fruits', 'the difficult chapters of this book'], a: 1, w: 'Only the planets have a membership rule everyone agrees on.' },
-    { q: `${M('A = {1, 2, 3, 4, 5, 6}')}. Which is correct?`, o: ['0 ∈ A', '10 ∈ A', '5 ∉ A', '6 ∈ A'], a: 3 },
-    /* roster and set-builder form */
-    { q: `Roster form of ${M('{x : x ∈ Z, x² &lt; 4}')}:`, o: ['{−1, 0, 1}', '{0, 1}', '{−2, −1, 0, 1, 2}', '{1}'], a: 0, w: 'For x = ±2, x² = 4, which is not less than 4.' },
-    { q: `Set-builder form of ${M('{3, 6, 9, 12}')}:`, o: ['{x : x = 3n, n ∈ N, n ≤ 4}', '{x : x = 3n, n ∈ N}', '{x : x = n + 3, n ∈ N, n ≤ 4}', '{x : x ∈ N, x ≤ 12}'], a: 0 },
-    { q: 'The number of elements in the set of letters of EXCELLENCE is', o: ['10', '6', '5', '4'], a: 2, w: '{E, X, C, L, N}: each letter is counted once.' },
-    /* empty, finite, infinite, equal */
-    { q: 'Which set is empty?', o: ['{x ∈ N : 2x − 1 = 0}', '{0}', '{x ∈ N : x ≤ 1}', '{φ}'], a: 0, w: 'x = 1/2 is not a natural number. {0} and {φ} each have one element.' },
-    { q: 'Which set is infinite?', o: ['the lines parallel to the x-axis', 'the months of a year', '{x ∈ N : x &lt; 100}', 'the prime factors of 210'], a: 0 },
-    { q: 'Which pair of sets is equal?', o: ['{2, 3} and {x : x² + 5x + 6 = 0}', 'the letters of FOLLOW and the letters of WOLF', '{0} and φ', '{1, 2} and {{1}, {2}}'], a: 1, w: 'Both are {F, O, L, W}. The roots of x² + 5x + 6 = 0 are −2 and −3.' },
-    /* subsets, power set, intervals */
-    { q: `${M('A = {1, {2, 3}}')}. Which is correct?`, o: ['{2, 3} ⊂ A', '{2, 3} ∈ A', '2 ∈ A', '{1, 2} ⊂ A'], a: 1, w: '{2, 3} is itself an element of A; 2 and 3 are not.' },
-    { q: 'How many proper subsets does a set with 3 elements have?', o: ['3', '6', '7', '8'], a: 2, w: '2³ = 8 subsets, of which all but A itself are proper: 7.' },
-    { q: `The number of elements of ${M('P(φ)')} is`, o: ['0', '1', '2', 'not defined'], a: 1, w: 'P(φ) = {φ}: the empty set has one subset, itself.' },
-    { q: `${M('{x ∈ R : −1 ≤ x &lt; 4}')} as an interval:`, o: ['(−1, 4]', '[−1, 4)', '(−1, 4)', '[−1, 4]'], a: 1 },
-    { q: `A universal set for ${M('A = {1, 3, 5}')}, ${M('B = {2, 4, 6}')}, ${M('C = {0, 2, 4, 6, 8}')}:`, o: ['{0, 1, 2, 3, 4, 5, 6}', '{0, 1, 2, 3, 4, 5, 6, 7, 8}', '{1, 2, 3, 4, 5, 6}', '{1, 3, 5}'], a: 1, w: 'It must contain every element of A, B and C, including 0 and 8.' },
-    /* union, intersection, difference */
-    { q: `${M('A = {a, e, i, o, u}')}, ${M('B = {a, b, c}')}. Then ${M('A ∩ B')} =`, o: ['{a}', '{a, b, c, e, i, o, u}', 'φ', '{e, i, o, u}'], a: 0 },
-    { q: `${M('A = {1, 3, 5, 7}')}, ${M('B = {5, 6, 7, 8}')}. Then ${M('A − B')} =`, o: ['{6, 8}', '{5, 7}', '{1, 3}', '{1, 3, 6, 8}'], a: 2 },
-    { q: 'Which pair of sets is disjoint?', o: ['{1, 2, 3, 4} and {x ∈ N : 4 ≤ x ≤ 6}', '{a, e, i, o, u} and {c, d, e, f}', 'the even integers and the odd integers', '{2, 6, 10} and {3, 7, 10}'], a: 2, w: 'The other pairs share 4, e and 10.' },
-    { q: `If ${M('A ⊂ B')}, then ${M('A ∪ B')} =`, o: ['A', 'B', 'φ', 'A ∩ B'], a: 1 },
-    /* complement */
-    { q: `${M('U = {1, 2, …, 9}')}, ${M('A = {2, 4, 6, 8}')}. Then ${M("A′")} =`, o: ['{1, 3, 5, 7, 9}', '{2, 4, 6, 8}', '{1, 3, 5, 7}', 'φ'], a: 0 },
-    { q: `${M("(A ∩ B)′")} =`, o: ["A′ ∩ B′", "A′ ∪ B′", 'A ∪ B', 'A − B'], a: 1, w: "De Morgan's law." },
-    /* miscellaneous */
-    { q: `For all sets A and B, ${M('A − B')} =`, o: ["A ∩ B′", 'A ∩ B', "A′ ∩ B", 'B − A'], a: 0, w: 'Both keep what is in A and outside B.' },
-    { q: `If ${M('A ∪ B = A ∪ C')} and ${M('A ∩ B = A ∩ C')}, then`, o: ['B = C', 'A = B', 'A = φ', 'nothing follows'], a: 0, w: `${M('B = B ∩ (A ∪ B) = B ∩ (A ∪ C) = (A ∩ B) ∪ (B ∩ C) = (A ∩ C) ∪ (B ∩ C) = C ∩ (A ∪ B) = C ∩ (A ∪ C) = C')}.` },
-    { q: '<span class="tag">JEE</span> Of 40 students, 22 play cricket and 25 play football; each plays at least one. How many play both?', o: ['7', '3', '15', '47'], a: 0, w: 'n(C ∩ F) = n(C) + n(F) − n(C ∪ F) = 22 + 25 − 40 = 7.' },
-  ];
-  let i = 0, picks = [], review = false;
-  function draw() {
-    const dots = `<div class="dots">${Q.map((_, k) => `<i class="${k < picks.length ? (picks[k] === Q[k].a ? 'r' : 'w') : ''} ${k === i && i < Q.length ? 'c' : ''}"></i>`).join('')}</div>`;
-    if (i >= Q.length) {
-      const sc = picks.filter((p, k) => p === Q[k].a).length;
-      if (sc > progress.quiz) { progress.quiz = sc; save(); refreshContents(); }
-      el.innerHTML = `<div class="xt">Exercise</div>${dots}
-        <div style="text-align:center;margin:0.6em 0"><div style="font-family:var(--serif);font-size:3em;font-weight:700">${sc} / ${Q.length}</div>
-        <div style="color:var(--ink2)">${sc === Q.length ? 'Every answer right.' : sc >= Math.ceil(Q.length * 0.7) ? 'Strong. Review the ones below.' : 'Revisit the sections for the ones below, then try again.'}</div>
-        <div class="lbl">Best: ${progress.quiz} / ${Q.length}</div></div>
-        ${sc < Q.length ? `<div class="lbl" style="text-align:center">Missed: open one to see the answer</div>
-        <div class="row c">${Q.map((q, k) => (picks[k] === q.a ? '' : `<button class="btn mth" data-rev="${k}">${k + 1}</button>`)).join('')}</div>` : ''}
-        <div class="row c"><button class="btn on" data-again>Try again</button></div>`;
-      return;
-    }
-    const q = Q[i], picked = picks[i];
-    el.innerHTML = `<div class="xt">Exercise · ${i + 1} of ${Q.length}</div>${dots}
-      <div style="font-size:1.08em;font-weight:600;line-height:1.45;color:var(--ink)">${q.q}</div>
-      ${q.o.map((o, k) => { let c = ''; if (picked != null) { if (k === q.a) c = 'right'; else if (k === picked) c = 'wrong'; } return `<button class="opt ${c}" data-o="${k}" ${picked != null ? 'disabled' : ''}>${o}</button>`; }).join('')}
-      ${picked != null ? `<div class="out">${picked === q.a ? '<span class="ok">✓ Right.</span>' : '<span class="bad">✗ Not quite.</span>'} ${q.w || ''}</div><div class="row" style="justify-content:flex-end"><button class="btn on" data-next>${review ? '◂ Score' : i === Q.length - 1 ? 'Score' : 'Next ▸'}</button></div>` : ''}`;
-  }
-  el.addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.o != null && picks[i] == null) picks[i] = +b.dataset.o;
-    if (b.hasAttribute('data-next')) i = review ? Q.length : i + 1;
-    if (b.dataset.rev != null) { i = +b.dataset.rev; review = true; }
-    if (b.hasAttribute('data-again')) { i = 0; picks = []; review = false; }
-    draw();
+/* end-of-chapter exercise: NCERT-type problems; short ones carry an Answer, multi-step ones a Solution shown step by step */
+const pp = (...xs) => xs.map((x, k) => `<span class="pp">(${['i', 'ii', 'iii', 'iv', 'v', 'vi'][k]}) ${x}</span>`).join('');
+const EXERCISE = [
+  [ /* sets, roster and set-builder form, kinds of sets */
+    { q: `Which of these are sets?${pp('the rivers of India longer than 1000 km', 'the good teachers of a school', 'the multiples of 7 below 50')}`,
+      ans: '(i) and (iii) are sets. (ii) is not: “good” is a matter of opinion.' },
+    { q: `Write in roster form.${pp(M('{x : x ∈ Z, −3 &lt; x ≤ 2}'), 'the two-digit natural numbers whose digits add up to 4', 'the letters of PARALLEL')}`,
+      ans: `(i) ${M('{−2, −1, 0, 1, 2}')} &nbsp; (ii) ${M('{13, 22, 31, 40}')} &nbsp; (iii) ${M('{P, A, R, L, E}')}` },
+    { q: `Write in set-builder form.${pp(M('{5, 25, 125, 625}'), M('{1/2, 2/3, 3/4, 4/5, 5/6}'))}`,
+      ans: `(i) ${M('{x : x = 5ⁿ, n ∈ N, n ≤ 4}')} &nbsp; (ii) ${M('{x : x = n/(n + 1), n ∈ N, n ≤ 5}')}` },
+    { q: `Empty, finite or infinite?${pp(M('{x ∈ N : x² = 7}'), 'the circles through a given point', M('{x ∈ N : x is prime and even}'))}`,
+      ans: `(i) empty: no natural number squares to 7 &nbsp; (ii) infinite &nbsp; (iii) finite: ${M('{2}')}` },
+  ],
+  [ /* equal sets, subsets, power set, intervals */
+    { q: `Are these pairs equal?${pp('the letters of LOOP and the letters of POOL', `${M('{x ∈ R : x² = 1}')} and ${M('{1}')}`)}`,
+      ans: `(i) Yes, both are ${M('{L, O, P}')}. (ii) No: ${M('x² = 1')} also has the solution ${M('−1')}.` },
+    { q: `Let ${M('A = {1, 2, {3, 4}, 5}')}. Which statements are correct?${pp(M('{3, 4} ⊂ A'), M('{3, 4} ∈ A'), M('{{3, 4}} ⊂ A'), M('1 ∈ A'), M('{1, 2, 5} ⊂ A'), M('φ ∈ A'))}`,
+      ans: `Correct: (ii), (iii), (iv), (v). (i) is wrong since ${M('3 ∉ A')}. (vi) is wrong: ${M('φ ⊂ A')}, but ${M('φ')} is not an element of A.` },
+    { q: `Write every subset of ${M('{a, b, c}')}. How many are there?`,
+      steps: [`With 0 elements: ${M('φ')}.`, `With 1 element: ${M('{a}, {b}, {c}')}.`, `With 2 elements: ${M('{a, b}, {a, c}, {b, c}')}.`, `With 3 elements: ${M('{a, b, c}')}.`, `In all ${M('1 + 3 + 3 + 1 = 8 = 2³')} subsets.`] },
+    { q: `Write as intervals.${pp(M('{x : −4 &lt; x ≤ 6}'), M('{x : 0 ≤ x &lt; 7}'), M('{x : x &gt; 3}'))}Then write ${M('[−2, 5)')} in set-builder form.`,
+      ans: `${M('(−4, 6]')}, ${M('[0, 7)')}, ${M('(3, ∞)')}; ${M('[−2, 5) = {x : −2 ≤ x &lt; 5}')}.` },
+  ],
+  [ /* subset proofs, operations and complements */
+    { q: `Prove: if ${M('A ⊂ B')} and ${M('B ⊂ C')}, then ${M('A ⊂ C')}.`,
+      steps: [`Take any ${M('x ∈ A')}.`, `Since ${M('A ⊂ B')}, ${M('x ∈ B')}.`, `Since ${M('B ⊂ C')}, ${M('x ∈ C')}.`, `So every element of A lies in C: ${M('A ⊂ C')}.`] },
+    { q: `True or false: if ${M('A ∈ B')} and ${M('B ∈ C')}, then ${M('A ∈ C')}.`,
+      steps: [`False. Try ${M('A = {1}')}, ${M('B = {{1}}')}, ${M('C = {{{1}}}')}.`, `Then ${M('A ∈ B')} and ${M('B ∈ C')}.`, `But the only element of C is B, and ${M('B ≠ A')}, so ${M('A ∉ C')}.`] },
+    { q: `${M('A = {1, 2, 3, 4}')}, ${M('B = {3, 4, 5, 6}')}, ${M('C = {5, 6, 7, 8}')}. Find${pp(M('A ∪ B'), M('A ∩ C'), M('(A ∪ B) ∩ C'), M('A − B'), M('B − A'))}`,
+      ans: `(i) ${M('{1, 2, 3, 4, 5, 6}')} &nbsp; (ii) ${M('φ')} &nbsp; (iii) ${M('{5, 6}')} &nbsp; (iv) ${M('{1, 2}')} &nbsp; (v) ${M('{5, 6}')}` },
+    { q: `${M('U = {1, 2, …, 9}')}, ${M('A = {1, 2, 3, 4}')}, ${M('B = {2, 4, 6, 8}')}. Verify that ${M("(A ∪ B)′ = A′ ∩ B′")}.`,
+      steps: [`${M('A ∪ B = {1, 2, 3, 4, 6, 8}')}, so ${M("(A ∪ B)′ = {5, 7, 9}")}.`, `${M("A′ = {5, 6, 7, 8, 9}")} and ${M("B′ = {1, 3, 5, 7, 9}")}.`, `${M("A′ ∩ B′ = {5, 7, 9}")}.`, 'Both sides are {5, 7, 9}, so the two sets are equal.'] },
+    { q: `Prove that ${M('A ⊂ B')} if and only if ${M('A ∩ B = A')}.`,
+      steps: [`Always ${M('A ∩ B ⊂ A')}, since every element of ${M('A ∩ B')} is in A.`, `If ${M('A ⊂ B')}: every ${M('x ∈ A')} is also in B, so ${M('x ∈ A ∩ B')}. Hence ${M('A ⊂ A ∩ B')}, and ${M('A ∩ B = A')}.`, `If ${M('A ∩ B = A')}: every ${M('x ∈ A')} is in ${M('A ∩ B')}, so ${M('x ∈ B')}. Hence ${M('A ⊂ B')}.`] },
+    { q: `Prove that ${M("A − B = A ∩ B′")}.`,
+      steps: [`${M('x ∈ A − B')} means ${M('x ∈ A')} and ${M('x ∉ B')}.`, `${M('x ∉ B')} is the same as ${M("x ∈ B′")}.`, `So ${M('x ∈ A − B')} exactly when ${M("x ∈ A ∩ B′")}: the two sets are equal.`] },
+  ],
+  [ /* miscellaneous */
+    { q: `Prove: if ${M('A ∪ B = A ∪ C')} and ${M('A ∩ B = A ∩ C')}, then ${M('B = C')}.`,
+      steps: [`${M('B = B ∩ (A ∪ B)')}, since ${M('B ⊂ A ∪ B')}.`, `${M('= B ∩ (A ∪ C)')}, using ${M('A ∪ B = A ∪ C')}.`, `${M('= (B ∩ A) ∪ (B ∩ C)')} by the distributive law.`, `${M('= (A ∩ C) ∪ (B ∩ C)')}, using ${M('A ∩ B = A ∩ C')}.`, `${M('= C ∩ (A ∪ B) = C ∩ (A ∪ C) = C')}, by the same steps in reverse.`] },
+    { q: `Prove: if ${M('P(A) = P(B)')}, then ${M('A = B')}.`,
+      steps: [`${M('A ⊂ A')}, so ${M('A ∈ P(A) = P(B)')}, which means ${M('A ⊂ B')}.`, `In the same way ${M('B ∈ P(B) = P(A)')}, so ${M('B ⊂ A')}.`, `Subsets of each other, so ${M('A = B')}.`] },
+    { q: `<span class="tag">JEE</span> In a group of 50 people, 35 speak Hindi and 25 speak English, and each speaks at least one of the two. How many speak both? How many speak only Hindi?`,
+      steps: [`Let H and E be the two groups. Then ${M('n(H ∪ E) = 50')}, ${M('n(H) = 35')}, ${M('n(E) = 25')}.`, `${M('n(H ∩ E) = n(H) + n(E) − n(H ∪ E) = 35 + 25 − 50 = 10')}.`, `Only Hindi: ${M('n(H − E) = 35 − 10 = 25')}.`] },
+    { q: `How many elements does ${M('P(P(φ))')} have? List them.`,
+      steps: [`${M('P(φ) = {φ}')}, a set with one element.`, `A set with one element has ${M('2¹ = 2')} subsets.`, `${M('P(P(φ)) = {φ, {φ}}')}: two elements.`] },
+    { q: `Show by an example that ${M('A ∩ B = A ∩ C')} does not force ${M('B = C')}.`,
+      ans: `${M('A = {1}')}, ${M('B = {1, 2}')}, ${M('C = {1, 3}')}: ${M('A ∩ B = A ∩ C = {1}')}, but ${M('B ≠ C')}.` },
+    { q: `Prove that ${M('A − (A − B) = A ∩ B')}.`,
+      steps: [`${M('x ∈ A − (A − B)')} means ${M('x ∈ A')} and ${M('x ∉ A − B')}.`, `For ${M('x ∈ A')}, being outside ${M('A − B')} means ${M('x ∈ B')}.`, `So ${M('x ∈ A')} and ${M('x ∈ B')}, that is, ${M('x ∈ A ∩ B')}; each step reverses, so the sets are equal.`] },
+    { q: `<span class="tag">JEE</span> ${M('n(A) = 3')} and ${M('n(B) = 6')}. Find the least and the greatest possible value of ${M('n(A ∪ B)')}.`,
+      steps: [`${M('n(A ∪ B) = 3 + 6 − n(A ∩ B)')}, and ${M('0 ≤ n(A ∩ B) ≤ 3')}.`, `Greatest when A and B are disjoint: ${M('n(A ∪ B) = 9')}.`, `Least when ${M('A ⊂ B')}: ${M('n(A ∪ B) = 6')}.`] },
+  ],
+];
+
+function exercisePage(body, part) {
+  const start = EXERCISE.slice(0, part).reduce((n, g) => n + g.length, 1);
+  body.innerHTML = `${part === 0 ? '<h2 class="pt">Exercise</h2>' : ''}<ol class="exl" start="${start}">${EXERCISE[part].map((x, k) =>
+    `<li data-x="${k}"><div>${x.q}</div><button class="sol-b">${x.steps ? 'Solution' : 'Answer'}</button><div class="sol" hidden></div></li>`).join('')}</ol>`;
+  body.addEventListener('click', e => {
+    const li = e.target.closest('li[data-x]'); if (!li) return;
+    const x = EXERCISE[part][+li.dataset.x], box = li.querySelector('.sol'), btn = li.querySelector('.sol-b');
+    let shown = +(box.dataset.n || 0);
+    if (e.target.closest('.sol-b')) {
+      if (!box.hidden) { box.hidden = true; btn.classList.remove('on'); markOpen(body); return; }
+      box.hidden = false; btn.classList.add('on'); if (!shown) shown = 1;
+    } else if (e.target.closest('[data-more]')) shown++;
+    else if (e.target.closest('[data-all]')) shown = x.steps.length;
+    else return;
+    box.dataset.n = shown;
+    box.innerHTML = x.steps
+      ? x.steps.slice(0, shown).map(s => `<p class="st">${s}</p>`).join('') +
+        (shown < x.steps.length ? `<div class="nx"><button data-more>Next step ▸</button><button data-all>Show all</button></div>` : '')
+      : x.ans;
+    reveal(box);
   });
-  draw();
 }
 
 /* =====================================================================
@@ -1215,7 +1277,11 @@ const sections = [
   { n: '1.5', t: 'Subsets', toc: 'Subsets', fig: 'subset',
     left: `<div class="def"><p>${M('A ⊂ B')}, <i>A is a subset of B</i>, when every element of A is also an element of B. A single element of A outside B breaks it: ${M('A ⊄ B')}.</p></div>
       <div data-fig></div>
-      <ul class="facts"><li>${M('A ⊂ A')} and ${M('φ ⊂ A')} for every set A.</li><li>${M('A ⊂ B')} and ${M('B ⊂ A')} together mean ${M('A = B')}.</li><li>If also ${M('A ≠ B')}, A is a <b>proper subset</b> of B.</li></ul>
+      <ul class="facts"><li>${M('A ⊂ A')} and ${M('φ ⊂ A')} for every set A.</li><li>If ${M('A ⊂ B')} and ${M('A ≠ B')}, A is a <b>proper subset</b> of B.</li></ul>
+      <div class="res"><div class="res-h"><span class="res-k">▶</span><span><span class="res-t">Result</span> &nbsp;${M('A = B')} if and only if ${M('A ⊂ B')} and ${M('B ⊂ A')}.</span></div>
+        <div class="res-b"><p><b>If A = B:</b> A and B have the same elements, so every element of A is in B and every element of B is in A.</p>
+        <p><b>If A ⊂ B and B ⊂ A:</b> no element of A lies outside B and no element of B lies outside A, so the two sets have exactly the same elements.</p>
+        <p><b>Use:</b> to prove two sets equal, show each is a subset of the other. It also shows there is only one empty set: two empty sets are subsets of each other, so they are equal.</p></div></div>
       <div class="ex"><div class="ex-h">Example</div><p>Squares ${M('⊂')} rectangles: every square is a rectangle. But ${M('{1, 5} ⊄ {1, 2, 3}')}.</p></div>`,
     quick: { q: `Is ${M('3 ⊂ {1, 3, 5}')} correct?`, o: ['Yes', 'No'], a: 1, w: `3 is an element: write ${M('3 ∈ {1, 3, 5}')} or ${M('{3} ⊂ {1, 3, 5}')}.` },
     sim: simSubset },
@@ -1353,12 +1419,19 @@ pages.push({ kind: 'toc' });
 pages.push({ kind: 'opener' });
 sections.forEach(s => { pages.push({ kind: 'concept', s }); pages.push({ kind: 'explore', s }); });
 pages.push({ kind: 'summary' });
-pages.push({ kind: 'quiz' });
+EXERCISE.forEach((_, part) => pages.push({ kind: 'ex', part }));
 pages.push({ kind: 'refs' });
 pages.push({ kind: 'end' });
 
 const book = $('#book');
-const STOP = 'button, input, select, textarea, a, label, [data-interactive], .row, .sel, .steps, .two, .qc, .qcard, .toc, .goals, .grid, .tiles, .out, .opt';
+const STOP = 'button, input, select, textarea, a, label, [data-interactive], .row, .sel, .steps, .two, .qc, .qcard, .toc, .goals, .grid, .tiles, .out, .opt, .res, .exl';
+
+/* result blocks open and close on a click anywhere in the block */
+book.addEventListener('click', e => {
+  const r = e.target.closest('.res'); if (!r) return;
+  r.classList.toggle('open');
+  if (r.classList.contains('open')) reveal(r); else markOpen(r.closest('.pbody'));
+});
 
 pages.forEach((p, i) => {
   const page = document.createElement('div');
@@ -1368,7 +1441,7 @@ pages.forEach((p, i) => {
   const isLeft = i % 2 === 0;
   let rh = '<span>&nbsp;</span>';
   if (p.kind === 'concept' || p.kind === 'explore') rh = isLeft ? '<span>Chapter 1 · Sets</span><span></span>' : `<span></span><span>${p.s.n} ${p.s.t}</span>`;
-  else if (p.kind === 'summary' || p.kind === 'quiz') rh = isLeft ? '<span>Chapter 1 · Sets</span><span></span>' : '<span></span><span>Exercise</span>';
+  else if (p.kind === 'summary' || p.kind === 'ex') rh = isLeft ? '<span>Chapter 1 · Sets</span><span></span>' : `<span></span><span>${p.kind === 'ex' ? 'Exercise' : 'Summary'}</span>`;
   inner.innerHTML = `<div class="rh">${rh}</div><div class="pbody"></div><div class="pfoot">${p.kind === 'toc' || p.kind === 'opener' || p.kind === 'end' ? '&nbsp;' : i + 1}</div>`;
   const body = inner.querySelector('.pbody');
   page.appendChild(inner);
@@ -1403,8 +1476,8 @@ pages.forEach((p, i) => {
     (p.s.more || []).forEach(q => { const d = document.createElement('div'); body.appendChild(d); quick(d, q); });
   } else if (p.kind === 'summary') {
     body.innerHTML = summaryHTML;
-  } else if (p.kind === 'quiz') {
-    simQuiz(body);
+  } else if (p.kind === 'ex') {
+    exercisePage(body, p.part);
   } else if (p.kind === 'refs') {
     body.innerHTML = `<h2 class="pt">References</h2><ol class="refs"><li><i>Mathematics: Textbook for Class XI</i>, Chapter 1 “Sets”. National Council of Educational Research and Training (NCERT), New Delhi. Reprint 2026–27.</li></ol>`;
   } else if (p.kind === 'end') {
@@ -1424,7 +1497,7 @@ refreshContents = () => {
     t.textContent = secGoals[k] ? (secGoals[k].every(g => progress.goals[g]) ? '✓' : (seen ? '·' : '')) : (seen ? '✓' : '');
   });
   const q = book.querySelector('[data-tick="q"]');
-  if (q) q.textContent = progress.quiz >= 16 ? '✓' : '';
+  if (q) q.textContent = pages.some((p, k) => p.kind === 'ex' && progress.visited[k]) ? '✓' : '';
 };
 refreshContents();
 
@@ -1476,7 +1549,8 @@ book.style.height = ph + 'px';
 
 const pageFlip = new St.PageFlip(book, {
   width: pw, height: ph, size: 'stretch',
-  minWidth: portrait ? Math.ceil(pw * 0.55) : Math.floor(pw * 0.9), maxWidth: pw,
+  /* in single-page mode the minimum must exceed half the available width, or the library shows two narrow pages */
+  minWidth: portrait ? Math.min(pw, Math.ceil(availW / 2) + 1) : Math.floor(pw * 0.9), maxWidth: pw,
   minHeight: 300, maxHeight: ph,
   usePortrait: true, showCover: false, autoSize: true,
   mobileScrollSupport: true, disableFlipByClick: true, showPageCorners: false,
@@ -1537,13 +1611,15 @@ wrap.addEventListener('wheel', e => {
   if (Math.abs(wheelAcc) > 40) { wheelAcc > 0 ? pageFlip.flipNext('bottom') : pageFlip.flipPrev('bottom'); wheelAcc = 0; wheelLock = now + (reduce ? 450 : 1000); }
 }, { passive: false });
 
-let rT, lastW = window.innerWidth;
+/* pages are fitted to the window they were loaded in; when the window changes size, fit them again */
+let rT;
+const loadW = window.innerWidth, loadH = window.innerHeight;
 window.addEventListener('resize', () => {
   clearTimeout(rT);
   rT = setTimeout(() => {
-    const nowPortrait = wrap.clientWidth - 24 < 900;
-    if (nowPortrait !== portrait || Math.abs(window.innerWidth - lastW) > 160) location.reload();
-  }, 400);
+    const hTol = window.matchMedia('(pointer: coarse)').matches ? 140 : 24;   /* phone address bars change the height while scrolling */
+    if (Math.abs(window.innerWidth - loadW) > 24 || Math.abs(window.innerHeight - loadH) > hTol) location.reload();
+  }, 350);
 });
 })();
 </script>

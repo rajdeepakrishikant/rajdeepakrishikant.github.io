@@ -283,7 +283,6 @@
     <div class="container header-inner">
       <div class="site-brand">
         <a href="index.html" class="site-title">Dr. Rishikant Rajdeepak</a>
-        <span class="site-tagline">D Y Patil International University, Akurdi, Pune</span>
       </div>
       <nav class="main-nav site-nav">
         <ul>
@@ -1234,7 +1233,7 @@ const EXERCISE = [
       steps: [`${M('B = B ∩ (A ∪ B)')}, since ${M('B ⊂ A ∪ B')}.`, `${M('= B ∩ (A ∪ C)')}, using ${M('A ∪ B = A ∪ C')}.`, `${M('= (B ∩ A) ∪ (B ∩ C)')} by the distributive law.`, `${M('= (A ∩ C) ∪ (B ∩ C)')}, using ${M('A ∩ B = A ∩ C')}.`, `${M('= C ∩ (A ∪ B) = C ∩ (A ∪ C) = C')}, by the same steps in reverse.`] },
     { q: `Prove: if ${M('P(A) = P(B)')}, then ${M('A = B')}.`,
       steps: [`${M('A ⊂ A')}, so ${M('A ∈ P(A) = P(B)')}, which means ${M('A ⊂ B')}.`, `In the same way ${M('B ∈ P(B) = P(A)')}, so ${M('B ⊂ A')}.`, `Subsets of each other, so ${M('A = B')}.`] },
-    { q: `<span class="tag">JEE</span> In a group of 50 people, 35 speak Hindi and 25 speak English, and each speaks at least one of the two. How many speak both? How many speak only Hindi?`,
+    { q: `In a group of 50 people, 35 speak Hindi and 25 speak English, and each speaks at least one of the two. How many speak both? How many speak only Hindi?`,
       steps: [`Let H and E be the two groups. Then ${M('n(H ∪ E) = 50')}, ${M('n(H) = 35')}, ${M('n(E) = 25')}.`, `${M('n(H ∩ E) = n(H) + n(E) − n(H ∪ E) = 35 + 25 − 50 = 10')}.`, `Only Hindi: ${M('n(H − E) = 35 − 10 = 25')}.`] },
     { q: `How many elements does ${M('P(P(φ))')} have? List them.`,
       steps: [`${M('P(φ) = {φ}')}, a set with one element.`, `A set with one element has ${M('2¹ = 2')} subsets.`, `${M('P(P(φ)) = {φ, {φ}}')}: two elements.`] },
@@ -1242,7 +1241,7 @@ const EXERCISE = [
       ans: `${M('A = {1}')}, ${M('B = {1, 2}')}, ${M('C = {1, 3}')}: ${M('A ∩ B = A ∩ C = {1}')}, but ${M('B ≠ C')}.` },
     { q: `Prove that ${M('A − (A − B) = A ∩ B')}.`,
       steps: [`${M('x ∈ A − (A − B)')} means ${M('x ∈ A')} and ${M('x ∉ A − B')}.`, `For ${M('x ∈ A')}, being outside ${M('A − B')} means ${M('x ∈ B')}.`, `So ${M('x ∈ A')} and ${M('x ∈ B')}, that is, ${M('x ∈ A ∩ B')}; each step reverses, so the sets are equal.`] },
-    { q: `<span class="tag">JEE</span> ${M('n(A) = 3')} and ${M('n(B) = 6')}. Find the least and the greatest possible value of ${M('n(A ∪ B)')}.`,
+    { q: `${M('n(A) = 3')} and ${M('n(B) = 6')}. Find the least and the greatest possible value of ${M('n(A ∪ B)')}.`,
       steps: [`${M('n(A ∪ B) = 3 + 6 − n(A ∩ B)')}, and ${M('0 ≤ n(A ∩ B) ≤ 3')}.`, `Greatest when A and B are disjoint: ${M('n(A ∪ B) = 9')}.`, `Least when ${M('A ⊂ B')}: ${M('n(A ∪ B) = 6')}.`] },
   ],
 ];
@@ -1346,7 +1345,7 @@ const sections = [
       extra: (s, op) => {
         const i = [...s.A].filter(x => s.B.has(x)).length, u = new Set([...s.A, ...s.B]).size;
         if (op.l === 'A ∩ B' && !i && s.A.size && s.B.size) return '<span class="ok">A and B are disjoint.</span>';
-        if (op.l === 'A ∪ B') return `${M('n(A ∪ B) = n(A) + n(B) − n(A ∩ B)')}: ${M(`${u} = ${s.A.size} + ${s.B.size} − ${i}`)} <span class="tag">JEE</span>`;
+        if (op.l === 'A ∪ B') return `${M('n(A ∪ B) = n(A) + n(B) − n(A ∩ B)')}: ${M(`${u} = ${s.A.size} + ${s.B.size} − ${i}`)}`;
         return '';
       },
       goals: [
@@ -1422,7 +1421,7 @@ const sections = [
       <div data-fig></div>
       <p>Building a subset means deciding, element by element, <i>in</i> or <i>out</i>: two choices, ${M('n')} times.</p>
       <div class="ex"><div class="ex-h">Example</div><p>${M('{x, y, z}')} has ${M('2³ = 8')} subsets: ${M('φ, {x}, {y}, {z}, {x, y}, {x, z}, {y, z}, {x, y, z}')}.</p></div>
-      <p><span class="tag">JEE</span> The set of all subsets of A is its <b>power set</b> ${M('P(A)')}, and ${M('n(P(A)) = 2ⁿ')}.</p>`,
+      <p>The set of all subsets of A is its <b>power set</b> ${M('P(A)')}, and ${M('n(P(A)) = 2ⁿ')}.</p>`,
     quick: { q: `How many subsets does ${M('{p, q, r, s, t}')} have?`, o: ['5', '10', '25', '32'], a: 3, w: '2⁵ = 32.' },
     sim: simPower,
     more: [

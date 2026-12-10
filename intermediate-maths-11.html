@@ -78,6 +78,22 @@
     .ch.soon .secs li { color: #94A3B8; }
     .ch.soon .ch-t { color: #475569; }
 
+    /* notation and glossary */
+    .bm-ch { font-family: system-ui, sans-serif; font-size: 0.68em; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--goldd); margin: 0 0 0.4em; }
+    .ntab { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+    .ntab td { padding: 0.24em 0.35em; border-bottom: 1px solid #E2D8C3; vertical-align: baseline; color: var(--ink2); line-height: 1.4; }
+    .ntab td:first-child { font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif; font-size: 1.08em; color: var(--ink); white-space: nowrap; }
+    .ntab td:last-child, .gl .gs { text-align: right; white-space: nowrap; }
+    .bm a { color: var(--goldd); text-decoration: none; font-weight: 700; font-size: 0.9em; }
+    .bm a:hover { text-decoration: underline; }
+    .gl { list-style: none; margin: 0; padding: 0; font-size: 0.9em; }
+    .gl li { display: flex; gap: 0.5em; align-items: baseline; padding: 0.2em 0.35em; border-bottom: 1px solid #E2D8C3; line-height: 1.4; color: var(--ink2); }
+    .gl b { color: var(--ink); white-space: nowrap; }
+    .gl .gd { flex: 1; }
+    .bm-links { margin-top: 0.4em; padding-top: 0.5em; border-top: 1px solid #E2D8C3; font-size: 0.86em; color: var(--mut); }
+    .bm-links button { font: inherit; font-weight: 700; color: var(--goldd); background: none; border: 0; padding: 0.1em 0.3em; cursor: pointer; border-radius: 0.25em; }
+    .bm-links button:hover { background: var(--golds); }
+
     /* back cover */
     .back { height: 100%; position: relative; border-radius: 12px 3px 3px 12px; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 12% 12%; box-sizing: border-box; text-align: center;
             border: 1px solid #BFDBFE; box-sizing: border-box; background: radial-gradient(circle at 22% 22%, rgba(255,255,255,.85) 0, transparent 55%), linear-gradient(200deg, #EFF6FF 0%, #F5F3FF 100%); }
@@ -95,7 +111,6 @@
     <div class="container header-inner">
       <div class="site-brand">
         <a href="index.html" class="site-title">Dr. Rishikant Rajdeepak</a>
-        <span class="site-tagline">D Y Patil International University, Akurdi, Pune</span>
       </div>
       <nav class="main-nav site-nav">
         <ul>
@@ -164,7 +179,7 @@ function chapterHTML(c) {
 }
 
 /* ---------------------------------------------------------------------
-   Pages: cover · title · preface · contents ×4 · back cover
+   Pages: cover · title · preface · contents ×4 · notation · glossary · back cover
    --------------------------------------------------------------------- */
 const pages = [];
 pages.push({ hard: true, html: '<div data-cover></div>' });
@@ -173,18 +188,66 @@ pages.push({ html: `<div class="tp">
     <div class="tp-t">Mathematics</div>
     <div class="tp-r"></div>
     <div class="tp-a">Dr. Rishikant Rajdeepak</div>
-    <div class="tp-af">School of Computer Science Engineering &amp; Applications<br>D Y Patil International University, Akurdi, Pune</div>
   </div>` });
 pages.push({ foot: 'Preface', html: `<div class="ph">Preface</div><div class="pre">
-    <p>This book is written so that you can see mathematics, not only read it. Every idea in Class XI — a set, a function, an angle, a limit — has a picture behind it, and on these pages that picture moves when you touch it. Drag a point, change a number, shade a region: the mathematics answers at once.</p>
-    <p>Each chapter keeps one rhythm. The left page introduces an idea in plain words with a worked example. The right page lets you explore it yourself, and a short check tells you whether it has settled. Take the “Try this” goals seriously: each one leads to the single observation that makes an idea click.</p>
-    <p>The book follows the complete Class XI syllabus and builds the foundation for board examinations and competitive entrance tests alike. Material that matters mainly for competitive examinations is marked <span class="tag">JEE</span>.</p>
-    <p>Chapters are being added one at a time. Your questions and suggestions are always welcome.</p>
+    <p>This book covers Class XI Mathematics. It follows the NCERT textbook chapter by chapter, with the same sections and notation, so the two can be read side by side.</p>
+    <p>Each section takes two facing pages. The left page states the idea with a figure, an example and a short question. The right page has an activity in which you change the figure yourself, with small tasks to complete.</p>
+    <p>Important results appear in boxes labelled Result; click one to see its proof. Each chapter ends with a summary and an exercise, and every problem has an answer or a step-by-step solution.</p>
+    <p>Chapters are added one at a time. Suggestions are welcome.</p>
     <div class="sig">Rishikant Rajdeepak<small>Pune</small></div></div>` });
+/* back matter: symbols and terms, each linked to the section that defines it (section 1.n is page 2n + 1 of the Sets book) */
+const sec = n => `<a href="${SETS}#p${2 * n + 1}">1.${n}</a>`;
+const NOTATION = [
+  ['∈, ∉', 'belongs to, does not belong to', 1],
+  ['{a, b, c}', 'roster form', 2],
+  ['{x : P(x)}', 'set-builder form: all x with property P', 2],
+  ['φ', 'empty set', 3],
+  ['n(A)', 'number of elements of A', 3],
+  ['A = B', 'equal sets', 4],
+  ['A ⊂ B, A ⊄ B', 'A is, is not, a subset of B', 5],
+  ['N, Z, Q, R', 'natural numbers, integers, rationals, reals', 6],
+  ['T', 'irrational numbers, R − Q', 6],
+  ['(a, b), [a, b]', 'open interval, closed interval', 7],
+  ['[a, b), (a, b]', 'half-open intervals', 7],
+  ['U', 'universal set', 8],
+  ['A ∪ B, A ∩ B', 'union, intersection', 9],
+  ['A − B', 'difference: in A, not in B', 10],
+  ['A′', 'complement, U − A', 11],
+  ['P(A)', 'power set: all subsets of A', 15],
+];
+const GLOSSARY = [
+  ['Complement', 'elements of U not in A', 11],
+  ["De Morgan's laws", '(A ∪ B)′ = A′ ∩ B′, (A ∩ B)′ = A′ ∪ B′', 13],
+  ['Difference', 'elements of A not in B', 10],
+  ['Disjoint sets', 'no element in common', 9],
+  ['Element', 'a member of a set', 1],
+  ['Empty set', 'the set with no elements', 3],
+  ['Equal sets', 'exactly the same elements', 4],
+  ['Finite set', 'elements can be counted to an end', 3],
+  ['Infinite set', 'not finite', 3],
+  ['Intersection', 'elements in both sets', 9],
+  ['Interval', 'all real numbers between two ends', 7],
+  ['Power set', 'the set of all subsets', 15],
+  ['Proper subset', 'a subset not equal to the set', 5],
+  ['Roster form', 'elements listed in braces', 2],
+  ['Set', 'a well-defined collection of objects', 1],
+  ['Set-builder form', 'the rule elements satisfy', 2],
+  ['Singleton', 'a set with one element', 3],
+  ['Subset', 'every element lies in the other set', 5],
+  ['Union', 'elements in either set', 9],
+  ['Universal set', 'everything under discussion', 8],
+  ['Venn diagram', 'sets drawn as regions of a rectangle', 8],
+];
+const notationHTML = `<div class="ph">Notation</div><div class="bm"><div class="bm-ch">Chapter 1 · Sets</div>
+  <table class="ntab"><tbody>${NOTATION.map(([s, m, n]) => `<tr><td>${s}</td><td>${m}</td><td>${sec(n)}</td></tr>`).join('')}</tbody></table></div>`;
+const glossaryHTML = `<div class="ph">Glossary</div><div class="bm"><ul class="gl">${GLOSSARY.map(([t, d, n]) => `<li><b>${t}</b><span class="gd">${d}</span><span class="gs">${sec(n)}</span></li>`).join('')}</ul></div>`;
+
 contentsPages.forEach((list, k) => pages.push({
   foot: 'Contents', contents: true,
-  html: `${k === 0 ? '<div class="ph">Contents</div>' : ''}${list.map(n => chapterHTML(CHAPTERS[n - 1])).join('')}`,
+  html: `${k === 0 ? '<div class="ph">Contents</div>' : ''}${list.map(n => chapterHTML(CHAPTERS[n - 1])).join('')}${k === contentsPages.length - 1 ? '<div class="bm-links">At the back: <button data-go="notation">Notation</button> · <button data-go="glossary">Glossary</button></div>' : ''}`,
 }));
+pages.push({ foot: 'Notation', id: 'notation', html: notationHTML });
+pages.push({ foot: 'Glossary', id: 'glossary', html: glossaryHTML });
 pages.push({ hard: true, back: true, html: `<div class="back">
     <p>Fourteen chapters. Every definition with a picture, every picture something you can move.</p>
     <p>Sets · Functions · Trigonometry · Complex numbers · Inequalities · Counting · Binomial theorem · Sequences · Straight lines · Conic sections · 3D geometry · Limits and derivatives · Statistics · Probability</p>
@@ -276,6 +339,11 @@ onPage(pageFlip.getCurrentPageIndex());
 $('#btnNext').addEventListener('click', () => pageFlip.flipNext('bottom'));
 $('#btnPrev').addEventListener('click', () => pageFlip.flipPrev('bottom'));
 $('#btnToc').addEventListener('click', () => pageFlip.flip(FIRST_CONTENTS, 'bottom'));
+book.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]'); if (!g) return;
+  const k = pages.findIndex(p => p.id === g.dataset.go);
+  if (k >= 0) pageFlip.flip(k, 'bottom');
+});
 document.addEventListener('keydown', e => {
   if (e.target.closest('input, textarea, select') || e.altKey || e.ctrlKey || e.metaKey) return;
   if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); pageFlip.flipNext('bottom'); }

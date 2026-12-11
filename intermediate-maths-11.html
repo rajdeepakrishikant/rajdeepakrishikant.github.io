@@ -405,6 +405,12 @@ const pageFlip = new St.PageFlip(book, {
   flippingTime: reduce ? 350 : 900, maxShadowOpacity: 0.45, startPage: hashPage,
 });
 pageFlip.loadFromHTML(book.querySelectorAll('.page'));
+/* the library turns a page by faking a tap on a page corner; on one-page (phone) screens the back corner lies off the page,
+   so the no-turn-on-tap guard dropped every backward turn and left a backward jump half done. Lift the guard for deliberate turns only. */
+['flipNext', 'flipPrev', 'flip'].forEach(k => {
+  const f = pageFlip[k].bind(pageFlip);
+  pageFlip[k] = (...a) => { const s = pageFlip.getSettings(); s.disableFlipByClick = false; try { f(...a); } finally { s.disableFlipByClick = true; } };
+});
 window.pageFlip = pageFlip;
 
 const pageEls = [...book.querySelectorAll('.page')];
@@ -448,7 +454,7 @@ book.addEventListener('click', e => {
   if (k >= 0) pageFlip.flip(k, 'bottom');
 });
 document.addEventListener('keydown', e => {
-  if (e.target.closest('input, textarea, select') || e.altKey || e.ctrlKey || e.metaKey) return;
+  if ((e.target.closest && e.target.closest('input, textarea, select')) || e.altKey || e.ctrlKey || e.metaKey) return;
   if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); pageFlip.flipNext('bottom'); }
   else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); pageFlip.flipPrev('bottom'); }
   else if (e.key === 'Home') { e.preventDefault(); pageFlip.flip(0, 'bottom'); }

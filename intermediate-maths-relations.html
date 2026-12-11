@@ -1408,6 +1408,12 @@ function build(start) {
     flippingTime: reduce ? 350 : 850, maxShadowOpacity: 0.45, startPage: start,
   });
   pageFlip.loadFromHTML(pageEls);
+  /* the library turns a page by faking a tap on a page corner; on one-page (phone) screens the back corner lies off the page,
+     so the no-turn-on-tap guard dropped every backward turn and left a backward jump half done. Lift the guard for deliberate turns only. */
+  ['flipNext', 'flipPrev', 'flip'].forEach(k => {
+    const f = pageFlip[k].bind(pageFlip);
+    pageFlip[k] = (...a) => { const s = pageFlip.getSettings(); s.disableFlipByClick = false; try { f(...a); } finally { s.disableFlipByClick = true; } };
+  });
   window.pageFlip = pageFlip;
   flipState = 'read';
   pageFlip.on('flip', e => onPage(e.data));

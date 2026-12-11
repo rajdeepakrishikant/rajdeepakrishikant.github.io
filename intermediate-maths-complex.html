@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complex Numbers and Quadratic Equations | Mathematics Class XI | Dr. Rishikant Rajdeepak</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KFVC3ZDESG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KFVC3ZDESG');
+  </script>
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+
+  <style>
+    /* ------------------------------------------------------------------
+       Text and lines are dark; filled areas are light.
+       A teal · B navy · C plum · gold fill = the result · crimson = error
+       ------------------------------------------------------------------ */
+    :root {
+      --ink: #0F172A; --ink2: #1E293B; --mut: #334155; --line: #334155;
+      --paper: #FFFDF8; --desk: #EDE6D6; --rh: #5B4A2A;
+      --A: #0F766E; --As: #DDF3EF; --B: #1E3A8A; --Bs: #E3EAFA; --C: #6B2F5F;
+      --gold: #D97706; --goldd: #92400E; --golds: #FEF3D6;
+      --red: #BE123C; --reds: #FFE8EB;
+      --serif: Georgia, 'Times New Roman', serif;
+      --math: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif;
+    }
+    body.sets-book { background: var(--desk); margin: 0; }
+
+    .book-topbar { max-width: 1600px; margin: 0 auto; padding: 6px 14px; height: 40px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .crumb { font-size: 0.86rem; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .crumb a { color: var(--goldd); text-decoration: none; font-weight: 700; }
+    .crumb a:hover { text-decoration: underline; }
+    .crumb b { color: var(--ink); }
+    .book-ctrls { display: flex; align-items: center; gap: 6px; flex: none; }
+    .bk-btn { cursor: pointer; border: 1px solid var(--line); background: var(--paper); color: var(--ink); padding: 4px 11px; border-radius: 4px; font-size: 0.86rem; font-weight: 700; line-height: 1.2; font-family: inherit; }
+    .bk-btn:hover { background: var(--golds); }
+    .bk-count { font-size: 0.86rem; font-weight: 700; color: var(--ink); min-width: 68px; text-align: center; }
+    #bookWrap { display: flex; justify-content: center; padding: 0 12px 14px; overflow: hidden; overflow: clip; }   /* a turning page must never widen the document: a tablet would zoom out */
+    #book { margin: 0 auto; }
+    .bk-full { padding: 4px 8px; display: inline-flex; align-items: center; }
+    .bk-full svg { width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .bk-full .fs-out, body.focus .bk-full .fs-in { display: none; }
+    body.focus .bk-full .fs-out { display: inline; }
+    /* full screen: only the book and its controls */
+    body.focus .site-header { display: none; }
+    /* phones: the site header scrolls away instead of covering a quarter of the book */
+    @media (max-width: 699px), (max-height: 559px) { body.sets-book .site-header { position: static; } }
+    .rot-tip { display: none; margin: 0 0 6px; text-align: center; font-size: 0.8rem; color: var(--rh); }
+    @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) { .rot-tip { display: block; } }
+    body.focus .book-topbar { max-width: none; }
+    :root:fullscreen, :root:-webkit-full-screen { background: var(--desk); }
+    @media (max-width: 420px) {
+      .book-topbar { padding: 6px 8px; gap: 6px; }
+      .book-ctrls { gap: 4px; }
+      .bk-btn { padding: 4px 8px; }
+      .bk-count { min-width: 52px; }
+    }
+
+    /* page */
+    .page { background: var(--paper); color: var(--ink); overflow: hidden; font-size: var(--fs, 17px); }
+    .page.left  { background: linear-gradient(to left,  rgba(110,86,40,0.15), rgba(110,86,40,0) 5%), var(--paper); }
+    .page.right { background: linear-gradient(to right, rgba(110,86,40,0.15), rgba(110,86,40,0) 5%), var(--paper); }
+    .page-in { height: 100%; display: flex; flex-direction: column; padding: 1.1em 2.8em 1em; box-sizing: border-box; }
+    .rh { display: flex; justify-content: space-between; font-size: 0.68em; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rh); border-bottom: 1px solid #CDBF9F; padding-bottom: 0.4em; margin-bottom: 0.75em; flex: none; }
+    .pbody { flex: 1; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; display: flex; flex-direction: column; }
+    .pbody::-webkit-scrollbar { display: none; }
+    /* the scrollbar shows only while a proof, answer or solution is open on the page */
+    .pbody.opened { scrollbar-width: thin; scrollbar-color: #CDBF9F transparent; }
+    .pbody.opened::-webkit-scrollbar { display: block; width: 6px; }
+    .pbody.opened::-webkit-scrollbar-thumb { background: #CDBF9F; border-radius: 3px; }
+    .pbody > * { flex-shrink: 0; }   /* blocks keep their height; they never squeeze into each other */
+    .pbody > .grow { flex: 1 1 0; }
+    .pfoot { font-size: 0.72em; color: var(--rh); padding-top: 0.3em; flex: none; }
+    .left .pfoot { text-align: left; } .right .pfoot { text-align: right; }
+
+    .pt { font-family: var(--serif); font-size: 1.7em; line-height: 1.15; color: var(--ink); margin: 0 0 0.4em; font-weight: 700; }
+    .pt .pn { color: var(--goldd); margin-right: 0.35em; }
+    .lead { font-family: var(--serif); font-style: italic; font-size: 1.04em; color: var(--ink2); line-height: 1.45; margin: 0 0 0.7em; }
+    .pbody p, .pbody li { font-size: 1em; line-height: 1.55; color: var(--ink2); margin: 0 0 0.5em; }
+    .def { border: 1px solid var(--B); border-left-width: 4px; background: #F1F5FD; padding: 0.5em 0.8em; border-radius: 0 0.35em 0.35em 0; color: var(--ink); margin: 0.2em 0 0.7em; }
+    .def p { color: var(--ink) !important; margin: 0 0 0.3em !important; }
+    .def p:last-child { margin-bottom: 0 !important; }
+    .ex { border: 1px solid var(--line); border-radius: 0.35em; padding: 0.45em 0.8em; margin: 0 0 0.7em; background: #FFFCF4; }
+    .ex-h { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); margin-bottom: 0.15em; }
+    .ex p { margin: 0 0 0.25em !important; }
+    .m { font-family: var(--math); font-size: 1.06em; white-space: nowrap; }
+    .note { font-size: 0.9em !important; color: var(--ink2) !important; font-style: italic; }
+    .tag { display: inline-block; font-size: 0.66em; font-weight: 800; letter-spacing: 0.06em; color: var(--B); background: var(--Bs); border: 1px solid var(--B); border-radius: 0.2em; padding: 0 0.35em; vertical-align: 0.15em; font-style: normal; }
+    .ok { color: var(--goldd); font-weight: 700; }
+    .bad { color: var(--red); font-weight: 700; }
+    .facts { margin: 0 0 0.6em; padding-left: 1.1em; }
+    .facts li { margin-bottom: 0.2em !important; }
+
+    /* figures on concept pages */
+    .fig { margin: 0.2em 0 0.7em; }
+    .fig svg { width: 100%; height: auto; display: block; max-height: 8em; margin: 0 auto; }
+    .figrow { display: grid; gap: 0.6em; }
+    .figrow .vz { max-height: 6.4em; }
+    .figcap { font-size: 0.82em; color: var(--ink2); text-align: center; margin-top: 0.25em; line-height: 1.35; }
+    .figcap b { color: var(--ink); }
+    .fc { text-align: center; font-family: var(--math); font-size: 1.02em; color: var(--ink); margin-top: 0.15em; }
+    .forms { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.5em; align-items: stretch; }
+    .forms .card { border: 1px solid var(--line); border-radius: 0.35em; padding: 0.45em 0.6em; background: #fff; }
+    .forms .card h4 { margin: 0 0 0.25em; font-size: 0.74em; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); }
+    .forms .arrow { align-self: center; font-size: 1.4em; color: var(--ink); }
+    .kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5em; }
+    .kinds .card { border: 1px solid var(--line); border-radius: 0.35em; padding: 0.4em 0.4em 0.35em; background: #fff; text-align: center; }
+    .kinds .big { font-family: var(--math); font-size: 1.15em; color: var(--ink); min-height: 1.6em; display: flex; align-items: center; justify-content: center; }
+    .kinds .cap { font-size: 0.78em; color: var(--ink2); margin-top: 0.2em; }
+
+    /* activity pages */
+    .xt { font-family: var(--serif); font-size: 1.3em; font-weight: 700; color: var(--ink); margin: 0 0 0.35em; }
+    .vz { width: 100%; height: auto; display: block; max-height: var(--vzh, 12.5em); margin: 0.2em auto 0.3em; }
+    .vz.click { cursor: pointer; }
+    .vz-u { fill: #fff; stroke: #334155; stroke-width: 1.6; }
+    .vz circle { transition: cx .55s ease, cy .55s ease, r .55s ease; }
+    .vz-o { stroke-width: 2.4; }
+    .vz-o.k0 { stroke: var(--A); } .vz-o.k1 { stroke: var(--B); } .vz-o.k2 { stroke: var(--C); }
+    .vz-o.dash { stroke-dasharray: 6 5; }
+    .vz-t.k0 { fill: rgba(15,118,110,0.07); } .vz-t.k1 { fill: rgba(30,58,138,0.06); } .vz-t.k2 { fill: rgba(107,47,95,0.06); }
+    .vz-reg { transition: opacity .45s ease; }
+    .vz-l { font-family: var(--math); font-size: 22px; font-weight: 700; }
+    .mini .vz-l { font-size: 34px; }
+    .vz-l.k0 { fill: var(--A); } .vz-l.k1 { fill: var(--B); } .vz-l.k2 { fill: var(--C); } .vz-l.ku { fill: #334155; }
+    .tok { transition: transform .6s cubic-bezier(.2,.8,.2,1); cursor: pointer; }
+    .tok rect { fill: transparent; stroke: none; }
+    .tok text { font-family: var(--math); font-size: 17px; font-weight: 500; fill: var(--ink); pointer-events: none; transition: fill .3s; }
+    .tok.hit text { font-weight: 700; fill: #0F172A; }
+    .tok.dim text { fill: #334155; }
+    .tok.inA text { fill: var(--A); font-weight: 700; } .tok.inB text { fill: var(--B); font-weight: 700; } .tok.inAB text { fill: #0F172A; font-weight: 700; }
+    .tok.bad text { fill: var(--red); font-weight: 700; text-decoration: underline; }
+
+    .sel { display: flex; flex-wrap: wrap; gap: 0.22em; align-items: center; margin: 0.18em 0; }
+    .sel-l { font-family: var(--math); font-weight: 700; width: 1.2em; font-size: 1.1em; }
+    .tg { cursor: pointer; min-width: 1.85em; height: 1.75em; padding: 0 0.3em; border-radius: 0.2em; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 0.86em; font-weight: 600; font-family: var(--math); transition: background .2s; }
+    .tg:hover { background: #F8F4EA; }
+    .tg.onA { background: var(--As); border-color: var(--A); color: #0B4F49; font-weight: 800; }
+    .tg.onB { background: var(--Bs); border-color: var(--B); color: #14286B; font-weight: 800; }
+    .btn { cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 0.25em; padding: 0.18em 0.55em; font-size: 0.86em; font-weight: 600; font-family: inherit; }
+    .btn.mth { font-family: var(--math); font-size: 0.95em; font-weight: 500; }
+    .btn:hover { background: #F8F4EA; }
+    .btn.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .row { display: flex; flex-wrap: wrap; gap: 0.3em; align-items: center; margin: 0.3em 0; }
+    .row.c { justify-content: center; }
+    .inp { border: 1px solid var(--line); border-radius: 0.25em; padding: 0.22em 0.5em; font-size: 0.92em; font-weight: 600; color: var(--ink); background: #fff; font-family: inherit; min-width: 0; }
+    .inp:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+    .step { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 0.25em; overflow: hidden; background: #fff; font-size: 0.9em; }
+    .step button { border: none; background: #fff; cursor: pointer; width: 1.7em; height: 1.7em; font-size: 1.05em; font-weight: 700; color: var(--ink); }
+    .step button:hover { background: var(--golds); }
+    .step span { min-width: 2em; text-align: center; font-weight: 800; }
+    .out { background: #fff; border: 1px solid var(--line); border-radius: 0.3em; padding: 0.4em 0.7em; margin: 0.35em 0; font-size: 0.95em; line-height: 1.5; color: var(--ink); min-height: 1.5em; }
+    .out .big { font-family: var(--math); font-size: 1.12em; font-weight: 700; }
+    .lbl { font-size: 0.9em; color: var(--ink2); }
+
+    .goals { margin-top: 0.5em; border-top: 1px solid #CDBF9F; padding-top: 0.35em; }
+    .gh { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); margin-bottom: 0.15em; }
+    .goal { display: flex; gap: 0.45em; font-size: 0.9em; color: var(--ink2); line-height: 1.4; margin: 0.12em 0; }
+    .gk { width: 1em; flex: none; color: var(--ink2); font-weight: 800; }
+    .goal.done .gk { color: var(--goldd); }
+    .why { display: block; color: var(--goldd); font-style: italic; font-size: 0.95em; }
+
+    .qc { border-top: 1px solid #CDBF9F; padding-top: 0.5em; margin: 0.4em 0 1em; }
+    .qc-h { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); margin-bottom: 0.2em; }
+    .qc-q { font-size: 0.98em; color: var(--ink); line-height: 1.45; margin-bottom: 0.3em; }
+    .qc-o { display: flex; flex-wrap: wrap; gap: 0.3em; }
+    .qo { cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 0.25em; padding: 0.18em 0.6em; font-family: var(--math); font-size: 0.98em; color: var(--ink); }
+    .qo:hover:not(:disabled) { background: #F8F4EA; }
+    .qo.right { background: var(--golds); border-color: var(--goldd); font-weight: 700; }
+    .qo.wrong { background: var(--reds); border-color: var(--red); }
+    .qo:disabled { cursor: default; }
+    .qc-f { font-size: 0.9em; margin-top: 0.3em; line-height: 1.45; color: var(--ink2); }
+
+    .qcard { border: 1px solid var(--line); background: #fff; border-radius: 0.3em; padding: 0.35em 0.6em; margin: 0.25em 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.2em 0.6em; }
+    .qcard .qt { font-size: 0.95em; color: var(--ink); line-height: 1.4; flex: 1 1 12em; }
+    .qcard .qa { display: flex; gap: 0.25em; flex-wrap: wrap; margin-left: auto; }
+    .qcard .fb { font-size: 0.88em; line-height: 1.4; flex: 1 1 100%; color: var(--ink2); }
+    .qcard.right { border-color: var(--goldd); background: #FFFBF0; }
+    .qcard.wrong { border-color: var(--red); background: #FFF6F7; }
+    .score { font-size: 0.92em; font-weight: 700; color: var(--ink); display: flex; justify-content: space-between; align-items: center; margin-top: 0.3em; gap: 0.5em; }
+    .opt { display: block; width: 100%; text-align: left; cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 0.3em; padding: 0.45em 0.75em; margin: 0.35em 0; font-size: 1em; color: var(--ink); font-family: var(--math); }
+    .opt:hover:not(:disabled) { background: #F8F4EA; }
+    .opt.right { border-color: var(--goldd); background: var(--golds); font-weight: 700; }
+    .opt.wrong { border-color: var(--red); background: var(--reds); }
+    .opt:disabled { cursor: default; }
+    .dots { display: flex; flex-wrap: wrap; gap: 0.35em; margin: 0.2em 0 0.6em; padding: 3px 0 3px 4px; }
+    .dots i { width: 0.6em; height: 0.6em; border-radius: 50%; background: #fff; border: 1px solid var(--line); display: block; }
+    .dots i.r { background: var(--gold); border-color: var(--goldd); } .dots i.w { background: var(--red); border-color: var(--red); } .dots i.c { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+    .grid { display: grid; gap: 0.2em; margin: 0.35em 0; }
+    .gc { cursor: pointer; height: 1.65em; border-radius: 0.2em; border: 1px solid #94A3B8; background: #fff; font-size: 0.8em; font-weight: 600; color: var(--ink2); font-family: inherit; padding: 0; transition: background .35s, color .35s, border-color .35s; }
+    .gc.in { background: #FCE7B2; border-color: var(--goldd); color: #0F172A; font-weight: 800; }
+    .gc.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
+    .tiles { display: flex; flex-wrap: wrap; gap: 0.25em; margin: 0.35em 0; }
+    .tile { min-width: 1.9em; height: 1.9em; display: inline-flex; align-items: center; justify-content: center; border-radius: 0.2em; background: #FCE7B2; border: 1px solid var(--goldd); font-weight: 800; color: var(--ink); font-size: 0.95em; padding: 0 0.3em; box-sizing: border-box; transition: opacity .4s, transform .4s; }
+    .tile.dup { opacity: 0.45; transform: translateY(0.35em) scale(0.9); background: #fff; border-style: dashed; color: var(--ink2); text-decoration: line-through; }
+    .tile.s { background: #fff; border-color: var(--line); font-weight: 500; font-family: var(--math); }
+
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6em; }
+    .two .vz { max-height: 11.5em; }
+    .two .cap { text-align: center; font-family: var(--math); font-weight: 700; font-size: 1.08em; color: var(--ink); }
+    .steps { display: flex; flex-wrap: wrap; gap: 0.2em; justify-content: center; margin-top: 0.2em; }
+    .steps .btn { font-family: var(--math); font-weight: 500; font-size: 0.82em; padding: 0.12em 0.4em; }
+    .steps .btn .sn { font-family: system-ui, sans-serif; font-size: 0.8em; font-weight: 800; margin-right: 0.3em; color: var(--goldd); }
+    .steps .btn.on .sn { color: #FCD34D; }
+    .lawtab { width: 100%; border-collapse: collapse; font-size: 0.86em; margin: 0.2em 0 0.6em; }
+    .lawtab th { text-align: left; font-size: 0.78em; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink2); border-bottom: 1.5px solid var(--line); padding: 0.2em 0.3em; }
+    .lawtab td { padding: 0.22em 0.3em; border-bottom: 1px solid #CBD5E1; color: var(--ink); vertical-align: top; }
+    .lawtab td:first-child { color: var(--ink2); font-weight: 600; white-space: nowrap; }
+    /* narrow pages: each law on its own, union and intersection forms one under the other */
+    .pbody { container-type: inline-size; }
+    @container (max-width: 470px) {
+      .lawtab thead { display: none; }
+      .lawtab, .lawtab tbody { display: block; }
+      .lawtab tr { display: flex; flex-wrap: wrap; column-gap: 1.1em; padding: 0.18em 0.3em; border-bottom: 1px solid #CBD5E1; }
+      .lawtab td { display: block; border: 0; padding: 0; }
+      .lawtab td:first-child { flex: 0 0 100%; }
+      .lawtab tr:not(:last-child) td:first-child { flex: 0 0 auto; min-width: 6.6em; }
+    }
+    /* result blocks: click anywhere to open the proof */
+    .res { border: 1px solid var(--line); border-left: 4px solid var(--goldd); background: #FFFCF4; border-radius: 0 0.35em 0.35em 0; padding: 0.38em 0.75em; margin: 0 0 0.5em; cursor: pointer; }
+    .res-h { display: flex; gap: 0.5em; align-items: baseline; color: var(--ink); line-height: 1.45; }
+    .res-k { color: var(--goldd); font-size: 0.75em; flex: none; transition: transform .2s ease; }
+    .res.open .res-k { transform: rotate(90deg); }
+    .res-b { display: none; margin-top: 0.35em; padding-top: 0.35em; border-top: 1px dashed var(--line); color: var(--ink2); line-height: 1.5; }
+    .res.open .res-b { display: block; }
+    .measuring .res.open .res-b, .measuring .sol { display: none !important; }
+    .res-b p { margin: 0 0 0.3em !important; color: var(--ink2) !important; }
+    .res-b p:last-child { margin-bottom: 0 !important; }
+    .res-t { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); }
+    /* end exercise: problems with Answer / Solution */
+    .exl { margin: 0; padding-left: 1.7em; }
+    .exl > li { margin: 0 0 0.8em !important; color: var(--ink); line-height: 1.5; }
+    .exl > li::marker { color: var(--goldd); font-weight: 700; }
+    .exl .pp { display: block; }
+    .sol-b { font: inherit; font-size: 0.8em; font-weight: 700; letter-spacing: 0.04em; color: var(--B); background: none; border: none; padding: 0.1em 0; cursor: pointer; }
+    .sol-b::after { content: ' ▾'; }
+    .sol-b.on::after { content: ' ▴'; }
+    .sol { margin: 0.3em 0 0.1em; padding: 0.45em 0.75em; background: #F1F5FD; border-left: 3px solid var(--B); border-radius: 0 0.3em 0.3em 0; color: var(--ink); }
+    .sol .st { margin: 0 0 0.3em; }
+    .sol .st:last-of-type { margin-bottom: 0; }
+    .sol .nx { display: flex; gap: 1em; margin-top: 0.35em; }
+    .sol .nx button { font: inherit; font-size: 0.8em; font-weight: 700; color: var(--B); background: none; border: none; padding: 0; cursor: pointer; }
+    /* reset by clicking a task or an answered question */
+    .goal.rs { cursor: pointer; border-radius: 0.2em; }
+    .goal.rs:hover { background: var(--golds); }
+    .goal.rs:hover > span:last-child::after, .qc.done .qc-q:hover::after { content: ' ↺'; color: var(--goldd); font-weight: 700; }
+    .qc.done .qc-q { cursor: pointer; }
+
+    .cover-t { font-family: var(--serif); font-size: 2.1em; font-weight: 700; color: var(--ink); margin: 0 0 0.3em; line-height: 1.05; }
+    .toc { list-style: none; margin: 0; padding: 0; }
+    .toc button { width: 100%; display: flex; align-items: baseline; gap: 0.4em; background: none; border: none; cursor: pointer; padding: 0.02em 0.15em; font-family: inherit; font-size: 0.86em; color: var(--ink); text-align: left; border-radius: 0.2em; }
+    .toc button:hover { background: var(--golds); }
+    .toc .tl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .toc .dl { flex: 1; border-bottom: 1px dotted #8A7A55; transform: translateY(-0.2em); min-width: 1em; }
+    .toc .tp { color: var(--ink2); font-weight: 700; min-width: 1.4em; text-align: right; }
+    .toc .tk { width: 0.9em; color: var(--goldd); font-weight: 800; flex: none; }
+    .toc .tn { min-width: 2.1em; color: var(--ink2); font-weight: 600; flex: none; }
+    .toc-ch button { font-weight: 800; font-size: 1.02em; margin-top: 0.3em; }
+    .toc-ch .tn { color: var(--goldd); }
+    .opener { display: flex; flex-direction: column; height: 100%; justify-content: center; }
+    .op-k { font-size: 0.8em; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--goldd); }
+    .op-t { font-family: var(--serif); font-size: 4em; font-weight: 700; line-height: 1; margin: 0.05em 0 0.25em; color: var(--ink); }
+    .op-p { font-family: var(--serif); font-size: 1.08em; line-height: 1.6; color: var(--ink2); max-width: 30em; }
+    .refs { padding-left: 1.2em; }
+    .sumlist { padding-left: 1.1em; margin: 0; }
+    .sumlist li { margin-bottom: 0.85em !important; line-height: 1.55; }
+
+    @media (prefers-reduced-motion: reduce) { .vz circle, .vz-reg, .tok, .tok text, .gc, .tile { transition: none !important; } }
+    @media (max-width: 899px) { .page-in { padding: 0.95em 1.4em 0.9em; } .crumb .hide-s { display: none; } }
+  </style>
+</head>
+
+<body class="sets-book">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="site-brand">
+        <a href="index.html" class="site-title">Dr. Rishikant Rajdeepak</a>
+      </div>
+      <nav class="main-nav site-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="teaching.html" class="active">Teaching</a></li>
+          <li><a href="activities.html">Activities</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="book-topbar">
+    <div class="crumb"><a href="teaching.html">Teaching</a> <span class="hide-s">&rsaquo; <a href="intermediate-maths-11.html#p4">Mathematics Class XI</a></span> &rsaquo; <b>Chapter 4: Complex Numbers</b></div>
+    <div class="book-ctrls">
+      <button class="bk-btn" id="btnToc" aria-label="Go to chapter contents">Contents</button>
+      <button class="bk-btn" id="btnPrev" aria-label="Previous page">&larr;</button>
+      <span class="bk-count" id="pageCounter" aria-live="polite"></span>
+      <button class="bk-btn" id="btnNext" aria-label="Next page">&rarr;</button>
+      <button class="bk-btn bk-full" id="btnFull" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="fs-in" d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4"/><path class="fs-out" d="M5.5 1.5v4h-4M14.5 5.5h-4v-4M10.5 14.5v-4h4M1.5 10.5h4v4"/></svg></button>
+    </div>
+  </div>
+
+  <p class="rot-tip">Turn your phone upright to see a whole page.</p>
+  <div id="bookWrap"><div id="book"></div></div>
+
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   Utilities
+   ===================================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uniq = a => [...new Set(a)];
+const roster = a => (a.length ? '{' + a.join(', ') + '}' : 'φ');
+const num = v => (v < 0 ? '−' + Math.abs(v) : String(v));
+const sorted = s => [...s].sort((a, b) => a - b);
+const range = (a, b) => Array.from({ length: Math.max(0, b - a + 1) }, (_, i) => a + i);
+const setEq = (A, B) => A.size === B.size && [...A].every(x => B.has(x));
+const subset = (A, B) => [...A].every(x => B.has(x));
+const M = s => `<span class="m">${s}</span>`;
+const inA = m => !!(m & 1), inB = m => !!(m & 2), inC = m => !!(m & 4);
+const ANS = 'rgba(245,190,70,0.55)', STEP = 'rgba(96,165,250,0.28)', CUT = 'rgba(244,63,94,0.18)';
+const randSub = (pool, p) => pool.filter(() => Math.random() < p);
+
+const STORE = 'intMathCplxV1';
+let progress;
+try { progress = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { progress = {}; }
+progress.goals = progress.goals || {}; progress.visited = progress.visited || {};
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(progress)); } catch (e) { /* storage unavailable */ } };
+let refreshContents = () => {};
+
+/* bring an opened block fully into view; the page scrolls only while something is open */
+function markOpen(b) { if (b) b.classList.toggle('opened', !!b.querySelector('.res.open, .sol:not([hidden])')); }
+function reveal(el) {
+  const b = el.closest('.pbody'); if (!b) return;
+  markOpen(b);
+  requestAnimationFrame(() => {
+    const br = b.getBoundingClientRect(), er = el.getBoundingClientRect(), k = (br.height / b.clientHeight) || 1;
+    if (er.bottom > br.bottom - 6) b.scrollTop += (Math.min(er.bottom - br.bottom + 14, er.top - br.top)) / k;
+    else if (er.top < br.top) b.scrollTop -= (br.top - er.top + 8) / k;
+  });
+}
+
+function goalsHTML(goals, st, resettable) {
+  return `<div class="goals"><div class="gh">Exercises</div>${goals.map(g => {
+    const now = g.test(st);
+    if (now && !progress.goals[g.id]) { progress.goals[g.id] = true; save(); setTimeout(() => refreshContents(), 0); }
+    const ok = now || progress.goals[g.id];
+    return `<div class="goal ${ok ? 'done' : ''} ${resettable ? 'rs' : ''}" ${resettable ? `data-goal="${g.id}" title="Start again"` : ''}><span class="gk">${ok ? '✓' : '□'}</span><span>${g.text}${ok && g.why ? `<span class="why">${g.why}</span>` : ''}</span></div>`;
+  }).join('')}</div>`;
+}
+
+function quick(host, q) {
+  let pick = null;
+  const draw = () => {
+    host.innerHTML = `<div class="qc ${pick != null ? 'done' : ''}"><div class="qc-h">Question</div><div class="qc-q" ${pick != null ? 'title="Try again"' : ''}>${q.q}</div>
+      <div class="qc-o">${q.o.map((o, k) => {
+        let c = '';
+        if (pick != null) c = k === q.a ? 'right' : (k === pick ? 'wrong' : '');
+        return `<button class="qo ${c}" data-k="${k}" ${pick != null ? 'disabled' : ''}>${o}</button>`;
+      }).join('')}</div>
+      ${pick != null ? `<div class="qc-f">${pick === q.a ? '<span class="ok">✓ Right.</span>' : '<span class="bad">✗ Not quite.</span>'} ${q.w}</div>` : ''}</div>`;
+  };
+  host.addEventListener('click', e => {
+    if (pick != null && e.target.closest('.qc-q')) { pick = null; draw(); return; }   /* clicking the question starts it again */
+    const b = e.target.closest('[data-k]'); if (b && pick == null) { pick = +b.dataset.k; draw(); }
+  });
+  draw();
+}
+
+/* =====================================================================
+   SVG engine — shapes persist, so every change animates
+   ===================================================================== */
+const NS = 'http://www.w3.org/2000/svg';
+let VID = 0;
+function sv(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function setC(nd, c) {
+  nd.setAttribute('cx', c.cx); nd.setAttribute('cy', c.cy); nd.setAttribute('r', c.r);
+  nd.style.cx = c.cx + 'px'; nd.style.cy = c.cy + 'px'; nd.style.r = c.r + 'px';
+}
+function svgPoint(svg, e) {
+  const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+  return p.matrixTransform(svg.getScreenCTM().inverse());
+}
+
+/* elements are plain text that glides between positions */
+class Tokens {
+  constructor(svg) { this.g = sv('g', {}, svg); this.map = new Map(); }
+  set(list) {
+    const seen = new Set();
+    list.forEach(t => {
+      const key = String(t.v);
+      let g = this.map.get(key);
+      if (!g) {
+        g = sv('g', { class: 'tok', 'data-el': key }, this.g);
+        const w = Math.max(26, String(t.v).length * 9.5 + 8);
+        sv('rect', { x: -w / 2, y: -13, width: w, height: 26 }, g);
+        const tx = sv('text', { 'text-anchor': 'middle', 'dominant-baseline': 'central', y: 1 }, g);
+        tx.textContent = t.v;
+        const f = t.from || t;
+        g.style.transform = `translate(${f.x}px, ${f.y}px)`;
+        this.map.set(key, g);
+        g.getBoundingClientRect();
+      }
+      g.setAttribute('class', 'tok ' + (t.cls || ''));
+      g.style.transform = `translate(${t.x}px, ${t.y}px)`;
+      seen.add(key);
+    });
+    for (const [k, g] of this.map) if (!seen.has(k)) { g.remove(); this.map.delete(k); }
+  }
+}
+
+const UR = { x: 8, y: 8 };
+class Venn {
+  constructor(host, { n = 2, U = true, H = 280, crop = null, mini = false } = {}) {
+    this.n = n; this.U = U; this.W = 400; this.H = H; this.id = 'vz' + (++VID);
+    const W = this.W;
+    this.svg = sv('svg', { viewBox: crop || `0 0 ${W} ${H}`, class: 'vz', role: 'img', 'aria-label': 'Venn diagram', 'data-interactive': '' }, host);
+    const defs = sv('defs', {}, this.svg);
+    const pat = sv('pattern', { id: this.id + 'h', width: 9, height: 9, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
+    sv('rect', { width: 9, height: 9, fill: 'rgba(190,18,60,0.08)' }, pat);
+    sv('line', { x1: 0, y1: 0, x2: 0, y2: 9, stroke: '#BE123C', 'stroke-width': 3 }, pat);
+    this.nodes = Array.from({ length: n }, () => []);
+    for (let i = 0; i < n; i++) { const cp = sv('clipPath', { id: `${this.id}c${i}` }, defs); this.nodes[i].push(sv('circle', {}, cp)); }
+    this.uw = W - 16; this.uh = H - 16;
+    if (U) sv('rect', { x: UR.x, y: UR.y, width: this.uw, height: this.uh, rx: 10, class: 'vz-u' }, this.svg);
+    for (let i = 0; i < n; i++) this.nodes[i].push(sv('circle', { class: `vz-t k${i}` }, this.svg));
+    this.regions = [];
+    for (let m = 0; m < (1 << n); m++) {
+      const mask = sv('mask', { id: `${this.id}m${m}`, maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: W, height: H }, defs);
+      sv('rect', { width: W, height: H, fill: '#fff' }, mask);
+      for (let i = 0; i < n; i++) if (!((m >> i) & 1)) this.nodes[i].push(sv('circle', { fill: '#000' }, mask));
+      const g = sv('g', { mask: `url(#${this.id}m${m})`, class: 'vz-reg' }, this.svg);
+      g.style.opacity = 0;
+      let inner = g;
+      for (let i = 0; i < n; i++) if ((m >> i) & 1) inner = sv('g', { 'clip-path': `url(#${this.id}c${i})` }, inner);
+      const rect = sv('rect', { x: UR.x, y: UR.y, width: this.uw, height: this.uh, rx: 10, fill: ANS }, inner);
+      this.regions.push({ g, rect });
+    }
+    this.outl = []; this.lbls = [];
+    for (let i = 0; i < n; i++) { const o = sv('circle', { class: `vz-o k${i}`, fill: 'none' }, this.svg); this.outl.push(o); this.nodes[i].push(o); }
+    for (let i = 0; i < n; i++) this.lbls.push(sv('text', { class: `vz-l k${i}`, 'text-anchor': 'middle' }, this.svg));
+    if (U) { const t = sv('text', { x: 26, y: 36, class: 'vz-l ku' }, this.svg); t.textContent = 'U'; }
+    this.tok = new Tokens(this.svg);
+    this.cur = null;
+  }
+  geom(circles) {
+    circles.forEach((c, i) => {
+      this.nodes[i].forEach(nd => setC(nd, c));
+      this.outl[i].classList.toggle('dash', !!c.dashed);
+      const L = this.lbls[i];
+      L.textContent = c.label != null ? c.label : 'ABC'[i];
+      L.setAttribute('x', c.lx); L.setAttribute('y', c.ly);
+    });
+    this.cur = circles;
+  }
+  fill(fn) {
+    this.regions.forEach((r, m) => {
+      const col = fn ? fn(m) : null;
+      if (col) { r.rect.setAttribute('fill', col === 'HATCH' ? `url(#${this.id}h)` : col); r.g.style.opacity = 1; }
+      else r.g.style.opacity = 0;
+    });
+  }
+  regionAt(e) {
+    const p = svgPoint(this.svg, e);
+    if (this.U && (p.x < UR.x || p.x > UR.x + this.uw || p.y < UR.y || p.y > UR.y + this.uh)) return null;
+    let m = 0;
+    this.cur.forEach((c, i) => { if ((p.x - c.cx) ** 2 + (p.y - c.cy) ** 2 <= c.r * c.r) m |= 1 << i; });
+    return m;
+  }
+}
+
+const L2 = {
+  overlap:  { c: [[150, 140, 90], [250, 140, 90]],  a: { 1: [104, 140, 2], 3: [200, 140, 1], 2: [296, 140, 2] } },
+  AinB:     { c: [[168, 144, 60], [214, 140, 112]], a: { 3: [168, 148, 3], 2: [290, 140, 2] } },
+  BinA:     { c: [[186, 140, 112], [232, 144, 60]], a: { 3: [232, 148, 3], 1: [110, 140, 2] } },
+  equal:    { c: [[200, 140, 100], [200, 140, 100]], a: { 3: [200, 140, 3] } },
+  disjoint: { c: [[108, 140, 86], [292, 140, 86]],  a: { 1: [108, 140, 2], 2: [292, 140, 2] } },
+  Aempty:   { c: [[146, 140, 24], [224, 140, 108]], a: { 2: [258, 140, 3] } },
+  Bempty:   { c: [[176, 140, 108], [254, 140, 24]], a: { 1: [142, 140, 3] } },
+  empty:    { c: [[168, 140, 28], [232, 140, 28]],  a: {} },
+};
+function rel2(A, B) {
+  if (!A.size && !B.size) return 'empty';
+  if (!A.size) return 'Aempty';
+  if (!B.size) return 'Bempty';
+  const ab = subset(A, B), ba = subset(B, A);
+  if (ab && ba) return 'equal';
+  if (ab) return 'AinB';
+  if (ba) return 'BinA';
+  if (![...A].some(x => B.has(x))) return 'disjoint';
+  return 'overlap';
+}
+function geom2(rel) {
+  const g = L2[rel];
+  const c = g.c.map(q => ({ cx: q[0], cy: q[1], r: q[2] }));
+  c[0].lx = c[0].cx - c[0].r * 0.72 - 8; c[0].ly = c[0].cy - c[0].r * 0.72 - 4;
+  c[1].lx = c[1].cx + c[1].r * 0.72 + 8; c[1].ly = c[1].cy - c[1].r * 0.72 - 4;
+  if (rel === 'AinB') { c[0].lx = c[0].cx; c[0].ly = c[0].cy - c[0].r + 24; }
+  if (rel === 'BinA') { c[1].lx = c[1].cx; c[1].ly = c[1].cy - c[1].r + 24; }
+  if (rel === 'equal') { c[0].label = 'A = B'; c[0].lx = 200; c[0].ly = 32; c[1].label = ''; c[1].dashed = true; }
+  if (rel === 'disjoint') { c[0].lx = 108; c[0].ly = 44; c[1].lx = 292; c[1].ly = 44; }
+  if (rel === 'Aempty' || rel === 'empty') Object.assign(c[0], { dashed: true, label: 'A = φ', lx: c[0].cx, ly: c[0].cy - c[0].r - 10 });
+  if (rel === 'Bempty' || rel === 'empty') Object.assign(c[1], { dashed: true, label: 'B = φ', lx: c[1].cx, ly: c[1].cy - c[1].r - 10 });
+  return c;
+}
+const GEOM3 = [
+  { cx: 160, cy: 118, r: 80, lx: 80, ly: 50 },
+  { cx: 240, cy: 118, r: 80, lx: 320, ly: 50 },
+  { cx: 200, cy: 186, r: 80, lx: 110, ly: 268 },
+];
+function placeTokens(groups, anchors, outsideY) {
+  const out = [];
+  Object.keys(groups).forEach(k => {
+    const m = +k, items = groups[k];
+    if (!items.length) return;
+    if (m === 0) { items.forEach((e, i) => out.push(Object.assign({}, e, { x: 40 + 30 * i, y: outsideY || 260 }))); return; }
+    const an = anchors[m]; if (!an) return;
+    let [ax, ay, cols] = an;
+    cols = Math.min(cols, items.length);
+    const rows = Math.ceil(items.length / cols);
+    items.forEach((e, i) => {
+      const r = Math.floor(i / cols), c = i % cols;
+      out.push(Object.assign({}, e, { x: ax + (c - (cols - 1) / 2) * 30, y: ay + (r - (rows - 1) / 2) * 27 }));
+    });
+  });
+  return out;
+}
+function show2(vz, A, B, o = {}) {
+  const rel = o.layout || rel2(A, B);
+  vz.geom(geom2(rel));
+  vz.fill(o.fill || null);
+  const pool = o.universe || uniq([...A, ...B]).sort((a, b) => a - b);
+  const groups = { 0: [], 1: [], 2: [], 3: [] };
+  pool.forEach(v => {
+    const m = (A.has(v) ? 1 : 0) | (B.has(v) ? 2 : 0);
+    if (m === 0 && !o.universe) return;
+    groups[m].push({ v, cls: o.cls ? o.cls(v, m) : '' });
+  });
+  vz.tok.set(placeTokens(groups, L2[rel].a, vz.H - 20));
+  return rel;
+}
+function selRow(key, pool, S) {
+  return `<div class="sel"><span class="sel-l" style="color:var(--${key})">${key}</span>${pool.map(v => `<button class="tg ${S.has(v) ? 'on' + key : ''}" data-s="${key}" data-v="${v}">${v}</button>`).join('')}</div>`;
+}
+
+
+/* =====================================================================
+   Chapter 4 — Complex Numbers and Quadratic Equations
+   ===================================================================== */
+document.head.insertAdjacentHTML('beforeend', `<style>
+  .ptab { border-collapse: collapse; margin: 0.3em auto 0.2em; }
+  .ptab th, .ptab td { border: 1px solid #CBD5E1; padding: 0.16em 0.55em; text-align: center; font-family: var(--math); font-size: 0.92em; color: var(--ink); }
+  .ptab th { background: #F8F4EA; font-weight: 700; }
+  .tabs2 { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 0.8em; }
+  .mw { font-family: var(--math); font-size: 1.06em; }
+  .fig svg.pl { max-height: 9.5em; }
+  .idf { font-family: var(--math); line-height: 1.7; }
+  .exl .m { white-space: normal; }
+</style>`);
+
+const C_A = '#0F766E', C_B = '#1E3A8A', C_F = '#B45309', C_R = '#BE123C', AR = '#92400E';
+const Mw = s => `<span class="mw">${s}</span>`;
+const PI = Math.PI, R2D = 180 / PI;
+let PID = 0;
+
+/* ---------- numbers ---------- */
+const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
+const cl = v => { const r = Math.round(v); return Math.abs(v - r) < 1e-9 ? r + 0 : v; };
+/* degrees to a multiple of π, e.g. 135 → 3π/4 */
+function radStr(deg) {
+  if (deg === 0) return '0';
+  const g = gcd(Math.abs(deg), 180), n = deg / g, d = 180 / g;
+  return `${n === 1 ? '' : n === -1 ? '−' : num(n)}π${d === 1 ? '' : '/' + d}`;
+}
+/* a rational number as a fraction */
+function fr(v) {
+  v = cl(v);
+  if (Number.isInteger(v)) return num(v);
+  for (let d = 2; d <= 500; d++) { const n = v * d; if (Math.abs(n - Math.round(n)) < 1e-9) { const r = Math.round(n); return (r < 0 ? '−' : '') + Math.abs(r) + '/' + d; } }
+  return num(Math.round(v * 1000) / 1000);
+}
+/* n = k²m with m square-free */
+function sqf(n) { let k = 1, m = n; for (let p = 2; p * p <= m; p++) while (m % (p * p) === 0) { m /= p * p; k *= p; } return [k, m]; }
+const rootStr = n => { if (n === 0) return '0'; const [k, m] = sqf(n); return m === 1 ? String(k) : `${k === 1 ? '' : k}√${m}`; };
+/* √n for any integer n: real, or i times a real */
+const sqrtZ = n => { if (n >= 0) return rootStr(n); const [k, m] = sqf(-n); return `${k === 1 ? '' : k}i${m === 1 ? '' : '√' + m}`; };
+
+/* ---------- complex numbers as [a, b] ---------- */
+const ipart = v => { const f = fr(v); if (f === '1') return 'i'; if (f.includes('/')) { const [n, d] = f.split('/'); return `${n === '1' ? '' : n}i/${d}`; } return f + 'i'; };
+function zs(z) {
+  const a = cl(z[0]), b = cl(z[1]);
+  if (b === 0) return fr(a);
+  if (a === 0) return (b < 0 ? '−' : '') + ipart(Math.abs(b));
+  return `${fr(a)} ${b < 0 ? '−' : '+'} ${ipart(Math.abs(b))}`;
+}
+const pz = z => (cl(z[1]) === 0 && cl(z[0]) >= 0) || (cl(z[0]) === 0 && cl(z[1]) > 0) ? zs(z) : `(${zs(z)})`;
+const cadd = (p, q) => [p[0] + q[0], p[1] + q[1]], csub = (p, q) => [p[0] - q[0], p[1] - q[1]];
+const cmul = (p, q) => [p[0] * q[0] - p[1] * q[1], p[0] * q[1] + p[1] * q[0]];
+const cconj = p => [p[0], -p[1]], cabs2 = p => p[0] ** 2 + p[1] ** 2;
+const cdiv = (p, q) => { const d = cabs2(q), n = cmul(p, cconj(q)); return [n[0] / d, n[1] / d]; };
+const ceq = (p, q) => Math.abs(p[0] - q[0]) < 1e-9 && Math.abs(p[1] - q[1]) < 1e-9;
+const isZero = p => ceq(p, [0, 0]);
+/* principal argument, written exactly where it is a multiple of 15° */
+function argStr(z) {
+  const deg = Math.atan2(cl(z[1]), cl(z[0])) * R2D, r = Math.round(deg);
+  if (Math.abs(deg - r) < 1e-9 && r % 15 === 0) return radStr(r);
+  return `${num(Math.round(deg / R2D * 1000) / 1000)} rad ≈ ${num(Math.round(deg * 10) / 10)}°`;
+}
+const QUAD = z => { const [a, b] = z.map(cl); if (!a && !b) return 'the origin'; if (!b) return 'on the real axis'; if (!a) return 'on the imaginary axis'; return `in Quadrant ${a > 0 ? (b > 0 ? 'I' : 'IV') : (b > 0 ? 'II' : 'III')}`; };
+
+/* ---------- the Argand plane ---------- */
+function argand(R, H = 290, o = {}) {
+  const s = (H - 28) / (2 * R), cx = 200, cy = H / 2, Rx = Math.floor(186 / s), id = 'ac' + (++PID);
+  const step = o.step || (R > 6 ? 3 : R > 3 ? 2 : 1), CR = o.click || R;
+  const X = a => cx + a * s, Y = b => cy - b * s;
+  const toZ = p => [Math.max(-CR, Math.min(CR, Math.round((p.x - cx) / s))), Math.max(-CR, Math.min(CR, Math.round((cy - p.y) / s)))];
+  const defs = `<defs><clipPath id="${id}"><rect x="4" y="4" width="392" height="${H - 8}"/></clipPath></defs>`;
+  const il = b => (b === 1 ? 'i' : b === -1 ? '−i' : num(b) + 'i');
+  function grid(labels = true) {
+    let g = defs;
+    for (let a = -Rx; a <= Rx; a++) g += `<line x1="${X(a)}" y1="${Y(R) - 6}" x2="${X(a)}" y2="${Y(-R) + 6}" stroke="#ECE5D3"/>`;
+    for (let b = -R; b <= R; b++) g += `<line x1="${X(-Rx) - 6}" y1="${Y(b)}" x2="${X(Rx) + 6}" y2="${Y(b)}" stroke="#ECE5D3"/>`;
+    g += `<line x1="${X(-Rx) - 10}" y1="${cy}" x2="${X(Rx) + 10}" y2="${cy}" stroke="#334155" stroke-width="1.4"/><line x1="${cx}" y1="${Y(R) - 10}" x2="${cx}" y2="${Y(-R) + 10}" stroke="#334155" stroke-width="1.4"/>`;
+    if (labels) {
+      for (let a = -Rx; a <= Rx; a++) if (a && a % step === 0) g += `<text x="${X(a)}" y="${cy + 15}" text-anchor="middle" font-size="12" fill="#64748B">${num(a)}</text>`;
+      for (let b = -R; b <= R; b++) if (b && b % step === 0) g += `<text x="${cx - 5}" y="${Y(b) + 4}" text-anchor="end" font-size="12" fill="#64748B">${il(b)}</text>`;
+      g += `<text x="${X(Rx) + 8}" y="${cy - 6}" text-anchor="end" font-size="12" font-weight="700" fill="#334155">Re</text><text x="${cx + 6}" y="${Y(R) - 2}" font-size="12" font-weight="700" fill="#334155">Im</text>`;
+    }
+    return g;
+  }
+  const vec = (a1, b1, a2, b2, col, w = 2.6, dash = false) => {
+    if (Math.abs(a1 - a2) < 1e-9 && Math.abs(b1 - b2) < 1e-9) return '';
+    const mid = 'av' + (++PID);
+    return `<defs><marker id="${mid}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="${col}"/></marker></defs><line x1="${X(a1)}" y1="${Y(b1)}" x2="${X(a2)}" y2="${Y(b2)}" stroke="${col}" stroke-width="${w}"${dash ? ' stroke-dasharray="6 5"' : ''} marker-end="url(#${mid})" clip-path="url(#${id})"/>`;
+  };
+  const seg = (a1, b1, a2, b2, col, w = 1.6, dash = true) => `<line x1="${X(a1)}" y1="${Y(b1)}" x2="${X(a2)}" y2="${Y(b2)}" stroke="${col}" stroke-width="${w}"${dash ? ' stroke-dasharray="5 4"' : ''} clip-path="url(#${id})"/>`;
+  const pt = (a, b, col, lab, r = 6, place) => {
+    const x = X(a), y = Y(b), left = place ? place === 'l' : a < 0;
+    let dy = b >= 0 ? -9 : 19; if (y + dy < 14) dy = 19; if (y + dy > H - 4) dy = -9;
+    return `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" stroke="#fff" stroke-width="1.5" clip-path="url(#${id})"/>` +
+      (lab ? `<text x="${x + (left ? -9 : 9)}" y="${y + dy}" text-anchor="${left ? 'end' : 'start'}" font-family="Cambria Math, serif" font-size="15" font-weight="700" fill="${col}" stroke="#fff" stroke-width="3.5" paint-order="stroke">${lab}</text>` : '');
+  };
+  const drop = (a, b, col = '#94A3B8') => (b ? seg(a, b, a, 0, col) : '') + (a ? seg(a, b, 0, b, col) : '');
+  const circ = (rad, col = '#94A3B8') => `<circle cx="${cx}" cy="${cy}" r="${rad * s}" fill="none" stroke="${col}" stroke-width="1.4" stroke-dasharray="5 4" clip-path="url(#${id})"/>`;
+  /* the turn from angle t0 to t1 (radians) about O, with an arrow */
+  const turn = (t0, t1, col = AR, rr = 26) => {
+    if (Math.abs(t1 - t0) < 1e-6) return '';
+    const n = 30, pts = [];
+    for (let i = 0; i <= n; i++) { const t = t0 + (t1 - t0) * i / n; pts.push(`${(cx + rr * Math.cos(t)).toFixed(1)},${(cy - rr * Math.sin(t)).toFixed(1)}`); }
+    const mid = 'at' + (++PID);
+    return `<defs><marker id="${mid}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="${col}"/></marker></defs><polyline points="${pts.join(' ')}" fill="none" stroke="${col}" stroke-width="2" marker-end="url(#${mid})"/>`;
+  };
+  return { s, cx, cy, R, Rx, H, X, Y, toZ, grid, vec, seg, pt, drop, circ, turn };
+}
+
+/* ---------- a quadratic: its graph and its roots ---------- */
+function quadRoots(a, b, c) {
+  const D = b * b - 4 * a * c, re = -b / (2 * a);
+  if (D < 0) { const q = Math.sqrt(-D) / (2 * a); return { D, z: [[re, q], [re, -q]] }; }
+  const q = Math.sqrt(D) / (2 * a); return { D, z: [[re + q, 0], [re - q, 0]] };
+}
+function quadRootStr(a, b, c) {
+  const D = b * b - 4 * a * c, den = 2 * a, re = fr(-b / den);
+  if (D === 0) return `x = ${re} (a repeated root)`;
+  const [k0, m] = sqf(Math.abs(D)), g = gcd(k0, den), k = k0 / g, d = den / g;
+  if (D > 0 && m === 1) { const q = Math.sqrt(D); return `x = ${fr((-b + q) / den)} or ${fr((-b - q) / den)}`; }
+  let part;
+  if (D > 0) part = `${k === 1 ? '' : k}√${m}${d === 1 ? '' : '/' + d}`;
+  else if (m === 1) part = ipart(k / d);
+  else part = `${k === 1 ? '' : k}i√${m}${d === 1 ? '' : '/' + d}`;
+  return b === 0 ? `x = ±${part}` : `x = ${re} ± ${part}`;
+}
+function quadSVG(a, b, c, lab = 'y = ax² + bx + c') {
+  /* left: y = ax² + bx + c on x ∈ [−4, 4]; right: the roots on the Argand plane */
+  const X = x => 10 + (x + 4) / 8 * 176, Y = y => 214 - (y + 4) / 15 * 200, id = 'qc' + (++PID);
+  let s = `<defs><clipPath id="${id}"><rect x="8" y="10" width="180" height="208"/></clipPath></defs>`;
+  for (let x = -4; x <= 4; x++) s += `<line x1="${X(x)}" y1="${Y(11)}" x2="${X(x)}" y2="${Y(-4)}" stroke="#ECE5D3"/>`;
+  for (let y = -4; y <= 11; y += 2) s += `<line x1="${X(-4)}" y1="${Y(y)}" x2="${X(4)}" y2="${Y(y)}" stroke="#ECE5D3"/>`;
+  s += `<line x1="${X(-4)}" y1="${Y(0)}" x2="${X(4)}" y2="${Y(0)}" stroke="#334155" stroke-width="1.3"/><line x1="${X(0)}" y1="${Y(11)}" x2="${X(0)}" y2="${Y(-4)}" stroke="#334155" stroke-width="1.3"/>`;
+  [-4, -2, 2, 4].forEach(x => { s += `<text x="${X(x)}" y="${Y(0) + 14}" text-anchor="middle" font-size="11" fill="#64748B">${num(x)}</text>`; });
+  let d = '';
+  for (let i = 0; i <= 160; i++) { const x = -4 + 8 * i / 160, y = a * x * x + b * x + c; d += `${i ? 'L' : 'M'}${X(x).toFixed(1)} ${Y(Math.max(-6, Math.min(14, y))).toFixed(1)}`; }
+  s += `<path d="${d}" fill="none" stroke="${C_F}" stroke-width="3" clip-path="url(#${id})"/><text x="${X(0)}" y="228" text-anchor="middle" font-size="12" font-weight="700" fill="${C_F}">${lab}</text>`;
+  const r = quadRoots(a, b, c);
+  if (r.D >= 0) r.z.forEach(z => { if (Math.abs(z[0]) <= 4) s += `<circle cx="${X(z[0])}" cy="${Y(0)}" r="5" fill="${C_R}" stroke="#fff" stroke-width="1.5"/>`; });
+  /* right panel */
+  const cx = 300, cy = 114, k = 22, P = (u, v) => [cx + u * k, cy - v * k];
+  s += `<line x1="206" y1="14" x2="206" y2="214" stroke="#E2D8C3"/>`;
+  for (let u = -4; u <= 4; u++) s += `<line x1="${P(u, 0)[0]}" y1="${cy - 4.3 * k}" x2="${P(u, 0)[0]}" y2="${cy + 4.3 * k}" stroke="#ECE5D3"/>`;
+  for (let v = -4; v <= 4; v++) s += `<line x1="${cx - 4.3 * k}" y1="${P(0, v)[1]}" x2="${cx + 4.3 * k}" y2="${P(0, v)[1]}" stroke="#ECE5D3"/>`;
+  s += `<line x1="${cx - 4.4 * k}" y1="${cy}" x2="${cx + 4.4 * k}" y2="${cy}" stroke="#334155" stroke-width="1.3"/><line x1="${cx}" y1="${cy - 4.4 * k}" x2="${cx}" y2="${cy + 4.4 * k}" stroke="#334155" stroke-width="1.3"/>`;
+  [-4, -2, 2, 4].forEach(u => { s += `<text x="${P(u, 0)[0]}" y="${cy + 14}" text-anchor="middle" font-size="11" fill="#64748B">${num(u)}</text><text x="${cx - 4}" y="${P(0, u)[1] + 4}" text-anchor="end" font-size="11" fill="#64748B">${num(u)}i</text>`; });
+  s += `<text x="${cx + 4.4 * k}" y="${cy - 5}" text-anchor="end" font-size="11" font-weight="700" fill="#334155">Re</text><text x="${cx + 5}" y="${cy - 4.2 * k}" font-size="11" font-weight="700" fill="#334155">Im</text>`;
+  if (r.D < 0 && Math.abs(r.z[0][1]) <= 4.4) s += `<line x1="${P(r.z[0][0], r.z[0][1])[0]}" y1="${P(r.z[0][0], r.z[0][1])[1]}" x2="${P(r.z[1][0], r.z[1][1])[0]}" y2="${P(r.z[1][0], r.z[1][1])[1]}" stroke="${C_R}" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+  r.z.forEach(z => { if (Math.abs(z[0]) <= 4.4 && Math.abs(z[1]) <= 4.4) { const [x, y] = P(z[0], z[1]); s += `<circle cx="${x}" cy="${y}" r="6" fill="${C_R}" stroke="#fff" stroke-width="1.5"/>`; } });
+  s += `<text x="${cx}" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="${C_R}">roots</text>`;
+  return s;
+}
+
+/* =====================================================================
+   Figures for the concept pages
+   ===================================================================== */
+const FIGS = {
+  noreal: h => {
+    const X = x => 200 + x * 52, Y = y => 176 - y * 26;
+    let d = '';
+    for (let i = 0; i <= 120; i++) { const x = -2.6 + 5.2 * i / 120; d += `${i ? 'L' : 'M'}${X(x).toFixed(1)} ${Y(x * x + 1).toFixed(1)}`; }
+    h.innerHTML = `<svg viewBox="0 0 400 200" class="pl" role="img" aria-label="The parabola y equals x squared plus 1 lies above the x-axis">
+      <line x1="40" y1="${Y(0)}" x2="360" y2="${Y(0)}" stroke="#334155" stroke-width="1.4"/><line x1="200" y1="8" x2="200" y2="192" stroke="#334155" stroke-width="1.4"/>
+      ${[-2, -1, 1, 2].map(x => `<text x="${X(x)}" y="${Y(0) + 15}" text-anchor="middle" font-size="12" fill="#64748B">${num(x)}</text>`).join('')}
+      <path d="${d}" fill="none" stroke="${C_F}" stroke-width="3"/><circle cx="200" cy="${Y(1)}" r="4.5" fill="${C_F}"/>
+      <text x="208" y="${Y(1) + 16}" font-size="13" fill="${C_F}">(0, 1)</text><text x="${X(1.25)}" y="40" font-family="Cambria Math, serif" font-size="16" font-weight="700" fill="${C_F}">y = x² + 1</text></svg>
+      <div class="figcap"><b>Fig. 4.1</b> ${M('y = x² + 1')} never meets the x-axis: no real x has ${M('x² = −1')}.</div>`;
+  },
+  parts: h => {
+    const T = (x, y, t, c, fs = 34) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Cambria Math, serif" font-size="${fs}" font-weight="700" fill="${c}">${t}</text>`;
+    h.innerHTML = `<svg viewBox="0 0 400 130" class="pl" role="img" aria-label="z equals 3 plus 4i: 3 is the real part and 4 the imaginary part">
+      ${T(118, 56, 'z =', '#0F172A')}${T(182, 56, '3', C_A)}${T(224, 56, '+', '#0F172A')}${T(270, 56, '4', C_B)}${T(294, 56, 'i', '#0F172A')}
+      <path d="M170 70 v8 h24 v-8" fill="none" stroke="${C_A}" stroke-width="2"/><path d="M258 70 v8 h24 v-8" fill="none" stroke="${C_B}" stroke-width="2"/>
+      <line x1="182" y1="78" x2="140" y2="98" stroke="${C_A}" stroke-width="1.6"/><line x1="270" y1="78" x2="300" y2="98" stroke="${C_B}" stroke-width="1.6"/>
+      ${T(120, 116, 'Re z = 3', C_A, 16)}${T(318, 116, 'Im z = 4', C_B, 16)}</svg>
+      <div class="figcap"><b>Fig. 4.2</b> Both parts are real numbers; the imaginary part is the number multiplying ${M('i')}.</div>`;
+  },
+  argand: h => {
+    const A = argand(4, 210), P = [[[3, 2], '3 + 2i', C_F], [[-2, 1], '−2 + i', C_B], [[-3, -2], '−3 − 2i', C_R], [[0, 3], '3i', C_A], [[2, -3], '2 − 3i', AR]];
+    h.innerHTML = `<svg viewBox="0 0 400 210" class="pl" role="img" aria-label="Five complex numbers drawn as points">${A.grid()}${P.map(([z, l, c]) => A.pt(z[0], z[1], c, l, 5.5)).join('')}</svg>
+      <div class="figcap"><b>Fig. 4.3</b> ${M('a + ib')} is the point ${M('(a, b)')}.</div>`;
+  },
+  add: h => {
+    const A = argand(4, 200), z1 = [3, 1], z2 = [1, 3], s = cadd(z1, z2);
+    h.innerHTML = `<svg viewBox="0 0 400 200" class="pl" role="img" aria-label="The sum of two complex numbers is the fourth corner of a parallelogram">${A.grid(false)}
+      ${A.seg(z1[0], z1[1], s[0], s[1], '#94A3B8')}${A.seg(z2[0], z2[1], s[0], s[1], '#94A3B8')}
+      ${A.vec(0, 0, z1[0], z1[1], C_A)}${A.vec(0, 0, z2[0], z2[1], C_B)}${A.vec(0, 0, s[0], s[1], C_F, 3.2)}
+      ${A.pt(...z1, C_A, 'z₁', 5)}${A.pt(...z2, C_B, 'z₂', 5, 'l')}${A.pt(...s, C_F, 'z₁ + z₂', 5)}</svg>
+      <div class="figcap"><b>Fig. 4.4</b> ${M('z₁ + z₂')} completes the parallelogram on ${M('O')}, ${M('z₁')}, ${M('z₂')}.</div>`;
+  },
+  rot: h => {
+    const A = argand(3, 200), z = [2, 1], P = [z, [-1, 2], [-2, -1], [1, -2]], L = ['z', 'iz', 'i²z = −z', 'i³z'], C = [C_A, C_F, C_B, C_R];
+    h.innerHTML = `<svg viewBox="0 0 400 200" class="pl" role="img" aria-label="Multiplying by i turns a point through a right angle">${A.grid(false)}
+      ${A.circ(Math.sqrt(5))}${P.map((p, k) => A.vec(0, 0, p[0], p[1], C[k], 2.4)).join('')}${A.turn(Math.atan2(1, 2), Math.atan2(2, -1))}
+      ${P.map((p, k) => A.pt(p[0], p[1], C[k], L[k], 5)).join('')}</svg>
+      <div class="figcap"><b>Fig. 4.5</b> Each multiplication by ${M('i')} is a quarter turn about ${M('O')}.</div>`;
+  },
+  pow: h => {
+    const V = ['i', '−1', '−i', '1'];
+    const tab = ns => `<table class="ptab"><tr><th>n</th>${ns.map(n => `<td>${n}</td>`).join('')}</tr><tr><th>iⁿ</th>${ns.map(n => `<td>${V[(n - 1) % 4]}</td>`).join('')}</tr></table>`;
+    h.innerHTML = `<div class="tabs2">${tab([1, 2, 3, 4])}${tab([5, 6, 7, 8])}</div>
+      <div class="figcap"><b>Fig. 4.6</b> The powers of ${M('i')} repeat in blocks of four.</div>`;
+  },
+  conj: h => {
+    const A = argand(3, 200), z = [3, 2];
+    h.innerHTML = `<svg viewBox="0 0 400 200" class="pl" role="img" aria-label="z and its conjugate are mirror images in the real axis">${A.grid()}
+      ${A.seg(3, 2, 3, -2, '#94A3B8')}${A.vec(0, 0, 3, 2, C_F)}${A.vec(0, 0, 3, -2, C_R)}${A.pt(3, 2, C_F, 'z = 3 + 2i', 5)}${A.pt(3, -2, C_R, 'z̄ = 3 − 2i', 5)}</svg>
+      <div class="figcap"><b>Fig. 4.7</b> ${M('z̄')} is the reflection of ${M('z')} in the real axis.</div>`;
+  },
+  mod: h => {
+    const A = argand(4, 210), th = Math.atan2(4, 3);
+    h.innerHTML = `<svg viewBox="0 0 400 210" class="pl" role="img" aria-label="The modulus is the distance from O and the argument the angle with the real axis">${A.grid()}
+      ${A.drop(3, 4)}${A.vec(0, 0, 3, 4, C_F, 3)}${A.turn(0, th, AR, 30)}${A.pt(3, 4, C_F, 'z = 3 + 4i', 5)}
+      <text x="${A.X(1.2) - 10}" y="${A.Y(2.4)}" text-anchor="end" font-family="Cambria Math, serif" font-size="15" font-weight="700" fill="${C_F}">r = 5</text>
+      <text x="${A.cx + 36}" y="${A.cy - 8}" font-family="Cambria Math, serif" font-size="15" font-weight="700" fill="${AR}">θ</text></svg>
+      <div class="figcap"><b>Fig. 4.8</b> ${M('|z|')} is the distance from ${M('O')}; the argument ${M('θ')} is the angle with the positive real axis.</div>`;
+  },
+  div: h => {
+    const A = argand(2, 200, { step: 1 }), z = [1, 1], w = cdiv([1, 0], z);
+    h.innerHTML = `<svg viewBox="0 0 400 200" class="pl" role="img" aria-label="z, its conjugate and its inverse">${A.grid()}
+      ${A.circ(1)}${A.vec(0, 0, 1, 1, C_F)}${A.vec(0, 0, 1, -1, '#94A3B8', 2, true)}${A.vec(0, 0, w[0], w[1], C_R, 3)}
+      ${A.pt(1, 1, C_F, 'z = 1 + i', 5)}${A.pt(1, -1, '#64748B', 'z̄', 5)}${A.pt(w[0], w[1], C_R, '1/z', 5, 'l')}</svg>
+      <div class="figcap"><b>Fig. 4.9</b> ${M('1/z = z̄/|z|²')}: the direction of ${M('z̄')}, length ${M('1/|z|')}; the dashed circle has radius 1.</div>`;
+  },
+  quad: h => {
+    h.innerHTML = `<svg viewBox="0 0 400 232" class="pl" role="img" aria-label="The parabola y equals x squared minus 2x plus 5 and its complex roots">${quadSVG(1, -2, 5, 'y = x² − 2x + 5')}</svg>
+      <div class="figcap"><b>Fig. 4.10</b> ${M('y = x² − 2x + 5')} misses the x-axis; its roots ${M('1 ± 2i')} lie off the real axis.</div>`;
+  },
+};
+
+/* =====================================================================
+   Activities
+   ===================================================================== */
+const stepper = (k, v, d = 1) => `<span class="step"><button data-s="${k}" data-v="${-d}" aria-label="decrease">−</button><span>${num(v)}</span><button data-s="${k}" data-v="${d}" aria-label="increase">+</button></span>`;
+
+/* 4.1 — square roots of negative numbers */
+function simRoot(el) {
+  const init = () => ({ a: 4, b: 5 });
+  let st = init();
+  const A = argand(6, 290);
+  const goals = [
+    { id: 'e1', text: `Choose a so that ${M('√a = 2i')}.`, test: s => s.a === -4, why: '√−4 = i√4 = 2i.' },
+    { id: 'e2', text: `Find a, b with ${M('√a · √b ≠ √(ab)')}.`, test: s => s.a < 0 && s.b < 0, why: 'Both negative: (i√|a|)(i√|b|) = −√(ab).' },
+    { id: 'e3', text: `Make ${M('√a · √b = √(ab)')} with ${M('a &lt; 0')}.`, test: s => s.a < 0 && s.b >= 0, why: 'The rule holds when one of a, b is not negative.' },
+  ];
+  el.innerHTML = `<div class="xt">Square roots of negative numbers</div><div data-ctl></div>
+    <svg viewBox="0 0 400 290" class="vz" role="img" aria-label="The square roots and their products on the Argand plane"></svg>
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg');
+  const sq = n => (n >= 0 ? [Math.sqrt(n), 0] : [0, Math.sqrt(-n)]);
+  function draw() {
+    const { a, b } = st, ra = sq(a), rb = sq(b), prod = cmul(ra, rb), rab = sq(a * b), same = ceq(prod, rab);
+    el.querySelector('[data-ctl]').innerHTML = `<div class="row c"><span class="lbl">${M('a')}</span>${stepper('a', a)}<span style="width:0.8em"></span><span class="lbl">${M('b')}</span>${stepper('b', b)}</div>`;
+    svg.innerHTML = A.grid() + A.pt(ra[0], ra[1], C_A, '√a', 5.5, 'r') + A.pt(rb[0], rb[1], C_B, '√b', 5.5, 'l') +
+      A.pt(rab[0], rab[1], C_R, '√(ab)', 7, 'r') + A.pt(prod[0], prod[1], C_F, '√a · √b', 5.5, prod[0] < 0 || prod[1] > 0 ? 'l' : 'r');
+    const ps = a < 0 && b < 0 ? (a * b ? '−' + rootStr(a * b) : '0') : sqrtZ(a < 0 || b < 0 ? -Math.abs(a * b) : a * b);
+    el.querySelector('[data-out]').innerHTML = `${M(`√a = √${num(a)} = ${sqrtZ(a)}`)}, &nbsp;${M(`√b = √${num(b)} = ${sqrtZ(b)}`)}<br>
+      ${Mw(`√a · √b = (${sqrtZ(a)})(${sqrtZ(b)}) = ${ps}`)}<br>${Mw(`√(ab) = √${num(a * b)} = ${sqrtZ(a * b)}`)} &nbsp; ${same ? '<span class="ok">✓ equal</span>' : '<span class="bad">✗ not equal</span>'}`;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { st = init(); draw(); return; }
+    const b = e.target.closest('[data-s]'); if (!b) return;
+    st[b.dataset.s] = Math.max(-6, Math.min(6, st[b.dataset.s] + +b.dataset.v)); draw();
+  });
+  draw();
+}
+
+/* 4.2 — real and imaginary parts */
+function simParts(el) {
+  const init = () => ({ x: 2, y: -1 });
+  let st = init();
+  const A = argand(8, 290, { step: 4 }), TG = [5, 4];
+  const goals = [
+    { id: 'c1', text: `Make ${M('z = 5 + 4i')}.`, test: s => ceq(s.z, TG), why: '2x − y = 5 and x + y = 4 give x = 3, y = 1.' },
+    { id: 'c2', text: 'Make z a non-zero real number.', test: s => s.z[1] === 0 && s.z[0] !== 0, why: 'Im z = x + y = 0, so y = −x.' },
+    { id: 'c3', text: 'Make z purely imaginary.', test: s => s.z[0] === 0 && s.z[1] !== 0, why: 'Re z = 2x − y = 0, so y = 2x.' },
+  ];
+  el.innerHTML = `<div class="xt">Real and imaginary parts</div>
+    <p class="note" style="margin:0 0 0.2em">${M('z = (2x − y) + (x + y)i')}, with x and y real.</p><div data-ctl></div>
+    <svg viewBox="0 0 400 290" class="vz" role="img" aria-label="The point z on the Argand plane"></svg>
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg');
+  function draw() {
+    const { x, y } = st, z = [2 * x - y, x + y];
+    el.querySelector('[data-ctl]').innerHTML = `<div class="row c"><span class="lbl">${M('x')}</span>${stepper('x', x)}<span style="width:0.8em"></span><span class="lbl">${M('y')}</span>${stepper('y', y)}</div>`;
+    svg.innerHTML = A.grid() + `<circle cx="${A.X(5)}" cy="${A.Y(4)}" r="10" fill="none" stroke="${C_R}" stroke-width="1.6" stroke-dasharray="4 3"/>` +
+      `<text x="${A.X(5) + 13}" y="${A.Y(4) - 8}" font-size="12" fill="${C_R}">5 + 4i</text>` +
+      A.drop(z[0], z[1]) + A.pt(z[0], z[1], C_F, 'z', 6.5);
+    el.querySelector('[data-out]').innerHTML = `${Mw(`z = (${num(2 * x)} − ${y < 0 ? '(' + num(y) + ')' : y}) + (${num(x)} + ${y < 0 ? '(' + num(y) + ')' : y})i = ${zs(z)}`)}<br>
+      ${M(`Re z = ${num(z[0])}`)}, &nbsp;${M(`Im z = ${num(z[1])}`)}`;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, { ...st, z }, true);
+  }
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { st = init(); draw(); return; }
+    const b = e.target.closest('[data-s]'); if (!b) return;
+    st[b.dataset.s] = Math.max(-4, Math.min(4, st[b.dataset.s] + +b.dataset.v)); draw();
+  });
+  draw();
+}
+
+/* 4.3, 4.7, 4.8 — click the plane to choose one complex number */
+function simOne(el, cfg) {
+  const init = () => ({ z: cfg.start || [2, 1] });
+  let st = init();
+  const A = argand(cfg.R, 290, { click: cfg.click });
+  el.innerHTML = `<div class="xt">${cfg.title}</div>
+    <p class="note" style="margin:0 0 0.2em">Click the plane to choose ${M('z')}.</p>
+    <svg viewBox="0 0 400 290" class="vz" data-interactive style="cursor:crosshair" role="img" aria-label="Argand plane"></svg>
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg');
+  function draw() {
+    svg.innerHTML = A.grid() + cfg.draw(st.z, A);
+    el.querySelector('[data-out]').innerHTML = cfg.out(st.z);
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(cfg.goals, { z: st.z, a: st.z[0], b: st.z[1] }, true);
+  }
+  svg.addEventListener('click', e => { st.z = A.toZ(svgPoint(svg, e)); draw(); });
+  el.addEventListener('click', e => { if (e.target.closest('[data-goal]')) { st = init(); draw(); } });
+  draw();
+}
+const simPlace = el => simOne(el, {
+  title: 'Complex numbers as points', R: 5,
+  draw: (z, A) => A.drop(z[0], z[1]) + A.vec(0, 0, z[0], z[1], '#CBD5E1', 1.6) + A.pt(z[0], z[1], C_F, zs(z), 6.5),
+  out: z => `${M(`z = ${zs(z)}`)} is the point ${M(`(${num(z[0])}, ${num(z[1])})`)}, ${QUAD(z)}.<br>${M(`Re z = ${num(z[0])}`)}, &nbsp;${M(`Im z = ${num(z[1])}`)}`,
+  goals: [
+    { id: 'p1', text: `Place the number ${M('3i')}.`, test: s => s.a === 0 && s.b === 3, why: 'Re = 0, Im = 3: the point (0, 3) on the imaginary axis.' },
+    { id: 'p2', text: `Place a number in Quadrant III with ${M('Re z = Im z')}.`, test: s => s.a < 0 && s.a === s.b, why: 'For example −2 − 2i, on the line y = x.' },
+    { id: 'p3', text: `Place a real number less than ${M('−2')}.`, test: s => s.b === 0 && s.a < -2, why: 'Real numbers lie on the real axis.' },
+  ],
+});
+const simConj = el => simOne(el, {
+  title: 'The conjugate', R: 5,
+  draw: (z, A) => {
+    const c = cconj(z);
+    return (z[1] ? A.seg(z[0], z[1], c[0], c[1], '#94A3B8') : '') + A.vec(0, 0, z[0], z[1], C_F, 2.4) + A.vec(0, 0, c[0], c[1], C_R, 2.4) +
+      (z[1] ? A.pt(c[0], c[1], C_R, 'z̄', 6) : '') + A.pt(z[0], z[1], C_F, z[1] ? 'z' : 'z = z̄', 6);
+  },
+  out: z => { const [a, b] = z; return `${M(`z = ${zs(z)}`)}, &nbsp;${M(`z̄ = ${zs(cconj(z))}`)}<br>${M(`z + z̄ = ${num(2 * a)}`)}, &nbsp;${M(`z − z̄ = ${zs([0, 2 * b])}`)}<br>${M(`z z̄ = ${a < 0 ? '(' + num(a) + ')' : a}² + ${b < 0 ? '(' + num(b) + ')' : b}² = ${a * a + b * b}`)}`; },
+  goals: [
+    { id: 'j1', text: `Find a non-zero z with ${M('z̄ = z')}.`, test: s => s.b === 0 && s.a !== 0, why: 'b = −b means b = 0: z is real.' },
+    { id: 'j2', text: `Find a non-zero z with ${M('z̄ = −z')}.`, test: s => s.a === 0 && s.b !== 0, why: 'a = −a means a = 0: z is purely imaginary.' },
+    { id: 'j3', text: `Find z, on neither axis, with ${M('z z̄ = 25')}.`, test: s => s.a && s.b && s.a * s.a + s.b * s.b === 25, why: 'a² + b² = 25: for example 3 + 4i or −4 + 3i.' },
+  ],
+});
+const simMod = el => simOne(el, {
+  title: 'Modulus and argument', R: 5,
+  draw: (z, A) => {
+    const r = Math.sqrt(cabs2(z)), th = Math.atan2(z[1], z[0]);
+    return (r ? A.circ(r) : '') + A.drop(z[0], z[1]) + A.vec(0, 0, z[0], z[1], C_F, 3) + (r ? A.turn(0, th, AR, 24) : '') + A.pt(z[0], z[1], C_F, 'z', 6.5);
+  },
+  out: z => {
+    const n = cabs2(z);
+    if (!n) return `${M('z = 0')}: ${M('|z| = 0')}; the argument is not defined.`;
+    const r = rootStr(n), t = argStr(z), nice = !t.includes('rad'), ts = nice ? (t.startsWith('−') ? `(${t})` : t) : 'θ';
+    return `${M(`|${zs(z)}| = √(${z[0] < 0 ? '(' + num(z[0]) + ')' : z[0]}² + ${z[1] < 0 ? '(' + num(z[1]) + ')' : z[1]}²) = ${r}`)}<br>${M(`arg z = ${nice ? t : 'θ ≈ ' + t}`)}<br>${Mw(`z = ${r === '1' ? '' : r}(cos ${ts} + i sin ${ts})`)}`;
+  },
+  goals: [
+    { id: 'r1', text: `Find z, on neither axis, with ${M('|z| = 5')}.`, test: s => s.a && s.b && s.a * s.a + s.b * s.b === 25, why: 'a² + b² = 25: 3 + 4i, −4 − 3i, …' },
+    { id: 'r2', text: `Find z with argument ${M('3π/4')}.`, test: s => s.a < 0 && s.a === -s.b, why: 'On the line y = −x in Quadrant II, e.g. −2 + 2i.' },
+    { id: 'r3', text: `Find z in Quadrant III with ${M('|z| = √10')}.`, test: s => s.a < 0 && s.b < 0 && s.a * s.a + s.b * s.b === 10, why: '−1 − 3i or −3 − i.' },
+  ],
+});
+
+/* 4.4 and 4.9 — two complex numbers */
+function simPair(el, cfg) {
+  const init = () => ({ z1: cfg.z1.slice(), z2: cfg.z2.slice(), act: 1, op: cfg.ops[0] });
+  let st = init();
+  const A = argand(cfg.R, 290, { click: cfg.click });
+  el.innerHTML = `<div class="xt">${cfg.title}</div>
+    <div class="row c"><span class="lbl">Click the plane to move</span><button class="btn mth" data-act="1">z₁</button><button class="btn mth" data-act="2">z₂</button>
+      ${cfg.ops.length > 1 ? `<span style="width:0.6em"></span>${cfg.ops.map(o => `<button class="btn mth" data-op="${o}">${o}</button>`).join('')}` : ''}</div>
+    <svg viewBox="0 0 400 290" class="vz" data-interactive style="cursor:crosshair" role="img" aria-label="Two complex numbers and the result"></svg>
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg');
+  function draw() {
+    const { z1, z2, op } = st, r = op === '+' ? cadd(z1, z2) : op === '−' ? csub(z1, z2) : isZero(z2) ? null : cdiv(z1, z2);
+    el.querySelectorAll('[data-act]').forEach(b => b.classList.toggle('on', +b.dataset.act === st.act));
+    el.querySelectorAll('[data-op]').forEach(b => b.classList.toggle('on', b.dataset.op === op));
+    let g = A.grid();
+    if (op === '+') g += A.seg(z1[0], z1[1], r[0], r[1], '#94A3B8') + A.seg(z2[0], z2[1], r[0], r[1], '#94A3B8');
+    if (op === '−') g += A.vec(0, 0, -z2[0], -z2[1], '#94A3B8', 1.8, true) + A.seg(z2[0], z2[1], z1[0], z1[1], '#94A3B8') + A.seg(-z2[0], -z2[1], r[0], r[1], '#94A3B8');
+    g += A.vec(0, 0, z1[0], z1[1], C_A) + A.vec(0, 0, z2[0], z2[1], C_B);
+    if (r) g += A.vec(0, 0, r[0], r[1], C_F, 3.2);
+    g += A.pt(z1[0], z1[1], C_A, 'z₁', st.act === 1 ? 7.5 : 5.5) + A.pt(z2[0], z2[1], C_B, 'z₂', st.act === 2 ? 7.5 : 5.5);
+    if (r) g += A.pt(r[0], r[1], C_F, `z₁ ${op} z₂`, 6);
+    svg.innerHTML = g;
+    let o;
+    if (op === '÷') {
+      if (!r) o = `${M('z₂ = 0')}: division by zero is not defined.`;
+      else { const d = cabs2(z2), n = cmul(z1, cconj(z2)); o = `${Mw(`z₁/z₂ = ${pz(z1)}${pz(cconj(z2))}/${d}`)}<br>${Mw(`= ${pz(n)}/${d} = ${zs(r)}`)}`; }
+    } else o = Mw(`z₁ ${op} z₂ = ${pz(z1)} ${op} ${pz(z2)} = ${zs(r)}`);
+    el.querySelector('[data-out]').innerHTML = `${M(`z₁ = ${zs(z1)}`)}, &nbsp;${M(`z₂ = ${zs(z2)}`)}<br>${o}`;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(cfg.goals, { ...st, r }, true);
+  }
+  svg.addEventListener('click', e => { st['z' + st.act] = A.toZ(svgPoint(svg, e)); draw(); });
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { st = init(); draw(); return; }
+    const a = e.target.closest('[data-act]'); if (a) { st.act = +a.dataset.act; draw(); return; }
+    const o = e.target.closest('[data-op]'); if (o) { st.op = o.dataset.op; draw(); }
+  });
+  draw();
+}
+const simAdd = el => simPair(el, {
+  title: 'Adding and subtracting', R: 6, click: 3, z1: [2, 1], z2: [1, 3], ops: ['+', '−'],
+  goals: [
+    { id: 'd1', text: `Make ${M('z₁ + z₂ = 0')} with ${M('z₁ ≠ 0')}.`, test: s => s.op === '+' && isZero(s.r) && !isZero(s.z1), why: 'z₂ = −z₁: the reflection of z₁ in O.' },
+    { id: 'd2', text: `Make ${M('z₁ + z₂')} real, with neither ${M('z₁')} nor ${M('z₂')} real.`, test: s => s.op === '+' && s.r[1] === 0 && s.z1[1] !== 0 && s.z2[1] !== 0, why: 'The imaginary parts cancel: Im z₂ = −Im z₁.' },
+    { id: 'd3', text: `Choose ${M('−')} and make ${M('z₁ − z₂ = 2i')}.`, test: s => s.op === '−' && ceq(s.r, [0, 2]), why: 'z₁ sits 2 units straight above z₂.' },
+  ],
+});
+const simDiv = el => simPair(el, {
+  title: 'Dividing', R: 4, click: 4, z1: [3, 1], z2: [2, 1], ops: ['÷'],
+  goals: [
+    { id: 'q1', text: `Make ${M('z₁/z₂ = i')}.`, test: s => s.r && ceq(s.r, [0, 1]), why: 'z₁ = i z₂: z₂ turned through a right angle.' },
+    { id: 'q2', text: `Make ${M('z₁/z₂')} real and non-zero, with neither ${M('z₁')} nor ${M('z₂')} real.`, test: s => s.r && Math.abs(s.r[1]) < 1e-9 && !isZero(s.r) && s.z1[1] !== 0 && s.z2[1] !== 0, why: 'z₁ and z₂ lie on one line through O.' },
+    { id: 'q3', text: `Make ${M('z₁/z₂ = 1 − i')}.`, test: s => s.r && ceq(s.r, [1, -1]), why: 'z₁ = (1 − i)z₂, e.g. z₁ = 2, z₂ = 1 + i.' },
+  ],
+});
+
+/* 4.5 — multiplying */
+const WS = {
+  'i': { w: [0, 1], m: '1', t: 'π/2' }, '−1': { w: [-1, 0], m: '1', t: 'π' }, '−i': { w: [0, -1], m: '1', t: '−π/2' },
+  '2': { w: [2, 0], m: '2', t: '0' }, '1 + i': { w: [1, 1], m: '√2', t: 'π/4' }, '2i': { w: [0, 2], m: '2', t: 'π/2' },
+};
+function simMul(el) {
+  const init = () => ({ z: [2, 1], w: 'i' });
+  let st = init();
+  const A = argand(6, 290, { click: 3 });
+  const goals = [
+    { id: 'm1', text: `With ${M('w = i')}, make ${M('wz = −3')}.`, test: s => s.w === 'i' && ceq(s.z, [0, 3]), why: 'z = 3i, since i · 3i = 3i² = −3.' },
+    { id: 'm2', text: `With ${M('w = 1 + i')}, make ${M('wz = 2')}.`, test: s => s.w === '1 + i' && ceq(s.z, [1, -1]), why: 'z = 1 − i: (1 + i)(1 − i) = 1 − i² = 2.' },
+    { id: 'm3', text: `With ${M('w = i')}, find ${M('z ≠ 0')} with ${M('iz = z̄')}.`, test: s => s.w === 'i' && !isZero(s.z) && s.z[0] === -s.z[1], why: 'i(a + ib) = −b + ia = a − ib when b = −a, e.g. 1 − i.' },
+  ];
+  el.innerHTML = `<div class="xt">Multiplying</div>
+    <div class="row c"><span class="lbl">${M('w')} =</span>${Object.keys(WS).map(k => `<button class="btn mth" data-w="${k}">${k}</button>`).join('')}</div>
+    <p class="note" style="margin:0 0 0.2em">Click the plane to choose ${M('z')}.</p>
+    <svg viewBox="0 0 400 290" class="vz" data-interactive style="cursor:crosshair" role="img" aria-label="z and w times z on the Argand plane"></svg>
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg');
+  function draw() {
+    const W = WS[st.w], z = st.z, p = cmul(W.w, z), [a, b] = z, [c, d] = W.w;
+    el.querySelectorAll('[data-w]').forEach(x => x.classList.toggle('on', x.dataset.w === st.w));
+    let g = A.grid();
+    if (!isZero(z)) {
+      const t0 = Math.atan2(b, a); let t1 = t0 + Math.atan2(d, c);
+      g += A.circ(Math.sqrt(cabs2(z))) + A.turn(t0, t1, AR, 24);
+    }
+    g += A.vec(0, 0, a, b, C_A, 2.6) + A.vec(0, 0, p[0], p[1], C_F, 3) + A.pt(a, b, C_A, 'z', 6.5) + A.pt(p[0], p[1], C_F, 'wz', 6.5);
+    svg.innerHTML = g;
+    const ps = v => (v < 0 ? `(${num(v)})` : String(v + 0));
+    el.querySelector('[data-out]').innerHTML = `${Mw(`wz = (${st.w})${pz(z)} = (${num(c * a + 0)} − ${ps(d * b)}) + (${num(c * b + 0)} + ${ps(d * a)})i`)}<br>
+      ${Mw(`= ${zs(p)}`)} &nbsp; <span class="lbl">Length × ${W.m}, turned through ${W.t}.</span>`;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  svg.addEventListener('click', e => { st.z = A.toZ(svgPoint(svg, e)); draw(); });
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { st = init(); draw(); return; }
+    const b = e.target.closest('[data-w]'); if (b) { st.w = b.dataset.w; draw(); }
+  });
+  draw();
+}
+
+/* 4.6 — powers of i */
+function simPow(el) {
+  const init = () => ({ n: 1 });
+  let st = init();
+  const V = ['1', 'i', '−1', '−i'];
+  const goals = [
+    { id: 'w1', text: `Find ${M('n &gt; 10')} with ${M('iⁿ = −i')}.`, test: s => s.n > 10 && ((s.n % 4) + 4) % 4 === 3, why: 'n = 11, 15, 19, …: n leaves remainder 3 on division by 4.' },
+    { id: 'w2', text: `Find a negative n with ${M('iⁿ = i')}.`, test: s => s.n < 0 && ((s.n % 4) + 4) % 4 === 1, why: 'n = −3, −7, …: i⁻³ = i⁻⁴ · i = i.' },
+    { id: 'w3', text: `Find ${M('i')}<sup>103</sup>.`, test: s => s.n === 103, why: '103 = 4 × 25 + 3, so i¹⁰³ = i³ = −i.' },
+  ];
+  el.innerHTML = `<div class="xt">Powers of i</div>
+    <div class="row c"><span class="lbl">${M('n')}</span>${[-10, -1, 1, 10].map(v => `<button class="btn mth" data-d="${v}">${v > 0 ? '+' : '−'}${Math.abs(v)}</button>`).join('')}</div>
+    <svg viewBox="0 0 400 250" class="vz" role="img" aria-label="The four values of the powers of i"></svg>
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg');
+  function draw() {
+    const n = st.n, q = Math.floor(n / 4), r = n - 4 * q, cx = 200, cy = 125, R = 88;
+    const P = [[cx + R, cy], [cx, cy - R], [cx - R, cy], [cx, cy + R]];
+    let g = `<line x1="${cx - R - 40}" y1="${cy}" x2="${cx + R + 40}" y2="${cy}" stroke="#334155" stroke-width="1.3"/><line x1="${cx}" y1="${cy - R - 24}" x2="${cx}" y2="${cy + R + 24}" stroke="#334155" stroke-width="1.3"/>
+      <circle cx="${cx}" cy="${cy}" r="${R}" fill="rgba(15,118,110,0.04)" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+    if (r) {
+      const pts = [], id = 'pw' + (++PID);
+      for (let k = 0; k <= 40; k++) { const t = (PI / 2) * r * k / 40; pts.push(`${(cx + 40 * Math.cos(t)).toFixed(1)},${(cy - 40 * Math.sin(t)).toFixed(1)}`); }
+      g += `<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="${AR}"/></marker></defs><polyline points="${pts.join(' ')}" fill="none" stroke="${AR}" stroke-width="2.2" marker-end="url(#${id})"/>`;
+    }
+    P.forEach(([x, y], k) => {
+      const on = k === r;
+      g += `<circle cx="${x}" cy="${y}" r="${on ? 11 : 6}" fill="${on ? C_F : '#CBD5E1'}" stroke="#fff" stroke-width="2"/>
+        <text x="${x + [16, 14, -16, 14][k]}" y="${y + [-10, -6, -10, 18][k]}" text-anchor="${k === 2 ? 'end' : 'start'}" font-family="Cambria Math, serif" font-size="17" font-weight="700" fill="${on ? C_F : '#64748B'}">${V[k]}</text>`;
+    });
+    svg.innerHTML = g;
+    el.querySelector('[data-out]').innerHTML = `${M(`n = ${num(n)} = 4 × ${q < 0 ? '(' + num(q) + ')' : q} + ${r}`)}, so ${M('i')}<sup>${num(n)}</sup> ${M(`= i`)}<sup>${r}</sup> ${M(`= ${V[r]}`)}<br>
+      <span class="lbl">Four quarter turns make a full turn: ${M('i⁴ = 1')}.</span>`;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { st = init(); draw(); return; }
+    const b = e.target.closest('[data-d]'); if (!b) return;
+    st.n = Math.max(-60, Math.min(120, st.n + +b.dataset.d)); draw();
+  });
+  draw();
+}
+
+/* 4.10 — quadratic equations */
+function simQuad(el) {
+  const init = () => ({ a: 1, b: 2, c: 3 });
+  let st = init();
+  const goals = [
+    { id: 'k1', text: `Make an equation with roots ${M('±2i')}.`, test: s => s.b === 0 && s.c === 4 * s.a, why: 'x² + 4 = 0 (or any multiple of it).' },
+    { id: 'k2', text: 'Make an equation with a repeated root.', test: s => s.b * s.b === 4 * s.a * s.c, why: 'D = 0: for example x² + 2x + 1 = (x + 1)².' },
+    { id: 'k3', text: `Make an equation with roots ${M('1 ± 2i')}.`, test: s => s.b === -2 * s.a && s.c === 5 * s.a, why: 'Sum 2, product 5: x² − 2x + 5 = 0.' },
+  ];
+  el.innerHTML = `<div class="xt">Solving ${M('ax² + bx + c = 0')}</div><div data-ctl></div>
+    <svg viewBox="0 0 400 232" class="vz" role="img" aria-label="The graph of the quadratic and its roots on the Argand plane"></svg>
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg');
+  function draw() {
+    const { a, b, c } = st, D = b * b - 4 * a * c;
+    el.querySelector('[data-ctl]').innerHTML = `<div class="row c"><span class="lbl">${M('a')}</span>${stepper('a', a)}<span class="lbl">${M('b')}</span>${stepper('b', b)}<span class="lbl">${M('c')}</span>${stepper('c', c)}</div>`;
+    svg.innerHTML = quadSVG(a, b, c);
+    const eq = `${a === 1 ? '' : a}x²${b ? ` ${b < 0 ? '−' : '+'} ${Math.abs(b) === 1 ? '' : Math.abs(b)}x` : ''}${c ? ` ${c < 0 ? '−' : '+'} ${Math.abs(c)}` : ''} = 0`;
+    el.querySelector('[data-out]').innerHTML = `${M(eq)}: &nbsp;${M(`D = ${b < 0 ? '(' + num(b) + ')' : b}² − 4(${a})(${num(c)}) = ${num(D)}`)}<br>${Mw(quadRootStr(a, b, c))} &nbsp;<span class="lbl">${D < 0 ? 'complex: a conjugate pair' : D === 0 ? 'real and equal' : 'real and different'}</span>`;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { st = init(); draw(); return; }
+    const b = e.target.closest('[data-s]'); if (!b) return;
+    const k = b.dataset.s, lim = { a: [1, 3], b: [-6, 6], c: [-6, 12] }[k];
+    st[k] = Math.max(lim[0], Math.min(lim[1], st[k] + +b.dataset.v)); draw();
+  });
+  draw();
+}
+
+/* =====================================================================
+   End-of-chapter exercise
+   ===================================================================== */
+const pp = (...xs) => xs.map((x, k) => `<span class="pp">(${['i', 'ii', 'iii', 'iv', 'v', 'vi'][k]}) ${x}</span>`).join('');
+const EXERCISE = [
+  [ /* i and the form a + ib */
+    { q: `Write in the form ${M('a + ib')}:${pp(M('4 − √−49'), M('i¹¹ + i²¹'), M('i⁻²⁶'))}`, ans: `(i) ${M('4 − 7i')} (ii) ${M('i³ + i = −i + i = 0')} (iii) ${M('i⁻²⁶ = i⁻²⁸ · i² = −1')}` },
+    { q: `Find real x and y with ${M('(x − 2y) + (2x + y)i = 4 + 3i')}.`,
+      steps: [`Equate parts: ${M('x − 2y = 4')}, ${M('2x + y = 3')}.`, `From the second, ${M('y = 3 − 2x')}; then ${M('x − 6 + 4x = 4')}, so ${M('x = 2')}, ${M('y = −1')}.`] },
+    { q: `Find ${M('i + i² + i³ + … + i¹⁰⁰')}.`, ans: `The 100 terms form 25 blocks of four consecutive powers, each adding to ${M('0')}. The sum is ${M('0')}.` },
+    { q: `Find ${M('√−9 · √−16')}.`,
+      steps: [`${M('√−9 = 3i')}, ${M('√−16 = 4i')}.`, `The product is ${M('12i² = −12')}; not ${M('√144 = 12')}, since both numbers under the roots are negative.`] },
+    { q: `Find ${M('(1 + i)⁶')}.`, steps: [`${M('(1 + i)² = 1 + 2i + i² = 2i')}.`, `${M('(1 + i)⁶ = (2i)³ = 8i³ = −8i')}.`] },
+  ],
+  [ /* arithmetic */
+    { q: `Simplify ${M('(3 − 2i) + (−1 + 5i) − (4 − i)')}.`, ans: `${M('(3 − 1 − 4) + (−2 + 5 + 1)i = −2 + 4i')}.` },
+    { q: `Find ${M('(2 + 3i)(4 − i)')}.`, steps: [`${M('8 − 2i + 12i − 3i²')}.`, `${M('= 8 + 3 + 10i = 11 + 10i')}.`] },
+    { q: `Find ${M('(1 − 2i)³')}.`, steps: [`${M('(1 − 2i)² = 1 − 4i + 4i² = −3 − 4i')}.`, `${M('(−3 − 4i)(1 − 2i) = −3 + 6i − 4i + 8i² = −11 + 2i')}.`] },
+    { q: `Find the multiplicative inverse of ${M('5 + 12i')}.`, ans: `${M('z̄/|z|² = (5 − 12i)/169')}.` },
+    { q: `Write ${M('(5 + i)/(2 − 3i)')} in the form ${M('a + ib')}.`,
+      steps: [`Multiply above and below by ${M('2 + 3i')}: ${M('(5 + i)(2 + 3i)/(4 + 9)')}.`, `${M('= (10 + 15i + 2i + 3i²)/13 = (7 + 17i)/13')}.`] },
+  ],
+  [ /* conjugate, modulus, polar form */
+    { q: `${M('z = (1 + i)(2 − i)/(1 − i)')}. Find ${M('z̄')} and ${M('|z|')}.`,
+      steps: [`${M('(1 + i)(2 − i) = 2 + i − i² = 3 + i')}.`, `${M('(3 + i)/(1 − i) = (3 + i)(1 + i)/2 = (2 + 4i)/2 = 1 + 2i')}.`, `${M('z̄ = 1 − 2i')}, ${M('|z| = √5')}.`] },
+    { q: `Find z if ${M('z + 2z̄ = 6 − i')}.`,
+      steps: [`Put ${M('z = a + ib')}: ${M('a + ib + 2a − 2ib = 3a − ib')}.`, `${M('3a = 6')}, ${M('−b = −1')}: ${M('z = 2 + i')}.`] },
+    { q: `${M('|z₁| = 2')} and ${M('|z₂| = 5')}. Find ${M('|z₁z₂²|')} and ${M('|z₁/z₂|')}.`, ans: `${M('2 × 5² = 50')} and ${M('2/5')}.` },
+    { q: `Write ${M('−1 + i√3')} in polar form.`,
+      steps: [`${M('r = √(1 + 3) = 2')}.`, `${M('cos θ = −1/2')}, ${M('sin θ = √3/2')}: ${M('θ = 2π/3')}.`, `${M('−1 + i√3 = 2(cos 2π/3 + i sin 2π/3)')}.`] },
+    { q: `Write ${M('−4i')} in polar form.`, ans: `${M('r = 4')}, ${M('θ = −π/2')}: ${M('4(cos(−π/2) + i sin(−π/2))')}.` },
+    { q: `Describe the points z with ${M('|z − (1 + i)| = 2')}.`,
+      steps: [`${M('|z − w|')} is the distance between the points z and w.`, `So z is at distance 2 from ${M('(1, 1)')}: the circle with centre ${M('1 + i')} and radius 2.`] },
+  ],
+  [ /* quadratic equations */
+    { q: `Solve ${M('x² + 9 = 0')}.`, ans: `${M('x² = −9')}, ${M('x = ±3i')}.` },
+    { q: `Solve ${M('x² − 4x + 13 = 0')}.`, steps: [`${M('D = 16 − 52 = −36')}.`, `${M('x = (4 ± 6i)/2 = 2 ± 3i')}.`] },
+    { q: `Solve ${M('2x² + 2x + 1 = 0')}.`, steps: [`${M('D = 4 − 8 = −4')}.`, `${M('x = (−2 ± 2i)/4 = −1/2 ± i/2')}.`] },
+    { q: `Find a quadratic equation with real coefficients that has ${M('3 − 2i')} as a root.`,
+      steps: [`The other root is the conjugate, ${M('3 + 2i')}.`, `Sum ${M('6')}, product ${M('9 + 4 = 13')}.`, `${M('x² − 6x + 13 = 0')}.`] },
+  ],
+];
+
+function exercisePage(body, part) {
+  const start = EXERCISE.slice(0, part).reduce((n, g) => n + g.length, 1);
+  body.innerHTML = `${part === 0 ? '<h2 class="pt">Exercise</h2>' : ''}<ol class="exl" start="${start}">${EXERCISE[part].map((x, k) =>
+    `<li data-x="${k}"><div>${x.q}</div><button class="sol-b">${x.steps ? 'Solution' : 'Answer'}</button><div class="sol" hidden></div></li>`).join('')}</ol>`;
+  body.addEventListener('click', e => {
+    const li = e.target.closest('li[data-x]'); if (!li) return;
+    const x = EXERCISE[part][+li.dataset.x], box = li.querySelector('.sol'), btn = li.querySelector('.sol-b');
+    let shown = +(box.dataset.n || 0);
+    if (e.target.closest('.sol-b')) {
+      if (!box.hidden) { box.hidden = true; btn.classList.remove('on'); markOpen(body); return; }
+      box.hidden = false; btn.classList.add('on'); if (!shown) shown = 1;
+    } else if (e.target.closest('[data-more]')) shown++;
+    else if (e.target.closest('[data-all]')) shown = x.steps.length;
+    else return;
+    box.dataset.n = shown;
+    box.innerHTML = x.steps
+      ? x.steps.slice(0, shown).map(s => `<p class="st">${s}</p>`).join('') +
+        (shown < x.steps.length ? `<div class="nx"><button data-more>Next step ▸</button><button data-all>Show all</button></div>` : '')
+      : x.ans;
+    reveal(box);
+  });
+}
+
+/* =====================================================================
+   Content
+   ===================================================================== */
+const res = (head, body) => `<div class="res"><div class="res-h"><span class="res-k">▶</span><span><span class="res-t">Result</span> &nbsp;${head}</span></div><div class="res-b">${body}</div></div>`;
+const sections = [
+  { n: '4.1', t: 'The Imaginary Unit', toc: 'The imaginary unit', fig: 'noreal',
+    left: `<p class="lead">No real number has a negative square.</p>
+      <div class="def"><p>We bring in a new number <b>i</b> with ${M('i² = −1')}. For a real ${M('a &gt; 0')}, ${M('√−a = i√a')}.</p></div>
+      <div data-fig></div>
+      ${res(`${M('√a · √b = √(ab)')} fails when a and b are both negative.`, `<p>${M('√−4 · √−9 = (2i)(3i) = 6i² = −6')}, while ${M('√((−4)(−9)) = √36 = 6')}.</p><p>The rule holds when at least one of a, b is not negative.</p>`)}
+      <div class="ex"><div class="ex-h">Example</div><p>${M('√−50 = i√50 = 5i√2')}.</p></div>`,
+    quick: { q: `${M('√−16 + √−9')} equals`, o: ['7i', '−7', '7', '5i'], a: 0, w: '4i + 3i = 7i.' },
+    sim: simRoot },
+  { n: '4.2', t: 'Complex Numbers', toc: 'Complex numbers', fig: 'parts',
+    left: `<div class="def"><p>A <b>complex number</b> is ${M('z = a + ib')} with a and b real: a is the <b>real part</b> ${M('Re z')}, b the <b>imaginary part</b> ${M('Im z')}. The set of all of them is ${M('C')}.</p></div>
+      <div data-fig></div>
+      <ul class="facts"><li>${M('b = 0')}: z is real, so ${M('R ⊂ C')}. ${M('a = 0, b ≠ 0')}: z is <b>purely imaginary</b>.</li><li>${M('a + ib = c + id')} exactly when ${M('a = c')} and ${M('b = d')}.</li></ul>
+      <div class="ex"><div class="ex-h">Example</div><p>${M('(x + y) + (x − y)i = 7 + i')} gives ${M('x + y = 7')}, ${M('x − y = 1')}: ${M('x = 4')}, ${M('y = 3')}.</p></div>`,
+    quick: { q: `${M('Im(3 − 5i)')} is`, o: ['−5', '5', '−5i', '3'], a: 0, w: 'The imaginary part is the real number multiplying i.' },
+    sim: simParts },
+  { n: '4.3', t: 'The Argand Plane', toc: 'The Argand plane', fig: 'argand',
+    left: `<div class="def"><p>Draw ${M('a + ib')} as the point ${M('(a, b)')}. The x-axis then holds the real numbers (the <b>real axis</b>), the y-axis the purely imaginary ones (the <b>imaginary axis</b>). This is the <b>Argand plane</b>.</p></div>
+      <div data-fig></div>
+      <ul class="facts"><li>Each complex number gives one point, and each point one complex number.</li><li>${M('z')} and ${M('−z')} are reflections of each other in ${M('O')}.</li></ul>`,
+    quick: { q: `The point ${M('(−2, 5)')} stands for`, o: ['−2 + 5i', '5 − 2i', '−2 − 5i', '2 + 5i'], a: 0, w: 'First coordinate real, second imaginary.' },
+    sim: simPlace },
+  { n: '4.4', t: 'Addition and Subtraction', toc: 'Addition and subtraction', fig: 'add',
+    left: `<div class="def"><p>${M('(a + ib) + (c + id) = (a + c) + i(b + d)')}, and ${M('z₁ − z₂ = z₁ + (−z₂)')}: add or subtract the real parts and the imaginary parts.</p></div>
+      <div data-fig></div>
+      ${res('Addition obeys the same laws as for real numbers.', `<p>It is commutative and associative, ${M('0')} is the identity, and ${M('−z = −a − ib')} is the additive inverse of ${M('z')}.</p><p>Each law holds because it holds for the real parts and for the imaginary parts separately.</p>`)}
+      <div class="ex"><div class="ex-h">Example</div><p>${M('(2 + 3i) − (5 − i) = −3 + 4i')}.</p></div>`,
+    quick: { q: `${M('(4 − i) + (−4 + 3i)')} is`, o: ['2i', '8 + 2i', '−4i', '0'], a: 0, w: 'Real parts 4 − 4 = 0, imaginary parts −1 + 3 = 2.' },
+    sim: simAdd },
+  { n: '4.5', t: 'Multiplication', toc: 'Multiplication', fig: 'rot',
+    left: `<div class="def"><p>${Mw('(a + ib)(c + id) = (ac − bd) + i(ad + bc)')}: multiply out and use ${M('i² = −1')}.</p></div>
+      <div data-fig></div>
+      ${res(`Multiplying by ${M('i')} turns z through a right angle about O.`, `<p>${M('i(a + ib) = −b + ia')}: the point ${M('(a, b)')} goes to ${M('(−b, a)')}.</p><p>Both are at distance ${M('√(a² + b²)')} from O, and ${M('a(−b) + b(a) = 0')}, so the two lines from O are perpendicular.</p>`)}
+      <div class="ex"><div class="ex-h">Example</div><p>${Mw('(3 + 2i)(1 − 4i) = 3 − 12i + 2i − 8i² = 11 − 10i')}.</p></div>`,
+    quick: { q: `${M('(1 + i)²')} is`, o: ['2i', '2', '0', '1 − i'], a: 0, w: '1 + 2i + i² = 2i.' },
+    sim: simMul },
+  { n: '4.6', t: 'Powers of i', toc: 'Powers of i', fig: 'pow',
+    left: `<div class="def"><p>${M('i¹ = i')}, ${M('i² = −1')}, ${M('i³ = −i')}, ${M('i⁴ = 1')}, and then the values repeat. If ${M('n = 4q + r')} with ${M('0 ≤ r ≤ 3')}, then ${M('iⁿ = iʳ')}.</p></div>
+      <div data-fig></div>
+      <ul class="facts"><li>${M('i⁻¹ = 1/i = −i')}, since ${M('i(−i) = 1')}.</li><li>Four consecutive powers add to ${M('0')}: ${M('iⁿ(1 + i − 1 − i) = 0')}.</li></ul>
+      <div class="ex"><div class="ex-h">Examples</div><p>${M('i⁵⁰ = i⁴⁸ · i² = −1')}; ${M('i⁻⁵ = i⁻⁸ · i³ = −i')}.</p></div>`,
+    quick: { q: `${M('i³⁵')} is`, o: ['−i', 'i', '1', '−1'], a: 0, w: '35 = 4 × 8 + 3, and i³ = −i.' },
+    sim: simPow },
+  { n: '4.7', t: 'The Conjugate', toc: 'The conjugate', fig: 'conj',
+    left: `<div class="def"><p>The <b>conjugate</b> of ${M('z = a + ib')} is ${M('z̄ = a − ib')}, the reflection of z in the real axis.</p></div>
+      <div data-fig></div>
+      <ul class="facts"><li>${M('z + z̄ = 2 Re z')}, &nbsp;${M('z − z̄ = 2i Im z')}.</li><li>${M('z z̄ = a² + b²')}: real and never negative.</li><li>The conjugate of a sum, difference, product or quotient is the sum, difference, product or quotient of the conjugates.</li></ul>
+      <div class="ex"><div class="ex-h">Example</div><p>${M('z = 4 − 3i')}: ${M('z̄ = 4 + 3i')}, ${M('z z̄ = 16 + 9 = 25')}.</p></div>`,
+    quick: { q: `The conjugate of ${M('−2 − 7i')} is`, o: ['−2 + 7i', '2 + 7i', '2 − 7i', '7 − 2i'], a: 0, w: 'Change the sign of the imaginary part only.' },
+    sim: simConj },
+  { n: '4.8', t: 'Modulus and Polar Form', toc: 'Modulus and polar form', fig: 'mod',
+    left: `<div class="def"><p>The <b>modulus</b> ${M('|z| = √(a² + b²)')} is the distance of z from O. If z makes the angle θ with the positive real axis, θ is an <b>argument</b> of z and ${M('z = r(cos θ + i sin θ)')}, ${M('r = |z|')}: the <b>polar form</b>. The argument in ${M('(−π, π]')} is the principal one.</p></div>
+      <div data-fig></div>
+      ${res(`${M('|z₁z₂| = |z₁| |z₂|')}.`, `<p>${M('|z|² = z z̄')}. So ${M('|z₁z₂|² = z₁z₂ · z̄₁z̄₂ = (z₁z̄₁)(z₂z̄₂) = |z₁|²|z₂|²')}.</p><p>Take square roots.</p>`)}`,
+    quick: { q: `${M('|5 − 12i|')} is`, o: ['13', '17', '7', '√119'], a: 0, w: '√(25 + 144) = √169 = 13.' },
+    sim: simMod },
+  { n: '4.9', t: 'Division', toc: 'Division', fig: 'div',
+    left: `<div class="def"><p>For ${M('z = a + ib ≠ 0')}, ${Mw('z⁻¹ = 1/z = z̄/|z|² = (a − ib)/(a² + b²)')}. To find ${M('z₁/z₂')}, multiply above and below by ${M('z̄₂')}.</p></div>
+      <div data-fig></div>
+      ${res(`${M('z̄/|z|²')} is the inverse of ${M('z')}.`, `<p>${M('z z̄ = |z|²')}, a positive real number when ${M('z ≠ 0')}.</p><p>Dividing by it, ${M('z · (z̄/|z|²) = 1')}.</p>`)}
+      <div class="ex"><div class="ex-h">Example</div><p>${Mw('(2 + i)/(1 − i) = (2 + i)(1 + i)/2 = (1 + 3i)/2')}.</p></div>`,
+    quick: { q: `${M('1/i')} is`, o: ['−i', 'i', '1', '−1'], a: 0, w: 'i · (−i) = −i² = 1.' },
+    sim: simDiv },
+  { n: '4.10', t: 'Quadratic Equations', toc: 'Quadratic equations', fig: 'quad',
+    left: `<div class="def"><p>The roots of ${M('ax² + bx + c = 0')} (a, b, c real, ${M('a ≠ 0')}) are ${M('x = (−b ± √D)/2a')}, ${M('D = b² − 4ac')}. When ${M('D &lt; 0')}, ${M('√D = i√(−D)')} and the roots are complex.</p></div>
+      <div data-fig></div>
+      ${res('Complex roots come in conjugate pairs.', `<p>When ${M('D &lt; 0')} the roots are ${M('p ± iq')}, with ${M('p = −b/2a')} and ${M('q = √(−D)/2a')}: each is the conjugate of the other.</p><p>Their sum ${M('−b/a')} and product ${M('c/a')} are real.</p>`)}
+      <div class="ex"><div class="ex-h">Example</div><p>${M('x² + 2x + 5 = 0')}: ${M('D = −16')}, ${M('x = (−2 ± 4i)/2 = −1 ± 2i')}.</p></div>`,
+    quick: { q: `The roots of ${M('x² + 4 = 0')} are`, o: ['±2i', '±2', '±4i', '2 ± i'], a: 0, w: 'x² = −4, so x = ±2i.' },
+    sim: simQuad },
+];
+
+const summaryHTML = `<h2 class="pt">Summary</h2>
+  <ul class="sumlist">
+    <li>${M('i² = −1')}; for ${M('a &gt; 0')}, ${M('√−a = i√a')}. ${M('iⁿ')} repeats with period 4.</li>
+    <li>A complex number is ${M('a + ib')}, a and b real; it is the point ${M('(a, b)')} of the Argand plane.</li>
+    <li>Add and subtract part by part; multiply out with ${M('i² = −1')}. Multiplying by ${M('i')} is a quarter turn.</li>
+    <li>${M('z̄ = a − ib')}; ${M('z z̄ = |z|² = a² + b²')}; ${M('z⁻¹ = z̄/|z|²')}.</li>
+    <li>${M('z = r(cos θ + i sin θ)')}, with ${M('r = |z|')} and θ an argument of z; ${M('|z₁z₂| = |z₁||z₂|')}.</li>
+    <li>When ${M('b² − 4ac &lt; 0')}, ${M('ax² + bx + c = 0')} has the conjugate roots ${M('(−b ± i√(4ac − b²))/2a')}.</li>
+  </ul>`;
+
+const OPENER = (() => {
+  const A = argand(3, 200), P = [[2, 1], [-1, 2], [-2, -1], [1, -2]], C = [C_A, C_F, C_B, C_R];
+  return `<div class="opener"><div class="op-k">Chapter 4</div><div class="op-t" style="font-size:min(2.6em, 8vw)">Complex Numbers and Quadratic Equations</div>
+    <svg viewBox="0 0 400 200" class="vz" style="max-height:9em;margin:0.3em 0 0.8em" aria-hidden="true">${A.grid(false)}${A.circ(Math.sqrt(5))}
+      ${P.map((p, k) => A.vec(0, 0, p[0], p[1], C[k], 2.6)).join('')}${P.map((p, k) => A.pt(p[0], p[1], C[k], '', 6)).join('')}</svg>
+    <p class="op-p">The equation ${M('x² + 1 = 0')} has no real root. Adding one new number ${M('i')}, with ${M('i² = −1')}, gives a larger system in which every quadratic equation can be solved. This chapter builds these complex numbers, does arithmetic with them, draws them as points of a plane, and solves quadratic equations with a negative discriminant.</p></div>`;
+})();
+const REFS = `<h2 class="pt">References</h2><ol class="refs"><li><i>Mathematics: Textbook for Class XI</i>, Chapter 4 “Complex Numbers and Quadratic Equations”. National Council of Educational Research and Training (NCERT), New Delhi. Reprint 2026–27.</li></ol>`;
+const ENDPAGE = `<div class="opener" style="align-items:center;text-align:center"><svg viewBox="0 0 120 60" style="width:5em" aria-hidden="true"><circle cx="60" cy="30" r="22" fill="none" stroke="#B45309" stroke-width="3"/><circle cx="82" cy="30" r="4" fill="#B45309"/><circle cx="60" cy="8" r="4" fill="#B45309"/></svg>
+  <div class="op-k" style="margin-top:0.6em">End of Chapter 4</div>
+  <div class="row c" style="margin-top:0.8em"><button class="btn" data-go="0">Chapter contents</button><a class="btn" href="intermediate-maths-11.html#p4" style="text-decoration:none">Book contents</a></div></div>`;
+const SEC_GOALS = { 0: ['e1', 'e2', 'e3'], 1: ['c1', 'c2', 'c3'], 2: ['p1', 'p2', 'p3'], 3: ['d1', 'd2', 'd3'], 4: ['m1', 'm2', 'm3'], 5: ['w1', 'w2', 'w3'], 6: ['j1', 'j2', 'j3'], 7: ['r1', 'r2', 'r3'], 8: ['q1', 'q2', 'q3'], 9: ['k1', 'k2', 'k3'] };
+
+
+
+/* =====================================================================
+   Assemble pages
+   ===================================================================== */
+const pages = [];
+pages.push({ kind: 'toc' });
+pages.push({ kind: 'opener' });
+sections.forEach(s => { pages.push({ kind: 'concept', s }); pages.push({ kind: 'explore', s }); });
+pages.push({ kind: 'summary' });
+EXERCISE.forEach((_, part) => pages.push({ kind: 'ex', part }));
+pages.push({ kind: 'refs' });
+pages.push({ kind: 'end' });
+
+let book = $('#book');
+const wrap = $('#bookWrap');
+const STOP = 'button, input, select, textarea, a, label, [data-interactive], .row, .sel, .steps, .two, .qc, .qcard, .toc, .goals, .grid, .tiles, .out, .opt, .res, .exl';
+
+/* result blocks open and close on a click anywhere in the block */
+wrap.addEventListener('click', e => {
+  const r = e.target.closest('.res'); if (!r) return;
+  r.classList.toggle('open');
+  if (r.classList.contains('open')) reveal(r); else markOpen(r.closest('.pbody'));
+});
+
+pages.forEach((p, i) => {
+  const page = document.createElement('div');
+  page.className = 'page';
+  const inner = document.createElement('div');
+  inner.className = 'page-in';
+  const isLeft = i % 2 === 0;
+  let rh = '<span>&nbsp;</span>';
+  if (p.kind === 'concept' || p.kind === 'explore') rh = isLeft ? '<span>Chapter 4 · Complex Numbers and Quadratic Equations</span><span></span>' : `<span></span><span>${p.s.n} ${p.s.t}</span>`;
+  else if (p.kind === 'summary' || p.kind === 'ex') rh = isLeft ? '<span>Chapter 4 · Complex Numbers and Quadratic Equations</span><span></span>' : `<span></span><span>${p.kind === 'ex' ? 'Exercise' : 'Summary'}</span>`;
+  inner.innerHTML = `<div class="rh">${rh}</div><div class="pbody"></div><div class="pfoot">${p.kind === 'toc' || p.kind === 'opener' || p.kind === 'end' ? '&nbsp;' : i + 1}</div>`;
+  const body = inner.querySelector('.pbody');
+  page.appendChild(inner);
+  book.appendChild(page);
+
+  if (p.kind === 'toc') {
+    const sum = pages.findIndex(q => q.kind === 'summary'), ref = pages.findIndex(q => q.kind === 'refs');
+    body.innerHTML = `<h1 class="cover-t">Contents</h1>
+      <ol class="toc">
+        <li class="toc-ch"><button data-go="1"><span class="tk"></span><span class="tn">4</span><span class="tl">Complex Numbers and Quadratic Equations</span><span class="dl"></span><span class="tp">3</span></button></li>
+        ${sections.map((s, k) => `<li><button data-go="${2 + 2 * k}"><span class="tk" data-tick="${k}"></span><span class="tn">${s.n}</span><span class="tl">${s.toc}</span><span class="dl"></span><span class="tp">${3 + 2 * k}</span></button></li>`).join('')}
+        <li><button data-go="${sum}"><span class="tk" data-tick="q"></span><span class="tn"></span><span class="tl">Summary and exercise</span><span class="dl"></span><span class="tp">${sum + 1}</span></button></li>
+        <li class="toc-ch"><button data-go="${ref}"><span class="tk"></span><span class="tn"></span><span class="tl">References</span><span class="dl"></span><span class="tp">${ref + 1}</span></button></li>
+      </ol>`;
+  } else if (p.kind === 'opener') {
+    body.innerHTML = OPENER;
+  } else if (p.kind === 'concept') {
+    const s = p.s;
+    body.innerHTML = `<h2 class="pt"><span class="pn">${s.n}</span>${s.t}</h2>${s.left}<div class="grow"></div><div data-q></div>`;
+    const f = body.querySelector('[data-fig]');
+    if (f && FIGS[s.fig]) { f.className = 'fig'; FIGS[s.fig](f); }
+    if (s.quick) quick(body.querySelector('[data-q]'), s.quick);
+  } else if (p.kind === 'explore') {
+    p.s.sim(body);
+    (p.s.more || []).forEach(q => { const d = document.createElement('div'); body.appendChild(d); quick(d, q); });
+  } else if (p.kind === 'summary') {
+    body.innerHTML = summaryHTML;
+  } else if (p.kind === 'ex') {
+    exercisePage(body, p.part);
+  } else if (p.kind === 'refs') {
+    body.innerHTML = REFS;
+  } else if (p.kind === 'end') {
+    body.innerHTML = ENDPAGE;
+  }
+  page.addEventListener('mousedown', e => { if (e.target.closest(STOP)) e.stopPropagation(); });
+  page.addEventListener('touchstart', e => { if (e.target.closest(STOP)) e.stopPropagation(); }, { passive: true });
+});
+
+const pageEls = [...book.querySelectorAll('.page')];
+const secGoals = SEC_GOALS;
+refreshContents = () => {
+  sections.forEach((s, k) => {
+    const t = pageEls[0].querySelector(`[data-tick="${k}"]`); if (!t) return;
+    const pg = 2 + 2 * k, seen = progress.visited[pg] || progress.visited[pg + 1];
+    t.textContent = secGoals[k] ? (secGoals[k].every(g => progress.goals[g]) ? '✓' : (seen ? '·' : '')) : (seen ? '✓' : '');
+  });
+  const q = pageEls[0].querySelector('[data-tick="q"]');
+  if (q) q.textContent = pages.some((p, k) => p.kind === 'ex' && progress.visited[k]) ? '✓' : '';
+};
+refreshContents();
+
+/* =====================================================================
+   Page-turn engine and sizing
+   ===================================================================== */
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const coarse = window.matchMedia('(pointer: coarse)').matches;
+const hashPage = (() => { const m = /^#p(\d+)$/.exec(location.hash); return m ? Math.min(Math.max(+m[1] - 1, 0), pages.length - 1) : 0; })();
+let pageFlip = null, flipState = 'read', fitW = 0, fitH = 0, fitTop = 0;
+
+/* size the book to the space it has (window, rotated phone or full screen) and fit one type size to every page */
+function layout() {
+const availW = wrap.clientWidth - 24;
+/* on phones (upright or turned) the site header scrolls away and the book fills the screen below its controls */
+const small = window.innerWidth < 700 || window.innerHeight < 560;
+const top = small ? $('.book-topbar').offsetHeight : Math.max(wrap.getBoundingClientRect().top + window.scrollY, 0);
+const availH = window.innerHeight - top - 14;
+/* two pages side by side only on a wide screen that is not taller than it is wide; otherwise one large page */
+const portrait = availW < 1076 || availH > availW;
+let pw, ph, fs;
+if (portrait) {
+  pw = Math.min(availW, 760); ph = Math.max(Math.min(availH, 1150), small ? 340 : 520);
+  fs = Math.max(14.5, Math.min(18.5, pw / 23, ph / 32));
+} else {
+  pw = Math.min(Math.floor(availW / 2), 960); ph = Math.max(Math.min(availH, 1240, Math.round(pw * 1.42)), 500);
+  fs = Math.max(14.5, Math.min(23, pw / 38, ph / 34));
+}
+fitW = wrap.clientWidth; fitH = window.innerHeight; fitTop = top;
+book.style.setProperty('--fs', fs.toFixed(2) + 'px');
+book.style.width = '100%';
+book.style.maxWidth = (portrait ? pw : pw * 2) + 'px';
+book.style.height = ph + 'px';
+/* one type size for the whole book: the largest at which every page fits, with a line to spare */
+{
+  const all = pageEls;
+  const need = (pg, f) => {
+    pg.style.cssText = `position:absolute;left:-9999px;top:0;visibility:hidden;width:${pw}px;height:${ph}px`;
+    const b = pg.querySelector('.pbody');
+    pg.querySelector('.page-in').style.fontSize = f + 'px';
+    const room = b.clientHeight; b.style.flex = 'none'; b.style.height = 'auto';
+    const r = b.scrollHeight / (room - f * 0.6);
+    b.style.flex = ''; b.style.height = ''; pg.style.cssText = '';
+    return r;
+  };
+  /* measure with every proof and solution closed, and diagrams at their base size */
+  book.classList.add('measuring');
+  all.forEach(pg => pg.querySelector('.page-in').style.removeProperty('--vzh'));
+  let f = fs * 1.1;
+  const floor = Math.min(fs * 0.8, 13.5);
+  while (f > floor && all.some(pg => need(pg, f) > 1)) f -= 0.1;
+  /* a very small screen: rather than overflow, the page grows a little taller than the screen */
+  while (ph < 1600 && all.some(pg => need(pg, f) > 1)) ph += 16;
+  book.style.height = ph + 'px';
+  all.forEach(pg => { pg.querySelector('.page-in').style.fontSize = f + 'px'; });
+  /* a page with room to spare lets its diagrams grow into it, keeping two lines free for answers that appear */
+  all.forEach(pg => {
+    if (!pg.querySelector('.vz')) return;
+    let h = 12.5;
+    const inn = pg.querySelector('.page-in');
+    while (h < 19) { inn.style.setProperty('--vzh', (h + 0.5) + 'em'); if (need(pg, f) > 0.94) break; h += 0.5; }
+    inn.style.setProperty('--vzh', h + 'em');
+  });
+  book.classList.remove('measuring');
+}
+
+return { pw, ph, portrait, availW };
+}
+
+function build(start) {
+  const { pw, ph, portrait, availW } = layout();
+  pageFlip = new St.PageFlip(book, {
+    width: pw, height: ph, size: 'stretch',
+    /* in single-page mode the minimum must exceed half the available width, or the library shows two narrow pages */
+    minWidth: portrait ? Math.min(pw, Math.ceil(availW / 2) + 1) : Math.floor(pw * 0.9), maxWidth: pw,
+    minHeight: 300, maxHeight: ph,
+    usePortrait: true, showCover: false, autoSize: true,
+    mobileScrollSupport: true, disableFlipByClick: true, showPageCorners: false,
+    flippingTime: reduce ? 350 : 850, maxShadowOpacity: 0.45, startPage: start,
+  });
+  pageFlip.loadFromHTML(pageEls);
+  window.pageFlip = pageFlip;
+  flipState = 'read';
+  pageFlip.on('flip', e => onPage(e.data));
+  pageFlip.on('changeOrientation', () => { sideClasses(); onPage(pageFlip.getCurrentPageIndex()); });
+  pageFlip.on('changeState', e => { flipState = e.data; });
+  sideClasses();
+  onPage(pageFlip.getCurrentPageIndex());
+}
+
+/* re-fit in place, keeping the open page and every activity as it is (a reload would also leave full screen) */
+function rebuild() {
+  if (flipState !== 'read') { setTimeout(rebuild, 300); return; }
+  const cur = pageFlip.getCurrentPageIndex();
+  pageFlip.destroy();
+  book = document.createElement('div'); book.id = 'book';
+  wrap.appendChild(book);
+  pageEls.forEach(el => { el.removeAttribute('style'); el.className = 'page'; book.appendChild(el); });
+  build(cur);
+}
+
+function sideClasses() {
+  const land = pageFlip.getOrientation() === 'landscape';
+  pageEls.forEach((el, i) => { el.classList.toggle('left', land && i % 2 === 0); el.classList.toggle('right', !land || i % 2 === 1); });
+}
+function onPage(i) {
+  const n = pages.length, land = pageFlip.getOrientation() === 'landscape';
+  const l = land ? i - (i % 2) : i;
+  $('#pageCounter').textContent = land && l + 1 < n ? `${l + 1}–${l + 2} / ${n}` : `${l + 1} / ${n}`;
+  [l, land ? l + 1 : l].forEach(k => { if (k < n) progress.visited[k] = true; });
+  save(); refreshContents();
+  history.replaceState(null, '', '#p' + (i + 1));
+}
+build(hashPage);
+
+$('#btnNext').addEventListener('click', () => pageFlip.flipNext('bottom'));
+$('#btnPrev').addEventListener('click', () => pageFlip.flipPrev('bottom'));
+$('#btnToc').addEventListener('click', () => pageFlip.flip(0, 'bottom'));
+wrap.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) pageFlip.flip(+g.dataset.go, 'bottom'); });
+document.addEventListener('keydown', e => {
+  if ((e.target.closest && e.target.closest('input, textarea, select')) || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFull(); return; }
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); pageFlip.flipNext('bottom'); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); pageFlip.flipPrev('bottom'); }
+  else if (e.key === 'Home') { e.preventDefault(); pageFlip.flip(0, 'bottom'); }
+});
+
+function canScroll(t, dy) {
+  for (let n = t; n && n !== wrap; n = n.parentElement) {
+    if (n.scrollHeight > n.clientHeight + 2) {
+      const oy = getComputedStyle(n).overflowY;
+      if ((oy === 'auto' || oy === 'scroll') && ((dy > 0 && n.scrollTop + n.clientHeight < n.scrollHeight - 1) || (dy < 0 && n.scrollTop > 0))) return true;
+    }
+  }
+  return false;
+}
+let wheelAcc = 0, wheelLock = 0;
+wrap.addEventListener('wheel', e => {
+  if (e.ctrlKey) return;
+  const d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+  if (canScroll(e.target, d)) return;
+  e.preventDefault();
+  const now = Date.now();
+  if (now < wheelLock || flipState !== 'read') { wheelAcc = 0; return; }
+  wheelAcc += d;
+  if (Math.abs(wheelAcc) > 40) { wheelAcc > 0 ? pageFlip.flipNext('bottom') : pageFlip.flipPrev('bottom'); wheelAcc = 0; wheelLock = now + (reduce ? 450 : 1000); }
+}, { passive: false });
+
+/* when the window, the phone's orientation or full screen changes the space, fit the book again */
+let rT;
+function refit(force) {
+  clearTimeout(rT);
+  rT = setTimeout(() => {
+    const hTol = coarse && !force ? 140 : 24;   /* phone address bars change the height while scrolling */
+    const small = window.innerWidth < 700 || window.innerHeight < 560;
+    const top = small ? $('.book-topbar').offsetHeight : Math.max(wrap.getBoundingClientRect().top + window.scrollY, 0);
+    if (force || Math.abs(wrap.clientWidth - fitW) > 24 || Math.abs(window.innerHeight - fitH) > hTol || Math.abs(top - fitTop) > 8) rebuild();
+  }, 250);
+}
+window.addEventListener('resize', () => refit(false));
+/* the site header can settle a moment after the book (web fonts); check once more */
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => refit(false));
+window.addEventListener('load', () => refit(false));
+/* on a phone, open with the book's controls at the top of the screen */
+if (window.innerWidth < 700 || window.innerHeight < 560) requestAnimationFrame(() => $('.book-topbar').scrollIntoView({ block: 'start' }));
+window.addEventListener('orientationchange', () => refit(true));
+
+/* full screen: the book takes the whole screen; where the browser has no full-screen mode (iPhone), the site header is hidden instead */
+const root = document.documentElement;
+const fsOn = () => document.fullscreenElement || document.webkitFullscreenElement;
+const btnFull = $('#btnFull');
+function setFocus(on) {
+  document.body.classList.toggle('focus', on);
+  btnFull.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+  btnFull.title = on ? 'Exit full screen (F or Esc)' : 'Full screen (F)';
+  if (on) window.scrollTo(0, 0);
+  refit(true);
+}
+function toggleFull() {
+  if (document.body.classList.contains('focus')) {
+    if (fsOn()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else setFocus(false);
+  } else {
+    setFocus(true);
+    const req = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (req) { const p = req.call(root); if (p && p.catch) p.catch(() => {}); }
+  }
+}
+btnFull.addEventListener('click', toggleFull);
+['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => { if (!fsOn() && document.body.classList.contains('focus')) setFocus(false); else refit(true); }));
+})();
+</script>
+</body>
+</html>

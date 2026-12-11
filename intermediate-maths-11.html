@@ -149,7 +149,9 @@ const $ = s => document.querySelector(s);
    Chapters. Chapter 1 lists the sections of the finished chapter book
    (each links to its page); the rest list the syllabus sections.
    --------------------------------------------------------------------- */
-const SETS = 'intermediate-maths-sets.html', REL = 'intermediate-maths-relations.html', TRIG = 'intermediate-maths-trigonometry.html';
+const SETS = 'intermediate-maths-sets.html', REL = 'intermediate-maths-relations.html', TRIG = 'intermediate-maths-trigonometry.html', CPLX = 'intermediate-maths-complex.html';
+const cplxSecs = ['The imaginary unit', 'Complex numbers', 'The Argand plane', 'Addition and subtraction', 'Multiplication',
+  'Powers of i', 'The conjugate', 'Modulus and polar form', 'Division', 'Quadratic equations'];
 const trigSecs = ['Angles', 'Radian measure', 'Degrees and radians', 'Sine and cosine', 'The six functions and their signs',
   'Domain, range and graphs', 'Allied angles', 'Sum and difference formulas', 'Double and triple angles', 'Sums and products'];
 const relSecs = ['Ordered pairs', 'Cartesian product', 'Products and the plane', 'Relations', 'Counting relations',
@@ -164,7 +166,8 @@ const CHAPTERS = [
     secs: relSecs.map((s, k) => [`2.${k + 1}`, s, `${REL}#p${3 + 2 * k}`]).concat([['', 'Summary', `${REL}#p23`], ['', 'Exercise', `${REL}#p24`]]) },
   { n: 3, t: 'Trigonometric Functions', href: TRIG + '#p2',
     secs: trigSecs.map((s, k) => [`3.${k + 1}`, s, `${TRIG}#p${3 + 2 * k}`]).concat([['', 'Summary', `${TRIG}#p23`], ['', 'Exercise', `${TRIG}#p24`]]) },
-  { n: 4, t: 'Complex Numbers and Quadratic Equations', secs: [['4.1', 'Introduction'], ['4.2', 'Complex Numbers'], ['4.3', 'Algebra of Complex Numbers'], ['4.4', 'The Modulus and the Conjugate of a Complex Number'], ['4.5', 'Argand Plane and Polar Representation']] },
+  { n: 4, t: 'Complex Numbers and Quadratic Equations', href: CPLX + '#p2',
+    secs: cplxSecs.map((s, k) => [`4.${k + 1}`, s, `${CPLX}#p${3 + 2 * k}`]).concat([['', 'Summary', `${CPLX}#p23`], ['', 'Exercise', `${CPLX}#p24`]]) },
   { n: 5, t: 'Linear Inequalities', secs: [['5.1', 'Introduction'], ['5.2', 'Inequalities'], ['5.3', 'Algebraic Solutions of Linear Inequalities in One Variable']] },
   { n: 6, t: 'Permutations and Combinations', secs: [['6.1', 'Introduction'], ['6.2', 'Fundamental Principle of Counting'], ['6.3', 'Permutations'], ['6.4', 'Combinations']] },
   { n: 7, t: 'Binomial Theorem', secs: [['7.1', 'Introduction'], ['7.2', 'Binomial Theorem for Positive Integral Indices']] },
@@ -176,7 +179,7 @@ const CHAPTERS = [
   { n: 13, t: 'Statistics', secs: [['13.1', 'Introduction'], ['13.2', 'Measures of Dispersion'], ['13.3', 'Range'], ['13.4', 'Mean Deviation'], ['13.5', 'Variance and Standard Deviation']] },
   { n: 14, t: 'Probability', secs: [['14.1', 'Event'], ['14.2', 'Axiomatic Approach to Probability']] },
 ];
-const contentsPages = [[1], [2, 3], [4, 5, 6, 7, 8, 9], [10, 11, 12, 13, 14]];
+const contentsPages = [[1], [2, 3], [4, 5, 6], [7, 8, 9, 10], [11, 12, 13, 14]];
 
 function chapterHTML(c) {
   const ready = !!c.href;
@@ -189,7 +192,7 @@ function chapterHTML(c) {
 }
 
 /* ---------------------------------------------------------------------
-   Pages: cover · title · preface · contents ×4 · notation · glossary · back cover
+   Pages: cover · title · preface · contents ×5 · notation ×3 · glossary ×4 · back cover (an even count)
    --------------------------------------------------------------------- */
 const pages = [];
 pages.push({ hard: true, html: '<div data-cover></div>' });
@@ -209,7 +212,18 @@ pages.push({ foot: 'Preface', html: `<div class="ph">Preface</div><div class="pr
     <div class="sig">Rishikant Rajdeepak<small>Pune, 2026</small></div></div>` });
 /* back matter: symbols and terms, each linked to the section that defines it (section c.n is page 2n + 1 of chapter c's book);
    a plain number n means section 1.n */
-const BOOKS = { 1: SETS, 2: REL, 3: TRIG };
+const BOOKS = { 1: SETS, 2: REL, 3: TRIG, 4: CPLX };
+const NOTATION4 = [
+  ['i', 'the imaginary unit: i² = −1', '4.1'],
+  ['a + ib', 'a complex number, a and b real', '4.2'],
+  ['Re z, Im z', 'real part, imaginary part of z', '4.2'],
+  ['C', 'the set of complex numbers', '4.2'],
+  ['z̄', 'conjugate of z = a + ib: a − ib', '4.7'],
+  ['|z|', 'modulus of z: √(a² + b²)', '4.8'],
+  ['arg z', 'an argument of z', '4.8'],
+  ['r(cos θ + i sin θ)', 'polar form', '4.8'],
+  ['z⁻¹', 'multiplicative inverse of z', '4.9'],
+];
 const NOTATION3 = [
   ['°, ′, ″', 'degree, minute, second: 1° = 60′, 1′ = 60″', '3.1'],
   ['θ = l/r', 'an angle in radians: arc over radius', '3.2'],
@@ -303,18 +317,31 @@ const GLOSSARY = [
   ['Periodic function', 'f(x + p) = f(x) for every x', '3.6'],
   ['Period', 'the smallest such positive p', '3.6'],
   ['Allied angles', '−x, π/2 − x, π ± x: same values as x, up to sign', '3.7'],
+  ['Imaginary unit', 'i, a number with i² = −1', '4.1'],
+  ['Complex number', 'a + ib with a, b real', '4.2'],
+  ['Real part', 'a, in z = a + ib', '4.2'],
+  ['Imaginary part', 'b, in z = a + ib', '4.2'],
+  ['Purely imaginary', 'ib with b ≠ 0', '4.2'],
+  ['Argand plane', 'the plane in which a + ib is the point (a, b)', '4.3'],
+  ['Real axis', 'the x-axis of the Argand plane', '4.3'],
+  ['Imaginary axis', 'the y-axis of the Argand plane', '4.3'],
+  ['Conjugate', 'a − ib, the reflection of a + ib in the real axis', '4.7'],
+  ['Modulus', '|z|, the distance of z from O', '4.8'],
+  ['Argument', 'the angle z makes with the positive real axis', '4.8'],
+  ['Polar form', 'z = r(cos θ + i sin θ)', '4.8'],
+  ['Multiplicative inverse', 'z⁻¹ with z z⁻¹ = 1', '4.9'],
+  ['Discriminant', 'D = b² − 4ac of ax² + bx + c', '4.10'],
 ];
 GLOSSARY.sort((a, b) => a[0].localeCompare(b[0]));
 const ntab = (rows, ch) => `<div class="bm-ch">${ch}</div><table class="ntab"><tbody>${rows.map(([s, m, n]) => `<tr><td>${s}</td><td>${m}</td><td>${sec(n)}</td></tr>`).join('')}</tbody></table>`;
 const notationHTML = `<div class="ph">Notation</div><div class="bm">${ntab(NOTATION, 'Chapter 1 · Sets')}</div>`;
 const notation2HTML = `<div class="bm">${ntab(NOTATION2, 'Chapter 2 · Relations and Functions')}</div>`;
-const notation3HTML = `<div class="bm">${ntab(NOTATION3, 'Chapter 3 · Trigonometric Functions')}</div>`;
+const notation3HTML = `<div class="bm">${ntab(NOTATION3, 'Chapter 3 · Trigonometric Functions')}${ntab(NOTATION4, 'Chapter 4 · Complex Numbers and Quadratic Equations')}</div>`;
 const glist = rows => `<ul class="gl">${rows.map(([t, d, n]) => `<li><b>${t}</b><span class="gd">${d}</span><span class="gs">${sec(n)}</span></li>`).join('')}</ul>`;
-/* three glossary pages; the first also carries the heading, so it takes two fewer terms */
-const G1 = Math.floor((GLOSSARY.length - 2) / 3), G2 = G1 + 2 + Math.floor((GLOSSARY.length - G1 - 2) / 2);
-const glossaryHTML = `<div class="ph">Glossary</div><div class="bm">${glist(GLOSSARY.slice(0, G1))}</div>`;
-const glossary2HTML = `<div class="bm">${glist(GLOSSARY.slice(G1, G2))}</div>`;
-const glossary3HTML = `<div class="bm">${glist(GLOSSARY.slice(G2))}</div>`;
+/* GPAGES glossary pages; the first also carries the heading, so it takes two fewer terms */
+const GPAGES = 4, GPER = (GLOSSARY.length + 2) / GPAGES;
+const GCUT = Array.from({ length: GPAGES + 1 }, (_, k) => (k === 0 ? 0 : k === GPAGES ? GLOSSARY.length : Math.round(k * GPER) - 2));
+const glossaryPages = GCUT.slice(0, -1).map((c, k) => `${k === 0 ? '<div class="ph">Glossary</div>' : ''}<div class="bm">${glist(GLOSSARY.slice(c, GCUT[k + 1]))}</div>`);
 
 contentsPages.forEach((list, k) => pages.push({
   foot: 'Contents', contents: true,
@@ -323,9 +350,7 @@ contentsPages.forEach((list, k) => pages.push({
 pages.push({ foot: 'Notation', id: 'notation', html: notationHTML });
 pages.push({ foot: 'Notation', html: notation2HTML });
 pages.push({ foot: 'Notation', html: notation3HTML });
-pages.push({ foot: 'Glossary', id: 'glossary', html: glossaryHTML });
-pages.push({ foot: 'Glossary', html: glossary2HTML });
-pages.push({ foot: 'Glossary', html: glossary3HTML });
+glossaryPages.forEach((html, k) => pages.push(k === 0 ? { foot: 'Glossary', id: 'glossary', html } : { foot: 'Glossary', html }));
 pages.push({ hard: true, back: true, html: `<div class="back">
     <p>Fourteen chapters. Every definition with a picture, every picture something you can move.</p>
     <p>Sets · Functions · Trigonometry · Complex numbers · Inequalities · Counting · Binomial theorem · Sequences · Straight lines · Conic sections · 3D geometry · Limits and derivatives · Statistics · Probability</p>

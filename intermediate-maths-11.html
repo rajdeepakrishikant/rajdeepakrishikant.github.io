@@ -57,6 +57,8 @@
     .ph { font-family: var(--serif); font-size: 1.9em; font-weight: 700; color: var(--ink); margin: 0.2em 0 0.6em; }
     .pre p { font-family: var(--serif); font-size: 1em; line-height: 1.68; color: var(--ink2); margin: 0 0 0.8em; text-align: justify; hyphens: auto; }
     .pre p:first-of-type::first-letter { float: left; font-size: 3.1em; line-height: 0.85; padding: 0.06em 0.08em 0 0; color: var(--goldd); font-weight: 700; }
+    .ack-h { font-family: var(--serif); font-weight: 700; font-size: 1.05em; color: var(--ink); margin: 1em 0 0.3em; }
+    .pre p.ack { margin-bottom: 0.4em; }
     .sig { text-align: right; font-family: var(--serif); font-style: italic; color: var(--ink); margin-top: 1em; line-height: 1.5; }
     .sig small { display: block; font-style: normal; font-size: 0.8em; color: var(--mut); }
     .tag { font-size: 0.7em; font-weight: 800; color: #1E3A8A; background: #DCE5F7; border-radius: 0.3em; padding: 0.05em 0.4em; font-family: system-ui, sans-serif; letter-spacing: 0.05em; }
@@ -76,6 +78,8 @@
     .secs a { color: var(--ink2); text-decoration: none; display: flex; gap: 0.55em; flex: 1; border-radius: 0.25em; }
     .secs a:hover { color: var(--ink); background: var(--golds); }
     .ch.soon .secs li { color: #94A3B8; }
+    .secs-in { margin: 0.1em 0 0; padding: 0 0 0 2.45em; font-size: 0.86em; line-height: 1.5; color: #94A3B8; }
+    .secs-in .sn { color: var(--mut); margin-right: 0.3em; }
     .ch.soon .ch-t { color: #475569; }
 
     /* notation and glossary */
@@ -145,14 +149,17 @@ const $ = s => document.querySelector(s);
    Chapters. Chapter 1 lists the sections of the finished chapter book
    (each links to its page); the rest list the syllabus sections.
    --------------------------------------------------------------------- */
-const SETS = 'intermediate-maths-sets.html';
+const SETS = 'intermediate-maths-sets.html', REL = 'intermediate-maths-relations.html';
+const relSecs = ['Ordered pairs', 'Cartesian product', 'Products and the plane', 'Relations', 'Counting relations',
+  'Functions', 'Real functions: domain and range', 'Some standard functions', 'Modulus, signum, greatest integer', 'Algebra of real functions'];
 const setsSecs = ['What is a set?', 'Roster and set-builder form', 'Empty, finite and infinite sets', 'Equal sets', 'Subsets',
   'Subsets of R', 'Intervals', 'Universal set and Venn diagrams', 'Union and intersection', 'Difference of sets',
   'Complement of a set', 'Laws of union and intersection', "De Morgan's laws", 'Reading Venn regions', 'Counting subsets'];
 const CHAPTERS = [
   { n: 1, t: 'Sets', href: SETS + '#p2',
     secs: setsSecs.map((s, k) => [`1.${k + 1}`, s, `${SETS}#p${3 + 2 * k}`]).concat([['', 'Summary', `${SETS}#p33`], ['', 'Exercise', `${SETS}#p34`]]) },
-  { n: 2, t: 'Relations and Functions', secs: [['2.1', 'Introduction'], ['2.2', 'Cartesian Product of Sets'], ['2.3', 'Relations'], ['2.4', 'Functions']] },
+  { n: 2, t: 'Relations and Functions', href: REL + '#p2',
+    secs: relSecs.map((s, k) => [`2.${k + 1}`, s, `${REL}#p${3 + 2 * k}`]).concat([['', 'Summary', `${REL}#p23`], ['', 'Exercise', `${REL}#p24`]]) },
   { n: 3, t: 'Trigonometric Functions', secs: [['3.1', 'Introduction'], ['3.2', 'Angles'], ['3.3', 'Trigonometric Functions'], ['3.4', 'Trigonometric Functions of Sum and Difference of Two Angles']] },
   { n: 4, t: 'Complex Numbers and Quadratic Equations', secs: [['4.1', 'Introduction'], ['4.2', 'Complex Numbers'], ['4.3', 'Algebra of Complex Numbers'], ['4.4', 'The Modulus and the Conjugate of a Complex Number'], ['4.5', 'Argand Plane and Polar Representation']] },
   { n: 5, t: 'Linear Inequalities', secs: [['5.1', 'Introduction'], ['5.2', 'Inequalities'], ['5.3', 'Algebraic Solutions of Linear Inequalities in One Variable']] },
@@ -166,16 +173,16 @@ const CHAPTERS = [
   { n: 13, t: 'Statistics', secs: [['13.1', 'Introduction'], ['13.2', 'Measures of Dispersion'], ['13.3', 'Range'], ['13.4', 'Mean Deviation'], ['13.5', 'Variance and Standard Deviation']] },
   { n: 14, t: 'Probability', secs: [['14.1', 'Event'], ['14.2', 'Axiomatic Approach to Probability']] },
 ];
-const contentsPages = [[1, 2], [3, 4, 5, 6], [7, 8, 9, 10], [11, 12, 13, 14]];
+const contentsPages = [[1], [2, 3], [4, 5, 6, 7, 8, 9], [10, 11, 12, 13, 14]];
 
 function chapterHTML(c) {
   const ready = !!c.href;
   const head = `<span class="ch-n">${c.n}</span><span class="ch-t">${c.t}</span><span class="badge ${ready ? 'open' : 'soon'}">${ready ? 'Open' : 'In preparation'}</span>`;
   return `<div class="ch ${ready ? '' : 'soon'}">
     ${ready ? `<a class="ch-h" href="${c.href}">${head}</a>` : `<div class="ch-h">${head}</div>`}
-    <ul class="secs">${c.secs.map(s => s[2]
-      ? `<li><a href="${s[2]}"><span class="sn">${s[0]}</span><span>${s[1]}</span></a></li>`
-      : `<li><span class="sn">${s[0]}</span><span>${s[1]}</span></li>`).join('')}</ul></div>`;
+    ${ready
+      ? `<ul class="secs">${c.secs.map(s => `<li><a href="${s[2]}"><span class="sn">${s[0]}</span><span>${s[1]}</span></a></li>`).join('')}</ul>`
+      : `<p class="secs-in">${c.secs.map(s => `<span class="sn">${s[0]}</span>${s[1]}`).join(' · ')}</p>`}</div>`;
 }
 
 /* ---------------------------------------------------------------------
@@ -190,13 +197,31 @@ pages.push({ html: `<div class="tp">
     <div class="tp-a">Dr. Rishikant Rajdeepak</div>
   </div>` });
 pages.push({ foot: 'Preface', html: `<div class="ph">Preface</div><div class="pre">
-    <p>This book covers Class XI Mathematics. It follows the NCERT textbook chapter by chapter, with the same sections and notation, so the two can be read side by side.</p>
-    <p>Each section takes two facing pages. The left page states the idea with a figure, an example and a short question. The right page has an activity in which you change the figure yourself, with small tasks to complete.</p>
-    <p>Important results appear in boxes labelled Result; click one to see its proof. Each chapter ends with a summary and an exercise, and every problem has an answer or a step-by-step solution.</p>
-    <p>Chapters are added one at a time. Suggestions are welcome.</p>
-    <div class="sig">Rishikant Rajdeepak<small>Pune</small></div></div>` });
-/* back matter: symbols and terms, each linked to the section that defines it (section 1.n is page 2n + 1 of the Sets book) */
-const sec = n => `<a href="${SETS}#p${2 * n + 1}">1.${n}</a>`;
+    <p>Most ideas in Class XI mathematics are easier to understand in a picture than in a paragraph, and easier still in a picture you can change. This book gives every idea such a picture.</p>
+    <p>It is written for students reading on their own and for teachers in class. It covers the Class XI syllabus, with chapters in the order of the NCERT textbook so that the two can be used together; the explanations, figures, activities and problems are my own.</p>
+    <p>Each section takes two facing pages: the idea, with a figure and an example, on the left, and an activity with a few tasks on the right. Boxes labelled Result open to show the proof. Each chapter ends with a summary and an exercise with worked solutions.</p>
+    <p>Chapters are added one at a time; corrections and suggestions are welcome.</p>
+    <div class="ack-h">Acknowledgements</div>
+    <p class="ack">I thank my wife for her patience and support, my parents for everything they have given me, and my friends for their encouragement.</p>
+    <div class="sig">Rishikant Rajdeepak<small>Pune, 2026</small></div></div>` });
+/* back matter: symbols and terms, each linked to the section that defines it (section c.n is page 2n + 1 of chapter c's book);
+   a plain number n means section 1.n */
+const BOOKS = { 1: SETS, 2: REL };
+const sec = s => { const [c, n] = typeof s === 'number' ? [1, s] : s.split('.').map(Number); return `<a href="${BOOKS[c]}#p${2 * n + 1}">${c}.${n}</a>`; };
+const NOTATION2 = [
+  ['(a, b)', 'ordered pair: first entry a, second entry b', '2.1'],
+  ['A × B', 'Cartesian product: all pairs (a, b), a ∈ A, b ∈ B', '2.2'],
+  ['R × R', 'the plane', '2.3'],
+  ['(a, b, c)', 'ordered triple', '2.3'],
+  ['R ⊂ A × B', 'a relation from A to B', '2.4'],
+  ['f : A → B', 'f is a function from A to B', '2.6'],
+  ['f(x)', 'image of x under f', '2.6'],
+  ['|x|', 'modulus of x', '2.9'],
+  ['sgn x', 'signum of x', '2.9'],
+  ['[x]', 'greatest integer not more than x', '2.9'],
+  ['f ± g, fg, f/g', 'sum, difference, product, quotient of functions', '2.10'],
+  ['αf', 'f multiplied by the number α', '2.10'],
+];
 const NOTATION = [
   ['∈, ∉', 'belongs to, does not belong to', 1],
   ['{a, b, c}', 'roster form', 2],
@@ -237,17 +262,40 @@ const GLOSSARY = [
   ['Union', 'elements in either set', 9],
   ['Universal set', 'everything under discussion', 8],
   ['Venn diagram', 'sets drawn as regions of a rectangle', 8],
+  ['Cartesian product', 'all ordered pairs (a, b) with a ∈ A, b ∈ B', '2.2'],
+  ['Codomain', 'the set B of a relation or function from A to B', '2.4'],
+  ['Constant function', 'the same value for every x', '2.8'],
+  ['Domain', 'first entries of a relation; inputs of a function', '2.4'],
+  ['Function', 'a relation giving each element exactly one image', '2.6'],
+  ['Greatest integer function', '[x], the greatest integer not more than x', '2.9'],
+  ['Identity function', 'f(x) = x', '2.8'],
+  ['Image', 'b, when (a, b) is in the relation', '2.4'],
+  ['Modulus function', '|x|: x if x ≥ 0, −x if x < 0', '2.9'],
+  ['Ordered pair', 'a pair with a first and a second entry', '2.1'],
+  ['Polynomial function', 'a₀ + a₁x + … + aₙxⁿ', '2.8'],
+  ['Range', 'second entries of a relation; values of a function', '2.4'],
+  ['Rational function', 'p(x)/q(x), p and q polynomials, q(x) ≠ 0', '2.8'],
+  ['Real function', 'domain and codomain inside R', '2.7'],
+  ['Relation', 'a subset of A × B', '2.4'],
+  ['Signum function', 'sgn x: 1, 0 or −1 by the sign of x', '2.9'],
 ];
-const notationHTML = `<div class="ph">Notation</div><div class="bm"><div class="bm-ch">Chapter 1 · Sets</div>
-  <table class="ntab"><tbody>${NOTATION.map(([s, m, n]) => `<tr><td>${s}</td><td>${m}</td><td>${sec(n)}</td></tr>`).join('')}</tbody></table></div>`;
-const glossaryHTML = `<div class="ph">Glossary</div><div class="bm"><ul class="gl">${GLOSSARY.map(([t, d, n]) => `<li><b>${t}</b><span class="gd">${d}</span><span class="gs">${sec(n)}</span></li>`).join('')}</ul></div>`;
+GLOSSARY.sort((a, b) => a[0].localeCompare(b[0]));
+const ntab = (rows, ch) => `<div class="bm-ch">${ch}</div><table class="ntab"><tbody>${rows.map(([s, m, n]) => `<tr><td>${s}</td><td>${m}</td><td>${sec(n)}</td></tr>`).join('')}</tbody></table>`;
+const notationHTML = `<div class="ph">Notation</div><div class="bm">${ntab(NOTATION, 'Chapter 1 · Sets')}</div>`;
+const notation2HTML = `<div class="bm">${ntab(NOTATION2, 'Chapter 2 · Relations and Functions')}</div>`;
+const glist = rows => `<ul class="gl">${rows.map(([t, d, n]) => `<li><b>${t}</b><span class="gd">${d}</span><span class="gs">${sec(n)}</span></li>`).join('')}</ul>`;
+const GHALF = Math.floor(GLOSSARY.length / 2) - 1;   /* the first page also carries the heading */
+const glossaryHTML = `<div class="ph">Glossary</div><div class="bm">${glist(GLOSSARY.slice(0, GHALF))}</div>`;
+const glossary2HTML = `<div class="bm">${glist(GLOSSARY.slice(GHALF))}</div>`;
 
 contentsPages.forEach((list, k) => pages.push({
   foot: 'Contents', contents: true,
   html: `${k === 0 ? '<div class="ph">Contents</div>' : ''}${list.map(n => chapterHTML(CHAPTERS[n - 1])).join('')}${k === contentsPages.length - 1 ? '<div class="bm-links">At the back: <button data-go="notation">Notation</button> · <button data-go="glossary">Glossary</button></div>' : ''}`,
 }));
 pages.push({ foot: 'Notation', id: 'notation', html: notationHTML });
+pages.push({ foot: 'Notation', html: notation2HTML });
 pages.push({ foot: 'Glossary', id: 'glossary', html: glossaryHTML });
+pages.push({ foot: 'Glossary', html: glossary2HTML });
 pages.push({ hard: true, back: true, html: `<div class="back">
     <p>Fourteen chapters. Every definition with a picture, every picture something you can move.</p>
     <p>Sets · Functions · Trigonometry · Complex numbers · Inequalities · Counting · Binomial theorem · Sequences · Straight lines · Conic sections · 3D geometry · Limits and derivatives · Statistics · Probability</p>

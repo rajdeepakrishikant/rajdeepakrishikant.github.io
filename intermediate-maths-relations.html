@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Relations and Functions | Mathematics Class XI | Dr. Rishikant Rajdeepak</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KFVC3ZDESG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KFVC3ZDESG');
+  </script>
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+
+  <style>
+    /* ------------------------------------------------------------------
+       Text and lines are dark; filled areas are light.
+       A teal · B navy · C plum · gold fill = the result · crimson = error
+       ------------------------------------------------------------------ */
+    :root {
+      --ink: #0F172A; --ink2: #1E293B; --mut: #334155; --line: #334155;
+      --paper: #FFFDF8; --desk: #EDE6D6; --rh: #5B4A2A;
+      --A: #0F766E; --As: #DDF3EF; --B: #1E3A8A; --Bs: #E3EAFA; --C: #6B2F5F;
+      --gold: #D97706; --goldd: #92400E; --golds: #FEF3D6;
+      --red: #BE123C; --reds: #FFE8EB;
+      --serif: Georgia, 'Times New Roman', serif;
+      --math: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif;
+    }
+    body.sets-book { background: var(--desk); margin: 0; }
+
+    .book-topbar { max-width: 1600px; margin: 0 auto; padding: 6px 14px; height: 40px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .crumb { font-size: 0.86rem; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .crumb a { color: var(--goldd); text-decoration: none; font-weight: 700; }
+    .crumb a:hover { text-decoration: underline; }
+    .crumb b { color: var(--ink); }
+    .book-ctrls { display: flex; align-items: center; gap: 6px; flex: none; }
+    .bk-btn { cursor: pointer; border: 1px solid var(--line); background: var(--paper); color: var(--ink); padding: 4px 11px; border-radius: 4px; font-size: 0.86rem; font-weight: 700; line-height: 1.2; font-family: inherit; }
+    .bk-btn:hover { background: var(--golds); }
+    .bk-count { font-size: 0.86rem; font-weight: 700; color: var(--ink); min-width: 68px; text-align: center; }
+    #bookWrap { display: flex; justify-content: center; padding: 0 12px 14px; }
+    #book { margin: 0 auto; }
+    .bk-full { padding: 4px 8px; display: inline-flex; align-items: center; }
+    .bk-full svg { width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .bk-full .fs-out, body.focus .bk-full .fs-in { display: none; }
+    body.focus .bk-full .fs-out { display: inline; }
+    /* full screen: only the book and its controls */
+    body.focus .site-header { display: none; }
+    /* phones: the site header scrolls away instead of covering a quarter of the book */
+    @media (max-width: 699px), (max-height: 559px) { body.sets-book .site-header { position: static; } }
+    .rot-tip { display: none; margin: 0 0 6px; text-align: center; font-size: 0.8rem; color: var(--rh); }
+    @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) { .rot-tip { display: block; } }
+    body.focus .book-topbar { max-width: none; }
+    :root:fullscreen, :root:-webkit-full-screen { background: var(--desk); }
+    @media (max-width: 420px) {
+      .book-topbar { padding: 6px 8px; gap: 6px; }
+      .book-ctrls { gap: 4px; }
+      .bk-btn { padding: 4px 8px; }
+      .bk-count { min-width: 52px; }
+    }
+
+    /* page */
+    .page { background: var(--paper); color: var(--ink); overflow: hidden; font-size: var(--fs, 17px); }
+    .page.left  { background: linear-gradient(to left,  rgba(110,86,40,0.15), rgba(110,86,40,0) 5%), var(--paper); }
+    .page.right { background: linear-gradient(to right, rgba(110,86,40,0.15), rgba(110,86,40,0) 5%), var(--paper); }
+    .page-in { height: 100%; display: flex; flex-direction: column; padding: 1.1em 2.8em 1em; box-sizing: border-box; }
+    .rh { display: flex; justify-content: space-between; font-size: 0.68em; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rh); border-bottom: 1px solid #CDBF9F; padding-bottom: 0.4em; margin-bottom: 0.75em; flex: none; }
+    .pbody { flex: 1; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; display: flex; flex-direction: column; }
+    .pbody::-webkit-scrollbar { display: none; }
+    /* the scrollbar shows only while a proof, answer or solution is open on the page */
+    .pbody.opened { scrollbar-width: thin; scrollbar-color: #CDBF9F transparent; }
+    .pbody.opened::-webkit-scrollbar { display: block; width: 6px; }
+    .pbody.opened::-webkit-scrollbar-thumb { background: #CDBF9F; border-radius: 3px; }
+    .pbody > * { flex-shrink: 0; }   /* blocks keep their height; they never squeeze into each other */
+    .pbody > .grow { flex: 1 1 0; }
+    .pfoot { font-size: 0.72em; color: var(--rh); padding-top: 0.3em; flex: none; }
+    .left .pfoot { text-align: left; } .right .pfoot { text-align: right; }
+
+    .pt { font-family: var(--serif); font-size: 1.7em; line-height: 1.15; color: var(--ink); margin: 0 0 0.4em; font-weight: 700; }
+    .pt .pn { color: var(--goldd); margin-right: 0.35em; }
+    .lead { font-family: var(--serif); font-style: italic; font-size: 1.04em; color: var(--ink2); line-height: 1.45; margin: 0 0 0.7em; }
+    .pbody p, .pbody li { font-size: 1em; line-height: 1.55; color: var(--ink2); margin: 0 0 0.5em; }
+    .def { border: 1px solid var(--B); border-left-width: 4px; background: #F1F5FD; padding: 0.5em 0.8em; border-radius: 0 0.35em 0.35em 0; color: var(--ink); margin: 0.2em 0 0.7em; }
+    .def p { color: var(--ink) !important; margin: 0 0 0.3em !important; }
+    .def p:last-child { margin-bottom: 0 !important; }
+    .ex { border: 1px solid var(--line); border-radius: 0.35em; padding: 0.45em 0.8em; margin: 0 0 0.7em; background: #FFFCF4; }
+    .ex-h { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); margin-bottom: 0.15em; }
+    .ex p { margin: 0 0 0.25em !important; }
+    .m { font-family: var(--math); font-size: 1.06em; white-space: nowrap; }
+    .note { font-size: 0.9em !important; color: var(--ink2) !important; font-style: italic; }
+    .tag { display: inline-block; font-size: 0.66em; font-weight: 800; letter-spacing: 0.06em; color: var(--B); background: var(--Bs); border: 1px solid var(--B); border-radius: 0.2em; padding: 0 0.35em; vertical-align: 0.15em; font-style: normal; }
+    .ok { color: var(--goldd); font-weight: 700; }
+    .bad { color: var(--red); font-weight: 700; }
+    .facts { margin: 0 0 0.6em; padding-left: 1.1em; }
+    .facts li { margin-bottom: 0.2em !important; }
+
+    /* figures on concept pages */
+    .fig { margin: 0.2em 0 0.7em; }
+    .fig svg { width: 100%; height: auto; display: block; max-height: 8em; margin: 0 auto; }
+    .figrow { display: grid; gap: 0.6em; }
+    .figrow .vz { max-height: 6.4em; }
+    .figcap { font-size: 0.82em; color: var(--ink2); text-align: center; margin-top: 0.25em; line-height: 1.35; }
+    .figcap b { color: var(--ink); }
+    .fc { text-align: center; font-family: var(--math); font-size: 1.02em; color: var(--ink); margin-top: 0.15em; }
+    .forms { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.5em; align-items: stretch; }
+    .forms .card { border: 1px solid var(--line); border-radius: 0.35em; padding: 0.45em 0.6em; background: #fff; }
+    .forms .card h4 { margin: 0 0 0.25em; font-size: 0.74em; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); }
+    .forms .arrow { align-self: center; font-size: 1.4em; color: var(--ink); }
+    .kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5em; }
+    .kinds .card { border: 1px solid var(--line); border-radius: 0.35em; padding: 0.4em 0.4em 0.35em; background: #fff; text-align: center; }
+    .kinds .big { font-family: var(--math); font-size: 1.15em; color: var(--ink); min-height: 1.6em; display: flex; align-items: center; justify-content: center; }
+    .kinds .cap { font-size: 0.78em; color: var(--ink2); margin-top: 0.2em; }
+
+    /* activity pages */
+    .xt { font-family: var(--serif); font-size: 1.3em; font-weight: 700; color: var(--ink); margin: 0 0 0.35em; }
+    .vz { width: 100%; height: auto; display: block; max-height: var(--vzh, 12.5em); margin: 0.2em auto 0.3em; }
+    .vz.click { cursor: pointer; }
+    .vz-u { fill: #fff; stroke: #334155; stroke-width: 1.6; }
+    .vz circle { transition: cx .55s ease, cy .55s ease, r .55s ease; }
+    .vz-o { stroke-width: 2.4; }
+    .vz-o.k0 { stroke: var(--A); } .vz-o.k1 { stroke: var(--B); } .vz-o.k2 { stroke: var(--C); }
+    .vz-o.dash { stroke-dasharray: 6 5; }
+    .vz-t.k0 { fill: rgba(15,118,110,0.07); } .vz-t.k1 { fill: rgba(30,58,138,0.06); } .vz-t.k2 { fill: rgba(107,47,95,0.06); }
+    .vz-reg { transition: opacity .45s ease; }
+    .vz-l { font-family: var(--math); font-size: 22px; font-weight: 700; }
+    .mini .vz-l { font-size: 34px; }
+    .vz-l.k0 { fill: var(--A); } .vz-l.k1 { fill: var(--B); } .vz-l.k2 { fill: var(--C); } .vz-l.ku { fill: #334155; }
+    .tok { transition: transform .6s cubic-bezier(.2,.8,.2,1); cursor: pointer; }
+    .tok rect { fill: transparent; stroke: none; }
+    .tok text { font-family: var(--math); font-size: 17px; font-weight: 500; fill: var(--ink); pointer-events: none; transition: fill .3s; }
+    .tok.hit text { font-weight: 700; fill: #0F172A; }
+    .tok.dim text { fill: #334155; }
+    .tok.inA text { fill: var(--A); font-weight: 700; } .tok.inB text { fill: var(--B); font-weight: 700; } .tok.inAB text { fill: #0F172A; font-weight: 700; }
+    .tok.bad text { fill: var(--red); font-weight: 700; text-decoration: underline; }
+
+    .sel { display: flex; flex-wrap: wrap; gap: 0.22em; align-items: center; margin: 0.18em 0; }
+    .sel-l { font-family: var(--math); font-weight: 700; width: 1.2em; font-size: 1.1em; }
+    .tg { cursor: pointer; min-width: 1.85em; height: 1.75em; padding: 0 0.3em; border-radius: 0.2em; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 0.86em; font-weight: 600; font-family: var(--math); transition: background .2s; }
+    .tg:hover { background: #F8F4EA; }
+    .tg.onA { background: var(--As); border-color: var(--A); color: #0B4F49; font-weight: 800; }
+    .tg.onB { background: var(--Bs); border-color: var(--B); color: #14286B; font-weight: 800; }
+    .btn { cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 0.25em; padding: 0.18em 0.55em; font-size: 0.86em; font-weight: 600; font-family: inherit; }
+    .btn.mth { font-family: var(--math); font-size: 0.95em; font-weight: 500; }
+    .btn:hover { background: #F8F4EA; }
+    .btn.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .row { display: flex; flex-wrap: wrap; gap: 0.3em; align-items: center; margin: 0.3em 0; }
+    .row.c { justify-content: center; }
+    .inp { border: 1px solid var(--line); border-radius: 0.25em; padding: 0.22em 0.5em; font-size: 0.92em; font-weight: 600; color: var(--ink); background: #fff; font-family: inherit; min-width: 0; }
+    .inp:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+    .step { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 0.25em; overflow: hidden; background: #fff; font-size: 0.9em; }
+    .step button { border: none; background: #fff; cursor: pointer; width: 1.7em; height: 1.7em; font-size: 1.05em; font-weight: 700; color: var(--ink); }
+    .step button:hover { background: var(--golds); }
+    .step span { min-width: 2em; text-align: center; font-weight: 800; }
+    .out { background: #fff; border: 1px solid var(--line); border-radius: 0.3em; padding: 0.4em 0.7em; margin: 0.35em 0; font-size: 0.95em; line-height: 1.5; color: var(--ink); min-height: 1.5em; }
+    .out .big { font-family: var(--math); font-size: 1.12em; font-weight: 700; }
+    .lbl { font-size: 0.9em; color: var(--ink2); }
+
+    .goals { margin-top: 0.5em; border-top: 1px solid #CDBF9F; padding-top: 0.35em; }
+    .gh { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); margin-bottom: 0.15em; }
+    .goal { display: flex; gap: 0.45em; font-size: 0.9em; color: var(--ink2); line-height: 1.4; margin: 0.12em 0; }
+    .gk { width: 1em; flex: none; color: var(--ink2); font-weight: 800; }
+    .goal.done .gk { color: var(--goldd); }
+    .why { display: block; color: var(--goldd); font-style: italic; font-size: 0.95em; }
+
+    .qc { border-top: 1px solid #CDBF9F; padding-top: 0.5em; margin: 0.4em 0 1em; }
+    .qc-h { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); margin-bottom: 0.2em; }
+    .qc-q { font-size: 0.98em; color: var(--ink); line-height: 1.45; margin-bottom: 0.3em; }
+    .qc-o { display: flex; flex-wrap: wrap; gap: 0.3em; }
+    .qo { cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 0.25em; padding: 0.18em 0.6em; font-family: var(--math); font-size: 0.98em; color: var(--ink); }
+    .qo:hover:not(:disabled) { background: #F8F4EA; }
+    .qo.right { background: var(--golds); border-color: var(--goldd); font-weight: 700; }
+    .qo.wrong { background: var(--reds); border-color: var(--red); }
+    .qo:disabled { cursor: default; }
+    .qc-f { font-size: 0.9em; margin-top: 0.3em; line-height: 1.45; color: var(--ink2); }
+
+    .qcard { border: 1px solid var(--line); background: #fff; border-radius: 0.3em; padding: 0.35em 0.6em; margin: 0.25em 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.2em 0.6em; }
+    .qcard .qt { font-size: 0.95em; color: var(--ink); line-height: 1.4; flex: 1 1 12em; }
+    .qcard .qa { display: flex; gap: 0.25em; flex-wrap: wrap; margin-left: auto; }
+    .qcard .fb { font-size: 0.88em; line-height: 1.4; flex: 1 1 100%; color: var(--ink2); }
+    .qcard.right { border-color: var(--goldd); background: #FFFBF0; }
+    .qcard.wrong { border-color: var(--red); background: #FFF6F7; }
+    .score { font-size: 0.92em; font-weight: 700; color: var(--ink); display: flex; justify-content: space-between; align-items: center; margin-top: 0.3em; gap: 0.5em; }
+    .opt { display: block; width: 100%; text-align: left; cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 0.3em; padding: 0.45em 0.75em; margin: 0.35em 0; font-size: 1em; color: var(--ink); font-family: var(--math); }
+    .opt:hover:not(:disabled) { background: #F8F4EA; }
+    .opt.right { border-color: var(--goldd); background: var(--golds); font-weight: 700; }
+    .opt.wrong { border-color: var(--red); background: var(--reds); }
+    .opt:disabled { cursor: default; }
+    .dots { display: flex; flex-wrap: wrap; gap: 0.35em; margin: 0.2em 0 0.6em; padding: 3px 0 3px 4px; }
+    .dots i { width: 0.6em; height: 0.6em; border-radius: 50%; background: #fff; border: 1px solid var(--line); display: block; }
+    .dots i.r { background: var(--gold); border-color: var(--goldd); } .dots i.w { background: var(--red); border-color: var(--red); } .dots i.c { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+    .grid { display: grid; gap: 0.2em; margin: 0.35em 0; }
+    .gc { cursor: pointer; height: 1.65em; border-radius: 0.2em; border: 1px solid #94A3B8; background: #fff; font-size: 0.8em; font-weight: 600; color: var(--ink2); font-family: inherit; padding: 0; transition: background .35s, color .35s, border-color .35s; }
+    .gc.in { background: #FCE7B2; border-color: var(--goldd); color: #0F172A; font-weight: 800; }
+    .gc.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
+    .tiles { display: flex; flex-wrap: wrap; gap: 0.25em; margin: 0.35em 0; }
+    .tile { min-width: 1.9em; height: 1.9em; display: inline-flex; align-items: center; justify-content: center; border-radius: 0.2em; background: #FCE7B2; border: 1px solid var(--goldd); font-weight: 800; color: var(--ink); font-size: 0.95em; padding: 0 0.3em; box-sizing: border-box; transition: opacity .4s, transform .4s; }
+    .tile.dup { opacity: 0.45; transform: translateY(0.35em) scale(0.9); background: #fff; border-style: dashed; color: var(--ink2); text-decoration: line-through; }
+    .tile.s { background: #fff; border-color: var(--line); font-weight: 500; font-family: var(--math); }
+
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6em; }
+    .two .vz { max-height: 11.5em; }
+    .two .cap { text-align: center; font-family: var(--math); font-weight: 700; font-size: 1.08em; color: var(--ink); }
+    .steps { display: flex; flex-wrap: wrap; gap: 0.2em; justify-content: center; margin-top: 0.2em; }
+    .steps .btn { font-family: var(--math); font-weight: 500; font-size: 0.82em; padding: 0.12em 0.4em; }
+    .steps .btn .sn { font-family: system-ui, sans-serif; font-size: 0.8em; font-weight: 800; margin-right: 0.3em; color: var(--goldd); }
+    .steps .btn.on .sn { color: #FCD34D; }
+    .lawtab { width: 100%; border-collapse: collapse; font-size: 0.86em; margin: 0.2em 0 0.6em; }
+    .lawtab th { text-align: left; font-size: 0.78em; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink2); border-bottom: 1.5px solid var(--line); padding: 0.2em 0.3em; }
+    .lawtab td { padding: 0.22em 0.3em; border-bottom: 1px solid #CBD5E1; color: var(--ink); vertical-align: top; }
+    .lawtab td:first-child { color: var(--ink2); font-weight: 600; white-space: nowrap; }
+    /* narrow pages: each law on its own, union and intersection forms one under the other */
+    .pbody { container-type: inline-size; }
+    @container (max-width: 470px) {
+      .lawtab thead { display: none; }
+      .lawtab, .lawtab tbody { display: block; }
+      .lawtab tr { display: flex; flex-wrap: wrap; column-gap: 1.1em; padding: 0.18em 0.3em; border-bottom: 1px solid #CBD5E1; }
+      .lawtab td { display: block; border: 0; padding: 0; }
+      .lawtab td:first-child { flex: 0 0 100%; }
+      .lawtab tr:not(:last-child) td:first-child { flex: 0 0 auto; min-width: 6.6em; }
+    }
+    /* result blocks: click anywhere to open the proof */
+    .res { border: 1px solid var(--line); border-left: 4px solid var(--goldd); background: #FFFCF4; border-radius: 0 0.35em 0.35em 0; padding: 0.38em 0.75em; margin: 0 0 0.5em; cursor: pointer; }
+    .res-h { display: flex; gap: 0.5em; align-items: baseline; color: var(--ink); line-height: 1.45; }
+    .res-k { color: var(--goldd); font-size: 0.75em; flex: none; transition: transform .2s ease; }
+    .res.open .res-k { transform: rotate(90deg); }
+    .res-b { display: none; margin-top: 0.35em; padding-top: 0.35em; border-top: 1px dashed var(--line); color: var(--ink2); line-height: 1.5; }
+    .res.open .res-b { display: block; }
+    .measuring .res.open .res-b, .measuring .sol { display: none !important; }
+    .res-b p { margin: 0 0 0.3em !important; color: var(--ink2) !important; }
+    .res-b p:last-child { margin-bottom: 0 !important; }
+    .res-t { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); }
+    /* end exercise: problems with Answer / Solution */
+    .exl { margin: 0; padding-left: 1.7em; }
+    .exl > li { margin: 0 0 0.8em !important; color: var(--ink); line-height: 1.5; }
+    .exl > li::marker { color: var(--goldd); font-weight: 700; }
+    .exl .pp { display: block; }
+    .sol-b { font: inherit; font-size: 0.8em; font-weight: 700; letter-spacing: 0.04em; color: var(--B); background: none; border: none; padding: 0.1em 0; cursor: pointer; }
+    .sol-b::after { content: ' ▾'; }
+    .sol-b.on::after { content: ' ▴'; }
+    .sol { margin: 0.3em 0 0.1em; padding: 0.45em 0.75em; background: #F1F5FD; border-left: 3px solid var(--B); border-radius: 0 0.3em 0.3em 0; color: var(--ink); }
+    .sol .st { margin: 0 0 0.3em; }
+    .sol .st:last-of-type { margin-bottom: 0; }
+    .sol .nx { display: flex; gap: 1em; margin-top: 0.35em; }
+    .sol .nx button { font: inherit; font-size: 0.8em; font-weight: 700; color: var(--B); background: none; border: none; padding: 0; cursor: pointer; }
+    /* reset by clicking a task or an answered question */
+    .goal.rs { cursor: pointer; border-radius: 0.2em; }
+    .goal.rs:hover { background: var(--golds); }
+    .goal.rs:hover > span:last-child::after, .qc.done .qc-q:hover::after { content: ' ↺'; color: var(--goldd); font-weight: 700; }
+    .qc.done .qc-q { cursor: pointer; }
+
+    .cover-t { font-family: var(--serif); font-size: 2.1em; font-weight: 700; color: var(--ink); margin: 0 0 0.3em; line-height: 1.05; }
+    .toc { list-style: none; margin: 0; padding: 0; }
+    .toc button { width: 100%; display: flex; align-items: baseline; gap: 0.4em; background: none; border: none; cursor: pointer; padding: 0.02em 0.15em; font-family: inherit; font-size: 0.86em; color: var(--ink); text-align: left; border-radius: 0.2em; }
+    .toc button:hover { background: var(--golds); }
+    .toc .tl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .toc .dl { flex: 1; border-bottom: 1px dotted #8A7A55; transform: translateY(-0.2em); min-width: 1em; }
+    .toc .tp { color: var(--ink2); font-weight: 700; min-width: 1.4em; text-align: right; }
+    .toc .tk { width: 0.9em; color: var(--goldd); font-weight: 800; flex: none; }
+    .toc .tn { min-width: 2.1em; color: var(--ink2); font-weight: 600; flex: none; }
+    .toc-ch button { font-weight: 800; font-size: 1.02em; margin-top: 0.3em; }
+    .toc-ch .tn { color: var(--goldd); }
+    .opener { display: flex; flex-direction: column; height: 100%; justify-content: center; }
+    .op-k { font-size: 0.8em; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--goldd); }
+    .op-t { font-family: var(--serif); font-size: 4em; font-weight: 700; line-height: 1; margin: 0.05em 0 0.25em; color: var(--ink); }
+    .op-p { font-family: var(--serif); font-size: 1.08em; line-height: 1.6; color: var(--ink2); max-width: 30em; }
+    .refs { padding-left: 1.2em; }
+    .sumlist { padding-left: 1.1em; margin: 0; }
+    .sumlist li { margin-bottom: 0.85em !important; line-height: 1.55; }
+
+    @media (prefers-reduced-motion: reduce) { .vz circle, .vz-reg, .tok, .tok text, .gc, .tile { transition: none !important; } }
+    @media (max-width: 899px) { .page-in { padding: 0.95em 1.4em 0.9em; } .crumb .hide-s { display: none; } }
+  </style>
+</head>
+
+<body class="sets-book">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="site-brand">
+        <a href="index.html" class="site-title">Dr. Rishikant Rajdeepak</a>
+      </div>
+      <nav class="main-nav site-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="teaching.html" class="active">Teaching</a></li>
+          <li><a href="activities.html">Activities</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="book-topbar">
+    <div class="crumb"><a href="teaching.html">Teaching</a> <span class="hide-s">&rsaquo; <a href="intermediate-maths-11.html#p4">Mathematics Class XI</a></span> &rsaquo; <b>Chapter 2: Relations and Functions</b></div>
+    <div class="book-ctrls">
+      <button class="bk-btn" id="btnToc" aria-label="Go to chapter contents">Contents</button>
+      <button class="bk-btn" id="btnPrev" aria-label="Previous page">&larr;</button>
+      <span class="bk-count" id="pageCounter" aria-live="polite"></span>
+      <button class="bk-btn" id="btnNext" aria-label="Next page">&rarr;</button>
+      <button class="bk-btn bk-full" id="btnFull" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="fs-in" d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4"/><path class="fs-out" d="M5.5 1.5v4h-4M14.5 5.5h-4v-4M10.5 14.5v-4h4M1.5 10.5h4v4"/></svg></button>
+    </div>
+  </div>
+
+  <p class="rot-tip">Turn your phone upright to see a whole page.</p>
+  <div id="bookWrap"><div id="book"></div></div>
+
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   Utilities
+   ===================================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uniq = a => [...new Set(a)];
+const roster = a => (a.length ? '{' + a.join(', ') + '}' : 'φ');
+const num = v => (v < 0 ? '−' + Math.abs(v) : String(v));
+const sorted = s => [...s].sort((a, b) => a - b);
+const range = (a, b) => Array.from({ length: Math.max(0, b - a + 1) }, (_, i) => a + i);
+const setEq = (A, B) => A.size === B.size && [...A].every(x => B.has(x));
+const subset = (A, B) => [...A].every(x => B.has(x));
+const M = s => `<span class="m">${s}</span>`;
+const inA = m => !!(m & 1), inB = m => !!(m & 2), inC = m => !!(m & 4);
+const ANS = 'rgba(245,190,70,0.55)', STEP = 'rgba(96,165,250,0.28)', CUT = 'rgba(244,63,94,0.18)';
+const randSub = (pool, p) => pool.filter(() => Math.random() < p);
+
+const STORE = 'intMathRelV1';
+let progress;
+try { progress = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { progress = {}; }
+progress.goals = progress.goals || {}; progress.visited = progress.visited || {};
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(progress)); } catch (e) { /* storage unavailable */ } };
+let refreshContents = () => {};
+
+/* bring an opened block fully into view; the page scrolls only while something is open */
+function markOpen(b) { if (b) b.classList.toggle('opened', !!b.querySelector('.res.open, .sol:not([hidden])')); }
+function reveal(el) {
+  const b = el.closest('.pbody'); if (!b) return;
+  markOpen(b);
+  requestAnimationFrame(() => {
+    const br = b.getBoundingClientRect(), er = el.getBoundingClientRect(), k = (br.height / b.clientHeight) || 1;
+    if (er.bottom > br.bottom - 6) b.scrollTop += (Math.min(er.bottom - br.bottom + 14, er.top - br.top)) / k;
+    else if (er.top < br.top) b.scrollTop -= (br.top - er.top + 8) / k;
+  });
+}
+
+function goalsHTML(goals, st, resettable) {
+  return `<div class="goals"><div class="gh">Exercises</div>${goals.map(g => {
+    const now = g.test(st);
+    if (now && !progress.goals[g.id]) { progress.goals[g.id] = true; save(); setTimeout(() => refreshContents(), 0); }
+    const ok = now || progress.goals[g.id];
+    return `<div class="goal ${ok ? 'done' : ''} ${resettable ? 'rs' : ''}" ${resettable ? `data-goal="${g.id}" title="Start again"` : ''}><span class="gk">${ok ? '✓' : '□'}</span><span>${g.text}${ok && g.why ? `<span class="why">${g.why}</span>` : ''}</span></div>`;
+  }).join('')}</div>`;
+}
+
+function quick(host, q) {
+  let pick = null;
+  const draw = () => {
+    host.innerHTML = `<div class="qc ${pick != null ? 'done' : ''}"><div class="qc-h">Question</div><div class="qc-q" ${pick != null ? 'title="Try again"' : ''}>${q.q}</div>
+      <div class="qc-o">${q.o.map((o, k) => {
+        let c = '';
+        if (pick != null) c = k === q.a ? 'right' : (k === pick ? 'wrong' : '');
+        return `<button class="qo ${c}" data-k="${k}" ${pick != null ? 'disabled' : ''}>${o}</button>`;
+      }).join('')}</div>
+      ${pick != null ? `<div class="qc-f">${pick === q.a ? '<span class="ok">✓ Right.</span>' : '<span class="bad">✗ Not quite.</span>'} ${q.w}</div>` : ''}</div>`;
+  };
+  host.addEventListener('click', e => {
+    if (pick != null && e.target.closest('.qc-q')) { pick = null; draw(); return; }   /* clicking the question starts it again */
+    const b = e.target.closest('[data-k]'); if (b && pick == null) { pick = +b.dataset.k; draw(); }
+  });
+  draw();
+}
+
+/* =====================================================================
+   SVG engine — shapes persist, so every change animates
+   ===================================================================== */
+const NS = 'http://www.w3.org/2000/svg';
+let VID = 0;
+function sv(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function setC(nd, c) {
+  nd.setAttribute('cx', c.cx); nd.setAttribute('cy', c.cy); nd.setAttribute('r', c.r);
+  nd.style.cx = c.cx + 'px'; nd.style.cy = c.cy + 'px'; nd.style.r = c.r + 'px';
+}
+function svgPoint(svg, e) {
+  const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+  return p.matrixTransform(svg.getScreenCTM().inverse());
+}
+
+/* elements are plain text that glides between positions */
+class Tokens {
+  constructor(svg) { this.g = sv('g', {}, svg); this.map = new Map(); }
+  set(list) {
+    const seen = new Set();
+    list.forEach(t => {
+      const key = String(t.v);
+      let g = this.map.get(key);
+      if (!g) {
+        g = sv('g', { class: 'tok', 'data-el': key }, this.g);
+        const w = Math.max(26, String(t.v).length * 9.5 + 8);
+        sv('rect', { x: -w / 2, y: -13, width: w, height: 26 }, g);
+        const tx = sv('text', { 'text-anchor': 'middle', 'dominant-baseline': 'central', y: 1 }, g);
+        tx.textContent = t.v;
+        const f = t.from || t;
+        g.style.transform = `translate(${f.x}px, ${f.y}px)`;
+        this.map.set(key, g);
+        g.getBoundingClientRect();
+      }
+      g.setAttribute('class', 'tok ' + (t.cls || ''));
+      g.style.transform = `translate(${t.x}px, ${t.y}px)`;
+      seen.add(key);
+    });
+    for (const [k, g] of this.map) if (!seen.has(k)) { g.remove(); this.map.delete(k); }
+  }
+}
+
+const UR = { x: 8, y: 8 };
+class Venn {
+  constructor(host, { n = 2, U = true, H = 280, crop = null, mini = false } = {}) {
+    this.n = n; this.U = U; this.W = 400; this.H = H; this.id = 'vz' + (++VID);
+    const W = this.W;
+    this.svg = sv('svg', { viewBox: crop || `0 0 ${W} ${H}`, class: 'vz', role: 'img', 'aria-label': 'Venn diagram', 'data-interactive': '' }, host);
+    const defs = sv('defs', {}, this.svg);
+    const pat = sv('pattern', { id: this.id + 'h', width: 9, height: 9, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
+    sv('rect', { width: 9, height: 9, fill: 'rgba(190,18,60,0.08)' }, pat);
+    sv('line', { x1: 0, y1: 0, x2: 0, y2: 9, stroke: '#BE123C', 'stroke-width': 3 }, pat);
+    this.nodes = Array.from({ length: n }, () => []);
+    for (let i = 0; i < n; i++) { const cp = sv('clipPath', { id: `${this.id}c${i}` }, defs); this.nodes[i].push(sv('circle', {}, cp)); }
+    this.uw = W - 16; this.uh = H - 16;
+    if (U) sv('rect', { x: UR.x, y: UR.y, width: this.uw, height: this.uh, rx: 10, class: 'vz-u' }, this.svg);
+    for (let i = 0; i < n; i++) this.nodes[i].push(sv('circle', { class: `vz-t k${i}` }, this.svg));
+    this.regions = [];
+    for (let m = 0; m < (1 << n); m++) {
+      const mask = sv('mask', { id: `${this.id}m${m}`, maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: W, height: H }, defs);
+      sv('rect', { width: W, height: H, fill: '#fff' }, mask);
+      for (let i = 0; i < n; i++) if (!((m >> i) & 1)) this.nodes[i].push(sv('circle', { fill: '#000' }, mask));
+      const g = sv('g', { mask: `url(#${this.id}m${m})`, class: 'vz-reg' }, this.svg);
+      g.style.opacity = 0;
+      let inner = g;
+      for (let i = 0; i < n; i++) if ((m >> i) & 1) inner = sv('g', { 'clip-path': `url(#${this.id}c${i})` }, inner);
+      const rect = sv('rect', { x: UR.x, y: UR.y, width: this.uw, height: this.uh, rx: 10, fill: ANS }, inner);
+      this.regions.push({ g, rect });
+    }
+    this.outl = []; this.lbls = [];
+    for (let i = 0; i < n; i++) { const o = sv('circle', { class: `vz-o k${i}`, fill: 'none' }, this.svg); this.outl.push(o); this.nodes[i].push(o); }
+    for (let i = 0; i < n; i++) this.lbls.push(sv('text', { class: `vz-l k${i}`, 'text-anchor': 'middle' }, this.svg));
+    if (U) { const t = sv('text', { x: 26, y: 36, class: 'vz-l ku' }, this.svg); t.textContent = 'U'; }
+    this.tok = new Tokens(this.svg);
+    this.cur = null;
+  }
+  geom(circles) {
+    circles.forEach((c, i) => {
+      this.nodes[i].forEach(nd => setC(nd, c));
+      this.outl[i].classList.toggle('dash', !!c.dashed);
+      const L = this.lbls[i];
+      L.textContent = c.label != null ? c.label : 'ABC'[i];
+      L.setAttribute('x', c.lx); L.setAttribute('y', c.ly);
+    });
+    this.cur = circles;
+  }
+  fill(fn) {
+    this.regions.forEach((r, m) => {
+      const col = fn ? fn(m) : null;
+      if (col) { r.rect.setAttribute('fill', col === 'HATCH' ? `url(#${this.id}h)` : col); r.g.style.opacity = 1; }
+      else r.g.style.opacity = 0;
+    });
+  }
+  regionAt(e) {
+    const p = svgPoint(this.svg, e);
+    if (this.U && (p.x < UR.x || p.x > UR.x + this.uw || p.y < UR.y || p.y > UR.y + this.uh)) return null;
+    let m = 0;
+    this.cur.forEach((c, i) => { if ((p.x - c.cx) ** 2 + (p.y - c.cy) ** 2 <= c.r * c.r) m |= 1 << i; });
+    return m;
+  }
+}
+
+const L2 = {
+  overlap:  { c: [[150, 140, 90], [250, 140, 90]],  a: { 1: [104, 140, 2], 3: [200, 140, 1], 2: [296, 140, 2] } },
+  AinB:     { c: [[168, 144, 60], [214, 140, 112]], a: { 3: [168, 148, 3], 2: [290, 140, 2] } },
+  BinA:     { c: [[186, 140, 112], [232, 144, 60]], a: { 3: [232, 148, 3], 1: [110, 140, 2] } },
+  equal:    { c: [[200, 140, 100], [200, 140, 100]], a: { 3: [200, 140, 3] } },
+  disjoint: { c: [[108, 140, 86], [292, 140, 86]],  a: { 1: [108, 140, 2], 2: [292, 140, 2] } },
+  Aempty:   { c: [[146, 140, 24], [224, 140, 108]], a: { 2: [258, 140, 3] } },
+  Bempty:   { c: [[176, 140, 108], [254, 140, 24]], a: { 1: [142, 140, 3] } },
+  empty:    { c: [[168, 140, 28], [232, 140, 28]],  a: {} },
+};
+function rel2(A, B) {
+  if (!A.size && !B.size) return 'empty';
+  if (!A.size) return 'Aempty';
+  if (!B.size) return 'Bempty';
+  const ab = subset(A, B), ba = subset(B, A);
+  if (ab && ba) return 'equal';
+  if (ab) return 'AinB';
+  if (ba) return 'BinA';
+  if (![...A].some(x => B.has(x))) return 'disjoint';
+  return 'overlap';
+}
+function geom2(rel) {
+  const g = L2[rel];
+  const c = g.c.map(q => ({ cx: q[0], cy: q[1], r: q[2] }));
+  c[0].lx = c[0].cx - c[0].r * 0.72 - 8; c[0].ly = c[0].cy - c[0].r * 0.72 - 4;
+  c[1].lx = c[1].cx + c[1].r * 0.72 + 8; c[1].ly = c[1].cy - c[1].r * 0.72 - 4;
+  if (rel === 'AinB') { c[0].lx = c[0].cx; c[0].ly = c[0].cy - c[0].r + 24; }
+  if (rel === 'BinA') { c[1].lx = c[1].cx; c[1].ly = c[1].cy - c[1].r + 24; }
+  if (rel === 'equal') { c[0].label = 'A = B'; c[0].lx = 200; c[0].ly = 32; c[1].label = ''; c[1].dashed = true; }
+  if (rel === 'disjoint') { c[0].lx = 108; c[0].ly = 44; c[1].lx = 292; c[1].ly = 44; }
+  if (rel === 'Aempty' || rel === 'empty') Object.assign(c[0], { dashed: true, label: 'A = φ', lx: c[0].cx, ly: c[0].cy - c[0].r - 10 });
+  if (rel === 'Bempty' || rel === 'empty') Object.assign(c[1], { dashed: true, label: 'B = φ', lx: c[1].cx, ly: c[1].cy - c[1].r - 10 });
+  return c;
+}
+const GEOM3 = [
+  { cx: 160, cy: 118, r: 80, lx: 80, ly: 50 },
+  { cx: 240, cy: 118, r: 80, lx: 320, ly: 50 },
+  { cx: 200, cy: 186, r: 80, lx: 110, ly: 268 },
+];
+function placeTokens(groups, anchors, outsideY) {
+  const out = [];
+  Object.keys(groups).forEach(k => {
+    const m = +k, items = groups[k];
+    if (!items.length) return;
+    if (m === 0) { items.forEach((e, i) => out.push(Object.assign({}, e, { x: 40 + 30 * i, y: outsideY || 260 }))); return; }
+    const an = anchors[m]; if (!an) return;
+    let [ax, ay, cols] = an;
+    cols = Math.min(cols, items.length);
+    const rows = Math.ceil(items.length / cols);
+    items.forEach((e, i) => {
+      const r = Math.floor(i / cols), c = i % cols;
+      out.push(Object.assign({}, e, { x: ax + (c - (cols - 1) / 2) * 30, y: ay + (r - (rows - 1) / 2) * 27 }));
+    });
+  });
+  return out;
+}
+function show2(vz, A, B, o = {}) {
+  const rel = o.layout || rel2(A, B);
+  vz.geom(geom2(rel));
+  vz.fill(o.fill || null);
+  const pool = o.universe || uniq([...A, ...B]).sort((a, b) => a - b);
+  const groups = { 0: [], 1: [], 2: [], 3: [] };
+  pool.forEach(v => {
+    const m = (A.has(v) ? 1 : 0) | (B.has(v) ? 2 : 0);
+    if (m === 0 && !o.universe) return;
+    groups[m].push({ v, cls: o.cls ? o.cls(v, m) : '' });
+  });
+  vz.tok.set(placeTokens(groups, L2[rel].a, vz.H - 20));
+  return rel;
+}
+function selRow(key, pool, S) {
+  return `<div class="sel"><span class="sel-l" style="color:var(--${key})">${key}</span>${pool.map(v => `<button class="tg ${S.has(v) ? 'on' + key : ''}" data-s="${key}" data-v="${v}">${v}</button>`).join('')}</div>`;
+}
+
+
+/* =====================================================================
+   Chapter 2 — Relations and Functions
+   ===================================================================== */
+document.head.insertAdjacentHTML('beforeend', `<style>
+  .ptab { border-collapse: collapse; margin: 0.3em auto 0.2em; }
+  .ptab th, .ptab td { border: 1px solid #CBD5E1; padding: 0.16em 0.5em; text-align: center; font-family: var(--math); font-size: 0.92em; color: var(--ink); }
+  .ptab th { background: #F8F4EA; font-weight: 700; }
+  .ptab th.a { color: var(--A); } .ptab th.b { color: var(--B); }
+  .ptab td.on { background: #FCE7B2; font-weight: 700; }
+  .ptab.click td { cursor: pointer; } .ptab.click td:hover { background: #FBF3DC; } .ptab.click td.on:hover { background: #F8DC97; }
+  .minis { display: grid; gap: 0.5em; }
+  .minis svg { width: 100%; height: auto; max-height: 8em; display: block; }
+  .minis .fc { font-size: 0.86em; }
+  .mw { font-family: var(--math); font-size: 1.06em; }
+  .fig svg.pl { max-height: 10.5em; }
+</style>`);
+
+const C_A = '#0F766E', C_B = '#1E3A8A', C_F = '#B45309', C_R = '#BE123C', AR = '#92400E';
+const Mw = s => `<span class="mw">${s}</span>`;   /* maths that may wrap */
+const INF = Infinity;
+const fmt = v => (Number.isFinite(v) ? num(Math.round(v * 1000) / 1000) : '—');
+let PID = 0;
+
+/* a coordinate plane drawn in a 400-wide SVG */
+function plane(xr, yr, H = 250) {
+  const W = 400, [x0, x1] = xr, [y0, y1] = yr, pl = 24, pr = 10, pt = 10, pb = 20, id = 'cl' + (++PID);
+  const X = x => pl + (x - x0) / (x1 - x0) * (W - pl - pr);
+  const Y = y => H - pb - (y - y0) / (y1 - y0) * (H - pt - pb);
+  const toX = px => x0 + (px - pl) / (W - pl - pr) * (x1 - x0);
+  const toY = py => y0 + (H - pb - py) / (H - pt - pb) * (y1 - y0);
+  const ax = Math.min(Math.max(0, x0), x1), ay = Math.min(Math.max(0, y0), y1);
+  const defs = `<defs><clipPath id="${id}"><rect x="${pl}" y="${pt}" width="${W - pl - pr}" height="${H - pt - pb}"/></clipPath></defs>`;
+  function axes(labels = true) {
+    const lab = x1 - x0 > 12 ? 2 : 1;
+    let s = '';
+    for (let x = Math.ceil(x0); x <= x1; x++) s += `<line x1="${X(x)}" y1="${Y(y0)}" x2="${X(x)}" y2="${Y(y1)}" stroke="#ECE5D3"/>`;
+    for (let y = Math.ceil(y0); y <= y1; y++) s += `<line x1="${X(x0)}" y1="${Y(y)}" x2="${X(x1)}" y2="${Y(y)}" stroke="#ECE5D3"/>`;
+    s += `<line x1="${X(x0)}" y1="${Y(ay)}" x2="${X(x1)}" y2="${Y(ay)}" stroke="#334155" stroke-width="1.4"/><line x1="${X(ax)}" y1="${Y(y0)}" x2="${X(ax)}" y2="${Y(y1)}" stroke="#334155" stroke-width="1.4"/>`;
+    if (labels) {
+      for (let x = Math.ceil(x0); x <= x1; x++) if (x !== 0 && x % lab === 0) s += `<text x="${X(x)}" y="${Y(ay) + 14}" text-anchor="middle" font-size="${H < 220 ? 14 : 12}" fill="#334155">${num(x)}</text>`;
+      for (let y = Math.ceil(y0); y <= y1; y++) if (y !== 0 && y % lab === 0) s += `<text x="${X(ax) - 5}" y="${Y(y) + 4}" text-anchor="end" font-size="${H < 220 ? 14 : 12}" fill="#334155">${num(y)}</text>`;
+    }
+    return s;
+  }
+  function curve(f, o = {}) {
+    const n = 600, brk = o.brk || (y1 - y0) * 0.35;
+    let d = '', prev = null;
+    for (let i = 0; i <= n; i++) {
+      const x = x0 + (x1 - x0) * i / n, y = f(x);
+      if (!Number.isFinite(y) || Math.abs(y) > 1e3) { prev = null; continue; }
+      if (prev !== null && Math.abs(y - prev) > brk) prev = null;
+      d += `${prev === null ? 'M' : 'L'}${X(x).toFixed(1)} ${Y(y).toFixed(1)}`;
+      prev = y;
+    }
+    return `<path d="${d}" fill="none" stroke="${o.c || C_F}" stroke-width="${o.w || 2.6}"${o.dash ? ' stroke-dasharray="6 5"' : ''} stroke-linejoin="round" stroke-linecap="round" clip-path="url(#${id})"/>`;
+  }
+  function dot(x, y, filled, col, r = 4.5) { return `<circle cx="${X(x)}" cy="${Y(y)}" r="${r}" fill="${filled ? col : '#fff'}" stroke="${col}" stroke-width="2"/>`; }
+  /* intervals [a, b, a closed?, b closed?] drawn as a thick bar along an axis */
+  function bar(ivs, axis, col) {
+    const lo = axis === 'x' ? x0 : y0, hi = axis === 'x' ? x1 : y1;
+    const P = (v) => (axis === 'x' ? [X(v), Y(ay)] : [X(ax), Y(v)]);
+    return ivs.map(([a, b, ac, bc]) => {
+      const aa = Math.max(a, lo), bb = Math.min(b, hi); if (aa > bb) return '';
+      const [p1x, p1y] = P(aa), [p2x, p2y] = P(bb);
+      let s = `<line x1="${p1x}" y1="${p1y}" x2="${p2x}" y2="${p2y}" stroke="${col}" stroke-width="7" stroke-opacity="0.5"/>`;
+      if (a >= lo) s += `<circle cx="${p1x}" cy="${p1y}" r="4.5" fill="${ac ? col : '#fff'}" stroke="${col}" stroke-width="2"/>`;
+      if (b <= hi) s += `<circle cx="${p2x}" cy="${p2y}" r="4.5" fill="${bc ? col : '#fff'}" stroke="${col}" stroke-width="2"/>`;
+      return s;
+    }).join('');
+  }
+  return { W, H, X, Y, toX, toY, defs, axes, curve, dot, bar, x0, x1, y0, y1 };
+}
+
+/* an arrow diagram from A to B */
+function arrowSVG(A, B, pairs, o = {}) {
+  const n = Math.max(A.length, B.length), H = 34 + n * 34, xa = 110, xb = 290, mid = 'ah' + (++PID);
+  const ya = i => H / 2 + (i - (A.length - 1) / 2) * 34, yb = j => H / 2 + (j - (B.length - 1) / 2) * 34;
+  let s = `<defs><marker id="${mid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="${AR}"/></marker></defs>
+    <ellipse cx="${xa}" cy="${H / 2}" rx="46" ry="${H / 2 - 5}" fill="rgba(15,118,110,0.07)" stroke="${C_A}" stroke-width="2"/>
+    <ellipse cx="${xb}" cy="${H / 2}" rx="46" ry="${H / 2 - 5}" fill="rgba(30,58,138,0.06)" stroke="${C_B}" stroke-width="2"/>
+    <text x="${xa - 70}" y="24" class="vz-l k0">${o.la || 'A'}</text><text x="${xb + 54}" y="24" class="vz-l k1">${o.lb || 'B'}</text>`;
+  pairs.forEach(([a, b]) => {
+    const i = A.indexOf(a), j = B.indexOf(b); if (i < 0 || j < 0) return;
+    s += `<line x1="${xa + 16}" y1="${ya(i)}" x2="${xb - 18}" y2="${yb(j)}" stroke="${o.bad && o.bad.has(a) ? C_R : AR}" stroke-width="1.9" marker-end="url(#${mid})"/>`;
+  });
+  A.forEach((a, i) => {
+    const sel = o.sel === a, bad = o.bad && o.bad.has(a);
+    s += `<g data-a="${i}"${o.click ? ' style="cursor:pointer"' : ''}><circle cx="${xa}" cy="${ya(i)}" r="15" fill="${sel ? '#FCE7B2' : 'transparent'}" stroke="${sel ? AR : 'none'}" stroke-width="2"/><text x="${xa}" y="${ya(i)}" text-anchor="middle" dominant-baseline="central" font-family="Cambria Math, serif" font-size="19" font-weight="700" fill="${bad ? C_R : C_A}">${a}</text></g>`;
+  });
+  B.forEach((b, j) => {
+    s += `<g data-b="${j}"${o.click ? ' style="cursor:pointer"' : ''}><circle cx="${xb}" cy="${yb(j)}" r="15" fill="transparent"/><text x="${xb}" y="${yb(j)}" text-anchor="middle" dominant-baseline="central" font-family="Cambria Math, serif" font-size="19" font-weight="700" fill="${C_B}">${b}</text></g>`;
+  });
+  return { s, H };
+}
+
+/* real functions used in figures and activities */
+const RF = {
+  sq:   { l: 'f(x) = x²', b: 'x²', f: x => x * x, dT: 'R', rT: '[0, ∞)', dom: [[-INF, INF, 0, 0]], rng: [[0, INF, 1, 0]] },
+  sqrt: { l: 'f(x) = √x', b: '√x', f: x => (x >= 0 ? Math.sqrt(x) : NaN), dT: '[0, ∞)', rT: '[0, ∞)', dom: [[0, INF, 1, 0]], rng: [[0, INF, 1, 0]], why: '√x needs x ≥ 0.' },
+  rec2: { l: 'f(x) = 1/(x − 2)', b: '1/(x − 2)', f: x => (x === 2 ? NaN : 1 / (x - 2)), dT: 'R − {2}', rT: 'R − {0}', dom: [[-INF, 2, 0, 0], [2, INF, 0, 0]], rng: [[-INF, 0, 0, 0], [0, INF, 0, 0]], why: 'the denominator x − 2 is 0.' },
+  semi: { l: 'f(x) = √(4 − x²)', b: '√(4 − x²)', f: x => (4 - x * x >= 0 ? Math.sqrt(4 - x * x) : NaN), dT: '[−2, 2]', rT: '[0, 2]', dom: [[-2, 2, 1, 1]], rng: [[0, 2, 1, 1]], why: '4 − x² is negative outside [−2, 2].' },
+  id:   { l: 'f(x) = x', b: 'identity', f: x => x, dT: 'R', rT: 'R' },
+  cst:  { l: 'f(x) = 3', b: 'constant', f: () => 3, dT: 'R', rT: '{3}' },
+  poly: { l: 'f(x) = x³ − 4x', b: 'polynomial', f: x => x ** 3 - 4 * x, dT: 'R', rT: 'R' },
+  rat:  { l: 'f(x) = 1/x', b: 'rational', f: x => (x === 0 ? NaN : 1 / x), dT: 'R − {0}', rT: 'R − {0}', why: 'division by zero.' },
+  mod:  { l: 'f(x) = |x|', b: 'modulus', f: Math.abs, dT: 'R', rT: '[0, ∞)' },
+  sgn:  { l: 'f(x) = sgn x', b: 'signum', f: x => Math.sign(x), dT: 'R', rT: '{−1, 0, 1}', brk: 0.5,
+          extra: P => P.dot(0, 0, true, C_F) + P.dot(0, 1, false, C_F) + P.dot(0, -1, false, C_F) },
+  gif:  { l: 'f(x) = [x]', b: 'greatest integer', f: Math.floor, dT: 'R', rT: 'Z', brk: 0.5,
+          extra: P => range(Math.ceil(P.x0), Math.floor(P.x1)).filter(k => k >= P.y0 && k <= P.y1).map(k => P.dot(k, k, true, C_F, 3.5) + (k + 1 <= P.x1 ? P.dot(k + 1, k, false, C_F, 3.5) : '')).join('') },
+};
+const mini = (key, xr = [-4, 4], yr = [-4, 4]) => {
+  const fd = RF[key], P = plane(xr, yr, 260);
+  return `<div><svg viewBox="0 0 400 260" role="img" aria-label="Graph of ${fd.l}">${P.defs}${P.axes(false)}${P.curve(fd.f, { brk: fd.brk, w: 4 })}${fd.extra ? fd.extra(P) : ''}</svg><div class="fc">${fd.b}</div></div>`;
+};
+
+/* =====================================================================
+   Figures for the concept pages
+   ===================================================================== */
+const FIGS = {
+  pair: h => {
+    const P = plane([0, 5], [0, 4], 190);
+    h.innerHTML = `<svg viewBox="0 0 400 190" class="pl" role="img" aria-label="The points (3, 2) and (2, 3)">${P.defs}${P.axes()}
+      ${P.dot(3, 2, true, C_A, 6)}<text x="${P.X(3) + 10}" y="${P.Y(2) + 5}" font-family="Cambria Math, serif" font-size="16" font-weight="700" fill="${C_A}">(3, 2)</text>
+      ${P.dot(2, 3, true, C_B, 6)}<text x="${P.X(2) + 10}" y="${P.Y(3) - 6}" font-family="Cambria Math, serif" font-size="16" font-weight="700" fill="${C_B}">(2, 3)</text></svg>
+      <div class="figcap"><b>Fig. 2.1</b> (3, 2) and (2, 3) are different points.</div>`;
+  },
+  prod: h => {
+    h.innerHTML = `<table class="ptab"><tr><th>A × B</th><th class="b">x</th><th class="b">y</th></tr>
+      ${[1, 2, 3].map(a => `<tr><th class="a">${a}</th><td>(${a}, x)</td><td>(${a}, y)</td></tr>`).join('')}</table>
+      <div class="figcap"><b>Fig. 2.2</b> A = {1, 2, 3}, B = {x, y}: one row for each a, one column for each b, 3 × 2 = 6 pairs.</div>`;
+  },
+  lattice: h => {
+    const P = plane([-1, 4], [-1, 3], 190);
+    let s = '';
+    [1, 2, 3].forEach(a => [1, 2].forEach(b => { s += P.dot(a, b, true, C_F, 6); }));
+    [1, 2, 3].forEach(a => { s += P.dot(a, 0, true, C_A, 4); });
+    [1, 2].forEach(b => { s += P.dot(0, b, true, C_B, 4); });
+    h.innerHTML = `<svg viewBox="0 0 400 190" class="pl" role="img" aria-label="The six points of A × B in the plane">${P.defs}${P.axes()}${s}</svg>
+      <div class="figcap"><b>Fig. 2.3</b> A = {1, 2, 3} on the x-axis, B = {1, 2} on the y-axis: A × B is six points of the plane R × R.</div>`;
+  },
+  arrow: h => {
+    const { s, H } = arrowSVG([1, 2, 3], [1, 2, 3, 4], [[1, 2], [2, 3], [3, 4]]);
+    h.innerHTML = `<svg viewBox="0 0 400 ${H}" role="img" aria-label="Arrow diagram of b = a + 1">${s}</svg>
+      <div class="figcap"><b>Fig. 2.4</b> R = {(a, b) : b = a + 1} from A = {1, 2, 3} to B = {1, 2, 3, 4}.</div>`;
+  },
+  count: h => {
+    h.innerHTML = `<table class="ptab"><tr><th>A × B</th><th class="b">a</th><th class="b">b</th></tr>
+      ${[1, 2].map(i => `<tr><th class="a">${i}</th><td>(${i}, a)<br><small>in · out</small></td><td>(${i}, b)<br><small>in · out</small></td></tr>`).join('')}</table>
+      <div class="figcap"><b>Fig. 2.5</b> Four pairs, each in or out of R: 2 × 2 × 2 × 2 = 16 relations.</div>`;
+  },
+  funs: h => {
+    const A = [1, 2, 3], B = ['p', 'q', 'r'];
+    const d = (pairs, cap, bad) => { const { s, H } = arrowSVG(A, B, pairs, { bad: new Set(bad) }); return `<div><svg viewBox="0 0 400 ${H}">${s}</svg><div class="fc">${cap}</div></div>`; };
+    h.innerHTML = `<div class="minis" style="grid-template-columns:repeat(3,1fr)">
+      ${d([[1, 'p'], [2, 'p'], [3, 'r']], '✓ function', [])}${d([[1, 'p'], [2, 'q'], [2, 'r'], [3, 'r']], '✗ 2 has two images', [2])}${d([[1, 'q'], [2, 'r']], '✗ 3 has no image', [3])}</div>
+      <div class="figcap"><b>Fig. 2.6</b> Every element of A needs exactly one arrow.</div>`;
+  },
+  domsqrt: h => {
+    const P = plane([-1, 6], [-1, 3], 190);
+    h.innerHTML = `<svg viewBox="0 0 400 190" class="pl" role="img" aria-label="Graph of the square root of x minus 1">${P.defs}${P.axes()}
+      ${P.bar([[1, INF, 1, 0]], 'x', C_B)}${P.bar([[0, INF, 1, 0]], 'y', C_F)}${P.curve(x => (x >= 1 ? Math.sqrt(x - 1) : NaN), { w: 3 })}</svg>
+      <div class="figcap"><b>Fig. 2.7</b> f(x) = √(x − 1): domain [1, ∞) in blue, range [0, ∞) in gold.</div>`;
+  },
+  std: h => {
+    h.innerHTML = `<div class="minis" style="grid-template-columns:repeat(4,1fr)">${mini('id')}${mini('cst', [-4, 4], [-1, 5])}${mini('poly', [-3, 3], [-5, 5])}${mini('rat')}</div>
+      <div class="figcap"><b>Fig. 2.8</b> Identity, constant, polynomial and rational functions.</div>`;
+  },
+  std2: h => {
+    h.innerHTML = `<div class="minis" style="grid-template-columns:repeat(3,1fr)">${mini('mod', [-4, 4], [-1, 4])}${mini('sgn', [-3, 3], [-2, 2])}${mini('gif', [-3, 3], [-3, 3])}</div>
+      <div class="figcap"><b>Fig. 2.9</b> Modulus, signum and greatest integer functions; a hollow dot is not on the graph.</div>`;
+  },
+  alg: h => {
+    const P = plane([-3, 3], [-2, 8], 190);
+    h.innerHTML = `<svg viewBox="0 0 400 190" class="pl" role="img" aria-label="Graphs of x, x squared and their sum">${P.defs}${P.axes()}
+      ${P.curve(x => x, { c: C_A, dash: true, w: 2 })}${P.curve(x => x * x, { c: C_B, dash: true, w: 2 })}${P.curve(x => x + x * x, { w: 3 })}</svg>
+      <div class="figcap"><b>Fig. 2.10</b> f(x) = x (teal), g(x) = x² (blue), and (f + g)(x) = x + x² (gold): at each x the heights add.</div>`;
+  },
+};
+
+/* =====================================================================
+   Activities
+   ===================================================================== */
+
+/* 2.1 — ordered pairs */
+function simPair(el) {
+  const init = () => ({ P: [1, 3], Q: [4, 2], who: 'P' });
+  let st = init();
+  const P = plane([0, 8], [0, 5], 240);
+  const goals = [
+    { id: 'o1', text: `Place P at ${M('(2, 5)')}.`, test: s => s.P[0] === 2 && s.P[1] === 5, why: 'First entry along the x-axis, second along the y-axis.' },
+    { id: 'o2', text: "Place Q at P's two numbers in the other order.", test: s => s.Q[0] === s.P[1] && s.Q[1] === s.P[0] && s.P[0] !== s.P[1], why: '(a, b) ≠ (b, a) when a ≠ b: order matters.' },
+    { id: 'o3', text: 'Make P = Q.', test: s => s.P[0] === s.Q[0] && s.P[1] === s.Q[1], why: 'Equal pairs: equal first entries and equal second entries.' },
+  ];
+  el.innerHTML = `<div class="xt">Plotting ordered pairs</div>
+    <div class="row c"><button class="btn" data-who="P">Place P</button><button class="btn" data-who="Q">Place Q</button></div>
+    <svg viewBox="0 0 400 240" class="vz" data-interactive style="cursor:crosshair" role="img" aria-label="Coordinate grid"></svg>
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg');
+  function draw() {
+    const lab = (p, c, l, dy) => `<text x="${P.X(p[0]) + (p[0] >= 6 ? -10 : 10)}" y="${P.Y(p[1]) + dy}" text-anchor="${p[0] >= 6 ? 'end' : 'start'}" font-family="Cambria Math, serif" font-size="15" font-weight="700" fill="${c}">${l}(${p[0]}, ${p[1]})</text>`;
+    const same = st.P[0] === st.Q[0] && st.P[1] === st.Q[1];
+    svg.innerHTML = P.defs + P.axes() + (same
+      ? P.dot(st.P[0], st.P[1], true, C_F, 7) + lab(st.P, C_F, 'P = Q', st.P[1] >= 4 ? 16 : -10)
+      : P.dot(st.Q[0], st.Q[1], true, C_B, 6) + lab(st.Q, C_B, 'Q', st.Q[1] >= 4 ? 16 : -10) + P.dot(st.P[0], st.P[1], true, C_A, 6) + lab(st.P, C_A, 'P', st.P[1] >= 4 ? 16 : -10));
+    el.querySelectorAll('[data-who]').forEach(b => b.classList.toggle('on', b.dataset.who === st.who));
+    const [a, b] = st.P, [c, d] = st.Q;
+    const rel = same ? '<span class="ok">P = Q</span>: first entries equal, second entries equal.'
+      : (a === d && b === c ? `Same numbers, other order: ${M(`(${a}, ${b}) ≠ (${b}, ${a})`)}.` : M('P ≠ Q'));
+    el.querySelector('[data-out]').innerHTML = `${M(`P = (${a}, ${b})`)} &nbsp; ${M(`Q = (${c}, ${d})`)}<br>${rel}`;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  svg.addEventListener('click', e => {
+    const p = svgPoint(svg, e);
+    st[st.who] = [Math.max(0, Math.min(8, Math.round(P.toX(p.x)))), Math.max(0, Math.min(5, Math.round(P.toY(p.y))))];
+    draw();
+  });
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { st = init(); draw(); return; }
+    const w = e.target.closest('[data-who]'); if (w) { st.who = w.dataset.who; draw(); }
+  });
+  draw();
+}
+
+/* 2.2 — Cartesian product */
+function simProduct(el) {
+  const UA = [1, 2, 3, 4], UB = ['p', 'q', 'r'];
+  const init = () => ({ A: new Set([1, 2]), B: new Set(['p', 'q', 'r']), swap: false });
+  let st = init();
+  const goals = [
+    { id: 'c1', text: `Make ${M('n(A × B) = 6')}.`, test: s => s.A.size * s.B.size === 6, why: 'n(A) · n(B) = 6: 2 × 3 or 3 × 2.' },
+    { id: 'c2', text: `Make ${M('A × B = φ')} while A is not empty.`, test: s => s.A.size > 0 && s.B.size === 0, why: 'No b to pair with: no pairs at all.' },
+    { id: 'c3', text: `Make ${M('n(A × B) = 12')}.`, test: s => s.A.size * s.B.size === 12, why: '4 × 3 = 12, the most this activity allows.' },
+  ];
+  el.innerHTML = `<div class="xt">Building A × B</div><div data-sel></div><div data-tab></div><div class="out" data-out></div><div data-goals></div>`;
+  function draw() {
+    const A = UA.filter(v => st.A.has(v)), B = UB.filter(v => st.B.has(v));
+    el.querySelector('[data-sel]').innerHTML = `<div class="sel"><span class="sel-l" style="color:var(--A)">A</span>${UA.map(v => `<button class="tg ${st.A.has(v) ? 'onA' : ''}" data-ta="${v}">${v}</button>`).join('')}</div>
+      <div class="sel"><span class="sel-l" style="color:var(--B)">B</span>${UB.map(v => `<button class="tg ${st.B.has(v) ? 'onB' : ''}" data-tb="${v}">${v}</button>`).join('')}
+      <span style="flex:1"></span><button class="btn ${st.swap ? 'on' : ''}" data-swap>Show B × A</button></div>`;
+    const rows = st.swap ? B : A, cols = st.swap ? A : B, nm = st.swap ? 'B × A' : 'A × B';
+    el.querySelector('[data-tab]').innerHTML = rows.length && cols.length
+      ? `<div data-interactive><table class="ptab"><tr><th>${nm}</th>${cols.map(c => `<th class="${st.swap ? 'a' : 'b'}">${c}</th>`).join('')}</tr>${rows.map(r => `<tr><th class="${st.swap ? 'b' : 'a'}">${r}</th>${cols.map(c => `<td>(${r}, ${c})</td>`).join('')}</tr>`).join('')}</table></div>`
+      : `<p class="note" style="text-align:center;margin:0.6em 0">${M(nm + ' = φ')}</p>`;
+    el.querySelector('[data-out]').innerHTML = `${M(`n(A × B) = n(A) · n(B) = ${A.length} × ${B.length} = ${A.length * B.length}`)}${st.swap && A.length && B.length ? `<br>Same count, different pairs: ${M(`(${A[0]}, ${B[0]}) ∈ A × B`)} but ${M(`(${A[0]}, ${B[0]}) ∉ B × A`)}.` : ''}`;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { st = init(); draw(); return; }
+    const a = e.target.closest('[data-ta]'), b = e.target.closest('[data-tb]');
+    if (a) { const v = +a.dataset.ta; st.A.has(v) ? st.A.delete(v) : st.A.add(v); }
+    else if (b) { const v = b.dataset.tb; st.B.has(v) ? st.B.delete(v) : st.B.add(v); }
+    else if (e.target.closest('[data-swap]')) st.swap = !st.swap;
+    else return;
+    draw();
+  });
+  draw();
+}
+
+/* 2.3 — products as points of the plane */
+function simLattice(el) {
+  const init = () => ({ a1: 1, a2: 3, b1: 1, b2: 2 });
+  let st = init();
+  const P = plane([-4, 4], [-3, 3], 230);
+  const goals = [
+    { id: 'p1', text: 'Make A × B a single point.', test: s => s.a1 === s.a2 && s.b1 === s.b2, why: 'One element in each set: one pair.' },
+    { id: 'p2', text: 'Make A × B a 3 × 3 square of points.', test: s => s.a2 - s.a1 === 2 && s.b2 - s.b1 === 2, why: '3 × 3 = 9 points.' },
+    { id: 'p3', text: 'Put every point of A × B on the x-axis.', test: s => s.b1 === 0 && s.b2 === 0, why: 'B = {0}: every pair has second entry 0.' },
+  ];
+  const stepper = (k, v) => `<span class="step"><button data-s="${k}" data-d="-1" aria-label="decrease">−</button><span>${num(v)}</span><button data-s="${k}" data-d="1" aria-label="increase">+</button></span>`;
+  el.innerHTML = `<div class="xt">A × B in the plane</div><div data-ctl></div>
+    <svg viewBox="0 0 400 230" class="vz" role="img" aria-label="Points of A × B"></svg><div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg');
+  function draw() {
+    el.querySelector('[data-ctl]').innerHTML = `<div class="row c"><span class="lbl" style="color:var(--A);font-weight:700">A</span><span class="lbl">from</span>${stepper('a1', st.a1)}<span class="lbl">to</span>${stepper('a2', st.a2)}</div>
+      <div class="row c"><span class="lbl" style="color:var(--B);font-weight:700">B</span><span class="lbl">from</span>${stepper('b1', st.b1)}<span class="lbl">to</span>${stepper('b2', st.b2)}</div>`;
+    const A = range(st.a1, st.a2), B = range(st.b1, st.b2);
+    let s = `<rect x="${P.X(st.a1 - 0.35)}" y="${P.Y(st.b2 + 0.35)}" width="${P.X(st.a2 + 0.35) - P.X(st.a1 - 0.35)}" height="${P.Y(st.b1 - 0.35) - P.Y(st.b2 + 0.35)}" rx="8" fill="rgba(245,190,70,0.16)" stroke="${AR}" stroke-dasharray="5 4"/>`;
+    A.forEach(a => { s += P.dot(a, 0, true, C_A, 4); }); B.forEach(b => { s += P.dot(0, b, true, C_B, 4); });
+    A.forEach(a => B.forEach(b => { s += P.dot(a, b, true, C_F, 5.5); }));
+    svg.innerHTML = P.defs + P.axes() + s;
+    const n = A.length * B.length;
+    el.querySelector('[data-out]').innerHTML = `${M(`A = ${roster(A.map(num))}`)} &nbsp; ${M(`B = ${roster(B.map(num))}`)}<br>${M(`n(A × B) = ${A.length} × ${B.length} = ${n}`)}${n <= 4 ? ` &nbsp; ${Mw(`A × B = {${A.flatMap(a => B.map(b => `(${num(a)}, ${num(b)})`)).join(', ')}}`)}` : ''}`;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { st = init(); draw(); return; }
+    const b = e.target.closest('[data-s]'); if (!b) return;
+    const k = b.dataset.s, lim = k[0] === 'a' ? 4 : 3;
+    st[k] = Math.max(-lim, Math.min(lim, st[k] + +b.dataset.d));
+    if (st.a1 > st.a2) { if (k === 'a1') st.a2 = st.a1; else st.a1 = st.a2; }
+    if (st.b1 > st.b2) { if (k === 'b1') st.b2 = st.b1; else st.b1 = st.b2; }
+    draw();
+  });
+  draw();
+}
+
+/* 2.4 and 2.6 — arrow diagrams: click an element of A, then elements of B */
+function simArrows(el, cfg) {
+  const key = (a, b) => a + '|' + b;
+  const init = () => ({ R: new Set(cfg.init.map(([a, b]) => key(a, b))), sel: null });
+  let st = init();
+  el.innerHTML = `<div class="xt">${cfg.title}</div>
+    <p class="note" style="margin:0 0 0.2em">Click an element of A, then elements of B, to draw or remove arrows.</p>
+    <svg class="vz" data-interactive role="img" aria-label="Arrow diagram"></svg>
+    <div class="row c">${(cfg.rules || []).map((r, k) => `<button class="btn mth" data-rule="${k}">${r[0]}</button>`).join('')}<button class="btn" data-clear>Clear</button></div>
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg');
+  function draw() {
+    const P = cfg.A.flatMap(a => cfg.B.filter(b => st.R.has(key(a, b))).map(b => [a, b]));
+    const img = a => P.filter(p => p[0] === a).map(p => p[1]);
+    const bad = new Set(cfg.fun ? cfg.A.filter(a => img(a).length !== 1) : []);
+    const { s, H } = arrowSVG(cfg.A, cfg.B, P, { sel: st.sel, bad, click: true });
+    svg.setAttribute('viewBox', `0 0 400 ${H}`); svg.innerHTML = s;
+    const dom = cfg.A.filter(a => img(a).length), rng = cfg.B.filter(b => P.some(p => p[1] === b));
+    let out;
+    if (cfg.fun) {
+      const none = cfg.A.filter(a => !img(a).length), two = cfg.A.filter(a => img(a).length > 1);
+      out = !none.length && !two.length
+        ? `<span class="ok">A function.</span> ${Mw(cfg.A.map(a => `f(${a}) = ${img(a)[0]}`).join(', '))}<br>Range ${M(roster(rng))} ${rng.length < cfg.B.length ? '⊂' : '='} codomain ${M('B')}`
+        : `<span class="bad">Not a function.</span> ${two.length ? `${M(two.join(', '))} ${two.length > 1 ? 'have' : 'has'} more than one image. ` : ''}${none.length ? `${M(none.join(', '))} ${none.length > 1 ? 'have' : 'has'} no image.` : ''}`;
+    } else {
+      out = `${Mw('R = ' + (P.length ? '{' + P.map(p => `(${p[0]}, ${p[1]})`).join(', ') + '}' : 'φ'))}<br>Domain ${M(roster(dom))} &nbsp; Range ${M(roster(rng))}`;
+    }
+    el.querySelector('[data-out]').innerHTML = out;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(cfg.goals, { P, img, A: cfg.A, B: cfg.B }, true);
+  }
+  svg.addEventListener('click', e => {
+    const a = e.target.closest('[data-a]'), b = e.target.closest('[data-b]');
+    if (a) { const v = cfg.A[+a.dataset.a]; st.sel = st.sel === v ? null : v; draw(); }
+    else if (b && st.sel !== null) { const k = key(st.sel, cfg.B[+b.dataset.b]); if (st.R.has(k)) st.R.delete(k); else st.R.add(k); draw(); }
+  });
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { st = init(); draw(); return; }
+    const r = e.target.closest('[data-rule]');
+    if (r) { const f = cfg.rules[+r.dataset.rule][1]; st.R = new Set(cfg.A.flatMap(a => cfg.B.filter(b => f(a, b)).map(b => key(a, b)))); st.sel = null; draw(); }
+    else if (e.target.closest('[data-clear]')) { st.R.clear(); st.sel = null; draw(); }
+  });
+  draw();
+}
+const samePairs = (P, L) => P.length === L.length && L.every(([a, b]) => P.some(p => p[0] === a && p[1] === b));
+const simRelation = el => simArrows(el, {
+  title: 'Relations as arrows', A: [1, 2, 3, 4], B: [1, 2, 3, 4, 5, 6], init: [[1, 2], [2, 3]],
+  rules: [['b = a + 1', (a, b) => b === a + 1], ['b = 2a', (a, b) => b === 2 * a], ['b > a', (a, b) => b > a]],
+  goals: [
+    { id: 'r1', text: `Build ${M('R = {(a, b) : b = a + 2}')}.`, test: s => samePairs(s.P, [[1, 3], [2, 4], [3, 5], [4, 6]]), why: 'Domain {1, 2, 3, 4}, range {3, 4, 5, 6}.' },
+    { id: 'r2', text: 'Make the range all of B.', test: s => s.B.every(b => s.P.some(p => p[1] === b)), why: 'Range = codomain: every element of B is an image.' },
+    { id: 'r3', text: 'Send every element of A to one and the same element of B.', test: s => s.A.every(a => s.img(a).length === 1) && new Set(s.P.map(p => p[1])).size === 1, why: 'One image for all: a constant function.' },
+  ],
+});
+const simFunction = el => simArrows(el, {
+  title: 'Function or not?', fun: true, A: [1, 2, 3, 4], B: ['p', 'q', 'r', 's'], init: [[1, 'p'], [2, 'p'], [2, 'q']],
+  goals: [
+    { id: 'f1', text: 'Make a function from A to B.', test: s => s.A.every(a => s.img(a).length === 1), why: 'Every element of A has exactly one image.' },
+    { id: 'f2', text: 'Make a function in which two elements share an image.', test: s => s.A.every(a => s.img(a).length === 1) && new Set(s.P.map(p => p[1])).size < s.A.length, why: 'Allowed: a function may repeat images.' },
+    { id: 'f3', text: 'Give every element of A an image, yet fail to be a function.', test: s => s.A.every(a => s.img(a).length >= 1) && s.A.some(a => s.img(a).length > 1), why: 'One element with two images breaks the rule.' },
+  ],
+});
+
+/* 2.5 — counting relations */
+function simRelGrid(el) {
+  const LB = ['a', 'b', 'c'];
+  const init = () => ({ p: 2, q: 2, R: new Set(['1|a']) });
+  let st = init();
+  const goals = [
+    { id: 'n1', text: `With ${M('n(A) = 2')} and ${M('n(B) = 3')}, make ${M('R = A × B')}.`, test: s => s.p === 2 && s.q === 3 && s.R.size === 6, why: 'The largest relation: all six pairs.' },
+    { id: 'n2', text: 'With at least two rows, pick exactly one cell in every row.', test: s => s.p >= 2 && range(1, s.p).every(i => LB.slice(0, s.q).filter(b => s.R.has(i + '|' + b)).length === 1), why: 'Each element of A has exactly one image: a function (Section 2.6).' },
+  ];
+  const stepper = (k, v) => `<span class="step"><button data-s="${k}" data-d="-1" aria-label="decrease">−</button><span>${v}</span><button data-s="${k}" data-d="1" aria-label="increase">+</button></span>`;
+  el.innerHTML = `<div class="xt">Choosing a relation</div><div data-ctl></div><div data-tab></div><div class="out" data-out></div><div data-goals></div>`;
+  function draw() {
+    const A = range(1, st.p), B = LB.slice(0, st.q);
+    el.querySelector('[data-ctl]').innerHTML = `<div class="row c"><span class="lbl">${M('n(A)')}</span>${stepper('p', st.p)}<span style="width:1em"></span><span class="lbl">${M('n(B)')}</span>${stepper('q', st.q)}</div>`;
+    el.querySelector('[data-tab]').innerHTML = `<p class="note" style="margin:0.2em 0;text-align:center">Click cells to put pairs in R or take them out.</p>
+      <div data-interactive><table class="ptab click"><tr><th>A × B</th>${B.map(b => `<th class="b">${b}</th>`).join('')}</tr>
+      ${A.map(a => `<tr><th class="a">${a}</th>${B.map(b => `<td class="${st.R.has(a + '|' + b) ? 'on' : ''}" data-c="${a}|${b}">(${a}, ${b})</td>`).join('')}</tr>`).join('')}</table></div>`;
+    const P = A.flatMap(a => B.filter(b => st.R.has(a + '|' + b)).map(b => `(${a}, ${b})`));
+    const pq = st.p * st.q;
+    el.querySelector('[data-out]').innerHTML = `${Mw('R = ' + (P.length ? '{' + P.join(', ') + '}' : 'φ'))}<br>One of ${M(`2<sup>${st.p} × ${st.q}</sup> = 2<sup>${pq}</sup> = ${2 ** pq}`)} relations from A to B.`;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { st = init(); draw(); return; }
+    const c = e.target.closest('[data-c]');
+    if (c) { const k = c.dataset.c; if (st.R.has(k)) st.R.delete(k); else st.R.add(k); draw(); return; }
+    const b = e.target.closest('[data-s]'); if (!b) return;
+    st[b.dataset.s] = Math.max(1, Math.min(3, st[b.dataset.s] + +b.dataset.d));
+    st.R = new Set([...st.R].filter(k => { const [a, bb] = k.split('|'); return +a <= st.p && LB.indexOf(bb) < st.q; }));
+    draw();
+  });
+  draw();
+}
+
+/* 2.7–2.9 — graph a real function; click to choose x */
+function simGraph(el, cfg) {
+  const init = () => ({ k: cfg.list[0], x: null, seen: new Set() });
+  let st = init();
+  const [xr, yr] = cfg.view;
+  const P = plane(xr, yr, 250);
+  el.innerHTML = `<div class="xt">${cfg.title}</div><div class="row c" data-fns></div>
+    <svg viewBox="0 0 400 250" class="vz" data-interactive style="cursor:crosshair" role="img" aria-label="Graph"></svg>
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg');
+  function draw() {
+    const fd = RF[st.k];
+    el.querySelector('[data-fns]').innerHTML = cfg.list.map(k => `<button class="btn ${cfg.names ? '' : 'mth'} ${k === st.k ? 'on' : ''}" data-f="${k}">${cfg.names ? RF[k].b : RF[k].b}</button>`).join('');
+    let s = P.defs + P.axes();
+    if (cfg.bars) s += P.bar(fd.dom, 'x', C_B) + P.bar(fd.rng, 'y', C_F);
+    s += P.curve(fd.f, { brk: fd.brk, w: 3 }) + (fd.extra ? fd.extra(P) : '');
+    const y = st.x === null ? NaN : fd.f(st.x), ok = st.x !== null && Number.isFinite(y);
+    if (st.x !== null) {
+      s += `<line x1="${P.X(st.x)}" y1="${P.Y(P.y0)}" x2="${P.X(st.x)}" y2="${P.Y(P.y1)}" stroke="${ok ? AR : C_R}" stroke-width="1.4" stroke-dasharray="4 4"/>`;
+      if (ok && y >= P.y0 && y <= P.y1) s += P.dot(st.x, y, true, AR, 6);
+    }
+    svg.innerHTML = s;
+    let probe = '<span class="lbl">Click the graph to choose an x.</span>';
+    if (st.x !== null) probe = ok ? M(`f(${num(st.x)}) = ${fmt(y)}`) : `<span class="bad">${M(num(st.x) + ' ∉ domain')}</span>: ${fd.why || ''}`;
+    el.querySelector('[data-out]').innerHTML = `${M(fd.l)} &nbsp; Domain ${M(fd.dT)}${cfg.bars ? ' (blue)' : ''} &nbsp; Range ${M(fd.rT)}${cfg.bars ? ' (gold)' : ''}<br>${probe}`;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(cfg.goals, { ...st, y }, true);
+  }
+  svg.addEventListener('click', e => {
+    const p = svgPoint(svg, e);
+    st.x = Math.max(xr[0], Math.min(xr[1], Math.round(P.toX(p.x) * 2) / 2));
+    st.seen.add(st.x);
+    draw();
+  });
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { st = init(); draw(); return; }
+    const b = e.target.closest('[data-f]'); if (b) { st.k = b.dataset.f; st.x = null; st.seen = new Set(); draw(); }
+  });
+  draw();
+}
+const simDomain = el => simGraph(el, {
+  title: 'Domain and range', list: ['sq', 'sqrt', 'rec2', 'semi'], view: [[-5, 5], [-4, 5]], bars: true,
+  goals: [
+    { id: 'd1', text: `Choose ${M('√x')} and click an x outside its domain.`, test: s => s.k === 'sqrt' && s.x !== null && s.x < 0, why: '√x needs x ≥ 0.' },
+    { id: 'd2', text: `Choose ${M('1/(x − 2)')} and click the one x it leaves out.`, test: s => s.k === 'rec2' && s.x === 2, why: 'At x = 2 the denominator is 0.' },
+    { id: 'd3', text: `Choose ${M('x²')} and click a negative x with ${M('f(x) = 4')}.`, test: s => s.k === 'sq' && s.x === -2, why: 'f(−2) = f(2) = 4: two inputs, one output.' },
+  ],
+});
+const simStandard = el => simGraph(el, {
+  title: 'Four standard functions', list: ['id', 'cst', 'poly', 'rat'], names: true, view: [[-5, 5], [-5, 5]],
+  goals: [
+    { id: 'g1', text: 'Choose the constant function and click two different x.', test: s => s.k === 'cst' && s.seen.size >= 2, why: 'Different inputs, the same output 3.' },
+    { id: 'g2', text: `Choose the polynomial and click a non-zero x with ${M('f(x) = 0')}.`, test: s => s.k === 'poly' && (s.x === 2 || s.x === -2), why: 'x³ − 4x = x(x − 2)(x + 2): zeros at −2, 0 and 2.' },
+    { id: 'g3', text: 'Choose the rational function and click the x it leaves out.', test: s => s.k === 'rat' && s.x === 0, why: '1/x is not defined at 0.' },
+  ],
+});
+const simSteps = el => simGraph(el, {
+  title: 'Modulus, signum, greatest integer', list: ['mod', 'sgn', 'gif'], names: true, view: [[-4, 4], [-4, 4]],
+  goals: [
+    { id: 'h1', text: `Choose the modulus and click an x with ${M('|x| ≠ x')}.`, test: s => s.k === 'mod' && s.x !== null && s.x < 0, why: '|x| = −x when x < 0.' },
+    { id: 'h2', text: 'Find the signum of 0.', test: s => s.k === 'sgn' && s.x === 0, why: 'sgn 0 = 0, between the two steps.' },
+    { id: 'h3', text: `Find ${M('[−1.5]')}.`, test: s => s.k === 'gif' && s.x === -1.5, why: '[−1.5] = −2: the greatest integer not more than −1.5.' },
+  ],
+});
+
+/* 2.10 — algebra of real functions */
+function simAlgebra(el) {
+  const F = { x: { l: 'x', f: x => x }, sq: { l: 'x²', f: x => x * x }, sqrt: { l: '√x', f: x => (x >= 0 ? Math.sqrt(x) : NaN) } };
+  const G = { xm1: { l: 'x − 1', f: x => x - 1, z: 1 }, two: { l: '2x', f: x => 2 * x, z: 0 }, three: { l: '3', f: () => 3, z: null } };
+  const OPS = { '+': (a, b) => a + b, '−': (a, b) => a - b, '×': (a, b) => a * b, '÷': (a, b) => (b === 0 ? NaN : a / b) };
+  const init = () => ({ f: 'sq', g: 'xm1', op: '+', x: null });
+  let st = init();
+  const P = plane([-4, 4], [-4, 8], 250);
+  const goals = [
+    { id: 'a1', text: `Make ${M('f ÷ g')} with ${M('g(x) = x − 1')} and click the x it leaves out.`, test: s => s.op === '÷' && s.g === 'xm1' && s.x === 1, why: 'g(1) = 0: 1 is not in the domain of f/g.' },
+    { id: 'a2', text: `Make ${M('(f + g)(2) = 7')}.`, test: s => s.op === '+' && s.at2 === 7, why: 'f(2) + g(2) = 4 + 3.' },
+    { id: 'a3', text: `Choose ${M('f(x) = √x')} and click a negative x.`, test: s => s.f === 'sqrt' && s.x !== null && s.x < 0, why: '√x is not defined for x < 0, so no combination with it is.' },
+  ];
+  el.innerHTML = `<div class="xt">Combining two functions</div><div data-ctl></div>
+    <svg viewBox="0 0 400 250" class="vz" data-interactive style="cursor:crosshair" role="img" aria-label="Graphs of f, g and the combination"></svg>
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg');
+  function draw() {
+    const f = F[st.f], g = G[st.g], op = OPS[st.op];
+    const h = x => { const a = f.f(x), b = g.f(x); return Number.isFinite(a) && Number.isFinite(b) ? op(a, b) : NaN; };
+    el.querySelector('[data-ctl]').innerHTML = `<div class="row c"><span class="lbl" style="color:var(--A);font-weight:700">f(x) =</span>${Object.keys(F).map(k => `<button class="btn mth ${k === st.f ? 'on' : ''}" data-f="${k}">${F[k].l}</button>`).join('')}
+      <span class="lbl" style="color:var(--B);font-weight:700;margin-left:0.6em">g(x) =</span>${Object.keys(G).map(k => `<button class="btn mth ${k === st.g ? 'on' : ''}" data-g="${k}">${G[k].l}</button>`).join('')}</div>
+      <div class="row c">${Object.keys(OPS).map(o => `<button class="btn mth ${o === st.op ? 'on' : ''}" data-op="${o}">f ${o} g</button>`).join('')}</div>`;
+    let s = P.defs + P.axes() + P.curve(f.f, { c: C_A, dash: true, w: 2 }) + P.curve(g.f, { c: C_B, dash: true, w: 2 }) + P.curve(h, { w: 3.2 });
+    const y = st.x === null ? NaN : h(st.x), ok = Number.isFinite(y);
+    if (st.x !== null) {
+      s += `<line x1="${P.X(st.x)}" y1="${P.Y(P.y0)}" x2="${P.X(st.x)}" y2="${P.Y(P.y1)}" stroke="${ok ? AR : C_R}" stroke-width="1.4" stroke-dasharray="4 4"/>`;
+      if (ok && y >= P.y0 && y <= P.y1) s += P.dot(st.x, y, true, AR, 6);
+    }
+    svg.innerHTML = s;
+    const gl = /[ −]/.test(g.l) && st.op !== '+' ? `(${g.l})` : g.l;
+    const base = st.f === 'sqrt' ? '[0, ∞)' : 'R';
+    let dom = base;
+    if (st.op === '÷' && g.z !== null) dom = st.f === 'sqrt' ? (g.z === 0 ? '(0, ∞)' : `[0, ∞) − {${g.z}}`) : `R − {${g.z}}`;
+    let probe = '<span class="lbl">Click the graph to choose an x.</span>';
+    if (st.x !== null) {
+      const xs = num(st.x);
+      if (ok) probe = M(`f(${xs}) ${st.op} g(${xs}) = ${fmt(f.f(st.x))} ${st.op} ${fmt(g.f(st.x))} = ${fmt(y)}`);
+      else if (!Number.isFinite(f.f(st.x))) probe = `<span class="bad">${M(xs + ' ∉ domain')}</span>: √x needs x ≥ 0.`;
+      else probe = `<span class="bad">${M(xs + ' ∉ domain')}</span>: ${M(`g(${xs}) = 0`)}, division by zero.`;
+    }
+    el.querySelector('[data-out]').innerHTML = `${M(`(f ${st.op} g)(x) = ${f.l} ${st.op} ${gl}`)} &nbsp; Domain ${M(dom)}<br>${probe}`;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, { ...st, at2: h(2) }, true);
+  }
+  svg.addEventListener('click', e => { const p = svgPoint(svg, e); st.x = Math.max(-4, Math.min(4, Math.round(P.toX(p.x) * 2) / 2)); draw(); });
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { st = init(); draw(); return; }
+    const b = e.target.closest('[data-f], [data-g], [data-op]'); if (!b) return;
+    if (b.dataset.f) st.f = b.dataset.f; if (b.dataset.g) st.g = b.dataset.g; if (b.dataset.op) st.op = b.dataset.op;
+    draw();
+  });
+  draw();
+}
+
+/* =====================================================================
+   End-of-chapter exercise
+   ===================================================================== */
+const pp = (...xs) => xs.map((x, k) => `<span class="pp">(${['i', 'ii', 'iii', 'iv', 'v', 'vi'][k]}) ${x}</span>`).join('');
+const EXERCISE = [
+  [ /* ordered pairs and Cartesian products */
+    { q: `If ${M('(2x − 1, y + 3) = (5, 1)')}, find x and y.`, ans: `${M('2x − 1 = 5')} and ${M('y + 3 = 1')}, so ${M('x = 3')}, ${M('y = −2')}.` },
+    { q: `${M('A = {1, 2}')}, ${M('B = {3, 4, 5}')}. Write ${M('A × B')} and ${M('B × A')}. Are they equal?`,
+      ans: `${Mw('A × B = {(1, 3), (1, 4), (1, 5), (2, 3), (2, 4), (2, 5)}')}; ${Mw('B × A = {(3, 1), (4, 1), (5, 1), (3, 2), (4, 2), (5, 2)}')}. Not equal: ${M('(1, 3) ∈ A × B')} but ${M('(1, 3) ∉ B × A')}.` },
+    { q: `${M('A × B')} has 6 elements, three of which are ${M('(1, p)')}, ${M('(2, q)')} and ${M('(3, p)')}. Find A, B and the other three pairs.`,
+      steps: [`The first entries show ${M('1, 2, 3 ∈ A')}; the second entries show ${M('p, q ∈ B')}.`, `Then ${M('n(A) · n(B) ≥ 3 × 2 = 6')}, and ${M('n(A × B) = 6')}, so ${M('A = {1, 2, 3}')} and ${M('B = {p, q}')}.`, `The other pairs: ${M('(1, q)')}, ${M('(2, p)')}, ${M('(3, q)')}.`] },
+    { q: `${M('A × A')} has 9 elements, two of which are ${M('(2, 5)')} and ${M('(5, 7)')}. Find A and the remaining elements of ${M('A × A')}.`,
+      steps: [`${M('n(A)² = 9')}, so ${M('n(A) = 3')}.`, `The pairs show ${M('2, 5, 7 ∈ A')}, so ${M('A = {2, 5, 7}')}.`, `The other seven: ${Mw('(2, 2), (2, 7), (5, 2), (5, 5), (7, 2), (7, 5), (7, 7)')}.`] },
+    { q: `Prove that ${M('A × (B ∩ C) = (A × B) ∩ (A × C)')}.`,
+      steps: [`${M('(a, b) ∈ A × (B ∩ C)')} means ${M('a ∈ A')}, ${M('b ∈ B')} and ${M('b ∈ C')}.`, `That is, ${M('(a, b) ∈ A × B')} and ${M('(a, b) ∈ A × C')}.`, `That is, ${M('(a, b) ∈ (A × B) ∩ (A × C)')}. Each step reverses, so the sets are equal.`] },
+  ],
+  [ /* relations */
+    { q: `${M('R = {(x, x + 3) : x ∈ N, x &lt; 4}')}. Write R in roster form and find its domain and range.`,
+      ans: `${M('R = {(1, 4), (2, 5), (3, 6)}')}; domain ${M('{1, 2, 3}')}, range ${M('{4, 5, 6}')}.` },
+    { q: `On ${M('A = {1, 2, 3, 4, 5, 6}')}, let ${M('R = {(a, b) : b = 2a}')}. Write R and find its domain and range.`,
+      ans: `${M('R = {(1, 2), (2, 4), (3, 6)}')}; domain ${M('{1, 2, 3}')}, range ${M('{2, 4, 6}')}.` },
+    { q: `${M('n(A) = 3')} and ${M('n(B) = 4')}. How many relations are there from A to B?`,
+      ans: `${M('n(A × B) = 12')}, so ${M('2¹² = 4096')} relations.` },
+    { q: `On Z, let ${M('R = {(a, b) : a − b is even}')}. Find its domain and range.`,
+      steps: [`Every integer a is related to itself, since ${M('a − a = 0')} is even.`, `So every integer is a first entry and a second entry: domain ${M('Z')}, range ${M('Z')}.`] },
+  ],
+  [ /* functions and real functions */
+    { q: `Which of these relations are functions? Give reasons.${pp(M('{(1, 3), (2, 5), (3, 3)}'), M('{(2, 1), (2, 4), (3, 1)}'), M('{(x, x²) : x ∈ Z}'))}`,
+      ans: '(i) Yes: each first entry appears once; sharing the image 3 is allowed. (ii) No: 2 has two images. (iii) Yes: each integer has one square.' },
+    { q: `${M('f(x) = x² − 3x')}. Find ${M('f(0)')}, ${M('f(−1)')}, ${M('f(3)')}, and every x with ${M('f(x) = 0')}.`,
+      ans: `${M('f(0) = 0')}, ${M('f(−1) = 4')}, ${M('f(3) = 0')}; ${M('x(x − 3) = 0')} gives ${M('x = 0')} or ${M('x = 3')}.` },
+    { q: `Find the domain and range of ${M('f(x) = 1/(x − 5)')}.`,
+      steps: [`The formula fails only where ${M('x − 5 = 0')}: domain ${M('R − {5}')}.`, `For ${M('y = 1/(x − 5)')}, solve: ${M('x = 5 + 1/y')}, possible for every ${M('y ≠ 0')}.`, `And ${M('y = 0')} is never reached, since a fraction with numerator 1 is never 0. Range ${M('R − {0}')}.`] },
+    { q: `Find the domain and range of ${M('f(x) = √(9 − x²)')}.`,
+      steps: [`Need ${M('9 − x² ≥ 0')}, that is ${M('−3 ≤ x ≤ 3')}: domain ${M('[−3, 3]')}.`, `On this domain ${M('9 − x²')} takes every value from 0 (at ${M('x = ±3')}) to 9 (at ${M('x = 0')}).`, `Taking square roots: range ${M('[0, 3]')}.`] },
+    { q: `Find the domain and range of ${M('f(x) = |x − 2|')}.`, ans: `Domain ${M('R')}. Range ${M('[0, ∞)')}: the value is 0 at ${M('x = 2')}, and any ${M('t ≥ 0')} is reached at ${M('x = 2 + t')}.` },
+    { q: `Find ${M('[2.7]')}, ${M('[−0.5]')} and ${M('[−3]')}.`, ans: `${M('2')}, ${M('−1')}, ${M('−3')}.` },
+  ],
+  [ /* algebra of functions and miscellaneous */
+    { q: `${M('f(x) = √x')}, ${M('g(x) = x − 1')}. Find ${M('f + g')}, ${M('f − g')}, ${M('fg')} and ${M('f/g')} with their domains.`,
+      steps: [`Both are defined for ${M('x ≥ 0')}, the domain of ${M('√x')}.`, `${M('(f + g)(x) = √x + x − 1')}, ${M('(f − g)(x) = √x − x + 1')}, ${M('(fg)(x) = √x (x − 1)')}: domain ${M('[0, ∞)')}.`, `${M('(f/g)(x) = √x/(x − 1)')} also needs ${M('x ≠ 1')}: domain ${M('[0, ∞) − {1}')}.`] },
+    { q: `${M('f(x) = x + 1')}, ${M('g(x) = x² − 1')}. Find ${M('f/g')} and its domain.`,
+      steps: [`${M('g(x) = (x − 1)(x + 1) = 0')} at ${M('x = ±1')}: domain ${M('R − {−1, 1}')}.`, `For x in this domain, ${M('(f/g)(x) = (x + 1)/((x − 1)(x + 1)) = 1/(x − 1)')}.`, `The simpler formula is defined at ${M('x = −1')}, but f/g is not: the domain comes from g.`] },
+    { q: `Is ${M('f(x) = 2x + 3')} for ${M('x ≤ 1')}, ${M('f(x) = x² + 4')} for ${M('x ≥ 1')} a function?`,
+      ans: `Yes. The two rules overlap only at ${M('x = 1')}, and there both give 5, so every x has exactly one image.` },
+    { q: `Find the range of ${M('f(x) = x²/(1 + x²)')}.`,
+      steps: [`${M('f(x) ≥ 0')}, with ${M('f(0) = 0')}.`, `${M('x² &lt; 1 + x²')}, so ${M('f(x) &lt; 1')} for every x.`, `For ${M('0 ≤ y &lt; 1')}, ${M('x² = y/(1 − y)')} has a solution. Range ${M('[0, 1)')}.`] },
+    { q: `${M('f(x) = mx + c')} with ${M('f(1) = 1')} and ${M('f(−2) = 7')}. Find f.`,
+      steps: [`${M('m + c = 1')} and ${M('−2m + c = 7')}.`, `Subtracting: ${M('3m = −6')}, so ${M('m = −2')} and ${M('c = 3')}.`, `${M('f(x) = −2x + 3')}.`] },
+  ],
+];
+
+function exercisePage(body, part) {
+  const start = EXERCISE.slice(0, part).reduce((n, g) => n + g.length, 1);
+  body.innerHTML = `${part === 0 ? '<h2 class="pt">Exercise</h2>' : ''}<ol class="exl" start="${start}">${EXERCISE[part].map((x, k) =>
+    `<li data-x="${k}"><div>${x.q}</div><button class="sol-b">${x.steps ? 'Solution' : 'Answer'}</button><div class="sol" hidden></div></li>`).join('')}</ol>`;
+  body.addEventListener('click', e => {
+    const li = e.target.closest('li[data-x]'); if (!li) return;
+    const x = EXERCISE[part][+li.dataset.x], box = li.querySelector('.sol'), btn = li.querySelector('.sol-b');
+    let shown = +(box.dataset.n || 0);
+    if (e.target.closest('.sol-b')) {
+      if (!box.hidden) { box.hidden = true; btn.classList.remove('on'); markOpen(body); return; }
+      box.hidden = false; btn.classList.add('on'); if (!shown) shown = 1;
+    } else if (e.target.closest('[data-more]')) shown++;
+    else if (e.target.closest('[data-all]')) shown = x.steps.length;
+    else return;
+    box.dataset.n = shown;
+    box.innerHTML = x.steps
+      ? x.steps.slice(0, shown).map(s => `<p class="st">${s}</p>`).join('') +
+        (shown < x.steps.length ? `<div class="nx"><button data-more>Next step ▸</button><button data-all>Show all</button></div>` : '')
+      : x.ans;
+    reveal(box);
+  });
+}
+
+/* =====================================================================
+   Content
+   ===================================================================== */
+const res = (head, body) => `<div class="res"><div class="res-h"><span class="res-k">▶</span><span><span class="res-t">Result</span> &nbsp;${head}</span></div><div class="res-b">${body}</div></div>`;
+const sections = [
+  { n: '2.1', t: 'Ordered Pairs', toc: 'Ordered pairs', fig: 'pair',
+    left: `<p class="lead">A pair in which the order matters.</p>
+      <div class="def"><p>An <b>ordered pair</b> ${M('(a, b)')} has a first entry a and a second entry b.</p><p>${M('(a, b) = (c, d)')} exactly when ${M('a = c')} and ${M('b = d')}.</p></div>
+      <div data-fig></div>
+      <ul class="facts"><li>${M('(3, 2) ≠ (2, 3)')}: swapping the entries gives a different pair.</li><li>The two entries may be equal, as in ${M('(5, 5)')}.</li></ul>
+      <div class="ex"><div class="ex-h">Example</div><p>If ${M('(x + 1, 2y) = (4, 6)')}, then ${M('x + 1 = 4')} and ${M('2y = 6')}: ${M('x = 3')}, ${M('y = 3')}.</p></div>`,
+    quick: { q: `If ${M('(2x, y − 1) = (6, 4)')}, then ${M('(x, y)')} is`, o: ['(3, 5)', '(3, 3)', '(12, 5)', '(6, 5)'], a: 0, w: '2x = 6 and y − 1 = 4.' },
+    sim: simPair },
+  { n: '2.2', t: 'Cartesian Product', toc: 'Cartesian product', fig: 'prod',
+    left: `<div class="def"><p>The <b>Cartesian product</b> of A and B is the set of all ordered pairs with first entry in A and second entry in B:</p><p>${M('A × B = {(a, b) : a ∈ A, b ∈ B}')}.</p></div>
+      <div data-fig></div>
+      <ul class="facts"><li>If A or B is empty, then ${M('A × B = φ')}.</li><li>${M('A × B ≠ B × A')} unless ${M('A = B')} or one of them is empty.</li></ul>
+      ${res(`${M('n(A × B) = n(A) · n(B)')}.`, `<p>Write A × B as a table with one row for each element of A and one column for each element of B.</p><p>Every pair ${M('(a, b)')} sits in exactly one cell: row a, column b.</p><p>There are ${M('n(A)')} rows of ${M('n(B)')} cells, so ${M('n(A) · n(B)')} pairs.</p>`)}`,
+    quick: { q: `${M('n(A) = 3')} and ${M('n(B) = 4')}. Then ${M('n(A × B)')} is`, o: ['7', '12', '64', '81'], a: 1, w: '3 × 4 = 12.' },
+    sim: simProduct },
+  { n: '2.3', t: 'Products and the Plane', toc: 'Products and the plane', fig: 'lattice',
+    left: `<p class="lead">The coordinate plane is itself a Cartesian product.</p>
+      <div class="def"><p>${M('R × R = {(x, y) : x, y ∈ R}')} is the plane: each point is an ordered pair.</p><p>${M('A × A × A = {(a, b, c) : a, b, c ∈ A}')} is the set of ordered <b>triples</b>; ${M('R × R × R')} is space.</p></div>
+      <div data-fig></div>
+      <div class="ex"><div class="ex-h">Example</div><p>For ${M('A = {1, 2}')}, ${M('A × A × A')} has ${M('2 × 2 × 2 = 8')} triples, from ${M('(1, 1, 1)')} to ${M('(2, 2, 2)')}.</p></div>`,
+    quick: { q: `${M('n(A) = 3')}. Then ${M('n(A × A × A)')} is`, o: ['9', '27', '6', '81'], a: 1, w: '3³ = 27.' },
+    sim: simLattice },
+  { n: '2.4', t: 'Relations', toc: 'Relations', fig: 'arrow',
+    left: `<div class="def"><p>A <b>relation</b> R from A to B is a subset of ${M('A × B')}. If ${M('(a, b) ∈ R')}, then b is an <b>image</b> of a.</p><p>The <b>domain</b> of R is the set of first entries, the <b>range</b> the set of second entries, and B is the <b>codomain</b>.</p></div>
+      <div data-fig></div>
+      <p class="note">The range is a subset of the codomain; the two need not be equal.</p>
+      <div class="ex"><div class="ex-h">Example</div><p>On ${M('A = {1, 2, 3}')}, let ${M('R = {(a, b) : a &lt; b}')}. Then ${M('R = {(1, 2), (1, 3), (2, 3)}')}, with domain ${M('{1, 2}')} and range ${M('{2, 3}')}.</p></div>`,
+    quick: { q: `${M('R = {(1, 3), (2, 3), (4, 5)}')}. Its range is`, o: ['{1, 2, 4}', '{3, 5}', '{3, 3, 5}', '{1, 2, 3, 4, 5}'], a: 1, w: 'The second entries, each written once.' },
+    sim: simRelation },
+  { n: '2.5', t: 'Counting Relations', toc: 'Counting relations', fig: 'count',
+    left: `<div class="def"><p>Every subset of ${M('A × B')} is a relation from A to B, including ${M('φ')} and ${M('A × B')} itself.</p></div>
+      <div data-fig></div>
+      ${res(`If ${M('n(A) = p')} and ${M('n(B) = q')}, there are ${M('2<sup>pq</sup>')} relations from A to B.`, `<p>${M('n(A × B) = pq')}, and a relation is any subset of ${M('A × B')}.</p><p>Building a subset means deciding, for each of the pq pairs, in or out: ${M('2 × 2 × … × 2 = 2<sup>pq</sup>')} choices.</p>`)}
+      <div class="ex"><div class="ex-h">Example</div><p>${M('n(A) = 2')}, ${M('n(B) = 3')}: ${M('2⁶ = 64')} relations.</p></div>`,
+    quick: { q: `How many relations are there from ${M('{1, 2}')} to itself?`, o: ['4', '8', '16', '2'], a: 2, w: '4 pairs, so 2⁴ = 16.' },
+    sim: simRelGrid },
+  { n: '2.6', t: 'Functions', toc: 'Functions', fig: 'funs',
+    left: `<p class="lead">A relation that gives every element exactly one image.</p>
+      <div class="def"><p>A relation f from A to B is a <b>function</b> if every element of A has exactly one image in B. We write ${M('f : A → B')} and ${M('f(a)')} for the image of a.</p><p>A is the domain, B the codomain, and ${M('{f(a) : a ∈ A}')} the range.</p></div>
+      <div data-fig></div>
+      <ul class="facts"><li>Two elements may share an image.</li><li>No image, or two images, breaks the rule.</li></ul>`,
+    quick: { q: `Is ${M('{(1, 2), (2, 2), (3, 4)}')} a function from ${M('{1, 2, 3}')}?`, o: ['Yes', 'No'], a: 0, w: 'Each of 1, 2, 3 has exactly one image; sharing the image 2 is allowed.' },
+    sim: simFunction },
+  { n: '2.7', t: 'Real Functions', toc: 'Real functions: domain and range', fig: 'domsqrt',
+    left: `<div class="def"><p>A <b>real function</b> has its domain and codomain inside ${M('R')}. When only a formula is given, the domain is every real x at which the formula makes sense.</p></div>
+      <div data-fig></div>
+      <div class="ex"><div class="ex-h">Examples</div><p>${M('f(x) = 1/(x − 3)')}: division by zero at 3, so the domain is ${M('R − {3}')}.</p><p>${M('f(x) = √(x − 1)')}: needs ${M('x ≥ 1')}; domain ${M('[1, ∞)')}, range ${M('[0, ∞)')}.</p></div>`,
+    quick: { q: `The domain of ${M('f(x) = 1/(x + 4)')} is`, o: ['R − {4}', 'R − {−4}', 'R', '(−4, ∞)'], a: 1, w: 'x + 4 = 0 at x = −4.' },
+    sim: simDomain },
+  { n: '2.8', t: 'Some Standard Functions', toc: 'Some standard functions', fig: 'std',
+    left: `<table class="lawtab"><thead><tr><th>Function</th><th>Rule</th><th>Domain</th></tr></thead><tbody>
+      <tr><td>Identity</td><td>${M('f(x) = x')}</td><td>${M('R')}</td></tr>
+      <tr><td>Constant</td><td>${M('f(x) = c')}</td><td>${M('R')}</td></tr>
+      <tr><td>Polynomial</td><td>${M('a₀ + a₁x + … + aₙxⁿ')}</td><td>${M('R')}</td></tr>
+      <tr><td>Rational</td><td>${M('p(x)/q(x)')}</td><td>${M('q(x) ≠ 0')}</td></tr></tbody></table>
+      <p class="note">In a polynomial the powers of x are whole numbers; in a rational function p and q are polynomials.</p>
+      <div data-fig></div>`,
+    quick: { q: 'Which of these is a polynomial function?', o: ['√x', 'x² − 2x + 7', '1/x', '|x|'], a: 1, w: 'Only whole-number powers of x.' },
+    sim: simStandard },
+  { n: '2.9', t: 'Modulus, Signum and Greatest Integer', toc: 'Modulus, signum, greatest integer', fig: 'std2',
+    left: `<div class="def"><p><b>Modulus</b>: ${M('|x| = x')} for ${M('x ≥ 0')}, and ${M('|x| = −x')} for ${M('x &lt; 0')}.</p><p><b>Signum</b>: ${M('sgn x')} is 1 for ${M('x &gt; 0')}, 0 for ${M('x = 0')}, −1 for ${M('x &lt; 0')}.</p><p><b>Greatest integer</b>: ${M('[x]')} is the greatest integer not more than x.</p></div>
+      <div data-fig></div>
+      <div class="ex"><div class="ex-h">Examples</div><p>${M('[2.7] = 2')}, ${M('[−2.7] = −3')}, ${M('[5] = 5')}; ${M('|−4| = 4')}, ${M('sgn(−4) = −1')}.</p></div>`,
+    quick: { q: `${M('[−0.5]')} is`, o: ['0', '−1', '−0.5', '1'], a: 1, w: 'The greatest integer not more than −0.5 is −1.' },
+    sim: simSteps },
+  { n: '2.10', t: 'Algebra of Real Functions', toc: 'Algebra of real functions', fig: 'alg',
+    left: `<div class="def"><p>For real functions f and g on a common domain:</p><p>${M('(f ± g)(x) = f(x) ± g(x)')}, &nbsp;${M('(fg)(x) = f(x) g(x)')}, &nbsp;${M('(αf)(x) = α f(x)')},</p><p>${M('(f/g)(x) = f(x)/g(x)')} where ${M('g(x) ≠ 0')}.</p></div>
+      <div data-fig></div>
+      ${res(`The domain of ${M('f/g')} is the common domain without the zeros of g.`, `<p>${M('f(x)/g(x)')} needs both values, so x must lie in the domains of f and of g.</p><p>The division then needs ${M('g(x) ≠ 0')}; nothing else can fail.</p><p><b>Note:</b> simplifying can hide this. ${M('(x² − 1)/(x − 1) = x + 1')} only for ${M('x ≠ 1')}.</p>`)}`,
+    quick: { q: `${M('f(x) = x²')}, ${M('g(x) = x − 3')}. Then ${M('(f − g)(2)')} is`, o: ['5', '3', '−1', '7'], a: 0, w: 'f(2) − g(2) = 4 − (−1) = 5.' },
+    sim: simAlgebra },
+];
+
+const summaryHTML = `<h2 class="pt">Summary</h2>
+  <ul class="sumlist">
+    <li>${M('(a, b) = (c, d)')} exactly when ${M('a = c')} and ${M('b = d')}.</li>
+    <li>${M('A × B = {(a, b) : a ∈ A, b ∈ B}')}, and ${M('n(A × B) = n(A) · n(B)')}. ${M('R × R')} is the plane.</li>
+    <li>A relation from A to B is a subset of ${M('A × B')}; its range lies inside the codomain B.</li>
+    <li>With ${M('n(A) = p')} and ${M('n(B) = q')}, there are ${M('2<sup>pq</sup>')} relations from A to B.</li>
+    <li>A function ${M('f : A → B')} gives every element of A exactly one image.</li>
+    <li>A real function given by a formula has as its domain every x where the formula is defined.</li>
+    <li>Standard functions: identity, constant, polynomial, rational, modulus, signum, greatest integer.</li>
+    <li>${M('f ± g')}, ${M('fg')} and ${M('αf')} live on the common domain; ${M('f/g')} also needs ${M('g(x) ≠ 0')}.</li>
+  </ul>`;
+
+const OPENER = (() => {
+  const { s, H } = arrowSVG(['1', '2', '3'], ['a', 'b', 'c'], [['1', 'a'], ['2', 'a'], ['3', 'c']]);
+  return `<div class="opener"><div class="op-k">Chapter 2</div><div class="op-t" style="font-size:2.9em">Relations and Functions</div>
+    <svg viewBox="0 0 400 ${H}" class="vz" style="max-height:10em;margin:0.3em 0 0.8em" aria-hidden="true">${s}</svg>
+    <p class="op-p">A relation links elements of one set to elements of another; a function gives each element exactly one partner. Graphs, formulas and tables are all ways of writing down such links. This chapter builds ordered pairs and Cartesian products, then relations and functions on them, and ends with the real functions used through the rest of the course.</p></div>`;
+})();
+const REFS = `<h2 class="pt">References</h2><ol class="refs"><li><i>Mathematics: Textbook for Class XI</i>, Chapter 2 “Relations and Functions”. National Council of Educational Research and Training (NCERT), New Delhi. Reprint 2026–27.</li></ol>`;
+const ENDPAGE = `<div class="opener" style="align-items:center;text-align:center"><svg viewBox="0 0 120 60" style="width:5em" aria-hidden="true"><circle cx="30" cy="30" r="5" fill="#0F766E"/><circle cx="90" cy="30" r="5" fill="#1E3A8A"/><line x1="38" y1="30" x2="80" y2="30" stroke="#92400E" stroke-width="2.5"/><path d="M80 24 L90 30 L80 36z" fill="#92400E"/></svg>
+  <div class="op-k" style="margin-top:0.6em">End of Chapter 2</div>
+  <div class="row c" style="margin-top:0.8em"><button class="btn" data-go="0">Chapter contents</button><a class="btn" href="intermediate-maths-11.html#p4" style="text-decoration:none">Book contents</a></div></div>`;
+const SEC_GOALS = { 0: ['o1', 'o2', 'o3'], 1: ['c1', 'c2', 'c3'], 2: ['p1', 'p2', 'p3'], 3: ['r1', 'r2', 'r3'], 4: ['n1', 'n2'], 5: ['f1', 'f2', 'f3'], 6: ['d1', 'd2', 'd3'], 7: ['g1', 'g2', 'g3'], 8: ['h1', 'h2', 'h3'], 9: ['a1', 'a2', 'a3'] };
+
+/* =====================================================================
+   Assemble pages
+   ===================================================================== */
+const pages = [];
+pages.push({ kind: 'toc' });
+pages.push({ kind: 'opener' });
+sections.forEach(s => { pages.push({ kind: 'concept', s }); pages.push({ kind: 'explore', s }); });
+pages.push({ kind: 'summary' });
+EXERCISE.forEach((_, part) => pages.push({ kind: 'ex', part }));
+pages.push({ kind: 'refs' });
+pages.push({ kind: 'end' });
+
+let book = $('#book');
+const wrap = $('#bookWrap');
+const STOP = 'button, input, select, textarea, a, label, [data-interactive], .row, .sel, .steps, .two, .qc, .qcard, .toc, .goals, .grid, .tiles, .out, .opt, .res, .exl';
+
+/* result blocks open and close on a click anywhere in the block */
+wrap.addEventListener('click', e => {
+  const r = e.target.closest('.res'); if (!r) return;
+  r.classList.toggle('open');
+  if (r.classList.contains('open')) reveal(r); else markOpen(r.closest('.pbody'));
+});
+
+pages.forEach((p, i) => {
+  const page = document.createElement('div');
+  page.className = 'page';
+  const inner = document.createElement('div');
+  inner.className = 'page-in';
+  const isLeft = i % 2 === 0;
+  let rh = '<span>&nbsp;</span>';
+  if (p.kind === 'concept' || p.kind === 'explore') rh = isLeft ? '<span>Chapter 2 · Relations and Functions</span><span></span>' : `<span></span><span>${p.s.n} ${p.s.t}</span>`;
+  else if (p.kind === 'summary' || p.kind === 'ex') rh = isLeft ? '<span>Chapter 2 · Relations and Functions</span><span></span>' : `<span></span><span>${p.kind === 'ex' ? 'Exercise' : 'Summary'}</span>`;
+  inner.innerHTML = `<div class="rh">${rh}</div><div class="pbody"></div><div class="pfoot">${p.kind === 'toc' || p.kind === 'opener' || p.kind === 'end' ? '&nbsp;' : i + 1}</div>`;
+  const body = inner.querySelector('.pbody');
+  page.appendChild(inner);
+  book.appendChild(page);
+
+  if (p.kind === 'toc') {
+    const sum = pages.findIndex(q => q.kind === 'summary'), ref = pages.findIndex(q => q.kind === 'refs');
+    body.innerHTML = `<h1 class="cover-t">Contents</h1>
+      <ol class="toc">
+        <li class="toc-ch"><button data-go="1"><span class="tk"></span><span class="tn">2</span><span class="tl">Relations and Functions</span><span class="dl"></span><span class="tp">3</span></button></li>
+        ${sections.map((s, k) => `<li><button data-go="${2 + 2 * k}"><span class="tk" data-tick="${k}"></span><span class="tn">${s.n}</span><span class="tl">${s.toc}</span><span class="dl"></span><span class="tp">${3 + 2 * k}</span></button></li>`).join('')}
+        <li><button data-go="${sum}"><span class="tk" data-tick="q"></span><span class="tn"></span><span class="tl">Summary and exercise</span><span class="dl"></span><span class="tp">${sum + 1}</span></button></li>
+        <li class="toc-ch"><button data-go="${ref}"><span class="tk"></span><span class="tn"></span><span class="tl">References</span><span class="dl"></span><span class="tp">${ref + 1}</span></button></li>
+      </ol>`;
+  } else if (p.kind === 'opener') {
+    body.innerHTML = OPENER;
+  } else if (p.kind === 'concept') {
+    const s = p.s;
+    body.innerHTML = `<h2 class="pt"><span class="pn">${s.n}</span>${s.t}</h2>${s.left}<div class="grow"></div><div data-q></div>`;
+    const f = body.querySelector('[data-fig]');
+    if (f && FIGS[s.fig]) { f.className = 'fig'; FIGS[s.fig](f); }
+    if (s.quick) quick(body.querySelector('[data-q]'), s.quick);
+  } else if (p.kind === 'explore') {
+    p.s.sim(body);
+    (p.s.more || []).forEach(q => { const d = document.createElement('div'); body.appendChild(d); quick(d, q); });
+  } else if (p.kind === 'summary') {
+    body.innerHTML = summaryHTML;
+  } else if (p.kind === 'ex') {
+    exercisePage(body, p.part);
+  } else if (p.kind === 'refs') {
+    body.innerHTML = REFS;
+  } else if (p.kind === 'end') {
+    body.innerHTML = ENDPAGE;
+  }
+  page.addEventListener('mousedown', e => { if (e.target.closest(STOP)) e.stopPropagation(); });
+  page.addEventListener('touchstart', e => { if (e.target.closest(STOP)) e.stopPropagation(); }, { passive: true });
+});
+
+const pageEls = [...book.querySelectorAll('.page')];
+const secGoals = SEC_GOALS;
+refreshContents = () => {
+  sections.forEach((s, k) => {
+    const t = pageEls[0].querySelector(`[data-tick="${k}"]`); if (!t) return;
+    const pg = 2 + 2 * k, seen = progress.visited[pg] || progress.visited[pg + 1];
+    t.textContent = secGoals[k] ? (secGoals[k].every(g => progress.goals[g]) ? '✓' : (seen ? '·' : '')) : (seen ? '✓' : '');
+  });
+  const q = pageEls[0].querySelector('[data-tick="q"]');
+  if (q) q.textContent = pages.some((p, k) => p.kind === 'ex' && progress.visited[k]) ? '✓' : '';
+};
+refreshContents();
+
+/* =====================================================================
+   Page-turn engine and sizing
+   ===================================================================== */
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const coarse = window.matchMedia('(pointer: coarse)').matches;
+const hashPage = (() => { const m = /^#p(\d+)$/.exec(location.hash); return m ? Math.min(Math.max(+m[1] - 1, 0), pages.length - 1) : 0; })();
+let pageFlip = null, flipState = 'read', fitW = 0, fitH = 0, fitTop = 0;
+
+/* size the book to the space it has (window, rotated phone or full screen) and fit one type size to every page */
+function layout() {
+const availW = wrap.clientWidth - 24;
+/* on phones (upright or turned) the site header scrolls away and the book fills the screen below its controls */
+const small = window.innerWidth < 700 || window.innerHeight < 560;
+const top = small ? $('.book-topbar').offsetHeight : Math.max(wrap.getBoundingClientRect().top + window.scrollY, 0);
+const availH = window.innerHeight - top - 14;
+/* two pages side by side only on a wide screen that is not taller than it is wide; otherwise one large page */
+const portrait = availW < 1076 || availH > availW;
+let pw, ph, fs;
+if (portrait) {
+  pw = Math.min(availW, 760); ph = Math.max(Math.min(availH, 1150), small ? 340 : 520);
+  fs = Math.max(14.5, Math.min(18.5, pw / 23, ph / 32));
+} else {
+  pw = Math.min(Math.floor(availW / 2), 960); ph = Math.max(Math.min(availH, 1240, Math.round(pw * 1.42)), 500);
+  fs = Math.max(14.5, Math.min(23, pw / 38, ph / 34));
+}
+fitW = wrap.clientWidth; fitH = window.innerHeight; fitTop = top;
+book.style.setProperty('--fs', fs.toFixed(2) + 'px');
+book.style.width = '100%';
+book.style.maxWidth = (portrait ? pw : pw * 2) + 'px';
+book.style.height = ph + 'px';
+/* one type size for the whole book: the largest at which every page fits, with a line to spare */
+{
+  const all = pageEls;
+  const need = (pg, f) => {
+    pg.style.cssText = `position:absolute;left:-9999px;top:0;visibility:hidden;width:${pw}px;height:${ph}px`;
+    const b = pg.querySelector('.pbody');
+    pg.querySelector('.page-in').style.fontSize = f + 'px';
+    const room = b.clientHeight; b.style.flex = 'none'; b.style.height = 'auto';
+    const r = b.scrollHeight / (room - f * 0.6);
+    b.style.flex = ''; b.style.height = ''; pg.style.cssText = '';
+    return r;
+  };
+  /* measure with every proof and solution closed, and diagrams at their base size */
+  book.classList.add('measuring');
+  all.forEach(pg => pg.querySelector('.page-in').style.removeProperty('--vzh'));
+  let f = fs * 1.1;
+  const floor = Math.min(fs * 0.8, 13.5);
+  while (f > floor && all.some(pg => need(pg, f) > 1)) f -= 0.1;
+  /* a very small screen: rather than overflow, the page grows a little taller than the screen */
+  while (ph < 1600 && all.some(pg => need(pg, f) > 1)) ph += 16;
+  book.style.height = ph + 'px';
+  all.forEach(pg => { pg.querySelector('.page-in').style.fontSize = f + 'px'; });
+  /* a page with room to spare lets its diagrams grow into it, keeping two lines free for answers that appear */
+  all.forEach(pg => {
+    if (!pg.querySelector('.vz')) return;
+    let h = 12.5;
+    const inn = pg.querySelector('.page-in');
+    while (h < 19) { inn.style.setProperty('--vzh', (h + 0.5) + 'em'); if (need(pg, f) > 0.94) break; h += 0.5; }
+    inn.style.setProperty('--vzh', h + 'em');
+  });
+  book.classList.remove('measuring');
+}
+
+return { pw, ph, portrait, availW };
+}
+
+function build(start) {
+  const { pw, ph, portrait, availW } = layout();
+  pageFlip = new St.PageFlip(book, {
+    width: pw, height: ph, size: 'stretch',
+    /* in single-page mode the minimum must exceed half the available width, or the library shows two narrow pages */
+    minWidth: portrait ? Math.min(pw, Math.ceil(availW / 2) + 1) : Math.floor(pw * 0.9), maxWidth: pw,
+    minHeight: 300, maxHeight: ph,
+    usePortrait: true, showCover: false, autoSize: true,
+    mobileScrollSupport: true, disableFlipByClick: true, showPageCorners: false,
+    flippingTime: reduce ? 350 : 850, maxShadowOpacity: 0.45, startPage: start,
+  });
+  pageFlip.loadFromHTML(pageEls);
+  window.pageFlip = pageFlip;
+  flipState = 'read';
+  pageFlip.on('flip', e => onPage(e.data));
+  pageFlip.on('changeOrientation', () => { sideClasses(); onPage(pageFlip.getCurrentPageIndex()); });
+  pageFlip.on('changeState', e => { flipState = e.data; });
+  sideClasses();
+  onPage(pageFlip.getCurrentPageIndex());
+}
+
+/* re-fit in place, keeping the open page and every activity as it is (a reload would also leave full screen) */
+function rebuild() {
+  if (flipState !== 'read') { setTimeout(rebuild, 300); return; }
+  const cur = pageFlip.getCurrentPageIndex();
+  pageFlip.destroy();
+  book = document.createElement('div'); book.id = 'book';
+  wrap.appendChild(book);
+  pageEls.forEach(el => { el.removeAttribute('style'); el.className = 'page'; book.appendChild(el); });
+  build(cur);
+}
+
+function sideClasses() {
+  const land = pageFlip.getOrientation() === 'landscape';
+  pageEls.forEach((el, i) => { el.classList.toggle('left', land && i % 2 === 0); el.classList.toggle('right', !land || i % 2 === 1); });
+}
+function onPage(i) {
+  const n = pages.length, land = pageFlip.getOrientation() === 'landscape';
+  const l = land ? i - (i % 2) : i;
+  $('#pageCounter').textContent = land && l + 1 < n ? `${l + 1}–${l + 2} / ${n}` : `${l + 1} / ${n}`;
+  [l, land ? l + 1 : l].forEach(k => { if (k < n) progress.visited[k] = true; });
+  save(); refreshContents();
+  history.replaceState(null, '', '#p' + (i + 1));
+}
+build(hashPage);
+
+$('#btnNext').addEventListener('click', () => pageFlip.flipNext('bottom'));
+$('#btnPrev').addEventListener('click', () => pageFlip.flipPrev('bottom'));
+$('#btnToc').addEventListener('click', () => pageFlip.flip(0, 'bottom'));
+wrap.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) pageFlip.flip(+g.dataset.go, 'bottom'); });
+document.addEventListener('keydown', e => {
+  if ((e.target.closest && e.target.closest('input, textarea, select')) || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFull(); return; }
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); pageFlip.flipNext('bottom'); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); pageFlip.flipPrev('bottom'); }
+  else if (e.key === 'Home') { e.preventDefault(); pageFlip.flip(0, 'bottom'); }
+});
+
+function canScroll(t, dy) {
+  for (let n = t; n && n !== wrap; n = n.parentElement) {
+    if (n.scrollHeight > n.clientHeight + 2) {
+      const oy = getComputedStyle(n).overflowY;
+      if ((oy === 'auto' || oy === 'scroll') && ((dy > 0 && n.scrollTop + n.clientHeight < n.scrollHeight - 1) || (dy < 0 && n.scrollTop > 0))) return true;
+    }
+  }
+  return false;
+}
+let wheelAcc = 0, wheelLock = 0;
+wrap.addEventListener('wheel', e => {
+  if (e.ctrlKey) return;
+  const d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+  if (canScroll(e.target, d)) return;
+  e.preventDefault();
+  const now = Date.now();
+  if (now < wheelLock || flipState !== 'read') { wheelAcc = 0; return; }
+  wheelAcc += d;
+  if (Math.abs(wheelAcc) > 40) { wheelAcc > 0 ? pageFlip.flipNext('bottom') : pageFlip.flipPrev('bottom'); wheelAcc = 0; wheelLock = now + (reduce ? 450 : 1000); }
+}, { passive: false });
+
+/* when the window, the phone's orientation or full screen changes the space, fit the book again */
+let rT;
+function refit(force) {
+  clearTimeout(rT);
+  rT = setTimeout(() => {
+    const hTol = coarse && !force ? 140 : 24;   /* phone address bars change the height while scrolling */
+    const small = window.innerWidth < 700 || window.innerHeight < 560;
+    const top = small ? $('.book-topbar').offsetHeight : Math.max(wrap.getBoundingClientRect().top + window.scrollY, 0);
+    if (force || Math.abs(wrap.clientWidth - fitW) > 24 || Math.abs(window.innerHeight - fitH) > hTol || Math.abs(top - fitTop) > 8) rebuild();
+  }, 250);
+}
+window.addEventListener('resize', () => refit(false));
+/* the site header can settle a moment after the book (web fonts); check once more */
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => refit(false));
+window.addEventListener('load', () => refit(false));
+/* on a phone, open with the book's controls at the top of the screen */
+if (window.innerWidth < 700 || window.innerHeight < 560) requestAnimationFrame(() => $('.book-topbar').scrollIntoView({ block: 'start' }));
+window.addEventListener('orientationchange', () => refit(true));
+
+/* full screen: the book takes the whole screen; where the browser has no full-screen mode (iPhone), the site header is hidden instead */
+const root = document.documentElement;
+const fsOn = () => document.fullscreenElement || document.webkitFullscreenElement;
+const btnFull = $('#btnFull');
+function setFocus(on) {
+  document.body.classList.toggle('focus', on);
+  btnFull.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+  btnFull.title = on ? 'Exit full screen (F or Esc)' : 'Full screen (F)';
+  if (on) window.scrollTo(0, 0);
+  refit(true);
+}
+function toggleFull() {
+  if (document.body.classList.contains('focus')) {
+    if (fsOn()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else setFocus(false);
+  } else {
+    setFocus(true);
+    const req = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (req) { const p = req.call(root); if (p && p.catch) p.catch(() => {}); }
+  }
+}
+btnFull.addEventListener('click', toggleFull);
+['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => { if (!fsOn() && document.body.classList.contains('focus')) setFocus(false); else refit(true); }));
+})();
+</script>
+</body>
+</html>

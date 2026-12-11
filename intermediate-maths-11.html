@@ -149,7 +149,9 @@ const $ = s => document.querySelector(s);
    Chapters. Chapter 1 lists the sections of the finished chapter book
    (each links to its page); the rest list the syllabus sections.
    --------------------------------------------------------------------- */
-const SETS = 'intermediate-maths-sets.html', REL = 'intermediate-maths-relations.html', TRIG = 'intermediate-maths-trigonometry.html', CPLX = 'intermediate-maths-complex.html';
+const SETS = 'intermediate-maths-sets.html', REL = 'intermediate-maths-relations.html', TRIG = 'intermediate-maths-trigonometry.html', CPLX = 'intermediate-maths-complex.html', INEQ = 'intermediate-maths-inequalities.html';
+const ineqSecs = ['Order on the number line', 'Inequalities', 'Solutions and solution sets', 'Adding and subtracting', 'Multiplying and dividing',
+  'Solving linear inequalities', 'Graphs and intervals', 'Double inequalities', 'Systems of inequalities', 'Word problems'];
 const cplxSecs = ['The imaginary unit', 'Complex numbers', 'The Argand plane', 'Addition and subtraction', 'Multiplication',
   'Powers of i', 'The conjugate', 'Modulus and polar form', 'Division', 'Quadratic equations'];
 const trigSecs = ['Angles', 'Radian measure', 'Degrees and radians', 'Sine and cosine', 'The six functions and their signs',
@@ -168,7 +170,8 @@ const CHAPTERS = [
     secs: trigSecs.map((s, k) => [`3.${k + 1}`, s, `${TRIG}#p${3 + 2 * k}`]).concat([['', 'Summary', `${TRIG}#p23`], ['', 'Exercise', `${TRIG}#p24`]]) },
   { n: 4, t: 'Complex Numbers and Quadratic Equations', href: CPLX + '#p2',
     secs: cplxSecs.map((s, k) => [`4.${k + 1}`, s, `${CPLX}#p${3 + 2 * k}`]).concat([['', 'Summary', `${CPLX}#p23`], ['', 'Exercise', `${CPLX}#p24`]]) },
-  { n: 5, t: 'Linear Inequalities', secs: [['5.1', 'Introduction'], ['5.2', 'Inequalities'], ['5.3', 'Algebraic Solutions of Linear Inequalities in One Variable']] },
+  { n: 5, t: 'Linear Inequalities', href: INEQ + '#p2',
+    secs: ineqSecs.map((s, k) => [`5.${k + 1}`, s, `${INEQ}#p${3 + 2 * k}`]).concat([['', 'Summary', `${INEQ}#p23`], ['', 'Exercise', `${INEQ}#p24`]]) },
   { n: 6, t: 'Permutations and Combinations', secs: [['6.1', 'Introduction'], ['6.2', 'Fundamental Principle of Counting'], ['6.3', 'Permutations'], ['6.4', 'Combinations']] },
   { n: 7, t: 'Binomial Theorem', secs: [['7.1', 'Introduction'], ['7.2', 'Binomial Theorem for Positive Integral Indices']] },
   { n: 8, t: 'Sequences and Series', secs: [['8.1', 'Introduction'], ['8.2', 'Sequences'], ['8.3', 'Series'], ['8.4', 'Geometric Progression (G.P.)'], ['8.5', 'Relationship Between A.M. and G.M.']] },
@@ -179,7 +182,7 @@ const CHAPTERS = [
   { n: 13, t: 'Statistics', secs: [['13.1', 'Introduction'], ['13.2', 'Measures of Dispersion'], ['13.3', 'Range'], ['13.4', 'Mean Deviation'], ['13.5', 'Variance and Standard Deviation']] },
   { n: 14, t: 'Probability', secs: [['14.1', 'Event'], ['14.2', 'Axiomatic Approach to Probability']] },
 ];
-const contentsPages = [[1], [2, 3], [4, 5, 6], [7, 8, 9, 10], [11, 12, 13, 14]];
+const contentsPages = [[1], [2, 3], [4, 5], [6, 7, 8, 9, 10], [11, 12, 13, 14]];
 
 function chapterHTML(c) {
   const ready = !!c.href;
@@ -212,7 +215,14 @@ pages.push({ foot: 'Preface', html: `<div class="ph">Preface</div><div class="pr
     <div class="sig">Rishikant Rajdeepak<small>Pune, 2026</small></div></div>` });
 /* back matter: symbols and terms, each linked to the section that defines it (section c.n is page 2n + 1 of chapter c's book);
    a plain number n means section 1.n */
-const BOOKS = { 1: SETS, 2: REL, 3: TRIG, 4: CPLX };
+const BOOKS = { 1: SETS, 2: REL, 3: TRIG, 4: CPLX, 5: INEQ };
+const NOTATION5 = [
+  ['a < b, a > b', 'a is less than b, greater than b', '5.1'],
+  ['a ≤ b, a ≥ b', 'a is at most b, at least b', '5.2'],
+  ['⇔', 'has exactly the same solutions as', '5.4'],
+  ['[a, ∞), (a, ∞)', 'all x ≥ a, all x > a', '5.7'],
+  ['(−∞, a], (−∞, a)', 'all x ≤ a, all x < a', '5.7'],
+];
 const NOTATION4 = [
   ['i', 'the imaginary unit: i² = −1', '4.1'],
   ['a + ib', 'a complex number, a and b real', '4.2'],
@@ -331,11 +341,18 @@ const GLOSSARY = [
   ['Polar form', 'z = r(cos θ + i sin θ)', '4.8'],
   ['Multiplicative inverse', 'z⁻¹ with z z⁻¹ = 1', '4.9'],
   ['Discriminant', 'D = b² − 4ac of ax² + bx + c', '4.10'],
+  ['Inequality', 'two expressions compared by <, >, ≤ or ≥', '5.2'],
+  ['Strict inequality', 'one using < or >', '5.2'],
+  ['Slack inequality', 'one using ≤ or ≥', '5.2'],
+  ['Linear inequality', 'each variable only to the first power', '5.2'],
+  ['Solution set', 'all values that make an inequality true', '5.3'],
+  ['Double inequality', 'a < px + q < b: two inequalities at once', '5.8'],
+  ['System of inequalities', 'inequalities that must all hold together', '5.9'],
 ];
 GLOSSARY.sort((a, b) => a[0].localeCompare(b[0]));
 const ntab = (rows, ch) => `<div class="bm-ch">${ch}</div><table class="ntab"><tbody>${rows.map(([s, m, n]) => `<tr><td>${s}</td><td>${m}</td><td>${sec(n)}</td></tr>`).join('')}</tbody></table>`;
 const notationHTML = `<div class="ph">Notation</div><div class="bm">${ntab(NOTATION, 'Chapter 1 · Sets')}</div>`;
-const notation2HTML = `<div class="bm">${ntab(NOTATION2, 'Chapter 2 · Relations and Functions')}</div>`;
+const notation2HTML = `<div class="bm">${ntab(NOTATION2, 'Chapter 2 · Relations and Functions')}${ntab(NOTATION5, 'Chapter 5 · Linear Inequalities')}</div>`;
 const notation3HTML = `<div class="bm">${ntab(NOTATION3, 'Chapter 3 · Trigonometric Functions')}${ntab(NOTATION4, 'Chapter 4 · Complex Numbers and Quadratic Equations')}</div>`;
 const glist = rows => `<ul class="gl">${rows.map(([t, d, n]) => `<li><b>${t}</b><span class="gd">${d}</span><span class="gs">${sec(n)}</span></li>`).join('')}</ul>`;
 /* GPAGES glossary pages; the first also carries the heading, so it takes two fewer terms */
@@ -421,7 +438,7 @@ window.bookNav = { kind: 'home', pageEls,
   export: { contents: FIRST_CONTENTS, notationPage: pages.findIndex(p => p.id === 'notation'), glossaryPage: pages.findIndex(p => p.id === 'glossary'),
     chapters: CHAPTERS.map(c => ({ n: c.n, t: c.t, file: c.href ? c.href.split('#')[0] : null, secs: c.secs.map(s => [s[0], s[1], s[2] || null]) })),
     glossary: GLOSSARY.map(([t, d, n]) => [t, d, ...secRef(n)]),
-    notation: [NOTATION, NOTATION2, NOTATION3, NOTATION4].flatMap(rows => rows.map(([s, m, n]) => [s, m, ...secRef(n)])) } };
+    notation: [NOTATION, NOTATION2, NOTATION3, NOTATION4, NOTATION5].flatMap(rows => rows.map(([s, m, n]) => [s, m, ...secRef(n)])) } };
 function sideClasses() {
   const land = pageFlip.getOrientation() === 'landscape';
   /* with a stand-alone cover, odd pages sit on the left */

@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linear Inequalities | Mathematics Class XI | Dr. Rishikant Rajdeepak</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KFVC3ZDESG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KFVC3ZDESG');
+  </script>
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+
+  <style>
+    /* ------------------------------------------------------------------
+       Text and lines are dark; filled areas are light.
+       A teal · B navy · C plum · gold fill = the result · crimson = error
+       ------------------------------------------------------------------ */
+    :root {
+      --ink: #0F172A; --ink2: #1E293B; --mut: #334155; --line: #334155;
+      --paper: #FFFDF8; --desk: #EDE6D6; --rh: #5B4A2A;
+      --A: #0F766E; --As: #DDF3EF; --B: #1E3A8A; --Bs: #E3EAFA; --C: #6B2F5F;
+      --gold: #D97706; --goldd: #92400E; --golds: #FEF3D6;
+      --red: #BE123C; --reds: #FFE8EB;
+      --serif: Georgia, 'Times New Roman', serif;
+      --math: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif;
+    }
+    body.sets-book { background: var(--desk); margin: 0; }
+
+    .book-topbar { max-width: 1600px; margin: 0 auto; padding: 6px 14px; height: 40px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .crumb { font-size: 0.86rem; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .crumb a { color: var(--goldd); text-decoration: none; font-weight: 700; }
+    .crumb a:hover { text-decoration: underline; }
+    .crumb b { color: var(--ink); }
+    .book-ctrls { display: flex; align-items: center; gap: 6px; flex: none; }
+    .bk-btn { cursor: pointer; border: 1px solid var(--line); background: var(--paper); color: var(--ink); padding: 4px 11px; border-radius: 4px; font-size: 0.86rem; font-weight: 700; line-height: 1.2; font-family: inherit; }
+    .bk-btn:hover { background: var(--golds); }
+    .bk-count { font-size: 0.86rem; font-weight: 700; color: var(--ink); min-width: 68px; text-align: center; }
+    #bookWrap { display: flex; justify-content: center; padding: 0 12px 14px; overflow: hidden; overflow: clip; }   /* a turning page must never widen the document: a tablet would zoom out */
+    #book { margin: 0 auto; }
+    .bk-full { padding: 4px 8px; display: inline-flex; align-items: center; }
+    .bk-full svg { width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .bk-full .fs-out, body.focus .bk-full .fs-in { display: none; }
+    body.focus .bk-full .fs-out { display: inline; }
+    /* full screen: only the book and its controls */
+    body.focus .site-header { display: none; }
+    /* phones: the site header scrolls away instead of covering a quarter of the book */
+    @media (max-width: 699px), (max-height: 559px) { body.sets-book .site-header { position: static; } }
+    .rot-tip { display: none; margin: 0 0 6px; text-align: center; font-size: 0.8rem; color: var(--rh); }
+    @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) { .rot-tip { display: block; } }
+    body.focus .book-topbar { max-width: none; }
+    :root:fullscreen, :root:-webkit-full-screen { background: var(--desk); }
+    @media (max-width: 420px) {
+      .book-topbar { padding: 6px 8px; gap: 6px; }
+      .book-ctrls { gap: 4px; }
+      .bk-btn { padding: 4px 8px; }
+      .bk-count { min-width: 52px; }
+    }
+
+    /* page */
+    .page { background: var(--paper); color: var(--ink); overflow: hidden; font-size: var(--fs, 17px); }
+    .page.left  { background: linear-gradient(to left,  rgba(110,86,40,0.15), rgba(110,86,40,0) 5%), var(--paper); }
+    .page.right { background: linear-gradient(to right, rgba(110,86,40,0.15), rgba(110,86,40,0) 5%), var(--paper); }
+    .page-in { height: 100%; display: flex; flex-direction: column; padding: 1.1em 2.8em 1em; box-sizing: border-box; }
+    .rh { display: flex; justify-content: space-between; font-size: 0.68em; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rh); border-bottom: 1px solid #CDBF9F; padding-bottom: 0.4em; margin-bottom: 0.75em; flex: none; }
+    .pbody { flex: 1; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; display: flex; flex-direction: column; }
+    .pbody::-webkit-scrollbar { display: none; }
+    /* the scrollbar shows only while a proof, answer or solution is open on the page */
+    .pbody.opened { scrollbar-width: thin; scrollbar-color: #CDBF9F transparent; }
+    .pbody.opened::-webkit-scrollbar { display: block; width: 6px; }
+    .pbody.opened::-webkit-scrollbar-thumb { background: #CDBF9F; border-radius: 3px; }
+    .pbody > * { flex-shrink: 0; }   /* blocks keep their height; they never squeeze into each other */
+    .pbody > .grow { flex: 1 1 0; }
+    .pfoot { font-size: 0.72em; color: var(--rh); padding-top: 0.3em; flex: none; }
+    .left .pfoot { text-align: left; } .right .pfoot { text-align: right; }
+
+    .pt { font-family: var(--serif); font-size: 1.7em; line-height: 1.15; color: var(--ink); margin: 0 0 0.4em; font-weight: 700; }
+    .pt .pn { color: var(--goldd); margin-right: 0.35em; }
+    .lead { font-family: var(--serif); font-style: italic; font-size: 1.04em; color: var(--ink2); line-height: 1.45; margin: 0 0 0.7em; }
+    .pbody p, .pbody li { font-size: 1em; line-height: 1.55; color: var(--ink2); margin: 0 0 0.5em; }
+    .def { border: 1px solid var(--B); border-left-width: 4px; background: #F1F5FD; padding: 0.5em 0.8em; border-radius: 0 0.35em 0.35em 0; color: var(--ink); margin: 0.2em 0 0.7em; }
+    .def p { color: var(--ink) !important; margin: 0 0 0.3em !important; }
+    .def p:last-child { margin-bottom: 0 !important; }
+    .ex { border: 1px solid var(--line); border-radius: 0.35em; padding: 0.45em 0.8em; margin: 0 0 0.7em; background: #FFFCF4; }
+    .ex-h { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); margin-bottom: 0.15em; }
+    .ex p { margin: 0 0 0.25em !important; }
+    .m { font-family: var(--math); font-size: 1.06em; white-space: nowrap; }
+    .note { font-size: 0.9em !important; color: var(--ink2) !important; font-style: italic; }
+    .tag { display: inline-block; font-size: 0.66em; font-weight: 800; letter-spacing: 0.06em; color: var(--B); background: var(--Bs); border: 1px solid var(--B); border-radius: 0.2em; padding: 0 0.35em; vertical-align: 0.15em; font-style: normal; }
+    .ok { color: var(--goldd); font-weight: 700; }
+    .bad { color: var(--red); font-weight: 700; }
+    .facts { margin: 0 0 0.6em; padding-left: 1.1em; }
+    .facts li { margin-bottom: 0.2em !important; }
+
+    /* figures on concept pages */
+    .fig { margin: 0.2em 0 0.7em; }
+    .fig svg { width: 100%; height: auto; display: block; max-height: 8em; margin: 0 auto; }
+    .figrow { display: grid; gap: 0.6em; }
+    .figrow .vz { max-height: 6.4em; }
+    .figcap { font-size: 0.82em; color: var(--ink2); text-align: center; margin-top: 0.25em; line-height: 1.35; }
+    .figcap b { color: var(--ink); }
+    .fc { text-align: center; font-family: var(--math); font-size: 1.02em; color: var(--ink); margin-top: 0.15em; }
+    .forms { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.5em; align-items: stretch; }
+    .forms .card { border: 1px solid var(--line); border-radius: 0.35em; padding: 0.45em 0.6em; background: #fff; }
+    .forms .card h4 { margin: 0 0 0.25em; font-size: 0.74em; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); }
+    .forms .arrow { align-self: center; font-size: 1.4em; color: var(--ink); }
+    .kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5em; }
+    .kinds .card { border: 1px solid var(--line); border-radius: 0.35em; padding: 0.4em 0.4em 0.35em; background: #fff; text-align: center; }
+    .kinds .big { font-family: var(--math); font-size: 1.15em; color: var(--ink); min-height: 1.6em; display: flex; align-items: center; justify-content: center; }
+    .kinds .cap { font-size: 0.78em; color: var(--ink2); margin-top: 0.2em; }
+
+    /* activity pages */
+    .xt { font-family: var(--serif); font-size: 1.3em; font-weight: 700; color: var(--ink); margin: 0 0 0.35em; }
+    .vz { width: 100%; height: auto; display: block; max-height: var(--vzh, 12.5em); margin: 0.2em auto 0.3em; }
+    .vz.click { cursor: pointer; }
+    .vz-u { fill: #fff; stroke: #334155; stroke-width: 1.6; }
+    .vz circle { transition: cx .55s ease, cy .55s ease, r .55s ease; }
+    .vz-o { stroke-width: 2.4; }
+    .vz-o.k0 { stroke: var(--A); } .vz-o.k1 { stroke: var(--B); } .vz-o.k2 { stroke: var(--C); }
+    .vz-o.dash { stroke-dasharray: 6 5; }
+    .vz-t.k0 { fill: rgba(15,118,110,0.07); } .vz-t.k1 { fill: rgba(30,58,138,0.06); } .vz-t.k2 { fill: rgba(107,47,95,0.06); }
+    .vz-reg { transition: opacity .45s ease; }
+    .vz-l { font-family: var(--math); font-size: 22px; font-weight: 700; }
+    .mini .vz-l { font-size: 34px; }
+    .vz-l.k0 { fill: var(--A); } .vz-l.k1 { fill: var(--B); } .vz-l.k2 { fill: var(--C); } .vz-l.ku { fill: #334155; }
+    .tok { transition: transform .6s cubic-bezier(.2,.8,.2,1); cursor: pointer; }
+    .tok rect { fill: transparent; stroke: none; }
+    .tok text { font-family: var(--math); font-size: 17px; font-weight: 500; fill: var(--ink); pointer-events: none; transition: fill .3s; }
+    .tok.hit text { font-weight: 700; fill: #0F172A; }
+    .tok.dim text { fill: #334155; }
+    .tok.inA text { fill: var(--A); font-weight: 700; } .tok.inB text { fill: var(--B); font-weight: 700; } .tok.inAB text { fill: #0F172A; font-weight: 700; }
+    .tok.bad text { fill: var(--red); font-weight: 700; text-decoration: underline; }
+
+    .sel { display: flex; flex-wrap: wrap; gap: 0.22em; align-items: center; margin: 0.18em 0; }
+    .sel-l { font-family: var(--math); font-weight: 700; width: 1.2em; font-size: 1.1em; }
+    .tg { cursor: pointer; min-width: 1.85em; height: 1.75em; padding: 0 0.3em; border-radius: 0.2em; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 0.86em; font-weight: 600; font-family: var(--math); transition: background .2s; }
+    .tg:hover { background: #F8F4EA; }
+    .tg.onA { background: var(--As); border-color: var(--A); color: #0B4F49; font-weight: 800; }
+    .tg.onB { background: var(--Bs); border-color: var(--B); color: #14286B; font-weight: 800; }
+    .btn { cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 0.25em; padding: 0.18em 0.55em; font-size: 0.86em; font-weight: 600; font-family: inherit; }
+    .btn.mth { font-family: var(--math); font-size: 0.95em; font-weight: 500; }
+    .btn:hover { background: #F8F4EA; }
+    .btn.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .row { display: flex; flex-wrap: wrap; gap: 0.3em; align-items: center; margin: 0.3em 0; }
+    .row.c { justify-content: center; }
+    .inp { border: 1px solid var(--line); border-radius: 0.25em; padding: 0.22em 0.5em; font-size: 0.92em; font-weight: 600; color: var(--ink); background: #fff; font-family: inherit; min-width: 0; }
+    .inp:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+    .step { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 0.25em; overflow: hidden; background: #fff; font-size: 0.9em; }
+    .step button { border: none; background: #fff; cursor: pointer; width: 1.7em; height: 1.7em; font-size: 1.05em; font-weight: 700; color: var(--ink); }
+    .step button:hover { background: var(--golds); }
+    .step span { min-width: 2em; text-align: center; font-weight: 800; }
+    .out { background: #fff; border: 1px solid var(--line); border-radius: 0.3em; padding: 0.4em 0.7em; margin: 0.35em 0; font-size: 0.95em; line-height: 1.5; color: var(--ink); min-height: 1.5em; }
+    .out .big { font-family: var(--math); font-size: 1.12em; font-weight: 700; }
+    .lbl { font-size: 0.9em; color: var(--ink2); }
+
+    .goals { margin-top: 0.5em; border-top: 1px solid #CDBF9F; padding-top: 0.35em; }
+    .gh { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); margin-bottom: 0.15em; }
+    .goal { display: flex; gap: 0.45em; font-size: 0.9em; color: var(--ink2); line-height: 1.4; margin: 0.12em 0; }
+    .gk { width: 1em; flex: none; color: var(--ink2); font-weight: 800; }
+    .goal.done .gk { color: var(--goldd); }
+    .why { display: block; color: var(--goldd); font-style: italic; font-size: 0.95em; }
+
+    .qc { border-top: 1px solid #CDBF9F; padding-top: 0.5em; margin: 0.4em 0 1em; }
+    .qc-h { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); margin-bottom: 0.2em; }
+    .qc-q { font-size: 0.98em; color: var(--ink); line-height: 1.45; margin-bottom: 0.3em; }
+    .qc-o { display: flex; flex-wrap: wrap; gap: 0.3em; }
+    .qo { cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 0.25em; padding: 0.18em 0.6em; font-family: var(--math); font-size: 0.98em; color: var(--ink); }
+    .qo:hover:not(:disabled) { background: #F8F4EA; }
+    .qo.right { background: var(--golds); border-color: var(--goldd); font-weight: 700; }
+    .qo.wrong { background: var(--reds); border-color: var(--red); }
+    .qo:disabled { cursor: default; }
+    .qc-f { font-size: 0.9em; margin-top: 0.3em; line-height: 1.45; color: var(--ink2); }
+
+    .qcard { border: 1px solid var(--line); background: #fff; border-radius: 0.3em; padding: 0.35em 0.6em; margin: 0.25em 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.2em 0.6em; }
+    .qcard .qt { font-size: 0.95em; color: var(--ink); line-height: 1.4; flex: 1 1 12em; }
+    .qcard .qa { display: flex; gap: 0.25em; flex-wrap: wrap; margin-left: auto; }
+    .qcard .fb { font-size: 0.88em; line-height: 1.4; flex: 1 1 100%; color: var(--ink2); }
+    .qcard.right { border-color: var(--goldd); background: #FFFBF0; }
+    .qcard.wrong { border-color: var(--red); background: #FFF6F7; }
+    .score { font-size: 0.92em; font-weight: 700; color: var(--ink); display: flex; justify-content: space-between; align-items: center; margin-top: 0.3em; gap: 0.5em; }
+    .opt { display: block; width: 100%; text-align: left; cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 0.3em; padding: 0.45em 0.75em; margin: 0.35em 0; font-size: 1em; color: var(--ink); font-family: var(--math); }
+    .opt:hover:not(:disabled) { background: #F8F4EA; }
+    .opt.right { border-color: var(--goldd); background: var(--golds); font-weight: 700; }
+    .opt.wrong { border-color: var(--red); background: var(--reds); }
+    .opt:disabled { cursor: default; }
+    .dots { display: flex; flex-wrap: wrap; gap: 0.35em; margin: 0.2em 0 0.6em; padding: 3px 0 3px 4px; }
+    .dots i { width: 0.6em; height: 0.6em; border-radius: 50%; background: #fff; border: 1px solid var(--line); display: block; }
+    .dots i.r { background: var(--gold); border-color: var(--goldd); } .dots i.w { background: var(--red); border-color: var(--red); } .dots i.c { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+    .grid { display: grid; gap: 0.2em; margin: 0.35em 0; }
+    .gc { cursor: pointer; height: 1.65em; border-radius: 0.2em; border: 1px solid #94A3B8; background: #fff; font-size: 0.8em; font-weight: 600; color: var(--ink2); font-family: inherit; padding: 0; transition: background .35s, color .35s, border-color .35s; }
+    .gc.in { background: #FCE7B2; border-color: var(--goldd); color: #0F172A; font-weight: 800; }
+    .gc.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
+    .tiles { display: flex; flex-wrap: wrap; gap: 0.25em; margin: 0.35em 0; }
+    .tile { min-width: 1.9em; height: 1.9em; display: inline-flex; align-items: center; justify-content: center; border-radius: 0.2em; background: #FCE7B2; border: 1px solid var(--goldd); font-weight: 800; color: var(--ink); font-size: 0.95em; padding: 0 0.3em; box-sizing: border-box; transition: opacity .4s, transform .4s; }
+    .tile.dup { opacity: 0.45; transform: translateY(0.35em) scale(0.9); background: #fff; border-style: dashed; color: var(--ink2); text-decoration: line-through; }
+    .tile.s { background: #fff; border-color: var(--line); font-weight: 500; font-family: var(--math); }
+
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6em; }
+    .two .vz { max-height: 11.5em; }
+    .two .cap { text-align: center; font-family: var(--math); font-weight: 700; font-size: 1.08em; color: var(--ink); }
+    .steps { display: flex; flex-wrap: wrap; gap: 0.2em; justify-content: center; margin-top: 0.2em; }
+    .steps .btn { font-family: var(--math); font-weight: 500; font-size: 0.82em; padding: 0.12em 0.4em; }
+    .steps .btn .sn { font-family: system-ui, sans-serif; font-size: 0.8em; font-weight: 800; margin-right: 0.3em; color: var(--goldd); }
+    .steps .btn.on .sn { color: #FCD34D; }
+    .lawtab { width: 100%; border-collapse: collapse; font-size: 0.86em; margin: 0.2em 0 0.6em; }
+    .lawtab th { text-align: left; font-size: 0.78em; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink2); border-bottom: 1.5px solid var(--line); padding: 0.2em 0.3em; }
+    .lawtab td { padding: 0.22em 0.3em; border-bottom: 1px solid #CBD5E1; color: var(--ink); vertical-align: top; }
+    .lawtab td:first-child { color: var(--ink2); font-weight: 600; white-space: nowrap; }
+    /* narrow pages: each law on its own, union and intersection forms one under the other */
+    .pbody { container-type: inline-size; }
+    @container (max-width: 470px) {
+      .lawtab thead { display: none; }
+      .lawtab, .lawtab tbody { display: block; }
+      .lawtab tr { display: flex; flex-wrap: wrap; column-gap: 1.1em; padding: 0.18em 0.3em; border-bottom: 1px solid #CBD5E1; }
+      .lawtab td { display: block; border: 0; padding: 0; }
+      .lawtab td:first-child { flex: 0 0 100%; }
+      .lawtab tr:not(:last-child) td:first-child { flex: 0 0 auto; min-width: 6.6em; }
+    }
+    /* result blocks: click anywhere to open the proof */
+    .res { border: 1px solid var(--line); border-left: 4px solid var(--goldd); background: #FFFCF4; border-radius: 0 0.35em 0.35em 0; padding: 0.38em 0.75em; margin: 0 0 0.5em; cursor: pointer; }
+    .res-h { display: flex; gap: 0.5em; align-items: baseline; color: var(--ink); line-height: 1.45; }
+    .res-k { color: var(--goldd); font-size: 0.75em; flex: none; transition: transform .2s ease; }
+    .res.open .res-k { transform: rotate(90deg); }
+    .res-b { display: none; margin-top: 0.35em; padding-top: 0.35em; border-top: 1px dashed var(--line); color: var(--ink2); line-height: 1.5; }
+    .res.open .res-b { display: block; }
+    .measuring .res.open .res-b, .measuring .sol { display: none !important; }
+    .res-b p { margin: 0 0 0.3em !important; color: var(--ink2) !important; }
+    .res-b p:last-child { margin-bottom: 0 !important; }
+    .res-t { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); }
+    /* end exercise: problems with Answer / Solution */
+    .exl { margin: 0; padding-left: 1.7em; }
+    .exl > li { margin: 0 0 0.8em !important; color: var(--ink); line-height: 1.5; }
+    .exl > li::marker { color: var(--goldd); font-weight: 700; }
+    .exl .pp { display: block; }
+    .sol-b { font: inherit; font-size: 0.8em; font-weight: 700; letter-spacing: 0.04em; color: var(--B); background: none; border: none; padding: 0.1em 0; cursor: pointer; }
+    .sol-b::after { content: ' ▾'; }
+    .sol-b.on::after { content: ' ▴'; }
+    .sol { margin: 0.3em 0 0.1em; padding: 0.45em 0.75em; background: #F1F5FD; border-left: 3px solid var(--B); border-radius: 0 0.3em 0.3em 0; color: var(--ink); }
+    .sol .st { margin: 0 0 0.3em; }
+    .sol .st:last-of-type { margin-bottom: 0; }
+    .sol .nx { display: flex; gap: 1em; margin-top: 0.35em; }
+    .sol .nx button { font: inherit; font-size: 0.8em; font-weight: 700; color: var(--B); background: none; border: none; padding: 0; cursor: pointer; }
+    /* reset by clicking a task or an answered question */
+    .goal.rs { cursor: pointer; border-radius: 0.2em; }
+    .goal.rs:hover { background: var(--golds); }
+    .goal.rs:hover > span:last-child::after, .qc.done .qc-q:hover::after { content: ' ↺'; color: var(--goldd); font-weight: 700; }
+    .qc.done .qc-q { cursor: pointer; }
+
+    .cover-t { font-family: var(--serif); font-size: 2.1em; font-weight: 700; color: var(--ink); margin: 0 0 0.3em; line-height: 1.05; }
+    .toc { list-style: none; margin: 0; padding: 0; }
+    .toc button { width: 100%; display: flex; align-items: baseline; gap: 0.4em; background: none; border: none; cursor: pointer; padding: 0.02em 0.15em; font-family: inherit; font-size: 0.86em; color: var(--ink); text-align: left; border-radius: 0.2em; }
+    .toc button:hover { background: var(--golds); }
+    .toc .tl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .toc .dl { flex: 1; border-bottom: 1px dotted #8A7A55; transform: translateY(-0.2em); min-width: 1em; }
+    .toc .tp { color: var(--ink2); font-weight: 700; min-width: 1.4em; text-align: right; }
+    .toc .tk { width: 0.9em; color: var(--goldd); font-weight: 800; flex: none; }
+    .toc .tn { min-width: 2.1em; color: var(--ink2); font-weight: 600; flex: none; }
+    .toc-ch button { font-weight: 800; font-size: 1.02em; margin-top: 0.3em; }
+    .toc-ch .tn { color: var(--goldd); }
+    .opener { display: flex; flex-direction: column; height: 100%; justify-content: center; }
+    .op-k { font-size: 0.8em; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--goldd); }
+    .op-t { font-family: var(--serif); font-size: 4em; font-weight: 700; line-height: 1; margin: 0.05em 0 0.25em; color: var(--ink); }
+    .op-p { font-family: var(--serif); font-size: 1.08em; line-height: 1.6; color: var(--ink2); max-width: 30em; }
+    .refs { padding-left: 1.2em; }
+    .sumlist { padding-left: 1.1em; margin: 0; }
+    .sumlist li { margin-bottom: 0.85em !important; line-height: 1.55; }
+
+    @media (prefers-reduced-motion: reduce) { .vz circle, .vz-reg, .tok, .tok text, .gc, .tile { transition: none !important; } }
+    @media (max-width: 899px) { .page-in { padding: 0.95em 1.4em 0.9em; } .crumb .hide-s { display: none; } }
+  </style>
+</head>
+
+<body class="sets-book">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="site-brand">
+        <a href="index.html" class="site-title">Dr. Rishikant Rajdeepak</a>
+      </div>
+      <nav class="main-nav site-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="teaching.html" class="active">Teaching</a></li>
+          <li><a href="activities.html">Activities</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="book-topbar">
+    <div class="crumb"><a href="teaching.html">Teaching</a> <span class="hide-s">&rsaquo; <a href="intermediate-maths-11.html#p4">Mathematics Class XI</a></span> &rsaquo; <b>Chapter 5: Linear Inequalities</b></div>
+    <div class="book-ctrls">
+      <button class="bk-btn" id="btnToc" aria-label="Go to chapter contents">Contents</button>
+      <button class="bk-btn" id="btnPrev" aria-label="Previous page">&larr;</button>
+      <span class="bk-count" id="pageCounter" aria-live="polite"></span>
+      <button class="bk-btn" id="btnNext" aria-label="Next page">&rarr;</button>
+      <button class="bk-btn bk-full" id="btnFull" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="fs-in" d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4"/><path class="fs-out" d="M5.5 1.5v4h-4M14.5 5.5h-4v-4M10.5 14.5v-4h4M1.5 10.5h4v4"/></svg></button>
+    </div>
+  </div>
+
+  <p class="rot-tip">Turn your phone upright to see a whole page.</p>
+  <div id="bookWrap"><div id="book"></div></div>
+
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   Utilities
+   ===================================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uniq = a => [...new Set(a)];
+const roster = a => (a.length ? '{' + a.join(', ') + '}' : 'φ');
+const num = v => (v < 0 ? '−' + Math.abs(v) : String(v));
+const sorted = s => [...s].sort((a, b) => a - b);
+const range = (a, b) => Array.from({ length: Math.max(0, b - a + 1) }, (_, i) => a + i);
+const setEq = (A, B) => A.size === B.size && [...A].every(x => B.has(x));
+const subset = (A, B) => [...A].every(x => B.has(x));
+const M = s => `<span class="m">${s}</span>`;
+const inA = m => !!(m & 1), inB = m => !!(m & 2), inC = m => !!(m & 4);
+const ANS = 'rgba(245,190,70,0.55)', STEP = 'rgba(96,165,250,0.28)', CUT = 'rgba(244,63,94,0.18)';
+const randSub = (pool, p) => pool.filter(() => Math.random() < p);
+
+const STORE = 'intMathIneqV1';
+let progress;
+try { progress = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { progress = {}; }
+progress.goals = progress.goals || {}; progress.visited = progress.visited || {};
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(progress)); } catch (e) { /* storage unavailable */ } };
+let refreshContents = () => {};
+
+/* bring an opened block fully into view; the page scrolls only while something is open */
+function markOpen(b) { if (b) b.classList.toggle('opened', !!b.querySelector('.res.open, .sol:not([hidden])')); }
+function reveal(el) {
+  const b = el.closest('.pbody'); if (!b) return;
+  markOpen(b);
+  requestAnimationFrame(() => {
+    const br = b.getBoundingClientRect(), er = el.getBoundingClientRect(), k = (br.height / b.clientHeight) || 1;
+    if (er.bottom > br.bottom - 6) b.scrollTop += (Math.min(er.bottom - br.bottom + 14, er.top - br.top)) / k;
+    else if (er.top < br.top) b.scrollTop -= (br.top - er.top + 8) / k;
+  });
+}
+
+function goalsHTML(goals, st, resettable) {
+  return `<div class="goals"><div class="gh">Exercises</div>${goals.map(g => {
+    const now = g.test(st);
+    if (now && !progress.goals[g.id]) { progress.goals[g.id] = true; save(); setTimeout(() => refreshContents(), 0); }
+    const ok = now || progress.goals[g.id];
+    return `<div class="goal ${ok ? 'done' : ''} ${resettable ? 'rs' : ''}" ${resettable ? `data-goal="${g.id}" title="Start again"` : ''}><span class="gk">${ok ? '✓' : '□'}</span><span>${g.text}${ok && g.why ? `<span class="why">${g.why}</span>` : ''}</span></div>`;
+  }).join('')}</div>`;
+}
+
+function quick(host, q) {
+  let pick = null;
+  const draw = () => {
+    host.innerHTML = `<div class="qc ${pick != null ? 'done' : ''}"><div class="qc-h">Question</div><div class="qc-q" ${pick != null ? 'title="Try again"' : ''}>${q.q}</div>
+      <div class="qc-o">${q.o.map((o, k) => {
+        let c = '';
+        if (pick != null) c = k === q.a ? 'right' : (k === pick ? 'wrong' : '');
+        return `<button class="qo ${c}" data-k="${k}" ${pick != null ? 'disabled' : ''}>${o}</button>`;
+      }).join('')}</div>
+      ${pick != null ? `<div class="qc-f">${pick === q.a ? '<span class="ok">✓ Right.</span>' : '<span class="bad">✗ Not quite.</span>'} ${q.w}</div>` : ''}</div>`;
+  };
+  host.addEventListener('click', e => {
+    if (pick != null && e.target.closest('.qc-q')) { pick = null; draw(); return; }   /* clicking the question starts it again */
+    const b = e.target.closest('[data-k]'); if (b && pick == null) { pick = +b.dataset.k; draw(); }
+  });
+  draw();
+}
+
+/* =====================================================================
+   SVG engine — shapes persist, so every change animates
+   ===================================================================== */
+const NS = 'http://www.w3.org/2000/svg';
+let VID = 0;
+function sv(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function setC(nd, c) {
+  nd.setAttribute('cx', c.cx); nd.setAttribute('cy', c.cy); nd.setAttribute('r', c.r);
+  nd.style.cx = c.cx + 'px'; nd.style.cy = c.cy + 'px'; nd.style.r = c.r + 'px';
+}
+function svgPoint(svg, e) {
+  const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+  return p.matrixTransform(svg.getScreenCTM().inverse());
+}
+
+/* elements are plain text that glides between positions */
+class Tokens {
+  constructor(svg) { this.g = sv('g', {}, svg); this.map = new Map(); }
+  set(list) {
+    const seen = new Set();
+    list.forEach(t => {
+      const key = String(t.v);
+      let g = this.map.get(key);
+      if (!g) {
+        g = sv('g', { class: 'tok', 'data-el': key }, this.g);
+        const w = Math.max(26, String(t.v).length * 9.5 + 8);
+        sv('rect', { x: -w / 2, y: -13, width: w, height: 26 }, g);
+        const tx = sv('text', { 'text-anchor': 'middle', 'dominant-baseline': 'central', y: 1 }, g);
+        tx.textContent = t.v;
+        const f = t.from || t;
+        g.style.transform = `translate(${f.x}px, ${f.y}px)`;
+        this.map.set(key, g);
+        g.getBoundingClientRect();
+      }
+      g.setAttribute('class', 'tok ' + (t.cls || ''));
+      g.style.transform = `translate(${t.x}px, ${t.y}px)`;
+      seen.add(key);
+    });
+    for (const [k, g] of this.map) if (!seen.has(k)) { g.remove(); this.map.delete(k); }
+  }
+}
+
+const UR = { x: 8, y: 8 };
+class Venn {
+  constructor(host, { n = 2, U = true, H = 280, crop = null, mini = false } = {}) {
+    this.n = n; this.U = U; this.W = 400; this.H = H; this.id = 'vz' + (++VID);
+    const W = this.W;
+    this.svg = sv('svg', { viewBox: crop || `0 0 ${W} ${H}`, class: 'vz', role: 'img', 'aria-label': 'Venn diagram', 'data-interactive': '' }, host);
+    const defs = sv('defs', {}, this.svg);
+    const pat = sv('pattern', { id: this.id + 'h', width: 9, height: 9, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
+    sv('rect', { width: 9, height: 9, fill: 'rgba(190,18,60,0.08)' }, pat);
+    sv('line', { x1: 0, y1: 0, x2: 0, y2: 9, stroke: '#BE123C', 'stroke-width': 3 }, pat);
+    this.nodes = Array.from({ length: n }, () => []);
+    for (let i = 0; i < n; i++) { const cp = sv('clipPath', { id: `${this.id}c${i}` }, defs); this.nodes[i].push(sv('circle', {}, cp)); }
+    this.uw = W - 16; this.uh = H - 16;
+    if (U) sv('rect', { x: UR.x, y: UR.y, width: this.uw, height: this.uh, rx: 10, class: 'vz-u' }, this.svg);
+    for (let i = 0; i < n; i++) this.nodes[i].push(sv('circle', { class: `vz-t k${i}` }, this.svg));
+    this.regions = [];
+    for (let m = 0; m < (1 << n); m++) {
+      const mask = sv('mask', { id: `${this.id}m${m}`, maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: W, height: H }, defs);
+      sv('rect', { width: W, height: H, fill: '#fff' }, mask);
+      for (let i = 0; i < n; i++) if (!((m >> i) & 1)) this.nodes[i].push(sv('circle', { fill: '#000' }, mask));
+      const g = sv('g', { mask: `url(#${this.id}m${m})`, class: 'vz-reg' }, this.svg);
+      g.style.opacity = 0;
+      let inner = g;
+      for (let i = 0; i < n; i++) if ((m >> i) & 1) inner = sv('g', { 'clip-path': `url(#${this.id}c${i})` }, inner);
+      const rect = sv('rect', { x: UR.x, y: UR.y, width: this.uw, height: this.uh, rx: 10, fill: ANS }, inner);
+      this.regions.push({ g, rect });
+    }
+    this.outl = []; this.lbls = [];
+    for (let i = 0; i < n; i++) { const o = sv('circle', { class: `vz-o k${i}`, fill: 'none' }, this.svg); this.outl.push(o); this.nodes[i].push(o); }
+    for (let i = 0; i < n; i++) this.lbls.push(sv('text', { class: `vz-l k${i}`, 'text-anchor': 'middle' }, this.svg));
+    if (U) { const t = sv('text', { x: 26, y: 36, class: 'vz-l ku' }, this.svg); t.textContent = 'U'; }
+    this.tok = new Tokens(this.svg);
+    this.cur = null;
+  }
+  geom(circles) {
+    circles.forEach((c, i) => {
+      this.nodes[i].forEach(nd => setC(nd, c));
+      this.outl[i].classList.toggle('dash', !!c.dashed);
+      const L = this.lbls[i];
+      L.textContent = c.label != null ? c.label : 'ABC'[i];
+      L.setAttribute('x', c.lx); L.setAttribute('y', c.ly);
+    });
+    this.cur = circles;
+  }
+  fill(fn) {
+    this.regions.forEach((r, m) => {
+      const col = fn ? fn(m) : null;
+      if (col) { r.rect.setAttribute('fill', col === 'HATCH' ? `url(#${this.id}h)` : col); r.g.style.opacity = 1; }
+      else r.g.style.opacity = 0;
+    });
+  }
+  regionAt(e) {
+    const p = svgPoint(this.svg, e);
+    if (this.U && (p.x < UR.x || p.x > UR.x + this.uw || p.y < UR.y || p.y > UR.y + this.uh)) return null;
+    let m = 0;
+    this.cur.forEach((c, i) => { if ((p.x - c.cx) ** 2 + (p.y - c.cy) ** 2 <= c.r * c.r) m |= 1 << i; });
+    return m;
+  }
+}
+
+const L2 = {
+  overlap:  { c: [[150, 140, 90], [250, 140, 90]],  a: { 1: [104, 140, 2], 3: [200, 140, 1], 2: [296, 140, 2] } },
+  AinB:     { c: [[168, 144, 60], [214, 140, 112]], a: { 3: [168, 148, 3], 2: [290, 140, 2] } },
+  BinA:     { c: [[186, 140, 112], [232, 144, 60]], a: { 3: [232, 148, 3], 1: [110, 140, 2] } },
+  equal:    { c: [[200, 140, 100], [200, 140, 100]], a: { 3: [200, 140, 3] } },
+  disjoint: { c: [[108, 140, 86], [292, 140, 86]],  a: { 1: [108, 140, 2], 2: [292, 140, 2] } },
+  Aempty:   { c: [[146, 140, 24], [224, 140, 108]], a: { 2: [258, 140, 3] } },
+  Bempty:   { c: [[176, 140, 108], [254, 140, 24]], a: { 1: [142, 140, 3] } },
+  empty:    { c: [[168, 140, 28], [232, 140, 28]],  a: {} },
+};
+function rel2(A, B) {
+  if (!A.size && !B.size) return 'empty';
+  if (!A.size) return 'Aempty';
+  if (!B.size) return 'Bempty';
+  const ab = subset(A, B), ba = subset(B, A);
+  if (ab && ba) return 'equal';
+  if (ab) return 'AinB';
+  if (ba) return 'BinA';
+  if (![...A].some(x => B.has(x))) return 'disjoint';
+  return 'overlap';
+}
+function geom2(rel) {
+  const g = L2[rel];
+  const c = g.c.map(q => ({ cx: q[0], cy: q[1], r: q[2] }));
+  c[0].lx = c[0].cx - c[0].r * 0.72 - 8; c[0].ly = c[0].cy - c[0].r * 0.72 - 4;
+  c[1].lx = c[1].cx + c[1].r * 0.72 + 8; c[1].ly = c[1].cy - c[1].r * 0.72 - 4;
+  if (rel === 'AinB') { c[0].lx = c[0].cx; c[0].ly = c[0].cy - c[0].r + 24; }
+  if (rel === 'BinA') { c[1].lx = c[1].cx; c[1].ly = c[1].cy - c[1].r + 24; }
+  if (rel === 'equal') { c[0].label = 'A = B'; c[0].lx = 200; c[0].ly = 32; c[1].label = ''; c[1].dashed = true; }
+  if (rel === 'disjoint') { c[0].lx = 108; c[0].ly = 44; c[1].lx = 292; c[1].ly = 44; }
+  if (rel === 'Aempty' || rel === 'empty') Object.assign(c[0], { dashed: true, label: 'A = φ', lx: c[0].cx, ly: c[0].cy - c[0].r - 10 });
+  if (rel === 'Bempty' || rel === 'empty') Object.assign(c[1], { dashed: true, label: 'B = φ', lx: c[1].cx, ly: c[1].cy - c[1].r - 10 });
+  return c;
+}
+const GEOM3 = [
+  { cx: 160, cy: 118, r: 80, lx: 80, ly: 50 },
+  { cx: 240, cy: 118, r: 80, lx: 320, ly: 50 },
+  { cx: 200, cy: 186, r: 80, lx: 110, ly: 268 },
+];
+function placeTokens(groups, anchors, outsideY) {
+  const out = [];
+  Object.keys(groups).forEach(k => {
+    const m = +k, items = groups[k];
+    if (!items.length) return;
+    if (m === 0) { items.forEach((e, i) => out.push(Object.assign({}, e, { x: 40 + 30 * i, y: outsideY || 260 }))); return; }
+    const an = anchors[m]; if (!an) return;
+    let [ax, ay, cols] = an;
+    cols = Math.min(cols, items.length);
+    const rows = Math.ceil(items.length / cols);
+    items.forEach((e, i) => {
+      const r = Math.floor(i / cols), c = i % cols;
+      out.push(Object.assign({}, e, { x: ax + (c - (cols - 1) / 2) * 30, y: ay + (r - (rows - 1) / 2) * 27 }));
+    });
+  });
+  return out;
+}
+function show2(vz, A, B, o = {}) {
+  const rel = o.layout || rel2(A, B);
+  vz.geom(geom2(rel));
+  vz.fill(o.fill || null);
+  const pool = o.universe || uniq([...A, ...B]).sort((a, b) => a - b);
+  const groups = { 0: [], 1: [], 2: [], 3: [] };
+  pool.forEach(v => {
+    const m = (A.has(v) ? 1 : 0) | (B.has(v) ? 2 : 0);
+    if (m === 0 && !o.universe) return;
+    groups[m].push({ v, cls: o.cls ? o.cls(v, m) : '' });
+  });
+  vz.tok.set(placeTokens(groups, L2[rel].a, vz.H - 20));
+  return rel;
+}
+function selRow(key, pool, S) {
+  return `<div class="sel"><span class="sel-l" style="color:var(--${key})">${key}</span>${pool.map(v => `<button class="tg ${S.has(v) ? 'on' + key : ''}" data-s="${key}" data-v="${v}">${v}</button>`).join('')}</div>`;
+}
+
+
+/* =====================================================================
+   Chapter 5 — Linear Inequalities
+   ===================================================================== */
+document.head.insertAdjacentHTML('beforeend', `<style>
+  .mw { font-family: var(--math); font-size: 1.06em; }
+  .fig svg.pl { max-height: 9.5em; }
+  .exl .m { white-space: normal; }
+  .ktab { border-collapse: collapse; margin: 0.2em auto; font-size: 0.92em; }
+  .ktab td { border-bottom: 1px solid #E2D8C3; padding: 0.22em 0.6em; color: var(--ink2); }
+  .ktab td:last-child { font-family: var(--math); color: var(--ink); }
+  .ladder { margin: 0.2em auto 0.1em; display: grid; grid-template-columns: auto auto; gap: 0.15em 0.9em; align-items: baseline; justify-content: center; }
+  .ladder .l { font-family: var(--math); font-size: 1.06em; color: var(--ink); text-align: right; }
+  .ladder .w { font-size: 0.84em; color: var(--mut); }
+  .ladder .rv { color: var(--red); font-weight: 700; }
+  .cards { display: flex; flex-wrap: wrap; gap: 0.35em; justify-content: center; margin: 0.25em 0; }
+  .card { font: inherit; font-family: var(--math); font-size: 1em; border: 1.5px solid #CBD5E1; background: #fff; color: var(--ink); border-radius: 0.4em; padding: 0.12em 0.55em; cursor: pointer; }
+  .card.on { border-color: var(--gold); box-shadow: 0 0 0 2px var(--golds); }
+  .card.ok { border-color: #15803D; background: #ECFDF5; }
+  .card.bad { border-color: var(--red); background: var(--reds); }
+  .bins { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4em; margin: 0.3em 0; }
+  .bin { font: inherit; text-align: left; border: 1.5px dashed #CDBF9F; border-radius: 0.5em; padding: 0.25em 0.35em 0.3em; min-height: 3.1em; background: #FFFDF8; cursor: pointer; display: flex; flex-direction: column; gap: 0.2em; }
+  .bin:hover { border-color: var(--gold); background: var(--golds); }
+  .bin > b { font-size: 0.78em; color: var(--goldd); letter-spacing: 0.03em; }
+  .bin .cards { justify-content: flex-start; margin: 0; gap: 0.25em; }
+  .bin .card { font-size: 0.9em; }
+  .steplog { font-family: var(--math); font-size: 0.98em; line-height: 1.5; color: var(--ink2); margin: 0.2em 0; padding: 0.25em 0.5em; background: #F8F4EA; border-radius: 0.4em; }
+  .steplog .w { font-family: var(--serif); font-size: 0.82em; color: var(--mut); }
+  .steplog .rv { color: var(--red); font-weight: 700; font-family: var(--serif); font-size: 0.82em; }
+  .btn.mth[disabled] { opacity: 0.4; cursor: default; }
+</style>`);
+
+const C_A = '#0F766E', C_B = '#1E3A8A', C_F = '#B45309', C_R = '#BE123C', C_G = '#15803D', AR = '#92400E', GR = '#94A3B8';
+const Mw = s => `<span class="mw">${s}</span>`;
+let PID = 0;
+
+/* ---------- numbers and symbols ---------- */
+const cl = v => { const r = Math.round(v); return Math.abs(v - r) < 1e-9 ? r + 0 : v; };
+function fr(v) {
+  v = cl(v);
+  if (Number.isInteger(v)) return num(v);
+  for (let d = 2; d <= 60; d++) { const n = v * d; if (Math.abs(n - Math.round(n)) < 1e-9) { const r = Math.round(n); return (r < 0 ? '−' : '') + Math.abs(r) + '/' + d; } }
+  return num(Math.round(v * 100) / 100);
+}
+const OPH = { '<': '&lt;', '>': '&gt;', '≤': '≤', '≥': '≥' };
+const FLIP = { '<': '>', '>': '<', '≤': '≥', '≥': '≤' };
+const holds = (l, op, r) => (op === '<' ? l < r - 1e-9 : op === '>' ? l > r + 1e-9 : op === '≤' ? l <= r + 1e-9 : l >= r - 1e-9);
+const cmpS = (x, y) => (Math.abs(x - y) < 1e-9 ? '=' : x < y ? '&lt;' : '&gt;');
+const par = v => (v < 0 ? `(${fr(v)})` : fr(v));
+/* ax + b, written as it is read */
+function lin(a, b, v = 'x') {
+  a = cl(a); b = cl(b);
+  const fa = fr(Math.abs(a)), co = fa.includes('/') ? `(${fa})` : fa;
+  let s = a === 0 ? '' : (a < 0 ? '−' : '') + (Math.abs(a) === 1 ? '' : co) + v;
+  if (b !== 0) s = s ? `${s} ${b < 0 ? '−' : '+'} ${fr(Math.abs(b))}` : fr(b);
+  return s || '0';
+}
+/* x op k as an interval */
+const intv = (op, k) => (op === '>' ? `(${fr(k)}, ∞)` : op === '≥' ? `[${fr(k)}, ∞)` : op === '<' ? `(−∞, ${fr(k)})` : `(−∞, ${fr(k)}]`);
+
+/* ---------- the number line ---------- */
+function NL(lo, hi, o = {}) {
+  const L = o.L || 24, R = o.R || 376, X = v => L + (v - lo) / (hi - lo) * (R - L);
+  const snap = o.snap || 1;
+  const toV = px => Math.max(lo, Math.min(hi, cl(Math.round(((px - L) / (R - L) * (hi - lo) + lo) / snap) * snap)));
+  const mk = col => { const id = 'nm' + (++PID); return [`<defs><marker id="${id}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="${col}"/></marker></defs>`, `url(#${id})`]; };
+  function axis(y, a = {}) {
+    const st = a.step || 1, ls = a.lab || st, [d, u] = mk('#334155');
+    let g = d + `<line x1="${L - 14}" y1="${y}" x2="${R + 14}" y2="${y}" stroke="#334155" stroke-width="1.5" marker-start="${u}" marker-end="${u}"/>`;
+    for (let v = Math.ceil(lo / st - 1e-9) * st; v <= hi + 1e-9; v += st) {
+      const x = X(v), major = Math.abs(v / ls - Math.round(v / ls)) < 1e-9;
+      g += `<line x1="${x}" y1="${y - (major ? 5 : 3)}" x2="${x}" y2="${y + (major ? 5 : 3)}" stroke="#334155" stroke-width="${major ? 1.3 : 0.9}"/>`;
+      if (major && a.labels !== false) g += `<text x="${x}" y="${y + 19}" text-anchor="middle" font-size="12" fill="#64748B">${num(cl(v))}</text>`;
+    }
+    if (a.name) g += `<text x="${R + 16}" y="${y - 9}" text-anchor="end" font-family="Cambria Math, serif" font-size="14" font-weight="700" fill="#334155">${a.name}</text>`;
+    return g;
+  }
+  const dot = (v, y, closed, col, r = 6.5) => `<circle cx="${X(v)}" cy="${y}" r="${r}" fill="${closed ? col : '#fff'}" stroke="${col}" stroke-width="2.6"/>`;
+  const ray = (v, y, dir, col, w = 6) => { const [d, u] = mk(col); return d + `<line x1="${X(v)}" y1="${y}" x2="${dir > 0 ? R + 6 : L - 6}" y2="${y}" stroke="${col}" stroke-width="${w}" stroke-opacity="0.85" stroke-linecap="butt" marker-end="${u}"/>`; };
+  const seg = (a, b, y, col, w = 6) => `<line x1="${X(a)}" y1="${y}" x2="${X(b)}" y2="${y}" stroke="${col}" stroke-width="${w}" stroke-opacity="0.85"/>`;
+  const pt = (v, y, col, lab, r = 6, dy = -12) => `<circle cx="${X(v)}" cy="${y}" r="${r}" fill="${col}" stroke="#fff" stroke-width="1.5"/>` +
+    (lab ? `<text x="${X(v)}" y="${y + dy}" text-anchor="middle" font-family="Cambria Math, serif" font-size="15" font-weight="700" fill="${col}" stroke="#fff" stroke-width="3.5" paint-order="stroke">${lab}</text>` : '');
+  const txt = (x, y, t, col = '#334155', anchor = 'middle', fs = 13) => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${fs}" fill="${col}" font-weight="700">${t}</text>`;
+  /* the set {x : x op k} */
+  const set = (op, k, y, col) => ray(k, y, op === '>' || op === '≥' ? 1 : -1, col) + dot(k, y, op === '≤' || op === '≥', col);
+  const cross = (v, y, col = C_R) => `<path d="M${X(v) - 5} ${y - 5} L${X(v) + 5} ${y + 5} M${X(v) + 5} ${y - 5} L${X(v) - 5} ${y + 5}" stroke="${col}" stroke-width="2.6" stroke-linecap="round"/>`;
+  return { L, R, X, toV, axis, dot, ray, seg, pt, txt, set, cross, mk };
+}
+
+/* =====================================================================
+   Figures for the concept pages
+   ===================================================================== */
+const FIGS = {
+  order: h => {
+    const N = NL(-4, 4), y = 52, [d, u] = N.mk(C_F);
+    h.innerHTML = `<svg viewBox="0 0 400 96" class="pl" role="img" aria-label="Numbers further right on the line are larger">${N.axis(y)}
+      ${N.pt(-3, y, C_B, '−3')}${N.pt(-1.5, y, C_A, '−3/2')}${N.pt(1, y, C_R, '1')}${N.pt(3, y, C_F, '3')}
+      ${d}<line x1="${N.X(-2)}" y1="88" x2="${N.X(2)}" y2="88" stroke="${C_F}" stroke-width="2" marker-end="${u}"/>${N.txt(N.X(0), 84, 'larger', C_F, 'middle', 12)}</svg>
+      <div class="figcap"><b>Fig. 5.1</b> ${M('−3 &lt; −3/2 &lt; 1 &lt; 3')}: the smaller number is always on the left.</div>`;
+  },
+  kinds: h => {
+    h.innerHTML = `<table class="ktab"><tr><td>Numerical</td><td>3 &lt; 7, &nbsp;−1 ≥ −4</td></tr><tr><td>Linear, one variable</td><td>2x − 1 &gt; 5</td></tr>
+      <tr><td>Linear, two variables</td><td>x + 2y ≤ 6</td></tr><tr><td>Quadratic</td><td>x² &lt; 9</td></tr></table>
+      <div class="figcap"><b>Fig. 5.2</b> Kinds of inequality.</div>`;
+  },
+  domain: h => {
+    const N = NL(-3, 6), rows = [['N', 26], ['Z', 66], ['R', 106]];
+    let g = '';
+    rows.forEach(([n, y]) => { g += N.axis(y, { labels: n === 'R' }) + N.txt(10, y + 4, n, '#334155', 'start', 14); });
+    [1, 2, 3].forEach(v => { g += N.dot(v, 26, true, C_F, 5.5); });
+    [-3, -2, -1, 0, 1, 2, 3].forEach(v => { g += N.dot(v, 66, true, C_F, 5.5); });
+    g += N.set('<', 4, 106, C_F);
+    h.innerHTML = `<svg viewBox="0 0 400 132" class="pl" role="img" aria-label="Solutions of 2x + 1 less than 9 in N, in Z and in R">${g}</svg>
+      <div class="figcap"><b>Fig. 5.3</b> ${M('2x + 1 &lt; 9')}, that is ${M('x &lt; 4')}, in N, in Z and in R.</div>`;
+  },
+  shift: h => {
+    const N = NL(-3, 6), y1 = 40, y2 = 92, [d, u] = N.mk(GR);
+    const arc = (a, b) => `<path d="M${N.X(a)} ${y1 + 8} C${N.X(a)} ${y1 + 30}, ${N.X(b)} ${y2 - 30}, ${N.X(b)} ${y2 - 8}" fill="none" stroke="${GR}" stroke-width="1.6" stroke-dasharray="5 4" marker-end="${u}"/>`;
+    h.innerHTML = `<svg viewBox="0 0 400 124" class="pl" role="img" aria-label="Subtracting 3 moves both numbers 3 to the left and keeps their order">${d}${N.axis(y1, { labels: false })}${N.axis(y2)}
+      ${arc(2, -1)}${arc(5, 2)}${N.pt(2, y1, C_A, 'a = 2')}${N.pt(5, y1, C_B, 'b = 5')}${N.pt(-1, y2, C_A, '', 6)}${N.pt(2, y2, C_B, '', 6)}
+      ${N.txt(N.X(-1), y2 - 12, 'a − 3', C_A)}${N.txt(N.X(2) + 6, y2 - 12, 'b − 3', C_B, 'start')}</svg>
+      <div class="figcap"><b>Fig. 5.4</b> Subtracting 3 slides both numbers 3 units left: the order stays.</div>`;
+  },
+  flip: h => {
+    const N = NL(-6, 6), y1 = 30, y2 = 96;
+    const ln = (a, b, col) => `<line x1="${N.X(a)}" y1="${y1 + 7}" x2="${N.X(b)}" y2="${y2 - 7}" stroke="${col}" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+    h.innerHTML = `<svg viewBox="0 0 400 124" class="pl" role="img" aria-label="Multiplying by minus 1 reflects the numbers about 0 and reverses their order">${N.axis(y1, { labels: false, step: 1 })}${N.axis(y2, { lab: 2 })}
+      ${ln(2, -2, C_A)}${ln(5, -5, C_B)}${N.pt(2, y1, C_A, '2')}${N.pt(5, y1, C_B, '5')}${N.pt(-2, y2, C_A, '−2', 6, -12)}${N.pt(-5, y2, C_B, '−5', 6, -12)}
+      ${N.txt(N.X(0), y1 + 37, '× (−1)', C_R)}</svg>
+      <div class="figcap"><b>Fig. 5.5</b> ${M('2 &lt; 5')}, but ${M('−2 &gt; −5')}: multiplying by a negative number reverses the order; the lines cross.</div>`;
+  },
+  solve: h => {
+    h.innerHTML = `<div class="ladder"><span class="l">5 − 2x ≥ x − 7</span><span class="w"></span>
+      <span class="l">5 − 3x ≥ −7</span><span class="w">subtract x from both sides</span>
+      <span class="l">−3x ≥ −12</span><span class="w">subtract 5 from both sides</span>
+      <span class="l">x ≤ 4</span><span class="w"><span class="rv">divide by −3: ≥ turns into ≤</span></span></div>
+      <div class="figcap"><b>Fig. 5.6</b> Each line has the same solutions as the one above it.</div>`;
+  },
+  graph: h => {
+    const N = NL(-5, 5), y1 = 28, y2 = 84;
+    h.innerHTML = `<svg viewBox="0 0 400 112" class="pl" role="img" aria-label="x at most 2 and x greater than minus 3 on the number line">${N.axis(y1, { labels: false })}${N.axis(y2)}
+      ${N.set('≤', 2, y1, C_F)}${N.set('>', -3, y2, C_B)}
+      ${N.txt(N.X(2) + 12, y1 - 10, 'x ≤ 2: (−∞, 2]', C_F, 'start')}${N.txt(N.X(-3) - 10, y2 - 12, 'x > −3: (−3, ∞)', C_B, 'end')}</svg>
+      <div class="figcap"><b>Fig. 5.7</b> A filled dot is included; an open dot is not.</div>`;
+  },
+  double: h => {
+    const N = NL(-5, 5), y = 50;
+    h.innerHTML = `<svg viewBox="0 0 400 86" class="pl" role="img" aria-label="The numbers from minus 2 up to but not including 4">${N.axis(y)}
+      ${N.seg(-2, 4, y, C_F)}${N.dot(-2, y, true, C_F)}${N.dot(4, y, false, C_F)}${N.txt(N.X(1), y - 14, '−2 ≤ x < 4: [−2, 4)', C_F)}</svg>
+      <div class="figcap"><b>Fig. 5.8</b> A double inequality usually gives a piece of the line between two ends.</div>`;
+  },
+  system: h => {
+    const N = NL(-5, 5), y1 = 22, y2 = 48, y3 = 86;
+    h.innerHTML = `<svg viewBox="0 0 400 112" class="pl" role="img" aria-label="x less than 3 and x at least minus 2 overlap from minus 2 to 3">${N.axis(y3)}
+      ${N.set('<', 3, y1, C_A)}${N.set('≥', -2, y2, C_B)}${N.txt(N.X(3) + 12, y1 + 4, 'x < 3', C_A, 'start')}${N.txt(N.X(-2) - 12, y2 + 4, 'x ≥ −2', C_B, 'end')}
+      ${N.seg(-2, 3, y3, C_F, 7)}${N.dot(-2, y3, true, C_F)}${N.dot(3, y3, false, C_F)}</svg>
+      <div class="figcap"><b>Fig. 5.9</b> The solution of the system is the part common to both: ${M('[−2, 3)')}.</div>`;
+  },
+  words: h => {
+    h.innerHTML = `<table class="ktab"><tr><td>at least 18</td><td>x ≥ 18</td><td>more than 18</td><td>x &gt; 18</td></tr>
+      <tr><td>at most 18</td><td>x ≤ 18</td><td>less than 18</td><td>x &lt; 18</td></tr>
+      <tr><td>not more than 18</td><td>x ≤ 18</td><td>not less than 18</td><td>x ≥ 18</td></tr></table>
+      <div class="figcap"><b>Fig. 5.10</b> Words and their symbols.</div>`;
+  },
+};
+
+/* =====================================================================
+   Activities
+   ===================================================================== */
+const stepper = (k, v, d = 1, show) => `<span class="step"><button data-s="${k}" data-v="${-d}" aria-label="decrease">−</button><span>${show || fr(v)}</span><button data-s="${k}" data-v="${d}" aria-label="increase">+</button></span>`;
+const okBad = t => (t ? '<span class="ok">✓ true</span>' : '<span class="bad">✗ false</span>');
+
+/* 5.1 — order, and what operations do to it */
+function simOrder(el) {
+  const init = () => ({ a: 3, b: 1, act: 'a' });
+  let st = init();
+  const N = NL(-6, 6);
+  const goals = [
+    { id: 'o1', text: `Make ${M('a &lt; b')} but ${M('a² &gt; b²')}.`, test: s => s.a < s.b && s.a * s.a > s.b * s.b, why: 'A negative number far from 0 has a large square: −4 < 1, but 16 > 1.' },
+    { id: 'o2', text: `Make ${M('a &lt; b')} and ${M('1/a &lt; 1/b')}.`, test: s => s.a < 0 && s.b > 0, why: 'Only when a is negative and b positive: then 1/a < 0 < 1/b.' },
+    { id: 'o3', text: `Make ${M('a &lt; b')} but ${M('1/a &gt; 1/b')}.`, test: s => s.a < s.b && s.a * s.b > 0, why: 'For a and b of the same sign, a < b gives 1/a > 1/b.' },
+  ];
+  el.innerHTML = `<div class="xt">Order on the line</div>
+    <div class="row c"><span class="lbl">Click the line to move</span><button class="btn mth" data-act="a">a</button><button class="btn mth" data-act="b">b</button></div>
+    <svg viewBox="0 0 400 104" class="vz" data-interactive style="cursor:crosshair" role="img" aria-label="a and b on the number line"></svg>
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg');
+  function draw() {
+    const { a, b } = st, y = 54;
+    el.querySelectorAll('[data-act]').forEach(x => x.classList.toggle('on', x.dataset.act === st.act));
+    let g = N.axis(y);
+    if (a !== b) { const [d, u] = N.mk(GR); g += d + `<line x1="${N.X(a)}" y1="${y + 30}" x2="${N.X(b)}" y2="${y + 30}" stroke="${GR}" stroke-width="1.6" marker-end="${u}"/>` + N.txt((N.X(a) + N.X(b)) / 2, y + 46, `b − a = ${num(b - a)}`, '#64748B', 'middle', 12); }
+    g += N.pt(a, y, C_A, 'a', st.act === 'a' ? 8 : 6, -13) + N.pt(b, y, C_B, 'b', st.act === 'b' ? 8 : 6, a === b ? -28 : -13);
+    svg.innerHTML = g;
+    const base = cmpS(a, b), kept = s => (base === '=' || s === '=' ? '' : s === base ? ' <span class="ok">kept</span>' : ' <span class="bad">reversed</span>');
+    const ra = a ? fr(1 / a) : '—', rb = b ? fr(1 / b) : '—', rs = a && b ? cmpS(1 / a, 1 / b) : '';
+    el.querySelector('[data-out]').innerHTML = `${M(`a = ${num(a)}`)}, ${M(`b = ${num(b)}`)}: &nbsp;${M(`a ${base} b`)}<br>
+      ${M(`a² = ${a * a}`)} ${M(cmpS(a * a, b * b))} ${M(`b² = ${b * b}`)}${kept(cmpS(a * a, b * b))}<br>
+      ${a && b ? `${M(`1/a = ${ra}`)} ${M(rs)} ${M(`1/b = ${rb}`)}${kept(rs)}` : `<span class="lbl">${M('1/0')} is not defined.</span>`}`;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  svg.addEventListener('click', e => { st[st.act] = N.toV(svgPoint(svg, e).x); draw(); });
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { st = init(); draw(); return; }
+    const b = e.target.closest('[data-act]'); if (b) { st.act = b.dataset.act; draw(); }
+  });
+  draw();
+}
+
+/* 5.2 — sorting inequalities */
+const CARDS = [['3 &lt; 7', 'num'], ['x² − 4 ≤ 0', 'quad'], ['2x − 3 &lt; 7', 'one'], ['3x + 4y ≤ 12', 'two'], ['−2 ≥ −5', 'num'],
+  ['y &gt; 2x − 1', 'two'], ['5 − x ≥ 2x', 'one'], ['t² + t &gt; 2', 'quad']];
+const BINS = [['num', 'Numerical'], ['one', 'Linear, one variable'], ['two', 'Linear, two variables'], ['quad', 'Quadratic']];
+function simSort(el) {
+  const init = () => ({ at: {}, sel: 0 });
+  let st = init();
+  const right = (s, k) => s.at[k] === CARDS[k][1];
+  const goals = [
+    { id: 'k1', text: 'Sort both numerical inequalities.', test: s => [0, 4].every(k => right(s, k)), why: 'No variable: each is simply true or false.' },
+    { id: 'k2', text: 'Sort all four linear inequalities.', test: s => [2, 3, 5, 6].every(k => right(s, k)), why: 'Each variable appears only to the first power; count the variables.' },
+    { id: 'k3', text: 'Sort all eight cards correctly.', test: s => CARDS.every((_, k) => right(s, k)), why: 'A squared variable makes the inequality quadratic.' },
+  ];
+  el.innerHTML = `<div class="xt">Kinds of inequality</div>
+    <p class="note" style="margin:0 0 0.2em">Tap a card, then tap its box.</p>
+    <div class="cards" data-interactive data-pool></div><div class="bins" data-interactive></div>
+    <div class="out" data-out></div><div data-goals></div>`;
+  const card = k => `<button class="card${st.sel === k ? ' on' : ''}${st.at[k] ? (right(st, k) ? ' ok' : ' bad') : ''}" data-card="${k}">${CARDS[k][0]}</button>`;
+  function draw() {
+    el.querySelector('[data-pool]').innerHTML = CARDS.map((_, k) => (st.at[k] ? '' : card(k))).join('') || '<span class="lbl">All cards placed.</span>';
+    el.querySelector('.bins').innerHTML = BINS.map(([id, t]) => `<div class="bin" data-bin="${id}" role="button" tabindex="0"><b>${t}</b><div class="cards">${CARDS.map((_, k) => (st.at[k] === id ? card(k) : '')).join('')}</div></div>`).join('');
+    const c = st.sel === null ? null : CARDS[st.sel], strict = c && /&lt;|&gt;/.test(c[0]);
+    el.querySelector('[data-out]').innerHTML = c ? `${M(c[0])} is <b>${strict ? 'strict' : 'slack'}</b>: ${strict ? 'the two sides may not be equal' : 'the two sides may be equal'}.` : `${CARDS.filter((_, k) => right(st, k)).length} of 8 sorted correctly.`;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { st = init(); draw(); return; }
+    const c = e.target.closest('[data-card]'); if (c) { st.sel = +c.dataset.card; draw(); return; }
+    const b = e.target.closest('[data-bin]');
+    if (b && st.sel !== null) {
+      st.at[st.sel] = b.dataset.bin;
+      const nx = CARDS.findIndex((_, k) => !st.at[k]);
+      st.sel = nx >= 0 ? nx : null;
+      draw();
+    }
+  });
+  draw();
+}
+
+/* 5.3 — solutions depend on where x lives */
+const TESTQ = {
+  A: { t: '3x + 2 &lt; 17', f: x => 3 * x + 2, op: '<', r: 17, k: 5, sop: '<', w: x => `3(${fr(x)}) + 2 = ${fr(3 * x + 2)}` },
+  B: { t: '−2x ≤ 6', f: x => -2 * x, op: '≤', r: 6, k: -3, sop: '≥', w: x => `−2 × ${par(x)} = ${fr(-2 * x)}` },
+  C: { t: '2x &lt; 5', f: x => 2 * x, op: '<', r: 5, k: 2.5, sop: '<', w: x => `2 × ${par(x)} = ${fr(2 * x)}` },
+};
+const DOM = { N: v => Number.isInteger(v) && v >= 1, Z: v => Number.isInteger(v), R: () => true };
+function simTest(el) {
+  const init = () => ({ q: 'A', d: 'N', taps: [], show: false });
+  let st = init();
+  const N = NL(-6, 6, { snap: 0.5 });
+  const sol = (s, v) => DOM[s.d](v) && holds(TESTQ[s.q].f(v), TESTQ[s.q].op, TESTQ[s.q].r);
+  const tapped = (s, v, want) => s.taps.includes(v) && sol(s, v) === want;
+  const goals = [
+    { id: 's1', text: `In N, tap every solution of ${M('3x + 2 &lt; 17')}.`, test: s => s.q === 'A' && s.d === 'N' && [1, 2, 3, 4].every(v => tapped(s, v, true)), why: '3x < 15, x < 5: the natural numbers 1, 2, 3, 4.' },
+    { id: 's2', text: `In Z, find the smallest solution of ${M('−2x ≤ 6')}, and tap the integer just below it too.`, test: s => s.q === 'B' && s.d === 'Z' && tapped(s, -3, true) && tapped(s, -4, false), why: 'x ≥ −3: −3 works, −4 does not.' },
+    { id: 's3', text: `In R, tap a solution of ${M('2x &lt; 5')} that is not an integer.`, test: s => s.q === 'C' && s.d === 'R' && s.taps.some(v => !Number.isInteger(v) && sol(s, v)), why: 'x < 5/2: for example 1.5 or −0.5.' },
+  ];
+  el.innerHTML = `<div class="xt">Testing values</div>
+    <div class="row c">${Object.keys(TESTQ).map(k => `<button class="btn mth" data-q="${k}">${TESTQ[k].t}</button>`).join('')}</div>
+    <div class="row c"><span class="lbl">x in</span>${Object.keys(DOM).map(k => `<button class="btn mth" data-d="${k}">${k}</button>`).join('')}<span style="width:0.5em"></span><button class="btn" data-show>Solution set</button></div>
+    <svg viewBox="0 0 400 96" class="vz" data-interactive style="cursor:crosshair" role="img" aria-label="Tap values of x to test them"></svg>
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg');
+  function draw() {
+    const Q = TESTQ[st.q], y = 50;
+    el.querySelectorAll('[data-q]').forEach(b => b.classList.toggle('on', b.dataset.q === st.q));
+    el.querySelectorAll('[data-d]').forEach(b => b.classList.toggle('on', b.dataset.d === st.d));
+    el.querySelector('[data-show]').classList.toggle('on', st.show);
+    let g = N.axis(y);
+    if (st.show) {
+      if (st.d === 'R') g += N.set(Q.sop, Q.k, y, 'rgba(180,83,9,0.55)');
+      else for (let v = -6; v <= 6; v++) if (sol(st, v)) g += N.dot(v, y, true, 'rgba(180,83,9,0.55)', 5);
+    }
+    st.taps.forEach(v => { g += !DOM[st.d](v) ? N.pt(v, y - 22, GR, '', 4.5) : sol(st, v) ? N.pt(v, y - 22, C_G, '', 6) : N.cross(v, y - 22); });
+    svg.innerHTML = g + N.txt(200, 14, 'tap the line to test a value', '#94A3B8', 'middle', 11);
+    const v = st.taps[st.taps.length - 1];
+    let o = `Tap a value of ${M('x')}.`;
+    if (v !== undefined) {
+      o = !DOM[st.d](v) ? `${M(`x = ${fr(v)}`)} is not in ${st.d}.` : `${M(`x = ${fr(v)}`)}: ${M(`${Q.w(v)} ${cmpS(Q.f(v), Q.r)} ${Q.r}`)}&nbsp; ${okBad(sol(st, v))}`;
+    }
+    const up = Q.sop === '≥' || Q.sop === '>', sols = [];
+    for (let t = -20; t <= 20; t++) if (sol(st, t)) sols.push(t);
+    const setS = st.d === 'R' ? `x ${OPH[Q.sop]} ${fr(Q.k)}`
+      : up ? `{${sols.slice(0, 3).map(num).join(', ')}, …}`
+      : st.d === 'N' ? `{${sols.map(num).join(', ')}}` : `{…, ${sols.slice(-3).map(num).join(', ')}}`;
+    el.querySelector('[data-out]').innerHTML = o + (st.show ? `<br><span class="lbl">Solution set in ${st.d}:</span> ${M(setS)}` : '');
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  svg.addEventListener('click', e => { const v = N.toV(svgPoint(svg, e).x); st.taps = st.taps.filter(t => t !== v).concat([v]); draw(); });
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { st = init(); draw(); return; }
+    const q = e.target.closest('[data-q]'); if (q) { st.q = q.dataset.q; st.taps = []; draw(); return; }
+    const d = e.target.closest('[data-d]'); if (d) { st.d = d.dataset.d; st.taps = []; draw(); return; }
+    if (e.target.closest('[data-show]')) { st.show = !st.show; draw(); }
+  });
+  draw();
+}
+
+/* 5.4 — adding the same number to both sides */
+const SHIFTQ = [
+  { l: [1, 4], op: '<', r: [0, 1] },     /* x + 4 < 1 */
+  { l: [1, -3], op: '≥', r: [0, -5] },   /* x − 3 ≥ −5 */
+  { l: [0, 7], op: '>', r: [1, 2] },     /* 7 > x + 2 */
+];
+const sideS = (s, c) => { const t = lin(s[0], s[1]); return c ? `${s[0] && s[1] ? `(${t})` : t} ${c < 0 ? '−' : '+'} ${Math.abs(c)}` : t; };
+function simShift(el) {
+  const init = () => ({ k: 0, c: 0, t: 0 });
+  let st = init();
+  const V = NL(-12, 12), X = NL(-6, 6);
+  const xs = Q => (Q.l[0] ? Q.l : Q.r);
+  const goals = SHIFTQ.map((Q, k) => ({ id: 't' + (k + 1), text: `Leave ${M('x')} alone in ${M(`${lin(...Q.l)} ${OPH[Q.op]} ${lin(...Q.r)}`)}.`, test: s => s.k === k && xs(Q)[1] + s.c === 0, why: `Add ${num(-xs(Q)[1])} to both sides.` }));
+  el.innerHTML = `<div class="xt">The same number on both sides</div>
+    <div class="row c">${SHIFTQ.map((Q, k) => `<button class="btn mth" data-k="${k}">${lin(...Q.l)} ${OPH[Q.op]} ${lin(...Q.r)}</button>`).join('')}</div><div data-ctl></div>
+    <svg viewBox="0 0 400 156" class="vz" role="img" aria-label="Both sides at a sample value, and the solution set"></svg>
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg');
+  function draw() {
+    const Q = SHIFTQ[st.k], { c, t } = st;
+    el.querySelectorAll('[data-k]').forEach(b => b.classList.toggle('on', +b.dataset.k === st.k));
+    el.querySelector('[data-ctl]').innerHTML = `<div class="row c"><span class="lbl">add to both sides</span>${stepper('c', c, 1, (c > 0 ? '+' : '') + num(c))}<span style="width:0.6em"></span><span class="lbl">test ${M('x')}</span>${stepper('t', t)}</div>`;
+    const Lv = Q.l[0] * t + Q.l[1] + c, Rv = Q.r[0] * t + Q.r[1] + c, ok = holds(Lv, Q.op, Rv);
+    const xo = Q.l[0] ? Q.op : FLIP[Q.op], xk = Q.l[0] ? Q.r[1] - Q.l[1] : Q.l[1] - Q.r[1];
+    let g = V.axis(44, { step: 2, lab: 4 }) + V.txt(14, 18, `both sides at x = ${fr(t)}`, '#64748B', 'start', 11);
+    g += V.pt(Lv, 44, C_A, 'left', 6.5, Lv === Rv ? -26 : -12) + V.pt(Rv, 44, C_B, 'right', 6.5, -12);
+    g += X.axis(124) + X.txt(14, 98, 'solution set', '#64748B', 'start', 11) + X.set(xo, xk, 124, 'rgba(180,83,9,0.6)') + (ok ? X.pt(t, 124, C_G, '', 5) : X.cross(t, 124));
+    svg.innerHTML = g;
+    const now = `${sideS(Q.l, c)} ${OPH[Q.op]} ${sideS(Q.r, c)}`, simp = `${lin(Q.l[0], Q.l[1] + c)} ${OPH[Q.op]} ${lin(Q.r[0], Q.r[1] + c)}`;
+    el.querySelector('[data-out]').innerHTML = `${Mw(now)}${c ? `<br>${Mw(simp)}` : ''}<br><span class="lbl">At ${M(`x = ${fr(t)}`)}: ${M(`${fr(Lv)} ${cmpS(Lv, Rv)} ${fr(Rv)}`)}</span> ${okBad(ok)} <span class="lbl">The solution set does not move.</span>`;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { st = init(); draw(); return; }
+    const k = e.target.closest('[data-k]'); if (k) { st.k = +k.dataset.k; st.c = 0; draw(); return; }
+    const b = e.target.closest('[data-s]'); if (!b) return;
+    const lim = b.dataset.s === 'c' ? 8 : 6;
+    st[b.dataset.s] = Math.max(-lim, Math.min(lim, st[b.dataset.s] + +b.dataset.v)); draw();
+  });
+  draw();
+}
+
+/* 5.5 — multiplying both sides */
+const KS = [-3, -2, -1, -0.5, 0, 0.5, 1, 2, 3];
+function simScale(el) {
+  const init = () => ({ a: 2, b: 5, k: 1 });
+  let st = init();
+  const T = NL(-6, 6), B = NL(-18, 18);
+  const goals = [
+    { id: 'f1', text: `With ${M('a &lt; b')}, find k that makes ${M('ka &gt; kb')}.`, test: s => s.a < s.b && s.k * s.a > s.k * s.b, why: 'Any negative k reverses the order.' },
+    { id: 'f2', text: `With ${M('a ≠ b')}, make ${M('ka = kb')}.`, test: s => s.a !== s.b && s.k === 0, why: 'Only k = 0: it sends every number to 0, so it tells us nothing.' },
+    { id: 'f3', text: `With ${M('a &lt; b')} and ${M('k &lt; 0')}, make ${M('ka')} and ${M('kb')} both positive.`, test: s => s.a < s.b && s.k < 0 && s.k * s.a > 0 && s.k * s.b > 0, why: 'a and b must both be negative: negative × negative is positive.' },
+  ];
+  el.innerHTML = `<div class="xt">Multiplying both sides by k</div><div data-ctl></div>
+    <div class="row c"><span class="lbl">${M('k')}</span>${KS.map(k => `<button class="btn mth" data-k="${k}">${fr(k)}</button>`).join('')}</div>
+    <svg viewBox="0 0 400 140" class="vz" role="img" aria-label="a and b, and k a and k b"></svg>
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg');
+  function draw() {
+    const { a, b, k } = st, ka = cl(k * a), kb = cl(k * b), y1 = 34, y2 = 110;
+    el.querySelector('[data-ctl]').innerHTML = `<div class="row c"><span class="lbl">${M('a')}</span>${stepper('a', a)}<span style="width:0.8em"></span><span class="lbl">${M('b')}</span>${stepper('b', b)}</div>`;
+    el.querySelectorAll('[data-k]').forEach(x => x.classList.toggle('on', +x.dataset.k === k));
+    const ln = (u, v, col) => `<line x1="${T.X(u)}" y1="${y1 + 7}" x2="${B.X(v)}" y2="${y2 - 7}" stroke="${col}" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+    svg.innerHTML = T.axis(y1, { lab: 2 }) + B.axis(y2, { step: 3, lab: 6 }) + ln(a, ka, C_A) + ln(b, kb, C_B) +
+      T.pt(a, y1, C_A, 'a', 6, -11) + T.pt(b, y1, C_B, 'b', 6, a === b ? -26 : -11) + B.pt(ka, y2, C_A, 'ka', 6, 22) + B.pt(kb, y2, C_B, 'kb', 6, ka === kb ? 37 : 22);
+    const o1 = cmpS(a, b), o2 = cmpS(ka, kb);
+    const verdict = o1 === '=' ? '' : o2 === '=' ? ' <span class="bad">order lost</span>' : o1 === o2 ? ' <span class="ok">order kept</span>' : ' <span class="bad">order reversed</span>';
+    el.querySelector('[data-out]').innerHTML = `${M(`a = ${num(a)} ${o1} b = ${num(b)}`)}<br>${M(`ka = ${fr(ka)} ${o2} kb = ${fr(kb)}`)}${verdict}<span class="lbl"> &nbsp;(k ${k > 0 ? 'positive' : k < 0 ? 'negative' : '= 0'})</span>`;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { st = init(); draw(); return; }
+    const kb = e.target.closest('[data-k]'); if (kb) { st.k = +kb.dataset.k; draw(); return; }
+    const b = e.target.closest('[data-s]'); if (!b) return;
+    st[b.dataset.s] = Math.max(-6, Math.min(6, st[b.dataset.s] + +b.dataset.v)); draw();
+  });
+  draw();
+}
+
+/* 5.6 — solving, one move at a time */
+const SOLVEQ = [
+  { show: '3x − 4 &lt; 11', e: [3, -4, '<', 0, 11] },
+  { show: '5 − 2x ≥ x − 7', e: [-2, 5, '≥', 1, -7] },
+  { show: '2(x − 3) &gt; 4x + 2', e: [2, -6, '>', 4, 2], br: '2(x − 3)' },
+];
+function simSolve(el) {
+  const fresh = k => ({ e: SOLVEQ[k].e.slice(), br: !!SOLVEQ[k].br, log: [] });
+  const init = () => ({ k: 0, p: [fresh(0), fresh(1), fresh(2)], done: [false, false, false] });
+  let st = init();
+  const N = NL(-6, 6);
+  const goals = SOLVEQ.map((Q, k) => ({ id: 'v' + (k + 1), text: `Solve ${M(Q.show)}.`, test: s => s.done[k], why: ['3x < 15, so x < 5.', '−3x ≥ −12, so x ≤ 4 (sign reversed).', '−2x > 8, so x < −4 (sign reversed).'][k] }));
+  const solvedForm = e => { const [a, b, op, c, d] = e; if (a === 1 && b === 0 && c === 0) return [op, d]; if (c === 1 && d === 0 && a === 0) return [FLIP[op], b]; return null; };
+  const eqS = (e, br) => `${br ? SOLVEQ[st.k].br : lin(e[0], e[1])} ${OPH[e[2]]} ${lin(e[3], e[4])}`;
+  el.innerHTML = `<div class="xt">Solving step by step</div>
+    <div class="row c">${SOLVEQ.map((Q, k) => `<button class="btn mth" data-k="${k}">${Q.show}</button>`).join('')}</div>
+    <div class="row c" data-ops></div><div data-log></div>
+    <svg viewBox="0 0 400 70" class="vz" role="img" aria-label="The solution set"></svg>
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg');
+  const OPS = [
+    ['br', 'Expand', P => P.br],
+    ['xl', 'x-terms to the left', P => !P.br && P.e[3] !== 0],
+    ['xr', 'x-terms to the right', P => !P.br && P.e[0] !== 0 && P.e[3] !== 0],
+    ['nr', 'numbers to the right', P => !P.br && P.e[1] !== 0 && P.e[0] !== 0],
+    ['nl', 'numbers to the left', P => !P.br && P.e[4] !== 0 && P.e[3] !== 0],
+    ['dv', 'divide by the x-coefficient', P => { const [a, b, , c, d] = P.e; return !P.br && ((c === 0 && b === 0 && a !== 0 && a !== 1) || (a === 0 && d === 0 && c !== 0 && c !== 1)); }],
+  ];
+  function apply(P, id) {
+    const e = P.e; let note = '', rev = false;
+    if (id === 'br') { P.br = false; note = 'expand the bracket'; }
+    if (id === 'xl') { note = `${e[3] > 0 ? 'subtract' : 'add'} ${lin(Math.abs(e[3]), 0)} on both sides`; e[0] -= e[3]; e[3] = 0; }
+    if (id === 'xr') { note = `${e[0] > 0 ? 'subtract' : 'add'} ${lin(Math.abs(e[0]), 0)} on both sides`; e[3] -= e[0]; e[0] = 0; }
+    if (id === 'nr') { note = `${e[1] > 0 ? 'subtract' : 'add'} ${fr(Math.abs(e[1]))} on both sides`; e[4] -= e[1]; e[1] = 0; }
+    if (id === 'nl') { note = `${e[4] > 0 ? 'subtract' : 'add'} ${fr(Math.abs(e[4]))} on both sides`; e[1] -= e[4]; e[4] = 0; }
+    if (id === 'dv') {
+      const k = e[0] !== 0 ? e[0] : e[3];
+      e[0] = cl(e[0] / k); e[1] = cl(e[1] / k); e[3] = cl(e[3] / k); e[4] = cl(e[4] / k);
+      if (k < 0) { e[2] = FLIP[e[2]]; rev = true; }
+      note = `divide both sides by ${fr(k)}`;
+    }
+    P.log.push({ s: eqS(e, P.br), note, rev });
+  }
+  function draw() {
+    const P = st.p[st.k], sf = !P.br && solvedForm(P.e);
+    if (sf) st.done[st.k] = true;
+    el.querySelectorAll('[data-k]').forEach(b => b.classList.toggle('on', +b.dataset.k === st.k));
+    el.querySelector('[data-ops]').innerHTML = OPS.map(([id, t, ok]) => `<button class="btn" data-op="${id}"${ok(P) && !sf ? '' : ' disabled'}>${t}</button>`).join('') + `<button class="btn" data-restart>Start again</button>`;
+    const lines = [{ s: SOLVEQ[st.k].show, note: '' }].concat(P.log).slice(-5);
+    el.querySelector('[data-log]').innerHTML = `<div class="steplog">${lines.map(l => `${l.s}${l.note ? ` &nbsp;<span class="w">${l.note}</span>` : ''}${l.rev ? ` &nbsp;<span class="rv">negative: sign reversed</span>` : ''}`).join('<br>')}</div>`;
+    let g = N.axis(38);
+    if (sf) g += N.set(sf[0], sf[1], 38, C_F);
+    else g += N.txt(200, 20, 'the solution appears when x stands alone', '#94A3B8', 'middle', 11);
+    svg.innerHTML = g;
+    el.querySelector('[data-out]').innerHTML = sf ? `${M(`x ${OPH[sf[0]]} ${fr(sf[1])}`)}: the interval ${M(intv(sf[0], sf[1]))} <span class="ok">solved</span>` : '<span class="lbl">Choose the next move.</span>';
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { st = init(); draw(); return; }
+    const k = e.target.closest('[data-k]'); if (k) { st.k = +k.dataset.k; draw(); return; }
+    if (e.target.closest('[data-restart]')) { st.p[st.k] = fresh(st.k); draw(); return; }
+    const o = e.target.closest('[data-op]'); if (o && !o.disabled) { apply(st.p[st.k], o.dataset.op); draw(); }
+  });
+  draw();
+}
+
+/* 5.7 — building the graph */
+const GRAPHQ = [{ op: '≤', k: 2 }, { op: '>', k: -3 }, { op: '≥', k: -1.5 }];
+function simGraph(el) {
+  const init = () => ({ k: 0, e: 0, closed: true, dir: 1 });
+  let st = init();
+  const N = NL(-6, 6, { snap: 0.5 });
+  const built = s => [s.dir > 0 ? (s.closed ? '≥' : '>') : (s.closed ? '≤' : '<'), s.e];
+  const goals = GRAPHQ.map((G, i) => ({ id: 'g' + (i + 1), text: `Draw ${M(`x ${OPH[G.op]} ${fr(G.k)}`)}.`, test: s => { const [o, e] = built(s); return s.k === i && o === G.op && e === G.k; }, why: `${G.op === '≤' || G.op === '≥' ? 'Filled' : 'Open'} dot at ${fr(G.k)}, ${G.op === '>' || G.op === '≥' ? 'to the right' : 'to the left'}: ${intv(G.op, G.k)}.` }));
+  el.innerHTML = `<div class="xt">Drawing a solution set</div>
+    <div class="row c"><span class="lbl">Target</span>${GRAPHQ.map((G, i) => `<button class="btn mth" data-k="${i}">x ${OPH[G.op]} ${fr(G.k)}</button>`).join('')}</div>
+    <div class="row c"><button class="btn" data-c="1">● filled</button><button class="btn" data-c="0">○ open</button><span style="width:0.5em"></span><button class="btn" data-dir="-1">← left</button><button class="btn" data-dir="1">right →</button></div>
+    <svg viewBox="0 0 400 90" class="vz" data-interactive style="cursor:crosshair" role="img" aria-label="Click the line to place the end point"></svg>
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg');
+  function draw() {
+    const [o, e] = built(st), G = GRAPHQ[st.k], match = o === G.op && e === G.k;
+    el.querySelectorAll('[data-k]').forEach(b => b.classList.toggle('on', +b.dataset.k === st.k));
+    el.querySelectorAll('[data-c]').forEach(b => b.classList.toggle('on', !!+b.dataset.c === st.closed));
+    el.querySelectorAll('[data-dir]').forEach(b => b.classList.toggle('on', +b.dataset.dir === st.dir));
+    svg.innerHTML = N.axis(52) + N.set(o, e, 52, match ? C_G : C_F) + N.txt(200, 16, 'click the line to place the end', '#94A3B8', 'middle', 11);
+    el.querySelector('[data-out]').innerHTML = `Your graph: ${M(`x ${OPH[o]} ${fr(e)}`)}, the interval ${M(intv(o, e))} ${match ? '<span class="ok">✓ matches</span>' : `<span class="lbl">(target ${M(`x ${OPH[G.op]} ${fr(G.k)}`)})</span>`}`;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  svg.addEventListener('click', e => { st.e = N.toV(svgPoint(svg, e).x); draw(); });
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { st = init(); draw(); return; }
+    const k = e.target.closest('[data-k]'); if (k) { st.k = +k.dataset.k; draw(); return; }
+    const c = e.target.closest('[data-c]'); if (c) { st.closed = !!+c.dataset.c; draw(); return; }
+    const d = e.target.closest('[data-dir]'); if (d) { st.dir = +d.dataset.dir; draw(); }
+  });
+  draw();
+}
+
+/* 5.8 — double inequalities: where does the middle land? */
+const DBLQ = [
+  { show: '−3 ≤ 2x + 1 &lt; 7', m: x => 2 * x + 1, ms: x => `2(${fr(x)}) + 1`, lo: -3, li: true, hi: 7, hiI: false },
+  { show: '1 ≤ 4 − x &lt; 6', m: x => 4 - x, ms: x => `4 − ${par(x)}`, lo: 1, li: true, hi: 6, hiI: false },
+];
+function simDouble(el) {
+  const init = () => ({ k: 0, taps: [], show: false });
+  let st = init();
+  const V = NL(-12, 14), X = NL(-6, 6, { snap: 0.5 });
+  const ok = (k, x) => { const D = DBLQ[k], v = D.m(x); return (D.li ? v >= D.lo - 1e-9 : v > D.lo + 1e-9) && (D.hiI ? v <= D.hi + 1e-9 : v < D.hi - 1e-9); };
+  const tp = (s, k, x, want) => s.k === k && s.taps.includes(x) && ok(k, x) === want;
+  const goals = [
+    { id: 'd1', text: `For ${M(DBLQ[0].show)}, find the smallest solution, and tap just below it too.`, test: s => tp(s, 0, -2, true) && tp(s, 0, -2.5, false), why: '−4 ≤ 2x < 6, so −2 ≤ x < 3: −2 is included.' },
+    { id: 'd2', text: `For ${M(DBLQ[0].show)}, tap every integer solution.`, test: s => [-2, -1, 0, 1, 2].every(x => tp(s, 0, x, true)), why: '−2 ≤ x < 3: the integers −2, −1, 0, 1, 2 (3 is not included).' },
+    { id: 'd3', text: `For ${M(DBLQ[1].show)}, find the largest solution, and tap just above it too.`, test: s => tp(s, 1, 3, true) && tp(s, 1, 3.5, false), why: '−3 ≤ −x < 2; dividing by −1 reverses both signs: −2 < x ≤ 3.' },
+  ];
+  el.innerHTML = `<div class="xt">Both inequalities at once</div>
+    <div class="row c">${DBLQ.map((D, k) => `<button class="btn mth" data-k="${k}">${D.show}</button>`).join('')}<span style="width:0.4em"></span><button class="btn" data-show>Solution set</button></div>
+    <svg viewBox="0 0 400 150" class="vz" data-interactive style="cursor:crosshair" role="img" aria-label="Tap a value of x; the middle part is shown against the band"></svg>
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg');
+  function draw() {
+    const D = DBLQ[st.k], x = st.taps[st.taps.length - 1];
+    el.querySelectorAll('[data-k]').forEach(b => b.classList.toggle('on', +b.dataset.k === st.k));
+    el.querySelector('[data-show]').classList.toggle('on', st.show);
+    let g = V.axis(40, { step: 2, lab: 4 }) + V.txt(14, 14, 'middle part', '#64748B', 'start', 11);
+    g += V.seg(D.lo, D.hi, 40, 'rgba(217,119,6,0.35)', 12) + V.dot(D.lo, 40, D.li, C_F, 5.5) + V.dot(D.hi, 40, D.hiI, C_F, 5.5);
+    if (x !== undefined) g += V.pt(D.m(x), 40, ok(st.k, x) ? C_G : C_R, '', 6.5);
+    g += X.axis(118) + X.txt(14, 92, 'x — tap to test', '#64748B', 'start', 11);
+    if (st.show) {
+      const a = st.k === 0 ? -2 : -2, b = st.k === 0 ? 3 : 3, ai = st.k === 0, bi = st.k === 1;
+      g += X.seg(a, b, 118, 'rgba(180,83,9,0.55)') + X.dot(a, 118, ai, C_F, 5.5) + X.dot(b, 118, bi, C_F, 5.5);
+    }
+    st.taps.forEach(t => { g += ok(st.k, t) ? X.pt(t, 96, C_G, '', 5.5) : X.cross(t, 96); });
+    svg.innerHTML = g;
+    let o = `Tap a value of ${M('x')}.`;
+    if (x !== undefined) { const v = D.m(x); o = `${M(`x = ${fr(x)}`)}: middle ${M(`= ${D.ms(x)} = ${fr(v)}`)}; ${M(`${num(D.lo)} ${D.li ? '≤' : '&lt;'} ${fr(v)} ${D.hiI ? '≤' : '&lt;'} ${num(D.hi)}`)} ${okBad(ok(st.k, x))}`; }
+    if (st.show) o += `<br><span class="lbl">Solution set:</span> ${M(st.k === 0 ? '−2 ≤ x &lt; 3, [−2, 3)' : '−2 &lt; x ≤ 3, (−2, 3]')}`;
+    el.querySelector('[data-out]').innerHTML = o;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  svg.addEventListener('click', e => { const p = svgPoint(svg, e); if (p.y < 70) return; const v = X.toV(p.x); st.taps = st.taps.filter(t => t !== v).concat([v]); draw(); });
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { st = init(); draw(); return; }
+    const k = e.target.closest('[data-k]'); if (k) { st.k = +k.dataset.k; st.taps = []; draw(); return; }
+    if (e.target.closest('[data-show]')) { st.show = !st.show; draw(); }
+  });
+  draw();
+}
+
+/* 5.9 — two inequalities together */
+const OPS4 = ['<', '≤', '>', '≥'];
+function interOf(s) {
+  const one = (op, k) => (op === '<' || op === '≤' ? [-Infinity, false, k, op === '≤'] : [k, op === '≥', Infinity, false]);
+  const A = one(s.o1, s.a), B = one(s.o2, s.b);
+  let lo, li, hi, hiI;
+  if (A[0] > B[0]) [lo, li] = [A[0], A[1]]; else if (B[0] > A[0]) [lo, li] = [B[0], B[1]]; else [lo, li] = [A[0], A[1] && B[1]];
+  if (A[2] < B[2]) [hi, hiI] = [A[2], A[3]]; else if (B[2] < A[2]) [hi, hiI] = [B[2], B[3]]; else [hi, hiI] = [A[2], A[3] && B[3]];
+  const empty = lo > hi || (lo === hi && !(li && hiI));
+  return { lo, li, hi, hiI, empty, point: !empty && lo === hi };
+}
+function simSystem(el) {
+  const init = () => ({ o1: '>', a: -2, o2: '≤', b: 3 });
+  let st = init();
+  const N = NL(-6, 6);
+  const ints = I => { if (I.empty || !isFinite(I.lo) || !isFinite(I.hi)) return Infinity; let n = 0; for (let v = Math.ceil(I.lo); v <= Math.floor(I.hi); v++) if ((v > I.lo || I.li) && (v < I.hi || I.hiI)) n++; return n; };
+  const goals = [
+    { id: 'y1', text: 'Make a system with no solution.', test: s => interOf(s).empty, why: 'The two rays do not meet, e.g. x < −1 and x > 2.' },
+    { id: 'y2', text: 'Make the solution a single number.', test: s => interOf(s).point, why: 'x ≤ k and x ≥ k: only x = k works.' },
+    { id: 'y3', text: 'Make the solution a bounded piece containing exactly 3 integers.', test: s => { const I = interOf(s); return !I.point && ints(I) === 3; }, why: 'For example 0 < x ≤ 3 contains 1, 2, 3.' },
+  ];
+  el.innerHTML = `<div class="xt">A system of two inequalities</div><div data-ctl></div>
+    <svg viewBox="0 0 400 128" class="vz" role="img" aria-label="Two solution sets and their common part"></svg>
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg');
+  function draw() {
+    const I = interOf(st);
+    el.querySelector('[data-ctl]').innerHTML = [['o1', 'a', C_A], ['o2', 'b', C_B]].map(([o, k, c]) => `<div class="row c"><span class="lbl" style="color:${c};font-weight:700">${M('x')}</span>${OPS4.map(p => `<button class="btn mth${st[o] === p ? ' on' : ''}" data-o="${o}" data-p="${p}">${OPH[p]}</button>`).join('')}${stepper(k, st[k])}</div>`).join('');
+    let g = N.set(st.o1, st.a, 18, C_A) + N.set(st.o2, st.b, 44, C_B) + N.axis(92) + N.txt(14, 118, 'both', C_F, 'start', 12);
+    if (!I.empty) {
+      const a = isFinite(I.lo) ? I.lo : -6.9, b = isFinite(I.hi) ? I.hi : 6.9;
+      if (I.point) g += N.dot(I.lo, 92, true, C_F, 7);
+      else {
+        if (!isFinite(I.lo)) g += N.ray(b, 92, -1, C_F, 7); else if (!isFinite(I.hi)) g += N.ray(a, 92, 1, C_F, 7); else g += N.seg(a, b, 92, C_F, 7);
+        if (isFinite(I.lo)) g += N.dot(I.lo, 92, I.li, C_F); if (isFinite(I.hi)) g += N.dot(I.hi, 92, I.hiI, C_F);
+      }
+    } else g += N.txt(200, 82, 'no common part', C_R, 'middle', 12);
+    svg.innerHTML = g;
+    const S = I.empty ? 'no solution' : I.point ? `x = ${num(I.lo)}` : !isFinite(I.lo) ? intv(I.hiI ? '≤' : '<', I.hi) : !isFinite(I.hi) ? intv(I.li ? '≥' : '>', I.lo) : `${I.li ? '[' : '('}${num(I.lo)}, ${num(I.hi)}${I.hiI ? ']' : ')'}`;
+    const n = ints(I);
+    el.querySelector('[data-out]').innerHTML = `${M(`x ${OPH[st.o1]} ${num(st.a)}`)} and ${M(`x ${OPH[st.o2]} ${num(st.b)}`)}: &nbsp;${M(S)}<br><span class="lbl">Integers in the solution: ${n === Infinity ? (I.empty ? 'none' : 'infinitely many') : n}</span>`;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { st = init(); draw(); return; }
+    const o = e.target.closest('[data-o]'); if (o) { st[o.dataset.o] = o.dataset.p; draw(); return; }
+    const b = e.target.closest('[data-s]'); if (!b) return;
+    st[b.dataset.s] = Math.max(-5, Math.min(5, st[b.dataset.s] + +b.dataset.v)); draw();
+  });
+  draw();
+}
+
+/* 5.10 — word problems */
+const WORDS = [
+  { key: 'avg', name: 'Average mark', v: 's', lo: 40, hi: 100, d: 1, start: 60,
+    say: 'Asha scored 62 and 74 in two tests. What must she score in the third to average at least 70?',
+    f: s => (62 + 74 + s) / 3, op: '≥', lim: 70, ineq: '(62 + 74 + s)/3 ≥ 70', ans: 's ≥ 74' },
+  { key: 'odd', name: 'Odd numbers', v: 'n', lo: 7, hi: 23, d: 2, start: 9,
+    say: 'Two consecutive odd numbers are both more than 10, and their sum is less than 40. Find the largest such pair.',
+    f: n => n + n + 2, op: '<', lim: 40, extra: n => n > 10, ineq: 'n > 10 and n + (n + 2) < 40', ans: '10 < n < 19' },
+  { key: 'rect', name: 'Rectangle', v: 'b', lo: 1, hi: 14, d: 1, start: 5,
+    say: 'A rectangle is 3 cm longer than it is wide, and its perimeter is at most 46 cm. How wide can it be?',
+    f: b => 2 * (b + b + 3), op: '≤', lim: 46, ineq: '2(b + b + 3) ≤ 46', ans: 'b ≤ 10' },
+];
+function simWords(el) {
+  const init = () => ({ k: 0, v: WORDS.map(W => W.start) });
+  let st = init();
+  const goals = [
+    { id: 'w1', text: 'Find the lowest mark Asha can score.', test: s => s.k === 0 && s.v[0] === 74, why: '136 + s ≥ 210, so s ≥ 74.' },
+    { id: 'w2', text: 'Find the largest pair of odd numbers.', test: s => s.k === 1 && s.v[1] === 17, why: '2n + 2 < 40 gives n < 19; the largest odd n is 17: 17 and 19.' },
+    { id: 'w3', text: 'Find the greatest width of the rectangle.', test: s => s.k === 2 && s.v[2] === 10, why: '4b + 6 ≤ 46, so b ≤ 10.' },
+  ];
+  el.innerHTML = `<div class="xt">From words to an inequality</div>
+    <div class="row c">${WORDS.map((W, k) => `<button class="btn" data-k="${k}">${W.name}</button>`).join('')}</div>
+    <p class="note" data-say style="margin:0.15em 0"></p><div data-ctl></div>
+    <svg viewBox="0 0 400 130" class="vz" role="img" aria-label="A picture of the condition"></svg>
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg');
+  function pic(W, x) {
+    if (W.key === 'avg') {
+      const H = v => v * 0.95, base = 118, bars = [[62, 'Test 1'], [74, 'Test 2'], [x, 'Test 3']], av = W.f(x);
+      let g = `<line x1="40" y1="${base}" x2="370" y2="${base}" stroke="#334155" stroke-width="1.3"/>`;
+      bars.forEach(([v, l], i) => { const cx = 90 + i * 90; g += `<rect x="${cx - 24}" y="${base - H(v)}" width="48" height="${H(v)}" fill="${i === 2 ? C_F : '#CBD5E1'}" rx="3"/><text x="${cx}" y="${base - H(v) - 4}" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">${v}</text>`; });
+      g += `<line x1="44" y1="${base - H(70)}" x2="366" y2="${base - H(70)}" stroke="${C_R}" stroke-width="1.8" stroke-dasharray="6 4"/><text x="368" y="${base - H(70) - 4}" text-anchor="end" font-size="11" font-weight="700" fill="${C_R}">70 needed</text>`;
+      g += `<line x1="44" y1="${base - H(av)}" x2="366" y2="${base - H(av)}" stroke="${holds(av, '≥', 70) ? C_G : '#64748B'}" stroke-width="2.2"/><text x="44" y="${base - H(av) + 13}" font-size="11" font-weight="700" fill="${holds(av, '≥', 70) ? C_G : '#64748B'}">average ${fr(Math.round(av * 100) / 100)}</text>`;
+      return g;
+    }
+    if (W.key === 'odd') {
+      const N = NL(6, 26, { L: 30, R: 370 });
+      return N.axis(70, { step: 1, lab: 2 }) + N.seg(10, 26, 46, 'rgba(15,118,110,0.18)', 10) + N.txt(N.X(18), 32, 'more than 10', C_A, 'middle', 11) +
+        N.pt(x, 70, C_F, `${x}`, 7, -13) + N.pt(x + 2, 70, C_F, `${x + 2}`, 7, -13) + N.txt(200, 120, `sum ${2 * x + 2} ${2 * x + 2 < 40 ? '<' : '≥'} 40`, 2 * x + 2 < 40 ? C_G : C_R, 'middle', 13);
+    }
+    const s = 6, w = (x + 3) * s, h = x * s, P = W.f(x);
+    return `<rect x="${200 - w / 2}" y="${62 - h / 2}" width="${w}" height="${h}" fill="rgba(180,83,9,0.12)" stroke="${C_F}" stroke-width="2"/>
+      <text x="200" y="${62 + h / 2 + 15}" text-anchor="middle" font-size="12" fill="#334155">length ${x + 3} cm</text><text x="${200 - w / 2 - 6}" y="66" text-anchor="end" font-size="12" fill="#334155">${x} cm</text>
+      <text x="200" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="${P <= 46 ? C_G : C_R}">perimeter ${P} cm ${P <= 46 ? '≤' : '>'} 46</text>`;
+  }
+  function draw() {
+    const W = WORDS[st.k], x = st.v[st.k], val = W.f(x), ok = holds(val, W.op, W.lim) && (!W.extra || W.extra(x));
+    el.querySelectorAll('[data-k]').forEach(b => b.classList.toggle('on', +b.dataset.k === st.k));
+    el.querySelector('[data-say]').textContent = W.say;
+    el.querySelector('[data-ctl]').innerHTML = `<div class="row c"><span class="lbl">${M(W.v)}</span>${stepper('v', x, W.d)}</div>`;
+    svg.innerHTML = pic(W, x);
+    el.querySelector('[data-out]').innerHTML = `${Mw(W.ineq.replace(/</g, '&lt;').replace(/>/g, '&gt;'))}<br>${M(`${W.v} = ${x}`)}: ${okBad(ok)}${(st.k === 0 && st.v[0] === 74) || (st.k === 1 && st.v[1] === 17) || (st.k === 2 && st.v[2] === 10) ? ` &nbsp;<span class="lbl">Solving gives ${M(W.ans.replace(/</g, '&lt;').replace(/>/g, '&gt;'))}.</span>` : ''}`;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { st = init(); draw(); return; }
+    const k = e.target.closest('[data-k]'); if (k) { st.k = +k.dataset.k; draw(); return; }
+    const b = e.target.closest('[data-s]'); if (!b) return;
+    const W = WORDS[st.k];
+    st.v[st.k] = Math.max(W.lo, Math.min(W.hi, st.v[st.k] + +b.dataset.v)); draw();
+  });
+  draw();
+}
+
+/* =====================================================================
+   End-of-chapter exercise
+   ===================================================================== */
+const pp = (...xs) => xs.map((x, k) => `<span class="pp">(${['i', 'ii', 'iii', 'iv', 'v', 'vi'][k]}) ${x}</span>`).join('');
+const EXERCISE = [
+  [ /* order and solution sets */
+    { q: `Solve ${M('4x + 3 &lt; 19')} when x is${pp('a natural number', 'an integer')}`, steps: [`${M('4x &lt; 16')}, so ${M('x &lt; 4')}.`, `(i) ${M('{1, 2, 3}')} (ii) ${M('{…, −1, 0, 1, 2, 3}')}.`] },
+    { q: `Solve ${M('−3x &gt; 12')} for real x.`, ans: `Divide by ${M('−3')} and reverse the sign: ${M('x &lt; −4')}.` },
+    { q: `Is ${M('x = −2')} a solution of ${M('5 − 3x ≤ 2x + 15')}?`, ans: `Left: ${M('5 + 6 = 11')}; right: ${M('−4 + 15 = 11')}. ${M('11 ≤ 11')} is true: yes.` },
+    { q: `Write as intervals and draw on the number line:${pp(M('x ≥ −1'), M('x &lt; 3/2'))}`, ans: `(i) ${M('[−1, ∞)')}: filled dot at −1, ray to the right. (ii) ${M('(−∞, 3/2)')}: open dot at 3/2, ray to the left.` },
+    { q: `Which is greater, ${M('−3/4')} or ${M('−4/5')}?`, steps: [`${M('−3/4 = −15/20')} and ${M('−4/5 = −16/20')}.`, `${M('−16/20 &lt; −15/20')}, so ${M('−3/4')} is greater.`] },
+  ],
+  [ /* solving */
+    { q: `Solve ${M('7x − 5 ≥ 3x + 11')}.`, steps: [`${M('7x − 3x ≥ 11 + 5')}: ${M('4x ≥ 16')}.`, `${M('x ≥ 4')}, that is ${M('[4, ∞)')}.`] },
+    { q: `Solve ${M('2(x − 1) &lt; 5x + 7')}.`, steps: [`${M('2x − 2 &lt; 5x + 7')}.`, `${M('−3x &lt; 9')}.`, `Divide by ${M('−3')} and reverse: ${M('x &gt; −3')}.`] },
+    { q: `Solve ${M('(x − 2)/3 ≥ (2x + 1)/5')}.`, steps: [`Multiply both sides by 15 (positive): ${M('5x − 10 ≥ 6x + 3')}.`, `${M('−x ≥ 13')}, so ${M('x ≤ −13')}.`] },
+    { q: `Solve ${M('x/2 + x/3 &gt; 5')}.`, steps: [`${M('x/2 + x/3 = 5x/6')}.`, `${M('5x/6 &gt; 5')}, so ${M('x &gt; 6')}.`] },
+    { q: `Solve ${M('3(2 − x) ≥ 2(1 − x)')}.`, steps: [`${M('6 − 3x ≥ 2 − 2x')}.`, `${M('4 ≥ x')}, that is ${M('x ≤ 4')}.`] },
+  ],
+  [ /* double inequalities and systems */
+    { q: `Solve ${M('−2 &lt; 3x + 4 ≤ 10')}.`, steps: [`Subtract 4 from all three parts: ${M('−6 &lt; 3x ≤ 6')}.`, `Divide by 3: ${M('−2 &lt; x ≤ 2')}, that is ${M('(−2, 2]')}.`] },
+    { q: `Solve ${M('5 ≤ 7 − 2x &lt; 11')}.`, steps: [`Subtract 7: ${M('−2 ≤ −2x &lt; 4')}.`, `Divide by ${M('−2')} and reverse both signs: ${M('1 ≥ x &gt; −2')}.`, `So ${M('−2 &lt; x ≤ 1')}.`] },
+    { q: `Solve ${M('−1 ≤ (4x − 3)/5 &lt; 3')}.`, steps: [`Multiply by 5: ${M('−5 ≤ 4x − 3 &lt; 15')}.`, `Add 3: ${M('−2 ≤ 4x &lt; 18')}.`, `Divide by 4: ${M('−1/2 ≤ x &lt; 9/2')}.`] },
+    { q: `Solve the system ${M('2x − 3 &gt; 1')}, ${M('3x + 2 ≤ 20')}.`, steps: [`${M('x &gt; 2')} and ${M('x ≤ 6')}.`, `Common part: ${M('2 &lt; x ≤ 6')}, that is ${M('(2, 6]')}.`] },
+    { q: `Show that the system ${M('x + 1 &lt; 0')}, ${M('2x − 5 ≥ 1')} has no solution.`, ans: `${M('x &lt; −1')} and ${M('x ≥ 3')}: no number is both, so the solution set is empty.` },
+  ],
+  [ /* problems */
+    { q: 'Ravi scored 58, 66 and 71 in three tests. What must he score in the fourth to average at least 65?', steps: [`${M('(58 + 66 + 71 + s)/4 ≥ 65')}.`, `${M('195 + s ≥ 260')}, so ${M('s ≥ 65')}.`] },
+    { q: 'Find consecutive even integers, both less than 20, whose sum is more than 30.', steps: [`Let them be ${M('x')} and ${M('x + 2')}: ${M('x + 2 &lt; 20')} and ${M('2x + 2 &gt; 30')}.`, `${M('14 &lt; x &lt; 18')}; x even gives ${M('x = 16')}: the pair 16, 18.`] },
+    { q: 'A taxi charges ₹50 plus ₹14 per km. How far can one travel for at most ₹400?', steps: [`${M('50 + 14d ≤ 400')}.`, `${M('14d ≤ 350')}, so ${M('d ≤ 25')}: up to 25 km.`] },
+    { q: `A room is kept between 25 °C and 30 °C, ends included. Find the range in °F, using ${M('F = 9C/5 + 32')}.`, steps: [`${M('25 ≤ C ≤ 30')}.`, `Multiply by 9/5: ${M('45 ≤ 9C/5 ≤ 54')}; add 32: ${M('77 ≤ F ≤ 86')}.`] },
+    { q: 'A tank holds 600 L of a 12% acid solution. How many litres of a 30% solution must be added so that the mixture is between 15% and 18% acid, ends included?', steps: [`Acid after adding x litres: ${M('72 + 0.3x')}; total ${M('600 + x')}.`, `${M('0.15(600 + x) ≤ 72 + 0.3x')} gives ${M('x ≥ 120')}.`, `${M('72 + 0.3x ≤ 0.18(600 + x)')} gives ${M('x ≤ 300')}. So ${M('120 ≤ x ≤ 300')}.`] },
+  ],
+];
+
+function exercisePage(body, part) {
+  const start = EXERCISE.slice(0, part).reduce((n, g) => n + g.length, 1);
+  body.innerHTML = `${part === 0 ? '<h2 class="pt">Exercise</h2>' : ''}<ol class="exl" start="${start}">${EXERCISE[part].map((x, k) =>
+    `<li data-x="${k}"><div>${x.q}</div><button class="sol-b">${x.steps ? 'Solution' : 'Answer'}</button><div class="sol" hidden></div></li>`).join('')}</ol>`;
+  body.addEventListener('click', e => {
+    const li = e.target.closest('li[data-x]'); if (!li) return;
+    const x = EXERCISE[part][+li.dataset.x], box = li.querySelector('.sol'), btn = li.querySelector('.sol-b');
+    let shown = +(box.dataset.n || 0);
+    if (e.target.closest('.sol-b')) {
+      if (!box.hidden) { box.hidden = true; btn.classList.remove('on'); markOpen(body); return; }
+      box.hidden = false; btn.classList.add('on'); if (!shown) shown = 1;
+    } else if (e.target.closest('[data-more]')) shown++;
+    else if (e.target.closest('[data-all]')) shown = x.steps.length;
+    else return;
+    box.dataset.n = shown;
+    box.innerHTML = x.steps
+      ? x.steps.slice(0, shown).map(s => `<p class="st">${s}</p>`).join('') +
+        (shown < x.steps.length ? `<div class="nx"><button data-more>Next step ▸</button><button data-all>Show all</button></div>` : '')
+      : x.ans;
+    reveal(box);
+  });
+}
+
+/* =====================================================================
+   Content
+   ===================================================================== */
+const res = (head, body) => `<div class="res"><div class="res-h"><span class="res-k">▶</span><span><span class="res-t">Result</span> &nbsp;${head}</span></div><div class="res-b">${body}</div></div>`;
+const sections = [
+  { n: '5.1', t: 'Order on the Number Line', toc: 'Order on the number line', fig: 'order',
+    left: `<div class="def"><p>For real a and b, ${M('a &lt; b')} (a is <b>less than</b> b) means ${M('b − a')} is positive; we also write ${M('b &gt; a')}. On the number line, a lies to the left of b.</p></div>
+      <div data-fig></div>
+      ${res(`If ${M('a &lt; b')} and ${M('b &lt; c')}, then ${M('a &lt; c')}.`, `<p>${M('b − a')} and ${M('c − b')} are positive, so their sum ${M('c − a')} is positive.</p>`)}
+      <ul class="facts"><li>For any a, b exactly one of ${M('a &lt; b')}, ${M('a = b')}, ${M('a &gt; b')} holds.</li><li>Of two negative numbers, the one farther from 0 is the smaller: ${M('−7 &lt; −3')}.</li></ul>`,
+    quick: { q: 'Which is true?', o: ['−6 &lt; −2', '−6 &gt; −2', '−2 &lt; −6', '−6 = −2'], a: 0, w: 'On the line −6 is to the left of −2.' },
+    sim: simOrder },
+  { n: '5.2', t: 'Inequalities', toc: 'Inequalities', fig: 'kinds',
+    left: `<div class="def"><p>An <b>inequality</b> compares two expressions with ${M('&lt;')}, ${M('&gt;')}, ${M('≤')} or ${M('≥')}. ${M('a ≤ b')} means ${M('a &lt; b')} or ${M('a = b')}.</p></div>
+      <div data-fig></div>
+      <ul class="facts"><li>${M('&lt;')} and ${M('&gt;')} are <b>strict</b>; ${M('≤')} and ${M('≥')} are <b>slack</b>.</li><li>An inequality is <b>linear</b> when each variable appears only to the first power.</li></ul>
+      <div class="ex"><div class="ex-h">Example</div><p>${M('4 ≤ 4')} is true; ${M('4 &lt; 4')} is false.</p></div>`,
+    quick: { q: `${M('3x − 2y ≥ 7')} is`, o: ['linear in two variables', 'linear in one variable', 'quadratic', 'numerical'], a: 0, w: 'Two variables, each to the first power.' },
+    sim: simSort },
+  { n: '5.3', t: 'Solutions and Solution Sets', toc: 'Solutions and solution sets', fig: 'domain',
+    left: `<div class="def"><p>A <b>solution</b> of an inequality in x is a value of x that makes it true. All the solutions form the <b>solution set</b>, which depends on the values x may take.</p></div>
+      <div data-fig></div>
+      <div class="ex"><div class="ex-h">Example</div><p>Is ${M('x = 3')} a solution of ${M('4x − 5 ≥ 2x + 1')}? Left ${M('7')}, right ${M('7')}; ${M('7 ≥ 7')} is true: yes.</p></div>`,
+    quick: { q: `The natural-number solutions of ${M('x + 3 &lt; 6')} are`, o: ['{1, 2}', '{1, 2, 3}', '{0, 1, 2}', '{3}'], a: 0, w: 'x < 3, and the natural numbers start at 1.' },
+    sim: simTest },
+  { n: '5.4', t: 'Adding and Subtracting', toc: 'Adding and subtracting', fig: 'shift',
+    left: `<div class="def"><p><b>Rule 1.</b> Adding the same number to both sides, or subtracting it from both, does not change the solutions: ${M('a &lt; b ⇔ a + c &lt; b + c')}.</p></div>
+      <div data-fig></div>
+      ${res(`${M('a &lt; b')} gives ${M('a + c &lt; b + c')}.`, `<p>${M('(b + c) − (a + c) = b − a')}, which is positive.</p>`)}
+      <ul class="facts"><li>So a term may cross to the other side with its sign changed: ${M('x + 5 &gt; 2 ⇔ x &gt; 2 − 5')}.</li></ul>
+      <div class="ex"><div class="ex-h">Example</div><p>${M('2x + 3 &lt; x + 1')}: ${M('2x − x &lt; 1 − 3')}, so ${M('x &lt; −2')}.</p></div>`,
+    quick: { q: `${M('x − 7 ≥ 2')} gives`, o: ['x ≥ 9', 'x ≥ −5', 'x ≤ 9', 'x ≥ 5'], a: 0, w: 'Add 7 to both sides.' },
+    sim: simShift },
+  { n: '5.5', t: 'Multiplying and Dividing', toc: 'Multiplying and dividing', fig: 'flip',
+    left: `<div class="def"><p><b>Rule 2.</b> Multiplying or dividing both sides by a <b>positive</b> number keeps the sign; by a <b>negative</b> number it <b>reverses</b> the sign.</p></div>
+      <div data-fig></div>
+      ${res(`If ${M('a &lt; b')} and ${M('k &lt; 0')}, then ${M('ka &gt; kb')}.`, `<p>${M('kb − ka = k(b − a)')}: a negative number times a positive one, so negative.</p><p>Hence ${M('kb &lt; ka')}.</p>`)}
+      <ul class="facts"><li>Never multiply both sides by an expression of unknown sign, such as ${M('x')}.</li></ul>
+      <div class="ex"><div class="ex-h">Example</div><p>${M('−3x &lt; 12')}: dividing by ${M('−3')} reverses the sign, ${M('x &gt; −4')}.</p></div>`,
+    quick: { q: `${M('−x/2 ≥ 3')} gives`, o: ['x ≤ −6', 'x ≥ −6', 'x ≤ 6', 'x ≥ 6'], a: 0, w: 'Multiply by −2 and reverse ≥.' },
+    sim: simScale },
+  { n: '5.6', t: 'Solving Linear Inequalities', toc: 'Solving linear inequalities', fig: 'solve',
+    left: `<div class="def"><p>To solve a linear inequality: remove brackets and fractions; collect the x-terms on one side and the numbers on the other (Rule 1); divide by the coefficient of x (Rule 2: reverse the sign if it is negative).</p></div>
+      <div data-fig></div>
+      <ul class="facts"><li>Check with one value: ${M('x = 0')} gives ${M('5 ≥ −7')}, true, and indeed ${M('0 ≤ 4')}.</li></ul>
+      <div class="ex"><div class="ex-h">Example</div><p>${M('(x + 1)/2 &lt; (x − 3)/3')}: multiply by 6, ${M('3x + 3 &lt; 2x − 6')}, so ${M('x &lt; −9')}.</p></div>`,
+    quick: { q: `${M('4 − 3x &gt; 10')} gives`, o: ['x &lt; −2', 'x &gt; −2', 'x &lt; 2', 'x &gt; 2'], a: 0, w: '−3x > 6; dividing by −3 reverses: x < −2.' },
+    sim: simSolve },
+  { n: '5.7', t: 'Graphs and Intervals', toc: 'Graphs and intervals', fig: 'graph',
+    left: `<div class="def"><p>On the number line a <b>filled dot</b> means the end is included (${M('≤')}, ${M('≥')}); an <b>open dot</b> means it is not (${M('&lt;')}, ${M('&gt;')}). The solution set is written as an <b>interval</b>.</p></div>
+      <div data-fig></div>
+      <ul class="facts"><li>${M('x ≥ a')}: ${M('[a, ∞)')}; ${M('x &gt; a')}: ${M('(a, ∞)')}; ${M('x ≤ a')}: ${M('(−∞, a]')}; ${M('x &lt; a')}: ${M('(−∞, a)')}.</li><li>∞ is not a number: its end always takes a round bracket.</li></ul>`,
+    quick: { q: `${M('x &gt; −1')} as an interval is`, o: ['(−1, ∞)', '[−1, ∞)', '(−∞, −1)', '(−∞, −1]'], a: 0, w: 'Strict, to the right of −1: round bracket.' },
+    sim: simGraph },
+  { n: '5.8', t: 'Double Inequalities', toc: 'Double inequalities', fig: 'double',
+    left: `<div class="def"><p>${M('a &lt; px + q &lt; b')} holds when ${M('a &lt; px + q')} and ${M('px + q &lt; b')} both hold. Apply each step to <b>all three parts</b> at once.</p></div>
+      <div data-fig></div>
+      <ul class="facts"><li>Dividing all parts by a negative number reverses both signs; then rewrite with the smaller end on the left.</li></ul>
+      <div class="ex"><div class="ex-h">Example</div><p>${M('−5 &lt; 3 − 2x ≤ 7')}: ${M('−8 &lt; −2x ≤ 4')}, so ${M('4 &gt; x ≥ −2')}, that is ${M('−2 ≤ x &lt; 4')}.</p></div>`,
+    quick: { q: `${M('−4 &lt; 2x &lt; 6')} gives`, o: ['−2 &lt; x &lt; 3', '−8 &lt; x &lt; 12', '−2 &gt; x &gt; 3', 'x &lt; 3'], a: 0, w: 'Divide all three parts by 2.' },
+    sim: simDouble },
+  { n: '5.9', t: 'Systems of Inequalities', toc: 'Systems of inequalities', fig: 'system',
+    left: `<div class="def"><p>In a <b>system</b> of inequalities every inequality must hold. Solve each; the solution set of the system is the <b>common part</b> of their solution sets.</p></div>
+      <div data-fig></div>
+      <ul class="facts"><li>The common part may be an interval, a ray, a single number, or empty: then the system has no solution.</li></ul>
+      <div class="ex"><div class="ex-h">Example</div><p>${M('3x − 2 &lt; 7')} and ${M('2x + 5 ≥ 1')}: ${M('x &lt; 3')} and ${M('x ≥ −2')}, so ${M('[−2, 3)')}.</p></div>`,
+    quick: { q: `${M('x &gt; 2')} and ${M('x &lt; 1')} together:`, o: ['no solution', '1 &lt; x &lt; 2', 'x &gt; 2', 'x &lt; 1'], a: 0, w: 'No number is both above 2 and below 1.' },
+    sim: simSystem },
+  { n: '5.10', t: 'Word Problems', toc: 'Word problems', fig: 'words',
+    left: `<div class="def"><p>Name the unknown, turn the words into an inequality, solve it, and answer in words. Check the answer makes sense: people and marks come in whole numbers.</p></div>
+      <div data-fig></div>
+      <div class="ex"><div class="ex-h">Example</div><p>“Twice a number, decreased by 5, is at most 11”: ${M('2n − 5 ≤ 11')}, so ${M('n ≤ 8')}.</p></div>`,
+    quick: { q: '“x is at least 18” is', o: ['x ≥ 18', 'x &gt; 18', 'x ≤ 18', 'x &lt; 18'], a: 0, w: '18 itself is allowed.' },
+    sim: simWords },
+];
+
+const summaryHTML = `<h2 class="pt">Summary</h2>
+  <ul class="sumlist">
+    <li>${M('a &lt; b')} means ${M('b − a &gt; 0')}: a lies to the left of b on the number line.</li>
+    <li>A solution makes the inequality true; the solution set depends on whether x is in N, Z or R.</li>
+    <li>Rule 1: add or subtract the same number on both sides; the sign stays.</li>
+    <li>Rule 2: multiply or divide by a positive number, the sign stays; by a negative number, the sign reverses.</li>
+    <li>Filled dot: end included (≤, ≥); open dot: not included (&lt;, &gt;). Solution sets are intervals or rays.</li>
+    <li>A double inequality is solved part by part; a system's solution is the common part of the solutions.</li>
+  </ul>`;
+
+const OPENER = (() => {
+  const N = NL(0, 100, { L: 40, R: 360 });
+  return `<div class="opener"><div class="op-k">Chapter 5</div><div class="op-t" style="font-size:min(2.6em, 10vw)">Linear Inequalities</div>
+    <svg viewBox="0 0 400 140" class="vz" style="max-height:8.5em;margin:0.3em 0 0.8em" aria-hidden="true">
+      ${N.axis(40, { step: 10, lab: 20 })}${N.set('≤', 60, 40, C_B)}${N.txt(N.X(60) + 10, 22, 'speed v ≤ 60', C_B, 'start', 13)}
+      ${N.axis(110, { step: 10, lab: 20 })}${N.set('≥', 33, 110, C_F)}${N.txt(N.X(33) - 10, 92, 'pass: marks ≥ 33', C_F, 'end', 13)}</svg>
+    <p class="op-p">An equation fixes a quantity to one value. Many real conditions only give a range: a speed limit, a pass mark, a budget. This chapter writes such conditions as inequalities, solves them with two rules, and draws their solutions on the number line.</p></div>`;
+})();
+const REFS = `<h2 class="pt">References</h2><ol class="refs"><li><i>Mathematics: Textbook for Class XI</i>, Chapter 5 “Linear Inequalities”. National Council of Educational Research and Training (NCERT), New Delhi. Reprint 2026–27.</li></ol>`;
+const ENDPAGE = `<div class="opener" style="align-items:center;text-align:center"><svg viewBox="0 0 160 40" style="width:7em" aria-hidden="true"><line x1="10" y1="20" x2="150" y2="20" stroke="#334155" stroke-width="2"/><line x1="60" y1="20" x2="148" y2="20" stroke="#B45309" stroke-width="7"/><circle cx="60" cy="20" r="7" fill="#B45309"/></svg>
+  <div class="op-k" style="margin-top:0.6em">End of Chapter 5</div>
+  <div class="row c" style="margin-top:0.8em"><button class="btn" data-go="0">Chapter contents</button><a class="btn" href="intermediate-maths-11.html#p4" style="text-decoration:none">Book contents</a></div></div>`;
+const SEC_GOALS = { 0: ['o1', 'o2', 'o3'], 1: ['k1', 'k2', 'k3'], 2: ['s1', 's2', 's3'], 3: ['t1', 't2', 't3'], 4: ['f1', 'f2', 'f3'], 5: ['v1', 'v2', 'v3'], 6: ['g1', 'g2', 'g3'], 7: ['d1', 'd2', 'd3'], 8: ['y1', 'y2', 'y3'], 9: ['w1', 'w2', 'w3'] };
+
+
+
+
+/* =====================================================================
+   Assemble pages
+   ===================================================================== */
+const pages = [];
+pages.push({ kind: 'toc' });
+pages.push({ kind: 'opener' });
+sections.forEach(s => { pages.push({ kind: 'concept', s }); pages.push({ kind: 'explore', s }); });
+pages.push({ kind: 'summary' });
+EXERCISE.forEach((_, part) => pages.push({ kind: 'ex', part }));
+pages.push({ kind: 'refs' });
+pages.push({ kind: 'end' });
+
+let book = $('#book');
+const wrap = $('#bookWrap');
+const STOP = 'button, input, select, textarea, a, label, [data-interactive], .row, .sel, .steps, .two, .qc, .qcard, .toc, .goals, .grid, .tiles, .out, .opt, .res, .exl';
+
+/* result blocks open and close on a click anywhere in the block */
+wrap.addEventListener('click', e => {
+  const r = e.target.closest('.res'); if (!r) return;
+  r.classList.toggle('open');
+  if (r.classList.contains('open')) reveal(r); else markOpen(r.closest('.pbody'));
+});
+
+pages.forEach((p, i) => {
+  const page = document.createElement('div');
+  page.className = 'page';
+  const inner = document.createElement('div');
+  inner.className = 'page-in';
+  const isLeft = i % 2 === 0;
+  let rh = '<span>&nbsp;</span>';
+  if (p.kind === 'concept' || p.kind === 'explore') rh = isLeft ? '<span>Chapter 5 · Linear Inequalities</span><span></span>' : `<span></span><span>${p.s.n} ${p.s.t}</span>`;
+  else if (p.kind === 'summary' || p.kind === 'ex') rh = isLeft ? '<span>Chapter 5 · Linear Inequalities</span><span></span>' : `<span></span><span>${p.kind === 'ex' ? 'Exercise' : 'Summary'}</span>`;
+  inner.innerHTML = `<div class="rh">${rh}</div><div class="pbody"></div><div class="pfoot">${p.kind === 'toc' || p.kind === 'opener' || p.kind === 'end' ? '&nbsp;' : i + 1}</div>`;
+  const body = inner.querySelector('.pbody');
+  page.appendChild(inner);
+  book.appendChild(page);
+
+  if (p.kind === 'toc') {
+    const sum = pages.findIndex(q => q.kind === 'summary'), ref = pages.findIndex(q => q.kind === 'refs');
+    body.innerHTML = `<h1 class="cover-t">Contents</h1>
+      <ol class="toc">
+        <li class="toc-ch"><button data-go="1"><span class="tk"></span><span class="tn">5</span><span class="tl">Linear Inequalities</span><span class="dl"></span><span class="tp">3</span></button></li>
+        ${sections.map((s, k) => `<li><button data-go="${2 + 2 * k}"><span class="tk" data-tick="${k}"></span><span class="tn">${s.n}</span><span class="tl">${s.toc}</span><span class="dl"></span><span class="tp">${3 + 2 * k}</span></button></li>`).join('')}
+        <li><button data-go="${sum}"><span class="tk" data-tick="q"></span><span class="tn"></span><span class="tl">Summary and exercise</span><span class="dl"></span><span class="tp">${sum + 1}</span></button></li>
+        <li class="toc-ch"><button data-go="${ref}"><span class="tk"></span><span class="tn"></span><span class="tl">References</span><span class="dl"></span><span class="tp">${ref + 1}</span></button></li>
+      </ol>`;
+  } else if (p.kind === 'opener') {
+    body.innerHTML = OPENER;
+  } else if (p.kind === 'concept') {
+    const s = p.s;
+    body.innerHTML = `<h2 class="pt"><span class="pn">${s.n}</span>${s.t}</h2>${s.left}<div class="grow"></div><div data-q></div>`;
+    const f = body.querySelector('[data-fig]');
+    if (f && FIGS[s.fig]) { f.className = 'fig'; FIGS[s.fig](f); }
+    if (s.quick) quick(body.querySelector('[data-q]'), s.quick);
+  } else if (p.kind === 'explore') {
+    p.s.sim(body);
+    (p.s.more || []).forEach(q => { const d = document.createElement('div'); body.appendChild(d); quick(d, q); });
+  } else if (p.kind === 'summary') {
+    body.innerHTML = summaryHTML;
+  } else if (p.kind === 'ex') {
+    exercisePage(body, p.part);
+  } else if (p.kind === 'refs') {
+    body.innerHTML = REFS;
+  } else if (p.kind === 'end') {
+    body.innerHTML = ENDPAGE;
+  }
+  page.addEventListener('mousedown', e => { if (e.target.closest(STOP)) e.stopPropagation(); });
+  page.addEventListener('touchstart', e => { if (e.target.closest(STOP)) e.stopPropagation(); }, { passive: true });
+});
+
+const pageEls = [...book.querySelectorAll('.page')];
+window.bookNav = { kind: 'chapter', ch: '5', title: "Linear Inequalities", pageEls, kinds: pages.map(p => p.kind + (p.kind === 'ex' ? p.part : '')), secs: sections.map(s => [s.n, s.t]) };
+const secGoals = SEC_GOALS;
+refreshContents = () => {
+  sections.forEach((s, k) => {
+    const t = pageEls[0].querySelector(`[data-tick="${k}"]`); if (!t) return;
+    const pg = 2 + 2 * k, seen = progress.visited[pg] || progress.visited[pg + 1];
+    t.textContent = secGoals[k] ? (secGoals[k].every(g => progress.goals[g]) ? '✓' : (seen ? '·' : '')) : (seen ? '✓' : '');
+  });
+  const q = pageEls[0].querySelector('[data-tick="q"]');
+  if (q) q.textContent = pages.some((p, k) => p.kind === 'ex' && progress.visited[k]) ? '✓' : '';
+};
+refreshContents();
+
+/* =====================================================================
+   Page-turn engine and sizing
+   ===================================================================== */
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const coarse = window.matchMedia('(pointer: coarse)').matches;
+const hashPage = (() => { const m = /^#p(\d+)$/.exec(location.hash); return m ? Math.min(Math.max(+m[1] - 1, 0), pages.length - 1) : 0; })();
+let pageFlip = null, flipState = 'read', fitW = 0, fitH = 0, fitTop = 0;
+
+/* size the book to the space it has (window, rotated phone or full screen) and fit one type size to every page */
+function layout() {
+const availW = wrap.clientWidth - 24;
+/* on phones (upright or turned) the site header scrolls away and the book fills the screen below its controls */
+const small = window.innerWidth < 700 || window.innerHeight < 560;
+const top = small ? $('.book-topbar').offsetHeight : Math.max(wrap.getBoundingClientRect().top + window.scrollY, 0);
+const availH = window.innerHeight - top - 14;
+/* two pages side by side only on a wide screen that is not taller than it is wide; otherwise one large page */
+const portrait = availW < 1076 || availH > availW;
+let pw, ph, fs;
+if (portrait) {
+  pw = Math.min(availW, 760); ph = Math.max(Math.min(availH, 1150), small ? 340 : 520);
+  fs = Math.max(14.5, Math.min(18.5, pw / 23, ph / 32));
+} else {
+  pw = Math.min(Math.floor(availW / 2), 960); ph = Math.max(Math.min(availH, 1240, Math.round(pw * 1.42)), 500);
+  fs = Math.max(14.5, Math.min(23, pw / 38, ph / 34));
+}
+fitW = wrap.clientWidth; fitH = window.innerHeight; fitTop = top;
+book.style.setProperty('--fs', fs.toFixed(2) + 'px');
+book.style.width = '100%';
+book.style.maxWidth = (portrait ? pw : pw * 2) + 'px';
+book.style.height = ph + 'px';
+/* one type size for the whole book: the largest at which every page fits, with a line to spare */
+{
+  const all = pageEls;
+  const need = (pg, f) => {
+    pg.style.cssText = `position:absolute;left:-9999px;top:0;visibility:hidden;width:${pw}px;height:${ph}px`;
+    const b = pg.querySelector('.pbody');
+    pg.querySelector('.page-in').style.fontSize = f + 'px';
+    const room = b.clientHeight; b.style.flex = 'none'; b.style.height = 'auto';
+    const r = b.scrollHeight / (room - f * 0.6);
+    b.style.flex = ''; b.style.height = ''; pg.style.cssText = '';
+    return r;
+  };
+  /* measure with every proof and solution closed, and diagrams at their base size */
+  book.classList.add('measuring');
+  all.forEach(pg => pg.querySelector('.page-in').style.removeProperty('--vzh'));
+  let f = fs * 1.1;
+  const floor = Math.min(fs * 0.8, 13.5);
+  while (f > floor && all.some(pg => need(pg, f) > 1)) f -= 0.1;
+  /* a very small screen: rather than overflow, the page grows a little taller than the screen */
+  while (ph < 1600 && all.some(pg => need(pg, f) > 1)) ph += 16;
+  book.style.height = ph + 'px';
+  all.forEach(pg => { pg.querySelector('.page-in').style.fontSize = f + 'px'; });
+  /* a page with room to spare lets its diagrams grow into it, keeping two lines free for answers that appear */
+  all.forEach(pg => {
+    if (!pg.querySelector('.vz')) return;
+    let h = 12.5;
+    const inn = pg.querySelector('.page-in');
+    while (h < 19) { inn.style.setProperty('--vzh', (h + 0.5) + 'em'); if (need(pg, f) > 0.94) break; h += 0.5; }
+    inn.style.setProperty('--vzh', h + 'em');
+  });
+  book.classList.remove('measuring');
+}
+
+return { pw, ph, portrait, availW };
+}
+
+function build(start) {
+  const { pw, ph, portrait, availW } = layout();
+  pageFlip = new St.PageFlip(book, {
+    width: pw, height: ph, size: 'stretch',
+    /* in single-page mode the minimum must exceed half the available width, or the library shows two narrow pages */
+    minWidth: portrait ? Math.min(pw, Math.ceil(availW / 2) + 1) : Math.floor(pw * 0.9), maxWidth: pw,
+    minHeight: 300, maxHeight: ph,
+    usePortrait: true, showCover: false, autoSize: true,
+    mobileScrollSupport: true, disableFlipByClick: true, showPageCorners: false,
+    flippingTime: reduce ? 350 : 850, maxShadowOpacity: 0.45, startPage: start,
+  });
+  pageFlip.loadFromHTML(pageEls);
+  /* the library turns a page by faking a tap on a page corner; on one-page (phone) screens the back corner lies off the page,
+     so the no-turn-on-tap guard dropped every backward turn and left a backward jump half done. Lift the guard for deliberate turns only. */
+  ['flipNext', 'flipPrev', 'flip'].forEach(k => {
+    const f = pageFlip[k].bind(pageFlip);
+    pageFlip[k] = (...a) => { const s = pageFlip.getSettings(); s.disableFlipByClick = false; try { f(...a); } finally { s.disableFlipByClick = true; } };
+  });
+  window.pageFlip = pageFlip;
+  flipState = 'read';
+  pageFlip.on('flip', e => onPage(e.data));
+  pageFlip.on('changeOrientation', () => { sideClasses(); onPage(pageFlip.getCurrentPageIndex()); });
+  pageFlip.on('changeState', e => { flipState = e.data; });
+  sideClasses();
+  onPage(pageFlip.getCurrentPageIndex());
+}
+
+/* re-fit in place, keeping the open page and every activity as it is (a reload would also leave full screen) */
+function rebuild() {
+  if (flipState !== 'read') { setTimeout(rebuild, 300); return; }
+  const cur = pageFlip.getCurrentPageIndex();
+  pageFlip.destroy();
+  book = document.createElement('div'); book.id = 'book';
+  wrap.appendChild(book);
+  pageEls.forEach(el => { el.removeAttribute('style'); el.className = 'page'; book.appendChild(el); });
+  build(cur);
+}
+
+function sideClasses() {
+  const land = pageFlip.getOrientation() === 'landscape';
+  pageEls.forEach((el, i) => { el.classList.toggle('left', land && i % 2 === 0); el.classList.toggle('right', !land || i % 2 === 1); });
+}
+function onPage(i) {
+  const n = pages.length, land = pageFlip.getOrientation() === 'landscape';
+  const l = land ? i - (i % 2) : i;
+  $('#pageCounter').textContent = land && l + 1 < n ? `${l + 1}–${l + 2} / ${n}` : `${l + 1} / ${n}`;
+  [l, land ? l + 1 : l].forEach(k => { if (k < n) progress.visited[k] = true; });
+  save(); refreshContents();
+  history.replaceState(null, '', '#p' + (i + 1));
+  if (window.bookNav && bookNav.onPage) bookNav.onPage(i);
+}
+build(hashPage);
+
+$('#btnNext').addEventListener('click', () => pageFlip.flipNext('bottom'));
+$('#btnPrev').addEventListener('click', () => pageFlip.flipPrev('bottom'));
+$('#btnToc').addEventListener('click', () => pageFlip.flip(0, 'bottom'));
+wrap.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) pageFlip.flip(+g.dataset.go, 'bottom'); });
+document.addEventListener('keydown', e => {
+  if ((e.target.closest && e.target.closest('input, textarea, select')) || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFull(); return; }
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); pageFlip.flipNext('bottom'); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); pageFlip.flipPrev('bottom'); }
+  else if (e.key === 'Home') { e.preventDefault(); pageFlip.flip(0, 'bottom'); }
+});
+
+function canScroll(t, dy) {
+  for (let n = t; n && n !== wrap; n = n.parentElement) {
+    if (n.scrollHeight > n.clientHeight + 2) {
+      const oy = getComputedStyle(n).overflowY;
+      if ((oy === 'auto' || oy === 'scroll') && ((dy > 0 && n.scrollTop + n.clientHeight < n.scrollHeight - 1) || (dy < 0 && n.scrollTop > 0))) return true;
+    }
+  }
+  return false;
+}
+let wheelAcc = 0, wheelLock = 0;
+wrap.addEventListener('wheel', e => {
+  if (e.ctrlKey) return;
+  const d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+  if (canScroll(e.target, d)) return;
+  e.preventDefault();
+  const now = Date.now();
+  if (now < wheelLock || flipState !== 'read') { wheelAcc = 0; return; }
+  wheelAcc += d;
+  if (Math.abs(wheelAcc) > 40) { wheelAcc > 0 ? pageFlip.flipNext('bottom') : pageFlip.flipPrev('bottom'); wheelAcc = 0; wheelLock = now + (reduce ? 450 : 1000); }
+}, { passive: false });
+
+/* when the window, the phone's orientation or full screen changes the space, fit the book again */
+let rT;
+function refit(force) {
+  clearTimeout(rT);
+  rT = setTimeout(() => {
+    const hTol = coarse && !force ? 140 : 24;   /* phone address bars change the height while scrolling */
+    const small = window.innerWidth < 700 || window.innerHeight < 560;
+    const top = small ? $('.book-topbar').offsetHeight : Math.max(wrap.getBoundingClientRect().top + window.scrollY, 0);
+    if (force || Math.abs(wrap.clientWidth - fitW) > 24 || Math.abs(window.innerHeight - fitH) > hTol || Math.abs(top - fitTop) > 8) rebuild();
+  }, 250);
+}
+window.addEventListener('resize', () => refit(false));
+/* the site header can settle a moment after the book (web fonts); check once more */
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => refit(false));
+window.addEventListener('load', () => refit(false));
+/* on a phone, open with the book's controls at the top of the screen */
+if (window.innerWidth < 700 || window.innerHeight < 560) requestAnimationFrame(() => $('.book-topbar').scrollIntoView({ block: 'start' }));
+window.addEventListener('orientationchange', () => refit(true));
+
+/* full screen: the book takes the whole screen; where the browser has no full-screen mode (iPhone), the site header is hidden instead */
+const root = document.documentElement;
+const fsOn = () => document.fullscreenElement || document.webkitFullscreenElement;
+const btnFull = $('#btnFull');
+function setFocus(on) {
+  document.body.classList.toggle('focus', on);
+  btnFull.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+  btnFull.title = on ? 'Exit full screen (F or Esc)' : 'Full screen (F)';
+  if (on) window.scrollTo(0, 0);
+  refit(true);
+}
+function toggleFull() {
+  if (document.body.classList.contains('focus')) {
+    if (fsOn()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else setFocus(false);
+  } else {
+    setFocus(true);
+    const req = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (req) { const p = req.call(root); if (p && p.catch) p.catch(() => {}); }
+  }
+}
+btnFull.addEventListener('click', toggleFull);
+['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => { if (!fsOn() && document.body.classList.contains('focus')) setFocus(false); else refit(true); }));
+})();
+</script>
+<script src="assets/js/intmath-nav.js?v=1"></script>
+</body>
+</html>

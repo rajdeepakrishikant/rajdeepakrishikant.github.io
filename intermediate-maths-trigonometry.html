@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trigonometric Functions | Mathematics Class XI | Dr. Rishikant Rajdeepak</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KFVC3ZDESG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KFVC3ZDESG');
+  </script>
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+
+  <style>
+    /* ------------------------------------------------------------------
+       Text and lines are dark; filled areas are light.
+       A teal · B navy · C plum · gold fill = the result · crimson = error
+       ------------------------------------------------------------------ */
+    :root {
+      --ink: #0F172A; --ink2: #1E293B; --mut: #334155; --line: #334155;
+      --paper: #FFFDF8; --desk: #EDE6D6; --rh: #5B4A2A;
+      --A: #0F766E; --As: #DDF3EF; --B: #1E3A8A; --Bs: #E3EAFA; --C: #6B2F5F;
+      --gold: #D97706; --goldd: #92400E; --golds: #FEF3D6;
+      --red: #BE123C; --reds: #FFE8EB;
+      --serif: Georgia, 'Times New Roman', serif;
+      --math: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif;
+    }
+    body.sets-book { background: var(--desk); margin: 0; }
+
+    .book-topbar { max-width: 1600px; margin: 0 auto; padding: 6px 14px; height: 40px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .crumb { font-size: 0.86rem; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .crumb a { color: var(--goldd); text-decoration: none; font-weight: 700; }
+    .crumb a:hover { text-decoration: underline; }
+    .crumb b { color: var(--ink); }
+    .book-ctrls { display: flex; align-items: center; gap: 6px; flex: none; }
+    .bk-btn { cursor: pointer; border: 1px solid var(--line); background: var(--paper); color: var(--ink); padding: 4px 11px; border-radius: 4px; font-size: 0.86rem; font-weight: 700; line-height: 1.2; font-family: inherit; }
+    .bk-btn:hover { background: var(--golds); }
+    .bk-count { font-size: 0.86rem; font-weight: 700; color: var(--ink); min-width: 68px; text-align: center; }
+    #bookWrap { display: flex; justify-content: center; padding: 0 12px 14px; overflow: hidden; overflow: clip; }   /* a turning page must never widen the document: a tablet would zoom out */
+    #book { margin: 0 auto; }
+    .bk-full { padding: 4px 8px; display: inline-flex; align-items: center; }
+    .bk-full svg { width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .bk-full .fs-out, body.focus .bk-full .fs-in { display: none; }
+    body.focus .bk-full .fs-out { display: inline; }
+    /* full screen: only the book and its controls */
+    body.focus .site-header { display: none; }
+    /* phones: the site header scrolls away instead of covering a quarter of the book */
+    @media (max-width: 699px), (max-height: 559px) { body.sets-book .site-header { position: static; } }
+    .rot-tip { display: none; margin: 0 0 6px; text-align: center; font-size: 0.8rem; color: var(--rh); }
+    @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) { .rot-tip { display: block; } }
+    body.focus .book-topbar { max-width: none; }
+    :root:fullscreen, :root:-webkit-full-screen { background: var(--desk); }
+    @media (max-width: 420px) {
+      .book-topbar { padding: 6px 8px; gap: 6px; }
+      .book-ctrls { gap: 4px; }
+      .bk-btn { padding: 4px 8px; }
+      .bk-count { min-width: 52px; }
+    }
+
+    /* page */
+    .page { background: var(--paper); color: var(--ink); overflow: hidden; font-size: var(--fs, 17px); }
+    .page.left  { background: linear-gradient(to left,  rgba(110,86,40,0.15), rgba(110,86,40,0) 5%), var(--paper); }
+    .page.right { background: linear-gradient(to right, rgba(110,86,40,0.15), rgba(110,86,40,0) 5%), var(--paper); }
+    .page-in { height: 100%; display: flex; flex-direction: column; padding: 1.1em 2.8em 1em; box-sizing: border-box; }
+    .rh { display: flex; justify-content: space-between; font-size: 0.68em; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rh); border-bottom: 1px solid #CDBF9F; padding-bottom: 0.4em; margin-bottom: 0.75em; flex: none; }
+    .pbody { flex: 1; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; display: flex; flex-direction: column; }
+    .pbody::-webkit-scrollbar { display: none; }
+    /* the scrollbar shows only while a proof, answer or solution is open on the page */
+    .pbody.opened { scrollbar-width: thin; scrollbar-color: #CDBF9F transparent; }
+    .pbody.opened::-webkit-scrollbar { display: block; width: 6px; }
+    .pbody.opened::-webkit-scrollbar-thumb { background: #CDBF9F; border-radius: 3px; }
+    .pbody > * { flex-shrink: 0; }   /* blocks keep their height; they never squeeze into each other */
+    .pbody > .grow { flex: 1 1 0; }
+    .pfoot { font-size: 0.72em; color: var(--rh); padding-top: 0.3em; flex: none; }
+    .left .pfoot { text-align: left; } .right .pfoot { text-align: right; }
+
+    .pt { font-family: var(--serif); font-size: 1.7em; line-height: 1.15; color: var(--ink); margin: 0 0 0.4em; font-weight: 700; }
+    .pt .pn { color: var(--goldd); margin-right: 0.35em; }
+    .lead { font-family: var(--serif); font-style: italic; font-size: 1.04em; color: var(--ink2); line-height: 1.45; margin: 0 0 0.7em; }
+    .pbody p, .pbody li { font-size: 1em; line-height: 1.55; color: var(--ink2); margin: 0 0 0.5em; }
+    .def { border: 1px solid var(--B); border-left-width: 4px; background: #F1F5FD; padding: 0.5em 0.8em; border-radius: 0 0.35em 0.35em 0; color: var(--ink); margin: 0.2em 0 0.7em; }
+    .def p { color: var(--ink) !important; margin: 0 0 0.3em !important; }
+    .def p:last-child { margin-bottom: 0 !important; }
+    .ex { border: 1px solid var(--line); border-radius: 0.35em; padding: 0.45em 0.8em; margin: 0 0 0.7em; background: #FFFCF4; }
+    .ex-h { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); margin-bottom: 0.15em; }
+    .ex p { margin: 0 0 0.25em !important; }
+    .m { font-family: var(--math); font-size: 1.06em; white-space: nowrap; }
+    .note { font-size: 0.9em !important; color: var(--ink2) !important; font-style: italic; }
+    .tag { display: inline-block; font-size: 0.66em; font-weight: 800; letter-spacing: 0.06em; color: var(--B); background: var(--Bs); border: 1px solid var(--B); border-radius: 0.2em; padding: 0 0.35em; vertical-align: 0.15em; font-style: normal; }
+    .ok { color: var(--goldd); font-weight: 700; }
+    .bad { color: var(--red); font-weight: 700; }
+    .facts { margin: 0 0 0.6em; padding-left: 1.1em; }
+    .facts li { margin-bottom: 0.2em !important; }
+
+    /* figures on concept pages */
+    .fig { margin: 0.2em 0 0.7em; }
+    .fig svg { width: 100%; height: auto; display: block; max-height: 8em; margin: 0 auto; }
+    .figrow { display: grid; gap: 0.6em; }
+    .figrow .vz { max-height: 6.4em; }
+    .figcap { font-size: 0.82em; color: var(--ink2); text-align: center; margin-top: 0.25em; line-height: 1.35; }
+    .figcap b { color: var(--ink); }
+    .fc { text-align: center; font-family: var(--math); font-size: 1.02em; color: var(--ink); margin-top: 0.15em; }
+    .forms { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.5em; align-items: stretch; }
+    .forms .card { border: 1px solid var(--line); border-radius: 0.35em; padding: 0.45em 0.6em; background: #fff; }
+    .forms .card h4 { margin: 0 0 0.25em; font-size: 0.74em; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); }
+    .forms .arrow { align-self: center; font-size: 1.4em; color: var(--ink); }
+    .kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5em; }
+    .kinds .card { border: 1px solid var(--line); border-radius: 0.35em; padding: 0.4em 0.4em 0.35em; background: #fff; text-align: center; }
+    .kinds .big { font-family: var(--math); font-size: 1.15em; color: var(--ink); min-height: 1.6em; display: flex; align-items: center; justify-content: center; }
+    .kinds .cap { font-size: 0.78em; color: var(--ink2); margin-top: 0.2em; }
+
+    /* activity pages */
+    .xt { font-family: var(--serif); font-size: 1.3em; font-weight: 700; color: var(--ink); margin: 0 0 0.35em; }
+    .vz { width: 100%; height: auto; display: block; max-height: var(--vzh, 12.5em); margin: 0.2em auto 0.3em; }
+    .vz.click { cursor: pointer; }
+    .vz-u { fill: #fff; stroke: #334155; stroke-width: 1.6; }
+    .vz circle { transition: cx .55s ease, cy .55s ease, r .55s ease; }
+    .vz-o { stroke-width: 2.4; }
+    .vz-o.k0 { stroke: var(--A); } .vz-o.k1 { stroke: var(--B); } .vz-o.k2 { stroke: var(--C); }
+    .vz-o.dash { stroke-dasharray: 6 5; }
+    .vz-t.k0 { fill: rgba(15,118,110,0.07); } .vz-t.k1 { fill: rgba(30,58,138,0.06); } .vz-t.k2 { fill: rgba(107,47,95,0.06); }
+    .vz-reg { transition: opacity .45s ease; }
+    .vz-l { font-family: var(--math); font-size: 22px; font-weight: 700; }
+    .mini .vz-l { font-size: 34px; }
+    .vz-l.k0 { fill: var(--A); } .vz-l.k1 { fill: var(--B); } .vz-l.k2 { fill: var(--C); } .vz-l.ku { fill: #334155; }
+    .tok { transition: transform .6s cubic-bezier(.2,.8,.2,1); cursor: pointer; }
+    .tok rect { fill: transparent; stroke: none; }
+    .tok text { font-family: var(--math); font-size: 17px; font-weight: 500; fill: var(--ink); pointer-events: none; transition: fill .3s; }
+    .tok.hit text { font-weight: 700; fill: #0F172A; }
+    .tok.dim text { fill: #334155; }
+    .tok.inA text { fill: var(--A); font-weight: 700; } .tok.inB text { fill: var(--B); font-weight: 700; } .tok.inAB text { fill: #0F172A; font-weight: 700; }
+    .tok.bad text { fill: var(--red); font-weight: 700; text-decoration: underline; }
+
+    .sel { display: flex; flex-wrap: wrap; gap: 0.22em; align-items: center; margin: 0.18em 0; }
+    .sel-l { font-family: var(--math); font-weight: 700; width: 1.2em; font-size: 1.1em; }
+    .tg { cursor: pointer; min-width: 1.85em; height: 1.75em; padding: 0 0.3em; border-radius: 0.2em; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 0.86em; font-weight: 600; font-family: var(--math); transition: background .2s; }
+    .tg:hover { background: #F8F4EA; }
+    .tg.onA { background: var(--As); border-color: var(--A); color: #0B4F49; font-weight: 800; }
+    .tg.onB { background: var(--Bs); border-color: var(--B); color: #14286B; font-weight: 800; }
+    .btn { cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 0.25em; padding: 0.18em 0.55em; font-size: 0.86em; font-weight: 600; font-family: inherit; }
+    .btn.mth { font-family: var(--math); font-size: 0.95em; font-weight: 500; }
+    .btn:hover { background: #F8F4EA; }
+    .btn.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .row { display: flex; flex-wrap: wrap; gap: 0.3em; align-items: center; margin: 0.3em 0; }
+    .row.c { justify-content: center; }
+    .inp { border: 1px solid var(--line); border-radius: 0.25em; padding: 0.22em 0.5em; font-size: 0.92em; font-weight: 600; color: var(--ink); background: #fff; font-family: inherit; min-width: 0; }
+    .inp:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+    .step { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 0.25em; overflow: hidden; background: #fff; font-size: 0.9em; }
+    .step button { border: none; background: #fff; cursor: pointer; width: 1.7em; height: 1.7em; font-size: 1.05em; font-weight: 700; color: var(--ink); }
+    .step button:hover { background: var(--golds); }
+    .step span { min-width: 2em; text-align: center; font-weight: 800; }
+    .out { background: #fff; border: 1px solid var(--line); border-radius: 0.3em; padding: 0.4em 0.7em; margin: 0.35em 0; font-size: 0.95em; line-height: 1.5; color: var(--ink); min-height: 1.5em; }
+    .out .big { font-family: var(--math); font-size: 1.12em; font-weight: 700; }
+    .lbl { font-size: 0.9em; color: var(--ink2); }
+
+    .goals { margin-top: 0.5em; border-top: 1px solid #CDBF9F; padding-top: 0.35em; }
+    .gh { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); margin-bottom: 0.15em; }
+    .goal { display: flex; gap: 0.45em; font-size: 0.9em; color: var(--ink2); line-height: 1.4; margin: 0.12em 0; }
+    .gk { width: 1em; flex: none; color: var(--ink2); font-weight: 800; }
+    .goal.done .gk { color: var(--goldd); }
+    .why { display: block; color: var(--goldd); font-style: italic; font-size: 0.95em; }
+
+    .qc { border-top: 1px solid #CDBF9F; padding-top: 0.5em; margin: 0.4em 0 1em; }
+    .qc-h { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); margin-bottom: 0.2em; }
+    .qc-q { font-size: 0.98em; color: var(--ink); line-height: 1.45; margin-bottom: 0.3em; }
+    .qc-o { display: flex; flex-wrap: wrap; gap: 0.3em; }
+    .qo { cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 0.25em; padding: 0.18em 0.6em; font-family: var(--math); font-size: 0.98em; color: var(--ink); }
+    .qo:hover:not(:disabled) { background: #F8F4EA; }
+    .qo.right { background: var(--golds); border-color: var(--goldd); font-weight: 700; }
+    .qo.wrong { background: var(--reds); border-color: var(--red); }
+    .qo:disabled { cursor: default; }
+    .qc-f { font-size: 0.9em; margin-top: 0.3em; line-height: 1.45; color: var(--ink2); }
+
+    .qcard { border: 1px solid var(--line); background: #fff; border-radius: 0.3em; padding: 0.35em 0.6em; margin: 0.25em 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.2em 0.6em; }
+    .qcard .qt { font-size: 0.95em; color: var(--ink); line-height: 1.4; flex: 1 1 12em; }
+    .qcard .qa { display: flex; gap: 0.25em; flex-wrap: wrap; margin-left: auto; }
+    .qcard .fb { font-size: 0.88em; line-height: 1.4; flex: 1 1 100%; color: var(--ink2); }
+    .qcard.right { border-color: var(--goldd); background: #FFFBF0; }
+    .qcard.wrong { border-color: var(--red); background: #FFF6F7; }
+    .score { font-size: 0.92em; font-weight: 700; color: var(--ink); display: flex; justify-content: space-between; align-items: center; margin-top: 0.3em; gap: 0.5em; }
+    .opt { display: block; width: 100%; text-align: left; cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 0.3em; padding: 0.45em 0.75em; margin: 0.35em 0; font-size: 1em; color: var(--ink); font-family: var(--math); }
+    .opt:hover:not(:disabled) { background: #F8F4EA; }
+    .opt.right { border-color: var(--goldd); background: var(--golds); font-weight: 700; }
+    .opt.wrong { border-color: var(--red); background: var(--reds); }
+    .opt:disabled { cursor: default; }
+    .dots { display: flex; flex-wrap: wrap; gap: 0.35em; margin: 0.2em 0 0.6em; padding: 3px 0 3px 4px; }
+    .dots i { width: 0.6em; height: 0.6em; border-radius: 50%; background: #fff; border: 1px solid var(--line); display: block; }
+    .dots i.r { background: var(--gold); border-color: var(--goldd); } .dots i.w { background: var(--red); border-color: var(--red); } .dots i.c { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+    .grid { display: grid; gap: 0.2em; margin: 0.35em 0; }
+    .gc { cursor: pointer; height: 1.65em; border-radius: 0.2em; border: 1px solid #94A3B8; background: #fff; font-size: 0.8em; font-weight: 600; color: var(--ink2); font-family: inherit; padding: 0; transition: background .35s, color .35s, border-color .35s; }
+    .gc.in { background: #FCE7B2; border-color: var(--goldd); color: #0F172A; font-weight: 800; }
+    .gc.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
+    .tiles { display: flex; flex-wrap: wrap; gap: 0.25em; margin: 0.35em 0; }
+    .tile { min-width: 1.9em; height: 1.9em; display: inline-flex; align-items: center; justify-content: center; border-radius: 0.2em; background: #FCE7B2; border: 1px solid var(--goldd); font-weight: 800; color: var(--ink); font-size: 0.95em; padding: 0 0.3em; box-sizing: border-box; transition: opacity .4s, transform .4s; }
+    .tile.dup { opacity: 0.45; transform: translateY(0.35em) scale(0.9); background: #fff; border-style: dashed; color: var(--ink2); text-decoration: line-through; }
+    .tile.s { background: #fff; border-color: var(--line); font-weight: 500; font-family: var(--math); }
+
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6em; }
+    .two .vz { max-height: 11.5em; }
+    .two .cap { text-align: center; font-family: var(--math); font-weight: 700; font-size: 1.08em; color: var(--ink); }
+    .steps { display: flex; flex-wrap: wrap; gap: 0.2em; justify-content: center; margin-top: 0.2em; }
+    .steps .btn { font-family: var(--math); font-weight: 500; font-size: 0.82em; padding: 0.12em 0.4em; }
+    .steps .btn .sn { font-family: system-ui, sans-serif; font-size: 0.8em; font-weight: 800; margin-right: 0.3em; color: var(--goldd); }
+    .steps .btn.on .sn { color: #FCD34D; }
+    .lawtab { width: 100%; border-collapse: collapse; font-size: 0.86em; margin: 0.2em 0 0.6em; }
+    .lawtab th { text-align: left; font-size: 0.78em; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink2); border-bottom: 1.5px solid var(--line); padding: 0.2em 0.3em; }
+    .lawtab td { padding: 0.22em 0.3em; border-bottom: 1px solid #CBD5E1; color: var(--ink); vertical-align: top; }
+    .lawtab td:first-child { color: var(--ink2); font-weight: 600; white-space: nowrap; }
+    /* narrow pages: each law on its own, union and intersection forms one under the other */
+    .pbody { container-type: inline-size; }
+    @container (max-width: 470px) {
+      .lawtab thead { display: none; }
+      .lawtab, .lawtab tbody { display: block; }
+      .lawtab tr { display: flex; flex-wrap: wrap; column-gap: 1.1em; padding: 0.18em 0.3em; border-bottom: 1px solid #CBD5E1; }
+      .lawtab td { display: block; border: 0; padding: 0; }
+      .lawtab td:first-child { flex: 0 0 100%; }
+      .lawtab tr:not(:last-child) td:first-child { flex: 0 0 auto; min-width: 6.6em; }
+    }
+    /* result blocks: click anywhere to open the proof */
+    .res { border: 1px solid var(--line); border-left: 4px solid var(--goldd); background: #FFFCF4; border-radius: 0 0.35em 0.35em 0; padding: 0.38em 0.75em; margin: 0 0 0.5em; cursor: pointer; }
+    .res-h { display: flex; gap: 0.5em; align-items: baseline; color: var(--ink); line-height: 1.45; }
+    .res-k { color: var(--goldd); font-size: 0.75em; flex: none; transition: transform .2s ease; }
+    .res.open .res-k { transform: rotate(90deg); }
+    .res-b { display: none; margin-top: 0.35em; padding-top: 0.35em; border-top: 1px dashed var(--line); color: var(--ink2); line-height: 1.5; }
+    .res.open .res-b { display: block; }
+    .measuring .res.open .res-b, .measuring .sol { display: none !important; }
+    .res-b p { margin: 0 0 0.3em !important; color: var(--ink2) !important; }
+    .res-b p:last-child { margin-bottom: 0 !important; }
+    .res-t { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); }
+    /* end exercise: problems with Answer / Solution */
+    .exl { margin: 0; padding-left: 1.7em; }
+    .exl > li { margin: 0 0 0.8em !important; color: var(--ink); line-height: 1.5; }
+    .exl > li::marker { color: var(--goldd); font-weight: 700; }
+    .exl .pp { display: block; }
+    .sol-b { font: inherit; font-size: 0.8em; font-weight: 700; letter-spacing: 0.04em; color: var(--B); background: none; border: none; padding: 0.1em 0; cursor: pointer; }
+    .sol-b::after { content: ' ▾'; }
+    .sol-b.on::after { content: ' ▴'; }
+    .sol { margin: 0.3em 0 0.1em; padding: 0.45em 0.75em; background: #F1F5FD; border-left: 3px solid var(--B); border-radius: 0 0.3em 0.3em 0; color: var(--ink); }
+    .sol .st { margin: 0 0 0.3em; }
+    .sol .st:last-of-type { margin-bottom: 0; }
+    .sol .nx { display: flex; gap: 1em; margin-top: 0.35em; }
+    .sol .nx button { font: inherit; font-size: 0.8em; font-weight: 700; color: var(--B); background: none; border: none; padding: 0; cursor: pointer; }
+    /* reset by clicking a task or an answered question */
+    .goal.rs { cursor: pointer; border-radius: 0.2em; }
+    .goal.rs:hover { background: var(--golds); }
+    .goal.rs:hover > span:last-child::after, .qc.done .qc-q:hover::after { content: ' ↺'; color: var(--goldd); font-weight: 700; }
+    .qc.done .qc-q { cursor: pointer; }
+
+    .cover-t { font-family: var(--serif); font-size: 2.1em; font-weight: 700; color: var(--ink); margin: 0 0 0.3em; line-height: 1.05; }
+    .toc { list-style: none; margin: 0; padding: 0; }
+    .toc button { width: 100%; display: flex; align-items: baseline; gap: 0.4em; background: none; border: none; cursor: pointer; padding: 0.02em 0.15em; font-family: inherit; font-size: 0.86em; color: var(--ink); text-align: left; border-radius: 0.2em; }
+    .toc button:hover { background: var(--golds); }
+    .toc .tl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .toc .dl { flex: 1; border-bottom: 1px dotted #8A7A55; transform: translateY(-0.2em); min-width: 1em; }
+    .toc .tp { color: var(--ink2); font-weight: 700; min-width: 1.4em; text-align: right; }
+    .toc .tk { width: 0.9em; color: var(--goldd); font-weight: 800; flex: none; }
+    .toc .tn { min-width: 2.1em; color: var(--ink2); font-weight: 600; flex: none; }
+    .toc-ch button { font-weight: 800; font-size: 1.02em; margin-top: 0.3em; }
+    .toc-ch .tn { color: var(--goldd); }
+    .opener { display: flex; flex-direction: column; height: 100%; justify-content: center; }
+    .op-k { font-size: 0.8em; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--goldd); }
+    .op-t { font-family: var(--serif); font-size: 4em; font-weight: 700; line-height: 1; margin: 0.05em 0 0.25em; color: var(--ink); }
+    .op-p { font-family: var(--serif); font-size: 1.08em; line-height: 1.6; color: var(--ink2); max-width: 30em; }
+    .refs { padding-left: 1.2em; }
+    .sumlist { padding-left: 1.1em; margin: 0; }
+    .sumlist li { margin-bottom: 0.85em !important; line-height: 1.55; }
+
+    @media (prefers-reduced-motion: reduce) { .vz circle, .vz-reg, .tok, .tok text, .gc, .tile { transition: none !important; } }
+    @media (max-width: 899px) { .page-in { padding: 0.95em 1.4em 0.9em; } .crumb .hide-s { display: none; } }
+  </style>
+</head>
+
+<body class="sets-book">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="site-brand">
+        <a href="index.html" class="site-title">Dr. Rishikant Rajdeepak</a>
+      </div>
+      <nav class="main-nav site-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="teaching.html" class="active">Teaching</a></li>
+          <li><a href="activities.html">Activities</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="book-topbar">
+    <div class="crumb"><a href="teaching.html">Teaching</a> <span class="hide-s">&rsaquo; <a href="intermediate-maths-11.html#p4">Mathematics Class XI</a></span> &rsaquo; <b>Chapter 3: Trigonometric Functions</b></div>
+    <div class="book-ctrls">
+      <button class="bk-btn" id="btnToc" aria-label="Go to chapter contents">Contents</button>
+      <button class="bk-btn" id="btnPrev" aria-label="Previous page">&larr;</button>
+      <span class="bk-count" id="pageCounter" aria-live="polite"></span>
+      <button class="bk-btn" id="btnNext" aria-label="Next page">&rarr;</button>
+      <button class="bk-btn bk-full" id="btnFull" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="fs-in" d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4"/><path class="fs-out" d="M5.5 1.5v4h-4M14.5 5.5h-4v-4M10.5 14.5v-4h4M1.5 10.5h4v4"/></svg></button>
+    </div>
+  </div>
+
+  <p class="rot-tip">Turn your phone upright to see a whole page.</p>
+  <div id="bookWrap"><div id="book"></div></div>
+
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   Utilities
+   ===================================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uniq = a => [...new Set(a)];
+const roster = a => (a.length ? '{' + a.join(', ') + '}' : 'φ');
+const num = v => (v < 0 ? '−' + Math.abs(v) : String(v));
+const sorted = s => [...s].sort((a, b) => a - b);
+const range = (a, b) => Array.from({ length: Math.max(0, b - a + 1) }, (_, i) => a + i);
+const setEq = (A, B) => A.size === B.size && [...A].every(x => B.has(x));
+const subset = (A, B) => [...A].every(x => B.has(x));
+const M = s => `<span class="m">${s}</span>`;
+const inA = m => !!(m & 1), inB = m => !!(m & 2), inC = m => !!(m & 4);
+const ANS = 'rgba(245,190,70,0.55)', STEP = 'rgba(96,165,250,0.28)', CUT = 'rgba(244,63,94,0.18)';
+const randSub = (pool, p) => pool.filter(() => Math.random() < p);
+
+const STORE = 'intMathTrigV1';
+let progress;
+try { progress = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { progress = {}; }
+progress.goals = progress.goals || {}; progress.visited = progress.visited || {};
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(progress)); } catch (e) { /* storage unavailable */ } };
+let refreshContents = () => {};
+
+/* bring an opened block fully into view; the page scrolls only while something is open */
+function markOpen(b) { if (b) b.classList.toggle('opened', !!b.querySelector('.res.open, .sol:not([hidden])')); }
+function reveal(el) {
+  const b = el.closest('.pbody'); if (!b) return;
+  markOpen(b);
+  requestAnimationFrame(() => {
+    const br = b.getBoundingClientRect(), er = el.getBoundingClientRect(), k = (br.height / b.clientHeight) || 1;
+    if (er.bottom > br.bottom - 6) b.scrollTop += (Math.min(er.bottom - br.bottom + 14, er.top - br.top)) / k;
+    else if (er.top < br.top) b.scrollTop -= (br.top - er.top + 8) / k;
+  });
+}
+
+function goalsHTML(goals, st, resettable) {
+  return `<div class="goals"><div class="gh">Exercises</div>${goals.map(g => {
+    const now = g.test(st);
+    if (now && !progress.goals[g.id]) { progress.goals[g.id] = true; save(); setTimeout(() => refreshContents(), 0); }
+    const ok = now || progress.goals[g.id];
+    return `<div class="goal ${ok ? 'done' : ''} ${resettable ? 'rs' : ''}" ${resettable ? `data-goal="${g.id}" title="Start again"` : ''}><span class="gk">${ok ? '✓' : '□'}</span><span>${g.text}${ok && g.why ? `<span class="why">${g.why}</span>` : ''}</span></div>`;
+  }).join('')}</div>`;
+}
+
+function quick(host, q) {
+  let pick = null;
+  const draw = () => {
+    host.innerHTML = `<div class="qc ${pick != null ? 'done' : ''}"><div class="qc-h">Question</div><div class="qc-q" ${pick != null ? 'title="Try again"' : ''}>${q.q}</div>
+      <div class="qc-o">${q.o.map((o, k) => {
+        let c = '';
+        if (pick != null) c = k === q.a ? 'right' : (k === pick ? 'wrong' : '');
+        return `<button class="qo ${c}" data-k="${k}" ${pick != null ? 'disabled' : ''}>${o}</button>`;
+      }).join('')}</div>
+      ${pick != null ? `<div class="qc-f">${pick === q.a ? '<span class="ok">✓ Right.</span>' : '<span class="bad">✗ Not quite.</span>'} ${q.w}</div>` : ''}</div>`;
+  };
+  host.addEventListener('click', e => {
+    if (pick != null && e.target.closest('.qc-q')) { pick = null; draw(); return; }   /* clicking the question starts it again */
+    const b = e.target.closest('[data-k]'); if (b && pick == null) { pick = +b.dataset.k; draw(); }
+  });
+  draw();
+}
+
+/* =====================================================================
+   SVG engine — shapes persist, so every change animates
+   ===================================================================== */
+const NS = 'http://www.w3.org/2000/svg';
+let VID = 0;
+function sv(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function setC(nd, c) {
+  nd.setAttribute('cx', c.cx); nd.setAttribute('cy', c.cy); nd.setAttribute('r', c.r);
+  nd.style.cx = c.cx + 'px'; nd.style.cy = c.cy + 'px'; nd.style.r = c.r + 'px';
+}
+function svgPoint(svg, e) {
+  const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+  return p.matrixTransform(svg.getScreenCTM().inverse());
+}
+
+/* elements are plain text that glides between positions */
+class Tokens {
+  constructor(svg) { this.g = sv('g', {}, svg); this.map = new Map(); }
+  set(list) {
+    const seen = new Set();
+    list.forEach(t => {
+      const key = String(t.v);
+      let g = this.map.get(key);
+      if (!g) {
+        g = sv('g', { class: 'tok', 'data-el': key }, this.g);
+        const w = Math.max(26, String(t.v).length * 9.5 + 8);
+        sv('rect', { x: -w / 2, y: -13, width: w, height: 26 }, g);
+        const tx = sv('text', { 'text-anchor': 'middle', 'dominant-baseline': 'central', y: 1 }, g);
+        tx.textContent = t.v;
+        const f = t.from || t;
+        g.style.transform = `translate(${f.x}px, ${f.y}px)`;
+        this.map.set(key, g);
+        g.getBoundingClientRect();
+      }
+      g.setAttribute('class', 'tok ' + (t.cls || ''));
+      g.style.transform = `translate(${t.x}px, ${t.y}px)`;
+      seen.add(key);
+    });
+    for (const [k, g] of this.map) if (!seen.has(k)) { g.remove(); this.map.delete(k); }
+  }
+}
+
+const UR = { x: 8, y: 8 };
+class Venn {
+  constructor(host, { n = 2, U = true, H = 280, crop = null, mini = false } = {}) {
+    this.n = n; this.U = U; this.W = 400; this.H = H; this.id = 'vz' + (++VID);
+    const W = this.W;
+    this.svg = sv('svg', { viewBox: crop || `0 0 ${W} ${H}`, class: 'vz', role: 'img', 'aria-label': 'Venn diagram', 'data-interactive': '' }, host);
+    const defs = sv('defs', {}, this.svg);
+    const pat = sv('pattern', { id: this.id + 'h', width: 9, height: 9, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
+    sv('rect', { width: 9, height: 9, fill: 'rgba(190,18,60,0.08)' }, pat);
+    sv('line', { x1: 0, y1: 0, x2: 0, y2: 9, stroke: '#BE123C', 'stroke-width': 3 }, pat);
+    this.nodes = Array.from({ length: n }, () => []);
+    for (let i = 0; i < n; i++) { const cp = sv('clipPath', { id: `${this.id}c${i}` }, defs); this.nodes[i].push(sv('circle', {}, cp)); }
+    this.uw = W - 16; this.uh = H - 16;
+    if (U) sv('rect', { x: UR.x, y: UR.y, width: this.uw, height: this.uh, rx: 10, class: 'vz-u' }, this.svg);
+    for (let i = 0; i < n; i++) this.nodes[i].push(sv('circle', { class: `vz-t k${i}` }, this.svg));
+    this.regions = [];
+    for (let m = 0; m < (1 << n); m++) {
+      const mask = sv('mask', { id: `${this.id}m${m}`, maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: W, height: H }, defs);
+      sv('rect', { width: W, height: H, fill: '#fff' }, mask);
+      for (let i = 0; i < n; i++) if (!((m >> i) & 1)) this.nodes[i].push(sv('circle', { fill: '#000' }, mask));
+      const g = sv('g', { mask: `url(#${this.id}m${m})`, class: 'vz-reg' }, this.svg);
+      g.style.opacity = 0;
+      let inner = g;
+      for (let i = 0; i < n; i++) if ((m >> i) & 1) inner = sv('g', { 'clip-path': `url(#${this.id}c${i})` }, inner);
+      const rect = sv('rect', { x: UR.x, y: UR.y, width: this.uw, height: this.uh, rx: 10, fill: ANS }, inner);
+      this.regions.push({ g, rect });
+    }
+    this.outl = []; this.lbls = [];
+    for (let i = 0; i < n; i++) { const o = sv('circle', { class: `vz-o k${i}`, fill: 'none' }, this.svg); this.outl.push(o); this.nodes[i].push(o); }
+    for (let i = 0; i < n; i++) this.lbls.push(sv('text', { class: `vz-l k${i}`, 'text-anchor': 'middle' }, this.svg));
+    if (U) { const t = sv('text', { x: 26, y: 36, class: 'vz-l ku' }, this.svg); t.textContent = 'U'; }
+    this.tok = new Tokens(this.svg);
+    this.cur = null;
+  }
+  geom(circles) {
+    circles.forEach((c, i) => {
+      this.nodes[i].forEach(nd => setC(nd, c));
+      this.outl[i].classList.toggle('dash', !!c.dashed);
+      const L = this.lbls[i];
+      L.textContent = c.label != null ? c.label : 'ABC'[i];
+      L.setAttribute('x', c.lx); L.setAttribute('y', c.ly);
+    });
+    this.cur = circles;
+  }
+  fill(fn) {
+    this.regions.forEach((r, m) => {
+      const col = fn ? fn(m) : null;
+      if (col) { r.rect.setAttribute('fill', col === 'HATCH' ? `url(#${this.id}h)` : col); r.g.style.opacity = 1; }
+      else r.g.style.opacity = 0;
+    });
+  }
+  regionAt(e) {
+    const p = svgPoint(this.svg, e);
+    if (this.U && (p.x < UR.x || p.x > UR.x + this.uw || p.y < UR.y || p.y > UR.y + this.uh)) return null;
+    let m = 0;
+    this.cur.forEach((c, i) => { if ((p.x - c.cx) ** 2 + (p.y - c.cy) ** 2 <= c.r * c.r) m |= 1 << i; });
+    return m;
+  }
+}
+
+const L2 = {
+  overlap:  { c: [[150, 140, 90], [250, 140, 90]],  a: { 1: [104, 140, 2], 3: [200, 140, 1], 2: [296, 140, 2] } },
+  AinB:     { c: [[168, 144, 60], [214, 140, 112]], a: { 3: [168, 148, 3], 2: [290, 140, 2] } },
+  BinA:     { c: [[186, 140, 112], [232, 144, 60]], a: { 3: [232, 148, 3], 1: [110, 140, 2] } },
+  equal:    { c: [[200, 140, 100], [200, 140, 100]], a: { 3: [200, 140, 3] } },
+  disjoint: { c: [[108, 140, 86], [292, 140, 86]],  a: { 1: [108, 140, 2], 2: [292, 140, 2] } },
+  Aempty:   { c: [[146, 140, 24], [224, 140, 108]], a: { 2: [258, 140, 3] } },
+  Bempty:   { c: [[176, 140, 108], [254, 140, 24]], a: { 1: [142, 140, 3] } },
+  empty:    { c: [[168, 140, 28], [232, 140, 28]],  a: {} },
+};
+function rel2(A, B) {
+  if (!A.size && !B.size) return 'empty';
+  if (!A.size) return 'Aempty';
+  if (!B.size) return 'Bempty';
+  const ab = subset(A, B), ba = subset(B, A);
+  if (ab && ba) return 'equal';
+  if (ab) return 'AinB';
+  if (ba) return 'BinA';
+  if (![...A].some(x => B.has(x))) return 'disjoint';
+  return 'overlap';
+}
+function geom2(rel) {
+  const g = L2[rel];
+  const c = g.c.map(q => ({ cx: q[0], cy: q[1], r: q[2] }));
+  c[0].lx = c[0].cx - c[0].r * 0.72 - 8; c[0].ly = c[0].cy - c[0].r * 0.72 - 4;
+  c[1].lx = c[1].cx + c[1].r * 0.72 + 8; c[1].ly = c[1].cy - c[1].r * 0.72 - 4;
+  if (rel === 'AinB') { c[0].lx = c[0].cx; c[0].ly = c[0].cy - c[0].r + 24; }
+  if (rel === 'BinA') { c[1].lx = c[1].cx; c[1].ly = c[1].cy - c[1].r + 24; }
+  if (rel === 'equal') { c[0].label = 'A = B'; c[0].lx = 200; c[0].ly = 32; c[1].label = ''; c[1].dashed = true; }
+  if (rel === 'disjoint') { c[0].lx = 108; c[0].ly = 44; c[1].lx = 292; c[1].ly = 44; }
+  if (rel === 'Aempty' || rel === 'empty') Object.assign(c[0], { dashed: true, label: 'A = φ', lx: c[0].cx, ly: c[0].cy - c[0].r - 10 });
+  if (rel === 'Bempty' || rel === 'empty') Object.assign(c[1], { dashed: true, label: 'B = φ', lx: c[1].cx, ly: c[1].cy - c[1].r - 10 });
+  return c;
+}
+const GEOM3 = [
+  { cx: 160, cy: 118, r: 80, lx: 80, ly: 50 },
+  { cx: 240, cy: 118, r: 80, lx: 320, ly: 50 },
+  { cx: 200, cy: 186, r: 80, lx: 110, ly: 268 },
+];
+function placeTokens(groups, anchors, outsideY) {
+  const out = [];
+  Object.keys(groups).forEach(k => {
+    const m = +k, items = groups[k];
+    if (!items.length) return;
+    if (m === 0) { items.forEach((e, i) => out.push(Object.assign({}, e, { x: 40 + 30 * i, y: outsideY || 260 }))); return; }
+    const an = anchors[m]; if (!an) return;
+    let [ax, ay, cols] = an;
+    cols = Math.min(cols, items.length);
+    const rows = Math.ceil(items.length / cols);
+    items.forEach((e, i) => {
+      const r = Math.floor(i / cols), c = i % cols;
+      out.push(Object.assign({}, e, { x: ax + (c - (cols - 1) / 2) * 30, y: ay + (r - (rows - 1) / 2) * 27 }));
+    });
+  });
+  return out;
+}
+function show2(vz, A, B, o = {}) {
+  const rel = o.layout || rel2(A, B);
+  vz.geom(geom2(rel));
+  vz.fill(o.fill || null);
+  const pool = o.universe || uniq([...A, ...B]).sort((a, b) => a - b);
+  const groups = { 0: [], 1: [], 2: [], 3: [] };
+  pool.forEach(v => {
+    const m = (A.has(v) ? 1 : 0) | (B.has(v) ? 2 : 0);
+    if (m === 0 && !o.universe) return;
+    groups[m].push({ v, cls: o.cls ? o.cls(v, m) : '' });
+  });
+  vz.tok.set(placeTokens(groups, L2[rel].a, vz.H - 20));
+  return rel;
+}
+function selRow(key, pool, S) {
+  return `<div class="sel"><span class="sel-l" style="color:var(--${key})">${key}</span>${pool.map(v => `<button class="tg ${S.has(v) ? 'on' + key : ''}" data-s="${key}" data-v="${v}">${v}</button>`).join('')}</div>`;
+}
+
+
+/* =====================================================================
+   Chapter 3 — Trigonometric Functions
+   ===================================================================== */
+document.head.insertAdjacentHTML('beforeend', `<style>
+  .ptab { border-collapse: collapse; margin: 0.3em auto 0.2em; }
+  .ptab th, .ptab td { border: 1px solid #CBD5E1; padding: 0.16em 0.55em; text-align: center; font-family: var(--math); font-size: 0.92em; color: var(--ink); }
+  .ptab th { background: #F8F4EA; font-weight: 700; }
+  .minis { display: grid; gap: 0.5em; }
+  .minis svg { width: 100%; height: auto; max-height: 8em; display: block; }
+  .minis .fc { font-size: 0.86em; }
+  .mw { font-family: var(--math); font-size: 1.06em; }
+  .fig svg.pl { max-height: 9em; }
+  .six { display: grid; grid-template-columns: repeat(3, auto); gap: 0.1em 1em; justify-content: start; font-family: var(--math); }
+  .six .pos { color: var(--A); font-weight: 700; } .six .neg { color: var(--red); font-weight: 700; } .six .nd { color: var(--mut); }
+  .idf { font-family: var(--math); line-height: 1.7; }
+  .exl .m { white-space: normal; }
+  .tabs2 { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 0.8em; }
+</style>`);
+
+const C_A = '#0F766E', C_B = '#1E3A8A', C_F = '#B45309', C_R = '#BE123C', AR = '#92400E';
+const Mw = s => `<span class="mw">${s}</span>`;
+const PI = Math.PI, R2D = 180 / PI;
+let PID = 0;
+
+/* ---------- numbers ---------- */
+const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
+/* degrees to a multiple of π, e.g. 135 → 3π/4 */
+function radStr(deg) {
+  if (deg === 0) return '0';
+  const g = gcd(Math.abs(deg), 180), n = deg / g, d = 180 / g;
+  return `${n === 1 ? '' : n === -1 ? '−' : num(n)}π${d === 1 ? '' : '/' + d}`;
+}
+const cl = v => (Math.abs(v) < 1e-12 ? 0 : v);
+const T = {
+  sin: d => cl(Math.sin(d / R2D)), cos: d => cl(Math.cos(d / R2D)),
+  tan: d => { const c = T.cos(d); return c === 0 ? NaN : T.sin(d) / c; },
+  cot: d => { const s = T.sin(d); return s === 0 ? NaN : T.cos(d) / s; },
+  sec: d => { const c = T.cos(d); return c === 0 ? NaN : 1 / c; },
+  cosec: d => { const s = T.sin(d); return s === 0 ? NaN : 1 / s; },
+};
+const S3 = Math.sqrt(3), S2 = Math.SQRT2, S6 = Math.sqrt(6);
+const EXACT = [['0', 0], ['1/2', 0.5], ['1/√2', 1 / S2], ['√3/2', S3 / 2], ['1', 1], ['√3', S3], ['1/√3', 1 / S3], ['2', 2], ['2/√3', 2 / S3], ['√2', S2],
+  ['(√6 + √2)/4', (S6 + S2) / 4], ['(√6 − √2)/4', (S6 - S2) / 4], ['2 + √3', 2 + S3], ['2 − √3', 2 - S3], ['√6/2', S6 / 2], ['3/2', 1.5], ['1/4', 0.25], ['3/4', 0.75],
+  ['√3 + 1', S3 + 1], ['√3 − 1', S3 - 1], ['(√3 + 1)/2', (S3 + 1) / 2], ['(√3 − 1)/2', (S3 - 1) / 2], ['3', 3], ['4', 4], ['1/8', 0.125]];
+/* a value written exactly where it is a familiar surd, otherwise to four places */
+function ex(v) {
+  if (!Number.isFinite(v) || Math.abs(v) > 1e8) return 'not defined';
+  const a = Math.abs(v), m = EXACT.find(e => Math.abs(e[1] - a) < 1e-9);
+  if (m) return (v < 0 && m[1] !== 0 ? '−' : '') + m[0];
+  return (v < 0 ? '−' : '') + String(Math.round(a * 10000) / 10000);
+}
+const norm = d => ((d % 360) + 360) % 360;
+const quad = d => { const n = norm(d); return n % 90 === 0 ? 0 : Math.floor(n / 90) + 1; };
+const QN = ['on an axis', 'Quadrant I', 'Quadrant II', 'Quadrant III', 'Quadrant IV'];
+
+/* ---------- a coordinate plane ---------- */
+function plane(xr, yr, H = 250) {
+  const W = 400, [x0, x1] = xr, [y0, y1] = yr, pl = 24, pr = 10, pt = 10, pb = 20, id = 'cl' + (++PID);
+  const X = x => pl + (x - x0) / (x1 - x0) * (W - pl - pr);
+  const Y = y => H - pb - (y - y0) / (y1 - y0) * (H - pt - pb);
+  const toX = px => x0 + (px - pl) / (W - pl - pr) * (x1 - x0);
+  const defs = `<defs><clipPath id="${id}"><rect x="${pl}" y="${pt}" width="${W - pl - pr}" height="${H - pt - pb}"/></clipPath></defs>`;
+  const fs = H < 220 ? 14 : 12;
+  /* grid at multiples of π/2 along x, whole numbers along y */
+  function axes(labels = true) {
+    let s = '';
+    for (let k = Math.ceil(x0 / (PI / 2)); k * PI / 2 <= x1; k++) s += `<line x1="${X(k * PI / 2)}" y1="${Y(y0)}" x2="${X(k * PI / 2)}" y2="${Y(y1)}" stroke="#ECE5D3"/>`;
+    for (let y = Math.ceil(y0); y <= y1; y++) s += `<line x1="${X(x0)}" y1="${Y(y)}" x2="${X(x1)}" y2="${Y(y)}" stroke="#ECE5D3"/>`;
+    s += `<line x1="${X(x0)}" y1="${Y(0)}" x2="${X(x1)}" y2="${Y(0)}" stroke="#334155" stroke-width="1.4"/><line x1="${X(0)}" y1="${Y(y0)}" x2="${X(0)}" y2="${Y(y1)}" stroke="#334155" stroke-width="1.4"/>`;
+    if (labels) {
+      for (let k = Math.ceil(x0 / (PI / 2)); k * PI / 2 <= x1; k++) if (k) s += `<text x="${X(k * PI / 2)}" y="${Y(0) + 15}" text-anchor="middle" font-size="${fs}" fill="#334155">${radStr(k * 90)}</text>`;
+      for (let y = Math.ceil(y0); y <= y1; y++) if (y) s += `<text x="${X(0) - 5}" y="${Y(y) + 4}" text-anchor="end" font-size="${fs}" fill="#334155">${num(y)}</text>`;
+    }
+    return s;
+  }
+  function curve(f, o = {}) {
+    const n = 700, brk = o.brk || (y1 - y0) * 0.6;
+    let d = '', prev = null;
+    for (let i = 0; i <= n; i++) {
+      const x = x0 + (x1 - x0) * i / n, y = f(x);
+      if (!Number.isFinite(y) || Math.abs(y) > 60) { prev = null; continue; }
+      if (prev !== null && Math.abs(y - prev) > brk) prev = null;
+      d += `${prev === null ? 'M' : 'L'}${X(x).toFixed(1)} ${Y(y).toFixed(1)}`;
+      prev = y;
+    }
+    return `<path d="${d}" fill="none" stroke="${o.c || C_F}" stroke-width="${o.w || 2.6}"${o.dash ? ' stroke-dasharray="7 6"' : ''} stroke-linejoin="round" stroke-linecap="round" clip-path="url(#${id})"/>`;
+  }
+  const dot = (x, y, col, r = 5) => `<circle cx="${X(x)}" cy="${Y(y)}" r="${r}" fill="${col}" stroke="#fff" stroke-width="1.5"/>`;
+  const vline = (x, col) => `<line x1="${X(x)}" y1="${Y(y0)}" x2="${X(x)}" y2="${Y(y1)}" stroke="${col}" stroke-width="1.4" stroke-dasharray="4 4"/>`;
+  return { W, H, X, Y, toX, defs, axes, curve, dot, vline, x0, x1, y0, y1 };
+}
+const RF = { sin: Math.sin, cos: Math.cos, tan: Math.tan, cot: x => 1 / Math.tan(x), sec: x => 1 / Math.cos(x), cosec: x => 1 / Math.sin(x) };
+const mini = (k, cap) => {
+  const P = plane([-2 * PI, 2 * PI], [-2.5, 2.5], 240);
+  return `<div><svg viewBox="0 0 400 240" role="img" aria-label="Graph of ${k} x">${P.defs}${P.axes(false)}${P.curve(RF[k], { w: 4.5 })}</svg><div class="fc">${cap}</div></div>`;
+};
+
+/* ---------- the unit circle ---------- */
+function unit(H = 290, R = 112) {
+  const cx = 200, cy = H / 2;
+  const pt = d => [cx + R * Math.cos(d / R2D), cy - R * Math.sin(d / R2D)];
+  const base = `<line x1="${cx - R - 34}" y1="${cy}" x2="${cx + R + 34}" y2="${cy}" stroke="#334155" stroke-width="1.3"/>
+    <line x1="${cx}" y1="${cy - R - 18}" x2="${cx}" y2="${cy + R + 18}" stroke="#334155" stroke-width="1.3"/>
+    <circle cx="${cx}" cy="${cy}" r="${R}" fill="rgba(15,118,110,0.04)" stroke="#334155" stroke-width="1.8"/>
+    <text x="${cx + R + 6}" y="${cy + 16}" font-size="13" fill="#334155">1</text><text x="${cx - R - 20}" y="${cy + 16}" font-size="13" fill="#334155">−1</text>
+    <text x="${cx + 6}" y="${cy - R - 4}" font-size="13" fill="#334155">1</text><text x="${cx + 6}" y="${cy + R + 14}" font-size="13" fill="#334155">−1</text>`;
+  /* the turn from 0 to d, drawn as a small arc with an arrow */
+  const arc = (d, col = AR, r = 30) => {
+    if (d === 0) return '';
+    const n = Math.max(8, Math.ceil(Math.abs(d) / 4)), pts = [];
+    for (let i = 0; i <= n; i++) { const t = d * i / n, rr = r + 6 * Math.abs(t) / 360; pts.push(`${(cx + rr * Math.cos(t / R2D)).toFixed(1)},${(cy - rr * Math.sin(t / R2D)).toFixed(1)}`); }
+    const id = 'ua' + (++PID);
+    return `<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="${col}"/></marker></defs><polyline points="${pts.join(' ')}" fill="none" stroke="${col}" stroke-width="2" marker-end="url(#${id})"/>`;
+  };
+  return { cx, cy, R, pt, base, arc, H };
+}
+
+/* =====================================================================
+   Figures for the concept pages
+   ===================================================================== */
+const FIGS = {
+  angle: h => {
+    const one = (ox, d, lab, col) => {
+      const ex2 = ox + 120 * Math.cos(d / R2D), ey = 100 - 120 * Math.sin(d / R2D), id = 'fa' + (++PID), pts = [];
+      for (let i = 0; i <= 30; i++) { const t = d * i / 30; pts.push(`${(ox + 38 * Math.cos(t / R2D)).toFixed(1)},${(100 - 38 * Math.sin(t / R2D)).toFixed(1)}`); }
+      return `<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="${col}"/></marker></defs>
+        <line x1="${ox}" y1="100" x2="${ox + 130}" y2="100" stroke="${C_A}" stroke-width="3"/><line x1="${ox}" y1="100" x2="${ex2}" y2="${ey}" stroke="${C_B}" stroke-width="3"/>
+        <polyline points="${pts.join(' ')}" fill="none" stroke="${col}" stroke-width="2.2" marker-end="url(#${id})"/>
+        <circle cx="${ox}" cy="100" r="4" fill="#334155"/><text x="${ox + 48}" y="${d > 0 ? 82 : 128}" font-family="Cambria Math, serif" font-size="17" font-weight="700" fill="${col}">${lab}</text>`;
+    };
+    h.innerHTML = `<svg viewBox="0 0 400 200" class="pl" role="img" aria-label="A positive and a negative angle">
+      ${one(30, 60, '+60°', AR)}${one(230, -45, '−45°', C_R)}
+      <text x="40" y="190" font-size="13" fill="${C_A}">initial side</text><text x="96" y="22" font-size="13" fill="${C_B}">terminal side</text></svg>
+      <div class="figcap"><b>Fig. 3.1</b> Anticlockwise turns are positive, clockwise turns negative.</div>`;
+  },
+  radian: h => {
+    const u = unit(220, 90), [px, py] = u.pt(1 * R2D), id = 'fr' + (++PID), pts = [];
+    for (let i = 0; i <= 30; i++) { const [x, y] = u.pt(R2D * i / 30); pts.push(`${x.toFixed(1)},${y.toFixed(1)}`); }
+    h.innerHTML = `<svg viewBox="0 0 400 220" class="pl" role="img" aria-label="An arc equal to the radius subtends one radian">
+      <circle cx="${u.cx}" cy="${u.cy}" r="90" fill="rgba(15,118,110,0.04)" stroke="#334155" stroke-width="1.8"/>
+      <line x1="${u.cx}" y1="${u.cy}" x2="${u.cx + 90}" y2="${u.cy}" stroke="${C_B}" stroke-width="2.4"/><line x1="${u.cx}" y1="${u.cy}" x2="${px}" y2="${py}" stroke="${C_B}" stroke-width="2.4"/>
+      <polyline points="${pts.join(' ')}" fill="none" stroke="${C_F}" stroke-width="6" stroke-linecap="round"/>
+      <text x="${u.cx + 44}" y="${u.cy + 18}" font-family="Cambria Math, serif" font-size="17" font-weight="700" fill="${C_B}">r</text>
+      <text x="${u.cx + 104}" y="${u.cy - 40}" font-family="Cambria Math, serif" font-size="17" font-weight="700" fill="${C_F}">arc = r</text>
+      <text x="${u.cx + 16}" y="${u.cy - 10}" font-family="Cambria Math, serif" font-size="15" font-weight="700" fill="${AR}">1 rad</text></svg>
+      <div class="figcap"><b>Fig. 3.2</b> An arc as long as the radius subtends one radian at the centre.</div>`;
+  },
+  conv: h => {
+    const tab = D => `<table class="ptab"><tr><th>degrees</th>${D.map(d => `<td>${d}°</td>`).join('')}</tr><tr><th>radians</th>${D.map(d => `<td>${radStr(d)}</td>`).join('')}</tr></table>`;
+    h.innerHTML = `<div class="tabs2">${tab([0, 30, 45, 60])}${tab([90, 180, 270, 360])}</div>
+      <div class="figcap"><b>Fig. 3.3</b> Angles that come up again and again.</div>`;
+  },
+  unit: h => {
+    const u = unit(230, 92), d = 50, [px, py] = u.pt(d);
+    h.innerHTML = `<svg viewBox="0 0 400 230" class="pl" role="img" aria-label="The point P on the unit circle has coordinates cos x and sin x">${u.base}
+      ${u.arc(d)}<line x1="${u.cx}" y1="${u.cy}" x2="${px}" y2="${py}" stroke="#334155" stroke-width="1.6"/>
+      <line x1="${u.cx}" y1="${u.cy}" x2="${px}" y2="${u.cy}" stroke="${C_A}" stroke-width="5"/><line x1="${px}" y1="${u.cy}" x2="${px}" y2="${py}" stroke="${C_B}" stroke-width="5"/>
+      <circle cx="${px}" cy="${py}" r="6" fill="${C_F}"/><text x="${px + 9}" y="${py - 6}" font-family="Cambria Math, serif" font-size="16" font-weight="700" fill="${C_F}">P(cos x, sin x)</text>
+      <text x="${u.cx + 8}" y="${u.cy + 18}" font-family="Cambria Math, serif" font-size="15" font-weight="700" fill="${C_A}">cos x</text>
+      <text x="${px + 6}" y="${(u.cy + py) / 2 + 16}" font-family="Cambria Math, serif" font-size="15" font-weight="700" fill="${C_B}">sin x</text>
+      <text x="${u.cx + 34}" y="${u.cy - 6}" font-family="Cambria Math, serif" font-size="15" font-weight="700" fill="${AR}">x</text></svg>
+      <div class="figcap"><b>Fig. 3.4</b> Turn through x from (1, 0): the point reached is (cos x, sin x).</div>`;
+  },
+  signs: h => {
+    const q = (x, y, t, s) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Cambria Math, serif" font-size="17" font-weight="700" fill="${C_A}">${t}</text><text x="${x}" y="${y + 22}" text-anchor="middle" font-size="13" fill="#475569">${s}</text>`;
+    h.innerHTML = `<svg viewBox="0 0 400 200" class="pl" role="img" aria-label="Signs of the trigonometric functions in each quadrant">
+      <line x1="40" y1="100" x2="360" y2="100" stroke="#334155" stroke-width="1.4"/><line x1="200" y1="10" x2="200" y2="190" stroke="#334155" stroke-width="1.4"/>
+      ${q(285, 50, 'all six', 'Quadrant I')}${q(115, 50, 'sin, cosec', 'Quadrant II')}${q(115, 140, 'tan, cot', 'Quadrant III')}${q(285, 140, 'cos, sec', 'Quadrant IV')}</svg>
+      <div class="figcap"><b>Fig. 3.5</b> The functions that are positive in each quadrant; the rest are negative there.</div>`;
+  },
+  graphs: h => {
+    h.innerHTML = `<div class="minis" style="grid-template-columns:repeat(3,1fr)">${mini('sin', 'sin x')}${mini('cos', 'cos x')}${mini('tan', 'tan x')}</div>
+      <div class="figcap"><b>Fig. 3.6</b> On [−2π, 2π]: sine and cosine repeat every 2π, tangent every π.</div>`;
+  },
+  allied: h => {
+    const u = unit(230, 92), d = 35, [px, py] = u.pt(d), [qx, qy] = u.pt(-d), [rx, ry] = u.pt(180 - d);
+    const lab = (x, y, t, c, a = 'start') => `<text x="${x}" y="${y}" text-anchor="${a}" font-family="Cambria Math, serif" font-size="15" font-weight="700" fill="${c}">${t}</text>`;
+    h.innerHTML = `<svg viewBox="0 0 400 230" class="pl" role="img" aria-label="Reflections of P give the points for minus x and pi minus x">${u.base}
+      <line x1="${px}" y1="${py}" x2="${qx}" y2="${qy}" stroke="${C_R}" stroke-dasharray="5 4" stroke-width="1.6"/><line x1="${px}" y1="${py}" x2="${rx}" y2="${ry}" stroke="${C_B}" stroke-dasharray="5 4" stroke-width="1.6"/>
+      <circle cx="${px}" cy="${py}" r="6" fill="${C_F}"/><circle cx="${qx}" cy="${qy}" r="6" fill="${C_R}"/><circle cx="${rx}" cy="${ry}" r="6" fill="${C_B}"/>
+      ${lab(px + 9, py - 4, 'x', C_F)}${lab(qx + 9, qy + 14, '−x', C_R)}${lab(rx - 9, ry - 4, 'π − x', C_B, 'end')}</svg>
+      <div class="figcap"><b>Fig. 3.7</b> −x mirrors x in the x-axis; π − x mirrors it in the y-axis.</div>`;
+  },
+  sum: h => {
+    const u = unit(240, 96), x = 70, y = 35, P = [u.pt(x), u.pt(-y), u.pt(x + y), u.pt(0)];
+    const lab = ([a, b], t, dx, dy) => `<text x="${a + dx}" y="${b + dy}" font-family="Cambria Math, serif" font-size="14" font-weight="700" fill="#0F172A">${t}</text>`;
+    h.innerHTML = `<svg viewBox="0 0 400 240" class="pl" role="img" aria-label="Four points on the unit circle used to prove the formula for cos of x plus y">${u.base}
+      <line x1="${P[0][0]}" y1="${P[0][1]}" x2="${P[1][0]}" y2="${P[1][1]}" stroke="${C_A}" stroke-width="2.6"/><line x1="${P[2][0]}" y1="${P[2][1]}" x2="${P[3][0]}" y2="${P[3][1]}" stroke="${C_B}" stroke-width="2.6"/>
+      ${P.map(([a, b]) => `<circle cx="${a}" cy="${b}" r="5" fill="${C_F}"/>`).join('')}
+      ${lab(P[0], 'P₁ (x)', 6, -6)}${lab(P[1], 'P₂ (−y)', 6, 16)}${lab(P[2], 'P₃ (x + y)', -84, -6)}${lab(P[3], 'P₄ (0)', 8, -6)}</svg>
+      <div class="figcap"><b>Fig. 3.8</b> Arcs P₂P₁ and P₄P₃ both span the angle x + y, so the two chords are equal.</div>`;
+  },
+  double: h => {
+    const P = plane([-PI, 2 * PI], [-2.2, 2.2], 190);
+    h.innerHTML = `<svg viewBox="0 0 400 190" class="pl" role="img" aria-label="Graphs of sin x, sin 2x and 2 sin x">${P.defs}${P.axes()}
+      ${P.curve(Math.sin, { c: C_A, dash: true, w: 2 })}${P.curve(x => 2 * Math.sin(x), { c: '#94A3B8', dash: true, w: 2 })}${P.curve(x => Math.sin(2 * x), { w: 3 })}</svg>
+      <div class="figcap"><b>Fig. 3.9</b> sin 2x (gold) is a faster wave, not the taller wave 2 sin x (grey); sin x is teal.</div>`;
+  },
+  sumprod: h => {
+    const P = plane([-PI, 2 * PI], [-2.2, 2.2], 190);
+    h.innerHTML = `<svg viewBox="0 0 400 190" class="pl" role="img" aria-label="cos 3x plus cos x drawn on top of 2 cos 2x cos x">${P.defs}${P.axes()}
+      ${P.curve(x => 2 * Math.cos(x), { c: '#94A3B8', dash: true, w: 1.6 })}${P.curve(x => -2 * Math.cos(x), { c: '#94A3B8', dash: true, w: 1.6 })}
+      ${P.curve(x => Math.cos(3 * x) + Math.cos(x), { w: 3.4 })}${P.curve(x => 2 * Math.cos(2 * x) * Math.cos(x), { c: C_B, dash: true, w: 2 })}</svg>
+      <div class="figcap"><b>Fig. 3.10</b> cos 3x + cos x (gold) and 2 cos 2x cos x (blue dashes) are one curve, held inside ±2 cos x.</div>`;
+  },
+};
+
+/* =====================================================================
+   Activities
+   ===================================================================== */
+
+/* 3.1 — turning a ray */
+function simAngle(el) {
+  const init = () => ({ d: 60 });
+  let st = init();
+  const goals = [
+    { id: 't1', text: `Make an angle of ${M('−90°')}.`, test: s => s.d === -90, why: 'A quarter turn clockwise.' },
+    { id: 't2', text: 'Make an angle of more than one full turn that ends in Quadrant II.', test: s => Math.abs(s.d) > 360 && quad(s.d) === 2, why: 'For example 495° = 360° + 135°.' },
+    { id: 't3', text: `Make a negative angle with the same terminal side as ${M('90°')}.`, test: s => s.d < 0 && norm(s.d) === 90, why: '−270° and 90° differ by one full turn.' },
+  ];
+  el.innerHTML = `<div class="xt">Turning a ray</div>
+    <div class="row c">${[-45, -15, 15, 45].map(v => `<button class="btn mth" data-d="${v}">${v > 0 ? '+' : '−'}${Math.abs(v)}°</button>`).join('')}</div>
+    <svg viewBox="0 0 400 270" class="vz" role="img" aria-label="A ray turned through the chosen angle"></svg>
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg');
+  function draw() {
+    const cx = 200, cy = 135, d = st.d, pts = [], id = 'sa' + (++PID);
+    const n = Math.max(2, Math.ceil(Math.abs(d) / 3));
+    for (let i = 0; i <= n; i++) { const t = d * i / n, r = 34 + 16 * Math.abs(t) / 360; pts.push(`${(cx + r * Math.cos(t / R2D)).toFixed(1)},${(cy - r * Math.sin(t / R2D)).toFixed(1)}`); }
+    const ex2 = cx + 150 * Math.cos(d / R2D), ey = cy - 120 * Math.sin(d / R2D) * 1.0;
+    const tx = cx + 125 * Math.cos(d / R2D), ty = cy - 112 * Math.sin(d / R2D);
+    svg.innerHTML = `<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="${d < 0 ? C_R : AR}"/></marker></defs>
+      <line x1="20" y1="${cy}" x2="380" y2="${cy}" stroke="#E2D8C3"/><line x1="${cx}" y1="10" x2="${cx}" y2="260" stroke="#E2D8C3"/>
+      ${['I', 'II', 'III', 'IV'].map((q, k) => `<text x="${[330, 70, 70, 330][k]}" y="${[40, 40, 245, 245][k]}" text-anchor="middle" font-size="14" fill="#B8A98A">${q}</text>`).join('')}
+      <line x1="${cx}" y1="${cy}" x2="${cx + 165}" y2="${cy}" stroke="${C_A}" stroke-width="3.5"/>
+      ${d ? `<polyline points="${pts.join(' ')}" fill="none" stroke="${d < 0 ? C_R : AR}" stroke-width="2.4" marker-end="url(#${id})"/>` : ''}
+      <line x1="${cx}" y1="${cy}" x2="${ex2}" y2="${ey}" stroke="${C_B}" stroke-width="3.5"/>
+      <circle cx="${cx}" cy="${cy}" r="4.5" fill="#334155"/><text x="${tx}" y="${ty}" text-anchor="middle" font-family="Cambria Math, serif" font-size="17" font-weight="700" fill="${C_B}">${num(d)}°</text>`;
+    const turns = Math.abs(d) / 360;
+    el.querySelector('[data-out]').innerHTML = `${M(`${num(d)}° = ${radStr(d)}`)} &nbsp; ${turns >= 1 ? `${Math.floor(turns)} full turn${turns >= 2 ? 's' : ''} and more, ` : ''}${d < 0 ? 'clockwise' : d > 0 ? 'anticlockwise' : 'no turn'}<br>Ends where ${M(norm(d) + '°')} does: ${QN[quad(d)]}.`;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { st = init(); draw(); return; }
+    const b = e.target.closest('[data-d]'); if (!b) return;
+    st.d = Math.max(-720, Math.min(720, st.d + +b.dataset.d)); draw();
+  });
+  draw();
+}
+
+/* 3.2 — arc length */
+function simArc(el) {
+  const init = () => ({ r: 2, th: 1.5 });
+  let st = init();
+  const piK = th => [0.5, 1, 2].find(k => Math.abs(th - k * PI) < 1e-9);
+  const thS = th => { const k = piK(th); return k ? (k === 0.5 ? 'π/2' : k === 1 ? 'π' : '2π') : num(th); };
+  const lS = (r, th) => { const k = piK(th); if (!k) return num(Math.round(r * th * 100) / 100); const c = r * k; return Number.isInteger(c) ? `${c === 1 ? '' : c}π` : `${r}π/2`; };
+  const goals = [
+    { id: 'a1', text: 'Make the arc exactly as long as the radius.', test: s => s.th === 1, why: 'That angle is 1 radian, a little under 60°.' },
+    { id: 'a2', text: 'Make a half circle and read its length.', test: s => piK(s.th) === 1, why: 'l = πr: half the circumference 2πr.' },
+    { id: 'a3', text: `Make an arc of length ${M('6')}.`, test: s => Math.abs(s.r * s.th - 6) < 1e-9, why: 'r = 2, θ = 3; r = 3, θ = 2; or r = 4, θ = 1.5.' },
+  ];
+  const stepper = (k, v) => `<span class="step"><button data-s="${k}" data-v="-1" aria-label="decrease">−</button><span>${v}</span><button data-s="${k}" data-v="1" aria-label="increase">+</button></span>`;
+  el.innerHTML = `<div class="xt">Arc length</div><div data-ctl></div>
+    <svg viewBox="0 0 400 270" class="vz" role="img" aria-label="A circle with the chosen arc"></svg><div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg');
+  function draw() {
+    el.querySelector('[data-ctl]').innerHTML = `<div class="row c"><span class="lbl">${M('r')}</span>${stepper('r', st.r)}<span style="width:0.8em"></span><span class="lbl">${M('θ')}</span>${stepper('th', thS(st.th))}</div>
+      <div class="row c">${['π/2', 'π', '2π'].map((t, k) => `<button class="btn mth" data-pi="${[0.5, 1, 2][k]}">θ = ${t}</button>`).join('')}</div>`;
+    const cx = 200, cy = 135, R = st.r * 30, pts = [], n = 80;
+    for (let i = 0; i <= n; i++) { const t = st.th * i / n; pts.push(`${(cx + R * Math.cos(t)).toFixed(1)},${(cy - R * Math.sin(t)).toFixed(1)}`); }
+    const ex2 = cx + R * Math.cos(st.th), ey = cy - R * Math.sin(st.th), mid = st.th / 2;
+    let rules = '';
+    for (let k = 0; k * st.r < st.r * st.th - 1e-9 && k < 7; k++) {   /* radius-length pieces laid along the arc */
+      const a = k + 0.0, [x1, y1] = [cx + (R + 10) * Math.cos(a), cy - (R + 10) * Math.sin(a)];
+      rules += `<line x1="${cx + (R + 4) * Math.cos(a)}" y1="${cy - (R + 4) * Math.sin(a)}" x2="${x1}" y2="${y1}" stroke="${C_B}" stroke-width="2"/>`;
+    }
+    svg.innerHTML = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="rgba(15,118,110,0.04)" stroke="#94A3B8" stroke-width="1.6"/>
+      <line x1="${cx}" y1="${cy}" x2="${cx + R}" y2="${cy}" stroke="${C_B}" stroke-width="2.4"/><line x1="${cx}" y1="${cy}" x2="${ex2}" y2="${ey}" stroke="${C_B}" stroke-width="2.4"/>
+      <polyline points="${pts.join(' ')}" fill="none" stroke="${C_F}" stroke-width="6" stroke-linecap="round"/>${rules}
+      <text x="${cx + R / 2}" y="${cy + 17}" text-anchor="middle" font-family="Cambria Math, serif" font-size="16" font-weight="700" fill="${C_B}">r = ${st.r}</text>
+      <text x="${cx + (R + 24) * Math.cos(mid)}" y="${cy - (R + 24) * Math.sin(mid) + 5}" text-anchor="middle" font-family="Cambria Math, serif" font-size="16" font-weight="700" fill="${C_F}">l</text>
+      <circle cx="${cx}" cy="${cy}" r="4" fill="#334155"/>`;
+    el.querySelector('[data-out]').innerHTML = `${M(`l = rθ = ${st.r} × ${thS(st.th)} = ${lS(st.r, st.th)}`)} &nbsp; <span class="lbl">(${M(`θ ≈ ${Math.round(st.th * R2D * 10) / 10}°`)})</span><br><span class="lbl">Blue ticks mark each radius-length along the arc.</span>`;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { st = init(); draw(); return; }
+    const p = e.target.closest('[data-pi]'); if (p) { st.th = +p.dataset.pi * PI; draw(); return; }
+    const b = e.target.closest('[data-s]'); if (!b) return;
+    const v = +b.dataset.v;
+    if (b.dataset.s === 'r') st.r = Math.max(1, Math.min(4, st.r + v));
+    else st.th = Math.max(0.5, Math.min(6, Math.round(st.th * 2) / 2 + v * 0.5));
+    draw();
+  });
+  draw();
+}
+
+/* 3.3 — degrees and radians on two scales */
+function simConvert(el) {
+  const init = () => ({ d: 90, one: false });
+  let st = init();
+  const goals = [
+    { id: 'v1', text: `Find ${M('135°')} in radians.`, test: s => s.d === 135, why: '135 × π/180 = 3π/4.' },
+    { id: 'v2', text: `Find the angle ${M('5π/3')} in degrees.`, test: s => s.d === 300, why: '(5π/3) × (180/π) = 300°.' },
+    { id: 'v3', text: 'Show where 1 radian sits.', test: s => s.one, why: '1 rad = 180°/π ≈ 57° 16′, just under 60°.' },
+  ];
+  const X = d => 22 + d / 360 * 356;
+  el.innerHTML = `<div class="xt">Degrees and radians</div>
+    <p class="note" style="margin:0 0 0.2em">Click either scale to choose an angle.</p>
+    <svg viewBox="0 0 400 170" class="vz" data-interactive style="cursor:pointer" role="img" aria-label="A degree scale above a radian scale"></svg>
+    <div class="row c"><button class="btn" data-one>Show 1 radian</button></div>
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg');
+  function draw() {
+    let s = `<line x1="${X(0)}" y1="60" x2="${X(360)}" y2="60" stroke="#334155" stroke-width="1.6"/><line x1="${X(0)}" y1="112" x2="${X(360)}" y2="112" stroke="#334155" stroke-width="1.6"/>
+      <text x="${X(0)}" y="20" font-size="12" font-weight="700" fill="${C_A}">degrees</text><text x="${X(0)}" y="162" font-size="12" font-weight="700" fill="${C_B}">radians</text>`;
+    for (let d = 0; d <= 360; d += 15) {
+      const big = d % 45 === 0;
+      s += `<line x1="${X(d)}" y1="${60 - (big ? 7 : 4)}" x2="${X(d)}" y2="60" stroke="#334155"/><line x1="${X(d)}" y1="112" x2="${X(d)}" y2="${112 + (big ? 7 : 4)}" stroke="#334155"/>`;
+      if (big) s += `<text x="${X(d)}" y="44" text-anchor="middle" font-size="12" fill="${C_A}">${d}°</text><text x="${X(d)}" y="${134}" text-anchor="middle" font-size="12" fill="${C_B}">${radStr(d)}</text>`;
+    }
+    if (st.one) { const x1 = X(R2D); s += `<line x1="${x1}" y1="64" x2="${x1}" y2="108" stroke="${C_R}" stroke-width="2" stroke-dasharray="4 3"/><text x="${x1 + 4}" y="90" font-size="12" font-weight="700" fill="${C_R}">1 rad</text>`; }
+    s += `<line x1="${X(st.d)}" y1="56" x2="${X(st.d)}" y2="116" stroke="${C_F}" stroke-width="3"/><circle cx="${X(st.d)}" cy="60" r="5.5" fill="${C_F}"/><circle cx="${X(st.d)}" cy="112" r="5.5" fill="${C_F}"/>`;
+    svg.innerHTML = s;
+    el.querySelector('[data-one]').classList.toggle('on', st.one);
+    el.querySelector('[data-out]').innerHTML = `${M(`${st.d}° = ${st.d} × π/180 = ${radStr(st.d)}`)}${st.d ? ` &nbsp; ${M(`≈ ${Math.round(st.d / R2D * 1000) / 1000}`)}` : ''}${st.one ? `<br>${M('1 rad = 180°/π ≈ 57.3° ≈ 57° 16′')}` : ''}`;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  svg.addEventListener('click', e => { const p = svgPoint(svg, e); st.d = Math.max(0, Math.min(360, Math.round((p.x - 22) / 356 * 360 / 15) * 15)); draw(); });
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { st = init(); draw(); return; }
+    if (e.target.closest('[data-one]')) { st.one = !st.one; draw(); }
+  });
+  draw();
+}
+
+/* 3.4, 3.5 and 3.7 — the unit circle; click it to choose x */
+const ALLIED = {
+  '−x': { q: d => -d, rel: ['−sin x', 'cos x'], line: 'x' },
+  'π − x': { q: d => 180 - d, rel: ['sin x', '−cos x'], line: 'y' },
+  'π + x': { q: d => 180 + d, rel: ['−sin x', '−cos x'], line: 'o' },
+  'π/2 − x': { q: d => 90 - d, rel: ['cos x', 'sin x'], line: 'd' },
+};
+function simUnit(el, cfg) {
+  const init = () => ({ d: cfg.start || 30, op: 'π − x' });
+  let st = init();
+  el.innerHTML = `<div class="xt">${cfg.title}</div>
+    ${cfg.mode === 'allied' ? `<div class="row c">${Object.keys(ALLIED).map(k => `<button class="btn mth" data-op="${k}">${k}</button>`).join('')}</div>` : ''}
+    <p class="note" style="margin:0 0 0.2em">Click the circle to choose x, or step it:
+      <button class="btn mth" data-st="-15">−15°</button> <button class="btn mth" data-st="15">+15°</button></p>
+    <svg viewBox="0 0 400 290" class="vz" data-interactive style="cursor:crosshair" role="img" aria-label="Unit circle"></svg>
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg');
+  const u = unit(290, 112);
+  function draw() {
+    const d = st.d, [px, py] = u.pt(d), c = T.cos(d), s = T.sin(d);
+    let g = u.base + ['I', 'II', 'III', 'IV'].map((q, k) => `<text x="${[350, 50, 50, 350][k]}" y="${[34, 34, 270, 270][k]}" text-anchor="middle" font-size="14" fill="#B8A98A">${q}</text>`).join('') + u.arc(d);
+    if (cfg.mode === 'allied') {
+      const A = ALLIED[st.op], qd = A.q(d), [qx, qy] = u.pt(qd);
+      const L = { x: [40, u.cy, 360, u.cy], y: [u.cx, 14, u.cx, 276], d: [u.cx - 120, u.cy + 120, u.cx + 120, u.cy - 120], o: [px, py, qx, qy] }[A.line];
+      g += `<line x1="${L[0]}" y1="${L[1]}" x2="${L[2]}" y2="${L[3]}" stroke="${C_R}" stroke-width="1.6" stroke-dasharray="6 5"/>
+        <line x1="${u.cx}" y1="${u.cy}" x2="${qx}" y2="${qy}" stroke="${C_R}" stroke-width="1.6"/><circle cx="${qx}" cy="${qy}" r="7" fill="${C_R}"/>
+        <text x="${qx + (qx < u.cx ? -10 : 10)}" y="${qy + (qy < u.cy ? -8 : 18)}" text-anchor="${qx < u.cx ? 'end' : 'start'}" font-family="Cambria Math, serif" font-size="15" font-weight="700" fill="${C_R}">Q (${st.op})</text>`;
+    } else {
+      g += `<line x1="${u.cx}" y1="${u.cy}" x2="${px}" y2="${u.cy}" stroke="${C_A}" stroke-width="5"/><line x1="${px}" y1="${u.cy}" x2="${px}" y2="${py}" stroke="${C_B}" stroke-width="5"/>`;
+    }
+    g += `<line x1="${u.cx}" y1="${u.cy}" x2="${px}" y2="${py}" stroke="#334155" stroke-width="1.6"/><circle cx="${px}" cy="${py}" r="7" fill="${C_F}"/>
+      <text x="${px + (px < u.cx ? -10 : 10)}" y="${py + (py < u.cy ? -8 : 18)}" text-anchor="${px < u.cx ? 'end' : 'start'}" font-family="Cambria Math, serif" font-size="15" font-weight="700" fill="${C_F}">P</text>`;
+    svg.innerHTML = g;
+    el.querySelectorAll('[data-op]').forEach(b => b.classList.toggle('on', b.dataset.op === st.op));
+    const head = `${M(`x = ${num(d)}° = ${radStr(d)}`)} &nbsp; <span class="lbl">${QN[quad(d)]}</span>`;
+    let body;
+    if (cfg.mode === 'six') {
+      const cell = k => { const v = T[k](d); const cls = !Number.isFinite(v) ? 'nd' : v > 0 ? 'pos' : v < 0 ? 'neg' : ''; return `<span class="${cls}">${k} x = ${ex(v)}</span>`; };
+      body = `<div class="six">${['sin', 'cos', 'tan', 'cosec', 'sec', 'cot'].map(cell).join('')}</div>`;
+    } else if (cfg.mode === 'allied') {
+      const A = ALLIED[st.op], qd = A.q(d);
+      body = `${M(`sin(${st.op}) = ${ex(T.sin(qd))} = ${A.rel[0]}`)}<br>${M(`cos(${st.op}) = ${ex(T.cos(qd))} = ${A.rel[1]}`)}`;
+    } else body = `${M(`P = (cos x, sin x) = (${ex(c)}, ${ex(s)})`)}`;
+    el.querySelector('[data-out]').innerHTML = `${head}<br>${body}`;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(cfg.goals, { ...st, c, s }, true);
+  }
+  svg.addEventListener('click', e => {
+    const p = svgPoint(svg, e);
+    st.d = norm(Math.round(Math.atan2(u.cy - p.y, p.x - u.cx) * R2D / 15) * 15);
+    draw();
+  });
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { st = init(); draw(); return; }
+    const b = e.target.closest('[data-st]'); if (b) { st.d = norm(st.d + +b.dataset.st); draw(); return; }
+    const o = e.target.closest('[data-op]'); if (o) { st.op = o.dataset.op; draw(); }
+  });
+  draw();
+}
+const simCircle = el => simUnit(el, {
+  title: 'Sine and cosine on the unit circle', mode: 'basic', start: 60,
+  goals: [
+    { id: 'u1', text: `Find an x with ${M('sin x = 1')}.`, test: s => s.s === 1, why: 'x = π/2: P is at the top, (0, 1).' },
+    { id: 'u2', text: `Find an x with ${M('cos x = −1/2')}.`, test: s => Math.abs(s.c + 0.5) < 1e-9, why: 'x = 2π/3 or 4π/3.' },
+    { id: 'u3', text: `Find an x with ${M('sin x = cos x')}.`, test: s => Math.abs(s.s - s.c) < 1e-9, why: 'x = π/4 or 5π/4: P lies on the line y = x.' },
+  ],
+});
+const simSix = el => simUnit(el, {
+  title: 'All six functions and their signs', mode: 'six', start: 300,
+  goals: [
+    { id: 's1', text: `Find an x with ${M('sin x &gt; 0')} and ${M('cos x &lt; 0')}.`, test: s => s.s > 0 && s.c < 0, why: 'Any x in Quadrant II.' },
+    { id: 's2', text: `Find an x where ${M('tan x')} is not defined.`, test: s => s.c === 0, why: 'cos x = 0: x = π/2 or 3π/2.' },
+    { id: 's3', text: `Find an x in Quadrant III with ${M('tan x = 1')}.`, test: s => s.d === 225, why: 'x = 5π/4, where sin x = cos x = −1/√2.' },
+  ],
+});
+const simAllied = el => simUnit(el, {
+  title: 'Allied angles', mode: 'allied', start: 30,
+  goals: [
+    { id: 'l1', text: `Choose ${M('π − x')} and find an x other than ${M('π/6')} with ${M('sin(π − x) = 1/2')}.`, test: s => s.op === 'π − x' && s.d === 150, why: 'x = 5π/6, since sin(π − 5π/6) = sin(π/6).' },
+    { id: 'l2', text: `Choose ${M('π/2 − x')} with ${M('x = π/6')}.`, test: s => s.op === 'π/2 − x' && s.d === 30, why: 'sin(π/3) = cos(π/6): sine and cosine swap.' },
+    { id: 'l3', text: `Choose ${M('π + x')} and put Q at ${M('(−1, 0)')}.`, test: s => s.op === 'π + x' && s.d === 0, why: 'x = 0, so π + x = π.' },
+  ],
+});
+
+/* 3.6 — graphs of the six functions */
+const TG = {
+  sin: { dom: 'R', rng: '[−1, 1]', p: 360 }, cos: { dom: 'R', rng: '[−1, 1]', p: 360 },
+  tan: { dom: 'x ≠ (2n + 1)π/2', rng: 'R', p: 180 }, cot: { dom: 'x ≠ nπ', rng: 'R', p: 180 },
+  sec: { dom: 'x ≠ (2n + 1)π/2', rng: 'R − (−1, 1)', p: 360 }, cosec: { dom: 'x ≠ nπ', rng: 'R − (−1, 1)', p: 360 },
+};
+function simTrigGraph(el) {
+  const init = () => ({ f: 'sin', x: null, prev: null });
+  let st = init();
+  const P = plane([-2 * PI, 2 * PI], [-3, 3], 250);
+  const goals = [
+    { id: 'g1', text: `Choose ${M('sin')} and click a zero other than ${M('0')}.`, test: s => s.f === 'sin' && s.x !== null && s.x !== 0 && s.x % 180 === 0, why: 'sin x = 0 exactly when x = nπ.' },
+    { id: 'g2', text: `Choose ${M('tan')} and click an x where it is not defined.`, test: s => s.f === 'tan' && s.x !== null && norm(s.x) % 180 === 90, why: 'x = (2n + 1)π/2, where cos x = 0.' },
+    { id: 'g3', text: 'Click two points exactly one period apart.', test: s => s.x !== null && s.prev !== null && Math.abs(s.x - s.prev) === TG[s.f].p, why: 'f(x + p) = f(x): the graph repeats.' },
+  ];
+  el.innerHTML = `<div class="xt">Graphs of the six functions</div><div class="row c" data-fns></div>
+    <svg viewBox="0 0 400 250" class="vz" data-interactive style="cursor:crosshair" role="img" aria-label="Graph"></svg>
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg');
+  function draw() {
+    el.querySelector('[data-fns]').innerHTML = Object.keys(TG).map(k => `<button class="btn mth ${k === st.f ? 'on' : ''}" data-f="${k}">${k}</button>`).join('');
+    let s = P.defs + P.axes() + P.curve(RF[st.f], { w: 3, brk: 3 });
+    const y = st.x === null ? NaN : T[st.f](st.x), ok = Number.isFinite(y);
+    if (st.prev !== null) s += P.vline(st.prev / R2D, '#94A3B8');
+    if (st.x !== null) { s += P.vline(st.x / R2D, ok ? AR : C_R); if (ok && Math.abs(y) <= 3) s += P.dot(st.x / R2D, y, AR, 6); }
+    svg.innerHTML = s;
+    const g = TG[st.f];
+    let probe = '<span class="lbl">Click the graph to choose an x.</span>';
+    if (st.x !== null) probe = ok ? M(`${st.f}(${radStr(st.x)}) = ${ex(y)}`) : `<span class="bad">${M(`${st.f}(${radStr(st.x)})`)} is not defined.</span>`;
+    el.querySelector('[data-out]').innerHTML = `Domain ${M(g.dom)} &nbsp; Range ${M(g.rng)} &nbsp; Period ${M(radStr(g.p))}<br>${probe}`;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  svg.addEventListener('click', e => {
+    const p = svgPoint(svg, e);
+    st.prev = st.x;
+    st.x = Math.max(-360, Math.min(360, Math.round(P.toX(p.x) * R2D / 15) * 15));
+    draw();
+  });
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { st = init(); draw(); return; }
+    const b = e.target.closest('[data-f]'); if (b) { st.f = b.dataset.f; st.x = null; st.prev = null; draw(); }
+  });
+  draw();
+}
+
+/* 3.8–3.10 — test an identity: both sides drawn against x, values at the chosen x and y */
+const sd = d => Math.sin(d / R2D), cd = d => Math.cos(d / R2D), td = d => T.tan(d);
+function simIdentity(el, cfg) {
+  const init = () => ({ k: 0, x: cfg.x0 ?? 60, y: cfg.y0 ?? 30 });
+  let st = init();
+  const P = plane([-2 * PI, 2 * PI], [-3, 3], 230);
+  el.innerHTML = `<div class="xt">${cfg.title}</div><div class="row c" data-ids></div><div data-ctl></div>
+    <svg viewBox="0 0 400 230" class="vz" data-interactive style="cursor:crosshair" role="img" aria-label="Both sides of the identity drawn against x"></svg>
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg');
+  const stepper = (k, v) => `<span class="step"><button data-s="${k}" data-v="-15" aria-label="decrease">−</button><span>${num(v)}°</span><button data-s="${k}" data-v="15" aria-label="increase">+</button></span>`;
+  function draw() {
+    const I = cfg.ids[st.k];
+    el.querySelector('[data-ids]').innerHTML = cfg.ids.map((q, k) => `<button class="btn mth ${k === st.k ? 'on' : ''}" data-k="${k}">${q.b || q.l}</button>`).join('');
+    el.querySelector('[data-ctl]').innerHTML = `<div class="row c"><span class="lbl">${M('x')}</span>${stepper('x', st.x)}${I.two ? `<span style="width:0.8em"></span><span class="lbl">${M('y')}</span>${stepper('y', st.y)}` : ''}</div>`;
+    const L = I.L(st.x, st.y), R = I.R(st.x, st.y), okL = Number.isFinite(L) && Math.abs(L) < 1e8, okR = Number.isFinite(R) && Math.abs(R) < 1e8;
+    let s = P.defs + P.axes() + P.curve(x => I.L(x * R2D, st.y), { w: 4.2, brk: 3 }) + P.curve(x => I.R(x * R2D, st.y), { c: C_B, dash: true, w: 2.2, brk: 3 });
+    s += P.vline(st.x / R2D, AR);
+    if (okL && Math.abs(L) <= 3) s += P.dot(st.x / R2D, L, AR, 6);
+    svg.innerHTML = s;
+    const same = okL && okR && Math.abs(L - R) < 1e-9;
+    const verdict = !okL || !okR ? '<span class="lbl">Not defined at this x.</span>' : same ? '<span class="ok">✓ equal</span>' : '<span class="bad">✗ not equal</span>';
+    el.querySelector('[data-out]').innerHTML = `<div class="idf">${Mw(`${I.l} = ${okL ? ex(L) : 'not defined'}`)}<br>${Mw(`${I.r} = ${okR ? ex(R) : 'not defined'}`)} &nbsp; ${verdict}</div><span class="lbl">Gold: left side; blue dashes: right side${I.two ? `, with y = ${num(st.y)}°` : ''}.</span>`;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(cfg.goals, { ...st, L, R, same, okL, okR, id: I.id }, true);
+  }
+  svg.addEventListener('click', e => { const p = svgPoint(svg, e); st.x = Math.max(-360, Math.min(360, Math.round(P.toX(p.x) * R2D / 15) * 15)); draw(); });
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { st = init(); draw(); return; }
+    const k = e.target.closest('[data-k]'); if (k) { st.k = +k.dataset.k; draw(); return; }
+    const b = e.target.closest('[data-s]'); if (!b) return;
+    st[b.dataset.s] = Math.max(-360, Math.min(360, st[b.dataset.s] + +b.dataset.v)); draw();
+  });
+  draw();
+}
+const simSum = el => simIdentity(el, {
+  title: 'Sum and difference formulas', x0: 60, y0: 30,
+  ids: [
+    { id: 'cs', l: 'cos(x + y)', r: 'cos x cos y − sin x sin y', two: true, L: (x, y) => cd(x + y), R: (x, y) => cd(x) * cd(y) - sd(x) * sd(y) },
+    { id: 'ss', l: 'sin(x + y)', r: 'sin x cos y + cos x sin y', two: true, L: (x, y) => sd(x + y), R: (x, y) => sd(x) * cd(y) + cd(x) * sd(y) },
+    { id: 'cd', l: 'cos(x − y)', r: 'cos x cos y + sin x sin y', two: true, L: (x, y) => cd(x - y), R: (x, y) => cd(x) * cd(y) + sd(x) * sd(y) },
+    { id: 'gs', b: 'guess', l: 'cos(x + y)', r: 'cos x + cos y', two: true, L: (x, y) => cd(x + y), R: (x, y) => cd(x) + cd(y) },
+  ],
+  goals: [
+    { id: 'm1', text: `Find ${M('sin 75°')} by taking ${M('x = 45°')}, ${M('y = 30°')}.`, test: s => s.id === 'ss' && s.x === 45 && s.y === 30, why: 'sin 75° = (√6 + √2)/4.' },
+    { id: 'm2', text: `Choose the guess and find x, y where ${M('cos(x + y) ≠ cos x + cos y')}.`, test: s => s.id === 'gs' && s.okL && s.okR && !s.same, why: 'Cosine of a sum is not the sum of cosines.' },
+    { id: 'm3', text: `Make ${M('cos(x − y) = 1')} with ${M('x ≠ 0')}.`, test: s => s.id === 'cd' && s.x !== 0 && Math.abs(s.L - 1) < 1e-9, why: 'x − y = 0 (or a whole turn): cos 0 = 1.' },
+  ],
+});
+const simDouble = el => simIdentity(el, {
+  title: 'Double and triple angles', x0: 30,
+  ids: [
+    { id: 's2', l: 'sin 2x', r: '2 sin x cos x', L: x => sd(2 * x), R: x => 2 * sd(x) * cd(x) },
+    { id: 'c2', l: 'cos 2x', r: '1 − 2 sin²x', L: x => cd(2 * x), R: x => 1 - 2 * sd(x) ** 2 },
+    { id: 't2', l: 'tan 2x', r: '2 tan x/(1 − tan²x)', L: x => td(2 * x), R: x => { const t = td(x); return 2 * t / (1 - t * t); } },
+    { id: 'c3', l: 'cos 3x', r: '4 cos³x − 3 cos x', L: x => cd(3 * x), R: x => 4 * cd(x) ** 3 - 3 * cd(x) },
+    { id: 'gd', b: 'guess', l: 'sin 2x', r: '2 sin x', L: x => sd(2 * x), R: x => 2 * sd(x) },
+  ],
+  goals: [
+    { id: 'w1', text: `Choose the guess and find an x where ${M('sin 2x ≠ 2 sin x')}.`, test: s => s.id === 'gd' && !s.same, why: 'Doubling the angle does not double the sine.' },
+    { id: 'w2', text: `Choose ${M('tan 2x')} and find an x in ${M('(0°, 90°)')} where it is not defined.`, test: s => s.id === 't2' && s.x === 45, why: 'x = 45°: 2x = 90°, and 1 − tan²x = 0.' },
+    { id: 'w3', text: `Find ${M('cos 3x')} at ${M('x = 60°')}.`, test: s => s.id === 'c3' && s.x === 60, why: 'cos 180° = −1 = 4(1/8) − 3(1/2).' },
+  ],
+});
+const simProd = el => simIdentity(el, {
+  title: 'Sums and products', x0: 60, y0: 30,
+  ids: [
+    { id: 'cc', l: 'cos x + cos y', r: '2 cos((x + y)/2) cos((x − y)/2)', two: true, L: (x, y) => cd(x) + cd(y), R: (x, y) => 2 * cd((x + y) / 2) * cd((x - y) / 2) },
+    { id: 'ssp', l: 'sin x + sin y', r: '2 sin((x + y)/2) cos((x − y)/2)', two: true, L: (x, y) => sd(x) + sd(y), R: (x, y) => 2 * sd((x + y) / 2) * cd((x - y) / 2) },
+    { id: 'cm', l: 'cos x − cos y', r: '−2 sin((x + y)/2) sin((x − y)/2)', two: true, L: (x, y) => cd(x) - cd(y), R: (x, y) => -2 * sd((x + y) / 2) * sd((x - y) / 2) },
+    { id: 'pc', l: '2 sin x cos y', r: 'sin(x + y) + sin(x − y)', two: true, L: (x, y) => 2 * sd(x) * cd(y), R: (x, y) => sd(x + y) + sd(x - y) },
+  ],
+  goals: [
+    { id: 'q1', text: `Find ${M('cos 75° + cos 15°')} as a product.`, test: s => s.id === 'cc' && ((s.x === 75 && s.y === 15) || (s.x === 15 && s.y === 75)), why: '2 cos 45° cos 30° = √6/2.' },
+    { id: 'q2', text: `Make ${M('sin x + sin y = 0')} with ${M('x ≠ y')}.`, test: s => s.id === 'ssp' && s.x !== s.y && Math.abs(s.L) < 1e-9, why: 'sin((x + y)/2) = 0 or cos((x − y)/2) = 0, e.g. y = −x.' },
+    { id: 'q3', text: `Make ${M('cos x − cos y')} positive with ${M('0° &lt; x &lt; y &lt; 180°')}.`, test: s => s.id === 'cm' && s.x > 0 && s.x < s.y && s.y < 180 && s.L > 1e-9, why: 'Cosine falls on (0°, 180°), so cos x > cos y.' },
+  ],
+});
+
+/* =====================================================================
+   End-of-chapter exercise
+   ===================================================================== */
+const pp = (...xs) => xs.map((x, k) => `<span class="pp">(${['i', 'ii', 'iii', 'iv', 'v', 'vi'][k]}) ${x}</span>`).join('');
+const EXERCISE = [
+  [ /* angles */
+    { q: `Write in radians:${pp(M('40° 30′'), M('−135°'), M('510°'))}`, ans: `(i) ${M('40.5 × π/180 = 9π/40')} (ii) ${M('−3π/4')} (iii) ${M('17π/6')}` },
+    { q: `Write in degrees (to the nearest minute, using ${M('π ≈ 3.1416')}):${pp(M('7π/12'), M('−3π/2'), M('3'))}`, ans: `(i) ${M('105°')} (ii) ${M('−270°')} (iii) ${M('3 × 180/π ≈ 171.887° ≈ 171° 53′')}` },
+    { q: 'A wheel makes 300 turns a minute. Through how many radians does it turn in one second?', ans: `${M('300/60 = 5')} turns a second, ${M('5 × 2π = 10π')} radians.` },
+    { q: 'The minute hand of a clock is 7 cm long. How far does its tip travel in 20 minutes?',
+      steps: [`In 20 minutes the hand makes a third of a turn: ${M('θ = 2π/3')}.`, `${M('l = rθ = 7 × 2π/3 = 14π/3')} cm ${M('≈ 14.66')} cm.`] },
+    { q: `Arcs of the same length subtend ${M('45°')} and ${M('60°')} at the centres of two circles. Find the ratio of the radii.`,
+      steps: [`Equal arcs: ${M('r₁θ₁ = r₂θ₂')}.`, `${M('r₁ : r₂ = θ₂ : θ₁ = 60 : 45 = 4 : 3')}.`] },
+  ],
+  [ /* values */
+    { q: `${M('cos x = 12/13')} and x lies in Quadrant IV. Find the other five functions.`,
+      steps: [`${M('sin²x = 1 − 144/169 = 25/169')}, and sine is negative in Quadrant IV: ${M('sin x = −5/13')}.`, `${M('tan x = −5/12')}, ${M('cot x = −12/5')}, ${M('sec x = 13/12')}, ${M('cosec x = −13/5')}.`] },
+    { q: `${M('tan x = −4/3')} and x lies in Quadrant II. Find the other five functions.`,
+      steps: [`${M('sec²x = 1 + 16/9 = 25/9')}; secant is negative in Quadrant II: ${M('sec x = −5/3')}, ${M('cos x = −3/5')}.`, `${M('sin x = tan x · cos x = 4/5')}, ${M('cosec x = 5/4')}, ${M('cot x = −3/4')}.`] },
+    { q: `Find${pp(M('sin 840°'), M('cos(−1650°)'), M('tan(19π/3)'))}`,
+      ans: `(i) ${M('sin(720° + 120°) = sin 120° = √3/2')} (ii) ${M('cos 1650° = cos(1440° + 210°) = −√3/2')} (iii) ${M('tan(6π + π/3) = √3')}` },
+    { q: `Find the exact values of ${M('sin 15°')} and ${M('tan 75°')}.`,
+      steps: [`${M('sin 15° = sin(45° − 30°) = (1/√2)(√3/2) − (1/√2)(1/2) = (√3 − 1)/(2√2)')}.`, `${M('tan 75° = tan(45° + 30°) = (1 + 1/√3)/(1 − 1/√3) = (√3 + 1)/(√3 − 1) = 2 + √3')}.`] },
+    { q: `Find ${M('2 sin²(π/4) + cos²(π/6) − sec²(π/3)')}.`, ans: `${M('2 · 1/2 + 3/4 − 4 = −9/4')}.` },
+  ],
+  [ /* identities */
+    { q: `Prove that ${M('cos(π/3 + x) + cos(π/3 − x) = cos x')}.`,
+      steps: [`Add the two expansions; the sine terms cancel: ${M('2 cos(π/3) cos x')}.`, `${M('cos(π/3) = 1/2')}, so the sum is ${M('cos x')}.`] },
+    { q: `Prove that ${M('sin(x + y) sin(x − y) = sin²x − sin²y')}.`,
+      steps: [`The product is ${M('sin²x cos²y − cos²x sin²y')}.`, `Write ${M('cos²y = 1 − sin²y')} and ${M('cos²x = 1 − sin²x')}: ${M('sin²x − sin²x sin²y − sin²y + sin²x sin²y')}.`, `That is ${M('sin²x − sin²y')}.`] },
+    { q: `Prove that ${M('(sin 7x − sin 3x)/(cos 7x + cos 3x) = tan 2x')}.`,
+      steps: [`${M('sin 7x − sin 3x = 2 cos 5x sin 2x')}.`, `${M('cos 7x + cos 3x = 2 cos 5x cos 2x')}.`, `Dividing: ${M('sin 2x/cos 2x = tan 2x')}.`] },
+    { q: `Prove that ${M('sin 4x = 4 sin x cos x (1 − 2 sin²x)')}.`,
+      steps: [`${M('sin 4x = 2 sin 2x cos 2x')}.`, `${M('= 2(2 sin x cos x)(1 − 2 sin²x)')}, which is the right side.`] },
+    { q: `Prove that ${M('(1 − cos 2x)/sin 2x = tan x')}.`,
+      steps: [`${M('1 − cos 2x = 2 sin²x')} and ${M('sin 2x = 2 sin x cos x')}.`, `The ratio is ${M('sin x/cos x = tan x')}.`] },
+    { q: `${M('sin x = 5/13')} with x in Quadrant II. Find ${M('sin 2x')}, ${M('cos 2x')} and ${M('tan 2x')}.`,
+      steps: [`In Quadrant II, ${M('cos x = −12/13')}.`, `${M('sin 2x = 2(5/13)(−12/13) = −120/169')}; ${M('cos 2x = 1 − 2(25/169) = 119/169')}.`, `${M('tan 2x = −120/119')}.`] },
+  ],
+  [ /* sums and products, miscellaneous */
+    { q: `Write ${M('2 sin 3x cos x')} as a sum.`, ans: `${M('sin 4x + sin 2x')}.` },
+    { q: `Show that ${M('cos 20° cos 40° cos 80° = 1/8')}.`,
+      steps: [`Multiply and divide by ${M('2 sin 20°')}: ${M('2 sin 20° cos 20° = sin 40°')}.`, `Then ${M('2 sin 40° cos 40° = sin 80°')} and ${M('2 sin 80° cos 80° = sin 160°')}.`, `So the product is ${M('sin 160°/(8 sin 20°) = 1/8')}, since ${M('sin 160° = sin 20°')}.`] },
+    { q: `Find the greatest value of ${M('3 sin x + 4 cos x')}.`,
+      steps: [`Write it as ${M('5((3/5) sin x + (4/5) cos x)')}.`, `Choose α with ${M('cos α = 3/5')}, ${M('sin α = 4/5')}: the bracket is ${M('sin(x + α)')}.`, `${M('sin(x + α) ≤ 1')}, so the greatest value is ${M('5')}.`] },
+    { q: `Prove that ${M('sin x + sin(x + 2π/3) + sin(x + 4π/3) = 0')}.`,
+      steps: [`${M('sin(x + 2π/3) + sin(x + 4π/3) = 2 sin(x + π) cos(π/3)')}.`, `${M('= sin(x + π) = −sin x')}.`, `Adding ${M('sin x')} gives ${M('0')}.`] },
+  ],
+];
+
+function exercisePage(body, part) {
+  const start = EXERCISE.slice(0, part).reduce((n, g) => n + g.length, 1);
+  body.innerHTML = `${part === 0 ? '<h2 class="pt">Exercise</h2>' : ''}<ol class="exl" start="${start}">${EXERCISE[part].map((x, k) =>
+    `<li data-x="${k}"><div>${x.q}</div><button class="sol-b">${x.steps ? 'Solution' : 'Answer'}</button><div class="sol" hidden></div></li>`).join('')}</ol>`;
+  body.addEventListener('click', e => {
+    const li = e.target.closest('li[data-x]'); if (!li) return;
+    const x = EXERCISE[part][+li.dataset.x], box = li.querySelector('.sol'), btn = li.querySelector('.sol-b');
+    let shown = +(box.dataset.n || 0);
+    if (e.target.closest('.sol-b')) {
+      if (!box.hidden) { box.hidden = true; btn.classList.remove('on'); markOpen(body); return; }
+      box.hidden = false; btn.classList.add('on'); if (!shown) shown = 1;
+    } else if (e.target.closest('[data-more]')) shown++;
+    else if (e.target.closest('[data-all]')) shown = x.steps.length;
+    else return;
+    box.dataset.n = shown;
+    box.innerHTML = x.steps
+      ? x.steps.slice(0, shown).map(s => `<p class="st">${s}</p>`).join('') +
+        (shown < x.steps.length ? `<div class="nx"><button data-more>Next step ▸</button><button data-all>Show all</button></div>` : '')
+      : x.ans;
+    reveal(box);
+  });
+}
+
+/* =====================================================================
+   Content
+   ===================================================================== */
+const res = (head, body) => `<div class="res"><div class="res-h"><span class="res-k">▶</span><span><span class="res-t">Result</span> &nbsp;${head}</span></div><div class="res-b">${body}</div></div>`;
+const sections = [
+  { n: '3.1', t: 'Angles', toc: 'Angles', fig: 'angle',
+    left: `<p class="lead">An angle measures a turn.</p>
+      <div class="def"><p>An <b>angle</b> is the amount a ray turns about its end point, from the <b>initial side</b> to the <b>terminal side</b>. Anticlockwise turns are positive, clockwise turns negative.</p><p>One full turn is ${M('360°')}; ${M('1° = 60′')} (minutes), ${M('1′ = 60″')} (seconds).</p></div>
+      <div data-fig></div>
+      <p>An angle may exceed ${M('360°')}: ${M('405°')} is one turn and ${M('45°')} more, and ends where ${M('45°')} does.</p>
+      <div class="ex"><div class="ex-h">Example</div><p>${M('47.5° = 47° 30′')}, since ${M('0.5° = 30′')}.</p></div>`,
+    quick: { q: 'An anticlockwise turn of one and a quarter turns is', o: ['450°', '405°', '360°', '90°'], a: 0, w: '360° + 90° = 450°.' },
+    sim: simAngle },
+  { n: '3.2', t: 'Radian Measure', toc: 'Radian measure', fig: 'radian',
+    left: `<div class="def"><p>An angle at the centre of a circle that cuts off an arc as long as the radius measures <b>1 radian</b>.</p><p>In a circle of radius r, an arc of length l subtends ${M('θ = l/r')} radians: ${M('l = rθ')}.</p></div>
+      <div data-fig></div>
+      ${res(`A full turn is ${M('2π')} radians.`, `<p>The whole circle has length ${M('2πr')} and subtends one full turn.</p><p>So a full turn measures ${M('2πr/r = 2π')} radians, whatever the radius.</p>`)}
+      <div class="ex"><div class="ex-h">Example</div><p>In a circle of radius 5 cm, an arc of 15 cm subtends ${M('15/5 = 3')} radians.</p></div>`,
+    quick: { q: `The arc cut off by ${M('θ = π/3')} in a circle of radius 6 has length`, o: ['2π', 'π', '18/π', '6π'], a: 0, w: 'l = 6 × π/3 = 2π.' },
+    sim: simArc },
+  { n: '3.3', t: 'Degrees and Radians', toc: 'Degrees and radians', fig: 'conv',
+    left: `<div class="def"><p>${M('π')} radians ${M('= 180°')}. So ${M('1 rad = 180°/π ≈ 57° 16′')} and ${M('1° = π/180 rad ≈ 0.01746 rad')}.</p></div>
+      <div data-fig></div>
+      <p class="note">A radian measure is usually written without a unit: ${M('x = π/4')} means ${M('π/4')} radians.</p>
+      <div class="ex"><div class="ex-h">Examples</div><p>${M('225° = 225 × π/180 = 5π/4')}.</p><p>${M('2 rad = 360°/π ≈ 114° 35′')}.</p></div>`,
+    quick: { q: `${M('5π/6')} in degrees is`, o: ['150°', '120°', '300°', '75°'], a: 0, w: '(5π/6) × (180/π) = 150°.' },
+    sim: simConvert },
+  { n: '3.4', t: 'Sine and Cosine', toc: 'Sine and cosine', fig: 'unit',
+    left: `<div class="def"><p>On the <b>unit circle</b> (centre O, radius 1), turn through x radians from ${M('(1, 0)')} to a point P. Then ${M('cos x')} is the x-coordinate of P and ${M('sin x')} its y-coordinate.</p></div>
+      <div data-fig></div>
+      <ul class="facts"><li>${M('cos²x + sin²x = 1')}, because P is at distance 1 from O.</li><li>${M('sin x = 0')} when ${M('x = nπ')}; ${M('cos x = 0')} when ${M('x = (2n + 1)π/2')}, n an integer.</li><li>${M('sin(x + 2π) = sin x')}, ${M('cos(x + 2π) = cos x')}.</li></ul>`,
+    quick: { q: `${M('sin(3π/2)')} is`, o: ['1', '0', '−1', '1/2'], a: 2, w: 'Three quarters of a turn ends at (0, −1).' },
+    sim: simCircle },
+  { n: '3.5', t: 'The Six Functions and Their Signs', toc: 'The six functions and their signs', fig: 'signs',
+    left: `<div class="def"><p>${M('tan x = sin x/cos x')}, &nbsp;${M('cot x = cos x/sin x')},</p><p>${M('sec x = 1/cos x')}, &nbsp;${M('cosec x = 1/sin x')},</p><p>wherever the denominator is not zero.</p></div>
+      <div data-fig></div>
+      ${res(`${M('1 + tan²x = sec²x')} and ${M('1 + cot²x = cosec²x')}.`, `<p>Divide ${M('cos²x + sin²x = 1')} by ${M('cos²x')} (where ${M('cos x ≠ 0')}) for the first, and by ${M('sin²x')} (where ${M('sin x ≠ 0')}) for the second.</p>`)}
+      <div class="ex"><div class="ex-h">Example</div><p>${M('cos x = −3/5')}, x in Quadrant III: ${M('sin x = −4/5')}, ${M('tan x = 4/3')}.</p></div>`,
+    quick: { q: 'In Quadrant II, which of these is positive?', o: ['sin x', 'cos x', 'tan x', 'sec x'], a: 0, w: 'Only sine and cosecant are positive there.' },
+    sim: simSix },
+  { n: '3.6', t: 'Domain, Range and Graphs', toc: 'Domain, range and graphs', fig: 'graphs',
+    left: `<table class="lawtab"><thead><tr><th>Function</th><th>Domain</th><th>Range</th></tr></thead><tbody>
+      <tr><td>${M('sin x, cos x')}</td><td>${M('R')}</td><td>${M('[−1, 1]')}</td></tr>
+      <tr><td>${M('tan x, sec x')}</td><td>${M('x ≠ (2n + 1)π/2')}</td><td>${M('R')}, ${M('R − (−1, 1)')}</td></tr>
+      <tr><td>${M('cot x, cosec x')}</td><td>${M('x ≠ nπ')}</td><td>${M('R')}, ${M('R − (−1, 1)')}</td></tr></tbody></table>
+      <div class="def"><p>f is <b>periodic</b> with period p if ${M('f(x + p) = f(x)')} for every x, p being the smallest such positive number. Tangent and cotangent have period ${M('π')}; the other four, ${M('2π')}.</p></div>
+      <div data-fig></div>`,
+    quick: { q: `The range of ${M('sec x')} is`, o: ['R', '[−1, 1]', 'R − (−1, 1)', '(0, ∞)'], a: 2, w: '|cos x| ≤ 1, so |sec x| ≥ 1.' },
+    sim: simTrigGraph },
+  { n: '3.7', t: 'Allied Angles', toc: 'Allied angles', fig: 'allied',
+    left: `<table class="lawtab"><thead><tr><th>Angle</th><th>sin</th><th>cos</th></tr></thead><tbody>
+      <tr><td>${M('−x')}</td><td>${M('−sin x')}</td><td>${M('cos x')}</td></tr>
+      <tr><td>${M('π/2 − x')}</td><td>${M('cos x')}</td><td>${M('sin x')}</td></tr>
+      <tr><td>${M('π − x')}</td><td>${M('sin x')}</td><td>${M('−cos x')}</td></tr>
+      <tr><td>${M('π + x')}</td><td>${M('−sin x')}</td><td>${M('−cos x')}</td></tr></tbody></table>
+      <div data-fig></div>
+      <div class="ex"><div class="ex-h">Examples</div><p>${M('cos 210° = cos(180° + 30°) = −√3/2')}; ${M('sin 765° = sin 45° = 1/√2')}.</p></div>`,
+    quick: { q: `${M('cos(2π/3)')} is`, o: ['1/2', '−1/2', '√3/2', '−√3/2'], a: 1, w: 'cos(π − π/3) = −cos(π/3).' },
+    sim: simAllied },
+  { n: '3.8', t: 'Sum and Difference Formulas', toc: 'Sum and difference formulas', fig: 'sum',
+    left: `<div class="def idf"><p>${Mw('cos(x ± y) = cos x cos y ∓ sin x sin y')}</p><p>${Mw('sin(x ± y) = sin x cos y ± cos x sin y')}</p><p>${Mw('tan(x ± y) = (tan x ± tan y)/(1 ∓ tan x tan y)')}</p></div>
+      <div data-fig></div>
+      ${res(`${M('cos(x + y) = cos x cos y − sin x sin y')}.`, `<p>Take ${M('P₁(cos x, sin x)')}, ${M('P₂(cos y, −sin y)')}, ${M('P₃(cos(x + y), sin(x + y))')}, ${M('P₄(1, 0)')}. Chords ${M('P₁P₂')} and ${M('P₃P₄')} are equal.</p>
+        <p>Squaring: ${Mw('(cos x − cos y)² + (sin x + sin y)² = (cos(x + y) − 1)² + sin²(x + y)')}.</p>
+        <p>Expanding with ${M('cos² + sin² = 1')}: ${Mw('2 − 2 cos x cos y + 2 sin x sin y = 2 − 2 cos(x + y)')}.</p>
+        <p>Replacing y by −y gives ${M('cos(x − y)')}; using ${M('sin z = cos(π/2 − z)')} gives the sine formulas.</p>`)}`,
+    quick: { q: `${M('cos x cos y + sin x sin y')} equals`, o: ['cos(x − y)', 'cos(x + y)', 'sin(x + y)', 'sin(x − y)'], a: 0, w: 'The difference formula for cosine.' },
+    sim: simSum },
+  { n: '3.9', t: 'Double and Triple Angles', toc: 'Double and triple angles', fig: 'double',
+    left: `<div class="def idf"><p>${Mw('sin 2x = 2 sin x cos x')}</p><p>${Mw('cos 2x = cos²x − sin²x = 2 cos²x − 1 = 1 − 2 sin²x')}</p><p>${Mw('tan 2x = 2 tan x/(1 − tan²x)')}</p><p>${Mw('sin 3x = 3 sin x − 4 sin³x')}, &nbsp;${Mw('cos 3x = 4 cos³x − 3 cos x')}</p></div>
+      <div data-fig></div>
+      ${res(`${M('sin 3x = 3 sin x − 4 sin³x')}.`, `<p>${M('sin 3x = sin(2x + x) = sin 2x cos x + cos 2x sin x')}.</p><p>${Mw('= 2 sin x cos²x + (1 − 2 sin²x) sin x')}.</p><p>With ${M('cos²x = 1 − sin²x')}: ${Mw('2 sin x − 2 sin³x + sin x − 2 sin³x = 3 sin x − 4 sin³x')}.</p>`)}
+      <div class="ex"><div class="ex-h">Example</div><p>${M('sin x = 3/5')}, x in Quadrant I: ${M('sin 2x = 24/25')}, ${M('cos 2x = 7/25')}.</p></div>`,
+    quick: { q: `${M('cos²15° − sin²15°')} is`, o: ['√3/2', '1/2', '1', '0'], a: 0, w: 'cos 30° = √3/2.' },
+    sim: simDouble },
+  { n: '3.10', t: 'Sums and Products', toc: 'Sums and products', fig: 'sumprod',
+    left: `<div class="def idf"><p>${Mw('cos x + cos y = 2 cos((x + y)/2) cos((x − y)/2)')}</p><p>${Mw('cos x − cos y = −2 sin((x + y)/2) sin((x − y)/2)')}</p><p>${Mw('sin x ± sin y = 2 sin((x ± y)/2) cos((x ∓ y)/2)')}</p></div>
+      ${res(`${M('2 cos x cos y = cos(x + y) + cos(x − y)')}.`, `<p>Add the expansions of ${M('cos(x + y)')} and ${M('cos(x − y)')}; the sine terms cancel.</p><p>Putting ${M('x = (A + B)/2')}, ${M('y = (A − B)/2')} turns it into ${M('cos A + cos B = 2 cos((A + B)/2) cos((A − B)/2)')}. The others follow the same way.</p>`)}
+      <div data-fig></div>
+      <div class="ex"><div class="ex-h">Example</div><p>${M('sin 75° − sin 15° = 2 cos 45° sin 30° = 1/√2')}.</p></div>`,
+    quick: { q: `${M('2 sin 45° cos 15°')} equals`, o: ['sin 60° + sin 30°', 'sin 60° − sin 30°', 'cos 60° + cos 30°', 'sin 45°'], a: 0, w: '2 sin x cos y = sin(x + y) + sin(x − y).' },
+    sim: simProd },
+];
+
+const summaryHTML = `<h2 class="pt">Summary</h2>
+  <ul class="sumlist">
+    <li>An angle is a turn: anticlockwise positive, clockwise negative; ${M('360°')} is one turn.</li>
+    <li>${M('l = rθ')} with θ in radians; ${M('π rad = 180°')}.</li>
+    <li>On the unit circle the point at angle x is ${M('(cos x, sin x)')}; ${M('cos²x + sin²x = 1')}.</li>
+    <li>${M('tan, cot, sec, cosec')} come from sine and cosine; their signs follow the quadrant.</li>
+    <li>Sine, cosine, secant and cosecant have period ${M('2π')}; tangent and cotangent, ${M('π')}.</li>
+    <li>${M('cos(x + y) = cos x cos y − sin x sin y')} and ${M('sin(x + y) = sin x cos y + cos x sin y')}; the rest follow.</li>
+    <li>${M('sin 2x = 2 sin x cos x')}, ${M('cos 2x = 1 − 2 sin²x')}; sums and products of sines and cosines convert into each other.</li>
+  </ul>`;
+
+const OPENER = (() => {
+  const P = plane([0, 2 * PI], [-1.4, 1.4], 200);
+  return `<div class="opener"><div class="op-k">Chapter 3</div><div class="op-t" style="font-size:min(2.9em, 9vw)">Trigonometric Functions</div>
+    <svg viewBox="0 0 400 200" class="vz" style="max-height:9em;margin:0.3em 0 0.8em" aria-hidden="true">${P.defs}${P.axes(false)}${P.curve(Math.cos, { c: C_A, dash: true, w: 2.4 })}${P.curve(Math.sin, { w: 3.4 })}</svg>
+    <p class="op-p">A point going round a circle rises and falls, moves right and left. Its two coordinates, as functions of the angle turned, are the sine and the cosine. This chapter measures angles in degrees and radians, defines six functions on the unit circle, draws their graphs, and proves the formulas for sums and multiples of angles.</p></div>`;
+})();
+const REFS = `<h2 class="pt">References</h2><ol class="refs"><li><i>Mathematics: Textbook for Class XI</i>, Chapter 3 “Trigonometric Functions”. National Council of Educational Research and Training (NCERT), New Delhi. Reprint 2026–27.</li></ol>`;
+const ENDPAGE = `<div class="opener" style="align-items:center;text-align:center"><svg viewBox="0 0 120 60" style="width:5em" aria-hidden="true"><path d="M6 30 C 22 4, 38 4, 54 30 S 86 56, 102 30" fill="none" stroke="#B45309" stroke-width="3"/></svg>
+  <div class="op-k" style="margin-top:0.6em">End of Chapter 3</div>
+  <div class="row c" style="margin-top:0.8em"><button class="btn" data-go="0">Chapter contents</button><a class="btn" href="intermediate-maths-11.html#p4" style="text-decoration:none">Book contents</a></div></div>`;
+const SEC_GOALS = { 0: ['t1', 't2', 't3'], 1: ['a1', 'a2', 'a3'], 2: ['v1', 'v2', 'v3'], 3: ['u1', 'u2', 'u3'], 4: ['s1', 's2', 's3'], 5: ['g1', 'g2', 'g3'], 6: ['l1', 'l2', 'l3'], 7: ['m1', 'm2', 'm3'], 8: ['w1', 'w2', 'w3'], 9: ['q1', 'q2', 'q3'] };
+
+
+/* =====================================================================
+   Assemble pages
+   ===================================================================== */
+const pages = [];
+pages.push({ kind: 'toc' });
+pages.push({ kind: 'opener' });
+sections.forEach(s => { pages.push({ kind: 'concept', s }); pages.push({ kind: 'explore', s }); });
+pages.push({ kind: 'summary' });
+EXERCISE.forEach((_, part) => pages.push({ kind: 'ex', part }));
+pages.push({ kind: 'refs' });
+pages.push({ kind: 'end' });
+
+let book = $('#book');
+const wrap = $('#bookWrap');
+const STOP = 'button, input, select, textarea, a, label, [data-interactive], .row, .sel, .steps, .two, .qc, .qcard, .toc, .goals, .grid, .tiles, .out, .opt, .res, .exl';
+
+/* result blocks open and close on a click anywhere in the block */
+wrap.addEventListener('click', e => {
+  const r = e.target.closest('.res'); if (!r) return;
+  r.classList.toggle('open');
+  if (r.classList.contains('open')) reveal(r); else markOpen(r.closest('.pbody'));
+});
+
+pages.forEach((p, i) => {
+  const page = document.createElement('div');
+  page.className = 'page';
+  const inner = document.createElement('div');
+  inner.className = 'page-in';
+  const isLeft = i % 2 === 0;
+  let rh = '<span>&nbsp;</span>';
+  if (p.kind === 'concept' || p.kind === 'explore') rh = isLeft ? '<span>Chapter 3 · Trigonometric Functions</span><span></span>' : `<span></span><span>${p.s.n} ${p.s.t}</span>`;
+  else if (p.kind === 'summary' || p.kind === 'ex') rh = isLeft ? '<span>Chapter 3 · Trigonometric Functions</span><span></span>' : `<span></span><span>${p.kind === 'ex' ? 'Exercise' : 'Summary'}</span>`;
+  inner.innerHTML = `<div class="rh">${rh}</div><div class="pbody"></div><div class="pfoot">${p.kind === 'toc' || p.kind === 'opener' || p.kind === 'end' ? '&nbsp;' : i + 1}</div>`;
+  const body = inner.querySelector('.pbody');
+  page.appendChild(inner);
+  book.appendChild(page);
+
+  if (p.kind === 'toc') {
+    const sum = pages.findIndex(q => q.kind === 'summary'), ref = pages.findIndex(q => q.kind === 'refs');
+    body.innerHTML = `<h1 class="cover-t">Contents</h1>
+      <ol class="toc">
+        <li class="toc-ch"><button data-go="1"><span class="tk"></span><span class="tn">3</span><span class="tl">Trigonometric Functions</span><span class="dl"></span><span class="tp">3</span></button></li>
+        ${sections.map((s, k) => `<li><button data-go="${2 + 2 * k}"><span class="tk" data-tick="${k}"></span><span class="tn">${s.n}</span><span class="tl">${s.toc}</span><span class="dl"></span><span class="tp">${3 + 2 * k}</span></button></li>`).join('')}
+        <li><button data-go="${sum}"><span class="tk" data-tick="q"></span><span class="tn"></span><span class="tl">Summary and exercise</span><span class="dl"></span><span class="tp">${sum + 1}</span></button></li>
+        <li class="toc-ch"><button data-go="${ref}"><span class="tk"></span><span class="tn"></span><span class="tl">References</span><span class="dl"></span><span class="tp">${ref + 1}</span></button></li>
+      </ol>`;
+  } else if (p.kind === 'opener') {
+    body.innerHTML = OPENER;
+  } else if (p.kind === 'concept') {
+    const s = p.s;
+    body.innerHTML = `<h2 class="pt"><span class="pn">${s.n}</span>${s.t}</h2>${s.left}<div class="grow"></div><div data-q></div>`;
+    const f = body.querySelector('[data-fig]');
+    if (f && FIGS[s.fig]) { f.className = 'fig'; FIGS[s.fig](f); }
+    if (s.quick) quick(body.querySelector('[data-q]'), s.quick);
+  } else if (p.kind === 'explore') {
+    p.s.sim(body);
+    (p.s.more || []).forEach(q => { const d = document.createElement('div'); body.appendChild(d); quick(d, q); });
+  } else if (p.kind === 'summary') {
+    body.innerHTML = summaryHTML;
+  } else if (p.kind === 'ex') {
+    exercisePage(body, p.part);
+  } else if (p.kind === 'refs') {
+    body.innerHTML = REFS;
+  } else if (p.kind === 'end') {
+    body.innerHTML = ENDPAGE;
+  }
+  page.addEventListener('mousedown', e => { if (e.target.closest(STOP)) e.stopPropagation(); });
+  page.addEventListener('touchstart', e => { if (e.target.closest(STOP)) e.stopPropagation(); }, { passive: true });
+});
+
+const pageEls = [...book.querySelectorAll('.page')];
+const secGoals = SEC_GOALS;
+refreshContents = () => {
+  sections.forEach((s, k) => {
+    const t = pageEls[0].querySelector(`[data-tick="${k}"]`); if (!t) return;
+    const pg = 2 + 2 * k, seen = progress.visited[pg] || progress.visited[pg + 1];
+    t.textContent = secGoals[k] ? (secGoals[k].every(g => progress.goals[g]) ? '✓' : (seen ? '·' : '')) : (seen ? '✓' : '');
+  });
+  const q = pageEls[0].querySelector('[data-tick="q"]');
+  if (q) q.textContent = pages.some((p, k) => p.kind === 'ex' && progress.visited[k]) ? '✓' : '';
+};
+refreshContents();
+
+/* =====================================================================
+   Page-turn engine and sizing
+   ===================================================================== */
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const coarse = window.matchMedia('(pointer: coarse)').matches;
+const hashPage = (() => { const m = /^#p(\d+)$/.exec(location.hash); return m ? Math.min(Math.max(+m[1] - 1, 0), pages.length - 1) : 0; })();
+let pageFlip = null, flipState = 'read', fitW = 0, fitH = 0, fitTop = 0;
+
+/* size the book to the space it has (window, rotated phone or full screen) and fit one type size to every page */
+function layout() {
+const availW = wrap.clientWidth - 24;
+/* on phones (upright or turned) the site header scrolls away and the book fills the screen below its controls */
+const small = window.innerWidth < 700 || window.innerHeight < 560;
+const top = small ? $('.book-topbar').offsetHeight : Math.max(wrap.getBoundingClientRect().top + window.scrollY, 0);
+const availH = window.innerHeight - top - 14;
+/* two pages side by side only on a wide screen that is not taller than it is wide; otherwise one large page */
+const portrait = availW < 1076 || availH > availW;
+let pw, ph, fs;
+if (portrait) {
+  pw = Math.min(availW, 760); ph = Math.max(Math.min(availH, 1150), small ? 340 : 520);
+  fs = Math.max(14.5, Math.min(18.5, pw / 23, ph / 32));
+} else {
+  pw = Math.min(Math.floor(availW / 2), 960); ph = Math.max(Math.min(availH, 1240, Math.round(pw * 1.42)), 500);
+  fs = Math.max(14.5, Math.min(23, pw / 38, ph / 34));
+}
+fitW = wrap.clientWidth; fitH = window.innerHeight; fitTop = top;
+book.style.setProperty('--fs', fs.toFixed(2) + 'px');
+book.style.width = '100%';
+book.style.maxWidth = (portrait ? pw : pw * 2) + 'px';
+book.style.height = ph + 'px';
+/* one type size for the whole book: the largest at which every page fits, with a line to spare */
+{
+  const all = pageEls;
+  const need = (pg, f) => {
+    pg.style.cssText = `position:absolute;left:-9999px;top:0;visibility:hidden;width:${pw}px;height:${ph}px`;
+    const b = pg.querySelector('.pbody');
+    pg.querySelector('.page-in').style.fontSize = f + 'px';
+    const room = b.clientHeight; b.style.flex = 'none'; b.style.height = 'auto';
+    const r = b.scrollHeight / (room - f * 0.6);
+    b.style.flex = ''; b.style.height = ''; pg.style.cssText = '';
+    return r;
+  };
+  /* measure with every proof and solution closed, and diagrams at their base size */
+  book.classList.add('measuring');
+  all.forEach(pg => pg.querySelector('.page-in').style.removeProperty('--vzh'));
+  let f = fs * 1.1;
+  const floor = Math.min(fs * 0.8, 13.5);
+  while (f > floor && all.some(pg => need(pg, f) > 1)) f -= 0.1;
+  /* a very small screen: rather than overflow, the page grows a little taller than the screen */
+  while (ph < 1600 && all.some(pg => need(pg, f) > 1)) ph += 16;
+  book.style.height = ph + 'px';
+  all.forEach(pg => { pg.querySelector('.page-in').style.fontSize = f + 'px'; });
+  /* a page with room to spare lets its diagrams grow into it, keeping two lines free for answers that appear */
+  all.forEach(pg => {
+    if (!pg.querySelector('.vz')) return;
+    let h = 12.5;
+    const inn = pg.querySelector('.page-in');
+    while (h < 19) { inn.style.setProperty('--vzh', (h + 0.5) + 'em'); if (need(pg, f) > 0.94) break; h += 0.5; }
+    inn.style.setProperty('--vzh', h + 'em');
+  });
+  book.classList.remove('measuring');
+}
+
+return { pw, ph, portrait, availW };
+}
+
+function build(start) {
+  const { pw, ph, portrait, availW } = layout();
+  pageFlip = new St.PageFlip(book, {
+    width: pw, height: ph, size: 'stretch',
+    /* in single-page mode the minimum must exceed half the available width, or the library shows two narrow pages */
+    minWidth: portrait ? Math.min(pw, Math.ceil(availW / 2) + 1) : Math.floor(pw * 0.9), maxWidth: pw,
+    minHeight: 300, maxHeight: ph,
+    usePortrait: true, showCover: false, autoSize: true,
+    mobileScrollSupport: true, disableFlipByClick: true, showPageCorners: false,
+    flippingTime: reduce ? 350 : 850, maxShadowOpacity: 0.45, startPage: start,
+  });
+  pageFlip.loadFromHTML(pageEls);
+  window.pageFlip = pageFlip;
+  flipState = 'read';
+  pageFlip.on('flip', e => onPage(e.data));
+  pageFlip.on('changeOrientation', () => { sideClasses(); onPage(pageFlip.getCurrentPageIndex()); });
+  pageFlip.on('changeState', e => { flipState = e.data; });
+  sideClasses();
+  onPage(pageFlip.getCurrentPageIndex());
+}
+
+/* re-fit in place, keeping the open page and every activity as it is (a reload would also leave full screen) */
+function rebuild() {
+  if (flipState !== 'read') { setTimeout(rebuild, 300); return; }
+  const cur = pageFlip.getCurrentPageIndex();
+  pageFlip.destroy();
+  book = document.createElement('div'); book.id = 'book';
+  wrap.appendChild(book);
+  pageEls.forEach(el => { el.removeAttribute('style'); el.className = 'page'; book.appendChild(el); });
+  build(cur);
+}
+
+function sideClasses() {
+  const land = pageFlip.getOrientation() === 'landscape';
+  pageEls.forEach((el, i) => { el.classList.toggle('left', land && i % 2 === 0); el.classList.toggle('right', !land || i % 2 === 1); });
+}
+function onPage(i) {
+  const n = pages.length, land = pageFlip.getOrientation() === 'landscape';
+  const l = land ? i - (i % 2) : i;
+  $('#pageCounter').textContent = land && l + 1 < n ? `${l + 1}–${l + 2} / ${n}` : `${l + 1} / ${n}`;
+  [l, land ? l + 1 : l].forEach(k => { if (k < n) progress.visited[k] = true; });
+  save(); refreshContents();
+  history.replaceState(null, '', '#p' + (i + 1));
+}
+build(hashPage);
+
+$('#btnNext').addEventListener('click', () => pageFlip.flipNext('bottom'));
+$('#btnPrev').addEventListener('click', () => pageFlip.flipPrev('bottom'));
+$('#btnToc').addEventListener('click', () => pageFlip.flip(0, 'bottom'));
+wrap.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) pageFlip.flip(+g.dataset.go, 'bottom'); });
+document.addEventListener('keydown', e => {
+  if ((e.target.closest && e.target.closest('input, textarea, select')) || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFull(); return; }
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); pageFlip.flipNext('bottom'); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); pageFlip.flipPrev('bottom'); }
+  else if (e.key === 'Home') { e.preventDefault(); pageFlip.flip(0, 'bottom'); }
+});
+
+function canScroll(t, dy) {
+  for (let n = t; n && n !== wrap; n = n.parentElement) {
+    if (n.scrollHeight > n.clientHeight + 2) {
+      const oy = getComputedStyle(n).overflowY;
+      if ((oy === 'auto' || oy === 'scroll') && ((dy > 0 && n.scrollTop + n.clientHeight < n.scrollHeight - 1) || (dy < 0 && n.scrollTop > 0))) return true;
+    }
+  }
+  return false;
+}
+let wheelAcc = 0, wheelLock = 0;
+wrap.addEventListener('wheel', e => {
+  if (e.ctrlKey) return;
+  const d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+  if (canScroll(e.target, d)) return;
+  e.preventDefault();
+  const now = Date.now();
+  if (now < wheelLock || flipState !== 'read') { wheelAcc = 0; return; }
+  wheelAcc += d;
+  if (Math.abs(wheelAcc) > 40) { wheelAcc > 0 ? pageFlip.flipNext('bottom') : pageFlip.flipPrev('bottom'); wheelAcc = 0; wheelLock = now + (reduce ? 450 : 1000); }
+}, { passive: false });
+
+/* when the window, the phone's orientation or full screen changes the space, fit the book again */
+let rT;
+function refit(force) {
+  clearTimeout(rT);
+  rT = setTimeout(() => {
+    const hTol = coarse && !force ? 140 : 24;   /* phone address bars change the height while scrolling */
+    const small = window.innerWidth < 700 || window.innerHeight < 560;
+    const top = small ? $('.book-topbar').offsetHeight : Math.max(wrap.getBoundingClientRect().top + window.scrollY, 0);
+    if (force || Math.abs(wrap.clientWidth - fitW) > 24 || Math.abs(window.innerHeight - fitH) > hTol || Math.abs(top - fitTop) > 8) rebuild();
+  }, 250);
+}
+window.addEventListener('resize', () => refit(false));
+/* the site header can settle a moment after the book (web fonts); check once more */
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => refit(false));
+window.addEventListener('load', () => refit(false));
+/* on a phone, open with the book's controls at the top of the screen */
+if (window.innerWidth < 700 || window.innerHeight < 560) requestAnimationFrame(() => $('.book-topbar').scrollIntoView({ block: 'start' }));
+window.addEventListener('orientationchange', () => refit(true));
+
+/* full screen: the book takes the whole screen; where the browser has no full-screen mode (iPhone), the site header is hidden instead */
+const root = document.documentElement;
+const fsOn = () => document.fullscreenElement || document.webkitFullscreenElement;
+const btnFull = $('#btnFull');
+function setFocus(on) {
+  document.body.classList.toggle('focus', on);
+  btnFull.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+  btnFull.title = on ? 'Exit full screen (F or Esc)' : 'Full screen (F)';
+  if (on) window.scrollTo(0, 0);
+  refit(true);
+}
+function toggleFull() {
+  if (document.body.classList.contains('focus')) {
+    if (fsOn()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else setFocus(false);
+  } else {
+    setFocus(true);
+    const req = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (req) { const p = req.call(root); if (p && p.catch) p.catch(() => {}); }
+  }
+}
+btnFull.addEventListener('click', toggleFull);
+['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => { if (!fsOn() && document.body.classList.contains('focus')) setFocus(false); else refit(true); }));
+})();
+</script>
+</body>
+</html>

@@ -149,7 +149,9 @@ const $ = s => document.querySelector(s);
    Chapters. Chapter 1 lists the sections of the finished chapter book
    (each links to its page); the rest list the syllabus sections.
    --------------------------------------------------------------------- */
-const SETS = 'intermediate-maths-sets.html', REL = 'intermediate-maths-relations.html';
+const SETS = 'intermediate-maths-sets.html', REL = 'intermediate-maths-relations.html', TRIG = 'intermediate-maths-trigonometry.html';
+const trigSecs = ['Angles', 'Radian measure', 'Degrees and radians', 'Sine and cosine', 'The six functions and their signs',
+  'Domain, range and graphs', 'Allied angles', 'Sum and difference formulas', 'Double and triple angles', 'Sums and products'];
 const relSecs = ['Ordered pairs', 'Cartesian product', 'Products and the plane', 'Relations', 'Counting relations',
   'Functions', 'Real functions: domain and range', 'Some standard functions', 'Modulus, signum, greatest integer', 'Algebra of real functions'];
 const setsSecs = ['What is a set?', 'Roster and set-builder form', 'Empty, finite and infinite sets', 'Equal sets', 'Subsets',
@@ -160,7 +162,8 @@ const CHAPTERS = [
     secs: setsSecs.map((s, k) => [`1.${k + 1}`, s, `${SETS}#p${3 + 2 * k}`]).concat([['', 'Summary', `${SETS}#p33`], ['', 'Exercise', `${SETS}#p34`]]) },
   { n: 2, t: 'Relations and Functions', href: REL + '#p2',
     secs: relSecs.map((s, k) => [`2.${k + 1}`, s, `${REL}#p${3 + 2 * k}`]).concat([['', 'Summary', `${REL}#p23`], ['', 'Exercise', `${REL}#p24`]]) },
-  { n: 3, t: 'Trigonometric Functions', secs: [['3.1', 'Introduction'], ['3.2', 'Angles'], ['3.3', 'Trigonometric Functions'], ['3.4', 'Trigonometric Functions of Sum and Difference of Two Angles']] },
+  { n: 3, t: 'Trigonometric Functions', href: TRIG + '#p2',
+    secs: trigSecs.map((s, k) => [`3.${k + 1}`, s, `${TRIG}#p${3 + 2 * k}`]).concat([['', 'Summary', `${TRIG}#p23`], ['', 'Exercise', `${TRIG}#p24`]]) },
   { n: 4, t: 'Complex Numbers and Quadratic Equations', secs: [['4.1', 'Introduction'], ['4.2', 'Complex Numbers'], ['4.3', 'Algebra of Complex Numbers'], ['4.4', 'The Modulus and the Conjugate of a Complex Number'], ['4.5', 'Argand Plane and Polar Representation']] },
   { n: 5, t: 'Linear Inequalities', secs: [['5.1', 'Introduction'], ['5.2', 'Inequalities'], ['5.3', 'Algebraic Solutions of Linear Inequalities in One Variable']] },
   { n: 6, t: 'Permutations and Combinations', secs: [['6.1', 'Introduction'], ['6.2', 'Fundamental Principle of Counting'], ['6.3', 'Permutations'], ['6.4', 'Combinations']] },
@@ -206,7 +209,16 @@ pages.push({ foot: 'Preface', html: `<div class="ph">Preface</div><div class="pr
     <div class="sig">Rishikant Rajdeepak<small>Pune, 2026</small></div></div>` });
 /* back matter: symbols and terms, each linked to the section that defines it (section c.n is page 2n + 1 of chapter c's book);
    a plain number n means section 1.n */
-const BOOKS = { 1: SETS, 2: REL };
+const BOOKS = { 1: SETS, 2: REL, 3: TRIG };
+const NOTATION3 = [
+  ['°, ′, ″', 'degree, minute, second: 1° = 60′, 1′ = 60″', '3.1'],
+  ['θ = l/r', 'an angle in radians: arc over radius', '3.2'],
+  ['π rad = 180°', 'radians and degrees', '3.3'],
+  ['sin x, cos x', 'coordinates of the point at angle x on the unit circle', '3.4'],
+  ['sin²x', '(sin x)²', '3.4'],
+  ['tan x, cot x', 'sin x/cos x, cos x/sin x', '3.5'],
+  ['sec x, cosec x', '1/cos x, 1/sin x', '3.5'],
+];
 const sec = s => { const [c, n] = typeof s === 'number' ? [1, s] : s.split('.').map(Number); return `<a href="${BOOKS[c]}#p${2 * n + 1}">${c}.${n}</a>`; };
 const NOTATION2 = [
   ['(a, b)', 'ordered pair: first entry a, second entry b', '2.1'],
@@ -278,15 +290,31 @@ const GLOSSARY = [
   ['Real function', 'domain and codomain inside R', '2.7'],
   ['Relation', 'a subset of A × B', '2.4'],
   ['Signum function', 'sgn x: 1, 0 or −1 by the sign of x', '2.9'],
+  ['Angle', 'the amount a ray turns about its end point', '3.1'],
+  ['Initial side', 'where the turning ray starts', '3.1'],
+  ['Terminal side', 'where the turning ray stops', '3.1'],
+  ['Degree', 'one 360th of a full turn', '3.1'],
+  ['Radian', 'the angle cutting off an arc equal to the radius', '3.2'],
+  ['Unit circle', 'the circle of radius 1 about the origin', '3.4'],
+  ['Sine', 'y-coordinate of the point at angle x on the unit circle', '3.4'],
+  ['Cosine', 'x-coordinate of the point at angle x on the unit circle', '3.4'],
+  ['Tangent', 'sin x/cos x', '3.5'],
+  ['Quadrant', 'one of the four parts the axes cut the plane into', '3.5'],
+  ['Periodic function', 'f(x + p) = f(x) for every x', '3.6'],
+  ['Period', 'the smallest such positive p', '3.6'],
+  ['Allied angles', '−x, π/2 − x, π ± x: same values as x, up to sign', '3.7'],
 ];
 GLOSSARY.sort((a, b) => a[0].localeCompare(b[0]));
 const ntab = (rows, ch) => `<div class="bm-ch">${ch}</div><table class="ntab"><tbody>${rows.map(([s, m, n]) => `<tr><td>${s}</td><td>${m}</td><td>${sec(n)}</td></tr>`).join('')}</tbody></table>`;
 const notationHTML = `<div class="ph">Notation</div><div class="bm">${ntab(NOTATION, 'Chapter 1 · Sets')}</div>`;
 const notation2HTML = `<div class="bm">${ntab(NOTATION2, 'Chapter 2 · Relations and Functions')}</div>`;
+const notation3HTML = `<div class="bm">${ntab(NOTATION3, 'Chapter 3 · Trigonometric Functions')}</div>`;
 const glist = rows => `<ul class="gl">${rows.map(([t, d, n]) => `<li><b>${t}</b><span class="gd">${d}</span><span class="gs">${sec(n)}</span></li>`).join('')}</ul>`;
-const GHALF = Math.floor(GLOSSARY.length / 2) - 1;   /* the first page also carries the heading */
-const glossaryHTML = `<div class="ph">Glossary</div><div class="bm">${glist(GLOSSARY.slice(0, GHALF))}</div>`;
-const glossary2HTML = `<div class="bm">${glist(GLOSSARY.slice(GHALF))}</div>`;
+/* three glossary pages; the first also carries the heading, so it takes two fewer terms */
+const G1 = Math.floor((GLOSSARY.length - 2) / 3), G2 = G1 + 2 + Math.floor((GLOSSARY.length - G1 - 2) / 2);
+const glossaryHTML = `<div class="ph">Glossary</div><div class="bm">${glist(GLOSSARY.slice(0, G1))}</div>`;
+const glossary2HTML = `<div class="bm">${glist(GLOSSARY.slice(G1, G2))}</div>`;
+const glossary3HTML = `<div class="bm">${glist(GLOSSARY.slice(G2))}</div>`;
 
 contentsPages.forEach((list, k) => pages.push({
   foot: 'Contents', contents: true,
@@ -294,8 +322,10 @@ contentsPages.forEach((list, k) => pages.push({
 }));
 pages.push({ foot: 'Notation', id: 'notation', html: notationHTML });
 pages.push({ foot: 'Notation', html: notation2HTML });
+pages.push({ foot: 'Notation', html: notation3HTML });
 pages.push({ foot: 'Glossary', id: 'glossary', html: glossaryHTML });
 pages.push({ foot: 'Glossary', html: glossary2HTML });
+pages.push({ foot: 'Glossary', html: glossary3HTML });
 pages.push({ hard: true, back: true, html: `<div class="back">
     <p>Fourteen chapters. Every definition with a picture, every picture something you can move.</p>
     <p>Sets · Functions · Trigonometry · Complex numbers · Inequalities · Counting · Binomial theorem · Sequences · Straight lines · Conic sections · 3D geometry · Limits and derivatives · Statistics · Probability</p>

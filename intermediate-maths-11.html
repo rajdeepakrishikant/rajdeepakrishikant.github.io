@@ -414,6 +414,14 @@ pageFlip.loadFromHTML(book.querySelectorAll('.page'));
 window.pageFlip = pageFlip;
 
 const pageEls = [...book.querySelectorAll('.page')];
+const secRef = s => { const [c, n] = typeof s === 'number' ? [1, s] : s.split('.').map(Number); return [`${c}.${n}`, BOOKS[c] ? `${BOOKS[c]}#p${2 * n + 1}` : null]; };
+window.bookNav = { kind: 'home', pageEls,
+  kinds: pages.map(p => (p.contents ? 'contents' : p.id || '')),
+  titles: pages.map((p, i) => (i === 0 ? 'Cover' : p.back ? 'Back cover' : p.foot || (i === 1 ? 'Title page' : 'Page ' + (i + 1)))),
+  export: { contents: FIRST_CONTENTS, notationPage: pages.findIndex(p => p.id === 'notation'), glossaryPage: pages.findIndex(p => p.id === 'glossary'),
+    chapters: CHAPTERS.map(c => ({ n: c.n, t: c.t, file: c.href ? c.href.split('#')[0] : null, secs: c.secs.map(s => [s[0], s[1], s[2] || null]) })),
+    glossary: GLOSSARY.map(([t, d, n]) => [t, d, ...secRef(n)]),
+    notation: [NOTATION, NOTATION2, NOTATION3, NOTATION4].flatMap(rows => rows.map(([s, m, n]) => [s, m, ...secRef(n)])) } };
 function sideClasses() {
   const land = pageFlip.getOrientation() === 'landscape';
   /* with a stand-alone cover, odd pages sit on the left */
@@ -431,6 +439,7 @@ function onPage(i) {
   /* a closed book sits in one half of the spread: slide it to the centre */
   book.style.transform = !land ? '' : i === 0 ? 'translateX(-25%)' : (i === n - 1 && n % 2 === 0) ? 'translateX(25%)' : '';
   history.replaceState(null, '', '#p' + (i + 1));
+  if (window.bookNav && bookNav.onPage) bookNav.onPage(i);
 }
 pageFlip.on('flip', e => onPage(e.data));
 pageFlip.on('changeOrientation', () => { sideClasses(); onPage(pageFlip.getCurrentPageIndex()); });
@@ -486,5 +495,6 @@ window.addEventListener('resize', () => {
 });
 })();
 </script>
+<script src="assets/js/intmath-nav.js?v=1"></script>
 </body>
 </html>

@@ -1354,6 +1354,7 @@ pages.forEach((p, i) => {
 });
 
 const pageEls = [...book.querySelectorAll('.page')];
+window.bookNav = { kind: 'chapter', ch: '3', title: "Trigonometric Functions", pageEls, kinds: pages.map(p => p.kind + (p.kind === 'ex' ? p.part : '')), secs: sections.map(s => [s.n, s.t]) };
 const secGoals = SEC_GOALS;
 refreshContents = () => {
   sections.forEach((s, k) => {
@@ -1481,6 +1482,7 @@ function onPage(i) {
   [l, land ? l + 1 : l].forEach(k => { if (k < n) progress.visited[k] = true; });
   save(); refreshContents();
   history.replaceState(null, '', '#p' + (i + 1));
+  if (window.bookNav && bookNav.onPage) bookNav.onPage(i);
 }
 build(hashPage);
 
@@ -1561,5 +1563,6 @@ btnFull.addEventListener('click', toggleFull);
 ['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => { if (!fsOn() && document.body.classList.contains('focus')) setFocus(false); else refit(true); }));
 })();
 </script>
+<script src="assets/js/intmath-nav.js?v=1"></script>
 </body>
 </html>

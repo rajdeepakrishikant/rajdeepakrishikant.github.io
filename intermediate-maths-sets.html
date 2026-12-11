@@ -1521,6 +1521,7 @@ pages.forEach((p, i) => {
 });
 
 const pageEls = [...book.querySelectorAll('.page')];
+window.bookNav = { kind: 'chapter', ch: '1', title: "Sets", pageEls, kinds: pages.map(p => p.kind + (p.kind === 'ex' ? p.part : '')), secs: sections.map(s => [s.n, s.t]) };
 const secGoals = { 0: ['m1'], 4: ['s1', 's2', 's3'], 6: ['i1', 'i2', 'i3'], 7: ['u1', 'u2', 'u3'], 8: ['o1', 'o2'], 9: ['d1'], 10: ['c1'] };
 refreshContents = () => {
   sections.forEach((s, k) => {
@@ -1648,6 +1649,7 @@ function onPage(i) {
   [l, land ? l + 1 : l].forEach(k => { if (k < n) progress.visited[k] = true; });
   save(); refreshContents();
   history.replaceState(null, '', '#p' + (i + 1));
+  if (window.bookNav && bookNav.onPage) bookNav.onPage(i);
 }
 build(hashPage);
 
@@ -1728,5 +1730,6 @@ btnFull.addEventListener('click', toggleFull);
 ['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => { if (!fsOn() && document.body.classList.contains('focus')) setFocus(false); else refit(true); }));
 })();
 </script>
+<script src="assets/js/intmath-nav.js?v=1"></script>
 </body>
 </html>

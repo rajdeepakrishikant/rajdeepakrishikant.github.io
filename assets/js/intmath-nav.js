@@ -12,7 +12,7 @@
 const BN = window.bookNav;
 if (!BN) return;
 
-const DATA_V = 'b84ee655bc';                 /* replaced by the index builder */
+const DATA_V = '36571cb1ab';                 /* replaced by the index builder */
 const HOME = 'intermediate-maths-11.html';
 const LS_BM = 'intMathBookmarks', LS_LAST = 'intMathLast', SS_BACK = 'intMathBack';
 const file = decodeURIComponent(location.pathname.split('/').pop()) || HOME;

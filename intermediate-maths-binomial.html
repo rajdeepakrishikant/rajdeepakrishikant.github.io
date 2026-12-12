@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Binomial Theorem | Mathematics Class XI | Dr. Rishikant Rajdeepak</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KFVC3ZDESG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KFVC3ZDESG');
+  </script>
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+
+  <style>
+    /* ------------------------------------------------------------------
+       Text and lines are dark; filled areas are light.
+       A teal · B navy · C plum · gold fill = the result · crimson = error
+       ------------------------------------------------------------------ */
+    :root {
+      --ink: #0F172A; --ink2: #1E293B; --mut: #334155; --line: #334155;
+      --paper: #FFFDF8; --desk: #EDE6D6; --rh: #5B4A2A;
+      --A: #0F766E; --As: #DDF3EF; --B: #1E3A8A; --Bs: #E3EAFA; --C: #6B2F5F;
+      --gold: #D97706; --goldd: #92400E; --golds: #FEF3D6;
+      --red: #BE123C; --reds: #FFE8EB;
+      --serif: Georgia, 'Times New Roman', serif;
+      --math: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif;
+    }
+    body.sets-book { background: var(--desk); margin: 0; }
+
+    .book-topbar { max-width: 1600px; margin: 0 auto; padding: 6px 14px; height: 40px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .crumb { font-size: 0.86rem; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .crumb a { color: var(--goldd); text-decoration: none; font-weight: 700; }
+    .crumb a:hover { text-decoration: underline; }
+    .crumb b { color: var(--ink); }
+    .book-ctrls { display: flex; align-items: center; gap: 6px; flex: none; }
+    .bk-btn { cursor: pointer; border: 1px solid var(--line); background: var(--paper); color: var(--ink); padding: 4px 11px; border-radius: 4px; font-size: 0.86rem; font-weight: 700; line-height: 1.2; font-family: inherit; }
+    .bk-btn:hover { background: var(--golds); }
+    .bk-count { font-size: 0.86rem; font-weight: 700; color: var(--ink); min-width: 68px; text-align: center; }
+    #bookWrap { display: flex; justify-content: center; padding: 0 12px 14px; overflow: hidden; overflow: clip; }   /* a turning page must never widen the document: a tablet would zoom out */
+    #book { margin: 0 auto; }
+    .bk-full { padding: 4px 8px; display: inline-flex; align-items: center; }
+    .bk-full svg { width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .bk-full .fs-out, body.focus .bk-full .fs-in { display: none; }
+    body.focus .bk-full .fs-out { display: inline; }
+    /* full screen: only the book and its controls */
+    body.focus .site-header { display: none; }
+    /* phones: the site header scrolls away instead of covering a quarter of the book */
+    @media (max-width: 699px), (max-height: 559px) { body.sets-book .site-header { position: static; } }
+    .rot-tip { display: none; margin: 0 0 6px; text-align: center; font-size: 0.8rem; color: var(--rh); }
+    @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) { .rot-tip { display: block; } }
+    body.focus .book-topbar { max-width: none; }
+    :root:fullscreen, :root:-webkit-full-screen { background: var(--desk); }
+    @media (max-width: 420px) {
+      .book-topbar { padding: 6px 8px; gap: 6px; }
+      .book-ctrls { gap: 4px; }
+      .bk-btn { padding: 4px 8px; }
+      .bk-count { min-width: 52px; }
+    }
+
+    /* page */
+    .page { background: var(--paper); color: var(--ink); overflow: hidden; font-size: var(--fs, 17px); }
+    .page.left  { background: linear-gradient(to left,  rgba(110,86,40,0.15), rgba(110,86,40,0) 5%), var(--paper); }
+    .page.right { background: linear-gradient(to right, rgba(110,86,40,0.15), rgba(110,86,40,0) 5%), var(--paper); }
+    .page-in { height: 100%; display: flex; flex-direction: column; padding: 1.1em 2.8em 1em; box-sizing: border-box; }
+    .rh { display: flex; justify-content: space-between; font-size: 0.68em; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rh); border-bottom: 1px solid #CDBF9F; padding-bottom: 0.4em; margin-bottom: 0.75em; flex: none; }
+    .pbody { flex: 1; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; display: flex; flex-direction: column; }
+    .pbody::-webkit-scrollbar { display: none; }
+    /* the scrollbar shows only while a proof, answer or solution is open on the page */
+    .pbody.opened { scrollbar-width: thin; scrollbar-color: #CDBF9F transparent; }
+    .pbody.opened::-webkit-scrollbar { display: block; width: 6px; }
+    .pbody.opened::-webkit-scrollbar-thumb { background: #CDBF9F; border-radius: 3px; }
+    .pbody > * { flex-shrink: 0; }   /* blocks keep their height; they never squeeze into each other */
+    .pbody > .grow { flex: 1 1 0; }
+    .pfoot { font-size: 0.72em; color: var(--rh); padding-top: 0.3em; flex: none; }
+    .left .pfoot { text-align: left; } .right .pfoot { text-align: right; }
+
+    .pt { font-family: var(--serif); font-size: 1.7em; line-height: 1.15; color: var(--ink); margin: 0 0 0.4em; font-weight: 700; }
+    .pt .pn { color: var(--goldd); margin-right: 0.35em; }
+    .lead { font-family: var(--serif); font-style: italic; font-size: 1.04em; color: var(--ink2); line-height: 1.45; margin: 0 0 0.7em; }
+    .pbody p, .pbody li { font-size: 1em; line-height: 1.55; color: var(--ink2); margin: 0 0 0.5em; }
+    .def { border: 1px solid var(--B); border-left-width: 4px; background: #F1F5FD; padding: 0.5em 0.8em; border-radius: 0 0.35em 0.35em 0; color: var(--ink); margin: 0.2em 0 0.7em; }
+    .def p { color: var(--ink) !important; margin: 0 0 0.3em !important; }
+    .def p:last-child { margin-bottom: 0 !important; }
+    .ex { border: 1px solid var(--line); border-radius: 0.35em; padding: 0.45em 0.8em; margin: 0 0 0.7em; background: #FFFCF4; }
+    .ex-h { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); margin-bottom: 0.15em; }
+    .ex p { margin: 0 0 0.25em !important; }
+    .m { font-family: var(--math); font-size: 1.06em; white-space: nowrap; }
+    .note { font-size: 0.9em !important; color: var(--ink2) !important; font-style: italic; }
+    .tag { display: inline-block; font-size: 0.66em; font-weight: 800; letter-spacing: 0.06em; color: var(--B); background: var(--Bs); border: 1px solid var(--B); border-radius: 0.2em; padding: 0 0.35em; vertical-align: 0.15em; font-style: normal; }
+    .ok { color: var(--goldd); font-weight: 700; }
+    .bad { color: var(--red); font-weight: 700; }
+    .facts { margin: 0 0 0.6em; padding-left: 1.1em; }
+    .facts li { margin-bottom: 0.2em !important; }
+
+    /* figures on concept pages */
+    .fig { margin: 0.2em 0 0.7em; }
+    .fig svg { width: 100%; height: auto; display: block; max-height: 8em; margin: 0 auto; }
+    .figrow { display: grid; gap: 0.6em; }
+    .figrow .vz { max-height: 6.4em; }
+    .figcap { font-size: 0.82em; color: var(--ink2); text-align: center; margin-top: 0.25em; line-height: 1.35; }
+    .figcap b { color: var(--ink); }
+    .fc { text-align: center; font-family: var(--math); font-size: 1.02em; color: var(--ink); margin-top: 0.15em; }
+    .forms { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.5em; align-items: stretch; }
+    .forms .card { border: 1px solid var(--line); border-radius: 0.35em; padding: 0.45em 0.6em; background: #fff; }
+    .forms .card h4 { margin: 0 0 0.25em; font-size: 0.74em; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); }
+    .forms .arrow { align-self: center; font-size: 1.4em; color: var(--ink); }
+    .kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5em; }
+    .kinds .card { border: 1px solid var(--line); border-radius: 0.35em; padding: 0.4em 0.4em 0.35em; background: #fff; text-align: center; }
+    .kinds .big { font-family: var(--math); font-size: 1.15em; color: var(--ink); min-height: 1.6em; display: flex; align-items: center; justify-content: center; }
+    .kinds .cap { font-size: 0.78em; color: var(--ink2); margin-top: 0.2em; }
+
+    /* activity pages */
+    .xt { font-family: var(--serif); font-size: 1.3em; font-weight: 700; color: var(--ink); margin: 0 0 0.35em; }
+    .vz { width: 100%; height: auto; display: block; max-height: var(--vzh, 12.5em); margin: 0.2em auto 0.3em; }
+    .vz.click { cursor: pointer; }
+    .vz-u { fill: #fff; stroke: #334155; stroke-width: 1.6; }
+    .vz circle { transition: cx .55s ease, cy .55s ease, r .55s ease; }
+    .vz-o { stroke-width: 2.4; }
+    .vz-o.k0 { stroke: var(--A); } .vz-o.k1 { stroke: var(--B); } .vz-o.k2 { stroke: var(--C); }
+    .vz-o.dash { stroke-dasharray: 6 5; }
+    .vz-t.k0 { fill: rgba(15,118,110,0.07); } .vz-t.k1 { fill: rgba(30,58,138,0.06); } .vz-t.k2 { fill: rgba(107,47,95,0.06); }
+    .vz-reg { transition: opacity .45s ease; }
+    .vz-l { font-family: var(--math); font-size: 22px; font-weight: 700; }
+    .mini .vz-l { font-size: 34px; }
+    .vz-l.k0 { fill: var(--A); } .vz-l.k1 { fill: var(--B); } .vz-l.k2 { fill: var(--C); } .vz-l.ku { fill: #334155; }
+    .tok { transition: transform .6s cubic-bezier(.2,.8,.2,1); cursor: pointer; }
+    .tok rect { fill: transparent; stroke: none; }
+    .tok text { font-family: var(--math); font-size: 17px; font-weight: 500; fill: var(--ink); pointer-events: none; transition: fill .3s; }
+    .tok.hit text { font-weight: 700; fill: #0F172A; }
+    .tok.dim text { fill: #334155; }
+    .tok.inA text { fill: var(--A); font-weight: 700; } .tok.inB text { fill: var(--B); font-weight: 700; } .tok.inAB text { fill: #0F172A; font-weight: 700; }
+    .tok.bad text { fill: var(--red); font-weight: 700; text-decoration: underline; }
+
+    .sel { display: flex; flex-wrap: wrap; gap: 0.22em; align-items: center; margin: 0.18em 0; }
+    .sel-l { font-family: var(--math); font-weight: 700; width: 1.2em; font-size: 1.1em; }
+    .tg { cursor: pointer; min-width: 1.85em; height: 1.75em; padding: 0 0.3em; border-radius: 0.2em; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 0.86em; font-weight: 600; font-family: var(--math); transition: background .2s; }
+    .tg:hover { background: #F8F4EA; }
+    .tg.onA { background: var(--As); border-color: var(--A); color: #0B4F49; font-weight: 800; }
+    .tg.onB { background: var(--Bs); border-color: var(--B); color: #14286B; font-weight: 800; }
+    .btn { cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 0.25em; padding: 0.18em 0.55em; font-size: 0.86em; font-weight: 600; font-family: inherit; }
+    .btn.mth { font-family: var(--math); font-size: 0.95em; font-weight: 500; }
+    .btn:hover { background: #F8F4EA; }
+    .btn.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .row { display: flex; flex-wrap: wrap; gap: 0.3em; align-items: center; margin: 0.3em 0; }
+    .row.c { justify-content: center; }
+    .inp { border: 1px solid var(--line); border-radius: 0.25em; padding: 0.22em 0.5em; font-size: 0.92em; font-weight: 600; color: var(--ink); background: #fff; font-family: inherit; min-width: 0; }
+    .inp:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+    .step { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 0.25em; overflow: hidden; background: #fff; font-size: 0.9em; }
+    .step button { border: none; background: #fff; cursor: pointer; width: 1.7em; height: 1.7em; font-size: 1.05em; font-weight: 700; color: var(--ink); }
+    .step button:hover { background: var(--golds); }
+    .step span { min-width: 2em; text-align: center; font-weight: 800; }
+    .out { background: #fff; border: 1px solid var(--line); border-radius: 0.3em; padding: 0.4em 0.7em; margin: 0.35em 0; font-size: 0.95em; line-height: 1.5; color: var(--ink); min-height: 1.5em; }
+    .out .big { font-family: var(--math); font-size: 1.12em; font-weight: 700; }
+    .lbl { font-size: 0.9em; color: var(--ink2); }
+
+    .goals { margin-top: 0.5em; border-top: 1px solid #CDBF9F; padding-top: 0.35em; }
+    .gh { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); margin-bottom: 0.15em; }
+    .goal { display: flex; gap: 0.45em; font-size: 0.9em; color: var(--ink2); line-height: 1.4; margin: 0.12em 0; }
+    .gk { width: 1em; flex: none; color: var(--ink2); font-weight: 800; }
+    .goal.done .gk { color: var(--goldd); }
+    .why { display: block; color: var(--goldd); font-style: italic; font-size: 0.95em; }
+
+    .qc { border-top: 1px solid #CDBF9F; padding-top: 0.5em; margin: 0.4em 0 1em; }
+    .qc-h { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); margin-bottom: 0.2em; }
+    .qc-q { font-size: 0.98em; color: var(--ink); line-height: 1.45; margin-bottom: 0.3em; }
+    .qc-o { display: flex; flex-wrap: wrap; gap: 0.3em; }
+    .qo { cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 0.25em; padding: 0.18em 0.6em; font-family: var(--math); font-size: 0.98em; color: var(--ink); }
+    .qo:hover:not(:disabled) { background: #F8F4EA; }
+    .qo.right { background: var(--golds); border-color: var(--goldd); font-weight: 700; }
+    .qo.wrong { background: var(--reds); border-color: var(--red); }
+    .qo:disabled { cursor: default; }
+    .qc-f { font-size: 0.9em; margin-top: 0.3em; line-height: 1.45; color: var(--ink2); }
+
+    .qcard { border: 1px solid var(--line); background: #fff; border-radius: 0.3em; padding: 0.35em 0.6em; margin: 0.25em 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.2em 0.6em; }
+    .qcard .qt { font-size: 0.95em; color: var(--ink); line-height: 1.4; flex: 1 1 12em; }
+    .qcard .qa { display: flex; gap: 0.25em; flex-wrap: wrap; margin-left: auto; }
+    .qcard .fb { font-size: 0.88em; line-height: 1.4; flex: 1 1 100%; color: var(--ink2); }
+    .qcard.right { border-color: var(--goldd); background: #FFFBF0; }
+    .qcard.wrong { border-color: var(--red); background: #FFF6F7; }
+    .score { font-size: 0.92em; font-weight: 700; color: var(--ink); display: flex; justify-content: space-between; align-items: center; margin-top: 0.3em; gap: 0.5em; }
+    .opt { display: block; width: 100%; text-align: left; cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 0.3em; padding: 0.45em 0.75em; margin: 0.35em 0; font-size: 1em; color: var(--ink); font-family: var(--math); }
+    .opt:hover:not(:disabled) { background: #F8F4EA; }
+    .opt.right { border-color: var(--goldd); background: var(--golds); font-weight: 700; }
+    .opt.wrong { border-color: var(--red); background: var(--reds); }
+    .opt:disabled { cursor: default; }
+    .dots { display: flex; flex-wrap: wrap; gap: 0.35em; margin: 0.2em 0 0.6em; padding: 3px 0 3px 4px; }
+    .dots i { width: 0.6em; height: 0.6em; border-radius: 50%; background: #fff; border: 1px solid var(--line); display: block; }
+    .dots i.r { background: var(--gold); border-color: var(--goldd); } .dots i.w { background: var(--red); border-color: var(--red); } .dots i.c { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+    .grid { display: grid; gap: 0.2em; margin: 0.35em 0; }
+    .gc { cursor: pointer; height: 1.65em; border-radius: 0.2em; border: 1px solid #94A3B8; background: #fff; font-size: 0.8em; font-weight: 600; color: var(--ink2); font-family: inherit; padding: 0; transition: background .35s, color .35s, border-color .35s; }
+    .gc.in { background: #FCE7B2; border-color: var(--goldd); color: #0F172A; font-weight: 800; }
+    .gc.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
+    .tiles { display: flex; flex-wrap: wrap; gap: 0.25em; margin: 0.35em 0; }
+    .tile { min-width: 1.9em; height: 1.9em; display: inline-flex; align-items: center; justify-content: center; border-radius: 0.2em; background: #FCE7B2; border: 1px solid var(--goldd); font-weight: 800; color: var(--ink); font-size: 0.95em; padding: 0 0.3em; box-sizing: border-box; transition: opacity .4s, transform .4s; }
+    .tile.dup { opacity: 0.45; transform: translateY(0.35em) scale(0.9); background: #fff; border-style: dashed; color: var(--ink2); text-decoration: line-through; }
+    .tile.s { background: #fff; border-color: var(--line); font-weight: 500; font-family: var(--math); }
+
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6em; }
+    .two .vz { max-height: 11.5em; }
+    .two .cap { text-align: center; font-family: var(--math); font-weight: 700; font-size: 1.08em; color: var(--ink); }
+    .steps { display: flex; flex-wrap: wrap; gap: 0.2em; justify-content: center; margin-top: 0.2em; }
+    .steps .btn { font-family: var(--math); font-weight: 500; font-size: 0.82em; padding: 0.12em 0.4em; }
+    .steps .btn .sn { font-family: system-ui, sans-serif; font-size: 0.8em; font-weight: 800; margin-right: 0.3em; color: var(--goldd); }
+    .steps .btn.on .sn { color: #FCD34D; }
+    .lawtab { width: 100%; border-collapse: collapse; font-size: 0.86em; margin: 0.2em 0 0.6em; }
+    .lawtab th { text-align: left; font-size: 0.78em; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink2); border-bottom: 1.5px solid var(--line); padding: 0.2em 0.3em; }
+    .lawtab td { padding: 0.22em 0.3em; border-bottom: 1px solid #CBD5E1; color: var(--ink); vertical-align: top; }
+    .lawtab td:first-child { color: var(--ink2); font-weight: 600; white-space: nowrap; }
+    /* narrow pages: each law on its own, union and intersection forms one under the other */
+    .pbody { container-type: inline-size; }
+    @container (max-width: 470px) {
+      .lawtab thead { display: none; }
+      .lawtab, .lawtab tbody { display: block; }
+      .lawtab tr { display: flex; flex-wrap: wrap; column-gap: 1.1em; padding: 0.18em 0.3em; border-bottom: 1px solid #CBD5E1; }
+      .lawtab td { display: block; border: 0; padding: 0; }
+      .lawtab td:first-child { flex: 0 0 100%; }
+      .lawtab tr:not(:last-child) td:first-child { flex: 0 0 auto; min-width: 6.6em; }
+    }
+    /* result blocks: click anywhere to open the proof */
+    .res { border: 1px solid var(--line); border-left: 4px solid var(--goldd); background: #FFFCF4; border-radius: 0 0.35em 0.35em 0; padding: 0.38em 0.75em; margin: 0 0 0.5em; cursor: pointer; }
+    .res-h { display: flex; gap: 0.5em; align-items: baseline; color: var(--ink); line-height: 1.45; }
+    .res-k { color: var(--goldd); font-size: 0.75em; flex: none; transition: transform .2s ease; }
+    .res.open .res-k { transform: rotate(90deg); }
+    .res-b { display: none; margin-top: 0.35em; padding-top: 0.35em; border-top: 1px dashed var(--line); color: var(--ink2); line-height: 1.5; }
+    .res.open .res-b { display: block; }
+    .measuring .res.open .res-b, .measuring .sol { display: none !important; }
+    .res-b p { margin: 0 0 0.3em !important; color: var(--ink2) !important; }
+    .res-b p:last-child { margin-bottom: 0 !important; }
+    .res-t { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); }
+    /* end exercise: problems with Answer / Solution */
+    .exl { margin: 0; padding-left: 1.7em; }
+    .exl > li { margin: 0 0 0.8em !important; color: var(--ink); line-height: 1.5; }
+    .exl > li::marker { color: var(--goldd); font-weight: 700; }
+    .exl .pp { display: block; }
+    .sol-b { font: inherit; font-size: 0.8em; font-weight: 700; letter-spacing: 0.04em; color: var(--B); background: none; border: none; padding: 0.1em 0; cursor: pointer; }
+    .sol-b::after { content: ' ▾'; }
+    .sol-b.on::after { content: ' ▴'; }
+    .sol { margin: 0.3em 0 0.1em; padding: 0.45em 0.75em; background: #F1F5FD; border-left: 3px solid var(--B); border-radius: 0 0.3em 0.3em 0; color: var(--ink); }
+    .sol .st { margin: 0 0 0.3em; }
+    .sol .st:last-of-type { margin-bottom: 0; }
+    .sol .nx { display: flex; gap: 1em; margin-top: 0.35em; }
+    .sol .nx button { font: inherit; font-size: 0.8em; font-weight: 700; color: var(--B); background: none; border: none; padding: 0; cursor: pointer; }
+    /* reset by clicking a task or an answered question */
+    .goal.rs { cursor: pointer; border-radius: 0.2em; }
+    .goal.rs:hover { background: var(--golds); }
+    .goal.rs:hover > span:last-child::after, .qc.done .qc-q:hover::after { content: ' ↺'; color: var(--goldd); font-weight: 700; }
+    .qc.done .qc-q { cursor: pointer; }
+
+    .cover-t { font-family: var(--serif); font-size: 2.1em; font-weight: 700; color: var(--ink); margin: 0 0 0.3em; line-height: 1.05; }
+    .toc { list-style: none; margin: 0; padding: 0; }
+    .toc button { width: 100%; display: flex; align-items: baseline; gap: 0.4em; background: none; border: none; cursor: pointer; padding: 0.02em 0.15em; font-family: inherit; font-size: 0.86em; color: var(--ink); text-align: left; border-radius: 0.2em; }
+    .toc button:hover { background: var(--golds); }
+    .toc .tl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .toc .dl { flex: 1; border-bottom: 1px dotted #8A7A55; transform: translateY(-0.2em); min-width: 1em; }
+    .toc .tp { color: var(--ink2); font-weight: 700; min-width: 1.4em; text-align: right; }
+    .toc .tk { width: 0.9em; color: var(--goldd); font-weight: 800; flex: none; }
+    .toc .tn { min-width: 2.1em; color: var(--ink2); font-weight: 600; flex: none; }
+    .toc-ch button { font-weight: 800; font-size: 1.02em; margin-top: 0.3em; }
+    .toc-ch .tn { color: var(--goldd); }
+    .opener { display: flex; flex-direction: column; height: 100%; justify-content: center; }
+    .op-k { font-size: 0.8em; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--goldd); }
+    .op-t { font-family: var(--serif); font-size: 4em; font-weight: 700; line-height: 1; margin: 0.05em 0 0.25em; color: var(--ink); }
+    .op-p { font-family: var(--serif); font-size: 1.08em; line-height: 1.6; color: var(--ink2); max-width: 30em; }
+    .refs { padding-left: 1.2em; }
+    .sumlist { padding-left: 1.1em; margin: 0; }
+    .sumlist li { margin-bottom: 0.85em !important; line-height: 1.55; }
+
+    @media (prefers-reduced-motion: reduce) { .vz circle, .vz-reg, .tok, .tok text, .gc, .tile { transition: none !important; } }
+    @media (max-width: 899px) { .page-in { padding: 0.95em 1.4em 0.9em; } .crumb .hide-s { display: none; } }
+  </style>
+</head>
+
+<body class="sets-book">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="site-brand">
+        <a href="index.html" class="site-title">Dr. Rishikant Rajdeepak</a>
+      </div>
+      <nav class="main-nav site-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="teaching.html" class="active">Teaching</a></li>
+          <li><a href="activities.html">Activities</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="book-topbar">
+    <div class="crumb"><a href="teaching.html">Teaching</a> <span class="hide-s">&rsaquo; <a href="intermediate-maths-11.html#p4">Mathematics Class XI</a></span> &rsaquo; <b>Chapter 7: Binomial Theorem</b></div>
+    <div class="book-ctrls">
+      <button class="bk-btn" id="btnToc" aria-label="Go to chapter contents">Contents</button>
+      <button class="bk-btn" id="btnPrev" aria-label="Previous page">&larr;</button>
+      <span class="bk-count" id="pageCounter" aria-live="polite"></span>
+      <button class="bk-btn" id="btnNext" aria-label="Next page">&rarr;</button>
+      <button class="bk-btn bk-full" id="btnFull" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="fs-in" d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4"/><path class="fs-out" d="M5.5 1.5v4h-4M14.5 5.5h-4v-4M10.5 14.5v-4h4M1.5 10.5h4v4"/></svg></button>
+    </div>
+  </div>
+
+  <p class="rot-tip">Turn your phone upright to see a whole page.</p>
+  <div id="bookWrap"><div id="book"></div></div>
+
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   Utilities
+   ===================================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uniq = a => [...new Set(a)];
+const roster = a => (a.length ? '{' + a.join(', ') + '}' : 'φ');
+const num = v => (v < 0 ? '−' + Math.abs(v) : String(v));
+const sorted = s => [...s].sort((a, b) => a - b);
+const range = (a, b) => Array.from({ length: Math.max(0, b - a + 1) }, (_, i) => a + i);
+const setEq = (A, B) => A.size === B.size && [...A].every(x => B.has(x));
+const subset = (A, B) => [...A].every(x => B.has(x));
+const M = s => `<span class="m">${s}</span>`;
+const inA = m => !!(m & 1), inB = m => !!(m & 2), inC = m => !!(m & 4);
+const ANS = 'rgba(245,190,70,0.55)', STEP = 'rgba(96,165,250,0.28)', CUT = 'rgba(244,63,94,0.18)';
+const randSub = (pool, p) => pool.filter(() => Math.random() < p);
+
+const STORE = 'intMathBinomV1';
+let progress;
+try { progress = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { progress = {}; }
+progress.goals = progress.goals || {}; progress.visited = progress.visited || {};
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(progress)); } catch (e) { /* storage unavailable */ } };
+let refreshContents = () => {};
+
+/* bring an opened block fully into view; the page scrolls only while something is open */
+function markOpen(b) { if (b) b.classList.toggle('opened', !!b.querySelector('.res.open, .sol:not([hidden])')); }
+function reveal(el) {
+  const b = el.closest('.pbody'); if (!b) return;
+  markOpen(b);
+  requestAnimationFrame(() => {
+    const br = b.getBoundingClientRect(), er = el.getBoundingClientRect(), k = (br.height / b.clientHeight) || 1;
+    if (er.bottom > br.bottom - 6) b.scrollTop += (Math.min(er.bottom - br.bottom + 14, er.top - br.top)) / k;
+    else if (er.top < br.top) b.scrollTop -= (br.top - er.top + 8) / k;
+  });
+}
+
+function goalsHTML(goals, st, resettable) {
+  return `<div class="goals"><div class="gh">Exercises</div>${goals.map(g => {
+    const now = g.test(st);
+    if (now && !progress.goals[g.id]) { progress.goals[g.id] = true; save(); setTimeout(() => refreshContents(), 0); }
+    const ok = now || progress.goals[g.id];
+    return `<div class="goal ${ok ? 'done' : ''} ${resettable ? 'rs' : ''}" ${resettable ? `data-goal="${g.id}" title="Start again"` : ''}><span class="gk">${ok ? '✓' : '□'}</span><span>${g.text}${ok && g.why ? `<span class="why">${g.why}</span>` : ''}</span></div>`;
+  }).join('')}</div>`;
+}
+
+function quick(host, q) {
+  let pick = null;
+  const draw = () => {
+    host.innerHTML = `<div class="qc ${pick != null ? 'done' : ''}"><div class="qc-h">Question</div><div class="qc-q" ${pick != null ? 'title="Try again"' : ''}>${q.q}</div>
+      <div class="qc-o">${q.o.map((o, k) => {
+        let c = '';
+        if (pick != null) c = k === q.a ? 'right' : (k === pick ? 'wrong' : '');
+        return `<button class="qo ${c}" data-k="${k}" ${pick != null ? 'disabled' : ''}>${o}</button>`;
+      }).join('')}</div>
+      ${pick != null ? `<div class="qc-f">${pick === q.a ? '<span class="ok">✓ Right.</span>' : '<span class="bad">✗ Not quite.</span>'} ${q.w}</div>` : ''}</div>`;
+  };
+  host.addEventListener('click', e => {
+    if (pick != null && e.target.closest('.qc-q')) { pick = null; draw(); return; }   /* clicking the question starts it again */
+    const b = e.target.closest('[data-k]'); if (b && pick == null) { pick = +b.dataset.k; draw(); }
+  });
+  draw();
+}
+
+/* =====================================================================
+   SVG engine — shapes persist, so every change animates
+   ===================================================================== */
+const NS = 'http://www.w3.org/2000/svg';
+let VID = 0;
+function sv(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function setC(nd, c) {
+  nd.setAttribute('cx', c.cx); nd.setAttribute('cy', c.cy); nd.setAttribute('r', c.r);
+  nd.style.cx = c.cx + 'px'; nd.style.cy = c.cy + 'px'; nd.style.r = c.r + 'px';
+}
+function svgPoint(svg, e) {
+  const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+  return p.matrixTransform(svg.getScreenCTM().inverse());
+}
+
+/* elements are plain text that glides between positions */
+class Tokens {
+  constructor(svg) { this.g = sv('g', {}, svg); this.map = new Map(); }
+  set(list) {
+    const seen = new Set();
+    list.forEach(t => {
+      const key = String(t.v);
+      let g = this.map.get(key);
+      if (!g) {
+        g = sv('g', { class: 'tok', 'data-el': key }, this.g);
+        const w = Math.max(26, String(t.v).length * 9.5 + 8);
+        sv('rect', { x: -w / 2, y: -13, width: w, height: 26 }, g);
+        const tx = sv('text', { 'text-anchor': 'middle', 'dominant-baseline': 'central', y: 1 }, g);
+        tx.textContent = t.v;
+        const f = t.from || t;
+        g.style.transform = `translate(${f.x}px, ${f.y}px)`;
+        this.map.set(key, g);
+        g.getBoundingClientRect();
+      }
+      g.setAttribute('class', 'tok ' + (t.cls || ''));
+      g.style.transform = `translate(${t.x}px, ${t.y}px)`;
+      seen.add(key);
+    });
+    for (const [k, g] of this.map) if (!seen.has(k)) { g.remove(); this.map.delete(k); }
+  }
+}
+
+const UR = { x: 8, y: 8 };
+class Venn {
+  constructor(host, { n = 2, U = true, H = 280, crop = null, mini = false } = {}) {
+    this.n = n; this.U = U; this.W = 400; this.H = H; this.id = 'vz' + (++VID);
+    const W = this.W;
+    this.svg = sv('svg', { viewBox: crop || `0 0 ${W} ${H}`, class: 'vz', role: 'img', 'aria-label': 'Venn diagram', 'data-interactive': '' }, host);
+    const defs = sv('defs', {}, this.svg);
+    const pat = sv('pattern', { id: this.id + 'h', width: 9, height: 9, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
+    sv('rect', { width: 9, height: 9, fill: 'rgba(190,18,60,0.08)' }, pat);
+    sv('line', { x1: 0, y1: 0, x2: 0, y2: 9, stroke: '#BE123C', 'stroke-width': 3 }, pat);
+    this.nodes = Array.from({ length: n }, () => []);
+    for (let i = 0; i < n; i++) { const cp = sv('clipPath', { id: `${this.id}c${i}` }, defs); this.nodes[i].push(sv('circle', {}, cp)); }
+    this.uw = W - 16; this.uh = H - 16;
+    if (U) sv('rect', { x: UR.x, y: UR.y, width: this.uw, height: this.uh, rx: 10, class: 'vz-u' }, this.svg);
+    for (let i = 0; i < n; i++) this.nodes[i].push(sv('circle', { class: `vz-t k${i}` }, this.svg));
+    this.regions = [];
+    for (let m = 0; m < (1 << n); m++) {
+      const mask = sv('mask', { id: `${this.id}m${m}`, maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: W, height: H }, defs);
+      sv('rect', { width: W, height: H, fill: '#fff' }, mask);
+      for (let i = 0; i < n; i++) if (!((m >> i) & 1)) this.nodes[i].push(sv('circle', { fill: '#000' }, mask));
+      const g = sv('g', { mask: `url(#${this.id}m${m})`, class: 'vz-reg' }, this.svg);
+      g.style.opacity = 0;
+      let inner = g;
+      for (let i = 0; i < n; i++) if ((m >> i) & 1) inner = sv('g', { 'clip-path': `url(#${this.id}c${i})` }, inner);
+      const rect = sv('rect', { x: UR.x, y: UR.y, width: this.uw, height: this.uh, rx: 10, fill: ANS }, inner);
+      this.regions.push({ g, rect });
+    }
+    this.outl = []; this.lbls = [];
+    for (let i = 0; i < n; i++) { const o = sv('circle', { class: `vz-o k${i}`, fill: 'none' }, this.svg); this.outl.push(o); this.nodes[i].push(o); }
+    for (let i = 0; i < n; i++) this.lbls.push(sv('text', { class: `vz-l k${i}`, 'text-anchor': 'middle' }, this.svg));
+    if (U) { const t = sv('text', { x: 26, y: 36, class: 'vz-l ku' }, this.svg); t.textContent = 'U'; }
+    this.tok = new Tokens(this.svg);
+    this.cur = null;
+  }
+  geom(circles) {
+    circles.forEach((c, i) => {
+      this.nodes[i].forEach(nd => setC(nd, c));
+      this.outl[i].classList.toggle('dash', !!c.dashed);
+      const L = this.lbls[i];
+      L.textContent = c.label != null ? c.label : 'ABC'[i];
+      L.setAttribute('x', c.lx); L.setAttribute('y', c.ly);
+    });
+    this.cur = circles;
+  }
+  fill(fn) {
+    this.regions.forEach((r, m) => {
+      const col = fn ? fn(m) : null;
+      if (col) { r.rect.setAttribute('fill', col === 'HATCH' ? `url(#${this.id}h)` : col); r.g.style.opacity = 1; }
+      else r.g.style.opacity = 0;
+    });
+  }
+  regionAt(e) {
+    const p = svgPoint(this.svg, e);
+    if (this.U && (p.x < UR.x || p.x > UR.x + this.uw || p.y < UR.y || p.y > UR.y + this.uh)) return null;
+    let m = 0;
+    this.cur.forEach((c, i) => { if ((p.x - c.cx) ** 2 + (p.y - c.cy) ** 2 <= c.r * c.r) m |= 1 << i; });
+    return m;
+  }
+}
+
+const L2 = {
+  overlap:  { c: [[150, 140, 90], [250, 140, 90]],  a: { 1: [104, 140, 2], 3: [200, 140, 1], 2: [296, 140, 2] } },
+  AinB:     { c: [[168, 144, 60], [214, 140, 112]], a: { 3: [168, 148, 3], 2: [290, 140, 2] } },
+  BinA:     { c: [[186, 140, 112], [232, 144, 60]], a: { 3: [232, 148, 3], 1: [110, 140, 2] } },
+  equal:    { c: [[200, 140, 100], [200, 140, 100]], a: { 3: [200, 140, 3] } },
+  disjoint: { c: [[108, 140, 86], [292, 140, 86]],  a: { 1: [108, 140, 2], 2: [292, 140, 2] } },
+  Aempty:   { c: [[146, 140, 24], [224, 140, 108]], a: { 2: [258, 140, 3] } },
+  Bempty:   { c: [[176, 140, 108], [254, 140, 24]], a: { 1: [142, 140, 3] } },
+  empty:    { c: [[168, 140, 28], [232, 140, 28]],  a: {} },
+};
+function rel2(A, B) {
+  if (!A.size && !B.size) return 'empty';
+  if (!A.size) return 'Aempty';
+  if (!B.size) return 'Bempty';
+  const ab = subset(A, B), ba = subset(B, A);
+  if (ab && ba) return 'equal';
+  if (ab) return 'AinB';
+  if (ba) return 'BinA';
+  if (![...A].some(x => B.has(x))) return 'disjoint';
+  return 'overlap';
+}
+function geom2(rel) {
+  const g = L2[rel];
+  const c = g.c.map(q => ({ cx: q[0], cy: q[1], r: q[2] }));
+  c[0].lx = c[0].cx - c[0].r * 0.72 - 8; c[0].ly = c[0].cy - c[0].r * 0.72 - 4;
+  c[1].lx = c[1].cx + c[1].r * 0.72 + 8; c[1].ly = c[1].cy - c[1].r * 0.72 - 4;
+  if (rel === 'AinB') { c[0].lx = c[0].cx; c[0].ly = c[0].cy - c[0].r + 24; }
+  if (rel === 'BinA') { c[1].lx = c[1].cx; c[1].ly = c[1].cy - c[1].r + 24; }
+  if (rel === 'equal') { c[0].label = 'A = B'; c[0].lx = 200; c[0].ly = 32; c[1].label = ''; c[1].dashed = true; }
+  if (rel === 'disjoint') { c[0].lx = 108; c[0].ly = 44; c[1].lx = 292; c[1].ly = 44; }
+  if (rel === 'Aempty' || rel === 'empty') Object.assign(c[0], { dashed: true, label: 'A = φ', lx: c[0].cx, ly: c[0].cy - c[0].r - 10 });
+  if (rel === 'Bempty' || rel === 'empty') Object.assign(c[1], { dashed: true, label: 'B = φ', lx: c[1].cx, ly: c[1].cy - c[1].r - 10 });
+  return c;
+}
+const GEOM3 = [
+  { cx: 160, cy: 118, r: 80, lx: 80, ly: 50 },
+  { cx: 240, cy: 118, r: 80, lx: 320, ly: 50 },
+  { cx: 200, cy: 186, r: 80, lx: 110, ly: 268 },
+];
+function placeTokens(groups, anchors, outsideY) {
+  const out = [];
+  Object.keys(groups).forEach(k => {
+    const m = +k, items = groups[k];
+    if (!items.length) return;
+    if (m === 0) { items.forEach((e, i) => out.push(Object.assign({}, e, { x: 40 + 30 * i, y: outsideY || 260 }))); return; }
+    const an = anchors[m]; if (!an) return;
+    let [ax, ay, cols] = an;
+    cols = Math.min(cols, items.length);
+    const rows = Math.ceil(items.length / cols);
+    items.forEach((e, i) => {
+      const r = Math.floor(i / cols), c = i % cols;
+      out.push(Object.assign({}, e, { x: ax + (c - (cols - 1) / 2) * 30, y: ay + (r - (rows - 1) / 2) * 27 }));
+    });
+  });
+  return out;
+}
+function show2(vz, A, B, o = {}) {
+  const rel = o.layout || rel2(A, B);
+  vz.geom(geom2(rel));
+  vz.fill(o.fill || null);
+  const pool = o.universe || uniq([...A, ...B]).sort((a, b) => a - b);
+  const groups = { 0: [], 1: [], 2: [], 3: [] };
+  pool.forEach(v => {
+    const m = (A.has(v) ? 1 : 0) | (B.has(v) ? 2 : 0);
+    if (m === 0 && !o.universe) return;
+    groups[m].push({ v, cls: o.cls ? o.cls(v, m) : '' });
+  });
+  vz.tok.set(placeTokens(groups, L2[rel].a, vz.H - 20));
+  return rel;
+}
+function selRow(key, pool, S) {
+  return `<div class="sel"><span class="sel-l" style="color:var(--${key})">${key}</span>${pool.map(v => `<button class="tg ${S.has(v) ? 'on' + key : ''}" data-s="${key}" data-v="${v}">${v}</button>`).join('')}</div>`;
+}
+
+
+/* =====================================================================
+   Chapter 7 — Binomial Theorem
+   ===================================================================== */
+document.head.insertAdjacentHTML('beforeend', `<style>
+  .mw { font-family: var(--math); font-size: 1.06em; }
+  .fig svg.pl { max-height: 9.5em; }
+  .exl .m { white-space: normal; }
+  .ktab { border-collapse: collapse; margin: 0.2em auto; font-size: 0.92em; }
+  .ktab td, .ktab th { border-bottom: 1px solid #E2D8C3; padding: 0.2em 0.55em; color: var(--ink2); text-align: left; }
+  .ktab th { color: var(--goldd); font-size: 0.88em; }
+  .brs { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 0.3em; margin: 0.3em 0; font-family: var(--math); font-size: 1.1em; }
+  .brs .btn { min-width: 1.9em; }
+</style>`);
+
+const C_A = '#0F766E', C_B = '#1E3A8A', C_F = '#B45309', C_R = '#BE123C', C_G = '#15803D', GR = '#94A3B8';
+const Mw = s => `<span class="mw">${s}</span>`;
+
+/* ---------- counting ---------- */
+const fact = n => (n <= 1 ? 1 : n * fact(n - 1));
+const nPr = (n, r) => (r > n ? 0 : fact(n) / fact(n - r));
+const nCr = (n, r) => (r < 0 || r > n ? 0 : fact(n) / fact(r) / fact(n - r));
+const SUP = n => String(n).split('').map(d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]).join('');
+const SUB = n => String(n).split('').map(d => '₀₁₂₃₄₅₆₇₈₉'[+d]).join('');
+const Pn = (n, r) => `${SUP(n)}P${SUB(r)}`, Cn = (n, r) => `${SUP(n)}C${SUB(r)}`;
+
+/* ---------- writing powers and sums ---------- */
+const pw = (v, k) => (k === 0 ? '' : k === 1 ? v : v + SUP(k));
+const mono = (c, vs) => { const t = vs.map(([v, k]) => pw(v, k)).join(''), k = Math.abs(c); return t ? (k === 1 ? '' : k) + t : String(k); };
+const poly = list => list.filter(([c]) => c).map(([c, vs], i) => (i ? (c < 0 ? ' − ' : ' + ') : (c < 0 ? '−' : '')) + mono(c, vs)).join('') || '0';
+const ab = (n, r) => mono(1, [['a', n - r], ['b', r]]);
+const KC = [C_A, C_B, C_F, C_R, '#6B2F5F', C_G], KF = ['#CCFBF1', '#DBEAFE', '#FEF3C7', '#FFE4E6', '#F3E8FF', '#DCFCE7'];
+
+/* ---------- drawing ---------- */
+const T = (x, y, t, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || 'middle'}" font-size="${o.fs || 13}" font-weight="${o.w || 700}" fill="${o.c || '#334155'}"${o.m ? ' font-family="Cambria Math, serif"' : ''}>${t}</text>`;
+const boxT = (x, y, w, h, t, o = {}) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.rx === undefined ? 4 : o.rx}" fill="${o.f || '#fff'}" stroke="${o.s || '#CBD5E1'}" stroke-width="${o.sw || 1.2}"/>` + (t === '' ? '' : T(x + w / 2, y + h / 2 + (o.fs || 13) * 0.36, t, o));
+
+function pascal(N, W, H, o = {}) {
+  const dy = H / (N + 1), dx = Math.min(W / (N + 1.4), 42), R = Math.min(dy, dx) * 0.46;
+  const pos = (n, r) => [W / 2 + (r - n / 2) * dx, dy * (n + 0.5)];
+  let g = '';
+  if (o.link) o.link.forEach(([a, b]) => { const p = pos(...a), q = pos(...b); g += `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${C_B}" stroke-width="2.4"/>`; });
+  for (let n = 0; n <= N; n++) for (let r = 0; r <= n; r++) {
+    const [x, y] = pos(n, r), c = o.col ? o.col(n, r) : null;
+    g += `<g${o.tap ? ` data-n="${n}" data-r="${r}" style="cursor:pointer"` : ''}><circle cx="${x}" cy="${y}" r="${R}" fill="${c || '#fff'}" stroke="${c ? '#334155' : '#CBD5E1'}" stroke-width="1.2"/>${T(x, y + 4.3, nCr(n, r), { fs: 12.5 })}</g>`;
+  }
+  return g;
+}
+
+/* the cube of side a + b, cut into eight blocks and pulled apart; on = kind to show (number of b's), or null */
+function cube(a, b, on, o = {}) {
+  const S = a + b, W = o.W || 400, H = o.H || 190, gap = 13, u = (H - 26 - 1.45 * gap) / (1.42 * S);
+  const L = [a * u, b * u], pos = [0, a * u + gap], dx = 0.5, dy = 0.42, wid = S * u + gap + dx * (S * u + gap);
+  const x0 = (W - wid) / 2, y0 = H - 13;
+  let g = '';
+  for (const k of [1, 0]) for (const i of [0, 1]) for (const j of [0, 1]) {
+    const t = i + j + k, x = x0 + pos[i] + dx * pos[k], y = y0 - pos[j] - dy * pos[k], w = L[i], h = L[j], d = L[k];
+    const P = pts => pts.map(p => p.map(v => v.toFixed(1)).join(',')).join(' '), at = `fill="${KF[t]}" stroke="${KC[t]}" stroke-width="1.3" stroke-linejoin="round"`;
+    g += `<g opacity="${on === null || on === undefined || on === t ? 1 : 0.14}"><polygon points="${P([[x, y], [x + w, y], [x + w, y - h], [x, y - h]])}" ${at}/><polygon points="${P([[x, y - h], [x + w, y - h], [x + w + dx * d, y - h - dy * d], [x + dx * d, y - h - dy * d]])}" ${at}/><polygon points="${P([[x + w, y], [x + w + dx * d, y - dy * d], [x + w + dx * d, y - h - dy * d], [x + w, y - h]])}" ${at}/></g>`;
+  }
+  return g;
+}
+
+/* =====================================================================
+   Figures for the concept pages
+   ===================================================================== */
+const cap = (n, t) => `<div class="figcap"><b>Fig. 7.${n}</b> ${t}</div>`;
+const FIGS = {
+  square: h => {
+    const r = (x, y, w, hh, t, c) => `<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="${KF[c]}" stroke="${KC[c]}" stroke-width="1.6"/>${T(x + w / 2, y + hh / 2 + 6, t, { c: KC[c], fs: 17, m: 1 })}`;
+    h.innerHTML = `<svg viewBox="0 0 400 158" class="pl" role="img" aria-label="A square of side a plus b cut into a squared, two rectangles ab, and b squared">${r(140, 24, 84, 84, 'a²', 0)}${r(224, 24, 42, 84, 'ab', 1)}${r(140, 108, 84, 42, 'ab', 1)}${r(224, 108, 42, 42, 'b²', 2)}${T(182, 17, 'a', { m: 1, fs: 16 })}${T(245, 17, 'b', { m: 1, fs: 16 })}${T(127, 71, 'a', { m: 1, fs: 16 })}${T(127, 134, 'b', { m: 1, fs: 16 })}</svg>${cap(1, `A square of side ${M('a + b')}: ${M('(a + b)² = a² + 2ab + b²')}.`)}`;
+  },
+  pick: h => {
+    const br = (x, p) => `${T(x, 34, '(', { m: 1, fs: 26, w: 400 })}${boxT(x + 8, 14, 24, 28, 'a', { m: 1, fs: 17, c: p === 'a' ? C_A : GR, s: p === 'a' ? C_A : 'none', f: p === 'a' ? '#CCFBF1' : 'none' })}${T(x + 42, 33, '+', { c: GR })}${boxT(x + 52, 14, 24, 28, 'b', { m: 1, fs: 17, c: p === 'b' ? C_F : GR, s: p === 'b' ? C_F : 'none', f: p === 'b' ? '#FEF3C7' : 'none' })}${T(x + 84, 34, ')', { m: 1, fs: 26, w: 400 })}`;
+    h.innerHTML = `<svg viewBox="0 0 400 86" class="pl" role="img" aria-label="a chosen from the first bracket, b from the second, a from the third">${br(52, 'a')}${br(156, 'b')}${br(260, 'a')}${T(200, 74, 'a · b · a = a²b', { m: 1, fs: 17 })}</svg>${cap(2, `One of the ${M('2 × 2 × 2 = 8')} products in ${M('(a + b)³')}.`)}`;
+  },
+  rows: h => {
+    h.innerHTML = `<table class="ktab"><tr><td>${M('(a + b)¹')}</td><td>${M('a + b')}</td></tr>${[2, 3, 4].map(n => `<tr><td>${M(`(a + b)${SUP(n)}`)}</td><td>${M(poly(range(0, n).map(r => [nCr(n, r), [['a', n - r], ['b', r]]])))}</td></tr>`).join('')}</table>${cap(3, `The coefficients are the rows of Pascal's triangle.`)}`;
+  },
+  theorem: h => {
+    const c = (x, t, col, n) => T(x, 34, t, { m: 1, fs: 25, c: col }) + `<line x1="${x}" y1="44" x2="${x}" y2="56" stroke="${col}" stroke-width="1.4"/>` + n.map((s, i) => T(x, 70 + i * 15, s, { fs: 12, c: col, w: 600 })).join('');
+    h.innerHTML = `<svg viewBox="0 0 400 92" class="pl" role="img" aria-label="The parts of the term n C r, a to the n minus r, b to the r">${c(92, 'ⁿCᵣ', C_B, ['ways to choose', 'r brackets'])}${c(206, 'aⁿ⁻ʳ', C_A, ['a from the', 'other n − r'])}${c(312, 'bʳ', C_F, ['b from', 'those r'])}</svg>${cap(4, `One term of ${M('(a + b)ⁿ')}; r runs from 0 to n.`)}`;
+  },
+  sign: h => {
+    h.innerHTML = `<table class="ktab"><tr><th>r</th><th>${M('⁴Cᵣ')}</th><th>${M('x⁴⁻ʳ')}</th><th>${M('(−2y)ʳ')}</th><th>term</th></tr>${[['x⁴', '1', 'x⁴'], ['x³', '−2y', '−8x³y'], ['x²', '4y²', '24x²y²'], ['x', '−8y³', '−32xy³'], ['1', '16y⁴', '16y⁴']].map((q, r) => `<tr><td>${r}</td><td>${M(nCr(4, r))}</td><td>${M(q[0])}</td><td>${M(q[1])}</td><td>${M(q[2])}</td></tr>`).join('')}</table>${cap(5, `${M('(x − 2y)⁴')}, with ${M('a = x')} and ${M('b = −2y')}: the signs alternate.`)}`;
+  },
+  sums: h => {
+    h.innerHTML = `<svg viewBox="0 0 400 130" class="pl" role="img" aria-label="Rows 0 to 4 of Pascal's triangle with their sums 1, 2, 4, 8, 16">${pascal(4, 300, 130)}${[0, 1, 2, 3, 4].map(n => T(322, 17.5 + n * 26, `sum ${2 ** n}`, { a: 'start', fs: 13, c: C_F })).join('')}</svg>${cap(6, `Row n adds up to ${M('2ⁿ')}: put ${M('x = 1')} in ${M('(1 + x)ⁿ')}.`)}`;
+  },
+  near: h => {
+    h.innerHTML = `<table class="ktab"><tr><td>${M('1')}</td><td>${M('1')}</td></tr><tr><td>${M('5 × 0.02')}</td><td>${M('0.1')}</td></tr><tr><td>${M('10 × 0.02²')}</td><td>${M('0.004')}</td></tr><tr><td>${M('10 × 0.02³')}</td><td>${M('0.000 08')}</td></tr><tr><td>…</td><td>${M('1.104 08…')}</td></tr></table>${cap(7, `${M('1.02⁵ = (1 + 0.02)⁵')}: each term is much smaller than the one before.`)}`;
+  },
+  rem: h => {
+    const b = (x, w, t, n, c, f) => boxT(x, 12, w, 36, t, { s: c, f, c, sw: 1.8, rx: 7, m: 1, fs: 17 }) + T(x + w / 2, 66, n, { fs: 12, c });
+    h.innerHTML = `<svg viewBox="0 0 400 74" class="pl" role="img" aria-label="1 plus k to the n is 1 plus nk plus a multiple of k squared">${b(28, 44, '1', '', '#334155', '#fff')}${T(84, 36, '+')}${b(96, 62, 'nk', '', '#334155', '#fff')}${T(170, 36, '+')}${b(184, 190, 'k²(ⁿC₂ + ⁿC₃k + …)', 'a multiple of k²', C_F, '#FEF3C7')}${T(93, 66, 'left over', { fs: 12 })}</svg>${cap(8, `${M('(1 + k)ⁿ')} for a natural number k.`)}`;
+  },
+  term: h => {
+    const n = 4;
+    h.innerHTML = `<svg viewBox="0 0 400 82" class="pl" role="img" aria-label="The five terms of x plus one over x to the fourth, the middle one free of x">${['x⁴', '4x²', '6', '4/x²', '1/x⁴'].map((t, i) => boxT(26 + i * 72, 8, 60, 40, t, { m: 1, fs: 19, rx: 7, sw: 1.8, s: i === 2 ? C_F : C_B, c: i === 2 ? C_F : C_B, f: i === 2 ? '#FEF3C7' : '#fff' }) + T(56 + i * 72, 68, ['T₁', 'T₂', 'T₃', 'T₄', 'T₅'][i], { m: 1, fs: 14, c: '#64748B' })).join('')}</svg>${cap(9, `${M('(x + 1/x)⁴')}: five terms, ${M('T₃')} in the middle and free of x.`)}`;
+  },
+};
+
+/* =====================================================================
+   Activities
+   ===================================================================== */
+const stepper = (k, v, d = 1) => `<span class="step"><button data-s="${k}" data-v="${-d}" aria-label="decrease">−</button><span>${num(v)}</span><button data-s="${k}" data-v="${d}" aria-label="increase">+</button></span>`;
+/* an activity whose controls are steppers and buttons: cfg.ctl, cfg.draw, cfg.out, cfg.act */
+function sim(el, cfg) {
+  let st = cfg.init();
+  el.innerHTML = `<div class="xt">${cfg.title}</div>${cfg.note ? `<p class="note" style="margin:0 0 0.2em">${cfg.note}</p>` : ''}<div data-ctl></div>
+    ${cfg.vb ? `<svg viewBox="0 0 400 ${cfg.vb}" class="vz"${cfg.tap ? ' data-interactive' : ''} role="img" aria-label="${cfg.aria}"></svg>` : ''}
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg');
+  const draw = () => {
+    el.querySelector('[data-ctl]').innerHTML = cfg.ctl(st);
+    if (svg) svg.innerHTML = cfg.draw(st);
+    el.querySelector('[data-out]').innerHTML = cfg.out(st);
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(cfg.goals, st, true);
+  };
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { st = cfg.init(); draw(); return; }
+    const b = e.target.closest('[data-s]');
+    if (b) { const k = b.dataset.s, [lo, hi] = cfg.lim(k, st); st[k] = Math.max(lo, Math.min(hi, st[k] + +b.dataset.v)); if (cfg.fix) cfg.fix(st); draw(); return; }
+    if (cfg.act && cfg.act(e, st)) draw();
+  });
+  draw();
+}
+const ctlRow = (...xs) => `<div class="row c">${xs.join('')}</div>`;
+const lab = t => `<span class="lbl">${t}</span>`;
+const sb = (attr, v, t, on, cls = 'btn') => `<button class="${cls}${on ? ' on' : ''}" data-${attr}="${v}">${t}</button>`;
+
+/* 7.1 — the cube of a + b */
+const simCube = el => sim(el, {
+  title: 'A cube in eight blocks', vb: 190, aria: 'The cube of side a plus b, pulled apart into eight blocks',
+  init: () => ({ a: 3, b: 1, on: null }), lim: k => [1, k === 'a' ? 4 : 3],
+  ctl: s => ctlRow(lab(M('a')), stepper('a', s.a), '<span style="width:0.6em"></span>', lab(M('b')), stepper('b', s.b)) +
+    ctlRow(lab('Show'), ...['a³', '3a²b', '3ab²', 'b³'].map((t, k) => `<button class="btn mth${s.on === k ? ' on' : ''}" data-h="${k}" style="color:${s.on === k ? '#fff' : KC[k]}">${t}</button>`)),
+  act: (e, s) => { const b = e.target.closest('[data-h]'); if (!b) return false; const k = +b.dataset.h; s.on = s.on === k ? null : k; return true; },
+  draw: s => cube(s.a, s.b, s.on),
+  out: s => { const { a, b } = s; return `${M(`(${a} + ${b})³ = ${(a + b) ** 3}`)}<br>${Mw(['a³', '3a²b', '3ab²', 'b³'].map((t, k) => `<span style="color:${KC[k]}">${t}</span>`).join(' + '))} ${Mw(`= ${a ** 3} + ${3 * a * a * b} + ${3 * a * b * b} + ${b ** 3}`)}`; },
+  goals: [
+    { id: 'a1', text: `Make the three ${M('a²b')} blocks hold 36 in all.`, test: s => 3 * s.a * s.a * s.b === 36, why: 'a²b = 12: a = 2, b = 3.' },
+    { id: 'a2', text: `Make a cube of volume 125 in which ${M('b³ = 8')}.`, test: s => s.a + s.b === 5 && s.b === 2, why: 'Side 5 and b = 2, so a = 3: 27 + 54 + 36 + 8 = 125.' },
+    { id: 'a3', text: 'Make all eight blocks equal.', test: s => s.a === s.b, why: 'With a = b: (2a)³ = 8a³, eight equal cubes.' },
+  ],
+});
+
+/* 7.2 — one letter from each bracket */
+const wordsOf = n => range(0, 2 ** n - 1).map(i => range(0, n - 1).map(k => ((i >> (n - 1 - k)) & 1 ? 'b' : 'a')).join(''));
+const bCount = t => t.split('b').length - 1;
+const simPick = el => sim(el, {
+  title: 'One letter from each bracket', vb: 206, aria: 'All the products, grouped by the number of b chosen',
+  init: () => ({ n: 3, w: 'aaa', got: ['aaa'] }), lim: () => [2, 5], fix: s => { s.w = 'a'.repeat(s.n); s.got = [s.w]; },
+  ctl: s => ctlRow(lab('brackets n'), stepper('n', s.n)) + `<div class="brs">${[...s.w].map((c, i) => `<span>(<button class="btn mth${c === 'a' ? ' on' : ''}" data-c="a" data-i="${i}">a</button> + <button class="btn mth${c === 'b' ? ' on' : ''}" data-c="b" data-i="${i}">b</button>)</span>`).join('')}</div>`,
+  act: (e, s) => { const b = e.target.closest('[data-c]'); if (!b) return false; const i = +b.dataset.i; s.w = s.w.slice(0, i) + b.dataset.c + s.w.slice(i + 1); if (!s.got.includes(s.w)) s.got.push(s.w); return true; },
+  draw: s => {
+    const cw = Math.min(390 / (s.n + 1), 84), x0 = 200 - cw * (s.n + 1) / 2, all = wordsOf(s.n);
+    return range(0, s.n).map(r => {
+      const col = all.filter(t => bCount(t) === r), hh = Math.min(22, 158 / col.length), x = x0 + r * cw;
+      return T(x + cw / 2, 15, ab(s.n, r), { m: 1, fs: 17, c: KC[r] }) + col.map((t, i) => { const on = s.got.includes(t); return boxT(x + 4, 24 + i * hh, cw - 8, hh - 2.5, t, { fs: Math.min(13, hh * 0.72), m: 1, f: on ? KF[r] : '#fff', s: t === s.w ? '#0F172A' : on ? KC[r] : '#CBD5E1', sw: t === s.w ? 2.2 : 1.2, c: on ? KC[r] : GR }); }).join('') + T(x + cw / 2, 201, `× ${col.length}`, { fs: 13, c: '#64748B' });
+    }).join('');
+  },
+  out: s => `Your choice: ${M(`${[...s.w].join(' · ')} = ${ab(s.n, bCount(s.w))}`)}<br>${M(`(a + b)${SUP(s.n)} = ${poly(range(0, s.n).map(r => [nCr(s.n, r), [['a', s.n - r], ['b', r]]]))}`)}`,
+  goals: [
+    { id: 'b1', text: `With 3 brackets, collect every product equal to ${M('a²b')}.`, test: s => s.n === 3 && ['aab', 'aba', 'baa'].every(t => s.got.includes(t)), why: 'b from one of the 3 brackets: ³C₁ = 3 ways.' },
+    { id: 'b2', text: `With 4 brackets, collect every product equal to ${M('ab³')}.`, test: s => s.n === 4 && ['abbb', 'babb', 'bbab', 'bbba'].every(t => s.got.includes(t)), why: 'b from 3 of the 4 brackets: ⁴C₃ = 4 ways.' },
+    { id: 'b3', text: `Choose n so that 10 products equal ${M('a³b²')}.`, test: s => s.n === 5, why: 'Five letters in each product, b from 2 of 5 brackets: ⁵C₂ = 10.' },
+  ],
+});
+
+/* 7.3 — from one power to the next */
+const simNext = el => sim(el, {
+  title: 'From one power to the next', note: 'Multiply by a, multiply by b, and add. Tap a column.', vb: 168, tap: true, aria: 'Coefficients multiplied by a and by b, then added column by column',
+  init: () => ({ n: 2, c: 1 }), lim: () => [1, 7], fix: s => { s.c = Math.min(s.c, s.n + 1); },
+  ctl: s => ctlRow(lab(`from ${M('(a + b)ⁿ')}, n =`), stepper('n', s.n)),
+  act: (e, s) => { const g = e.target.closest('[data-c]'); if (!g) return false; s.c = +g.dataset.c; return true; },
+  draw: s => {
+    const m = s.n + 2, w = Math.min(340 / m, 56), x0 = 46 + (350 - w * m) / 2;
+    const Y = [26, 66, 118], bx = (x, y, v, f, c, sel) => boxT(x + 2, y, w - 4, 30, v, { fs: 15, f, s: c, c, sw: sel ? 2.4 : 1.3 });
+    let g = T(22, Y[0] + 20, '× a', { m: 1, fs: 16, c: C_A }) + T(22, Y[1] + 20, '× b', { m: 1, fs: 16, c: C_F }) + T(22, Y[2] + 20, 'sum', { fs: 13 });
+    range(0, s.n + 1).forEach(c => {
+      const x = x0 + c * w, on = c === s.c;
+      g += `<g data-c="${c}" style="cursor:pointer"><rect x="${x}" y="2" width="${w}" height="164" rx="6" fill="${on ? '#F1F5F9' : 'transparent'}"/>${T(x + w / 2, 17, ab(s.n + 1, c), { m: 1, fs: w < 42 ? 12 : 14, c: '#64748B' })}${c <= s.n ? bx(x, Y[0], nCr(s.n, c), '#CCFBF1', C_A, on) : ''}${c > 0 ? bx(x, Y[1], nCr(s.n, c - 1), '#FEF3C7', C_F, on) : ''}${bx(x, Y[2], nCr(s.n + 1, c), on ? '#DBEAFE' : '#fff', C_B, on)}</g>`;
+    });
+    return g + `<line x1="46" y1="107" x2="396" y2="107" stroke="#334155" stroke-width="1.4"/>`;
+  },
+  out: s => {
+    const n = s.n, c = s.c, L = [c <= n ? `a · ${mono(nCr(n, c), [['a', n - c], ['b', c]])}` : '', c > 0 ? `b · ${mono(nCr(n, c - 1), [['a', n - c + 1], ['b', c - 1]])}` : ''].filter(Boolean);
+    return `${M(`${L.join(' + ')} = ${mono(nCr(n + 1, c), [['a', n + 1 - c], ['b', c]])}`)}<br>${c > 0 && c <= n ? M(`${Cn(n, c)} + ${Cn(n, c - 1)} = ${nCr(n, c)} + ${nCr(n, c - 1)} = ${Cn(n + 1, c)}`) : '<span class="lbl">An end term comes from one product only.</span>'}`;
+  },
+  goals: [
+    { id: 'c1', text: 'Tap a column whose sum is 21.', test: s => nCr(s.n + 1, s.c) === 21, why: 'From n = 6: 15 + 6 = 21, in (a + b)⁷.' },
+    { id: 'c2', text: `Tap the sum ${M('10 + 5')}.`, test: s => s.n === 5 && s.c > 0 && s.c < 6 && nCr(6, s.c) === 15, why: '⁵C₂ + ⁵C₁ = ⁶C₂ = 15.' },
+    { id: 'c3', text: 'Reach the power whose largest coefficient is 70.', test: s => s.n === 7, why: '35 + 35 = 70 in (a + b)⁸.' },
+  ],
+});
+
+/* 7.4 — term by term */
+const simTerms = el => sim(el, {
+  title: 'Term by term', note: 'Tap a term.', vb: 190, tap: true, aria: 'Coefficients of the expansion as bars, with the powers of a and b below',
+  init: () => ({ n: 4, r: 1 }), lim: () => [1, 9], fix: s => { s.r = Math.min(s.r, s.n); },
+  ctl: s => ctlRow(lab(`${M('(a + b)ⁿ')}, n =`), stepper('n', s.n)),
+  act: (e, s) => { const g = e.target.closest('[data-r]'); if (!g) return false; s.r = +g.dataset.r; return true; },
+  draw: s => {
+    const n = s.n, w = Math.min(350 / (n + 1), 62), x0 = 44 + (352 - w * (n + 1)) / 2, mx = nCr(n, Math.floor(n / 2));
+    return T(20, 157, 'a', { m: 1, fs: 16, c: C_A }) + T(20, 180, 'b', { m: 1, fs: 16, c: C_F }) + `<line x1="40" y1="138" x2="398" y2="138" stroke="#334155" stroke-width="1.3"/>` + range(0, n).map(r => {
+      const x = x0 + r * w, v = nCr(n, r), h = 4 + 108 * v / mx, on = r === s.r;
+      return `<g data-r="${r}" style="cursor:pointer"><rect x="${x}" y="2" width="${w}" height="186" rx="6" fill="${on ? '#FEF3C7' : 'transparent'}"/><rect x="${x + w * 0.2}" y="${138 - h}" width="${w * 0.6}" height="${h}" rx="2" fill="${on ? '#F59E0B' : '#93B4E8'}"/>${T(x + w / 2, 132 - h, v, { fs: 12.5 })}${T(x + w / 2, 157, n - r, { fs: 13, c: C_A })}${T(x + w / 2, 180, r, { fs: 13, c: C_F })}</g>`;
+    }).join('');
+  },
+  out: s => `Term ${s.r + 1} of ${s.n + 1}: &nbsp;${M(`${Cn(s.n, s.r)} ${ab(s.n, s.r)} = ${mono(nCr(s.n, s.r), [['a', s.n - s.r], ['b', s.r]])}`)}<br><span class="lbl">Power of a ${s.n - s.r}, power of b ${s.r}: together ${s.n}.</span>`,
+  goals: [
+    { id: 'd1', text: `Find the term in ${M('a⁴b³')}.`, test: s => s.n === 7 && s.r === 3, why: 'The powers add to n = 7: ⁷C₃ a⁴b³ = 35a⁴b³.' },
+    { id: 'd2', text: 'Make an expansion with exactly 10 terms.', test: s => s.n === 9, why: 'r runs from 0 to n: n + 1 terms, so n = 9.' },
+    { id: 'd3', text: 'Tap a term with coefficient 56.', test: s => nCr(s.n, s.r) === 56, why: '⁸C₃ = ⁸C₅ = 56.' },
+  ],
+});
+
+/* 7.5 — expanding (px + q)ⁿ */
+const simExpand = el => sim(el, {
+  title: `Expanding (px + q)ⁿ`,
+  init: () => ({ n: 3, p: 1, q: 2, last: 2 }), lim: k => (k === 'n' ? [2, 4] : k === 'p' ? [1, 4] : [-4, 4]),
+  fix: s => { if (s.q === 0) s.q = s.last > 0 ? -1 : 1; s.last = s.q; },
+  ctl: s => ctlRow(lab(M('p')), stepper('p', s.p), lab(M('q')), stepper('q', s.q), lab(M('n')), stepper('n', s.n)) + (() => {
+    const { n, p, q } = s, px = mono(p, [['x', 1]]);
+    return `<table class="ktab"><tr><th>r</th><th>${M(`${SUP(n)}Cᵣ`)}</th><th>power of ${M(px)}</th><th>power of ${M(num(q))}</th><th>term</th></tr>${range(0, n).map(r => {
+      const k = n - r, c = nCr(n, r) * p ** k * q ** r;
+      return `<tr><td>${r}</td><td>${M(nCr(n, r))}</td><td>${M(k ? mono(p ** k, [['x', k]]) : '1')}</td><td>${M(num(q ** r))}</td><td><b>${M((c < 0 ? '−' : '') + mono(c, [['x', k]]))}</b></td></tr>`;
+    }).join('')}</table>`;
+  })(),
+  out: s => { const { n, p, q } = s; return `${M(`(${mono(p, [['x', 1]])} ${q < 0 ? '−' : '+'} ${Math.abs(q)})${SUP(n)} =`)}<br>${Mw(poly(range(0, n).map(r => [nCr(n, r) * p ** (n - r) * q ** r, [['x', n - r]]])))}`; },
+  goals: [
+    { id: 'e1', text: `Make the expansion ${M('8x³ + 36x² + 54x + 27')}.`, test: s => s.n === 3 && s.p === 2 && s.q === 3, why: '8 = 2³ and 27 = 3³: (2x + 3)³.' },
+    { id: 'e2', text: `Make a square in which the coefficient of x is ${M('−12')}.`, test: s => s.n === 2 && 2 * s.p * s.q === -12, why: '2pq = −12, so pq = −6: (2x − 3)² or (3x − 2)².' },
+    { id: 'e3', text: 'Make the constant term 81, with a negative q.', test: s => s.n === 4 && s.q === -3, why: '(−3)⁴ = 81: an even power loses the sign.' },
+  ],
+});
+
+/* 7.6 — putting in a value of x */
+const simPut = el => sim(el, {
+  title: 'Putting in a value of x', vb: 180, aria: 'The terms added one after another, from 0 up to the total',
+  init: () => ({ n: 4, x: 1 }), lim: () => [1, 6],
+  ctl: s => ctlRow(lab(`${M('(1 + x)ⁿ')}, n =`), stepper('n', s.n)) + ctlRow(lab(M('x =')), ...[-3, -2, -1, 1, 2, 3].map(v => `<button class="btn mth${v === s.x ? ' on' : ''}" data-x="${v}">${num(v)}</button>`)),
+  act: (e, s) => { const b = e.target.closest('[data-x]'); if (!b) return false; s.x = +b.dataset.x; return true; },
+  draw: s => {
+    const t = range(0, s.n).map(r => nCr(s.n, r) * s.x ** r), run = [0]; t.forEach(v => run.push(run[run.length - 1] + v));
+    const hi = Math.max(...run), lo = Math.min(...run), y = v => 22 + (hi - v) / (hi - lo) * 130, w = 384 / (s.n + 2);
+    let g = `<line x1="6" y1="${y(0)}" x2="394" y2="${y(0)}" stroke="#334155" stroke-width="1.3"/>`;
+    t.forEach((v, r) => {
+      const x = 8 + r * w, a = y(run[r]), b = y(run[r + 1]), up = v > 0;
+      g += `<rect x="${x + w * 0.14}" y="${Math.min(a, b)}" width="${w * 0.72}" height="${Math.max(Math.abs(a - b), 1.5)}" fill="${up ? '#99D5CD' : '#FBB6C2'}" stroke="${up ? C_A : C_R}"/><line x1="${x + w * 0.14}" y1="${b}" x2="${x + w * 1.86}" y2="${b}" stroke="${GR}" stroke-dasharray="3 3"/>${up ? T(x + w / 2, b - 5, num(v), { fs: 12.5, c: C_A }) : T(x + w / 2, b + 14, num(v), { fs: 12.5, c: C_R })}`;
+    });
+    const x = 8 + (s.n + 1) * w, tot = run[run.length - 1];
+    return g + `<rect x="${x + w * 0.14}" y="${Math.min(y(0), y(tot))}" width="${w * 0.72}" height="${Math.max(Math.abs(y(0) - y(tot)), 2)}" fill="#FDE68A" stroke="${C_F}" stroke-width="1.6"/>${T(x + w / 2, tot < 0 ? y(tot) + 14 : y(tot) - 5, num(tot), { fs: 13.5, c: C_F })}`;
+  },
+  out: s => `${Mw(range(0, s.n).map(r => { const v = nCr(s.n, r) * s.x ** r; return r ? (v < 0 ? '− ' : '+ ') + Math.abs(v) : v; }).join(' '))}<br>${M(`= (1 ${s.x < 0 ? '−' : '+'} ${Math.abs(s.x)})${SUP(s.n)} = ${s.x < -1 ? `(${num(1 + s.x)})${SUP(s.n)}` : `${1 + s.x}${SUP(s.n)}`} = ${num((1 + s.x) ** s.n)}`)}`,
+  goals: [
+    { id: 'f1', text: 'Make the coefficients themselves add up to 64.', test: s => s.x === 1 && s.n === 6, why: 'x = 1 leaves only the coefficients: 2⁶ = 64.' },
+    { id: 'f2', text: 'Make the terms cancel to 0.', test: s => s.x === -1, why: 'x = −1: (1 − 1)ⁿ = 0.' },
+    { id: 'f3', text: 'Make the total 81.', test: s => (1 + s.x) ** s.n === 81, why: '81 = 3⁴: x = 2, n = 4.' },
+  ],
+});
+
+/* 7.7 — how many terms are enough */
+const dec = v => v.toFixed(8);
+const simNear = el => sim(el, {
+  title: 'How many terms are enough?', vb: 176, aria: 'The first terms written under each other, with the sum and the exact value',
+  init: () => ({ h: 10, n: 3, k: 1 }), lim: (k, s) => (k === 'n' ? [2, 10] : [1, Math.min(5, s.n + 1)]), fix: s => { s.k = Math.min(s.k, s.n + 1); },
+  ctl: s => ctlRow(lab(M('x =')), ...[[10, '0.1'], [2, '0.02'], [1, '0.01'], [-2, '−0.02']].map(([v, t]) => `<button class="btn mth${v === s.h ? ' on' : ''}" data-h="${v}">${t}</button>`)) +
+    ctlRow(lab(M('n')), stepper('n', s.n), '<span style="width:0.6em"></span>', lab('terms used'), stepper('k', s.k)),
+  act: (e, s) => { const b = e.target.closest('[data-h]'); if (!b) return false; s.h = +b.dataset.h; return true; },
+  draw: s => {
+    const x = s.h / 100, m = Math.min(5, s.n + 1); let g = '', sum = 0;
+    range(0, m - 1).forEach(r => {
+      const v = nCr(s.n, r) * x ** r, on = r < s.k, y = 20 + r * 22; if (on) sum += v;
+      const t = dec(Math.abs(v)), z = t.match(/^[0.]*/)[0].length, sg = v < 0 ? '−' : r ? '+' : '';
+      g += T(60, y, r === 0 ? '1' : r === 1 ? `${s.n}x` : mono(nCr(s.n, r), [['x', r]]), { m: 1, fs: 15, c: on ? C_B : GR }) + T(162, y, sg, { fs: 14, c: on ? (v < 0 ? C_R : C_A) : GR }) +
+        `<text x="180" y="${y}" font-size="15" font-family="Consolas, monospace" fill="${on ? '#0F172A' : '#CBD5E1'}"><tspan fill="${on ? '#94A3B8' : '#E2E8F0'}">${t.slice(0, z)}</tspan><tspan font-weight="700">${t.slice(z)}</tspan></text>`;
+    });
+    const row = (y, n, v, c) => T(88, y, n, { fs: 13, c }) + `<text x="180" y="${y}" font-size="15" font-weight="700" font-family="Consolas, monospace" fill="${c}">${dec(v)}</text>`;
+    return g + `<line x1="30" y1="122" x2="340" y2="122" stroke="#334155" stroke-width="1.4"/>` + row(143, `sum of ${s.k} term${s.k > 1 ? 's' : ''}`, sum, C_F) + row(167, 'exact', (1 + x) ** s.n, '#334155');
+  },
+  out: s => {
+    const x = s.h / 100, sum = range(0, s.k - 1).reduce((t, r) => t + nCr(s.n, r) * x ** r, 0), e = Math.abs((1 + x) ** s.n - sum);
+    return `${M(`${(1 + x).toFixed(s.h === 10 ? 1 : 2)}${SUP(s.n)} = (1 ${x < 0 ? '−' : '+'} ${Math.abs(x)})${SUP(s.n)}`)}<br>${e < 5e-13 ? 'All the terms are used: the sum is exact.' : `The sum is off by ${e < 5e-9 ? 'less than 0.00000001' : 'about ' + M(dec(e))}.`}`;
+  },
+  goals: [
+    { id: 'g1', text: `Show the first three terms of ${M('1.01⁸')}.`, test: s => s.h === 1 && s.n === 8 && s.k === 3, why: '1 + 0.08 + 0.0028 = 1.0828.' },
+    { id: 'g2', text: `Use as few terms as you can to get ${M('1.02⁵')} with an error below 0.0001.`, test: s => s.h === 2 && s.n === 5 && s.k === 3, why: 'Two terms miss by 0.004; three give 1.104, off by 0.00008.' },
+    { id: 'g3', text: `Show that two terms give ${M('0.98⁴')} with an error below 0.01.`, test: s => s.h === -2 && s.n === 4 && s.k === 2, why: '1 − 0.08 = 0.92; the exact value is 0.9224 to four places.' },
+  ],
+});
+
+/* 7.8 — remainders */
+const simRem = el => sim(el, {
+  title: 'Powers and remainders', vb: 92, aria: 'The terms of 1 plus k to the n; from the third on they are multiples of k squared',
+  init: () => ({ b: 5, n: 3 }), lim: k => (k === 'b' ? [3, 9] : [2, 7]),
+  ctl: s => ctlRow(lab(`base ${M('1 + k')}`), stepper('b', s.b), lab(M('n')), stepper('n', s.n)),
+  draw: s => {
+    const k = s.b - 1, w = Math.min(392 / (s.n + 1), 64), x0 = 200 - w * (s.n + 1) / 2;
+    return range(0, s.n).map(r => { const v = nCr(s.n, r) * k ** r, x = x0 + r * w, on = r > 1; return boxT(x + 2, 24, w - 4, 34, v, { fs: String(v).length > 5 ? 10 : 13, f: on ? '#FEF3C7' : '#fff', s: on ? C_F : '#64748B', c: on ? C_F : '#334155', sw: 1.5 }) + T(x + w / 2, 16, r === 0 ? '1' : r === 1 ? 'nk' : `${Cn(s.n, r)}k${SUP(r)}`, { m: 1, fs: 12.5, c: '#64748B' }); }).join('') +
+      T(x0 + w, 80, 'left over', { fs: 12 }) + T(x0 + w * 2 + w * (s.n - 1) / 2, 80, s.n > 2 ? `multiples of ${k * k}` : `× ${k * k}`, { fs: 12, c: C_F });
+  },
+  out: s => {
+    const k = s.b - 1, N = s.b ** s.n, L = 1 + s.n * k, K = k * k, rem = N % K;
+    return `${M(`${s.b}${SUP(s.n)} = ${N} = 1 + ${s.n * k} + ${K} × ${(N - L) / K}`)}<br>Divided by ${M(`${k}² = ${K}`)}, &nbsp;${M(`${s.b}${SUP(s.n)}`)} leaves ${L >= K ? `the remainder of ${M(L)}: ` : ''}<b>${rem}</b>.`;
+  },
+  goals: [
+    { id: 'h1', text: 'Find a power of 4 that leaves remainder 7 when divided by 9.', test: s => s.b === 4 && s.b ** s.n % 9 === 7, why: '1 + 3n leaves 7 for n = 2 and n = 5: 16 = 9 + 7.' },
+    { id: 'h2', text: 'Find a power of 7 that leaves remainder 1 when divided by 36.', test: s => s.b === 7 && s.b ** s.n % 36 === 1, why: '1 + 6n leaves 1 when 6n is a multiple of 36: n = 6.' },
+    { id: 'h3', text: 'Find a power of 6 that leaves remainder 16 when divided by 25.', test: s => s.b === 6 && s.b ** s.n % 25 === 16, why: '1 + 5n = 16 for n = 3: 216 = 200 + 16.' },
+  ],
+});
+
+/* 7.9 — hunting for one term */
+const HUNT = [{ t: 'x + 2/x', p: 1, q: 1, c: 2 }, { t: 'x² + 1/x', p: 2, q: 1, c: 1 }, { t: 'x² − 3/x²', p: 2, q: 2, c: -3 }];
+const xp = (c, e) => (e >= 0 ? mono(c, [['x', e]]) : `${Math.abs(c)}/${pw('x', -e)}`);
+const simHunt = el => sim(el, {
+  title: 'Hunting for one term', vb: 120, aria: 'The power of x in each term, marked on a number line',
+  init: () => ({ k: 0, n: 5, r: 0 }), lim: (k, s) => (k === 'n' ? [2, 8] : [0, s.n]), fix: s => { s.r = Math.min(s.r, s.n); },
+  ctl: s => ctlRow(...HUNT.map((H, k) => `<button class="btn mth${k === s.k ? ' on' : ''}" data-k="${k}">(${H.t})ⁿ</button>`)) + ctlRow(lab(M('n')), stepper('n', s.n), '<span style="width:0.6em"></span>', lab(M('r')), stepper('r', s.r)),
+  act: (e, s) => { const b = e.target.closest('[data-k]'); if (!b) return false; s.k = +b.dataset.k; return true; },
+  draw: s => {
+    const H = HUNT[s.k], lo = -H.q * s.n, hi = H.p * s.n, X = v => 26 + (v - lo) / (hi - lo) * 348, ex = r => H.p * (s.n - r) - H.q * r, st = hi - lo > 16 ? 4 : 2;
+    let g = `<line x1="12" y1="66" x2="388" y2="66" stroke="#334155" stroke-width="1.5"/><line x1="${X(0)}" y1="26" x2="${X(0)}" y2="78" stroke="${C_F}" stroke-width="1.6" stroke-dasharray="4 3"/>${T(X(0), 18, 'free of x', { fs: 12, c: C_F })}`;
+    for (let v = Math.ceil(lo / st) * st; v <= hi; v += st) g += `<line x1="${X(v)}" y1="62" x2="${X(v)}" y2="70" stroke="#334155"/>${T(X(v), 90, num(v), { fs: 12, c: '#64748B', w: 600 })}`;
+    range(0, s.n).forEach(r => { const on = r === s.r; g += `<circle cx="${X(ex(r))}" cy="66" r="${on ? 8.5 : 5}" fill="${on ? '#F59E0B' : '#93B4E8'}" stroke="${on ? C_F : C_B}" stroke-width="1.6"/>`; });
+    return g + T(200, 114, 'power of x in each term', { fs: 12, c: '#64748B', w: 600 });
+  },
+  out: s => {
+    const H = HUNT[s.k], e = H.p * (s.n - s.r) - H.q * s.r, c = nCr(s.n, s.r) * H.c ** s.r;
+    return `Power of x: ${M(`${H.p === 1 ? '' : H.p}(${s.n} − ${s.r}) − ${H.q === 1 ? '' : H.q + ' × '}${s.r} = ${num(e)}`)}<br>${M(`T${SUB(s.r + 1)} = ${Cn(s.n, s.r)} ${pw(H.p === 1 ? 'x' : '(x²)', s.n - s.r)} ${pw(`(${H.c < 0 ? '−' : ''}${Math.abs(H.c)}/${pw('x', H.q)})`, s.r)}`.replace(/ +/g, ' ') + ` = ${c < 0 ? '−' : ''}${xp(c, e)}`)}`;
+  },
+  goals: [
+    { id: 'i1', text: `Find the term free of x in ${M('(x + 2/x)⁶')}.`, test: s => s.k === 0 && s.n === 6 && s.r === 3, why: '6 − 2r = 0 gives r = 3: ⁶C₃ × 2³ = 160.' },
+    { id: 'i2', text: `Find the term in ${M('x⁵')} of ${M('(x² + 1/x)⁷')}.`, test: s => s.k === 1 && s.n === 7 && s.r === 3, why: '14 − 3r = 5 gives r = 3: 35x⁵.' },
+    { id: 'i3', text: `Choose an n for which ${M('(x² + 1/x)ⁿ')} has a term free of x, and find it.`, test: s => s.k === 1 && 2 * s.n === 3 * s.r, why: '2n = 3r needs n to be a multiple of 3: n = 3, r = 2 or n = 6, r = 4.' },
+  ],
+});
+
+/* =====================================================================
+   End-of-chapter exercise
+   ===================================================================== */
+const pp = (...xs) => xs.map((x, k) => `<span class="pp">(${['i', 'ii', 'iii', 'iv', 'v', 'vi'][k]}) ${x}</span>`).join('');
+const EXERCISE = [
+  [ /* expanding */
+    { q: `Expand${pp(M('(3x + 1)⁴'), M('(x − 1/x)⁵'))}`, ans: `(i) ${Mw('81x⁴ + 108x³ + 54x² + 12x + 1')}. (ii) ${Mw('x⁵ − 5x³ + 10x − 10/x + 5/x³ − 1/x⁵')}.` },
+    { q: `Expand ${M('(1 + x + x²)³')}.`, steps: [`Take ${M('a = 1 + x')}, ${M('b = x²')}: ${M('(1 + x)³ + 3(1 + x)²x² + 3(1 + x)x⁴ + x⁶')}.`, `${M('= (1 + 3x + 3x² + x³) + (3x² + 6x³ + 3x⁴) + (3x⁴ + 3x⁵) + x⁶')}.`, `${M('= 1 + 3x + 6x² + 7x³ + 6x⁴ + 3x⁵ + x⁶')}.`] },
+    { q: `Find ${M('(√3 + 1)⁴ + (√3 − 1)⁴')}.`, steps: ['The odd powers of 1 and −1 cancel; the even ones double.', `${M('2[(√3)⁴ + 6(√3)² + 1] = 2(9 + 18 + 1) = 56')}.`] },
+    { q: `The coefficient of ${M('x²')} in ${M('(1 + ax)⁵')} is 90, and ${M('a > 0')}. Find a.`, ans: `${M('⁵C₂ a² = 10a² = 90')}, so ${M('a = 3')}.` },
+    { q: `How many terms are left when ${M('(a + b)¹² + (a − b)¹²')} is simplified?`, steps: ['The terms with odd powers of b cancel.', `Even powers ${M('0, 2, …, 12')} remain: 7 terms.`] },
+  ],
+  [ /* numbers */
+    { q: `Use the binomial theorem to find${pp(M('103³'), M('99⁴'))}`, steps: [`(i) ${M('(100 + 3)³ = 1000000 + 90000 + 2700 + 27 = 1092727')}.`, `(ii) ${M('(100 − 1)⁴ = 100000000 − 4000000 + 60000 − 400 + 1 = 96059601')}.`] },
+    { q: `Find ${M('1.01⁵')} exactly.`, ans: `${M('1 + 0.05 + 0.001 + 0.00001 + 0.00000005 + 0.0000000001 = 1.0510100501')}.` },
+    { q: `Which is larger, ${M('1.1¹⁰⁰⁰')} or ${M('100')}?`, steps: [`${M('(1 + 0.1)¹⁰⁰⁰ = 1 + 1000 × 0.1 + ')} positive terms.`, `So it is more than ${M('101')}: ${M('1.1¹⁰⁰⁰')} is larger.`] },
+    { q: `Show that ${M('8ⁿ − 7n − 1')} is divisible by 49 for every natural number n.`, steps: [`${M('8ⁿ = (1 + 7)ⁿ = 1 + 7n + ⁿC₂ 7² + ⁿC₃ 7³ + … + 7ⁿ')}.`, `For ${M('n ≥ 2')}, ${M('8ⁿ − 7n − 1 = 49(ⁿC₂ + 7 · ⁿC₃ + … + 7ⁿ⁻²)')}.`, `For ${M('n = 1')} it is 0, also a multiple of 49.`] },
+    { q: `Find the remainder when ${M('5⁴⁰')} is divided by 16.`, steps: [`${M('5⁴⁰ = (1 + 4)⁴⁰ = 1 + 160 + ')} multiples of ${M('4² = 16')}.`, `${M('161 = 16 × 10 + 1')}: the remainder is 1.`] },
+  ],
+  [ /* coefficients */
+    { q: `Find the sum of the coefficients in the expansion of ${M('(3x − 2y)⁹')}.`, ans: `Put ${M('x = y = 1')}: ${M('(3 − 2)⁹ = 1')}.` },
+    { q: `Show that ${M('ⁿC₀ + 2 · ⁿC₁ + 4 · ⁿC₂ + … + 2ⁿ · ⁿCₙ = 3ⁿ')}.`, ans: `Put ${M('x = 2')} in ${M('(1 + x)ⁿ = ⁿC₀ + ⁿC₁x + … + ⁿCₙxⁿ')}.` },
+    { q: `Find ${M('¹⁰C₀ + ¹⁰C₂ + ¹⁰C₄ + … + ¹⁰C₁₀')}.`, steps: [`With ${M('x = 1')} and ${M('x = −1')} in ${M('(1 + x)¹⁰')}: even-numbered + odd-numbered ${M('= 2¹⁰')}, even − odd ${M('= 0')}.`, `The two sums are equal, each ${M('2⁹ = 512')}.`] },
+    { q: `Find the coefficient of ${M('x³')} in ${M('(1 − x)(1 + 2x)⁶')}.`, steps: [`In ${M('(1 + 2x)⁶')}: ${M('x³')} has ${M('⁶C₃ × 8 = 160')}, ${M('x²')} has ${M('⁶C₂ × 4 = 60')}.`, `${M('1 × 160 − 1 × 60 = 100')}.`] },
+    { q: `In ${M('(1 + x)ⁿ')} the coefficients of x and ${M('x²')} add up to 36. Find n.`, steps: [`${M('n + n(n − 1)/2 = 36')}, so ${M('n(n + 1) = 72 = 8 × 9')}.`, `${M('n = 8')}.`] },
+  ],
+  [ /* one term */
+    { q: `Find the fifth term of ${M('(2x − y)⁷')}.`, ans: `${M('T₅ = ⁷C₄ (2x)³(−y)⁴ = 35 × 8x³y⁴ = 280x³y⁴')}.` },
+    { q: `Find the coefficient of ${M('x⁶')} in ${M('(x² + 3/x)⁶')}.`, steps: [`Power of x in ${M('Tᵣ₊₁')}: ${M('2(6 − r) − r = 12 − 3r')}. It is 6 when ${M('r = 2')}.`, `${M('⁶C₂ × 3² = 15 × 9 = 135')}.`] },
+    { q: `Find the term free of x in ${M('(2x² − 1/x)⁹')}.`, steps: [`Power of x: ${M('2(9 − r) − r = 18 − 3r = 0')}, so ${M('r = 6')}.`, `${M('⁹C₆ × 2³ × (−1)⁶ = 84 × 8 = 672')}.`] },
+    { q: `Find the two middle terms of ${M('(x + 2)⁷')}.`, steps: ['There are 8 terms; the middle ones are the 4th and 5th.', `${M('T₄ = ⁷C₃ x⁴ 2³ = 280x⁴')} and ${M('T₅ = ⁷C₄ x³ 2⁴ = 560x³')}.`] },
+    { q: `Three consecutive coefficients in ${M('(1 + x)ⁿ')} are in the ratio ${M('1 : 3 : 5')}. Find n.`, steps: [`Let them be ${M('ⁿCᵣ₋₁, ⁿCᵣ, ⁿCᵣ₊₁')}. Since ${M('ⁿCᵣ/ⁿCᵣ₋₁ = (n − r + 1)/r = 3')}: ${M('n = 4r − 1')}.`, `${M('ⁿCᵣ₊₁/ⁿCᵣ = (n − r)/(r + 1) = 5/3')}: ${M('3n = 8r + 5')}.`, `So ${M('12r − 3 = 8r + 5')}, ${M('r = 2')} and ${M('n = 7')}. Check: ${M('7, 21, 35')}.`] },
+  ],
+];
+
+function exercisePage(body, part) {
+  const start = EXERCISE.slice(0, part).reduce((n, g) => n + g.length, 1);
+  body.innerHTML = `${part === 0 ? '<h2 class="pt">Exercise</h2>' : ''}<ol class="exl" start="${start}">${EXERCISE[part].map((x, k) =>
+    `<li data-x="${k}"><div>${x.q}</div><button class="sol-b">${x.steps ? 'Solution' : 'Answer'}</button><div class="sol" hidden></div></li>`).join('')}</ol>`;
+  body.addEventListener('click', e => {
+    const li = e.target.closest('li[data-x]'); if (!li) return;
+    const x = EXERCISE[part][+li.dataset.x], box = li.querySelector('.sol'), btn = li.querySelector('.sol-b');
+    let shown = +(box.dataset.n || 0);
+    if (e.target.closest('.sol-b')) {
+      if (!box.hidden) { box.hidden = true; btn.classList.remove('on'); markOpen(body); return; }
+      box.hidden = false; btn.classList.add('on'); if (!shown) shown = 1;
+    } else if (e.target.closest('[data-more]')) shown++;
+    else if (e.target.closest('[data-all]')) shown = x.steps.length;
+    else return;
+    box.dataset.n = shown;
+    box.innerHTML = x.steps
+      ? x.steps.slice(0, shown).map(s => `<p class="st">${s}</p>`).join('') +
+        (shown < x.steps.length ? `<div class="nx"><button data-more>Next step ▸</button><button data-all>Show all</button></div>` : '')
+      : x.ans;
+    reveal(box);
+  });
+}
+
+/* =====================================================================
+   Content
+   ===================================================================== */
+const res = (head, body) => `<div class="res"><div class="res-h"><span class="res-k">▶</span><span><span class="res-t">Result</span> &nbsp;${head}</span></div><div class="res-b">${body}</div></div>`;
+const exm = (t, h = 'Example') => `<div class="ex"><div class="ex-h">${h}</div><p>${t}</p></div>`;
+
+const sections = [
+  { n: '7.1', t: 'Squares and Cubes of a + b', toc: 'Squares and cubes of a + b', fig: 'square',
+    left: `<div class="def"><p>An expression with two terms, such as ${M('a + b')} or ${M('2x − 3')}, is a <b>binomial</b>.</p></div>
+      <div data-fig></div>
+      <ul class="facts"><li>In the same way a cube of side ${M('a + b')} is cut into 8 blocks: ${M('(a + b)³ = a³ + 3a²b + 3ab² + b³')}.</li><li>${M('(a + b)²')} is not ${M('a² + b²')}: the two rectangles are missing.</li></ul>`,
+    quick: { q: `${M('(5 + 1)³')} is ${M('125 + 75 + … + 1')}. The missing number is`, o: ['5', '10', '15', '25'], a: 2, w: '3ab² = 3 × 5 × 1 = 15, and 125 + 75 + 15 + 1 = 216.' }, sim: simCube },
+  { n: '7.2', t: 'One Letter from Each Bracket', toc: 'One letter from each bracket', fig: 'pick',
+    left: `<div class="def"><p>To multiply out ${M('(a + b)(a + b) … (a + b)')}, take one letter from every bracket in all possible ways, and add the products.</p></div>
+      <div data-fig></div>
+      <ul class="facts"><li>Products with the same number of b's are equal. Choosing r of the n brackets to give b can be done in ${M('ⁿCᵣ')} ways.</li></ul>
+      ${exm(`In ${M('(a + b)⁶')}, ${M('a⁴b²')} appears ${M('⁶C₂ = 15')} times: its coefficient is 15.`)}`,
+    quick: { q: `Before collecting, the number of products in ${M('(a + b)⁵')} is`, o: ['32', '25', '10', '6'], a: 0, w: 'Two choices in each of 5 brackets: 2⁵.' }, sim: simPick },
+  { n: '7.3', t: 'From One Power to the Next', toc: 'From one power to the next', fig: 'rows',
+    left: `<ul class="facts"><li>${M('(a + b)ⁿ⁺¹ = a(a + b)ⁿ + b(a + b)ⁿ')}: write the coefficients twice, the second time moved one place to the right, and add.</li></ul>
+      <div data-fig></div>
+      <ul class="facts"><li>This is the rule ${M('ⁿCᵣ₋₁ + ⁿCᵣ = ⁿ⁺¹Cᵣ')} of Section 6.9.</li></ul>
+      ${exm(`${M('1, 4, 6, 4, 1')} gives ${M('1, 5, 10, 10, 5, 1')}, so ${Mw('(a + b)⁵ = a⁵ + 5a⁴b + 10a³b² + 10a²b³ + 5ab⁴ + b⁵')}.`)}`,
+    quick: { q: `The second coefficient of ${M('(a + b)²⁰')} is`, o: ['1', '2', '19', '20'], a: 3, w: 'The second entry of row n is n.' }, sim: simNext },
+  { n: '7.4', t: 'The Binomial Theorem', toc: 'The binomial theorem', fig: 'theorem',
+    left: `${res(`The binomial theorem. For a natural number n, ${Mw('(a + b)ⁿ = ⁿC₀aⁿ + ⁿC₁aⁿ⁻¹b + ⁿC₂aⁿ⁻²b² + … + ⁿCₙbⁿ')}`, `<p>Multiply out n brackets ${M('(a + b)')}: each product takes a or b from every bracket.</p><p>If b is taken from r brackets, a comes from the other ${M('n − r')}: the product is ${M('aⁿ⁻ʳbʳ')}.</p><p>The r brackets can be chosen in ${M('ⁿCᵣ')} ways, so ${M('aⁿ⁻ʳbʳ')} occurs ${M('ⁿCᵣ')} times. Add over ${M('r = 0, 1, …, n')}.</p>`)}
+      <div data-fig></div>
+      <ul class="facts"><li>There are ${M('n + 1')} terms, and in each the two powers add up to n.</li><li>The coefficients read the same from both ends: ${M('ⁿCᵣ = ⁿCₙ₋ᵣ')}.</li></ul>`,
+    quick: { q: `In ${M('(a + b)⁹')} the coefficient of ${M('a²b⁷')} is`, o: ['18', '36', '63', '72'], a: 1, w: '⁹C₇ = ⁹C₂ = 36.' }, sim: simTerms },
+  { n: '7.5', t: 'Using the Theorem', toc: 'Using the theorem', fig: 'sign',
+    left: `<div class="def"><p>In place of a and b put any two terms, with their signs and in brackets.</p></div>
+      <div data-fig></div>
+      <ul class="facts"><li>${M('(2x)³ = 8x³')}, not ${M('2x³')}: the number is raised to the power too.</li></ul>
+      ${exm(`${M('(2x − 1)³ = 8x³ − 3 · 4x² + 3 · 2x − 1 = 8x³ − 12x² + 6x − 1')}.`)}`,
+    quick: { q: `The coefficient of ${M('x²')} in ${M('(1 + 3x)⁴')} is`, o: ['6', '18', '54', '81'], a: 2, w: '⁴C₂ × 3² = 6 × 9.' }, sim: simExpand },
+  { n: '7.6', t: 'Special Cases and Sums', toc: 'Special cases and sums', fig: 'sums',
+    left: `<ul class="facts"><li>${Mw('(1 + x)ⁿ = ⁿC₀ + ⁿC₁x + ⁿC₂x² + … + ⁿCₙxⁿ')}</li><li>${Mw('(1 − x)ⁿ = ⁿC₀ − ⁿC₁x + ⁿC₂x² − … + (−1)ⁿ ⁿCₙxⁿ')}</li></ul>
+      <div data-fig></div>
+      ${res(`${M('ⁿC₀ + ⁿC₁ + … + ⁿCₙ = 2ⁿ')}; &nbsp;${M('ⁿC₀ − ⁿC₁ + ⁿC₂ − … = 0')}`, `<p>Put ${M('x = 1')} in the first expansion: the left side is ${M('2ⁿ')}.</p><p>Put ${M('x = 1')} in the second: the left side is ${M('0ⁿ = 0')}.</p>`)}
+      ${exm(`A set of n elements has ${M('ⁿCᵣ')} subsets with r elements, so ${M('2ⁿ')} subsets in all, as in Section 1.15.`)}`,
+    quick: { q: `${M('⁷C₀ + ⁷C₁ + … + ⁷C₇')} is`, o: ['64', '128', '49', '0'], a: 1, w: '2⁷ = 128.' }, sim: simPut },
+  { n: '7.7', t: 'Powers of Numbers', toc: 'Powers of numbers', fig: 'near',
+    left: `<div class="def"><p>Write the number as a round number plus or minus a small one. When x is small, the first few terms of ${M('(1 + x)ⁿ')} are already close to its value.</p></div>
+      <div data-fig></div>
+      ${exm(`${Mw('98³ = (100 − 2)³ = 1000000 − 60000 + 1200 − 8 = 941192')}.`)}
+      ${exm(`${M('1.002¹⁰⁰⁰ > 3')}: its first two terms are ${M('1 + 1000 × 0.002 = 3')}, and the others are positive.`, 'Comparing')}`,
+    quick: { q: `The first two terms of ${M('(1 + 0.003)⁸')} give`, o: ['1.011', '1.0024', '1.24', '1.024'], a: 3, w: '1 + 8 × 0.003 = 1.024.' }, sim: simNear },
+  { n: '7.8', t: 'Remainders', toc: 'Remainders', fig: 'rem',
+    left: `<div class="def"><p>Write the base as ${M('1 + k')}. From the third term on, every term of ${M('(1 + k)ⁿ')} has the factor ${M('k²')}.</p></div>
+      <div data-fig></div>
+      <ul class="facts"><li>So ${M('(1 + k)ⁿ')} and ${M('1 + nk')} leave the same remainder when divided by ${M('k²')}.</li></ul>
+      ${exm(`${M('6ⁿ − 5n')} leaves remainder 1 when divided by 25: ${M('6ⁿ = (1 + 5)ⁿ = 1 + 5n + 25m')}, where m is a whole number.`)}`,
+    quick: { q: `The remainder when ${M('4¹⁰')} is divided by 9 is`, o: ['1', '4', '7', '8'], a: 1, w: '(1 + 3)¹⁰: 1 + 30 = 31 = 27 + 4.' }, sim: simRem },
+  { n: '7.9', t: 'Finding One Term', toc: 'Finding one term', fig: 'term',
+    left: `<div class="def"><p>The term number ${M('r + 1')} of ${M('(a + b)ⁿ')}, its <b>general term</b>, is ${M('Tᵣ₊₁ = ⁿCᵣ aⁿ⁻ʳ bʳ')}, ${M('0 ≤ r ≤ n')}.</p></div>
+      <div data-fig></div>
+      <ul class="facts"><li>To find a term, write the power of x in ${M('Tᵣ₊₁')} and solve for r. If r is not a whole number from 0 to n, there is no such term.</li><li><b>Middle:</b> for n even, term ${M('n/2 + 1')}; for n odd, the two terms ${M('(n + 1)/2')} and ${M('(n + 3)/2')}.</li></ul>
+      ${exm(`${M('(x + 1/x)⁸')}: the power of x is ${M('8 − 2r')}, zero for ${M('r = 4')}. The term free of x is ${M('⁸C₄ = 70')}.`)}`,
+    quick: { q: `The fourth term of ${M('(1 + x)⁹')} is`, o: ['84x³', '126x⁴', '36x³', '84x⁴'], a: 0, w: 'r = 3: ⁹C₃x³ = 84x³.' }, sim: simHunt },
+];
+
+const summaryHTML = `<h2 class="pt">Summary</h2>
+  <ul class="sumlist">
+    <li>${Mw('(a + b)ⁿ = ⁿC₀aⁿ + ⁿC₁aⁿ⁻¹b + ⁿC₂aⁿ⁻²b² + … + ⁿCₙbⁿ')}.</li>
+    <li>${M('ⁿCᵣ')} counts the ways to take b from r of the n brackets.</li>
+    <li>There are ${M('n + 1')} terms; in each the powers add up to n.</li>
+    <li>The coefficients of ${M('(a + b)ⁿ')} are row n of Pascal's triangle.</li>
+    <li>${M('ⁿC₀ + ⁿC₁ + … + ⁿCₙ = 2ⁿ')}; with alternate signs the sum is 0.</li>
+    <li>For small x, the first few terms of ${M('(1 + x)ⁿ')} give a good value.</li>
+    <li>${M('(1 + k)ⁿ')} and ${M('1 + nk')} leave the same remainder on division by ${M('k²')}.</li>
+    <li>General term: ${M('Tᵣ₊₁ = ⁿCᵣ aⁿ⁻ʳ bʳ')}.</li>
+  </ul>`;
+
+const OPENER = `<div class="opener"><div class="op-k">Chapter 7</div><div class="op-t" style="font-size:min(2.6em, 10vw)">Binomial Theorem</div>
+    <svg viewBox="0 0 400 190" class="vz" style="max-height:11em;margin:0.2em 0 0.6em" aria-hidden="true">${cube(3, 1.6, null)}</svg>
+    <p class="op-p">A square of side a + b falls into 4 pieces, a cube into 8. Higher powers can no longer be drawn, but their pieces can still be counted, and the counting is that of the last chapter: the pieces of each kind number ⁿCᵣ. The result is one formula that expands any power of a sum, and with it one can also find powers of numbers, estimate them, and read off remainders.</p></div>`;
+const REFS = `<h2 class="pt">References</h2><ol class="refs"><li><i>Mathematics: Textbook for Class XI</i>, Chapter 7 “Binomial Theorem”. National Council of Educational Research and Training (NCERT), New Delhi. Reprint 2026–27.</li></ol>`;
+const ENDPAGE = `<div class="opener" style="align-items:center;text-align:center"><svg viewBox="0 0 160 110" style="width:8em" aria-hidden="true">${pascal(3, 160, 110, { col: () => '#FEF3C7' })}</svg>
+  <div class="op-k" style="margin-top:0.6em">End of Chapter 7</div>
+  <div class="row c" style="margin-top:0.8em"><button class="btn" data-go="0">Chapter contents</button><a class="btn" href="intermediate-maths-11.html#p4" style="text-decoration:none">Book contents</a></div></div>`;
+const SEC_GOALS = Object.fromEntries([...'abcdefghi'].map((c, k) => [k, [1, 2, 3].map(i => c + i)]));
+
+
+
+
+
+
+/* =====================================================================
+   Assemble pages
+   ===================================================================== */
+const pages = [];
+pages.push({ kind: 'toc' });
+pages.push({ kind: 'opener' });
+sections.forEach(s => { pages.push({ kind: 'concept', s }); pages.push({ kind: 'explore', s }); });
+pages.push({ kind: 'summary' });
+EXERCISE.forEach((_, part) => pages.push({ kind: 'ex', part }));
+pages.push({ kind: 'refs' });
+pages.push({ kind: 'end' });
+
+let book = $('#book');
+const wrap = $('#bookWrap');
+const STOP = 'button, input, select, textarea, a, label, [data-interactive], .row, .sel, .steps, .two, .qc, .qcard, .toc, .goals, .grid, .tiles, .out, .opt, .res, .exl';
+
+/* result blocks open and close on a click anywhere in the block */
+wrap.addEventListener('click', e => {
+  const r = e.target.closest('.res'); if (!r) return;
+  r.classList.toggle('open');
+  if (r.classList.contains('open')) reveal(r); else markOpen(r.closest('.pbody'));
+});
+
+pages.forEach((p, i) => {
+  const page = document.createElement('div');
+  page.className = 'page';
+  const inner = document.createElement('div');
+  inner.className = 'page-in';
+  const isLeft = i % 2 === 0;
+  let rh = '<span>&nbsp;</span>';
+  if (p.kind === 'concept' || p.kind === 'explore') rh = isLeft ? '<span>Chapter 7 · Binomial Theorem</span><span></span>' : `<span></span><span>${p.s.n} ${p.s.t}</span>`;
+  else if (p.kind === 'summary' || p.kind === 'ex') rh = isLeft ? '<span>Chapter 7 · Binomial Theorem</span><span></span>' : `<span></span><span>${p.kind === 'ex' ? 'Exercise' : 'Summary'}</span>`;
+  inner.innerHTML = `<div class="rh">${rh}</div><div class="pbody"></div><div class="pfoot">${p.kind === 'toc' || p.kind === 'opener' || p.kind === 'end' ? '&nbsp;' : i + 1}</div>`;
+  const body = inner.querySelector('.pbody');
+  page.appendChild(inner);
+  book.appendChild(page);
+
+  if (p.kind === 'toc') {
+    const sum = pages.findIndex(q => q.kind === 'summary'), ref = pages.findIndex(q => q.kind === 'refs');
+    body.innerHTML = `<h1 class="cover-t">Contents</h1>
+      <ol class="toc">
+        <li class="toc-ch"><button data-go="1"><span class="tk"></span><span class="tn">7</span><span class="tl">Binomial Theorem</span><span class="dl"></span><span class="tp">3</span></button></li>
+        ${sections.map((s, k) => `<li><button data-go="${2 + 2 * k}"><span class="tk" data-tick="${k}"></span><span class="tn">${s.n}</span><span class="tl">${s.toc}</span><span class="dl"></span><span class="tp">${3 + 2 * k}</span></button></li>`).join('')}
+        <li><button data-go="${sum}"><span class="tk" data-tick="q"></span><span class="tn"></span><span class="tl">Summary and exercise</span><span class="dl"></span><span class="tp">${sum + 1}</span></button></li>
+        <li class="toc-ch"><button data-go="${ref}"><span class="tk"></span><span class="tn"></span><span class="tl">References</span><span class="dl"></span><span class="tp">${ref + 1}</span></button></li>
+      </ol>`;
+  } else if (p.kind === 'opener') {
+    body.innerHTML = OPENER;
+  } else if (p.kind === 'concept') {
+    const s = p.s;
+    body.innerHTML = `<h2 class="pt"><span class="pn">${s.n}</span>${s.t}</h2>${s.left}<div class="grow"></div><div data-q></div>`;
+    const f = body.querySelector('[data-fig]');
+    if (f && FIGS[s.fig]) { f.className = 'fig'; FIGS[s.fig](f); }
+    if (s.quick) quick(body.querySelector('[data-q]'), s.quick);
+  } else if (p.kind === 'explore') {
+    p.s.sim(body);
+    (p.s.more || []).forEach(q => { const d = document.createElement('div'); body.appendChild(d); quick(d, q); });
+  } else if (p.kind === 'summary') {
+    body.innerHTML = summaryHTML;
+  } else if (p.kind === 'ex') {
+    exercisePage(body, p.part);
+  } else if (p.kind === 'refs') {
+    body.innerHTML = REFS;
+  } else if (p.kind === 'end') {
+    body.innerHTML = ENDPAGE;
+  }
+  page.addEventListener('mousedown', e => { if (e.target.closest(STOP)) e.stopPropagation(); });
+  page.addEventListener('touchstart', e => { if (e.target.closest(STOP)) e.stopPropagation(); }, { passive: true });
+});
+
+const pageEls = [...book.querySelectorAll('.page')];
+window.bookNav = { kind: 'chapter', ch: '7', title: "Binomial Theorem", pageEls, kinds: pages.map(p => p.kind + (p.kind === 'ex' ? p.part : '')), secs: sections.map(s => [s.n, s.t]) };
+const secGoals = SEC_GOALS;
+refreshContents = () => {
+  sections.forEach((s, k) => {
+    const t = pageEls[0].querySelector(`[data-tick="${k}"]`); if (!t) return;
+    const pg = 2 + 2 * k, seen = progress.visited[pg] || progress.visited[pg + 1];
+    t.textContent = secGoals[k] ? (secGoals[k].every(g => progress.goals[g]) ? '✓' : (seen ? '·' : '')) : (seen ? '✓' : '');
+  });
+  const q = pageEls[0].querySelector('[data-tick="q"]');
+  if (q) q.textContent = pages.some((p, k) => p.kind === 'ex' && progress.visited[k]) ? '✓' : '';
+};
+refreshContents();
+
+/* =====================================================================
+   Page-turn engine and sizing
+   ===================================================================== */
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const coarse = window.matchMedia('(pointer: coarse)').matches;
+const hashPage = (() => { const m = /^#p(\d+)$/.exec(location.hash); return m ? Math.min(Math.max(+m[1] - 1, 0), pages.length - 1) : 0; })();
+let pageFlip = null, flipState = 'read', fitW = 0, fitH = 0, fitTop = 0;
+
+/* size the book to the space it has (window, rotated phone or full screen) and fit one type size to every page */
+function layout() {
+const availW = wrap.clientWidth - 24;
+/* on phones (upright or turned) the site header scrolls away and the book fills the screen below its controls */
+const small = window.innerWidth < 700 || window.innerHeight < 560;
+const top = small ? $('.book-topbar').offsetHeight : Math.max(wrap.getBoundingClientRect().top + window.scrollY, 0);
+const availH = window.innerHeight - top - 14;
+/* two pages side by side only on a wide screen that is not taller than it is wide; otherwise one large page */
+const portrait = availW < 1076 || availH > availW;
+let pw, ph, fs;
+if (portrait) {
+  pw = Math.min(availW, 760); ph = Math.max(Math.min(availH, 1150), small ? 340 : 520);
+  fs = Math.max(14.5, Math.min(18.5, pw / 23, ph / 32));
+} else {
+  pw = Math.min(Math.floor(availW / 2), 960); ph = Math.max(Math.min(availH, 1240, Math.round(pw * 1.42)), 500);
+  fs = Math.max(14.5, Math.min(23, pw / 38, ph / 34));
+}
+fitW = wrap.clientWidth; fitH = window.innerHeight; fitTop = top;
+book.style.setProperty('--fs', fs.toFixed(2) + 'px');
+book.style.width = '100%';
+book.style.maxWidth = (portrait ? pw : pw * 2) + 'px';
+book.style.height = ph + 'px';
+/* one type size for the whole book: the largest at which every page fits, with a line to spare */
+{
+  const all = pageEls;
+  const need = (pg, f) => {
+    pg.style.cssText = `position:absolute;left:-9999px;top:0;visibility:hidden;width:${pw}px;height:${ph}px`;
+    const b = pg.querySelector('.pbody');
+    pg.querySelector('.page-in').style.fontSize = f + 'px';
+    const room = b.clientHeight; b.style.flex = 'none'; b.style.height = 'auto';
+    const r = b.scrollHeight / (room - f * 0.6);
+    b.style.flex = ''; b.style.height = ''; pg.style.cssText = '';
+    return r;
+  };
+  /* measure with every proof and solution closed, and diagrams at their base size */
+  book.classList.add('measuring');
+  all.forEach(pg => pg.querySelector('.page-in').style.removeProperty('--vzh'));
+  let f = fs * 1.1;
+  const floor = Math.min(fs * 0.8, 13.5);
+  while (f > floor && all.some(pg => need(pg, f) > 1)) f -= 0.1;
+  /* a very small screen: rather than overflow, the page grows a little taller than the screen */
+  while (ph < 1600 && all.some(pg => need(pg, f) > 1)) ph += 16;
+  book.style.height = ph + 'px';
+  all.forEach(pg => { pg.querySelector('.page-in').style.fontSize = f + 'px'; });
+  /* a page with room to spare lets its diagrams grow into it, keeping two lines free for answers that appear */
+  all.forEach(pg => {
+    if (!pg.querySelector('.vz')) return;
+    let h = 12.5;
+    const inn = pg.querySelector('.page-in');
+    while (h < 19) { inn.style.setProperty('--vzh', (h + 0.5) + 'em'); if (need(pg, f) > 0.94) break; h += 0.5; }
+    inn.style.setProperty('--vzh', h + 'em');
+  });
+  book.classList.remove('measuring');
+}
+
+return { pw, ph, portrait, availW };
+}
+
+function build(start) {
+  const { pw, ph, portrait, availW } = layout();
+  pageFlip = new St.PageFlip(book, {
+    width: pw, height: ph, size: 'stretch',
+    /* in single-page mode the minimum must exceed half the available width, or the library shows two narrow pages */
+    minWidth: portrait ? Math.min(pw, Math.ceil(availW / 2) + 1) : Math.floor(pw * 0.9), maxWidth: pw,
+    minHeight: 300, maxHeight: ph,
+    usePortrait: true, showCover: false, autoSize: true,
+    mobileScrollSupport: true, disableFlipByClick: true, showPageCorners: false,
+    flippingTime: reduce ? 350 : 850, maxShadowOpacity: 0.45, startPage: start,
+  });
+  pageFlip.loadFromHTML(pageEls);
+  /* the library turns a page by faking a tap on a page corner; on one-page (phone) screens the back corner lies off the page,
+     so the no-turn-on-tap guard dropped every backward turn and left a backward jump half done. Lift the guard for deliberate turns only. */
+  ['flipNext', 'flipPrev', 'flip'].forEach(k => {
+    const f = pageFlip[k].bind(pageFlip);
+    pageFlip[k] = (...a) => { const s = pageFlip.getSettings(); s.disableFlipByClick = false; try { f(...a); } finally { s.disableFlipByClick = true; } };
+  });
+  window.pageFlip = pageFlip;
+  flipState = 'read';
+  pageFlip.on('flip', e => onPage(e.data));
+  pageFlip.on('changeOrientation', () => { sideClasses(); onPage(pageFlip.getCurrentPageIndex()); });
+  pageFlip.on('changeState', e => { flipState = e.data; });
+  sideClasses();
+  onPage(pageFlip.getCurrentPageIndex());
+}
+
+/* re-fit in place, keeping the open page and every activity as it is (a reload would also leave full screen) */
+function rebuild() {
+  if (flipState !== 'read') { setTimeout(rebuild, 300); return; }
+  const cur = pageFlip.getCurrentPageIndex();
+  pageFlip.destroy();
+  book = document.createElement('div'); book.id = 'book';
+  wrap.appendChild(book);
+  pageEls.forEach(el => { el.removeAttribute('style'); el.className = 'page'; book.appendChild(el); });
+  build(cur);
+}
+
+function sideClasses() {
+  const land = pageFlip.getOrientation() === 'landscape';
+  pageEls.forEach((el, i) => { el.classList.toggle('left', land && i % 2 === 0); el.classList.toggle('right', !land || i % 2 === 1); });
+}
+function onPage(i) {
+  const n = pages.length, land = pageFlip.getOrientation() === 'landscape';
+  const l = land ? i - (i % 2) : i;
+  $('#pageCounter').textContent = land && l + 1 < n ? `${l + 1}–${l + 2} / ${n}` : `${l + 1} / ${n}`;
+  [l, land ? l + 1 : l].forEach(k => { if (k < n) progress.visited[k] = true; });
+  save(); refreshContents();
+  history.replaceState(null, '', '#p' + (i + 1));
+  if (window.bookNav && bookNav.onPage) bookNav.onPage(i);
+}
+build(hashPage);
+
+$('#btnNext').addEventListener('click', () => pageFlip.flipNext('bottom'));
+$('#btnPrev').addEventListener('click', () => pageFlip.flipPrev('bottom'));
+$('#btnToc').addEventListener('click', () => pageFlip.flip(0, 'bottom'));
+wrap.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) pageFlip.flip(+g.dataset.go, 'bottom'); });
+document.addEventListener('keydown', e => {
+  if ((e.target.closest && e.target.closest('input, textarea, select')) || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFull(); return; }
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); pageFlip.flipNext('bottom'); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); pageFlip.flipPrev('bottom'); }
+  else if (e.key === 'Home') { e.preventDefault(); pageFlip.flip(0, 'bottom'); }
+});
+
+function canScroll(t, dy) {
+  for (let n = t; n && n !== wrap; n = n.parentElement) {
+    if (n.scrollHeight > n.clientHeight + 2) {
+      const oy = getComputedStyle(n).overflowY;
+      if ((oy === 'auto' || oy === 'scroll') && ((dy > 0 && n.scrollTop + n.clientHeight < n.scrollHeight - 1) || (dy < 0 && n.scrollTop > 0))) return true;
+    }
+  }
+  return false;
+}
+let wheelAcc = 0, wheelLock = 0;
+wrap.addEventListener('wheel', e => {
+  if (e.ctrlKey) return;
+  const d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+  if (canScroll(e.target, d)) return;
+  e.preventDefault();
+  const now = Date.now();
+  if (now < wheelLock || flipState !== 'read') { wheelAcc = 0; return; }
+  wheelAcc += d;
+  if (Math.abs(wheelAcc) > 40) { wheelAcc > 0 ? pageFlip.flipNext('bottom') : pageFlip.flipPrev('bottom'); wheelAcc = 0; wheelLock = now + (reduce ? 450 : 1000); }
+}, { passive: false });
+
+/* when the window, the phone's orientation or full screen changes the space, fit the book again */
+let rT;
+function refit(force) {
+  clearTimeout(rT);
+  rT = setTimeout(() => {
+    const hTol = coarse && !force ? 140 : 24;   /* phone address bars change the height while scrolling */
+    const small = window.innerWidth < 700 || window.innerHeight < 560;
+    const top = small ? $('.book-topbar').offsetHeight : Math.max(wrap.getBoundingClientRect().top + window.scrollY, 0);
+    if (force || Math.abs(wrap.clientWidth - fitW) > 24 || Math.abs(window.innerHeight - fitH) > hTol || Math.abs(top - fitTop) > 8) rebuild();
+  }, 250);
+}
+window.addEventListener('resize', () => refit(false));
+/* the site header can settle a moment after the book (web fonts); check once more */
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => refit(false));
+window.addEventListener('load', () => refit(false));
+/* on a phone, open with the book's controls at the top of the screen */
+if (window.innerWidth < 700 || window.innerHeight < 560) requestAnimationFrame(() => $('.book-topbar').scrollIntoView({ block: 'start' }));
+window.addEventListener('orientationchange', () => refit(true));
+
+/* full screen: the book takes the whole screen; where the browser has no full-screen mode (iPhone), the site header is hidden instead */
+const root = document.documentElement;
+const fsOn = () => document.fullscreenElement || document.webkitFullscreenElement;
+const btnFull = $('#btnFull');
+function setFocus(on) {
+  document.body.classList.toggle('focus', on);
+  btnFull.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+  btnFull.title = on ? 'Exit full screen (F or Esc)' : 'Full screen (F)';
+  if (on) window.scrollTo(0, 0);
+  refit(true);
+}
+function toggleFull() {
+  if (document.body.classList.contains('focus')) {
+    if (fsOn()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else setFocus(false);
+  } else {
+    setFocus(true);
+    const req = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (req) { const p = req.call(root); if (p && p.catch) p.catch(() => {}); }
+  }
+}
+btnFull.addEventListener('click', toggleFull);
+['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => { if (!fsOn() && document.body.classList.contains('focus')) setFocus(false); else refit(true); }));
+})();
+</script>
+<script src="assets/js/intmath-nav.js?v=1"></script>
+</body>
+</html>

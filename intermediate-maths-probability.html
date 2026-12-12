@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Probability | Mathematics Class XI | Dr. Rishikant Rajdeepak</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KFVC3ZDESG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KFVC3ZDESG');
+  </script>
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+
+  <style>
+    /* ------------------------------------------------------------------
+       Text and lines are dark; filled areas are light.
+       A teal · B navy · C plum · gold fill = the result · crimson = error
+       ------------------------------------------------------------------ */
+    :root {
+      --ink: #0F172A; --ink2: #1E293B; --mut: #334155; --line: #334155;
+      --paper: #FFFDF8; --desk: #EDE6D6; --rh: #5B4A2A;
+      --A: #0F766E; --As: #DDF3EF; --B: #1E3A8A; --Bs: #E3EAFA; --C: #6B2F5F;
+      --gold: #D97706; --goldd: #92400E; --golds: #FEF3D6;
+      --red: #BE123C; --reds: #FFE8EB;
+      --serif: Georgia, 'Times New Roman', serif;
+      --math: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif;
+    }
+    body.sets-book { background: var(--desk); margin: 0; }
+
+    .book-topbar { max-width: 1600px; margin: 0 auto; padding: 6px 14px; height: 40px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .crumb { font-size: 0.86rem; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .crumb a { color: var(--goldd); text-decoration: none; font-weight: 700; }
+    .crumb a:hover { text-decoration: underline; }
+    .crumb b { color: var(--ink); }
+    .book-ctrls { display: flex; align-items: center; gap: 6px; flex: none; }
+    .bk-btn { cursor: pointer; border: 1px solid var(--line); background: var(--paper); color: var(--ink); padding: 4px 11px; border-radius: 4px; font-size: 0.86rem; font-weight: 700; line-height: 1.2; font-family: inherit; }
+    .bk-btn:hover { background: var(--golds); }
+    .bk-count { font-size: 0.86rem; font-weight: 700; color: var(--ink); min-width: 68px; text-align: center; }
+    #bookWrap { display: flex; justify-content: center; padding: 0 12px 14px; overflow: hidden; overflow: clip; }   /* a turning page must never widen the document: a tablet would zoom out */
+    #book { margin: 0 auto; }
+    .bk-full { padding: 4px 8px; display: inline-flex; align-items: center; }
+    .bk-full svg { width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .bk-full .fs-out, body.focus .bk-full .fs-in { display: none; }
+    body.focus .bk-full .fs-out { display: inline; }
+    /* full screen: only the book and its controls */
+    body.focus .site-header { display: none; }
+    /* phones: the site header scrolls away instead of covering a quarter of the book */
+    @media (max-width: 699px), (max-height: 559px) { body.sets-book .site-header { position: static; } }
+    .rot-tip { display: none; margin: 0 0 6px; text-align: center; font-size: 0.8rem; color: var(--rh); }
+    @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) { .rot-tip { display: block; } }
+    body.focus .book-topbar { max-width: none; }
+    :root:fullscreen, :root:-webkit-full-screen { background: var(--desk); }
+    @media (max-width: 420px) {
+      .book-topbar { padding: 6px 8px; gap: 6px; }
+      .book-ctrls { gap: 4px; }
+      .bk-btn { padding: 4px 8px; }
+      .bk-count { min-width: 52px; }
+    }
+
+    /* page */
+    .page { background: var(--paper); color: var(--ink); overflow: hidden; font-size: var(--fs, 17px); }
+    .page.left  { background: linear-gradient(to left,  rgba(110,86,40,0.15), rgba(110,86,40,0) 5%), var(--paper); }
+    .page.right { background: linear-gradient(to right, rgba(110,86,40,0.15), rgba(110,86,40,0) 5%), var(--paper); }
+    .page-in { height: 100%; display: flex; flex-direction: column; padding: 1.1em 2.8em 1em; box-sizing: border-box; }
+    .rh { display: flex; justify-content: space-between; font-size: 0.68em; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rh); border-bottom: 1px solid #CDBF9F; padding-bottom: 0.4em; margin-bottom: 0.75em; flex: none; }
+    .pbody { flex: 1; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; display: flex; flex-direction: column; }
+    .pbody::-webkit-scrollbar { display: none; }
+    /* the scrollbar shows only while a proof, answer or solution is open on the page */
+    .pbody.opened { scrollbar-width: thin; scrollbar-color: #CDBF9F transparent; }
+    .pbody.opened::-webkit-scrollbar { display: block; width: 6px; }
+    .pbody.opened::-webkit-scrollbar-thumb { background: #CDBF9F; border-radius: 3px; }
+    .pbody > * { flex-shrink: 0; }   /* blocks keep their height; they never squeeze into each other */
+    .pbody > .grow { flex: 1 1 0; }
+    .pfoot { font-size: 0.72em; color: var(--rh); padding-top: 0.3em; flex: none; }
+    .left .pfoot { text-align: left; } .right .pfoot { text-align: right; }
+
+    .pt { font-family: var(--serif); font-size: 1.7em; line-height: 1.15; color: var(--ink); margin: 0 0 0.4em; font-weight: 700; }
+    .pt .pn { color: var(--goldd); margin-right: 0.35em; }
+    .lead { font-family: var(--serif); font-style: italic; font-size: 1.04em; color: var(--ink2); line-height: 1.45; margin: 0 0 0.7em; }
+    .pbody p, .pbody li { font-size: 1em; line-height: 1.55; color: var(--ink2); margin: 0 0 0.5em; }
+    .def { border: 1px solid var(--B); border-left-width: 4px; background: #F1F5FD; padding: 0.5em 0.8em; border-radius: 0 0.35em 0.35em 0; color: var(--ink); margin: 0.2em 0 0.7em; }
+    .def p { color: var(--ink) !important; margin: 0 0 0.3em !important; }
+    .def p:last-child { margin-bottom: 0 !important; }
+    .ex { border: 1px solid var(--line); border-radius: 0.35em; padding: 0.45em 0.8em; margin: 0 0 0.7em; background: #FFFCF4; }
+    .ex-h { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); margin-bottom: 0.15em; }
+    .ex p { margin: 0 0 0.25em !important; }
+    .m { font-family: var(--math); font-size: 1.06em; white-space: nowrap; }
+    .note { font-size: 0.9em !important; color: var(--ink2) !important; font-style: italic; }
+    .tag { display: inline-block; font-size: 0.66em; font-weight: 800; letter-spacing: 0.06em; color: var(--B); background: var(--Bs); border: 1px solid var(--B); border-radius: 0.2em; padding: 0 0.35em; vertical-align: 0.15em; font-style: normal; }
+    .ok { color: var(--goldd); font-weight: 700; }
+    .bad { color: var(--red); font-weight: 700; }
+    .facts { margin: 0 0 0.6em; padding-left: 1.1em; }
+    .facts li { margin-bottom: 0.2em !important; }
+
+    /* figures on concept pages */
+    .fig { margin: 0.2em 0 0.7em; }
+    .fig svg { width: 100%; height: auto; display: block; max-height: 8em; margin: 0 auto; }
+    .figrow { display: grid; gap: 0.6em; }
+    .figrow .vz { max-height: 6.4em; }
+    .figcap { font-size: 0.82em; color: var(--ink2); text-align: center; margin-top: 0.25em; line-height: 1.35; }
+    .figcap b { color: var(--ink); }
+    .fc { text-align: center; font-family: var(--math); font-size: 1.02em; color: var(--ink); margin-top: 0.15em; }
+    .forms { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.5em; align-items: stretch; }
+    .forms .card { border: 1px solid var(--line); border-radius: 0.35em; padding: 0.45em 0.6em; background: #fff; }
+    .forms .card h4 { margin: 0 0 0.25em; font-size: 0.74em; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); }
+    .forms .arrow { align-self: center; font-size: 1.4em; color: var(--ink); }
+    .kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5em; }
+    .kinds .card { border: 1px solid var(--line); border-radius: 0.35em; padding: 0.4em 0.4em 0.35em; background: #fff; text-align: center; }
+    .kinds .big { font-family: var(--math); font-size: 1.15em; color: var(--ink); min-height: 1.6em; display: flex; align-items: center; justify-content: center; }
+    .kinds .cap { font-size: 0.78em; color: var(--ink2); margin-top: 0.2em; }
+
+    /* activity pages */
+    .xt { font-family: var(--serif); font-size: 1.3em; font-weight: 700; color: var(--ink); margin: 0 0 0.35em; }
+    .vz { width: 100%; height: auto; display: block; max-height: var(--vzh, 12.5em); margin: 0.2em auto 0.3em; }
+    .vz.click { cursor: pointer; }
+    .vz-u { fill: #fff; stroke: #334155; stroke-width: 1.6; }
+    .vz circle { transition: cx .55s ease, cy .55s ease, r .55s ease; }
+    .vz-o { stroke-width: 2.4; }
+    .vz-o.k0 { stroke: var(--A); } .vz-o.k1 { stroke: var(--B); } .vz-o.k2 { stroke: var(--C); }
+    .vz-o.dash { stroke-dasharray: 6 5; }
+    .vz-t.k0 { fill: rgba(15,118,110,0.07); } .vz-t.k1 { fill: rgba(30,58,138,0.06); } .vz-t.k2 { fill: rgba(107,47,95,0.06); }
+    .vz-reg { transition: opacity .45s ease; }
+    .vz-l { font-family: var(--math); font-size: 22px; font-weight: 700; }
+    .mini .vz-l { font-size: 34px; }
+    .vz-l.k0 { fill: var(--A); } .vz-l.k1 { fill: var(--B); } .vz-l.k2 { fill: var(--C); } .vz-l.ku { fill: #334155; }
+    .tok { transition: transform .6s cubic-bezier(.2,.8,.2,1); cursor: pointer; }
+    .tok rect { fill: transparent; stroke: none; }
+    .tok text { font-family: var(--math); font-size: 17px; font-weight: 500; fill: var(--ink); pointer-events: none; transition: fill .3s; }
+    .tok.hit text { font-weight: 700; fill: #0F172A; }
+    .tok.dim text { fill: #334155; }
+    .tok.inA text { fill: var(--A); font-weight: 700; } .tok.inB text { fill: var(--B); font-weight: 700; } .tok.inAB text { fill: #0F172A; font-weight: 700; }
+    .tok.bad text { fill: var(--red); font-weight: 700; text-decoration: underline; }
+
+    .sel { display: flex; flex-wrap: wrap; gap: 0.22em; align-items: center; margin: 0.18em 0; }
+    .sel-l { font-family: var(--math); font-weight: 700; width: 1.2em; font-size: 1.1em; }
+    .tg { cursor: pointer; min-width: 1.85em; height: 1.75em; padding: 0 0.3em; border-radius: 0.2em; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 0.86em; font-weight: 600; font-family: var(--math); transition: background .2s; }
+    .tg:hover { background: #F8F4EA; }
+    .tg.onA { background: var(--As); border-color: var(--A); color: #0B4F49; font-weight: 800; }
+    .tg.onB { background: var(--Bs); border-color: var(--B); color: #14286B; font-weight: 800; }
+    .btn { cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 0.25em; padding: 0.18em 0.55em; font-size: 0.86em; font-weight: 600; font-family: inherit; }
+    .btn.mth { font-family: var(--math); font-size: 0.95em; font-weight: 500; }
+    .btn:hover { background: #F8F4EA; }
+    .btn.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .row { display: flex; flex-wrap: wrap; gap: 0.3em; align-items: center; margin: 0.3em 0; }
+    .row.c { justify-content: center; }
+    .inp { border: 1px solid var(--line); border-radius: 0.25em; padding: 0.22em 0.5em; font-size: 0.92em; font-weight: 600; color: var(--ink); background: #fff; font-family: inherit; min-width: 0; }
+    .inp:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+    .step { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 0.25em; overflow: hidden; background: #fff; font-size: 0.9em; }
+    .step button { border: none; background: #fff; cursor: pointer; width: 1.7em; height: 1.7em; font-size: 1.05em; font-weight: 700; color: var(--ink); }
+    .step button:hover { background: var(--golds); }
+    .step span { min-width: 2em; text-align: center; font-weight: 800; }
+    .out { background: #fff; border: 1px solid var(--line); border-radius: 0.3em; padding: 0.4em 0.7em; margin: 0.35em 0; font-size: 0.95em; line-height: 1.5; color: var(--ink); min-height: 1.5em; }
+    .out .big { font-family: var(--math); font-size: 1.12em; font-weight: 700; }
+    .lbl { font-size: 0.9em; color: var(--ink2); }
+
+    .goals { margin-top: 0.5em; border-top: 1px solid #CDBF9F; padding-top: 0.35em; }
+    .gh { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); margin-bottom: 0.15em; }
+    .goal { display: flex; gap: 0.45em; font-size: 0.9em; color: var(--ink2); line-height: 1.4; margin: 0.12em 0; }
+    .gk { width: 1em; flex: none; color: var(--ink2); font-weight: 800; }
+    .goal.done .gk { color: var(--goldd); }
+    .why { display: block; color: var(--goldd); font-style: italic; font-size: 0.95em; }
+
+    .qc { border-top: 1px solid #CDBF9F; padding-top: 0.5em; margin: 0.4em 0 1em; }
+    .qc-h { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); margin-bottom: 0.2em; }
+    .qc-q { font-size: 0.98em; color: var(--ink); line-height: 1.45; margin-bottom: 0.3em; }
+    .qc-o { display: flex; flex-wrap: wrap; gap: 0.3em; }
+    .qo { cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 0.25em; padding: 0.18em 0.6em; font-family: var(--math); font-size: 0.98em; color: var(--ink); }
+    .qo:hover:not(:disabled) { background: #F8F4EA; }
+    .qo.right { background: var(--golds); border-color: var(--goldd); font-weight: 700; }
+    .qo.wrong { background: var(--reds); border-color: var(--red); }
+    .qo:disabled { cursor: default; }
+    .qc-f { font-size: 0.9em; margin-top: 0.3em; line-height: 1.45; color: var(--ink2); }
+
+    .qcard { border: 1px solid var(--line); background: #fff; border-radius: 0.3em; padding: 0.35em 0.6em; margin: 0.25em 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.2em 0.6em; }
+    .qcard .qt { font-size: 0.95em; color: var(--ink); line-height: 1.4; flex: 1 1 12em; }
+    .qcard .qa { display: flex; gap: 0.25em; flex-wrap: wrap; margin-left: auto; }
+    .qcard .fb { font-size: 0.88em; line-height: 1.4; flex: 1 1 100%; color: var(--ink2); }
+    .qcard.right { border-color: var(--goldd); background: #FFFBF0; }
+    .qcard.wrong { border-color: var(--red); background: #FFF6F7; }
+    .score { font-size: 0.92em; font-weight: 700; color: var(--ink); display: flex; justify-content: space-between; align-items: center; margin-top: 0.3em; gap: 0.5em; }
+    .opt { display: block; width: 100%; text-align: left; cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 0.3em; padding: 0.45em 0.75em; margin: 0.35em 0; font-size: 1em; color: var(--ink); font-family: var(--math); }
+    .opt:hover:not(:disabled) { background: #F8F4EA; }
+    .opt.right { border-color: var(--goldd); background: var(--golds); font-weight: 700; }
+    .opt.wrong { border-color: var(--red); background: var(--reds); }
+    .opt:disabled { cursor: default; }
+    .dots { display: flex; flex-wrap: wrap; gap: 0.35em; margin: 0.2em 0 0.6em; padding: 3px 0 3px 4px; }
+    .dots i { width: 0.6em; height: 0.6em; border-radius: 50%; background: #fff; border: 1px solid var(--line); display: block; }
+    .dots i.r { background: var(--gold); border-color: var(--goldd); } .dots i.w { background: var(--red); border-color: var(--red); } .dots i.c { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+    .grid { display: grid; gap: 0.2em; margin: 0.35em 0; }
+    .gc { cursor: pointer; height: 1.65em; border-radius: 0.2em; border: 1px solid #94A3B8; background: #fff; font-size: 0.8em; font-weight: 600; color: var(--ink2); font-family: inherit; padding: 0; transition: background .35s, color .35s, border-color .35s; }
+    .gc.in { background: #FCE7B2; border-color: var(--goldd); color: #0F172A; font-weight: 800; }
+    .gc.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
+    .tiles { display: flex; flex-wrap: wrap; gap: 0.25em; margin: 0.35em 0; }
+    .tile { min-width: 1.9em; height: 1.9em; display: inline-flex; align-items: center; justify-content: center; border-radius: 0.2em; background: #FCE7B2; border: 1px solid var(--goldd); font-weight: 800; color: var(--ink); font-size: 0.95em; padding: 0 0.3em; box-sizing: border-box; transition: opacity .4s, transform .4s; }
+    .tile.dup { opacity: 0.45; transform: translateY(0.35em) scale(0.9); background: #fff; border-style: dashed; color: var(--ink2); text-decoration: line-through; }
+    .tile.s { background: #fff; border-color: var(--line); font-weight: 500; font-family: var(--math); }
+
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6em; }
+    .two .vz { max-height: 11.5em; }
+    .two .cap { text-align: center; font-family: var(--math); font-weight: 700; font-size: 1.08em; color: var(--ink); }
+    .steps { display: flex; flex-wrap: wrap; gap: 0.2em; justify-content: center; margin-top: 0.2em; }
+    .steps .btn { font-family: var(--math); font-weight: 500; font-size: 0.82em; padding: 0.12em 0.4em; }
+    .steps .btn .sn { font-family: system-ui, sans-serif; font-size: 0.8em; font-weight: 800; margin-right: 0.3em; color: var(--goldd); }
+    .steps .btn.on .sn { color: #FCD34D; }
+    .lawtab { width: 100%; border-collapse: collapse; font-size: 0.86em; margin: 0.2em 0 0.6em; }
+    .lawtab th { text-align: left; font-size: 0.78em; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink2); border-bottom: 1.5px solid var(--line); padding: 0.2em 0.3em; }
+    .lawtab td { padding: 0.22em 0.3em; border-bottom: 1px solid #CBD5E1; color: var(--ink); vertical-align: top; }
+    .lawtab td:first-child { color: var(--ink2); font-weight: 600; white-space: nowrap; }
+    /* narrow pages: each law on its own, union and intersection forms one under the other */
+    .pbody { container-type: inline-size; }
+    @container (max-width: 470px) {
+      .lawtab thead { display: none; }
+      .lawtab, .lawtab tbody { display: block; }
+      .lawtab tr { display: flex; flex-wrap: wrap; column-gap: 1.1em; padding: 0.18em 0.3em; border-bottom: 1px solid #CBD5E1; }
+      .lawtab td { display: block; border: 0; padding: 0; }
+      .lawtab td:first-child { flex: 0 0 100%; }
+      .lawtab tr:not(:last-child) td:first-child { flex: 0 0 auto; min-width: 6.6em; }
+    }
+    /* result blocks: click anywhere to open the proof */
+    .res { border: 1px solid var(--line); border-left: 4px solid var(--goldd); background: #FFFCF4; border-radius: 0 0.35em 0.35em 0; padding: 0.38em 0.75em; margin: 0 0 0.5em; cursor: pointer; }
+    .res-h { display: flex; gap: 0.5em; align-items: baseline; color: var(--ink); line-height: 1.45; }
+    .res-k { color: var(--goldd); font-size: 0.75em; flex: none; transition: transform .2s ease; }
+    .res.open .res-k { transform: rotate(90deg); }
+    .res-b { display: none; margin-top: 0.35em; padding-top: 0.35em; border-top: 1px dashed var(--line); color: var(--ink2); line-height: 1.5; }
+    .res.open .res-b { display: block; }
+    .measuring .res.open .res-b, .measuring .sol { display: none !important; }
+    .res-b p { margin: 0 0 0.3em !important; color: var(--ink2) !important; }
+    .res-b p:last-child { margin-bottom: 0 !important; }
+    .res-t { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); }
+    /* end exercise: problems with Answer / Solution */
+    .exl { margin: 0; padding-left: 1.7em; }
+    .exl > li { margin: 0 0 0.8em !important; color: var(--ink); line-height: 1.5; }
+    .exl > li::marker { color: var(--goldd); font-weight: 700; }
+    .exl .pp { display: block; }
+    .sol-b { font: inherit; font-size: 0.8em; font-weight: 700; letter-spacing: 0.04em; color: var(--B); background: none; border: none; padding: 0.1em 0; cursor: pointer; }
+    .sol-b::after { content: ' ▾'; }
+    .sol-b.on::after { content: ' ▴'; }
+    .sol { margin: 0.3em 0 0.1em; padding: 0.45em 0.75em; background: #F1F5FD; border-left: 3px solid var(--B); border-radius: 0 0.3em 0.3em 0; color: var(--ink); }
+    .sol .st { margin: 0 0 0.3em; }
+    .sol .st:last-of-type { margin-bottom: 0; }
+    .sol .nx { display: flex; gap: 1em; margin-top: 0.35em; }
+    .sol .nx button { font: inherit; font-size: 0.8em; font-weight: 700; color: var(--B); background: none; border: none; padding: 0; cursor: pointer; }
+    /* reset by clicking a task or an answered question */
+    .goal.rs { cursor: pointer; border-radius: 0.2em; }
+    .goal.rs:hover { background: var(--golds); }
+    .goal.rs:hover > span:last-child::after, .qc.done .qc-q:hover::after { content: ' ↺'; color: var(--goldd); font-weight: 700; }
+    .qc.done .qc-q { cursor: pointer; }
+
+    .cover-t { font-family: var(--serif); font-size: 2.1em; font-weight: 700; color: var(--ink); margin: 0 0 0.3em; line-height: 1.05; }
+    .toc { list-style: none; margin: 0; padding: 0; }
+    .toc button { width: 100%; display: flex; align-items: baseline; gap: 0.4em; background: none; border: none; cursor: pointer; padding: 0.02em 0.15em; font-family: inherit; font-size: 0.86em; color: var(--ink); text-align: left; border-radius: 0.2em; }
+    .toc button:hover { background: var(--golds); }
+    .toc .tl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .toc .dl { flex: 1; border-bottom: 1px dotted #8A7A55; transform: translateY(-0.2em); min-width: 1em; }
+    .toc .tp { color: var(--ink2); font-weight: 700; min-width: 1.4em; text-align: right; }
+    .toc .tk { width: 0.9em; color: var(--goldd); font-weight: 800; flex: none; }
+    .toc .tn { min-width: 2.1em; color: var(--ink2); font-weight: 600; flex: none; }
+    .toc-ch button { font-weight: 800; font-size: 1.02em; margin-top: 0.3em; }
+    .toc-ch .tn { color: var(--goldd); }
+    .opener { display: flex; flex-direction: column; height: 100%; justify-content: center; }
+    .op-k { font-size: 0.8em; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--goldd); }
+    .op-t { font-family: var(--serif); font-size: 4em; font-weight: 700; line-height: 1; margin: 0.05em 0 0.25em; color: var(--ink); }
+    .op-p { font-family: var(--serif); font-size: 1.08em; line-height: 1.6; color: var(--ink2); max-width: 30em; }
+    .refs { padding-left: 1.2em; }
+    .sumlist { padding-left: 1.1em; margin: 0; }
+    .sumlist li { margin-bottom: 0.85em !important; line-height: 1.55; }
+
+    @media (prefers-reduced-motion: reduce) { .vz circle, .vz-reg, .tok, .tok text, .gc, .tile { transition: none !important; } }
+    @media (max-width: 899px) { .page-in { padding: 0.95em 1.4em 0.9em; } .crumb .hide-s { display: none; } }
+  </style>
+</head>
+
+<body class="sets-book">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="site-brand">
+        <a href="index.html" class="site-title">Dr. Rishikant Rajdeepak</a>
+      </div>
+      <nav class="main-nav site-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="teaching.html" class="active">Teaching</a></li>
+          <li><a href="activities.html">Activities</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="book-topbar">
+    <div class="crumb"><a href="teaching.html">Teaching</a> <span class="hide-s">&rsaquo; <a href="intermediate-maths-11.html#p4">Mathematics Class XI</a></span> &rsaquo; <b>Chapter 14: Probability</b></div>
+    <div class="book-ctrls">
+      <button class="bk-btn" id="btnToc" aria-label="Go to chapter contents">Contents</button>
+      <button class="bk-btn" id="btnPrev" aria-label="Previous page">&larr;</button>
+      <span class="bk-count" id="pageCounter" aria-live="polite"></span>
+      <button class="bk-btn" id="btnNext" aria-label="Next page">&rarr;</button>
+      <button class="bk-btn bk-full" id="btnFull" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="fs-in" d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4"/><path class="fs-out" d="M5.5 1.5v4h-4M14.5 5.5h-4v-4M10.5 14.5v-4h4M1.5 10.5h4v4"/></svg></button>
+    </div>
+  </div>
+
+  <p class="rot-tip">Turn your phone upright to see a whole page.</p>
+  <div id="bookWrap"><div id="book"></div></div>
+
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   Utilities
+   ===================================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uniq = a => [...new Set(a)];
+const roster = a => (a.length ? '{' + a.join(', ') + '}' : 'φ');
+const num = v => (v < 0 ? '−' + Math.abs(v) : String(v));
+const sorted = s => [...s].sort((a, b) => a - b);
+const range = (a, b) => Array.from({ length: Math.max(0, b - a + 1) }, (_, i) => a + i);
+const setEq = (A, B) => A.size === B.size && [...A].every(x => B.has(x));
+const subset = (A, B) => [...A].every(x => B.has(x));
+const M = s => `<span class="m">${s}</span>`;
+const inA = m => !!(m & 1), inB = m => !!(m & 2), inC = m => !!(m & 4);
+const ANS = 'rgba(245,190,70,0.55)', STEP = 'rgba(96,165,250,0.28)', CUT = 'rgba(244,63,94,0.18)';
+const randSub = (pool, p) => pool.filter(() => Math.random() < p);
+
+const STORE = 'intMathProbV1';
+let progress;
+try { progress = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { progress = {}; }
+progress.goals = progress.goals || {}; progress.visited = progress.visited || {};
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(progress)); } catch (e) { /* storage unavailable */ } };
+let refreshContents = () => {};
+
+/* bring an opened block fully into view; the page scrolls only while something is open */
+function markOpen(b) { if (b) b.classList.toggle('opened', !!b.querySelector('.res.open, .sol:not([hidden])')); }
+function reveal(el) {
+  const b = el.closest('.pbody'); if (!b) return;
+  markOpen(b);
+  requestAnimationFrame(() => {
+    const br = b.getBoundingClientRect(), er = el.getBoundingClientRect(), k = (br.height / b.clientHeight) || 1;
+    if (er.bottom > br.bottom - 6) b.scrollTop += (Math.min(er.bottom - br.bottom + 14, er.top - br.top)) / k;
+    else if (er.top < br.top) b.scrollTop -= (br.top - er.top + 8) / k;
+  });
+}
+
+function goalsHTML(goals, st, resettable) {
+  return `<div class="goals"><div class="gh">Exercises</div>${goals.map(g => {
+    const now = g.test(st);
+    if (now && !progress.goals[g.id]) { progress.goals[g.id] = true; save(); setTimeout(() => refreshContents(), 0); }
+    const ok = now || progress.goals[g.id];
+    return `<div class="goal ${ok ? 'done' : ''} ${resettable ? 'rs' : ''}" ${resettable ? `data-goal="${g.id}" title="Start again"` : ''}><span class="gk">${ok ? '✓' : '□'}</span><span>${g.text}${ok && g.why ? `<span class="why">${g.why}</span>` : ''}</span></div>`;
+  }).join('')}</div>`;
+}
+
+function quick(host, q) {
+  let pick = null;
+  const draw = () => {
+    host.innerHTML = `<div class="qc ${pick != null ? 'done' : ''}"><div class="qc-h">Question</div><div class="qc-q" ${pick != null ? 'title="Try again"' : ''}>${q.q}</div>
+      <div class="qc-o">${q.o.map((o, k) => {
+        let c = '';
+        if (pick != null) c = k === q.a ? 'right' : (k === pick ? 'wrong' : '');
+        return `<button class="qo ${c}" data-k="${k}" ${pick != null ? 'disabled' : ''}>${o}</button>`;
+      }).join('')}</div>
+      ${pick != null ? `<div class="qc-f">${pick === q.a ? '<span class="ok">✓ Right.</span>' : '<span class="bad">✗ Not quite.</span>'} ${q.w}</div>` : ''}</div>`;
+  };
+  host.addEventListener('click', e => {
+    if (pick != null && e.target.closest('.qc-q')) { pick = null; draw(); return; }   /* clicking the question starts it again */
+    const b = e.target.closest('[data-k]'); if (b && pick == null) { pick = +b.dataset.k; draw(); }
+  });
+  draw();
+}
+
+/* =====================================================================
+   SVG engine — shapes persist, so every change animates
+   ===================================================================== */
+const NS = 'http://www.w3.org/2000/svg';
+let VID = 0;
+function sv(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function setC(nd, c) {
+  nd.setAttribute('cx', c.cx); nd.setAttribute('cy', c.cy); nd.setAttribute('r', c.r);
+  nd.style.cx = c.cx + 'px'; nd.style.cy = c.cy + 'px'; nd.style.r = c.r + 'px';
+}
+function svgPoint(svg, e) {
+  const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+  return p.matrixTransform(svg.getScreenCTM().inverse());
+}
+
+/* elements are plain text that glides between positions */
+class Tokens {
+  constructor(svg) { this.g = sv('g', {}, svg); this.map = new Map(); }
+  set(list) {
+    const seen = new Set();
+    list.forEach(t => {
+      const key = String(t.v);
+      let g = this.map.get(key);
+      if (!g) {
+        g = sv('g', { class: 'tok', 'data-el': key }, this.g);
+        const w = Math.max(26, String(t.v).length * 9.5 + 8);
+        sv('rect', { x: -w / 2, y: -13, width: w, height: 26 }, g);
+        const tx = sv('text', { 'text-anchor': 'middle', 'dominant-baseline': 'central', y: 1 }, g);
+        tx.textContent = t.v;
+        const f = t.from || t;
+        g.style.transform = `translate(${f.x}px, ${f.y}px)`;
+        this.map.set(key, g);
+        g.getBoundingClientRect();
+      }
+      g.setAttribute('class', 'tok ' + (t.cls || ''));
+      g.style.transform = `translate(${t.x}px, ${t.y}px)`;
+      seen.add(key);
+    });
+    for (const [k, g] of this.map) if (!seen.has(k)) { g.remove(); this.map.delete(k); }
+  }
+}
+
+const UR = { x: 8, y: 8 };
+class Venn {
+  constructor(host, { n = 2, U = true, H = 280, crop = null, mini = false } = {}) {
+    this.n = n; this.U = U; this.W = 400; this.H = H; this.id = 'vz' + (++VID);
+    const W = this.W;
+    this.svg = sv('svg', { viewBox: crop || `0 0 ${W} ${H}`, class: 'vz', role: 'img', 'aria-label': 'Venn diagram', 'data-interactive': '' }, host);
+    const defs = sv('defs', {}, this.svg);
+    const pat = sv('pattern', { id: this.id + 'h', width: 9, height: 9, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
+    sv('rect', { width: 9, height: 9, fill: 'rgba(190,18,60,0.08)' }, pat);
+    sv('line', { x1: 0, y1: 0, x2: 0, y2: 9, stroke: '#BE123C', 'stroke-width': 3 }, pat);
+    this.nodes = Array.from({ length: n }, () => []);
+    for (let i = 0; i < n; i++) { const cp = sv('clipPath', { id: `${this.id}c${i}` }, defs); this.nodes[i].push(sv('circle', {}, cp)); }
+    this.uw = W - 16; this.uh = H - 16;
+    if (U) sv('rect', { x: UR.x, y: UR.y, width: this.uw, height: this.uh, rx: 10, class: 'vz-u' }, this.svg);
+    for (let i = 0; i < n; i++) this.nodes[i].push(sv('circle', { class: `vz-t k${i}` }, this.svg));
+    this.regions = [];
+    for (let m = 0; m < (1 << n); m++) {
+      const mask = sv('mask', { id: `${this.id}m${m}`, maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: W, height: H }, defs);
+      sv('rect', { width: W, height: H, fill: '#fff' }, mask);
+      for (let i = 0; i < n; i++) if (!((m >> i) & 1)) this.nodes[i].push(sv('circle', { fill: '#000' }, mask));
+      const g = sv('g', { mask: `url(#${this.id}m${m})`, class: 'vz-reg' }, this.svg);
+      g.style.opacity = 0;
+      let inner = g;
+      for (let i = 0; i < n; i++) if ((m >> i) & 1) inner = sv('g', { 'clip-path': `url(#${this.id}c${i})` }, inner);
+      const rect = sv('rect', { x: UR.x, y: UR.y, width: this.uw, height: this.uh, rx: 10, fill: ANS }, inner);
+      this.regions.push({ g, rect });
+    }
+    this.outl = []; this.lbls = [];
+    for (let i = 0; i < n; i++) { const o = sv('circle', { class: `vz-o k${i}`, fill: 'none' }, this.svg); this.outl.push(o); this.nodes[i].push(o); }
+    for (let i = 0; i < n; i++) this.lbls.push(sv('text', { class: `vz-l k${i}`, 'text-anchor': 'middle' }, this.svg));
+    if (U) { const t = sv('text', { x: 26, y: 36, class: 'vz-l ku' }, this.svg); t.textContent = 'U'; }
+    this.tok = new Tokens(this.svg);
+    this.cur = null;
+  }
+  geom(circles) {
+    circles.forEach((c, i) => {
+      this.nodes[i].forEach(nd => setC(nd, c));
+      this.outl[i].classList.toggle('dash', !!c.dashed);
+      const L = this.lbls[i];
+      L.textContent = c.label != null ? c.label : 'ABC'[i];
+      L.setAttribute('x', c.lx); L.setAttribute('y', c.ly);
+    });
+    this.cur = circles;
+  }
+  fill(fn) {
+    this.regions.forEach((r, m) => {
+      const col = fn ? fn(m) : null;
+      if (col) { r.rect.setAttribute('fill', col === 'HATCH' ? `url(#${this.id}h)` : col); r.g.style.opacity = 1; }
+      else r.g.style.opacity = 0;
+    });
+  }
+  regionAt(e) {
+    const p = svgPoint(this.svg, e);
+    if (this.U && (p.x < UR.x || p.x > UR.x + this.uw || p.y < UR.y || p.y > UR.y + this.uh)) return null;
+    let m = 0;
+    this.cur.forEach((c, i) => { if ((p.x - c.cx) ** 2 + (p.y - c.cy) ** 2 <= c.r * c.r) m |= 1 << i; });
+    return m;
+  }
+}
+
+const L2 = {
+  overlap:  { c: [[150, 140, 90], [250, 140, 90]],  a: { 1: [104, 140, 2], 3: [200, 140, 1], 2: [296, 140, 2] } },
+  AinB:     { c: [[168, 144, 60], [214, 140, 112]], a: { 3: [168, 148, 3], 2: [290, 140, 2] } },
+  BinA:     { c: [[186, 140, 112], [232, 144, 60]], a: { 3: [232, 148, 3], 1: [110, 140, 2] } },
+  equal:    { c: [[200, 140, 100], [200, 140, 100]], a: { 3: [200, 140, 3] } },
+  disjoint: { c: [[108, 140, 86], [292, 140, 86]],  a: { 1: [108, 140, 2], 2: [292, 140, 2] } },
+  Aempty:   { c: [[146, 140, 24], [224, 140, 108]], a: { 2: [258, 140, 3] } },
+  Bempty:   { c: [[176, 140, 108], [254, 140, 24]], a: { 1: [142, 140, 3] } },
+  empty:    { c: [[168, 140, 28], [232, 140, 28]],  a: {} },
+};
+function rel2(A, B) {
+  if (!A.size && !B.size) return 'empty';
+  if (!A.size) return 'Aempty';
+  if (!B.size) return 'Bempty';
+  const ab = subset(A, B), ba = subset(B, A);
+  if (ab && ba) return 'equal';
+  if (ab) return 'AinB';
+  if (ba) return 'BinA';
+  if (![...A].some(x => B.has(x))) return 'disjoint';
+  return 'overlap';
+}
+function geom2(rel) {
+  const g = L2[rel];
+  const c = g.c.map(q => ({ cx: q[0], cy: q[1], r: q[2] }));
+  c[0].lx = c[0].cx - c[0].r * 0.72 - 8; c[0].ly = c[0].cy - c[0].r * 0.72 - 4;
+  c[1].lx = c[1].cx + c[1].r * 0.72 + 8; c[1].ly = c[1].cy - c[1].r * 0.72 - 4;
+  if (rel === 'AinB') { c[0].lx = c[0].cx; c[0].ly = c[0].cy - c[0].r + 24; }
+  if (rel === 'BinA') { c[1].lx = c[1].cx; c[1].ly = c[1].cy - c[1].r + 24; }
+  if (rel === 'equal') { c[0].label = 'A = B'; c[0].lx = 200; c[0].ly = 32; c[1].label = ''; c[1].dashed = true; }
+  if (rel === 'disjoint') { c[0].lx = 108; c[0].ly = 44; c[1].lx = 292; c[1].ly = 44; }
+  if (rel === 'Aempty' || rel === 'empty') Object.assign(c[0], { dashed: true, label: 'A = φ', lx: c[0].cx, ly: c[0].cy - c[0].r - 10 });
+  if (rel === 'Bempty' || rel === 'empty') Object.assign(c[1], { dashed: true, label: 'B = φ', lx: c[1].cx, ly: c[1].cy - c[1].r - 10 });
+  return c;
+}
+const GEOM3 = [
+  { cx: 160, cy: 118, r: 80, lx: 80, ly: 50 },
+  { cx: 240, cy: 118, r: 80, lx: 320, ly: 50 },
+  { cx: 200, cy: 186, r: 80, lx: 110, ly: 268 },
+];
+function placeTokens(groups, anchors, outsideY) {
+  const out = [];
+  Object.keys(groups).forEach(k => {
+    const m = +k, items = groups[k];
+    if (!items.length) return;
+    if (m === 0) { items.forEach((e, i) => out.push(Object.assign({}, e, { x: 40 + 30 * i, y: outsideY || 260 }))); return; }
+    const an = anchors[m]; if (!an) return;
+    let [ax, ay, cols] = an;
+    cols = Math.min(cols, items.length);
+    const rows = Math.ceil(items.length / cols);
+    items.forEach((e, i) => {
+      const r = Math.floor(i / cols), c = i % cols;
+      out.push(Object.assign({}, e, { x: ax + (c - (cols - 1) / 2) * 30, y: ay + (r - (rows - 1) / 2) * 27 }));
+    });
+  });
+  return out;
+}
+function show2(vz, A, B, o = {}) {
+  const rel = o.layout || rel2(A, B);
+  vz.geom(geom2(rel));
+  vz.fill(o.fill || null);
+  const pool = o.universe || uniq([...A, ...B]).sort((a, b) => a - b);
+  const groups = { 0: [], 1: [], 2: [], 3: [] };
+  pool.forEach(v => {
+    const m = (A.has(v) ? 1 : 0) | (B.has(v) ? 2 : 0);
+    if (m === 0 && !o.universe) return;
+    groups[m].push({ v, cls: o.cls ? o.cls(v, m) : '' });
+  });
+  vz.tok.set(placeTokens(groups, L2[rel].a, vz.H - 20));
+  return rel;
+}
+function selRow(key, pool, S) {
+  return `<div class="sel"><span class="sel-l" style="color:var(--${key})">${key}</span>${pool.map(v => `<button class="tg ${S.has(v) ? 'on' + key : ''}" data-s="${key}" data-v="${v}">${v}</button>`).join('')}</div>`;
+}
+
+
+/* =====================================================================
+   Chapter 14 — Probability
+   ===================================================================== */
+const CH = 14;
+document.head.insertAdjacentHTML('beforeend', `<style>
+  .mw { font-family: var(--math); font-size: 1.06em; }
+  .fig svg.pl { max-height: 9.5em; }
+  [data-ctl] + svg.vz { max-height: 12.2em; }
+  .exl .m { white-space: normal; }
+  .ktab { border-collapse: collapse; margin: 0.2em auto; font-size: 0.92em; }
+  .ktab td, .ktab th { border-bottom: 1px solid #E2D8C3; padding: 0.2em 0.55em; color: var(--ink2); text-align: left; }
+  .ktab th { color: var(--goldd); font-size: 0.88em; }
+  svg [data-set], svg [data-flip] { cursor: pointer; }
+  .lm { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin-right: 0.25em; } .lm i { font-style: normal; font-size: 0.68em; }
+</style>`);
+
+const C_A = '#0F766E', C_B = '#1E3A8A', C_F = '#B45309', C_R = '#BE123C', C_G = '#15803D', GR = '#94A3B8';
+const Mw = s => `<span class="mw">${s}</span>`;
+
+const SUP = n => String(n).split('').map(d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]).join('');
+const SUB = n => String(n).split('').map(d => '₀₁₂₃₄₅₆₇₈₉'[+d]).join('');
+
+/* ---------- fractions [p, q], q > 0 ---------- */
+const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
+const fq = (p, q = 1) => { const g = gcd(p, q) || 1, s = q < 0 ? -1 : 1; return [s * p / g, s * q / g]; };
+const ft = ([p, q]) => num(p) + (q === 1 ? '' : '/' + q);
+const fv = ([p, q]) => p / q;
+const geo = (a, r, k) => fq(a * r[0] ** k, r[1] ** k);
+const signed = list => list.map((t, i) => (i === 0 ? t : t[0] === '−' ? ' − ' + t.slice(1) : ' + ' + t)).join('');
+const d4 = v => { const t = Math.abs(v).toFixed(4).replace(/\.?0+$/, ''); return (v < 0 && +t ? '−' : '') + t; };
+const Sg = (hi, body) => `<span class="sg"><i>${hi}</i><b>∑</b><i>k = 1</i></span>${body}`;
+const CO = [C_A, C_B, C_F, C_R, '#6B2F5F', C_G], CF = ['#CCFBF1', '#DBEAFE', '#FEF3C7', '#FFE4E6', '#F3E8FF', '#DCFCE7'];
+
+/* ---------- drawing ---------- */
+const T = (x, y, t, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || 'middle'}" font-size="${o.fs || 13}" font-weight="${o.w || 700}" fill="${o.c || '#334155'}"${o.m ? ' font-family="Cambria Math, serif"' : ''}>${t}</text>`;
+const boxT = (x, y, w, h, t, o = {}) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.rx === undefined ? 4 : o.rx}" fill="${o.f || '#fff'}" stroke="${o.s || '#CBD5E1'}" stroke-width="${o.sw || 1.2}"/>` + (t === '' ? '' : T(x + w / 2, y + h / 2 + (o.fs || 13) * 0.36, t, o));
+
+const ln = (x1, y1, x2, y2, c = '#334155', w = 1.4, d = '') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d ? ` stroke-dasharray="${d}"` : ''}/>`;
+
+const stepper = (k, v, d = 1) => `<span class="step"><button data-s="${k}" data-v="${-d}" aria-label="decrease">−</button><span>${num(v)}</span><button data-s="${k}" data-v="${d}" aria-label="increase">+</button></span>`;
+/* an activity whose controls are steppers and buttons: cfg.ctl, cfg.draw, cfg.out, cfg.act */
+function sim(el, cfg) {
+  let st = cfg.init();
+  el.innerHTML = `<div class="xt">${cfg.title}</div>${cfg.note ? `<p class="note" style="margin:0 0 0.2em">${cfg.note}</p>` : ''}<div data-ctl></div>
+    ${cfg.vb ? `<svg viewBox="0 0 400 ${cfg.vb}" class="vz"${cfg.tap ? ' data-interactive' : ''} role="img" aria-label="${cfg.aria}"></svg>` : ''}
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg');
+  const draw = () => {
+    el.querySelector('[data-ctl]').innerHTML = cfg.ctl(st);
+    if (svg) svg.innerHTML = cfg.draw(st);
+    el.querySelector('[data-out]').innerHTML = cfg.out(st);
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(cfg.goals, st, true);
+  };
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { st = cfg.init(); draw(); return; }
+    const b = e.target.closest('[data-s]');
+    if (b) { const k = b.dataset.s, [lo, hi] = cfg.lim(k, st); st[k] = Math.max(lo, Math.min(hi, st[k] + +b.dataset.v)); if (cfg.fix) cfg.fix(st); draw(); return; }
+    if (cfg.act && cfg.act(e, st)) draw();
+  });
+  draw();
+}
+const ctlRow = (...xs) => `<div class="row c">${xs.join('')}</div>`;
+const lab = t => `<span class="lbl">${t}</span>`;
+const sb = (attr, v, t, on, cls = 'btn') => `<button class="${cls}${on ? ' on' : ''}" data-${attr}="${v}">${t}</button>`;
+
+const cap = (n, t) => `<div class="figcap"><b>Fig. ${CH}.${n}</b> ${t}</div>`;
+const pp = (...xs) => xs.map((x, k) => `<span class="pp">(${['i', 'ii', 'iii', 'iv', 'v', 'vi'][k]}) ${x}</span>`).join('');
+/* a sum of terms with its signs: terms([[2, 'x'], [−1, 'y'], [3, '']]) is 2x − y + 3 */
+const terms = list => signed(list.filter(([c]) => c).map(([c, v]) => (c < 0 ? '−' : '') + (v && Math.abs(c) === 1 ? '' : d4(Math.abs(c))) + v)) || '0';
+/* the square root of a whole number, simplified */
+const rt = n => { let k = 1; for (let i = 2; i * i <= n; i++) while (n % (i * i) === 0) { n /= i * i; k *= i; } return n === 0 ? '0' : n === 1 ? String(k) : (k === 1 ? '' : k) + '√' + n; };
+const d2 = v => d4(Math.round(v * 100) / 100);
+const pt = (x, y) => `(${num(x)}, ${num(y)})`;
+/* buttons that set one value of an activity, and on/off buttons */
+const opts = (k, list, s) => list.map(o => { const [v, t] = Array.isArray(o) ? o : [o, typeof o === 'number' ? num(o) : o]; return `<button class="btn mth${String(s[k]) === String(v) ? ' on' : ''}" data-set="${k}" data-val="${v}">${t}</button>`; }).join('');
+const play = (el, cfg) => sim(el, { ...cfg, lim: k => cfg.lim[k], act: (e, s) => {
+  const b = e.target.closest('[data-set]'), f = e.target.closest('[data-flip]');
+  if (b) { const v = b.dataset.val; s[b.dataset.set] = v === '' || isNaN(+v) ? v : +v; } else if (f) { const A = s[f.dataset.flip], v = +f.dataset.val; s[f.dataset.flip] = A.includes(v) ? A.filter(x => x !== v) : [...A, v].sort((a, b) => a - b); } else return false;
+  if (cfg.fix) cfg.fix(s);
+  return true;
+} });
+/* a coordinate plane that shows x0..x1 and y0..y1 */
+function plane(x0, x1, y0, y1, H = 190, o = {}) {
+  const u = Math.min(392 / (x1 - x0), (H - 6) / (y1 - y0)), ox = 200 - (x0 + x1) / 2 * u, oy = H / 2 + (y0 + y1) / 2 * u, r = v => Math.round(v * 100) / 100, X = x => r(ox + x * u), Y = y => r(oy - y * u), lb = o.lb || 2;
+  let g = '';
+  for (let x = Math.ceil(x0); x <= x1; x++) g += ln(X(x), Y(y0), X(x), Y(y1), '#E8EDF3', 0.8);
+  for (let y = Math.ceil(y0); y <= y1; y++) g += ln(X(x0), Y(y), X(x1), Y(y), '#E8EDF3', 0.8);
+  g += ln(X(x0), Y(0), X(x1), Y(0), '#64748B', 1.3) + ln(X(0), Y(y0), X(0), Y(y1), '#64748B', 1.3);
+  for (let x = Math.ceil(x0); x <= x1; x++) if (x && x % lb === 0) g += T(X(x), Y(0) + 11, num(x), { fs: 9.5, c: '#64748B', w: 600 });
+  for (let y = Math.ceil(y0); y <= y1; y++) if (y && y % lb === 0 && Y(y) > 8 && Y(y) < H - 4) g += T(X(0) - 4, Y(y) + 3.5, num(y), { fs: 9.5, c: '#64748B', w: 600, a: 'end' });
+  const inside = (x, y) => x >= x0 - 1e-6 && x <= x1 + 1e-6 && y >= y0 - 1e-6 && y <= y1 + 1e-6;
+  return { u, X, Y, H, g,
+    seg: (a, b, c, d, col, w, dash) => ln(X(a), Y(b), X(c), Y(d), col, w, dash),
+    dot: (x, y, col, t = '', dx = 9, dy = -7) => `<circle cx="${X(x)}" cy="${Y(y)}" r="4.5" fill="${col}"/>` + (t ? T(X(x) + dx, Y(y) + dy, t, { c: col, fs: 13, a: dx < 0 ? 'end' : 'start' }) : ''),
+    /* the line ax + by + c = 0, cut off at the edges */
+    line: (a, b, c, col, w = 2.2, dash) => {
+      const p = [];
+      if (b) [x0, x1].forEach(x => { const y = -(a * x + c) / b; if (inside(x, y)) p.push([x, y]); });
+      if (a) [y0, y1].forEach(y => { const x = -(b * y + c) / a; if (inside(x, y)) p.push([x, y]); });
+      if (p.length < 2) return '';
+      const q = p.reduce((m, z) => (Math.hypot(z[0] - p[0][0], z[1] - p[0][1]) > Math.hypot(m[0] - p[0][0], m[1] - p[0][1]) ? z : m), p[0]);
+      return ln(X(p[0][0]), Y(p[0][1]), X(q[0]), Y(q[1]), col, w, dash);
+    },
+    /* a curve through many points; parts outside are left out */
+    path: (pts, col, w = 2.2, dash) => { let d = '', on = false; pts.forEach(([x, y]) => { if (isFinite(y) && isFinite(x) && inside(x, y)) { d += `${on ? 'L' : 'M'}${X(x)} ${Y(y)}`; on = true; } else on = false; }); return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`; } };
+}
+const many = (a, b, n, f) => Array.from({ length: n + 1 }, (_, i) => f(a + (b - a) * i / n));
+const svgP = (P, inner, aria) => `<svg viewBox="0 0 400 ${P.H}" class="pl" role="img" aria-label="${aria}">${P.g}${inner}</svg>`;
+const svgF = (h, inner, aria) => `<svg viewBox="0 0 400 ${h}" class="pl" role="img" aria-label="${aria}">${inner}</svg>`;
+const tabF = (rows, head = true) => `<table class="ktab">${rows.map((r, i) => `<tr>${r.map(c => (head && i === 0 ? `<th>${c}</th>` : `<td>${c}</td>`)).join('')}</tr>`).join('')}</table>`;
+
+const nCr = (n, r) => { if (r < 0 || r > n) return 0; let v = 1; for (let i = 1; i <= r; i++) v = v * (n - r + i) / i; return Math.round(v); };
+const setT = A => (A.length ? `{${A.join(', ')}}` : '∅');
+/* a fraction as counted, then simplified */
+const prob = (a, b) => { const t = ft(fq(a, b)); return `${a}/${b}${t === `${a}/${b}` ? '' : ' = ' + t}`; };
+const flip = (k, v, t, on) => `<button class="btn mth${on ? ' on' : ''}" data-flip="${k}" data-val="${v}">${t}</button>`;
+const die = (x, y, s, n, f = '#fff', c = '#334155') => { const q = s / 4, P = { 1: [[2, 2]], 2: [[1, 1], [3, 3]], 3: [[1, 1], [2, 2], [3, 3]], 4: [[1, 1], [1, 3], [3, 1], [3, 3]], 5: [[1, 1], [1, 3], [3, 1], [3, 3], [2, 2]], 6: [[1, 1], [1, 2], [1, 3], [3, 1], [3, 2], [3, 3]] }[n]; return `<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${s * 0.18}" fill="${f}" stroke="${c}" stroke-width="1.6"/>` + P.map(([a, b]) => `<circle cx="${x + a * q}" cy="${y + b * q}" r="${s * 0.085}" fill="${c}"/>`).join(''); };
+const D6 = [1, 2, 3, 4, 5, 6];
+
+const FIGS = {
+  tree: h => { const Y = [20, 50, 80, 110]; h.innerHTML = svgF(126, T(40, 69, '●', { fs: 12 }) + [35, 95].map((y, i) => ln(50, 65, 140, y, '#64748B') + T(156, y + 5, 'HT'[i], { fs: 16, c: C_B }) + [0, 1].map(j => ln(170, y, 250, Y[i * 2 + j], '#64748B') + T(264, Y[i * 2 + j] + 5, 'HT'[j], { fs: 16, c: C_F }) + T(330, Y[i * 2 + j] + 5, 'HT'[i] + 'HT'[j], { fs: 15 })).join('')).join(''), 'A tree for two tosses of a coin') + cap(1, `Two tosses: ${M('S = {HH, HT, TH, TT}')}.`); },
+  types: h => { h.innerHTML = tabF([['Event', 'As a set', 'One die'], ['impossible', M('∅'), 'a 7 shows'], ['sure', M('S'), 'a number below 7'], ['simple', 'one outcome', 'a 6 shows'], ['compound', 'several outcomes', 'an even number']]) + cap(2, 'An event is any part of the sample space.'); },
+  ops: h => { const c = (x, f) => `<circle cx="${x}" cy="54" r="38" ${f}/>`, box = x => `<rect x="${x}" y="6" width="116" height="96" rx="6" fill="#fff" stroke="#94A3B8"/>`, id = 'v' + Math.random().toString(36).slice(2, 7); h.innerHTML = svgF(122, box(10) + box(142) + box(274) + c(50, 'fill="#93B4E8"') + c(86, 'fill="#93B4E8"') + c(50, `fill="none" stroke="${C_B}"`) + c(86, `fill="none" stroke="${C_B}"`) + `<clipPath id="${id}">${c(182, '')}</clipPath><circle cx="218" cy="54" r="38" fill="#93B4E8" clip-path="url(#${id})"/>` + c(182, `fill="none" stroke="${C_B}"`) + c(218, `fill="none" stroke="${C_B}"`) + `<rect x="274" y="6" width="116" height="96" rx="6" fill="#93B4E8" stroke="#94A3B8"/><circle cx="332" cy="54" r="38" fill="#fff" stroke="${C_B}"/>` + T(68, 118, 'A or B') + T(200, 118, 'A and B') + T(332, 118, 'not A'), 'Venn diagrams for A or B, A and B, not A') + cap(3, `${M('A ∪ B')}, &nbsp;${M('A ∩ B')}, &nbsp;${M('A′')}.`); },
+  excl: h => { const g = (x, A, B, t) => D6.map((n, i) => die(x + (i % 3) * 38, 8 + Math.floor(i / 3) * 38, 32, n, A.includes(n) ? '#DBEAFE' : B.includes(n) ? '#FEF3C7' : '#fff', A.includes(n) ? C_B : B.includes(n) ? C_F : '#94A3B8')).join('') + T(x + 54, 102, t, { fs: 12 }); h.innerHTML = svgF(110, g(60, [1, 2], [5, 6], 'exclusive only') + g(230, [1, 3, 5], [2, 4, 6], 'exclusive and exhaustive'), 'Two events on a die that share nothing, and two that share nothing and cover everything') + cap(4, 'Blue is A, yellow is B; white outcomes are in neither.'); },
+  ax: h => { const p = [['1/2', 180, C_B, '#DBEAFE'], ['1/4', 90, C_A, '#CCFBF1'], ['1/8', 45, C_F, '#FEF3C7'], ['1/8', 45, C_R, '#FFE4E6']]; let a = -90; h.innerHTML = svgF(116, p.map(([t, d, c, f]) => { const A = a * Math.PI / 180, B = (a + d) * Math.PI / 180, m = (A + B) / 2; a += d; return `<path d="M200 58L${200 + 52 * Math.cos(A)} ${58 + 52 * Math.sin(A)}A52 52 0 0 1 ${200 + 52 * Math.cos(B)} ${58 + 52 * Math.sin(B)}Z" fill="${f}" stroke="${c}" stroke-width="1.6"/>` + T(200 + 34 * Math.cos(m), 63 + 34 * Math.sin(m), t, { c, fs: d < 60 ? 11 : 15 }); }).join(''), 'A spinner with parts one half, one quarter, one eighth and one eighth') + cap(5, 'The four probabilities are not equal, but they add up to 1.'); },
+  bag: h => { h.innerHTML = svgF(96, `<path d="M130 14Q110 88 150 90H250Q290 88 270 14Z" fill="#F8FAFC" stroke="#64748B" stroke-width="1.8"/>` + [[160, 76, 1], [186, 76, 0], [212, 76, 0], [238, 76, 1], [172, 52, 0], [200, 52, 1], [228, 52, 0], [186, 29, 0]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="11" fill="${r ? '#FB7185' : '#93B4E8'}" stroke="${r ? C_R : C_B}"/>`).join(''), 'A bag with 3 red and 5 blue balls') + cap(6, `3 red and 5 blue: ${M('P(red) = 3/8')}.`); },
+  add: h => { h.innerHTML = svgF(116, `<rect x="70" y="4" width="260" height="108" rx="8" fill="#fff" stroke="#94A3B8"/><circle cx="165" cy="58" r="46" fill="#93B4E8" fill-opacity="0.6" stroke="${C_B}"/><circle cx="235" cy="58" r="46" fill="#FDE68A" fill-opacity="0.6" stroke="${C_F}"/>` + T(146, 63, '4', { fs: 18 }) + T(200, 63, '2', { fs: 18 }) + T(254, 63, '3', { fs: 18 }) + T(312, 104, '1', { fs: 16 }) + T(112, 22, 'A', { c: C_B, fs: 15 }) + T(288, 22, 'B', { c: C_F, fs: 15 }), 'A Venn diagram of 10 outcomes: 4 in A only, 2 in both, 3 in B only, 1 outside') + cap(7, `${M('6/10 + 5/10 − 2/10 = 9/10')}: the common part is counted once.`); },
+  comp: h => { h.innerHTML = svgF(62, boxT(20, 10, 90, 34, '1/4', { f: '#FFE4E6', s: C_R, c: C_R, rx: 0, fs: 16 }) + boxT(110, 10, 270, 34, '3/4', { f: '#CCFBF1', s: C_A, c: C_A, rx: 0, fs: 16 }) + T(65, 58, 'no head', { c: C_R, fs: 12 }) + T(245, 58, 'at least one head', { c: C_A, fs: 12 }), 'A bar split into one quarter and three quarters') + cap(8, `Two tosses: ${M('P(at least one head) = 1 − 1/4')}.`); },
+  comb: h => { h.innerHTML = tabF([['2 balls from 3 red, 2 blue', 'ways'], ['2 red', M('³C₂ = 3')], ['1 red, 1 blue', M('³C₁ × ²C₁ = 6')], ['2 blue', M('²C₂ = 1')], ['all', M('⁵C₂ = 10')]]) + cap(9, 'The order of the draw does not matter, so choices are counted.'); },
+};
+
+const inE = { e: (s, a, b) => a + b === s.n, g: (s, a, b) => a + b >= s.n, d: (s, a, b) => a === b };
+const cells = s => D6.flatMap(a => D6.map(b => [a, b])).filter(([a, b]) => inE[s.k](s, a, b));
+const simDice = el => play(el, {
+  title: 'Two dice, 36 outcomes', vb: 190, aria: 'A grid of the 36 outcomes of two dice with the event shaded',
+  init: () => ({ k: 'e', n: 4 }), lim: { n: [2, 12] },
+  ctl: s => ctlRow(opts('k', [['e', 'sum = n'], ['g', 'sum ≥ n'], ['d', 'equal numbers']], s)) + ctlRow(lab(M('n')), stepper('n', s.n)),
+  draw: s => { const u = 26, x = 120, y = 24; return D6.map(i => T(x + (i - 0.5) * u, 16, i, { fs: 12, c: C_F }) + T(x - 10, y + (i - 0.5) * u + 4, i, { fs: 12, c: C_B })).join('') + D6.flatMap(a => D6.map(b => { const on = inE[s.k](s, a, b); return boxT(x + (b - 1) * u, y + (a - 1) * u, u - 2, u - 2, a + b, { f: on ? '#FDE68A' : '#fff', s: on ? C_F : '#CBD5E1', c: on ? C_F : '#94A3B8', fs: 11.5 }); })).join(''); },
+  out: s => { const C = cells(s); return `The event has ${M(C.length)} of the 36 outcomes.<br>${Mw(C.length ? C.slice(0, 5).map(([a, b]) => `(${a}, ${b})`).join(', ') + (C.length > 5 ? ', …' : '') : '∅')}`; },
+  goals: [
+    { id: 'a1', text: 'Find the sum with the most outcomes.', test: s => s.k === 'e' && s.n === 7, why: 'Sum 7 has six: (1, 6), (2, 5), … (6, 1).' },
+    { id: 'a2', text: 'Make an event with exactly one outcome.', test: s => cells(s).length === 1, why: '(6, 6) alone gives 12; (1, 1) alone gives 2.' },
+    { id: 'a3', text: 'Make the event the whole sample space.', test: s => cells(s).length === 36, why: 'Every sum is at least 2.' },
+  ],
+});
+
+const C3 = ['HHH', 'HHT', 'HTH', 'HTT', 'THH', 'THT', 'TTH', 'TTT'], heads = i => [...C3[i]].filter(c => c === 'H').length;
+const isSet = (A, f) => C3.every((_, i) => A.includes(i) === f(i));
+const simCoins = el => play(el, {
+  title: 'Build an event', note: 'Three tosses of a coin. Tap the outcomes that belong to the event.', vb: 0, aria: '',
+  init: () => ({ E: [0] }), lim: {},
+  ctl: s => `<div class="row c" style="max-width:17em;margin:0.5em auto">${C3.map((t, i) => flip('E', i, t, s.E.includes(i))).join('')}</div>`,
+  draw: () => '',
+  out: s => `${Mw(`E = ${setT(s.E.map(i => C3[i]))}`)}<br>${s.E.length === 0 ? 'The impossible event.' : s.E.length === 8 ? 'The sure event.' : s.E.length === 1 ? 'A simple event.' : `A compound event with ${s.E.length} outcomes.`}`,
+  goals: [
+    { id: 'b1', text: 'Exactly two heads.', test: s => isSet(s.E, i => heads(i) === 2), why: 'HHT, HTH, THH.' },
+    { id: 'b2', text: 'At least one tail and at least one head.', test: s => isSet(s.E, i => heads(i) > 0 && heads(i) < 3), why: 'Everything except HHH and TTT.' },
+    { id: 'b3', text: 'The second toss is a tail and the first is a head.', test: s => isSet(s.E, i => C3[i][0] === 'H' && C3[i][1] === 'T'), why: 'HTH, HTT.' },
+  ],
+});
+
+const EA = [2, 4, 6], EB = [4, 5, 6], OPS = { u: ['A or B', n => EA.includes(n) || EB.includes(n), 'A ∪ B'], i: ['A and B', n => EA.includes(n) && EB.includes(n), 'A ∩ B'], m: ['A but not B', n => EA.includes(n) && !EB.includes(n), 'A − B'], c: ['not A', n => !EA.includes(n), 'A′'], z: ['neither', n => !EA.includes(n) && !EB.includes(n), '(A ∪ B)′'] };
+const simOps = el => play(el, {
+  title: 'Or, and, not', note: 'One die. A: an even number. B: a number above 3.', vb: 150, aria: 'The six outcomes placed in a Venn diagram of A and B',
+  init: () => ({ o: 'u' }), lim: {},
+  ctl: s => ctlRow(opts('o', Object.keys(OPS).map(k => [k, OPS[k][0]]), s)),
+  draw: s => { const P = { 2: [142, 75], 4: [200, 54], 6: [200, 96], 5: [258, 75], 1: [64, 124], 3: [336, 124] }, f = OPS[s.o][1]; return `<rect x="30" y="4" width="340" height="142" rx="8" fill="#fff" stroke="#94A3B8"/><circle cx="168" cy="75" r="62" fill="none" stroke="${C_B}" stroke-width="2"/><circle cx="232" cy="75" r="62" fill="none" stroke="${C_F}" stroke-width="2"/>` + T(100, 24, 'A', { c: C_B, fs: 16 }) + T(300, 24, 'B', { c: C_F, fs: 16 }) + D6.map(n => die(P[n][0] - 14, P[n][1] - 14, 28, n, f(n) ? '#FDE68A' : '#fff', f(n) ? C_F : '#94A3B8')).join(''); },
+  out: s => `${M('A = {2, 4, 6}, &nbsp;B = {4, 5, 6}')}<br>${M(`${OPS[s.o][2]} = ${setT(D6.filter(OPS[s.o][1]))}`)}`,
+  goals: [
+    { id: 'c1', text: `Make ${M('{4, 6}')}.`, test: s => s.o === 'i', why: 'Even and above 3: A ∩ B.' },
+    { id: 'c2', text: `Make ${M('{2}')}.`, test: s => s.o === 'm', why: 'Even, but not above 3: A − B.' },
+    { id: 'c3', text: `Make ${M('{1, 3}')}.`, test: s => s.o === 'z', why: 'Neither even nor above 3: A′ ∩ B′ = (A ∪ B)′.' },
+  ],
+});
+
+const excl = s => !s.A.some(n => s.B.includes(n)), exha = s => D6.every(n => s.A.includes(n) || s.B.includes(n));
+const simExcl = el => play(el, {
+  title: 'Exclusive? Exhaustive?', vb: 84, aria: 'The six outcomes of a die, coloured by the events they belong to',
+  init: () => ({ A: [1, 2, 3], B: [3, 4] }), lim: {},
+  ctl: s => ctlRow(lab(M('A')), ...D6.map(n => flip('A', n, n, s.A.includes(n)))) + ctlRow(lab(M('B')), ...D6.map(n => flip('B', n, n, s.B.includes(n)))),
+  draw: s => D6.map((n, i) => { const a = s.A.includes(n), b = s.B.includes(n); return die(32 + i * 58, 16, 46, n, a && b ? '#FBCFE8' : a ? '#DBEAFE' : b ? '#FEF3C7' : '#fff', a && b ? C_R : a ? C_B : b ? C_F : '#94A3B8') + T(55 + i * 58, 78, a && b ? 'A, B' : a ? 'A' : b ? 'B' : '', { fs: 12, c: a && b ? C_R : a ? C_B : C_F }); }).join(''),
+  out: s => `${M(`A ∩ B = ${setT(s.A.filter(n => s.B.includes(n)))}`)}: ${excl(s) ? '<b>mutually exclusive</b>' : 'not mutually exclusive'}<br>${M(`A ∪ B = ${setT(D6.filter(n => s.A.includes(n) || s.B.includes(n)))}`)}: ${exha(s) ? '<b>exhaustive</b>' : 'not exhaustive'}`,
+  goals: [
+    { id: 'd1', text: 'Mutually exclusive, not exhaustive, and neither is empty.', test: s => s.A.length && s.B.length && excl(s) && !exha(s), why: 'Nothing in common, and some outcome left out.' },
+    { id: 'd2', text: 'Exhaustive, but not mutually exclusive.', test: s => exha(s) && !excl(s), why: 'Every outcome is covered, at least one of them twice.' },
+    { id: 'd3', text: 'Both, with three outcomes in each.', test: s => exha(s) && excl(s) && s.A.length === 3, why: 'Then B is exactly “not A”.' },
+  ],
+});
+
+const W = s => [s.a, s.b, s.c, s.d];
+const simAx = el => play(el, {
+  title: 'Share out the probability', vb: 150, aria: 'A spinner whose four parts have the chosen sizes',
+  init: () => ({ a: 3, b: 3, c: 3, d: 2 }), lim: { a: [0, 12], b: [0, 12], c: [0, 12], d: [0, 12] },
+  ctl: s => ctlRow(...['a', 'b', 'c', 'd'].map((k, i) => lab(M('ω' + SUB(i + 1))) + stepper(k, s[k]))) + ctlRow(lab('in twelfths')),
+  draw: s => { const V = W(s), t = sum12(V); let a = -90; const R = 66; return `<circle cx="200" cy="75" r="${R}" fill="#fff" stroke="#94A3B8" stroke-dasharray="4 4"/>` + (t > 12 ? T(200, 80, 'more than 1', { c: C_R, fs: 16 }) : V.map((v, i) => { if (!v) return ''; const d = v * 30, A = a * Math.PI / 180, B = (a + d) * Math.PI / 180, m = (A + B) / 2; a += d; const f = v === 12 ? `<circle cx="200" cy="75" r="${R}" fill="${CF[i]}" stroke="${CO[i]}"/>` : `<path d="M200 75L${200 + R * Math.cos(A)} ${75 + R * Math.sin(A)}A${R} ${R} 0 ${d > 180 ? 1 : 0} 1 ${200 + R * Math.cos(B)} ${75 + R * Math.sin(B)}Z" fill="${CF[i]}" stroke="${CO[i]}" stroke-width="1.6"/>`; return f + T(200 + R * 0.66 * Math.cos(m), 80 + R * 0.66 * Math.sin(m), 'ω' + SUB(i + 1), { m: 1, c: CO[i], fs: 15 }); }).join('')); },
+  out: s => { const V = W(s), t = sum12(V); return `${M(V.map(v => ft(fq(v, 12))).join(' + ') + ' = ' + ft(fq(t, 12)))} &nbsp;${t === 12 ? '<span class="ok">✓ allowed</span>' : `<span class="bad">✗ must be 1</span>`}<br>${M(`P({ω₁, ω₂}) = ${ft(fq(s.a + s.b, 12))}`)}`; },
+  goals: [
+    { id: 'e1', text: 'Make an allowed assignment with four different probabilities.', test: s => sum12(W(s)) === 12 && new Set(W(s)).size === 4, why: 'For example 1/12, 2/12, 4/12, 5/12.' },
+    { id: 'e2', text: `Make ${M('ω₃')} impossible and the others equally likely.`, test: s => s.c === 0 && s.a === 4 && s.b === 4 && s.d === 4, why: '1/3, 1/3, 0, 1/3.' },
+    { id: 'e3', text: `Make ${M('P({ω₁, ω₂}) = 3/4')} with total 1.`, test: s => sum12(W(s)) === 12 && s.a + s.b === 9, why: 'Add the two: 9/12.' },
+  ],
+});
+const sum12 = V => V.reduce((x, y) => x + y, 0);
+
+const simBag = el => play(el, {
+  title: 'One ball from a bag', vb: 120, aria: 'The balls in the bag, red and blue',
+  init: () => ({ r: 2, b: 2 }), lim: { r: [0, 10], b: [0, 10] },
+  ctl: s => ctlRow(lab('red'), stepper('r', s.r), '<span style="width:0.6em"></span>', lab('blue'), stepper('b', s.b)),
+  draw: s => range(0, s.r + s.b - 1).map(i => `<circle cx="${65 + (i % 10) * 30}" cy="${36 + Math.floor(i / 10) * 36}" r="12.5" fill="${i < s.r ? '#FB7185' : '#93B4E8'}" stroke="${i < s.r ? C_R : C_B}" stroke-width="1.6"/>`).join('') + `<rect x="36" y="10" width="328" height="${s.r + s.b > 10 ? 92 : 54}" rx="14" fill="none" stroke="#94A3B8" stroke-width="1.6"/>`,
+  out: s => s.r + s.b ? `${M(`P(red) = ${prob(s.r, s.r + s.b)}`)}<br>${M(`P(blue) = ${prob(s.b, s.r + s.b)}`)}` : 'An empty bag: nothing to draw.',
+  goals: [
+    { id: 'f1', text: `Make ${M('P(red) = 1/3')}.`, test: s => s.r > 0 && s.b === 2 * s.r, why: 'Twice as many blue as red.' },
+    { id: 'f2', text: `With 10 balls, make ${M('P(red) = 3/5')}.`, test: s => s.r === 6 && s.b === 4, why: '3/5 of 10 is 6.' },
+    { id: 'f3', text: 'Make red certain.', test: s => s.r > 0 && s.b === 0, why: 'No blue balls: P(red) = 1.' },
+  ],
+});
+
+const lcm = (a, b) => a * b / gcd(a, b);
+const simAdd = el => play(el, {
+  title: 'A number from 1 to 20', vb: 136, aria: 'The numbers 1 to 20, coloured by the events they belong to',
+  init: () => ({ a: 3, b: 5 }), lim: { a: [2, 7], b: [2, 7] },
+  ctl: s => ctlRow(lab('A: a multiple of'), stepper('a', s.a)) + ctlRow(lab('B: a multiple of'), stepper('b', s.b)),
+  draw: s => range(1, 20).map(n => { const i = n - 1, a = n % s.a === 0, b = n % s.b === 0; return boxT(42 + (i % 10) * 32, 10 + Math.floor(i / 10) * 60 + 0, 28, 44, n, { f: a && b ? '#FBCFE8' : a ? '#DBEAFE' : b ? '#FEF3C7' : '#fff', s: a && b ? C_R : a ? C_B : b ? C_F : '#CBD5E1', c: a && b ? C_R : a ? C_B : b ? C_F : '#94A3B8', fs: 14, rx: 5 }); }).join('') + T(130, 132, 'blue: A only', { fs: 11, c: C_B }) + T(215, 132, 'yellow: B only', { fs: 11, c: C_F }) + T(295, 132, 'pink: both', { fs: 11, c: C_R }),
+  out: s => { const x = Math.floor(20 / s.a), y = Math.floor(20 / s.b), z = Math.floor(20 / lcm(s.a, s.b)); return `${Mw(`P(A) = ${x}/20, &nbsp;P(B) = ${y}/20, &nbsp;P(A ∩ B) = ${z}/20`)}<br>${Mw(`P(A ∪ B) = (${x} + ${y} − ${z})/20 = ${prob(x + y - z, 20)}`)}`; },
+  goals: [
+    { id: 'g1', text: `Make ${M('P(A ∪ B) = 13/20')}.`, test: s => { const u = Math.floor(20 / s.a) + Math.floor(20 / s.b) - Math.floor(20 / lcm(s.a, s.b)); return u === 13; }, why: 'Multiples of 2 or 3: 10 + 6 − 3.' },
+    { id: 'g2', text: 'Make A and B mutually exclusive.', test: s => lcm(s.a, s.b) > 20, why: 'No number up to 20 is a multiple of both, as for 4 and 7.' },
+    { id: 'g3', text: 'Make B a part of A, with B different from A.', test: s => s.b % s.a === 0 && s.b !== s.a, why: 'Every multiple of 4 is a multiple of 2. Then P(A ∪ B) = P(A).' },
+  ],
+});
+
+const simNot = el => play(el, {
+  title: 'At least one head', vb: 180, aria: 'All outcomes of n tosses as small cells, one of them marked',
+  init: () => ({ n: 2 }), lim: { n: [1, 8] },
+  ctl: s => ctlRow(lab('tosses'), stepper('n', s.n)),
+  draw: s => { const c = 2 ** Math.ceil(s.n / 2), r = 2 ** Math.floor(s.n / 2), u = Math.min(168 / r, 320 / c, 60), x = 200 - c * u / 2, y = 90 - r * u / 2; return range(0, c * r - 1).map(i => { const z = i === c * r - 1; return `<rect x="${x + (i % c) * u + 0.6}" y="${y + Math.floor(i / c) * u + 0.6}" width="${u - 1.2}" height="${u - 1.2}" rx="2" fill="${z ? '#FB7185' : '#CCFBF1'}" stroke="${z ? C_R : C_A}" stroke-width="${u < 14 ? 0.6 : 1.2}"/>`; }).join(''); },
+  out: s => `${M(2 ** s.n)} equally likely outcomes; only one, all tails, has no head.<br>${Mw(`P(at least one head) = 1 − 1/${2 ** s.n} = ${2 ** s.n - 1}/${2 ** s.n}${s.n > 3 ? ` ≈ ${(1 - 1 / 2 ** s.n).toFixed(4)}` : ''}`)}`,
+  goals: [
+    { id: 'h1', text: `Make the probability ${M('15/16')}.`, test: s => s.n === 4, why: '1 − 1/2⁴.' },
+    { id: 'h2', text: 'Make the probability of no head 1/8.', test: s => s.n === 3, why: '2³ = 8.' },
+    { id: 'h3', text: 'Use as few tosses as you can to pass 99%.', test: s => s.n === 7, why: '1/128 is below 1/100; 1/64 is not.' },
+  ],
+});
+
+const ways = (s, j) => nCr(s.r, j) * nCr(s.b, s.k - j);
+const simComb = el => play(el, {
+  title: 'Drawing several at once', vb: 160, aria: 'Bars of the number of ways to draw each number of red balls',
+  init: () => ({ r: 2, b: 2, k: 2 }), lim: { r: [1, 5], b: [1, 5], k: [1, 3] }, fix: s => { s.k = Math.min(s.k, s.r + s.b); },
+  ctl: s => ctlRow(lab('red'), stepper('r', s.r), lab('blue'), stepper('b', s.b), lab('draw'), stepper('k', s.k)),
+  draw: s => { const N = nCr(s.r + s.b, s.k), w = 300 / (s.k + 1); return ln(40, 126, 360, 126) + range(0, s.k).map(j => { const v = ways(s, j), h = 104 * v / N, x = 50 + j * w; return `<rect x="${x + w / 2 - 24}" y="${126 - h}" width="48" height="${h}" rx="2" fill="#FDA4AF" stroke="${C_R}"/>` + T(x + w / 2, 120 - h, v, { c: C_R, fs: 14 }) + T(x + w / 2, 143, `${j} red`, { fs: 12.5 }); }).join(''); },
+  out: s => { const n = s.r + s.b, N = nCr(n, s.k); return `${M(`${SUP(n)}C${SUB(s.k)} = ${N}`)} equally likely choices<br>${Mw(range(0, s.k).map(j => `P(${j}) = ${ft(fq(ways(s, j), N))}`).join(', &nbsp;'))}`; },
+  goals: [
+    { id: 'i1', text: `Draw 2 so that ${M('P(both red) = 1/2')}.`, test: s => s.k === 2 && 2 * ways(s, 2) === nCr(s.r + s.b, 2), why: '3 red and 1 blue: 3 of the 6 choices.' },
+    { id: 'i2', text: 'Draw 2 so that one of each colour has probability 3/5.', test: s => s.k === 2 && 5 * ways(s, 1) === 3 * nCr(s.r + s.b, 2), why: '3 and 2: 6 of the 10 choices. (Also 3 and 3: 9 of 15.)' },
+    { id: 'i3', text: 'Make it impossible to draw no red ball.', test: s => s.k > s.b, why: 'More balls are drawn than there are blue ones.' },
+  ],
+});
+
+const EXERCISE = [
+  [
+    { q: 'A coin is tossed. If it shows H, a die is thrown; if T, the coin is tossed once more. Write the sample space.', ans: `${M('{H1, H2, H3, H4, H5, H6, TH, TT}')}.` },
+    { q: 'Two dice are thrown. A: the sum is 8. B: the numbers are equal. C: the sum is odd. Which pairs of events are mutually exclusive?', ans: `A and C, since 8 is even. B and C, since equal numbers have an even sum. A and B share ${M('(4, 4)')}.` },
+    { q: 'A coin is tossed three times. A: at least two heads. B: no tail. Write A, B and “A but not B”.', ans: `${M('A = {HHH, HHT, HTH, THH}')}, ${M('B = {HHH}')}, ${M('A − B = {HHT, HTH, THH}')}.` },
+    { q: `A sample space has four outcomes. Can their probabilities be${pp(M('0.1, 0.2, 0.3, 0.4'), M('0.5, 0.4, 0.3, −0.2'), M('0.3, 0.3, 0.3, 0.3'))}`, ans: '(i) Yes. (ii) No: one is negative. (iii) No: the sum is 1.2.' },
+    { q: `A and B are mutually exclusive, ${M('P(A) = 1/4')} and ${M('P(B) = 2/5')}. Find ${M('P(A or B)')} and ${M('P(neither)')}.`, ans: `${M('1/4 + 2/5 = 13/20')}; ${M('1 − 13/20 = 7/20')}.` },
+  ],
+  [
+    { q: 'Two dice are thrown. Find the probability that the sum is a prime number.', ans: `Sums 2, 3, 5, 7, 11: ${M('1 + 2 + 4 + 6 + 2 = 15')} outcomes. ${M('15/36 = 5/12')}.` },
+    { q: 'One card is drawn from a pack of 52. Find the probability that it is a king or a heart.', ans: `${M('4/52 + 13/52 − 1/52 = 16/52 = 4/13')}.` },
+    { q: 'A number is chosen at random from 1 to 30. Find the probability that it is a multiple of 3 or of 5.', ans: `${M('(10 + 6 − 2)/30 = 14/30 = 7/15')}.` },
+    { q: 'A letter is chosen at random from the word PROBABILITY. Find the probability that it is (i) a vowel, (ii) the letter B.', ans: `11 letters; the vowels are O, A, I, I (Y is counted as a consonant). (i) ${M('4/11')}. (ii) ${M('2/11')}.` },
+    { q: `${M('P(A) = 0.5')}, ${M('P(B) = 0.4')}, ${M('P(A ∩ B) = 0.2')}. Find ${M('P(A ∪ B)')}, ${M('P(A′ ∩ B′)')} and ${M('P(A − B)')}.`, ans: `${M('0.5 + 0.4 − 0.2 = 0.7')}; ${M('1 − 0.7 = 0.3')}; ${M('0.5 − 0.2 = 0.3')}.` },
+  ],
+  [
+    { q: 'Three balls are drawn at once from a bag with 5 red and 4 blue balls. Find the probability that (i) all are red, (ii) at least one is blue.', ans: `(i) ${M('⁵C₃/⁹C₃ = 10/84 = 5/42')}. (ii) ${M('1 − 5/42 = 37/42')}.` },
+    { q: 'A committee of 3 is chosen at random from 4 men and 5 women. Find the probability that it has exactly two women.', ans: `${M('(⁵C₂ × ⁴C₁)/⁹C₃ = 40/84 = 10/21')}.` },
+    { q: 'Two cards are drawn together from a pack of 52. Find the probability that both are aces.', ans: `${M('⁴C₂/⁵²C₂ = 6/1326 = 1/221')}.` },
+    { q: 'The letters of MATHS are arranged at random. Find the probability that (i) M comes first, (ii) A and T are next to each other.', ans: `${M('5! = 120')} arrangements. (i) ${M('4!/120 = 1/5')}. (ii) ${M('(2 × 4!)/120 = 2/5')}.` },
+    { q: 'A 4-digit number is formed at random from the digits 1, 2, 3, 4, 5 without repetition. Find the probability that it is even.', ans: `The last digit is equally likely to be any of the five; two of them are even: ${M('2/5')}.` },
+  ],
+  [
+    { q: 'Asha passes a test with probability 0.7, Ravi with probability 0.6, and both pass with probability 0.5. Find the probability that (i) at least one passes, (ii) neither passes, (iii) exactly one passes.', ans: `(i) ${M('0.7 + 0.6 − 0.5 = 0.8')}. (ii) ${M('0.2')}. (iii) ${M('0.8 − 0.5 = 0.3')}.` },
+    { q: 'A coin is tossed four times. Find the probability of at least two heads.', ans: `No head 1 way, one head 4 ways: ${M('1 − 5/16 = 11/16')}.` },
+    { q: 'Three people are each equally likely to be born on any day of the week. Find the probability that at least two were born on the same day of the week.', steps: [`All different: ${M('7 × 6 × 5 = 210')} of ${M('7³ = 343')} cases, or ${M('30/49')}.`, `At least two the same: ${M('1 − 30/49 = 19/49')}.`] },
+    { q: 'A die is loaded so that the probability of each number is proportional to that number. Find the probability of an even number.', steps: [`${M('k(1 + 2 + 3 + 4 + 5 + 6) = 1')} gives ${M('k = 1/21')}.`, `${M('(2 + 4 + 6)/21 = 12/21 = 4/7')}.`] },
+    { q: `Show from the axioms that if A is a part of B, then ${M('P(A) ≤ P(B)')}.`, ans: `B is the union of the mutually exclusive events A and ${M('B − A')}, so ${M('P(B) = P(A) + P(B − A)')}, and the last term is not negative.` },
+  ],
+];
+
+function exercisePage(body, part) {
+  const start = EXERCISE.slice(0, part).reduce((n, g) => n + g.length, 1);
+  body.innerHTML = `${part === 0 ? '<h2 class="pt">Exercise</h2>' : ''}<ol class="exl" start="${start}">${EXERCISE[part].map((x, k) =>
+    `<li data-x="${k}"><div>${x.q}</div><button class="sol-b">${x.steps ? 'Solution' : 'Answer'}</button><div class="sol" hidden></div></li>`).join('')}</ol>`;
+  body.addEventListener('click', e => {
+    const li = e.target.closest('li[data-x]'); if (!li) return;
+    const x = EXERCISE[part][+li.dataset.x], box = li.querySelector('.sol'), btn = li.querySelector('.sol-b');
+    let shown = +(box.dataset.n || 0);
+    if (e.target.closest('.sol-b')) {
+      if (!box.hidden) { box.hidden = true; btn.classList.remove('on'); markOpen(body); return; }
+      box.hidden = false; btn.classList.add('on'); if (!shown) shown = 1;
+    } else if (e.target.closest('[data-more]')) shown++;
+    else if (e.target.closest('[data-all]')) shown = x.steps.length;
+    else return;
+    box.dataset.n = shown;
+    box.innerHTML = x.steps
+      ? x.steps.slice(0, shown).map(s => `<p class="st">${s}</p>`).join('') +
+        (shown < x.steps.length ? `<div class="nx"><button data-more>Next step ▸</button><button data-all>Show all</button></div>` : '')
+      : x.ans;
+    reveal(box);
+  });
+}
+
+/* =====================================================================
+   Content
+   ===================================================================== */
+const res = (head, body) => `<div class="res"><div class="res-h"><span class="res-k">▶</span><span><span class="res-t">Result</span> &nbsp;${head}</span></div><div class="res-b">${body}</div></div>`;
+const exm = (t, h = 'Example') => `<div class="ex"><div class="ex-h">${h}</div><p>${t}</p></div>`;
+
+const sections = [
+  { n: '14.1', t: 'Outcomes and Events', toc: 'Outcomes and events', fig: 'tree',
+    left: `<div class="def"><p>An experiment whose result cannot be foretold is a <b>random experiment</b>. The set S of all its possible outcomes is the <b>sample space</b>. Any subset of S is an <b>event</b>; it <b>occurs</b> if the outcome belongs to it.</p></div>
+      <div data-fig></div>
+      ${exm(`For two tosses, “exactly one head” is the event ${M('{HT, TH}')}.`)}`,
+    quick: { q: 'The sample space of three tosses of a coin has', o: ['3 outcomes', '6 outcomes', '4 outcomes', '8 outcomes'], a: 3, w: '2 × 2 × 2.' }, sim: simDice },
+  { n: '14.2', t: 'Kinds of Events', toc: 'Kinds of events', fig: 'types',
+    left: `<ul class="facts"><li>A sample space with n outcomes has ${M('2ⁿ')} events, since each outcome is either in or out.</li></ul>
+      <div data-fig></div>
+      <ul class="facts"><li>In words: “at least two” includes two; “at most two” includes two, one and none.</li></ul>`,
+    quick: { q: 'One die. “The number is a multiple of 5” is', o: ['impossible', 'a simple event', 'a compound event', 'sure'], a: 1, w: 'Only the outcome 5.' }, sim: simCoins },
+  { n: '14.3', t: 'Algebra of Events', toc: 'Algebra of events', fig: 'ops',
+    left: `<ul class="facts"><li>Events are sets, so they combine like sets.</li><li>${M('A ∪ B')}: A or B, or both, occur. ${M('A ∩ B')}: both occur. ${M('A′')}: A does not occur. ${M('A − B')}: A occurs but not B.</li></ul>
+      <div data-fig></div>
+      ${exm(`One die, A: prime, B: odd. ${M('A ∩ B = {3, 5}')}, ${M('A − B = {2}')}, ${M('(A ∪ B)′ = {4, 6}')}.`)}`,
+    quick: { q: '“Neither A nor B occurs” is', o: [M('A′ ∩ B′'), M('A′ ∪ B′'), M('(A ∩ B)′'), M('A − B')], a: 0, w: 'Not A and not B.' }, sim: simOps },
+  { n: '14.4', t: 'Exclusive and Exhaustive Events', toc: 'Exclusive and exhaustive events', fig: 'excl',
+    left: `<div class="def"><p>Events are <b>mutually exclusive</b> if no two of them can occur together: ${M('A ∩ B = ∅')}. They are <b>exhaustive</b> if at least one of them must occur: their union is S.</p></div>
+      <div data-fig></div>
+      <ul class="facts"><li>A and ${M('A′')} are always both.</li><li>Different simple events are always mutually exclusive.</li></ul>`,
+    quick: { q: 'One die. A: even, B: prime. They are', o: ['mutually exclusive', 'exhaustive', 'neither', 'both'], a: 2, w: 'They share 2, and 1 is in neither.' }, sim: simExcl },
+  { n: '14.5', t: 'The Axioms of Probability', toc: 'The axioms of probability', fig: 'ax',
+    left: `<div class="def"><p>A <b>probability</b> gives each event A a number ${M('P(A)')} so that ${M('P(A) ≥ 0')}; ${M('P(S) = 1')}; and ${M('P(A ∪ B) = P(A) + P(B)')} if A and B are mutually exclusive.</p></div>
+      <div data-fig></div>
+      <ul class="facts"><li>So for finitely many outcomes: each has a probability from 0 to 1, they add up to 1, and ${M('P(A)')} is the sum over the outcomes in A.</li><li>${M('P(∅) = 0')}.</li></ul>`,
+    quick: { q: 'Three outcomes have probabilities 0.2, 0.5 and p. Then p is', o: ['0.7', '0.3', '0.1', '1'], a: 1, w: '1 − 0.7.' }, sim: simAx },
+  { n: '14.6', t: 'Equally Likely Outcomes', toc: 'Equally likely outcomes', fig: 'bag',
+    left: `${res(`If all outcomes are equally likely, &nbsp;${M('P(A) = n(A)/n(S)')}`, `<p>Let each of the ${M('n(S)')} outcomes have probability p. They add up to 1, so ${M('p = 1/n(S)')}. Add p once for each outcome in A.</p>`)}
+      <div data-fig></div>
+      <ul class="facts"><li>First make sure the outcomes really are equally likely. For two dice, use the 36 pairs, not the 11 sums.</li></ul>
+      ${exm(`Two dice: ${M('P(sum 9) = 4/36 = 1/9')}.`)}`,
+    quick: { q: 'From a pack of 52 cards, the probability of a queen is', o: ['1/4', '1/52', '4/13', '1/13'], a: 3, w: '4/52.' }, sim: simBag },
+  { n: '14.7', t: 'Probability of A or B', toc: 'Probability of A or B', fig: 'add',
+    left: `${res(`${Mw('P(A ∪ B) = P(A) + P(B) − P(A ∩ B)')}`, `<p>${M('A ∪ B')} is made of the exclusive events A and ${M('B − A')}, so ${Mw('P(A ∪ B) = P(A) + P(B − A)')}.</p><p>B is made of ${M('B − A')} and ${M('A ∩ B')}, so ${Mw('P(B − A) = P(B) − P(A ∩ B)')}.</p>`)}
+      <div data-fig></div>
+      ${exm(`In a class 60% play cricket, 30% play chess and 10% play both: ${M('0.6 + 0.3 − 0.1 = 0.8')} play at least one.`)}`,
+    quick: { q: `${M('P(A) = 1/2, P(B) = 1/3, P(A ∩ B) = 1/6')}. Then ${M('P(A ∪ B)')} is`, o: ['5/6', '1', '2/3', '1/3'], a: 2, w: '3/6 + 2/6 − 1/6.' }, sim: simAdd },
+  { n: '14.8', t: 'Probability of Not A', toc: 'Probability of not A', fig: 'comp',
+    left: `${res(`${M('P(A′) = 1 − P(A)')}`, `<p>A and ${M('A′')} are mutually exclusive and exhaustive, so ${M('P(A) + P(A′) = P(S) = 1')}.</p>`)}
+      <div data-fig></div>
+      <ul class="facts"><li>For “at least one”, it is usually easier to find the probability of “none”.</li></ul>
+      ${exm(`Two dice, at least one six: ${M('1 − 25/36 = 11/36')}.`)}`,
+    quick: { q: 'The chance of rain is 0.35. The chance of no rain is', o: ['0.65', '0.35', '0.75', '1.35'], a: 0, w: '1 − 0.35.' }, sim: simNot },
+  { n: '14.9', t: 'Counting with Combinations', toc: 'Counting with combinations', fig: 'comb',
+    left: `<ul class="facts"><li>When several objects are drawn at once, all choices are equally likely: ${M('n(S) = ⁿCₖ')}.</li></ul>
+      <div data-fig></div>
+      <ul class="facts"><li>Check: the ways for all cases add up to ${M('n(S)')}.</li></ul>
+      ${exm(`A team of 2 from 4 boys and 3 girls: ${M('P(both girls) = ³C₂/⁷C₂ = 3/21 = 1/7')}.`)}`,
+    quick: { q: 'Two of the numbers 1, 2, 3, 4 are chosen. The probability that both are even is', o: ['1/4', '1/6', '1/2', '1/3'], a: 1, w: 'One of the ⁴C₂ = 6 pairs.' }, sim: simComb },
+];
+
+const summaryHTML = `<h2 class="pt">Summary</h2>
+  <ul class="sumlist">
+    <li>The sample space S is the set of all outcomes; an event is a subset of S.</li>
+    <li>Mutually exclusive: ${M('A ∩ B = ∅')}. Exhaustive: the union is S.</li>
+    <li>Axioms: ${M('P(A) ≥ 0')}, ${M('P(S) = 1')}, and ${M('P(A ∪ B) = P(A) + P(B)')} for exclusive events.</li>
+    <li>Equally likely outcomes: ${M('P(A) = n(A)/n(S)')}.</li>
+    <li>${M('P(A ∪ B) = P(A) + P(B) − P(A ∩ B)')}.</li>
+    <li>${M('P(A′) = 1 − P(A)')}; for “at least one”, subtract “none” from 1.</li>
+  </ul>`;
+const OPENER = `<div class="opener"><div class="op-k">Chapter 14</div><div class="op-t" style="font-size:min(2.6em, 12vw)">Probability</div>
+    <svg viewBox="0 0 400 110" class="vz" style="max-height:7.5em;margin:0.3em 0 0.8em" aria-hidden="true">${D6.map((n, i) => die(8 + i * 65, 24, 56, n, CF[i], CO[i])).join('')}</svg>
+    <p class="op-p">Nobody can say how the next throw of a die will fall, yet a great deal can be said about a thousand throws. Probability measures how likely an event is, by a number from 0 to 1. This chapter describes events as sets, states the few rules that probability must obey, and uses the counting of earlier chapters to find it.</p></div>`;
+const ENDSVG = `<svg viewBox="0 0 130 64" style="width:7em" aria-hidden="true">${die(12, 8, 46, 5, '#DBEAFE', C_B)}${die(70, 8, 46, 3, '#FEF3C7', C_F)}</svg>`;
+
+const REFS = `<h2 class="pt">References</h2><ol class="refs"><li><i>Mathematics: Textbook for Class XI</i>, Chapter 14 “Probability”. National Council of Educational Research and Training (NCERT), New Delhi. Reprint 2026–27.</li></ol>`;
+const ENDPAGE = `<div class="opener" style="align-items:center;text-align:center">${ENDSVG}
+  <div class="op-k" style="margin-top:0.6em">End of Chapter 14</div>
+  <div class="row c" style="margin-top:0.8em"><button class="btn" data-go="0">Chapter contents</button><a class="btn" href="intermediate-maths-11.html#p4" style="text-decoration:none">Book contents</a></div></div>`;
+const SEC_GOALS = Object.fromEntries([...'abcdefghi'].map((c, k) => [k, [1, 2, 3].map(i => c + i)]));
+
+
+
+
+
+
+/* =====================================================================
+   Assemble pages
+   ===================================================================== */
+const pages = [];
+pages.push({ kind: 'toc' });
+pages.push({ kind: 'opener' });
+sections.forEach(s => { pages.push({ kind: 'concept', s }); pages.push({ kind: 'explore', s }); });
+pages.push({ kind: 'summary' });
+EXERCISE.forEach((_, part) => pages.push({ kind: 'ex', part }));
+pages.push({ kind: 'refs' });
+pages.push({ kind: 'end' });
+
+let book = $('#book');
+const wrap = $('#bookWrap');
+const STOP = 'button, input, select, textarea, a, label, [data-interactive], .row, .sel, .steps, .two, .qc, .qcard, .toc, .goals, .grid, .tiles, .out, .opt, .res, .exl';
+
+/* result blocks open and close on a click anywhere in the block */
+wrap.addEventListener('click', e => {
+  const r = e.target.closest('.res'); if (!r) return;
+  r.classList.toggle('open');
+  if (r.classList.contains('open')) reveal(r); else markOpen(r.closest('.pbody'));
+});
+
+pages.forEach((p, i) => {
+  const page = document.createElement('div');
+  page.className = 'page';
+  const inner = document.createElement('div');
+  inner.className = 'page-in';
+  const isLeft = i % 2 === 0;
+  let rh = '<span>&nbsp;</span>';
+  if (p.kind === 'concept' || p.kind === 'explore') rh = isLeft ? '<span>Chapter 14 · Probability</span><span></span>' : `<span></span><span>${p.s.n} ${p.s.t}</span>`;
+  else if (p.kind === 'summary' || p.kind === 'ex') rh = isLeft ? '<span>Chapter 14 · Probability</span><span></span>' : `<span></span><span>${p.kind === 'ex' ? 'Exercise' : 'Summary'}</span>`;
+  inner.innerHTML = `<div class="rh">${rh}</div><div class="pbody"></div><div class="pfoot">${p.kind === 'toc' || p.kind === 'opener' || p.kind === 'end' ? '&nbsp;' : i + 1}</div>`;
+  const body = inner.querySelector('.pbody');
+  page.appendChild(inner);
+  book.appendChild(page);
+
+  if (p.kind === 'toc') {
+    const sum = pages.findIndex(q => q.kind === 'summary'), ref = pages.findIndex(q => q.kind === 'refs');
+    body.innerHTML = `<h1 class="cover-t">Contents</h1>
+      <ol class="toc">
+        <li class="toc-ch"><button data-go="1"><span class="tk"></span><span class="tn">14</span><span class="tl">Probability</span><span class="dl"></span><span class="tp">3</span></button></li>
+        ${sections.map((s, k) => `<li><button data-go="${2 + 2 * k}"><span class="tk" data-tick="${k}"></span><span class="tn">${s.n}</span><span class="tl">${s.toc}</span><span class="dl"></span><span class="tp">${3 + 2 * k}</span></button></li>`).join('')}
+        <li><button data-go="${sum}"><span class="tk" data-tick="q"></span><span class="tn"></span><span class="tl">Summary and exercise</span><span class="dl"></span><span class="tp">${sum + 1}</span></button></li>
+        <li class="toc-ch"><button data-go="${ref}"><span class="tk"></span><span class="tn"></span><span class="tl">References</span><span class="dl"></span><span class="tp">${ref + 1}</span></button></li>
+      </ol>`;
+  } else if (p.kind === 'opener') {
+    body.innerHTML = OPENER;
+  } else if (p.kind === 'concept') {
+    const s = p.s;
+    body.innerHTML = `<h2 class="pt"><span class="pn">${s.n}</span>${s.t}</h2>${s.left}<div class="grow"></div><div data-q></div>`;
+    const f = body.querySelector('[data-fig]');
+    if (f && FIGS[s.fig]) { f.className = 'fig'; FIGS[s.fig](f); }
+    if (s.quick) quick(body.querySelector('[data-q]'), s.quick);
+  } else if (p.kind === 'explore') {
+    p.s.sim(body);
+    (p.s.more || []).forEach(q => { const d = document.createElement('div'); body.appendChild(d); quick(d, q); });
+  } else if (p.kind === 'summary') {
+    body.innerHTML = summaryHTML;
+  } else if (p.kind === 'ex') {
+    exercisePage(body, p.part);
+  } else if (p.kind === 'refs') {
+    body.innerHTML = REFS;
+  } else if (p.kind === 'end') {
+    body.innerHTML = ENDPAGE;
+  }
+  page.addEventListener('mousedown', e => { if (e.target.closest(STOP)) e.stopPropagation(); });
+  page.addEventListener('touchstart', e => { if (e.target.closest(STOP)) e.stopPropagation(); }, { passive: true });
+});
+
+const pageEls = [...book.querySelectorAll('.page')];
+window.bookNav = { kind: 'chapter', ch: '14', title: "Probability", pageEls, kinds: pages.map(p => p.kind + (p.kind === 'ex' ? p.part : '')), secs: sections.map(s => [s.n, s.t]) };
+const secGoals = SEC_GOALS;
+refreshContents = () => {
+  sections.forEach((s, k) => {
+    const t = pageEls[0].querySelector(`[data-tick="${k}"]`); if (!t) return;
+    const pg = 2 + 2 * k, seen = progress.visited[pg] || progress.visited[pg + 1];
+    t.textContent = secGoals[k] ? (secGoals[k].every(g => progress.goals[g]) ? '✓' : (seen ? '·' : '')) : (seen ? '✓' : '');
+  });
+  const q = pageEls[0].querySelector('[data-tick="q"]');
+  if (q) q.textContent = pages.some((p, k) => p.kind === 'ex' && progress.visited[k]) ? '✓' : '';
+};
+refreshContents();
+
+/* =====================================================================
+   Page-turn engine and sizing
+   ===================================================================== */
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const coarse = window.matchMedia('(pointer: coarse)').matches;
+const hashPage = (() => { const m = /^#p(\d+)$/.exec(location.hash); return m ? Math.min(Math.max(+m[1] - 1, 0), pages.length - 1) : 0; })();
+let pageFlip = null, flipState = 'read', fitW = 0, fitH = 0, fitTop = 0;
+
+/* size the book to the space it has (window, rotated phone or full screen) and fit one type size to every page */
+function layout() {
+const availW = wrap.clientWidth - 24;
+/* on phones (upright or turned) the site header scrolls away and the book fills the screen below its controls */
+const small = window.innerWidth < 700 || window.innerHeight < 560;
+const top = small ? $('.book-topbar').offsetHeight : Math.max(wrap.getBoundingClientRect().top + window.scrollY, 0);
+const availH = window.innerHeight - top - 14;
+/* two pages side by side only on a wide screen that is not taller than it is wide; otherwise one large page */
+const portrait = availW < 1076 || availH > availW;
+let pw, ph, fs;
+if (portrait) {
+  pw = Math.min(availW, 760); ph = Math.max(Math.min(availH, 1150), small ? 340 : 520);
+  fs = Math.max(14.5, Math.min(18.5, pw / 23, ph / 32));
+} else {
+  pw = Math.min(Math.floor(availW / 2), 960); ph = Math.max(Math.min(availH, 1240, Math.round(pw * 1.42)), 500);
+  fs = Math.max(14.5, Math.min(23, pw / 38, ph / 34));
+}
+fitW = wrap.clientWidth; fitH = window.innerHeight; fitTop = top;
+book.style.setProperty('--fs', fs.toFixed(2) + 'px');
+book.style.width = '100%';
+book.style.maxWidth = (portrait ? pw : pw * 2) + 'px';
+book.style.height = ph + 'px';
+/* one type size for the whole book: the largest at which every page fits, with a line to spare */
+{
+  const all = pageEls;
+  const need = (pg, f) => {
+    pg.style.cssText = `position:absolute;left:-9999px;top:0;visibility:hidden;width:${pw}px;height:${ph}px`;
+    const b = pg.querySelector('.pbody');
+    pg.querySelector('.page-in').style.fontSize = f + 'px';
+    const room = b.clientHeight; b.style.flex = 'none'; b.style.height = 'auto';
+    const r = b.scrollHeight / (room - f * 0.6);
+    b.style.flex = ''; b.style.height = ''; pg.style.cssText = '';
+    return r;
+  };
+  /* measure with every proof and solution closed, and diagrams at their base size */
+  book.classList.add('measuring');
+  all.forEach(pg => pg.querySelector('.page-in').style.removeProperty('--vzh'));
+  let f = fs * 1.1;
+  const floor = Math.min(fs * 0.8, 13.5);
+  const most = pg => (pg.querySelector('[data-ctl]') ? 0.9 : 1);
+  while (f > floor && all.some(pg => need(pg, f) > most(pg))) f -= 0.1;
+  /* a very small screen: rather than overflow, the page grows a little taller than the screen */
+  while (ph < 1600 && all.some(pg => need(pg, f) > most(pg))) ph += 16;
+  book.style.height = ph + 'px';
+  all.forEach(pg => { pg.querySelector('.page-in').style.fontSize = f + 'px'; });
+  /* a page with room to spare lets its diagrams grow into it, keeping two lines free for answers that appear */
+  all.forEach(pg => {
+    if (!pg.querySelector('.vz')) return;
+    let h = 12.5;
+    const inn = pg.querySelector('.page-in');
+    while (h < 19) { inn.style.setProperty('--vzh', (h + 0.5) + 'em'); if (need(pg, f) > (pg.querySelector('[data-ctl]') ? 0.88 : 0.94)) break; h += 0.5; }
+    inn.style.setProperty('--vzh', h + 'em');
+  });
+  book.classList.remove('measuring');
+}
+
+return { pw, ph, portrait, availW };
+}
+
+function build(start) {
+  const { pw, ph, portrait, availW } = layout();
+  pageFlip = new St.PageFlip(book, {
+    width: pw, height: ph, size: 'stretch',
+    /* in single-page mode the minimum must exceed half the available width, or the library shows two narrow pages */
+    minWidth: portrait ? Math.min(pw, Math.ceil(availW / 2) + 1) : Math.floor(pw * 0.9), maxWidth: pw,
+    minHeight: 300, maxHeight: ph,
+    usePortrait: true, showCover: false, autoSize: true,
+    mobileScrollSupport: true, disableFlipByClick: true, showPageCorners: false,
+    flippingTime: reduce ? 350 : 850, maxShadowOpacity: 0.45, startPage: start,
+  });
+  pageFlip.loadFromHTML(pageEls);
+  /* the library turns a page by faking a tap on a page corner; on one-page (phone) screens the back corner lies off the page,
+     so the no-turn-on-tap guard dropped every backward turn and left a backward jump half done. Lift the guard for deliberate turns only. */
+  ['flipNext', 'flipPrev', 'flip'].forEach(k => {
+    const f = pageFlip[k].bind(pageFlip);
+    pageFlip[k] = (...a) => { const s = pageFlip.getSettings(); s.disableFlipByClick = false; try { f(...a); } finally { s.disableFlipByClick = true; } };
+  });
+  window.pageFlip = pageFlip;
+  flipState = 'read';
+  pageFlip.on('flip', e => onPage(e.data));
+  pageFlip.on('changeOrientation', () => { sideClasses(); onPage(pageFlip.getCurrentPageIndex()); });
+  pageFlip.on('changeState', e => { flipState = e.data; });
+  sideClasses();
+  onPage(pageFlip.getCurrentPageIndex());
+}
+
+/* re-fit in place, keeping the open page and every activity as it is (a reload would also leave full screen) */
+function rebuild() {
+  if (flipState !== 'read') { setTimeout(rebuild, 300); return; }
+  const cur = pageFlip.getCurrentPageIndex();
+  pageFlip.destroy();
+  book = document.createElement('div'); book.id = 'book';
+  wrap.appendChild(book);
+  pageEls.forEach(el => { el.removeAttribute('style'); el.className = 'page'; book.appendChild(el); });
+  build(cur);
+}
+
+function sideClasses() {
+  const land = pageFlip.getOrientation() === 'landscape';
+  pageEls.forEach((el, i) => { el.classList.toggle('left', land && i % 2 === 0); el.classList.toggle('right', !land || i % 2 === 1); });
+}
+function onPage(i) {
+  const n = pages.length, land = pageFlip.getOrientation() === 'landscape';
+  const l = land ? i - (i % 2) : i;
+  $('#pageCounter').textContent = land && l + 1 < n ? `${l + 1}–${l + 2} / ${n}` : `${l + 1} / ${n}`;
+  [l, land ? l + 1 : l].forEach(k => { if (k < n) progress.visited[k] = true; });
+  save(); refreshContents();
+  history.replaceState(null, '', '#p' + (i + 1));
+  if (window.bookNav && bookNav.onPage) bookNav.onPage(i);
+}
+build(hashPage);
+
+$('#btnNext').addEventListener('click', () => pageFlip.flipNext('bottom'));
+$('#btnPrev').addEventListener('click', () => pageFlip.flipPrev('bottom'));
+$('#btnToc').addEventListener('click', () => pageFlip.flip(0, 'bottom'));
+wrap.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) pageFlip.flip(+g.dataset.go, 'bottom'); });
+document.addEventListener('keydown', e => {
+  if ((e.target.closest && e.target.closest('input, textarea, select')) || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFull(); return; }
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); pageFlip.flipNext('bottom'); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); pageFlip.flipPrev('bottom'); }
+  else if (e.key === 'Home') { e.preventDefault(); pageFlip.flip(0, 'bottom'); }
+});
+
+function canScroll(t, dy) {
+  for (let n = t; n && n !== wrap; n = n.parentElement) {
+    if (n.scrollHeight > n.clientHeight + 2) {
+      const oy = getComputedStyle(n).overflowY;
+      if ((oy === 'auto' || oy === 'scroll') && ((dy > 0 && n.scrollTop + n.clientHeight < n.scrollHeight - 1) || (dy < 0 && n.scrollTop > 0))) return true;
+    }
+  }
+  return false;
+}
+let wheelAcc = 0, wheelLock = 0;
+wrap.addEventListener('wheel', e => {
+  if (e.ctrlKey) return;
+  const d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+  if (canScroll(e.target, d)) return;
+  e.preventDefault();
+  const now = Date.now();
+  if (now < wheelLock || flipState !== 'read') { wheelAcc = 0; return; }
+  wheelAcc += d;
+  if (Math.abs(wheelAcc) > 40) { wheelAcc > 0 ? pageFlip.flipNext('bottom') : pageFlip.flipPrev('bottom'); wheelAcc = 0; wheelLock = now + (reduce ? 450 : 1000); }
+}, { passive: false });
+
+/* when the window, the phone's orientation or full screen changes the space, fit the book again */
+let rT;
+function refit(force) {
+  clearTimeout(rT);
+  rT = setTimeout(() => {
+    const hTol = coarse && !force ? 140 : 24;   /* phone address bars change the height while scrolling */
+    const small = window.innerWidth < 700 || window.innerHeight < 560;
+    const top = small ? $('.book-topbar').offsetHeight : Math.max(wrap.getBoundingClientRect().top + window.scrollY, 0);
+    if (force || Math.abs(wrap.clientWidth - fitW) > 24 || Math.abs(window.innerHeight - fitH) > hTol || Math.abs(top - fitTop) > 8) rebuild();
+  }, 250);
+}
+window.addEventListener('resize', () => refit(false));
+/* the site header can settle a moment after the book (web fonts); check once more */
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => refit(false));
+window.addEventListener('load', () => refit(false));
+/* on a phone, open with the book's controls at the top of the screen */
+if (window.innerWidth < 700 || window.innerHeight < 560) requestAnimationFrame(() => $('.book-topbar').scrollIntoView({ block: 'start' }));
+window.addEventListener('orientationchange', () => refit(true));
+
+/* full screen: the book takes the whole screen; where the browser has no full-screen mode (iPhone), the site header is hidden instead */
+const root = document.documentElement;
+const fsOn = () => document.fullscreenElement || document.webkitFullscreenElement;
+const btnFull = $('#btnFull');
+function setFocus(on) {
+  document.body.classList.toggle('focus', on);
+  btnFull.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+  btnFull.title = on ? 'Exit full screen (F or Esc)' : 'Full screen (F)';
+  if (on) window.scrollTo(0, 0);
+  refit(true);
+}
+function toggleFull() {
+  if (document.body.classList.contains('focus')) {
+    if (fsOn()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else setFocus(false);
+  } else {
+    setFocus(true);
+    const req = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (req) { const p = req.call(root); if (p && p.catch) p.catch(() => {}); }
+  }
+}
+btnFull.addEventListener('click', toggleFull);
+['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => { if (!fsOn() && document.body.classList.contains('focus')) setFocus(false); else refit(true); }));
+})();
+</script>
+<script src="assets/js/intmath-nav.js?v=1"></script>
+</body>
+</html>

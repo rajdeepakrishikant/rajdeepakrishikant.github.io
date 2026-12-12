@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Straight Lines | Mathematics Class XI | Dr. Rishikant Rajdeepak</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KFVC3ZDESG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KFVC3ZDESG');
+  </script>
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+
+  <style>
+    /* ------------------------------------------------------------------
+       Text and lines are dark; filled areas are light.
+       A teal · B navy · C plum · gold fill = the result · crimson = error
+       ------------------------------------------------------------------ */
+    :root {
+      --ink: #0F172A; --ink2: #1E293B; --mut: #334155; --line: #334155;
+      --paper: #FFFDF8; --desk: #EDE6D6; --rh: #5B4A2A;
+      --A: #0F766E; --As: #DDF3EF; --B: #1E3A8A; --Bs: #E3EAFA; --C: #6B2F5F;
+      --gold: #D97706; --goldd: #92400E; --golds: #FEF3D6;
+      --red: #BE123C; --reds: #FFE8EB;
+      --serif: Georgia, 'Times New Roman', serif;
+      --math: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif;
+    }
+    body.sets-book { background: var(--desk); margin: 0; }
+
+    .book-topbar { max-width: 1600px; margin: 0 auto; padding: 6px 14px; height: 40px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .crumb { font-size: 0.86rem; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .crumb a { color: var(--goldd); text-decoration: none; font-weight: 700; }
+    .crumb a:hover { text-decoration: underline; }
+    .crumb b { color: var(--ink); }
+    .book-ctrls { display: flex; align-items: center; gap: 6px; flex: none; }
+    .bk-btn { cursor: pointer; border: 1px solid var(--line); background: var(--paper); color: var(--ink); padding: 4px 11px; border-radius: 4px; font-size: 0.86rem; font-weight: 700; line-height: 1.2; font-family: inherit; }
+    .bk-btn:hover { background: var(--golds); }
+    .bk-count { font-size: 0.86rem; font-weight: 700; color: var(--ink); min-width: 68px; text-align: center; }
+    #bookWrap { display: flex; justify-content: center; padding: 0 12px 14px; overflow: hidden; overflow: clip; }   /* a turning page must never widen the document: a tablet would zoom out */
+    #book { margin: 0 auto; }
+    .bk-full { padding: 4px 8px; display: inline-flex; align-items: center; }
+    .bk-full svg { width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .bk-full .fs-out, body.focus .bk-full .fs-in { display: none; }
+    body.focus .bk-full .fs-out { display: inline; }
+    /* full screen: only the book and its controls */
+    body.focus .site-header { display: none; }
+    /* phones: the site header scrolls away instead of covering a quarter of the book */
+    @media (max-width: 699px), (max-height: 559px) { body.sets-book .site-header { position: static; } }
+    .rot-tip { display: none; margin: 0 0 6px; text-align: center; font-size: 0.8rem; color: var(--rh); }
+    @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) { .rot-tip { display: block; } }
+    body.focus .book-topbar { max-width: none; }
+    :root:fullscreen, :root:-webkit-full-screen { background: var(--desk); }
+    @media (max-width: 420px) {
+      .book-topbar { padding: 6px 8px; gap: 6px; }
+      .book-ctrls { gap: 4px; }
+      .bk-btn { padding: 4px 8px; }
+      .bk-count { min-width: 52px; }
+    }
+
+    /* page */
+    .page { background: var(--paper); color: var(--ink); overflow: hidden; font-size: var(--fs, 17px); }
+    .page.left  { background: linear-gradient(to left,  rgba(110,86,40,0.15), rgba(110,86,40,0) 5%), var(--paper); }
+    .page.right { background: linear-gradient(to right, rgba(110,86,40,0.15), rgba(110,86,40,0) 5%), var(--paper); }
+    .page-in { height: 100%; display: flex; flex-direction: column; padding: 1.1em 2.8em 1em; box-sizing: border-box; }
+    .rh { display: flex; justify-content: space-between; font-size: 0.68em; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rh); border-bottom: 1px solid #CDBF9F; padding-bottom: 0.4em; margin-bottom: 0.75em; flex: none; }
+    .pbody { flex: 1; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; display: flex; flex-direction: column; }
+    .pbody::-webkit-scrollbar { display: none; }
+    /* the scrollbar shows only while a proof, answer or solution is open on the page */
+    .pbody.opened { scrollbar-width: thin; scrollbar-color: #CDBF9F transparent; }
+    .pbody.opened::-webkit-scrollbar { display: block; width: 6px; }
+    .pbody.opened::-webkit-scrollbar-thumb { background: #CDBF9F; border-radius: 3px; }
+    .pbody > * { flex-shrink: 0; }   /* blocks keep their height; they never squeeze into each other */
+    .pbody > .grow { flex: 1 1 0; }
+    .pfoot { font-size: 0.72em; color: var(--rh); padding-top: 0.3em; flex: none; }
+    .left .pfoot { text-align: left; } .right .pfoot { text-align: right; }
+
+    .pt { font-family: var(--serif); font-size: 1.7em; line-height: 1.15; color: var(--ink); margin: 0 0 0.4em; font-weight: 700; }
+    .pt .pn { color: var(--goldd); margin-right: 0.35em; }
+    .lead { font-family: var(--serif); font-style: italic; font-size: 1.04em; color: var(--ink2); line-height: 1.45; margin: 0 0 0.7em; }
+    .pbody p, .pbody li { font-size: 1em; line-height: 1.55; color: var(--ink2); margin: 0 0 0.5em; }
+    .def { border: 1px solid var(--B); border-left-width: 4px; background: #F1F5FD; padding: 0.5em 0.8em; border-radius: 0 0.35em 0.35em 0; color: var(--ink); margin: 0.2em 0 0.7em; }
+    .def p { color: var(--ink) !important; margin: 0 0 0.3em !important; }
+    .def p:last-child { margin-bottom: 0 !important; }
+    .ex { border: 1px solid var(--line); border-radius: 0.35em; padding: 0.45em 0.8em; margin: 0 0 0.7em; background: #FFFCF4; }
+    .ex-h { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); margin-bottom: 0.15em; }
+    .ex p { margin: 0 0 0.25em !important; }
+    .m { font-family: var(--math); font-size: 1.06em; white-space: nowrap; }
+    .note { font-size: 0.9em !important; color: var(--ink2) !important; font-style: italic; }
+    .tag { display: inline-block; font-size: 0.66em; font-weight: 800; letter-spacing: 0.06em; color: var(--B); background: var(--Bs); border: 1px solid var(--B); border-radius: 0.2em; padding: 0 0.35em; vertical-align: 0.15em; font-style: normal; }
+    .ok { color: var(--goldd); font-weight: 700; }
+    .bad { color: var(--red); font-weight: 700; }
+    .facts { margin: 0 0 0.6em; padding-left: 1.1em; }
+    .facts li { margin-bottom: 0.2em !important; }
+
+    /* figures on concept pages */
+    .fig { margin: 0.2em 0 0.7em; }
+    .fig svg { width: 100%; height: auto; display: block; max-height: 8em; margin: 0 auto; }
+    .figrow { display: grid; gap: 0.6em; }
+    .figrow .vz { max-height: 6.4em; }
+    .figcap { font-size: 0.82em; color: var(--ink2); text-align: center; margin-top: 0.25em; line-height: 1.35; }
+    .figcap b { color: var(--ink); }
+    .fc { text-align: center; font-family: var(--math); font-size: 1.02em; color: var(--ink); margin-top: 0.15em; }
+    .forms { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.5em; align-items: stretch; }
+    .forms .card { border: 1px solid var(--line); border-radius: 0.35em; padding: 0.45em 0.6em; background: #fff; }
+    .forms .card h4 { margin: 0 0 0.25em; font-size: 0.74em; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); }
+    .forms .arrow { align-self: center; font-size: 1.4em; color: var(--ink); }
+    .kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5em; }
+    .kinds .card { border: 1px solid var(--line); border-radius: 0.35em; padding: 0.4em 0.4em 0.35em; background: #fff; text-align: center; }
+    .kinds .big { font-family: var(--math); font-size: 1.15em; color: var(--ink); min-height: 1.6em; display: flex; align-items: center; justify-content: center; }
+    .kinds .cap { font-size: 0.78em; color: var(--ink2); margin-top: 0.2em; }
+
+    /* activity pages */
+    .xt { font-family: var(--serif); font-size: 1.3em; font-weight: 700; color: var(--ink); margin: 0 0 0.35em; }
+    .vz { width: 100%; height: auto; display: block; max-height: var(--vzh, 12.5em); margin: 0.2em auto 0.3em; }
+    .vz.click { cursor: pointer; }
+    .vz-u { fill: #fff; stroke: #334155; stroke-width: 1.6; }
+    .vz circle { transition: cx .55s ease, cy .55s ease, r .55s ease; }
+    .vz-o { stroke-width: 2.4; }
+    .vz-o.k0 { stroke: var(--A); } .vz-o.k1 { stroke: var(--B); } .vz-o.k2 { stroke: var(--C); }
+    .vz-o.dash { stroke-dasharray: 6 5; }
+    .vz-t.k0 { fill: rgba(15,118,110,0.07); } .vz-t.k1 { fill: rgba(30,58,138,0.06); } .vz-t.k2 { fill: rgba(107,47,95,0.06); }
+    .vz-reg { transition: opacity .45s ease; }
+    .vz-l { font-family: var(--math); font-size: 22px; font-weight: 700; }
+    .mini .vz-l { font-size: 34px; }
+    .vz-l.k0 { fill: var(--A); } .vz-l.k1 { fill: var(--B); } .vz-l.k2 { fill: var(--C); } .vz-l.ku { fill: #334155; }
+    .tok { transition: transform .6s cubic-bezier(.2,.8,.2,1); cursor: pointer; }
+    .tok rect { fill: transparent; stroke: none; }
+    .tok text { font-family: var(--math); font-size: 17px; font-weight: 500; fill: var(--ink); pointer-events: none; transition: fill .3s; }
+    .tok.hit text { font-weight: 700; fill: #0F172A; }
+    .tok.dim text { fill: #334155; }
+    .tok.inA text { fill: var(--A); font-weight: 700; } .tok.inB text { fill: var(--B); font-weight: 700; } .tok.inAB text { fill: #0F172A; font-weight: 700; }
+    .tok.bad text { fill: var(--red); font-weight: 700; text-decoration: underline; }
+
+    .sel { display: flex; flex-wrap: wrap; gap: 0.22em; align-items: center; margin: 0.18em 0; }
+    .sel-l { font-family: var(--math); font-weight: 700; width: 1.2em; font-size: 1.1em; }
+    .tg { cursor: pointer; min-width: 1.85em; height: 1.75em; padding: 0 0.3em; border-radius: 0.2em; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 0.86em; font-weight: 600; font-family: var(--math); transition: background .2s; }
+    .tg:hover { background: #F8F4EA; }
+    .tg.onA { background: var(--As); border-color: var(--A); color: #0B4F49; font-weight: 800; }
+    .tg.onB { background: var(--Bs); border-color: var(--B); color: #14286B; font-weight: 800; }
+    .btn { cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 0.25em; padding: 0.18em 0.55em; font-size: 0.86em; font-weight: 600; font-family: inherit; }
+    .btn.mth { font-family: var(--math); font-size: 0.95em; font-weight: 500; }
+    .btn:hover { background: #F8F4EA; }
+    .btn.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .row { display: flex; flex-wrap: wrap; gap: 0.3em; align-items: center; margin: 0.3em 0; }
+    .row.c { justify-content: center; }
+    .inp { border: 1px solid var(--line); border-radius: 0.25em; padding: 0.22em 0.5em; font-size: 0.92em; font-weight: 600; color: var(--ink); background: #fff; font-family: inherit; min-width: 0; }
+    .inp:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+    .step { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 0.25em; overflow: hidden; background: #fff; font-size: 0.9em; }
+    .step button { border: none; background: #fff; cursor: pointer; width: 1.7em; height: 1.7em; font-size: 1.05em; font-weight: 700; color: var(--ink); }
+    .step button:hover { background: var(--golds); }
+    .step span { min-width: 2em; text-align: center; font-weight: 800; }
+    .out { background: #fff; border: 1px solid var(--line); border-radius: 0.3em; padding: 0.4em 0.7em; margin: 0.35em 0; font-size: 0.95em; line-height: 1.5; color: var(--ink); min-height: 1.5em; }
+    .out .big { font-family: var(--math); font-size: 1.12em; font-weight: 700; }
+    .lbl { font-size: 0.9em; color: var(--ink2); }
+
+    .goals { margin-top: 0.5em; border-top: 1px solid #CDBF9F; padding-top: 0.35em; }
+    .gh { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); margin-bottom: 0.15em; }
+    .goal { display: flex; gap: 0.45em; font-size: 0.9em; color: var(--ink2); line-height: 1.4; margin: 0.12em 0; }
+    .gk { width: 1em; flex: none; color: var(--ink2); font-weight: 800; }
+    .goal.done .gk { color: var(--goldd); }
+    .why { display: block; color: var(--goldd); font-style: italic; font-size: 0.95em; }
+
+    .qc { border-top: 1px solid #CDBF9F; padding-top: 0.5em; margin: 0.4em 0 1em; }
+    .qc-h { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); margin-bottom: 0.2em; }
+    .qc-q { font-size: 0.98em; color: var(--ink); line-height: 1.45; margin-bottom: 0.3em; }
+    .qc-o { display: flex; flex-wrap: wrap; gap: 0.3em; }
+    .qo { cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 0.25em; padding: 0.18em 0.6em; font-family: var(--math); font-size: 0.98em; color: var(--ink); }
+    .qo:hover:not(:disabled) { background: #F8F4EA; }
+    .qo.right { background: var(--golds); border-color: var(--goldd); font-weight: 700; }
+    .qo.wrong { background: var(--reds); border-color: var(--red); }
+    .qo:disabled { cursor: default; }
+    .qc-f { font-size: 0.9em; margin-top: 0.3em; line-height: 1.45; color: var(--ink2); }
+
+    .qcard { border: 1px solid var(--line); background: #fff; border-radius: 0.3em; padding: 0.35em 0.6em; margin: 0.25em 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.2em 0.6em; }
+    .qcard .qt { font-size: 0.95em; color: var(--ink); line-height: 1.4; flex: 1 1 12em; }
+    .qcard .qa { display: flex; gap: 0.25em; flex-wrap: wrap; margin-left: auto; }
+    .qcard .fb { font-size: 0.88em; line-height: 1.4; flex: 1 1 100%; color: var(--ink2); }
+    .qcard.right { border-color: var(--goldd); background: #FFFBF0; }
+    .qcard.wrong { border-color: var(--red); background: #FFF6F7; }
+    .score { font-size: 0.92em; font-weight: 700; color: var(--ink); display: flex; justify-content: space-between; align-items: center; margin-top: 0.3em; gap: 0.5em; }
+    .opt { display: block; width: 100%; text-align: left; cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 0.3em; padding: 0.45em 0.75em; margin: 0.35em 0; font-size: 1em; color: var(--ink); font-family: var(--math); }
+    .opt:hover:not(:disabled) { background: #F8F4EA; }
+    .opt.right { border-color: var(--goldd); background: var(--golds); font-weight: 700; }
+    .opt.wrong { border-color: var(--red); background: var(--reds); }
+    .opt:disabled { cursor: default; }
+    .dots { display: flex; flex-wrap: wrap; gap: 0.35em; margin: 0.2em 0 0.6em; padding: 3px 0 3px 4px; }
+    .dots i { width: 0.6em; height: 0.6em; border-radius: 50%; background: #fff; border: 1px solid var(--line); display: block; }
+    .dots i.r { background: var(--gold); border-color: var(--goldd); } .dots i.w { background: var(--red); border-color: var(--red); } .dots i.c { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+    .grid { display: grid; gap: 0.2em; margin: 0.35em 0; }
+    .gc { cursor: pointer; height: 1.65em; border-radius: 0.2em; border: 1px solid #94A3B8; background: #fff; font-size: 0.8em; font-weight: 600; color: var(--ink2); font-family: inherit; padding: 0; transition: background .35s, color .35s, border-color .35s; }
+    .gc.in { background: #FCE7B2; border-color: var(--goldd); color: #0F172A; font-weight: 800; }
+    .gc.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
+    .tiles { display: flex; flex-wrap: wrap; gap: 0.25em; margin: 0.35em 0; }
+    .tile { min-width: 1.9em; height: 1.9em; display: inline-flex; align-items: center; justify-content: center; border-radius: 0.2em; background: #FCE7B2; border: 1px solid var(--goldd); font-weight: 800; color: var(--ink); font-size: 0.95em; padding: 0 0.3em; box-sizing: border-box; transition: opacity .4s, transform .4s; }
+    .tile.dup { opacity: 0.45; transform: translateY(0.35em) scale(0.9); background: #fff; border-style: dashed; color: var(--ink2); text-decoration: line-through; }
+    .tile.s { background: #fff; border-color: var(--line); font-weight: 500; font-family: var(--math); }
+
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6em; }
+    .two .vz { max-height: 11.5em; }
+    .two .cap { text-align: center; font-family: var(--math); font-weight: 700; font-size: 1.08em; color: var(--ink); }
+    .steps { display: flex; flex-wrap: wrap; gap: 0.2em; justify-content: center; margin-top: 0.2em; }
+    .steps .btn { font-family: var(--math); font-weight: 500; font-size: 0.82em; padding: 0.12em 0.4em; }
+    .steps .btn .sn { font-family: system-ui, sans-serif; font-size: 0.8em; font-weight: 800; margin-right: 0.3em; color: var(--goldd); }
+    .steps .btn.on .sn { color: #FCD34D; }
+    .lawtab { width: 100%; border-collapse: collapse; font-size: 0.86em; margin: 0.2em 0 0.6em; }
+    .lawtab th { text-align: left; font-size: 0.78em; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink2); border-bottom: 1.5px solid var(--line); padding: 0.2em 0.3em; }
+    .lawtab td { padding: 0.22em 0.3em; border-bottom: 1px solid #CBD5E1; color: var(--ink); vertical-align: top; }
+    .lawtab td:first-child { color: var(--ink2); font-weight: 600; white-space: nowrap; }
+    /* narrow pages: each law on its own, union and intersection forms one under the other */
+    .pbody { container-type: inline-size; }
+    @container (max-width: 470px) {
+      .lawtab thead { display: none; }
+      .lawtab, .lawtab tbody { display: block; }
+      .lawtab tr { display: flex; flex-wrap: wrap; column-gap: 1.1em; padding: 0.18em 0.3em; border-bottom: 1px solid #CBD5E1; }
+      .lawtab td { display: block; border: 0; padding: 0; }
+      .lawtab td:first-child { flex: 0 0 100%; }
+      .lawtab tr:not(:last-child) td:first-child { flex: 0 0 auto; min-width: 6.6em; }
+    }
+    /* result blocks: click anywhere to open the proof */
+    .res { border: 1px solid var(--line); border-left: 4px solid var(--goldd); background: #FFFCF4; border-radius: 0 0.35em 0.35em 0; padding: 0.38em 0.75em; margin: 0 0 0.5em; cursor: pointer; }
+    .res-h { display: flex; gap: 0.5em; align-items: baseline; color: var(--ink); line-height: 1.45; }
+    .res-k { color: var(--goldd); font-size: 0.75em; flex: none; transition: transform .2s ease; }
+    .res.open .res-k { transform: rotate(90deg); }
+    .res-b { display: none; margin-top: 0.35em; padding-top: 0.35em; border-top: 1px dashed var(--line); color: var(--ink2); line-height: 1.5; }
+    .res.open .res-b { display: block; }
+    .measuring .res.open .res-b, .measuring .sol { display: none !important; }
+    .res-b p { margin: 0 0 0.3em !important; color: var(--ink2) !important; }
+    .res-b p:last-child { margin-bottom: 0 !important; }
+    .res-t { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); }
+    /* end exercise: problems with Answer / Solution */
+    .exl { margin: 0; padding-left: 1.7em; }
+    .exl > li { margin: 0 0 0.8em !important; color: var(--ink); line-height: 1.5; }
+    .exl > li::marker { color: var(--goldd); font-weight: 700; }
+    .exl .pp { display: block; }
+    .sol-b { font: inherit; font-size: 0.8em; font-weight: 700; letter-spacing: 0.04em; color: var(--B); background: none; border: none; padding: 0.1em 0; cursor: pointer; }
+    .sol-b::after { content: ' ▾'; }
+    .sol-b.on::after { content: ' ▴'; }
+    .sol { margin: 0.3em 0 0.1em; padding: 0.45em 0.75em; background: #F1F5FD; border-left: 3px solid var(--B); border-radius: 0 0.3em 0.3em 0; color: var(--ink); }
+    .sol .st { margin: 0 0 0.3em; }
+    .sol .st:last-of-type { margin-bottom: 0; }
+    .sol .nx { display: flex; gap: 1em; margin-top: 0.35em; }
+    .sol .nx button { font: inherit; font-size: 0.8em; font-weight: 700; color: var(--B); background: none; border: none; padding: 0; cursor: pointer; }
+    /* reset by clicking a task or an answered question */
+    .goal.rs { cursor: pointer; border-radius: 0.2em; }
+    .goal.rs:hover { background: var(--golds); }
+    .goal.rs:hover > span:last-child::after, .qc.done .qc-q:hover::after { content: ' ↺'; color: var(--goldd); font-weight: 700; }
+    .qc.done .qc-q { cursor: pointer; }
+
+    .cover-t { font-family: var(--serif); font-size: 2.1em; font-weight: 700; color: var(--ink); margin: 0 0 0.3em; line-height: 1.05; }
+    .toc { list-style: none; margin: 0; padding: 0; }
+    .toc button { width: 100%; display: flex; align-items: baseline; gap: 0.4em; background: none; border: none; cursor: pointer; padding: 0.02em 0.15em; font-family: inherit; font-size: 0.86em; color: var(--ink); text-align: left; border-radius: 0.2em; }
+    .toc button:hover { background: var(--golds); }
+    .toc .tl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .toc .dl { flex: 1; border-bottom: 1px dotted #8A7A55; transform: translateY(-0.2em); min-width: 1em; }
+    .toc .tp { color: var(--ink2); font-weight: 700; min-width: 1.4em; text-align: right; }
+    .toc .tk { width: 0.9em; color: var(--goldd); font-weight: 800; flex: none; }
+    .toc .tn { min-width: 2.1em; color: var(--ink2); font-weight: 600; flex: none; }
+    .toc-ch button { font-weight: 800; font-size: 1.02em; margin-top: 0.3em; }
+    .toc-ch .tn { color: var(--goldd); }
+    .opener { display: flex; flex-direction: column; height: 100%; justify-content: center; }
+    .op-k { font-size: 0.8em; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--goldd); }
+    .op-t { font-family: var(--serif); font-size: 4em; font-weight: 700; line-height: 1; margin: 0.05em 0 0.25em; color: var(--ink); }
+    .op-p { font-family: var(--serif); font-size: 1.08em; line-height: 1.6; color: var(--ink2); max-width: 30em; }
+    .refs { padding-left: 1.2em; }
+    .sumlist { padding-left: 1.1em; margin: 0; }
+    .sumlist li { margin-bottom: 0.85em !important; line-height: 1.55; }
+
+    @media (prefers-reduced-motion: reduce) { .vz circle, .vz-reg, .tok, .tok text, .gc, .tile { transition: none !important; } }
+    @media (max-width: 899px) { .page-in { padding: 0.95em 1.4em 0.9em; } .crumb .hide-s { display: none; } }
+  </style>
+</head>
+
+<body class="sets-book">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="site-brand">
+        <a href="index.html" class="site-title">Dr. Rishikant Rajdeepak</a>
+      </div>
+      <nav class="main-nav site-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="teaching.html" class="active">Teaching</a></li>
+          <li><a href="activities.html">Activities</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="book-topbar">
+    <div class="crumb"><a href="teaching.html">Teaching</a> <span class="hide-s">&rsaquo; <a href="intermediate-maths-11.html#p4">Mathematics Class XI</a></span> &rsaquo; <b>Chapter 9: Straight Lines</b></div>
+    <div class="book-ctrls">
+      <button class="bk-btn" id="btnToc" aria-label="Go to chapter contents">Contents</button>
+      <button class="bk-btn" id="btnPrev" aria-label="Previous page">&larr;</button>
+      <span class="bk-count" id="pageCounter" aria-live="polite"></span>
+      <button class="bk-btn" id="btnNext" aria-label="Next page">&rarr;</button>
+      <button class="bk-btn bk-full" id="btnFull" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="fs-in" d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4"/><path class="fs-out" d="M5.5 1.5v4h-4M14.5 5.5h-4v-4M10.5 14.5v-4h4M1.5 10.5h4v4"/></svg></button>
+    </div>
+  </div>
+
+  <p class="rot-tip">Turn your phone upright to see a whole page.</p>
+  <div id="bookWrap"><div id="book"></div></div>
+
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   Utilities
+   ===================================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uniq = a => [...new Set(a)];
+const roster = a => (a.length ? '{' + a.join(', ') + '}' : 'φ');
+const num = v => (v < 0 ? '−' + Math.abs(v) : String(v));
+const sorted = s => [...s].sort((a, b) => a - b);
+const range = (a, b) => Array.from({ length: Math.max(0, b - a + 1) }, (_, i) => a + i);
+const setEq = (A, B) => A.size === B.size && [...A].every(x => B.has(x));
+const subset = (A, B) => [...A].every(x => B.has(x));
+const M = s => `<span class="m">${s}</span>`;
+const inA = m => !!(m & 1), inB = m => !!(m & 2), inC = m => !!(m & 4);
+const ANS = 'rgba(245,190,70,0.55)', STEP = 'rgba(96,165,250,0.28)', CUT = 'rgba(244,63,94,0.18)';
+const randSub = (pool, p) => pool.filter(() => Math.random() < p);
+
+const STORE = 'intMathLineV1';
+let progress;
+try { progress = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { progress = {}; }
+progress.goals = progress.goals || {}; progress.visited = progress.visited || {};
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(progress)); } catch (e) { /* storage unavailable */ } };
+let refreshContents = () => {};
+
+/* bring an opened block fully into view; the page scrolls only while something is open */
+function markOpen(b) { if (b) b.classList.toggle('opened', !!b.querySelector('.res.open, .sol:not([hidden])')); }
+function reveal(el) {
+  const b = el.closest('.pbody'); if (!b) return;
+  markOpen(b);
+  requestAnimationFrame(() => {
+    const br = b.getBoundingClientRect(), er = el.getBoundingClientRect(), k = (br.height / b.clientHeight) || 1;
+    if (er.bottom > br.bottom - 6) b.scrollTop += (Math.min(er.bottom - br.bottom + 14, er.top - br.top)) / k;
+    else if (er.top < br.top) b.scrollTop -= (br.top - er.top + 8) / k;
+  });
+}
+
+function goalsHTML(goals, st, resettable) {
+  return `<div class="goals"><div class="gh">Exercises</div>${goals.map(g => {
+    const now = g.test(st);
+    if (now && !progress.goals[g.id]) { progress.goals[g.id] = true; save(); setTimeout(() => refreshContents(), 0); }
+    const ok = now || progress.goals[g.id];
+    return `<div class="goal ${ok ? 'done' : ''} ${resettable ? 'rs' : ''}" ${resettable ? `data-goal="${g.id}" title="Start again"` : ''}><span class="gk">${ok ? '✓' : '□'}</span><span>${g.text}${ok && g.why ? `<span class="why">${g.why}</span>` : ''}</span></div>`;
+  }).join('')}</div>`;
+}
+
+function quick(host, q) {
+  let pick = null;
+  const draw = () => {
+    host.innerHTML = `<div class="qc ${pick != null ? 'done' : ''}"><div class="qc-h">Question</div><div class="qc-q" ${pick != null ? 'title="Try again"' : ''}>${q.q}</div>
+      <div class="qc-o">${q.o.map((o, k) => {
+        let c = '';
+        if (pick != null) c = k === q.a ? 'right' : (k === pick ? 'wrong' : '');
+        return `<button class="qo ${c}" data-k="${k}" ${pick != null ? 'disabled' : ''}>${o}</button>`;
+      }).join('')}</div>
+      ${pick != null ? `<div class="qc-f">${pick === q.a ? '<span class="ok">✓ Right.</span>' : '<span class="bad">✗ Not quite.</span>'} ${q.w}</div>` : ''}</div>`;
+  };
+  host.addEventListener('click', e => {
+    if (pick != null && e.target.closest('.qc-q')) { pick = null; draw(); return; }   /* clicking the question starts it again */
+    const b = e.target.closest('[data-k]'); if (b && pick == null) { pick = +b.dataset.k; draw(); }
+  });
+  draw();
+}
+
+/* =====================================================================
+   SVG engine — shapes persist, so every change animates
+   ===================================================================== */
+const NS = 'http://www.w3.org/2000/svg';
+let VID = 0;
+function sv(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function setC(nd, c) {
+  nd.setAttribute('cx', c.cx); nd.setAttribute('cy', c.cy); nd.setAttribute('r', c.r);
+  nd.style.cx = c.cx + 'px'; nd.style.cy = c.cy + 'px'; nd.style.r = c.r + 'px';
+}
+function svgPoint(svg, e) {
+  const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+  return p.matrixTransform(svg.getScreenCTM().inverse());
+}
+
+/* elements are plain text that glides between positions */
+class Tokens {
+  constructor(svg) { this.g = sv('g', {}, svg); this.map = new Map(); }
+  set(list) {
+    const seen = new Set();
+    list.forEach(t => {
+      const key = String(t.v);
+      let g = this.map.get(key);
+      if (!g) {
+        g = sv('g', { class: 'tok', 'data-el': key }, this.g);
+        const w = Math.max(26, String(t.v).length * 9.5 + 8);
+        sv('rect', { x: -w / 2, y: -13, width: w, height: 26 }, g);
+        const tx = sv('text', { 'text-anchor': 'middle', 'dominant-baseline': 'central', y: 1 }, g);
+        tx.textContent = t.v;
+        const f = t.from || t;
+        g.style.transform = `translate(${f.x}px, ${f.y}px)`;
+        this.map.set(key, g);
+        g.getBoundingClientRect();
+      }
+      g.setAttribute('class', 'tok ' + (t.cls || ''));
+      g.style.transform = `translate(${t.x}px, ${t.y}px)`;
+      seen.add(key);
+    });
+    for (const [k, g] of this.map) if (!seen.has(k)) { g.remove(); this.map.delete(k); }
+  }
+}
+
+const UR = { x: 8, y: 8 };
+class Venn {
+  constructor(host, { n = 2, U = true, H = 280, crop = null, mini = false } = {}) {
+    this.n = n; this.U = U; this.W = 400; this.H = H; this.id = 'vz' + (++VID);
+    const W = this.W;
+    this.svg = sv('svg', { viewBox: crop || `0 0 ${W} ${H}`, class: 'vz', role: 'img', 'aria-label': 'Venn diagram', 'data-interactive': '' }, host);
+    const defs = sv('defs', {}, this.svg);
+    const pat = sv('pattern', { id: this.id + 'h', width: 9, height: 9, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
+    sv('rect', { width: 9, height: 9, fill: 'rgba(190,18,60,0.08)' }, pat);
+    sv('line', { x1: 0, y1: 0, x2: 0, y2: 9, stroke: '#BE123C', 'stroke-width': 3 }, pat);
+    this.nodes = Array.from({ length: n }, () => []);
+    for (let i = 0; i < n; i++) { const cp = sv('clipPath', { id: `${this.id}c${i}` }, defs); this.nodes[i].push(sv('circle', {}, cp)); }
+    this.uw = W - 16; this.uh = H - 16;
+    if (U) sv('rect', { x: UR.x, y: UR.y, width: this.uw, height: this.uh, rx: 10, class: 'vz-u' }, this.svg);
+    for (let i = 0; i < n; i++) this.nodes[i].push(sv('circle', { class: `vz-t k${i}` }, this.svg));
+    this.regions = [];
+    for (let m = 0; m < (1 << n); m++) {
+      const mask = sv('mask', { id: `${this.id}m${m}`, maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: W, height: H }, defs);
+      sv('rect', { width: W, height: H, fill: '#fff' }, mask);
+      for (let i = 0; i < n; i++) if (!((m >> i) & 1)) this.nodes[i].push(sv('circle', { fill: '#000' }, mask));
+      const g = sv('g', { mask: `url(#${this.id}m${m})`, class: 'vz-reg' }, this.svg);
+      g.style.opacity = 0;
+      let inner = g;
+      for (let i = 0; i < n; i++) if ((m >> i) & 1) inner = sv('g', { 'clip-path': `url(#${this.id}c${i})` }, inner);
+      const rect = sv('rect', { x: UR.x, y: UR.y, width: this.uw, height: this.uh, rx: 10, fill: ANS }, inner);
+      this.regions.push({ g, rect });
+    }
+    this.outl = []; this.lbls = [];
+    for (let i = 0; i < n; i++) { const o = sv('circle', { class: `vz-o k${i}`, fill: 'none' }, this.svg); this.outl.push(o); this.nodes[i].push(o); }
+    for (let i = 0; i < n; i++) this.lbls.push(sv('text', { class: `vz-l k${i}`, 'text-anchor': 'middle' }, this.svg));
+    if (U) { const t = sv('text', { x: 26, y: 36, class: 'vz-l ku' }, this.svg); t.textContent = 'U'; }
+    this.tok = new Tokens(this.svg);
+    this.cur = null;
+  }
+  geom(circles) {
+    circles.forEach((c, i) => {
+      this.nodes[i].forEach(nd => setC(nd, c));
+      this.outl[i].classList.toggle('dash', !!c.dashed);
+      const L = this.lbls[i];
+      L.textContent = c.label != null ? c.label : 'ABC'[i];
+      L.setAttribute('x', c.lx); L.setAttribute('y', c.ly);
+    });
+    this.cur = circles;
+  }
+  fill(fn) {
+    this.regions.forEach((r, m) => {
+      const col = fn ? fn(m) : null;
+      if (col) { r.rect.setAttribute('fill', col === 'HATCH' ? `url(#${this.id}h)` : col); r.g.style.opacity = 1; }
+      else r.g.style.opacity = 0;
+    });
+  }
+  regionAt(e) {
+    const p = svgPoint(this.svg, e);
+    if (this.U && (p.x < UR.x || p.x > UR.x + this.uw || p.y < UR.y || p.y > UR.y + this.uh)) return null;
+    let m = 0;
+    this.cur.forEach((c, i) => { if ((p.x - c.cx) ** 2 + (p.y - c.cy) ** 2 <= c.r * c.r) m |= 1 << i; });
+    return m;
+  }
+}
+
+const L2 = {
+  overlap:  { c: [[150, 140, 90], [250, 140, 90]],  a: { 1: [104, 140, 2], 3: [200, 140, 1], 2: [296, 140, 2] } },
+  AinB:     { c: [[168, 144, 60], [214, 140, 112]], a: { 3: [168, 148, 3], 2: [290, 140, 2] } },
+  BinA:     { c: [[186, 140, 112], [232, 144, 60]], a: { 3: [232, 148, 3], 1: [110, 140, 2] } },
+  equal:    { c: [[200, 140, 100], [200, 140, 100]], a: { 3: [200, 140, 3] } },
+  disjoint: { c: [[108, 140, 86], [292, 140, 86]],  a: { 1: [108, 140, 2], 2: [292, 140, 2] } },
+  Aempty:   { c: [[146, 140, 24], [224, 140, 108]], a: { 2: [258, 140, 3] } },
+  Bempty:   { c: [[176, 140, 108], [254, 140, 24]], a: { 1: [142, 140, 3] } },
+  empty:    { c: [[168, 140, 28], [232, 140, 28]],  a: {} },
+};
+function rel2(A, B) {
+  if (!A.size && !B.size) return 'empty';
+  if (!A.size) return 'Aempty';
+  if (!B.size) return 'Bempty';
+  const ab = subset(A, B), ba = subset(B, A);
+  if (ab && ba) return 'equal';
+  if (ab) return 'AinB';
+  if (ba) return 'BinA';
+  if (![...A].some(x => B.has(x))) return 'disjoint';
+  return 'overlap';
+}
+function geom2(rel) {
+  const g = L2[rel];
+  const c = g.c.map(q => ({ cx: q[0], cy: q[1], r: q[2] }));
+  c[0].lx = c[0].cx - c[0].r * 0.72 - 8; c[0].ly = c[0].cy - c[0].r * 0.72 - 4;
+  c[1].lx = c[1].cx + c[1].r * 0.72 + 8; c[1].ly = c[1].cy - c[1].r * 0.72 - 4;
+  if (rel === 'AinB') { c[0].lx = c[0].cx; c[0].ly = c[0].cy - c[0].r + 24; }
+  if (rel === 'BinA') { c[1].lx = c[1].cx; c[1].ly = c[1].cy - c[1].r + 24; }
+  if (rel === 'equal') { c[0].label = 'A = B'; c[0].lx = 200; c[0].ly = 32; c[1].label = ''; c[1].dashed = true; }
+  if (rel === 'disjoint') { c[0].lx = 108; c[0].ly = 44; c[1].lx = 292; c[1].ly = 44; }
+  if (rel === 'Aempty' || rel === 'empty') Object.assign(c[0], { dashed: true, label: 'A = φ', lx: c[0].cx, ly: c[0].cy - c[0].r - 10 });
+  if (rel === 'Bempty' || rel === 'empty') Object.assign(c[1], { dashed: true, label: 'B = φ', lx: c[1].cx, ly: c[1].cy - c[1].r - 10 });
+  return c;
+}
+const GEOM3 = [
+  { cx: 160, cy: 118, r: 80, lx: 80, ly: 50 },
+  { cx: 240, cy: 118, r: 80, lx: 320, ly: 50 },
+  { cx: 200, cy: 186, r: 80, lx: 110, ly: 268 },
+];
+function placeTokens(groups, anchors, outsideY) {
+  const out = [];
+  Object.keys(groups).forEach(k => {
+    const m = +k, items = groups[k];
+    if (!items.length) return;
+    if (m === 0) { items.forEach((e, i) => out.push(Object.assign({}, e, { x: 40 + 30 * i, y: outsideY || 260 }))); return; }
+    const an = anchors[m]; if (!an) return;
+    let [ax, ay, cols] = an;
+    cols = Math.min(cols, items.length);
+    const rows = Math.ceil(items.length / cols);
+    items.forEach((e, i) => {
+      const r = Math.floor(i / cols), c = i % cols;
+      out.push(Object.assign({}, e, { x: ax + (c - (cols - 1) / 2) * 30, y: ay + (r - (rows - 1) / 2) * 27 }));
+    });
+  });
+  return out;
+}
+function show2(vz, A, B, o = {}) {
+  const rel = o.layout || rel2(A, B);
+  vz.geom(geom2(rel));
+  vz.fill(o.fill || null);
+  const pool = o.universe || uniq([...A, ...B]).sort((a, b) => a - b);
+  const groups = { 0: [], 1: [], 2: [], 3: [] };
+  pool.forEach(v => {
+    const m = (A.has(v) ? 1 : 0) | (B.has(v) ? 2 : 0);
+    if (m === 0 && !o.universe) return;
+    groups[m].push({ v, cls: o.cls ? o.cls(v, m) : '' });
+  });
+  vz.tok.set(placeTokens(groups, L2[rel].a, vz.H - 20));
+  return rel;
+}
+function selRow(key, pool, S) {
+  return `<div class="sel"><span class="sel-l" style="color:var(--${key})">${key}</span>${pool.map(v => `<button class="tg ${S.has(v) ? 'on' + key : ''}" data-s="${key}" data-v="${v}">${v}</button>`).join('')}</div>`;
+}
+
+
+/* =====================================================================
+   Chapter 9 — Straight Lines
+   ===================================================================== */
+const CH = 9;
+document.head.insertAdjacentHTML('beforeend', `<style>
+  .mw { font-family: var(--math); font-size: 1.06em; }
+  .fig svg.pl { max-height: 9.5em; }
+  [data-ctl] + svg.vz { max-height: 12.2em; }
+  .exl .m { white-space: normal; }
+  .ktab { border-collapse: collapse; margin: 0.2em auto; font-size: 0.92em; }
+  .ktab td, .ktab th { border-bottom: 1px solid #E2D8C3; padding: 0.2em 0.55em; color: var(--ink2); text-align: left; }
+  .ktab th { color: var(--goldd); font-size: 0.88em; }
+  svg [data-set], svg [data-flip] { cursor: pointer; }
+  .lm { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin-right: 0.25em; } .lm i { font-style: normal; font-size: 0.68em; }
+</style>`);
+
+const C_A = '#0F766E', C_B = '#1E3A8A', C_F = '#B45309', C_R = '#BE123C', C_G = '#15803D', GR = '#94A3B8';
+const Mw = s => `<span class="mw">${s}</span>`;
+
+const SUP = n => String(n).split('').map(d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]).join('');
+const SUB = n => String(n).split('').map(d => '₀₁₂₃₄₅₆₇₈₉'[+d]).join('');
+
+/* ---------- fractions [p, q], q > 0 ---------- */
+const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
+const fq = (p, q = 1) => { const g = gcd(p, q) || 1, s = q < 0 ? -1 : 1; return [s * p / g, s * q / g]; };
+const ft = ([p, q]) => num(p) + (q === 1 ? '' : '/' + q);
+const fv = ([p, q]) => p / q;
+const geo = (a, r, k) => fq(a * r[0] ** k, r[1] ** k);
+const signed = list => list.map((t, i) => (i === 0 ? t : t[0] === '−' ? ' − ' + t.slice(1) : ' + ' + t)).join('');
+const d4 = v => { const t = Math.abs(v).toFixed(4).replace(/\.?0+$/, ''); return (v < 0 && +t ? '−' : '') + t; };
+const Sg = (hi, body) => `<span class="sg"><i>${hi}</i><b>∑</b><i>k = 1</i></span>${body}`;
+const CO = [C_A, C_B, C_F, C_R, '#6B2F5F', C_G], CF = ['#CCFBF1', '#DBEAFE', '#FEF3C7', '#FFE4E6', '#F3E8FF', '#DCFCE7'];
+
+/* ---------- drawing ---------- */
+const T = (x, y, t, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || 'middle'}" font-size="${o.fs || 13}" font-weight="${o.w || 700}" fill="${o.c || '#334155'}"${o.m ? ' font-family="Cambria Math, serif"' : ''}>${t}</text>`;
+const boxT = (x, y, w, h, t, o = {}) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.rx === undefined ? 4 : o.rx}" fill="${o.f || '#fff'}" stroke="${o.s || '#CBD5E1'}" stroke-width="${o.sw || 1.2}"/>` + (t === '' ? '' : T(x + w / 2, y + h / 2 + (o.fs || 13) * 0.36, t, o));
+
+const ln = (x1, y1, x2, y2, c = '#334155', w = 1.4, d = '') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d ? ` stroke-dasharray="${d}"` : ''}/>`;
+
+const stepper = (k, v, d = 1) => `<span class="step"><button data-s="${k}" data-v="${-d}" aria-label="decrease">−</button><span>${num(v)}</span><button data-s="${k}" data-v="${d}" aria-label="increase">+</button></span>`;
+/* an activity whose controls are steppers and buttons: cfg.ctl, cfg.draw, cfg.out, cfg.act */
+function sim(el, cfg) {
+  let st = cfg.init();
+  el.innerHTML = `<div class="xt">${cfg.title}</div>${cfg.note ? `<p class="note" style="margin:0 0 0.2em">${cfg.note}</p>` : ''}<div data-ctl></div>
+    ${cfg.vb ? `<svg viewBox="0 0 400 ${cfg.vb}" class="vz"${cfg.tap ? ' data-interactive' : ''} role="img" aria-label="${cfg.aria}"></svg>` : ''}
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg');
+  const draw = () => {
+    el.querySelector('[data-ctl]').innerHTML = cfg.ctl(st);
+    if (svg) svg.innerHTML = cfg.draw(st);
+    el.querySelector('[data-out]').innerHTML = cfg.out(st);
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(cfg.goals, st, true);
+  };
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { st = cfg.init(); draw(); return; }
+    const b = e.target.closest('[data-s]');
+    if (b) { const k = b.dataset.s, [lo, hi] = cfg.lim(k, st); st[k] = Math.max(lo, Math.min(hi, st[k] + +b.dataset.v)); if (cfg.fix) cfg.fix(st); draw(); return; }
+    if (cfg.act && cfg.act(e, st)) draw();
+  });
+  draw();
+}
+const ctlRow = (...xs) => `<div class="row c">${xs.join('')}</div>`;
+const lab = t => `<span class="lbl">${t}</span>`;
+const sb = (attr, v, t, on, cls = 'btn') => `<button class="${cls}${on ? ' on' : ''}" data-${attr}="${v}">${t}</button>`;
+
+const cap = (n, t) => `<div class="figcap"><b>Fig. ${CH}.${n}</b> ${t}</div>`;
+const pp = (...xs) => xs.map((x, k) => `<span class="pp">(${['i', 'ii', 'iii', 'iv', 'v', 'vi'][k]}) ${x}</span>`).join('');
+/* a sum of terms with its signs: terms([[2, 'x'], [−1, 'y'], [3, '']]) is 2x − y + 3 */
+const terms = list => signed(list.filter(([c]) => c).map(([c, v]) => (c < 0 ? '−' : '') + (v && Math.abs(c) === 1 ? '' : d4(Math.abs(c))) + v)) || '0';
+/* the square root of a whole number, simplified */
+const rt = n => { let k = 1; for (let i = 2; i * i <= n; i++) while (n % (i * i) === 0) { n /= i * i; k *= i; } return n === 0 ? '0' : n === 1 ? String(k) : (k === 1 ? '' : k) + '√' + n; };
+const d2 = v => d4(Math.round(v * 100) / 100);
+const pt = (x, y) => `(${num(x)}, ${num(y)})`;
+/* buttons that set one value of an activity, and on/off buttons */
+const opts = (k, list, s) => list.map(o => { const [v, t] = Array.isArray(o) ? o : [o, typeof o === 'number' ? num(o) : o]; return `<button class="btn mth${String(s[k]) === String(v) ? ' on' : ''}" data-set="${k}" data-val="${v}">${t}</button>`; }).join('');
+const play = (el, cfg) => sim(el, { ...cfg, lim: k => cfg.lim[k], act: (e, s) => {
+  const b = e.target.closest('[data-set]'), f = e.target.closest('[data-flip]');
+  if (b) { const v = b.dataset.val; s[b.dataset.set] = v === '' || isNaN(+v) ? v : +v; } else if (f) { const A = s[f.dataset.flip], v = +f.dataset.val; s[f.dataset.flip] = A.includes(v) ? A.filter(x => x !== v) : [...A, v].sort((a, b) => a - b); } else return false;
+  if (cfg.fix) cfg.fix(s);
+  return true;
+} });
+/* a coordinate plane that shows x0..x1 and y0..y1 */
+function plane(x0, x1, y0, y1, H = 190, o = {}) {
+  const u = Math.min(392 / (x1 - x0), (H - 6) / (y1 - y0)), ox = 200 - (x0 + x1) / 2 * u, oy = H / 2 + (y0 + y1) / 2 * u, r = v => Math.round(v * 100) / 100, X = x => r(ox + x * u), Y = y => r(oy - y * u), lb = o.lb || 2;
+  let g = '';
+  for (let x = Math.ceil(x0); x <= x1; x++) g += ln(X(x), Y(y0), X(x), Y(y1), '#E8EDF3', 0.8);
+  for (let y = Math.ceil(y0); y <= y1; y++) g += ln(X(x0), Y(y), X(x1), Y(y), '#E8EDF3', 0.8);
+  g += ln(X(x0), Y(0), X(x1), Y(0), '#64748B', 1.3) + ln(X(0), Y(y0), X(0), Y(y1), '#64748B', 1.3);
+  for (let x = Math.ceil(x0); x <= x1; x++) if (x && x % lb === 0) g += T(X(x), Y(0) + 11, num(x), { fs: 9.5, c: '#64748B', w: 600 });
+  for (let y = Math.ceil(y0); y <= y1; y++) if (y && y % lb === 0 && Y(y) > 8 && Y(y) < H - 4) g += T(X(0) - 4, Y(y) + 3.5, num(y), { fs: 9.5, c: '#64748B', w: 600, a: 'end' });
+  const inside = (x, y) => x >= x0 - 1e-6 && x <= x1 + 1e-6 && y >= y0 - 1e-6 && y <= y1 + 1e-6;
+  return { u, X, Y, H, g,
+    seg: (a, b, c, d, col, w, dash) => ln(X(a), Y(b), X(c), Y(d), col, w, dash),
+    dot: (x, y, col, t = '', dx = 9, dy = -7) => `<circle cx="${X(x)}" cy="${Y(y)}" r="4.5" fill="${col}"/>` + (t ? T(X(x) + dx, Y(y) + dy, t, { c: col, fs: 13, a: dx < 0 ? 'end' : 'start' }) : ''),
+    /* the line ax + by + c = 0, cut off at the edges */
+    line: (a, b, c, col, w = 2.2, dash) => {
+      const p = [];
+      if (b) [x0, x1].forEach(x => { const y = -(a * x + c) / b; if (inside(x, y)) p.push([x, y]); });
+      if (a) [y0, y1].forEach(y => { const x = -(b * y + c) / a; if (inside(x, y)) p.push([x, y]); });
+      if (p.length < 2) return '';
+      const q = p.reduce((m, z) => (Math.hypot(z[0] - p[0][0], z[1] - p[0][1]) > Math.hypot(m[0] - p[0][0], m[1] - p[0][1]) ? z : m), p[0]);
+      return ln(X(p[0][0]), Y(p[0][1]), X(q[0]), Y(q[1]), col, w, dash);
+    },
+    /* a curve through many points; parts outside are left out */
+    path: (pts, col, w = 2.2, dash) => { let d = '', on = false; pts.forEach(([x, y]) => { if (isFinite(y) && isFinite(x) && inside(x, y)) { d += `${on ? 'L' : 'M'}${X(x)} ${Y(y)}`; on = true; } else on = false; }); return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`; } };
+}
+const many = (a, b, n, f) => Array.from({ length: n + 1 }, (_, i) => f(a + (b - a) * i / n));
+const svgP = (P, inner, aria) => `<svg viewBox="0 0 400 ${P.H}" class="pl" role="img" aria-label="${aria}">${P.g}${inner}</svg>`;
+const svgF = (h, inner, aria) => `<svg viewBox="0 0 400 ${h}" class="pl" role="img" aria-label="${aria}">${inner}</svg>`;
+const tabF = (rows, head = true) => `<table class="ktab">${rows.map((r, i) => `<tr>${r.map(c => (head && i === 0 ? `<th>${c}</th>` : `<td>${c}</td>`)).join('')}</tr>`).join('')}</table>`;
+
+/* a slope as a fraction in a formula, and the slopes offered as buttons */
+const SL = { '-2': [-2, 1], '-1': [-1, 1], '-0.5': [-1, 2], 0: [0, 1], 0.5: [1, 2], 1: [1, 1], 2: [2, 1] };
+const slopes = [-2, -1, -0.5, 0, 0.5, 1, 2].map(v => [v, ft(SL[v])]);
+const coef = v => ({ 1: '', '-1': '−', 0.5: '(1/2)', '-0.5': '−(1/2)' }[v] ?? num(v));
+const eqLine = (a, b, c) => terms([[a, 'x'], [b, 'y'], [c, '']]) + ' = 0';
+const tidy = (a, b, c) => { const g = gcd(gcd(a, b), c) || 1, s = a < 0 || (a === 0 && b < 0) ? -1 : 1; return [a, b, c].map(v => v === 0 ? 0 : s * v / g); };
+
+const FIGS = {
+  slope: h => { const P = plane(-1, 9, -0.6, 4.2, 112, { lb: 1 }); h.innerHTML = svgP(P, P.line(1, -2, 0, C_B) + P.seg(2, 1, 6, 1, C_A, 2) + P.seg(6, 1, 6, 3, C_F, 2) + P.dot(2, 1, C_B, 'P', -6, -6) + P.dot(6, 3, C_B, 'Q', -6, -7) + T(P.X(4), P.Y(1) + 14, 'run 4', { c: C_A }) + T(P.X(6) + 8, P.Y(2) + 4, 'rise 2', { c: C_F, a: 'start' }), 'A line through P (2, 1) and Q (6, 3) with run 4 and rise 2') + cap(1, `From P to Q: rise 2, run 4, slope ${M('2/4 = 1/2')}.`); },
+  angle: h => { const f = (cx, t, c, l) => { const r = t * Math.PI / 180, x = Math.cos(r), y = Math.sin(r); return ln(cx - 75, 84, cx + 75, 84, '#64748B') + ln(cx - 24 * x, 84 + 24 * y, cx + 78 * x, 84 - 78 * y, c, 2.4) + `<path d="M${cx + 24} 84 A24 24 0 0 0 ${cx + 24 * x} ${84 - 24 * y}" fill="none" stroke="${C_F}" stroke-width="1.8"/>` + T(cx + 36 * Math.cos(r / 2), 84 - 36 * Math.sin(r / 2) + 2, 'θ', { c: C_F, m: 1, fs: 15 }) + T(cx, 121, l, { c }); }; h.innerHTML = svgF(127, f(100, 50, C_B, 'θ acute: slope positive') + f(300, 130, C_R, 'θ obtuse: slope negative'), 'One line rising at an acute angle, one falling at an obtuse angle') + cap(2, `The angle ${M('θ')} is measured from the x-axis, anticlockwise.`); },
+  perp: h => { const P = plane(-5, 5, -0.5, 4.2, 112, { lb: 1 }); h.innerHTML = svgP(P, P.line(1, -2, 0, C_B) + P.line(2, 1, 0, C_F) + P.seg(0, 0, 2, 0, C_B, 3) + P.seg(2, 0, 2, 1, C_B, 3) + P.seg(0, 0, 0, 2, C_F, 3) + P.seg(0, 2, -1, 2, C_F, 3) + T(P.X(4), P.Y(2) - 8, 'slope 1/2', { c: C_B }) + T(P.X(-1.7), P.Y(3), 'slope −2', { c: C_F, a: 'end' }), 'Perpendicular lines of slopes one half and minus 2') + cap(3, 'A quarter turn exchanges run and rise, and changes one sign.'); },
+  between: h => { h.innerHTML = svgF(104, ln(30, 90, 370, 90, '#64748B') + ln(90, 90, 330, 30, C_B, 2.2) + ln(170, 98, 262, 6, C_F, 2.2) + T(142, 87, 'α₁', { c: C_B, m: 1, fs: 13, a: 'start' }) + T(200, 85, 'α₂', { c: C_F, m: 1, fs: 14, a: 'start' }) + T(232, 47, 'θ', { c: C_R, m: 1, fs: 17, a: 'start' }), 'Two lines with inclinations alpha 1 and alpha 2 crossing at angle theta') + cap(4, `${M('θ = α₂ − α₁')}, an outside angle minus an inside one.`); },
+  point: h => { const P = plane(-1, 9, -0.6, 4.2, 112, { lb: 1 }); h.innerHTML = svgP(P, P.line(2, -3, -1, C_B) + P.seg(2, 1, 5, 1, C_A, 1.8, '4 3') + P.seg(5, 1, 5, 3, C_F, 1.8, '4 3') + P.dot(2, 1, C_B, '(x₁, y₁)', -7, -6) + P.dot(5, 3, C_F, '(x, y)', -7, -6) + T(P.X(3.9), P.Y(1) + 14, 'x − x₁', { c: C_A, m: 1, a: 'start' }) + T(P.X(5) + 6, P.Y(2) + 4, 'y − y₁', { c: C_F, m: 1, a: 'start' }), 'A fixed point and a moving point of a line') + cap(5, `${M('(x, y)')} is on the line when ${M('(y − y₁)/(x − x₁) = m')}.`); },
+  icept: h => { const P = plane(-3, 7, -1.2, 3.6, 112, { lb: 1 }); h.innerHTML = svgP(P, P.line(1, -2, 2, C_B) + P.dot(0, 1, C_F, 'c', -7, -5) + P.seg(0, 1, 2, 1, C_A, 1.8, '4 3') + P.seg(2, 1, 2, 2, C_A, 1.8, '4 3') + T(P.X(1), P.Y(1) + 13, '2', { c: C_A }) + T(P.X(2) + 7, P.Y(1.5) + 4, '1', { c: C_A, a: 'start' }), 'A line meeting the y-axis at 1 with slope one half') + cap(6, `${M('y = x/2 + 1')}: start at 1 on the y-axis, then 2 right, 1 up.`); },
+  both: h => { const P = plane(-2, 8, -0.8, 4, 112, { lb: 1 }); h.innerHTML = svgP(P, `<path d="M${P.X(0)} ${P.Y(0)}L${P.X(6)} ${P.Y(0)}L${P.X(0)} ${P.Y(3)}Z" fill="#DBEAFE"/>` + P.line(1, 2, -6, C_B) + P.dot(6, 0, C_F, 'a', 4, -7) + P.dot(0, 3, C_F, 'b', 8, -2), 'A line cutting the axes at 6 and 3') + cap(7, `${M('x/6 + y/3 = 1')} meets the axes at ${M('(6, 0)')} and ${M('(0, 3)')}.`); },
+  forms: h => { h.innerHTML = tabF([['From Ax + By + C = 0', 'for 3x + 4y − 12 = 0'], [`slope ${M('−A/B')}`, M('−3/4')], [`x-intercept ${M('−C/A')}`, M('4')], [`y-intercept ${M('−C/B')}`, M('3')]]) + cap(8, 'Reading a line from its equation (when A, B are not 0).'); },
+  par: h => { const P = plane(-3, 7, -1, 3.8, 112, { lb: 1 }); h.innerHTML = svgP(P, P.line(3, 4, 0, C_B) + P.line(3, 4, -10, C_B) + P.seg(0, 0, 1.2, 1.6, C_R, 2.2) + P.dot(0, 0, C_R) + P.dot(1.2, 1.6, C_R) + T(P.X(0.9), P.Y(0.7), 'd', { c: C_R, m: 1, fs: 16, a: 'start' }), 'Two parallel lines and the distance between them') + cap(10, 'The distance is the same wherever it is measured.'); },
+};
+Object.assign(FIGS, { dist: h => { const P = plane(-1, 9, -0.6, 4.2, 112, { lb: 1 }); h.innerHTML = svgP(P, P.line(3, 4, -10, C_B) + P.seg(2, 1, 3.8, 3.4, C_R, 2) + P.dot(3.8, 3.4, C_R, 'P', 8, 3) + P.dot(2, 1, C_F, 'N', -7, 14) + T(P.X(3.05), P.Y(2.1) + 5, 'd', { c: C_R, m: 1, fs: 16, a: 'start' }), 'The perpendicular PN from a point to a line') + cap(9, 'The distance of P from the line is PN, where PN is perpendicular to the line.'); } });
+
+const sl2 = s => fq(s.d - s.b, s.c - s.a);
+const simSlope = el => play(el, {
+  title: 'Rise over run', vb: 190, aria: 'A line through P and Q with its run and rise',
+  init: () => ({ a: -3, b: -1, c: 3, d: 1 }), lim: { a: [-7, 7], b: [-4, 4], c: [-7, 7], d: [-4, 4] },
+  ctl: s => ctlRow(lab('P'), stepper('a', s.a), stepper('b', s.b)) + ctlRow(lab('Q'), stepper('c', s.c), stepper('d', s.d)),
+  draw: s => { const P = plane(-8, 8, -4, 4); const same = s.a === s.c && s.b === s.d; return P.g + (same ? '' : P.line(s.d - s.b, s.a - s.c, s.c * s.b - s.a * s.d, '#93B4E8') + P.seg(s.a, s.b, s.c, s.b, C_A, 2.4) + P.seg(s.c, s.b, s.c, s.d, C_F, 2.4)) + P.dot(s.a, s.b, C_B, 'P', -7, -6) + P.dot(s.c, s.d, C_B, 'Q', 8, -6); },
+  out: s => s.a === s.c ? (s.b === s.d ? 'P and Q are the same point: move one of them.' : `Run 0: a vertical line has no slope.<br>${M(`x = ${num(s.a)}`)}`) : `${M(`m = (y₂ − y₁)/(x₂ − x₁) = ${num(s.d - s.b)}/${s.c - s.a < 0 ? `(${num(s.c - s.a)})` : s.c - s.a} = ${ft(sl2(s))}`)}<br>${s.d === s.b ? 'Horizontal.' : fv(sl2(s)) > 0 ? 'Rises to the right.' : 'Falls to the right.'}`,
+  goals: [
+    { id: 'a1', text: `Make the slope ${M('2')}.`, test: s => s.a !== s.c && fv(sl2(s)) === 2, why: 'For every 1 across, 2 up.' },
+    { id: 'a2', text: `Make the slope ${M('−3/4')}.`, test: s => s.a !== s.c && fv(sl2(s)) === -0.75, why: 'For example 4 across and 3 down.' },
+    { id: 'a3', text: 'Make a line with no slope.', test: s => s.a === s.c && s.b !== s.d, why: 'Equal x-coordinates: the run is 0, and we cannot divide by it.' },
+  ],
+});
+
+const TAN = ['0', '2 − √3', '1/√3', '1', '√3', '2 + √3', '', '−(2 + √3)', '−√3', '−1', '−1/√3', '−(2 − √3)'];
+const simAngle = el => play(el, {
+  title: 'Turning a line', vb: 190, aria: 'A line through the origin at the chosen angle',
+  init: () => ({ t: 30 }), lim: { t: [0, 165] },
+  ctl: s => ctlRow(lab(`angle ${M('θ')} in degrees`), stepper('t', s.t, 15)),
+  draw: s => { const P = plane(-8, 8, -2.4, 5.6), r = s.t * Math.PI / 180, R = 1.6; return P.g + P.line(Math.sin(r), -Math.cos(r), 0, C_B, 2.6) + `<path d="M${P.X(R)} ${P.Y(0)} A${R * P.u} ${R * P.u} 0 0 0 ${P.X(R * Math.cos(r))} ${P.Y(R * Math.sin(r))}" fill="none" stroke="${C_F}" stroke-width="2"/>` + (s.t ? T(P.X(2.3 * Math.cos(r / 2)), P.Y(2.3 * Math.sin(r / 2)) + 4, s.t + '°', { c: C_F }) : '') + (s.t === 90 ? '' : P.seg(1, 0, 1, Math.max(-2.4, Math.min(5.6, Math.tan(r))), C_A, 3)); },
+  out: s => s.t === 90 ? 'Vertical: tan 90° is not defined, so there is no slope.' : `${M(`m = tan ${s.t}° = ${TAN[s.t / 15]}`)}${s.t % 45 ? ` ${M('≈ ' + d2(Math.tan(s.t * Math.PI / 180)))}` : ''}<br><span class="lbl">The slope is the height of the line at ${M('x = 1')}.</span>`,
+  goals: [
+    { id: 'b1', text: `Make the slope ${M('−1')}.`, test: s => s.t === 135, why: 'tan 135° = −1.' },
+    { id: 'b2', text: 'Make a line that has no slope.', test: s => s.t === 90, why: 'tan 90° is not defined.' },
+    { id: 'b3', text: `Find the steepest rising line whose slope is below 2.`, test: s => s.t === 60, why: 'tan 60° = √3 ≈ 1.73; tan 75° ≈ 3.73 is too much.' },
+  ],
+});
+
+const simPerp = el => play(el, {
+  title: 'Parallel or perpendicular?', vb: 190, aria: 'Two lines with slopes p over q and r over s',
+  init: () => ({ p: 2, q: 3, r: 1, w: 1 }), lim: { p: [-4, 4], q: [1, 4], r: [-4, 4], w: [1, 4] },
+  ctl: s => ctlRow(lab(M('m₁ =')), stepper('p', s.p), lab('/'), stepper('q', s.q)) + ctlRow(lab(M('m₂ =')), stepper('r', s.r), lab('/'), stepper('w', s.w)),
+  draw: s => { const P = plane(-8, 8, -4, 4); return P.g + P.line(s.p, -s.q, 2 * s.p, C_B, 2.4) + P.line(s.r, -s.w, -2 * s.r, C_F, 2.4) + P.dot(-2, 0, C_B) + P.dot(2, 0, C_F); },
+  out: s => { const a = fq(s.p, s.q), b = fq(s.r, s.w), m = fq(s.p * s.r, s.q * s.w); return `${M(`m₁ = ${ft(a)}, &nbsp;m₂ = ${ft(b)}, &nbsp;m₁m₂ = ${ft(m)}`)}<br>${fv(a) === fv(b) ? '<b>Parallel</b>: equal slopes.' : fv(m) === -1 ? '<b>Perpendicular</b>: the product is −1.' : 'Neither parallel nor perpendicular.'}`; },
+  goals: [
+    { id: 'c1', text: 'Make the lines parallel.', test: s => s.p * s.w === s.r * s.q, why: 'm₁ = m₂; 2/3 and 4/6 count as equal.' },
+    { id: 'c2', text: `Keep ${M('m₁ = 2/3')} and make them perpendicular.`, test: s => s.p * 3 === s.q * 2 && s.p * s.r === -s.q * s.w, why: 'Turn 2/3 upside down and change the sign: −3/2.' },
+    { id: 'c3', text: `Make ${M('m₁ = 4')} and a line perpendicular to it.`, test: s => s.p === 4 * s.q && s.p * s.r === -s.q * s.w, why: 'm₂ = −1/4.' },
+  ],
+});
+
+const MS = { m: [-1, 1], z: [0, 1], t: [1, 3], h: [1, 2], o: [1, 1], d: [2, 1], e: [3, 1] }, MB = Object.keys(MS).map(k => [k, ft(MS[k])]);
+const angT = s => { const [a, b] = MS[s.a], [c, d] = MS[s.b]; const den = b * d + a * c; return den === 0 ? null : fq(Math.abs(c * b - a * d), Math.abs(den)); };
+const simBetween = el => play(el, {
+  title: 'The angle between two lines', vb: 190, aria: 'Two lines through the origin and the acute angle between them',
+  init: () => ({ a: 'z', b: 'h' }), lim: {},
+  ctl: s => ctlRow(lab(M('m₁')), opts('a', MB, s)) + ctlRow(lab(M('m₂')), opts('b', MB, s)),
+  draw: s => { const P = plane(-8, 8, -4, 4), [a, b] = MS[s.a], [c, d] = MS[s.b]; let x = Math.atan2(a, b), y = Math.atan2(c, d); if (x > y) [x, y] = [y, x]; if (y - x > Math.PI / 2 + 1e-9) [x, y] = [y, x + Math.PI]; const R = 2.2; return P.g + P.line(a, -b, 0, C_B, 2.4) + P.line(c, -d, 0, C_F, 2.4) + (s.a === s.b ? '' : `<path d="M${P.X(0)} ${P.Y(0)}L${P.X(R * Math.cos(x))} ${P.Y(R * Math.sin(x))}A${R * P.u} ${R * P.u} 0 0 0 ${P.X(R * Math.cos(y))} ${P.Y(R * Math.sin(y))}Z" fill="#FBCFE8" fill-opacity="0.7" stroke="${C_R}"/>`); },
+  out: s => { const t = angT(s); return `${M('tan θ = |(m₂ − m₁)/(1 + m₁m₂)|')}<br>${t === null ? `${M('1 + m₁m₂ = 0')}: a right angle.` : t[0] === 0 ? 'Equal slopes: no angle between them.' : M(`tan θ = ${ft(t)}, &nbsp;θ ${fv(t) === 1 ? '=' : '≈'} ${d2(Math.atan(fv(t)) * 180 / Math.PI)}°`)}`; },
+  goals: [
+    { id: 'd1', text: 'Make a right angle.', test: s => angT(s) === null, why: '1 × (−1) = −1.' },
+    { id: 'd2', text: `Make ${M('45°')} with two lines that both have positive slope.`, test: s => { const t = angT(s); return t && fv(t) === 1 && MS[s.a][0] > 0 && MS[s.b][0] > 0; }, why: 'Slopes 1/2 and 3, or 1/3 and 2.' },
+    { id: 'd3', text: `Make ${M('tan θ = 3/4')}.`, test: s => { const t = angT(s); return t && fv(t) === 0.75; }, why: 'Slopes 1/2 and 2: (3/2)/(1 + 1) = 3/4.' },
+  ],
+});
+
+const onL = (s, x, y) => Math.abs(y - s.y - s.m * (x - s.x)) < 1e-9;
+const simPoint = el => play(el, {
+  title: 'One point and a slope', vb: 190, aria: 'A line through the chosen point with the chosen slope, and two ringed points A and B',
+  init: () => ({ x: -2, y: 1, m: 0.5 }), lim: { x: [-6, 6], y: [-4, 4] },
+  ctl: s => ctlRow(lab('point'), stepper('x', s.x), stepper('y', s.y)) + ctlRow(lab(M('m')), opts('m', slopes, s)),
+  draw: s => { const P = plane(-8, 8, -4, 4), ring = (x, y, t) => `<circle cx="${P.X(x)}" cy="${P.Y(y)}" r="7" fill="none" stroke="${onL(s, x, y) ? C_G : C_F}" stroke-width="2.2"/>` + T(P.X(x) + 11, P.Y(y) - 7, t, { c: onL(s, x, y) ? C_G : C_F, a: 'start' }); return P.g + P.line(s.m, -1, s.y - s.m * s.x, C_B, 2.4) + P.dot(s.x, s.y, C_B) + ring(1, 2, 'A') + ring(3, -2, 'B'); },
+  out: s => { const [p, q] = SL[s.m], [a, b, c] = tidy(p, -q, q * s.y - p * s.x); return `${M(`y ${s.y < 0 ? '+' : '−'} ${Math.abs(s.y)} = ${s.m === 0 ? '0' : coef(s.m) + `(x ${s.x < 0 ? '+' : '−'} ${Math.abs(s.x)})`}`)}<br>or ${M(eqLine(a, b, c))}`; },
+  goals: [
+    { id: 'e1', text: `Pass through both A ${M('(1, 2)')} and B ${M('(3, −2)')}.`, test: s => onL(s, 1, 2) && onL(s, 3, -2), why: 'm = (−2 − 2)/(3 − 1) = −2, through either point.' },
+    { id: 'e2', text: `Make the line ${M('x − 2y + 2 = 0')}.`, test: s => s.m === 0.5 && onL(s, 0, 1), why: 'Slope 1/2, through (0, 1) or any other point of it.' },
+    { id: 'e3', text: `Make the line ${M('y = −3')}.`, test: s => s.m === 0 && s.y === -3, why: 'Slope 0, and any point with y = −3.' },
+  ],
+});
+
+const simIcept = el => play(el, {
+  title: 'Slope and intercept', vb: 190, aria: 'The line y equals m x plus c',
+  init: () => ({ m: 1, c: 1 }), lim: { c: [-4, 4] },
+  ctl: s => ctlRow(lab(M('m')), opts('m', slopes, s)) + ctlRow(lab(M('c')), stepper('c', s.c)),
+  draw: s => { const P = plane(-8, 8, -4, 4), x = -s.c / s.m; return P.g + P.line(s.m, -1, s.c, C_B, 2.4) + P.dot(0, s.c, C_F) + (s.m && Math.abs(x) <= 8 ? P.dot(x, 0, C_A) : ''); },
+  out: s => `${M(`y = ${terms([[s.m, 'x'], [s.c, '']]).replace('0.5x', '(1/2)x')}`)}<br>${s.m ? `meets the x-axis at ${M(num(-s.c / s.m || 0))}, the y-axis at ${M(num(s.c))}` : s.c ? 'parallel to the x-axis' : 'the x-axis itself'}`,
+  goals: [
+    { id: 'f1', text: `Draw the line parallel to ${M('y = 2x')} that meets the y-axis at ${M('−3')}.`, test: s => s.m === 2 && s.c === -3, why: 'y = 2x − 3.' },
+    { id: 'f2', text: `Make slope ${M('1/2')} and x-intercept 4.`, test: s => s.m === 0.5 && s.c === -2, why: '0 = 4/2 + c gives c = −2.' },
+    { id: 'f3', text: 'Draw a falling line with no point in the third quadrant.', test: s => s.m < 0 && s.c >= 0, why: 'A falling line avoids the third quadrant when c is not negative.' },
+  ],
+});
+
+const simBoth = el => play(el, {
+  title: 'Two intercepts', vb: 190, aria: 'A line meeting the axes at a and b, with the triangle it makes',
+  init: () => ({ a: 4, b: 2, pa: 4, pb: 2 }), lim: { a: [-7, 7], b: [-5, 5] },
+  fix: s => { if (!s.a) s.a = s.pa > 0 ? -1 : 1; if (!s.b) s.b = s.pb > 0 ? -1 : 1; s.pa = s.a; s.pb = s.b; },
+  ctl: s => ctlRow(lab(M('a')), stepper('a', s.a), '<span style="width:0.6em"></span>', lab(M('b')), stepper('b', s.b)),
+  draw: s => { const P = plane(-10, 10, -5, 5); return P.g + `<path d="M${P.X(0)} ${P.Y(0)}L${P.X(s.a)} ${P.Y(0)}L${P.X(0)} ${P.Y(s.b)}Z" fill="#DBEAFE" fill-opacity="0.8"/>` + P.line(s.b, s.a, -s.a * s.b, C_B, 2.4) + P.dot(s.a, 0, C_F, 'a', s.a < 0 ? -6 : 6, -7) + P.dot(0, s.b, C_F, 'b', 8, 4); },
+  out: s => `${M(`x/${s.a < 0 ? `(${num(s.a)})` : s.a} + y/${s.b < 0 ? `(${num(s.b)})` : s.b} = 1`)}, &nbsp;or ${M(eqLine(...tidy(s.b, s.a, -s.a * s.b)))}<br>area of the triangle ${M(`= |ab|/2 = ${d4(Math.abs(s.a * s.b) / 2)}`)}`,
+  goals: [
+    { id: 'g1', text: `Make ${M('2x + 3y = 12')}.`, test: s => s.a === 6 && s.b === 4, why: 'Put y = 0: x = 6. Put x = 0: y = 4.' },
+    { id: 'g2', text: 'Make a triangle of area 6 in the second quadrant.', test: s => s.a < 0 && s.b > 0 && s.a * s.b === -12, why: '|ab| = 12 with a negative, b positive.' },
+    { id: 'g3', text: `Make equal intercepts and pass through ${M('(2, 3)')}.`, test: s => s.a === 5 && s.b === 5, why: '2/a + 3/a = 1 gives a = 5.' },
+  ],
+});
+
+const simGen = el => play(el, {
+  title: 'Three numbers, one line', vb: 190, aria: 'The line A x plus B y plus C equals 0',
+  init: () => ({ a: 1, b: 1, c: -2 }), lim: { a: [-4, 4], b: [-4, 4], c: [-8, 8] },
+  ctl: s => ctlRow(lab(M('A')), stepper('a', s.a), lab(M('B')), stepper('b', s.b), lab(M('C')), stepper('c', s.c)),
+  draw: s => { const P = plane(-8, 8, -4, 4); return P.g + (s.a || s.b ? P.line(s.a, s.b, s.c, C_B, 2.6) : ''); },
+  out: s => !s.a && !s.b ? 'A and B cannot both be 0: no line is left.' : `${M(eqLine(s.a, s.b, s.c))}<br>${s.b === 0 ? `vertical: ${M(`x = ${ft(fq(-s.c, s.a))}`)}` : `slope ${M(`−A/B = ${ft(fq(-s.a, s.b))}`)}, y-intercept ${M(`−C/B = ${ft(fq(-s.c, s.b))}`)}`}`,
+  goals: [
+    { id: 'h1', text: `Make the line through the origin with slope ${M('2')}.`, test: s => s.c === 0 && s.b !== 0 && -s.a / s.b === 2, why: 'C = 0, and −A/B = 2: for example 2x − y = 0.' },
+    { id: 'h2', text: `Make ${M('y = (x + 3)/2')}.`, test: s => s.b !== 0 && -s.a / s.b === 0.5 && -s.c / s.b === 1.5, why: '2y = x + 3, so x − 2y + 3 = 0.' },
+    { id: 'h3', text: `Make the line ${M('x = 3')}.`, test: s => s.b === 0 && s.a !== 0 && -s.c / s.a === 3, why: 'B = 0: x − 3 = 0.' },
+  ],
+});
+
+const LN = { p: [3, 4, -5], q: [4, -3, 5], r: [1, 1, -3] };
+const val = (L, x, y) => L[0] * x + L[1] * y + L[2];
+const simDist = el => play(el, {
+  title: 'How far is the line?', vb: 190, aria: 'A point, a line and the perpendicular between them',
+  init: () => ({ l: 'p', x: 2, y: 3 }), lim: { x: [-7, 7], y: [-4, 4] },
+  ctl: s => ctlRow(opts('l', Object.keys(LN).map(k => [k, eqLine(...LN[k])]), s)) + ctlRow(lab('P'), stepper('x', s.x), stepper('y', s.y)),
+  draw: s => { const P = plane(-8, 8, -4, 4), L = LN[s.l], v = val(L, s.x, s.y) / (L[0] ** 2 + L[1] ** 2), fx = s.x - L[0] * v, fy = s.y - L[1] * v; return P.g + P.line(...L, C_B, 2.4) + (v ? P.seg(s.x, s.y, fx, fy, C_R, 2.2) + `<circle cx="${P.X(fx)}" cy="${P.Y(fy)}" r="3.5" fill="${C_R}"/>` : '') + P.dot(s.x, s.y, C_F, 'P'); },
+  out: s => { const L = LN[s.l], v = val(L, s.x, s.y), n = L[0] ** 2 + L[1] ** 2, w = Math.sqrt(n), q = t => (t < 0 ? `(${num(t)})` : t); return `${M('d = |Ax₁ + By₁ + C|/√(A² + B²)')}<br>${Mw(`= |${L[0]} × ${q(s.x)} ${L[1] < 0 ? '−' : '+'} ${Math.abs(L[1])} × ${q(s.y)} ${L[2] < 0 ? '−' : '+'} ${Math.abs(L[2])}|/${rt(n)} = ${Number.isInteger(w) ? ft(fq(Math.abs(v), w)) : v === 0 ? '0' : `${Math.abs(v)}/${rt(n)} ≈ ${d2(Math.abs(v) / w)}`}`)}`; },
+  goals: [
+    { id: 'i1', text: `Put P on the line ${M('3x + 4y − 5 = 0')}.`, test: s => s.l === 'p' && val(LN.p, s.x, s.y) === 0, why: 'd = 0 when the coordinates satisfy the equation, as (3, −1) does.' },
+    { id: 'i2', text: 'Put P at distance 2 from the same line.', test: s => s.l === 'p' && Math.abs(val(LN.p, s.x, s.y)) === 10, why: '|3x + 4y − 5| = 10: for example (5, 0).' },
+    { id: 'i3', text: `Put P at distance 1 from ${M('4x − 3y + 5 = 0')}.`, test: s => s.l === 'q' && Math.abs(val(LN.q, s.x, s.y)) === 5, why: 'The origin is such a point: |5|/5 = 1.' },
+  ],
+});
+
+const PR = { a: [3, 4], b: [1, 1], c: [1, 2] };
+const simPar = el => play(el, {
+  title: 'Between parallel lines', vb: 190, aria: 'Two parallel lines and the perpendicular through the origin',
+  init: () => ({ k: 'a', c: 0, d: -5 }), lim: { c: [-15, 15], d: [-15, 15] },
+  ctl: s => ctlRow(opts('k', Object.keys(PR).map(k => [k, `${terms([[PR[k][0], 'x'], [PR[k][1], 'y']])} + C = 0`]), s)) + ctlRow(lab(M('C₁')), stepper('c', s.c, 5), lab(M('C₂')), stepper('d', s.d, 5)),
+  draw: s => { const P = plane(-12, 12, -6, 6), [a, b] = PR[s.k], n = a * a + b * b, f = c => [-a * c / n, -b * c / n]; return P.g + P.line(a, b, s.c, C_B, 2.4) + P.line(a, b, s.d, C_F, 2.4) + P.seg(...f(s.c), ...f(s.d), C_R, 2.2); },
+  out: s => { const [a, b] = PR[s.k], n = a * a + b * b, D = Math.abs(s.c - s.d); return `${M(eqLine(a, b, s.c))} &nbsp;and&nbsp; ${M(eqLine(a, b, s.d))}<br>${M(`d = |C₁ − C₂|/√(A² + B²) = ${D}/${rt(n)}${n === 25 ? ` = ${D / 5}` : D ? ` ≈ ${d2(D / Math.sqrt(n))}` : ''}`)}`; },
+  goals: [
+    { id: 'j1', text: `With ${M('3x + 4y')}, make the distance 3.`, test: s => s.k === 'a' && Math.abs(s.c - s.d) === 15, why: '|C₁ − C₂| = 15.' },
+    { id: 'j2', text: 'Make the lines 4 apart, with the origin halfway.', test: s => s.k === 'a' && s.c === -s.d && Math.abs(s.c) === 10, why: 'C₁ = 10 and C₂ = −10.' },
+    { id: 'j3', text: `With ${M('x + y')}, make the distance ${M('5√2')}.`, test: s => s.k === 'b' && Math.abs(s.c - s.d) === 10, why: '10/√2 = 5√2.' },
+  ],
+});
+
+const EXERCISE = [
+  [
+    { q: `Find the slope of the line through${pp(M('(−2, 3), (4, −1)'), M('(3, 5), (3, −2)'))}`, ans: `(i) ${M('−4/6 = −2/3')}. (ii) The x-coordinates are equal: a vertical line, with no slope.` },
+    { q: `The points ${M('(k, 2)')}, ${M('(3, 4)')} and ${M('(7, 12)')} lie on one line. Find k.`, ans: `Slope from the last two: ${M('8/4 = 2')}. Then ${M('(4 − 2)/(3 − k) = 2')} gives ${M('k = 2')}.` },
+    { q: `Use slopes to show that ${M('(1, 1), (5, 3), (4, 5), (0, 3)')} are the corners of a rectangle.`, steps: [`The slopes of the sides, in order, are ${M('1/2, −2, 1/2, −2')}.`, 'Opposite sides have equal slopes, so they are parallel.', `Neighbouring sides have product ${M('(1/2)(−2) = −1')}, so the angles are right angles.`] },
+    { q: `Find the acute angle between lines of slopes ${M('√3')} and ${M('1/√3')}.`, ans: `${M('tan θ = (√3 − 1/√3)/(1 + 1) = 1/√3')}: ${M('θ = 30°')}.` },
+    { q: `A line makes 45° with a line of slope ${M('1/3')}. Find its slope.`, steps: [`${M('|(m − 1/3)/(1 + m/3)| = 1')}, so ${M('3m − 1 = ±(3 + m)')}.`, `With +: ${M('m = 2')}. With −: ${M('m = −1/2')}. The two answers are perpendicular to each other.`] },
+  ],
+  [
+    { q: `Find the line through ${M('(−1, 4)')} with slope ${M('−3')}.`, ans: `${M('y − 4 = −3(x + 1)')}: ${M('3x + y − 1 = 0')}.` },
+    { q: `Find the line through ${M('(2, −3)')} and ${M('(5, 3)')}.`, ans: `Slope ${M('6/3 = 2')}: ${M('y + 3 = 2(x − 2)')}, or ${M('2x − y − 7 = 0')}.` },
+    { q: `A line passes through ${M('(2, 2)')} and its intercepts add up to 9. Find its equation.`, steps: [`${M('2/a + 2/b = 1')} gives ${M('2(a + b) = ab')}, so ${M('ab = 18')}.`, `Sum 9 and product 18: the intercepts are 3 and 6, in either order.`, `${M('2x + y = 6')} or ${M('x + 2y = 6')}.`] },
+    { q: `Find the perpendicular bisector of the segment from ${M('(1, 3)')} to ${M('(7, −1)')}.`, steps: [`Midpoint ${M('(4, 1)')}; slope of the segment ${M('−4/6 = −2/3')}.`, `The bisector has slope ${M('3/2')}: ${M('y − 1 = (3/2)(x − 4)')}, or ${M('3x − 2y − 10 = 0')}.`] },
+    { q: `A triangle has corners ${M('A(1, 2), B(5, 0), C(3, 6)')}. Find the altitude and the median from A. What does the result say about the triangle?`, steps: [`BC has slope ${M('−3')}, so the altitude has slope ${M('1/3')}: ${M('x − 3y + 5 = 0')}.`, `The midpoint of BC is ${M('(4, 3)')}; the median has slope ${M('1/3')} too: the same line.`, `So ${M('AB = AC')} (both are ${M('√20')}).`] },
+  ],
+  [
+    { q: `Find the distance of ${M('(3, −5)')} from ${M('3x − 4y − 26 = 0')}.`, ans: `${M('|9 + 20 − 26|/5 = 3/5')}.` },
+    { q: `Find the distance between ${M('5x − 12y + 8 = 0')} and ${M('10x − 24y − 36 = 0')}.`, ans: `Divide the second by 2: ${M('5x − 12y − 18 = 0')}. The distance is ${M('26/13 = 2')}.` },
+    { q: `Find the points of the x-axis that are 4 away from the line ${M('x/3 + y/4 = 1')}.`, ans: `The line is ${M('4x + 3y − 12 = 0')}. ${M('|4x − 12|/5 = 4')} gives ${M('x = 8')} or ${M('x = −2')}: ${M('(8, 0)')} and ${M('(−2, 0)')}.` },
+    { q: `Find the foot of the perpendicular from ${M('(5, 6)')} to ${M('x + 2y − 7 = 0')}.`, steps: [`The perpendicular has slope 2: ${M('y − 6 = 2(x − 5)')}, or ${M('y = 2x − 4')}.`, `Substitute: ${M('x + 4x − 8 = 7')}, so ${M('x = 3, y = 2')}. The foot is ${M('(3, 2)')}.`] },
+    { q: `Find the mirror image of ${M('(1, 4)')} in the line ${M('x − y + 1 = 0')}.`, steps: [`The perpendicular through ${M('(1, 4)')} is ${M('x + y = 5')}; it meets the line at ${M('(2, 3)')}.`, `That point is the midpoint of the segment to the image: the image is ${M('(3, 2)')}.`] },
+  ],
+  [
+    { q: `Find the line through the common point of ${M('x + y = 4')} and ${M('2x − y = 5')}, perpendicular to ${M('x − 3y = 1')}.`, ans: `The common point is ${M('(3, 1)')}; the slope is ${M('−3')}: ${M('3x + y − 10 = 0')}.` },
+    { q: 'A taxi fare is a fixed charge plus a rate per km. A ride of 3 km costs ₹70 and one of 8 km costs ₹145. Find the fare for 12 km.', steps: [`The points ${M('(3, 70)')} and ${M('(8, 145)')} give slope ${M('75/5 = 15')}: ₹15 per km.`, `${M('F = 15d + 25')}; for 12 km the fare is ₹205.`] },
+    { q: `A line through ${M('(3, 2)')} makes a triangle of area 12 with the axes in the first quadrant. Find it.`, steps: [`${M('ab = 24')} and ${M('3/a + 2/b = 1')}, so ${M('2a + 3b = 24')}.`, `Then ${M('a(24 − 2a) = 72')}, or ${M('(a − 6)² = 0')}: ${M('a = 6, b = 4')}.`, `${M('2x + 3y = 12')}.`] },
+    { q: `Find p if ${M('x + 2y = 5')}, ${M('3x − y = 1')} and ${M('px + 3y = 10')} pass through one point.`, ans: `The first two meet at ${M('(1, 2)')}: ${M('p + 6 = 10')}, so ${M('p = 4')}.` },
+    { q: 'Show with coordinates that the diagonals of a rhombus are perpendicular.', steps: [`Take the corners ${M('(0, 0), (a, 0), (a + b, c), (b, c)')} with ${M('c ≠ 0')}. Equal sides: ${M('a² = b² + c²')}.`, `The diagonals have slopes ${M('c/(a + b)')} and ${M('c/(b − a)')}.`, `Product: ${M('c²/(b² − a²) = c²/(−c²) = −1')}. (If ${M('a + b = 0')} or ${M('b = a')}, then ${M('c = 0')}, which is excluded.)`] },
+  ],
+];
+
+function exercisePage(body, part) {
+  const start = EXERCISE.slice(0, part).reduce((n, g) => n + g.length, 1);
+  body.innerHTML = `${part === 0 ? '<h2 class="pt">Exercise</h2>' : ''}<ol class="exl" start="${start}">${EXERCISE[part].map((x, k) =>
+    `<li data-x="${k}"><div>${x.q}</div><button class="sol-b">${x.steps ? 'Solution' : 'Answer'}</button><div class="sol" hidden></div></li>`).join('')}</ol>`;
+  body.addEventListener('click', e => {
+    const li = e.target.closest('li[data-x]'); if (!li) return;
+    const x = EXERCISE[part][+li.dataset.x], box = li.querySelector('.sol'), btn = li.querySelector('.sol-b');
+    let shown = +(box.dataset.n || 0);
+    if (e.target.closest('.sol-b')) {
+      if (!box.hidden) { box.hidden = true; btn.classList.remove('on'); markOpen(body); return; }
+      box.hidden = false; btn.classList.add('on'); if (!shown) shown = 1;
+    } else if (e.target.closest('[data-more]')) shown++;
+    else if (e.target.closest('[data-all]')) shown = x.steps.length;
+    else return;
+    box.dataset.n = shown;
+    box.innerHTML = x.steps
+      ? x.steps.slice(0, shown).map(s => `<p class="st">${s}</p>`).join('') +
+        (shown < x.steps.length ? `<div class="nx"><button data-more>Next step ▸</button><button data-all>Show all</button></div>` : '')
+      : x.ans;
+    reveal(box);
+  });
+}
+
+/* =====================================================================
+   Content
+   ===================================================================== */
+const res = (head, body) => `<div class="res"><div class="res-h"><span class="res-k">▶</span><span><span class="res-t">Result</span> &nbsp;${head}</span></div><div class="res-b">${body}</div></div>`;
+const exm = (t, h = 'Example') => `<div class="ex"><div class="ex-h">${h}</div><p>${t}</p></div>`;
+
+const sections = [
+  { n: '9.1', t: 'Slope of a Line', toc: 'Slope of a line', fig: 'slope',
+    left: `<div class="def"><p>The <b>slope</b> of the line through ${M('(x₁, y₁)')} and ${M('(x₂, y₂)')}, with ${M('x₁ ≠ x₂')}, is ${M('m = (y₂ − y₁)/(x₂ − x₁)')}. A vertical line has no slope.</p></div>
+      <div data-fig></div>
+      <ul class="facts"><li>Any two points of the line give the same slope.</li><li>So A, B, C lie on one line when AB and BC have equal slopes.</li></ul>
+      ${exm(`${M('(0, 1), (2, 5), (5, 11)')}: slopes ${M('4/2 = 2')} and ${M('6/3 = 2')}, so the points are collinear.`)}`,
+    quick: { q: `The slope of the line through ${M('(1, 2)')} and ${M('(4, 11)')} is`, o: ['1/3', '9', '3', '13/5'], a: 2, w: '9/3 = 3.' }, sim: simSlope },
+  { n: '9.2', t: 'Slope and Angle', toc: 'Slope and angle', fig: 'angle',
+    left: `<div class="def"><p>The <b>inclination</b> of a line is the angle ${M('θ')}, ${M('0° ≤ θ < 180°')}, that it makes with the positive x-axis. If ${M('θ ≠ 90°')}, its slope is ${M('m = tan θ')}.</p></div>
+      <div data-fig></div>
+      <ul class="facts"><li>The x-axis and all lines parallel to it have ${M('θ = 0°')} and slope 0.</li></ul>
+      ${exm(`The line through ${M('(2, 1)')} and ${M('(5, 4)')} has slope ${M('3/3 = 1')}, so ${M('θ = 45°')}.`)}`,
+    quick: { q: 'A line with inclination 120° has slope', o: ['−√3', '√3', '−1/√3', '1/√3'], a: 0, w: 'tan 120° = −tan 60°.' }, sim: simAngle },
+  { n: '9.3', t: 'Parallel and Perpendicular', toc: 'Parallel and perpendicular', fig: 'perp',
+    left: `${res(`Two lines with slopes ${M('m₁, m₂')} are parallel when ${M('m₁ = m₂')}, perpendicular when ${M('m₁m₂ = −1')}`, `<p>Parallel lines have the same inclination, so the same tangent.</p><p>For perpendicular lines ${M('θ₂ = θ₁ + 90°')}, and ${M('tan(θ₁ + 90°) = −cot θ₁ = −1/m₁')}.</p>`)}
+      <div data-fig></div>
+      <ul class="facts"><li>A horizontal and a vertical line are perpendicular, though one of them has no slope.</li></ul>
+      ${exm(`A line perpendicular to one of slope ${M('3/5')} has slope ${M('−5/3')}.`)}`,
+    quick: { q: `Which slope is perpendicular to ${M('−2')}?`, o: ['2', '−1/2', '−2', '1/2'], a: 3, w: '(−2)(1/2) = −1.' }, sim: simPerp },
+  { n: '9.4', t: 'Angle between Two Lines', toc: 'Angle between two lines', fig: 'between',
+    left: `${res(`The acute angle ${M('θ')} between lines of slopes ${M('m₁, m₂')}: &nbsp;${M('tan θ = |(m₂ − m₁)/(1 + m₁m₂)|')}`, `<p>The angle is ${M('α₂ − α₁')}, and ${Mw('tan(α₂ − α₁) = (tan α₂ − tan α₁)/(1 + tan α₁ tan α₂)')}.</p><p>The modulus picks the acute one of the two angles.</p>`)}
+      <div data-fig></div>
+      <ul class="facts"><li>If ${M('1 + m₁m₂ = 0')}, the angle is 90°.</li></ul>
+      ${exm(`Slopes 3 and ${M('1/2')}: ${M('tan θ = (5/2)/(5/2) = 1')}, so ${M('θ = 45°')}.`)}`,
+    quick: { q: `Lines of slopes 0 and ${M('√3')} meet at`, o: ['30°', '60°', '45°', '90°'], a: 1, w: 'tan θ = √3.' }, sim: simBetween },
+  { n: '9.5', t: 'Point and Slope', toc: 'Point and slope', fig: 'point',
+    left: `${res(`Through ${M('(x₁, y₁)')} with slope m: &nbsp;${M('y − y₁ = m(x − x₁)')}`, `<p>A point ${M('(x, y)')} other than ${M('(x₁, y₁)')} is on the line exactly when the slope from ${M('(x₁, y₁)')} to it is m.</p>`)}
+      <div data-fig></div>
+      <ul class="facts"><li>For two given points, first find ${M('m = (y₂ − y₁)/(x₂ − x₁)')}, then use either point.</li><li>Horizontal line: ${M('y = b')}. Vertical line: ${M('x = a')}.</li></ul>
+      ${exm(`Through ${M('(−2, 3)')} with slope ${M('−4')}: ${M('y − 3 = −4(x + 2)')}, or ${M('4x + y + 5 = 0')}.`)}`,
+    quick: { q: `Which line passes through ${M('(1, 3)')} with slope 2?`, o: [M('y = 2x + 3'), M('y = 2x − 1'), M('y = 2x + 1'), M('y = x + 2')], a: 2, w: 'y − 3 = 2(x − 1).' }, sim: simPoint },
+  { n: '9.6', t: 'Slope and Intercept', toc: 'Slope and intercept', fig: 'icept',
+    left: `<div class="def"><p>A line meets the y-axis at ${M('(0, c)')}; c is its <b>y-intercept</b>. With slope m its equation is ${M('y = mx + c')}.</p></div>
+      <div data-fig></div>
+      <ul class="facts"><li>If its <b>x-intercept</b> is d, the line is ${M('y = m(x − d)')}.</li><li>A line through the origin: ${M('y = mx')}.</li></ul>
+      ${exm(`${M('2x + 5y = 10')} is ${M('y = −(2/5)x + 2')}: slope ${M('−2/5')}, y-intercept 2.`)}`,
+    quick: { q: `The slope of ${M('3x − y + 7 = 0')} is`, o: ['3', '−3', '7', '1/3'], a: 0, w: 'y = 3x + 7.' }, sim: simIcept },
+  { n: '9.7', t: 'Intercept Form', toc: 'Intercept form', fig: 'both',
+    left: `${res(`A line with intercepts a and b, neither 0: &nbsp;${M('x/a + y/b = 1')}`, `<p>It passes through ${M('(a, 0)')} and ${M('(0, b)')}, so ${M('y = −(b/a)(x − a)')}. Divide by b and rearrange.</p>`)}
+      <div data-fig></div>
+      <ul class="facts"><li>The line and the axes bound a right triangle of area ${M('|ab|/2')}.</li><li>Lines through the origin, and lines parallel to an axis, cannot be written this way.</li></ul>
+      ${exm(`${M('4x − 3y = 24')}: divide by 24 to get ${M('x/6 + y/(−8) = 1')}. The intercepts are 6 and ${M('−8')}.`)}`,
+    quick: { q: `The intercepts of ${M('x/2 − y/5 = 1')} are`, o: [M('2, 5'), M('1/2, −1/5'), M('−2, 5'), M('2, −5')], a: 3, w: 'y/b = −y/5 means b = −5.' }, sim: simBoth },
+  { n: '9.8', t: 'The General Equation', toc: 'The general equation', fig: 'forms',
+    left: `<div class="def"><p>Every line has an equation ${M('Ax + By + C = 0')} with A and B not both 0, and every such equation is a line.</p></div>
+      <div data-fig></div>
+      <ul class="facts"><li>Multiplying the equation by a number other than 0 does not change the line.</li><li>Lines parallel to it: ${M('Ax + By + k = 0')}. Perpendicular to it: ${M('Bx − Ay + k = 0')}.</li></ul>
+      ${exm(`Parallel to ${M('3x − 2y + 1 = 0')} through ${M('(2, 5)')}: ${M('6 − 10 + k = 0')}, so ${M('3x − 2y + 4 = 0')}.`)}`,
+    quick: { q: `A line perpendicular to ${M('2x + 5y = 1')} is`, o: [M('2x + 5y = 7'), M('5x − 2y = 3'), M('5x + 2y = 3'), M('2x − 5y = 1')], a: 1, w: 'Slopes −2/5 and 5/2.' }, sim: simGen },
+  { n: '9.9', t: 'Distance from a Line', toc: 'Distance from a line', fig: 'dist',
+    left: `${res(`From ${M('(x₁, y₁)')} to ${M('Ax + By + C = 0')}: &nbsp;${Mw('d = |Ax₁ + By₁ + C|/√(A² + B²)')}`, `<p>Let the foot be ${M('N = (x₁ − At, y₁ − Bt)')}: this moves at right angles to the line.</p><p>N is on the line, so ${Mw('Ax₁ + By₁ + C = t(A² + B²)')}.</p><p>${M('PN = |t|√(A² + B²)')}. Put in the value of t.</p>`)}
+      <div data-fig></div>
+      ${exm(`From ${M('(1, 2)')} to ${M('8x − 6y + 24 = 0')}: ${M('|8 − 12 + 24|/10 = 2')}.`)}`,
+    quick: { q: `The distance of the origin from ${M('3x + 4y = 20')} is`, o: ['20', '5', '4', '20/7'], a: 2, w: '|−20|/5 = 4.' }, sim: simDist },
+  { n: '9.10', t: 'Distance between Parallel Lines', toc: 'Distance between parallel lines', fig: 'par',
+    left: `${res(`Between ${M('Ax + By + C₁ = 0')} and ${M('Ax + By + C₂ = 0')}: &nbsp;${M('d = |C₁ − C₂|/√(A² + B²)')}`, `<p>Take ${M('(x₁, y₁)')} on the first line: ${M('Ax₁ + By₁ = −C₁')}. Its distance from the second line is ${M('|−C₁ + C₂|/√(A² + B²)')}.</p>`)}
+      <div data-fig></div>
+      <ul class="facts"><li>Make the coefficients of x and y equal before using the formula.</li></ul>
+      ${exm(`${M('3x − 4y + 7 = 0')} and ${M('6x − 8y − 6 = 0')}: the second is ${M('3x − 4y − 3 = 0')}, so ${M('d = 10/5 = 2')}.`)}`,
+    quick: { q: `The lines ${M('y = 1')} and ${M('y = 8')} are how far apart?`, o: ['7', '9', '7/√2', '8'], a: 0, w: '8 − 1 = 7.' }, sim: simPar },
+];
+
+const summaryHTML = `<h2 class="pt">Summary</h2>
+  <ul class="sumlist">
+    <li>${M('m = (y₂ − y₁)/(x₂ − x₁) = tan θ')}; a vertical line has no slope.</li>
+    <li>Parallel: ${M('m₁ = m₂')}. Perpendicular: ${M('m₁m₂ = −1')}.</li>
+    <li>${M('tan θ = |(m₂ − m₁)/(1 + m₁m₂)|')} for the acute angle.</li>
+    <li>${M('y − y₁ = m(x − x₁)')}; &nbsp;${M('y = mx + c')}; &nbsp;${M('x/a + y/b = 1')}.</li>
+    <li>General equation: ${M('Ax + By + C = 0')}, slope ${M('−A/B')}.</li>
+    <li>Distance from a point: ${M('|Ax₁ + By₁ + C|/√(A² + B²)')}.</li>
+    <li>Distance between parallel lines: ${M('|C₁ − C₂|/√(A² + B²)')}.</li>
+  </ul>`;
+const OPENER = `<div class="opener"><div class="op-k">Chapter 9</div><div class="op-t">Straight Lines</div>
+    <svg viewBox="0 0 400 140" class="vz" style="max-height:9em;margin:0.3em 0 0.8em" aria-hidden="true">${(() => { const P = plane(-8, 8, -2.8, 2.8, 140, { lb: 99 }); return P.g + P.line(1, -2, 1, C_B, 2.6) + P.line(2, 1, -3, C_F, 2.6) + P.line(1, -2, -3, '#93B4E8', 2.2) + P.dot(1, 1, C_R); })()}</svg>
+    <p class="op-p">With coordinates, a line becomes an equation and a question about a figure becomes a short calculation. One number, the slope, says how a line leans, whether two lines are parallel, and at what angle they cross. This chapter builds the equation of a line in several forms, each suited to what is known, and then measures distances.</p></div>`;
+const ENDSVG = `<svg viewBox="0 0 130 70" style="width:7em" aria-hidden="true">${ln(10, 60, 120, 60, '#64748B')}${ln(25, 66, 25, 4, '#64748B')}${ln(12, 64, 116, 12, C_B, 2.4)}<circle cx="64" cy="38" r="4.5" fill="${C_F}"/></svg>`;
+
+const REFS = `<h2 class="pt">References</h2><ol class="refs"><li><i>Mathematics: Textbook for Class XI</i>, Chapter 9 “Straight Lines”. National Council of Educational Research and Training (NCERT), New Delhi. Reprint 2026–27.</li></ol>`;
+const ENDPAGE = `<div class="opener" style="align-items:center;text-align:center">${ENDSVG}
+  <div class="op-k" style="margin-top:0.6em">End of Chapter 9</div>
+  <div class="row c" style="margin-top:0.8em"><button class="btn" data-go="0">Chapter contents</button><a class="btn" href="intermediate-maths-11.html#p4" style="text-decoration:none">Book contents</a></div></div>`;
+const SEC_GOALS = Object.fromEntries([...'abcdefghij'].map((c, k) => [k, [1, 2, 3].map(i => c + i)]));
+
+
+
+
+
+
+/* =====================================================================
+   Assemble pages
+   ===================================================================== */
+const pages = [];
+pages.push({ kind: 'toc' });
+pages.push({ kind: 'opener' });
+sections.forEach(s => { pages.push({ kind: 'concept', s }); pages.push({ kind: 'explore', s }); });
+pages.push({ kind: 'summary' });
+EXERCISE.forEach((_, part) => pages.push({ kind: 'ex', part }));
+pages.push({ kind: 'refs' });
+pages.push({ kind: 'end' });
+
+let book = $('#book');
+const wrap = $('#bookWrap');
+const STOP = 'button, input, select, textarea, a, label, [data-interactive], .row, .sel, .steps, .two, .qc, .qcard, .toc, .goals, .grid, .tiles, .out, .opt, .res, .exl';
+
+/* result blocks open and close on a click anywhere in the block */
+wrap.addEventListener('click', e => {
+  const r = e.target.closest('.res'); if (!r) return;
+  r.classList.toggle('open');
+  if (r.classList.contains('open')) reveal(r); else markOpen(r.closest('.pbody'));
+});
+
+pages.forEach((p, i) => {
+  const page = document.createElement('div');
+  page.className = 'page';
+  const inner = document.createElement('div');
+  inner.className = 'page-in';
+  const isLeft = i % 2 === 0;
+  let rh = '<span>&nbsp;</span>';
+  if (p.kind === 'concept' || p.kind === 'explore') rh = isLeft ? '<span>Chapter 9 · Straight Lines</span><span></span>' : `<span></span><span>${p.s.n} ${p.s.t}</span>`;
+  else if (p.kind === 'summary' || p.kind === 'ex') rh = isLeft ? '<span>Chapter 9 · Straight Lines</span><span></span>' : `<span></span><span>${p.kind === 'ex' ? 'Exercise' : 'Summary'}</span>`;
+  inner.innerHTML = `<div class="rh">${rh}</div><div class="pbody"></div><div class="pfoot">${p.kind === 'toc' || p.kind === 'opener' || p.kind === 'end' ? '&nbsp;' : i + 1}</div>`;
+  const body = inner.querySelector('.pbody');
+  page.appendChild(inner);
+  book.appendChild(page);
+
+  if (p.kind === 'toc') {
+    const sum = pages.findIndex(q => q.kind === 'summary'), ref = pages.findIndex(q => q.kind === 'refs');
+    body.innerHTML = `<h1 class="cover-t">Contents</h1>
+      <ol class="toc">
+        <li class="toc-ch"><button data-go="1"><span class="tk"></span><span class="tn">9</span><span class="tl">Straight Lines</span><span class="dl"></span><span class="tp">3</span></button></li>
+        ${sections.map((s, k) => `<li><button data-go="${2 + 2 * k}"><span class="tk" data-tick="${k}"></span><span class="tn">${s.n}</span><span class="tl">${s.toc}</span><span class="dl"></span><span class="tp">${3 + 2 * k}</span></button></li>`).join('')}
+        <li><button data-go="${sum}"><span class="tk" data-tick="q"></span><span class="tn"></span><span class="tl">Summary and exercise</span><span class="dl"></span><span class="tp">${sum + 1}</span></button></li>
+        <li class="toc-ch"><button data-go="${ref}"><span class="tk"></span><span class="tn"></span><span class="tl">References</span><span class="dl"></span><span class="tp">${ref + 1}</span></button></li>
+      </ol>`;
+  } else if (p.kind === 'opener') {
+    body.innerHTML = OPENER;
+  } else if (p.kind === 'concept') {
+    const s = p.s;
+    body.innerHTML = `<h2 class="pt"><span class="pn">${s.n}</span>${s.t}</h2>${s.left}<div class="grow"></div><div data-q></div>`;
+    const f = body.querySelector('[data-fig]');
+    if (f && FIGS[s.fig]) { f.className = 'fig'; FIGS[s.fig](f); }
+    if (s.quick) quick(body.querySelector('[data-q]'), s.quick);
+  } else if (p.kind === 'explore') {
+    p.s.sim(body);
+    (p.s.more || []).forEach(q => { const d = document.createElement('div'); body.appendChild(d); quick(d, q); });
+  } else if (p.kind === 'summary') {
+    body.innerHTML = summaryHTML;
+  } else if (p.kind === 'ex') {
+    exercisePage(body, p.part);
+  } else if (p.kind === 'refs') {
+    body.innerHTML = REFS;
+  } else if (p.kind === 'end') {
+    body.innerHTML = ENDPAGE;
+  }
+  page.addEventListener('mousedown', e => { if (e.target.closest(STOP)) e.stopPropagation(); });
+  page.addEventListener('touchstart', e => { if (e.target.closest(STOP)) e.stopPropagation(); }, { passive: true });
+});
+
+const pageEls = [...book.querySelectorAll('.page')];
+window.bookNav = { kind: 'chapter', ch: '9', title: "Straight Lines", pageEls, kinds: pages.map(p => p.kind + (p.kind === 'ex' ? p.part : '')), secs: sections.map(s => [s.n, s.t]) };
+const secGoals = SEC_GOALS;
+refreshContents = () => {
+  sections.forEach((s, k) => {
+    const t = pageEls[0].querySelector(`[data-tick="${k}"]`); if (!t) return;
+    const pg = 2 + 2 * k, seen = progress.visited[pg] || progress.visited[pg + 1];
+    t.textContent = secGoals[k] ? (secGoals[k].every(g => progress.goals[g]) ? '✓' : (seen ? '·' : '')) : (seen ? '✓' : '');
+  });
+  const q = pageEls[0].querySelector('[data-tick="q"]');
+  if (q) q.textContent = pages.some((p, k) => p.kind === 'ex' && progress.visited[k]) ? '✓' : '';
+};
+refreshContents();
+
+/* =====================================================================
+   Page-turn engine and sizing
+   ===================================================================== */
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const coarse = window.matchMedia('(pointer: coarse)').matches;
+const hashPage = (() => { const m = /^#p(\d+)$/.exec(location.hash); return m ? Math.min(Math.max(+m[1] - 1, 0), pages.length - 1) : 0; })();
+let pageFlip = null, flipState = 'read', fitW = 0, fitH = 0, fitTop = 0;
+
+/* size the book to the space it has (window, rotated phone or full screen) and fit one type size to every page */
+function layout() {
+const availW = wrap.clientWidth - 24;
+/* on phones (upright or turned) the site header scrolls away and the book fills the screen below its controls */
+const small = window.innerWidth < 700 || window.innerHeight < 560;
+const top = small ? $('.book-topbar').offsetHeight : Math.max(wrap.getBoundingClientRect().top + window.scrollY, 0);
+const availH = window.innerHeight - top - 14;
+/* two pages side by side only on a wide screen that is not taller than it is wide; otherwise one large page */
+const portrait = availW < 1076 || availH > availW;
+let pw, ph, fs;
+if (portrait) {
+  pw = Math.min(availW, 760); ph = Math.max(Math.min(availH, 1150), small ? 340 : 520);
+  fs = Math.max(14.5, Math.min(18.5, pw / 23, ph / 32));
+} else {
+  pw = Math.min(Math.floor(availW / 2), 960); ph = Math.max(Math.min(availH, 1240, Math.round(pw * 1.42)), 500);
+  fs = Math.max(14.5, Math.min(23, pw / 38, ph / 34));
+}
+fitW = wrap.clientWidth; fitH = window.innerHeight; fitTop = top;
+book.style.setProperty('--fs', fs.toFixed(2) + 'px');
+book.style.width = '100%';
+book.style.maxWidth = (portrait ? pw : pw * 2) + 'px';
+book.style.height = ph + 'px';
+/* one type size for the whole book: the largest at which every page fits, with a line to spare */
+{
+  const all = pageEls;
+  const need = (pg, f) => {
+    pg.style.cssText = `position:absolute;left:-9999px;top:0;visibility:hidden;width:${pw}px;height:${ph}px`;
+    const b = pg.querySelector('.pbody');
+    pg.querySelector('.page-in').style.fontSize = f + 'px';
+    const room = b.clientHeight; b.style.flex = 'none'; b.style.height = 'auto';
+    const r = b.scrollHeight / (room - f * 0.6);
+    b.style.flex = ''; b.style.height = ''; pg.style.cssText = '';
+    return r;
+  };
+  /* measure with every proof and solution closed, and diagrams at their base size */
+  book.classList.add('measuring');
+  all.forEach(pg => pg.querySelector('.page-in').style.removeProperty('--vzh'));
+  let f = fs * 1.1;
+  const floor = Math.min(fs * 0.8, 13.5);
+  const most = pg => (pg.querySelector('[data-ctl]') ? 0.9 : 1);
+  while (f > floor && all.some(pg => need(pg, f) > most(pg))) f -= 0.1;
+  /* a very small screen: rather than overflow, the page grows a little taller than the screen */
+  while (ph < 1600 && all.some(pg => need(pg, f) > most(pg))) ph += 16;
+  book.style.height = ph + 'px';
+  all.forEach(pg => { pg.querySelector('.page-in').style.fontSize = f + 'px'; });
+  /* a page with room to spare lets its diagrams grow into it, keeping two lines free for answers that appear */
+  all.forEach(pg => {
+    if (!pg.querySelector('.vz')) return;
+    let h = 12.5;
+    const inn = pg.querySelector('.page-in');
+    while (h < 19) { inn.style.setProperty('--vzh', (h + 0.5) + 'em'); if (need(pg, f) > (pg.querySelector('[data-ctl]') ? 0.88 : 0.94)) break; h += 0.5; }
+    inn.style.setProperty('--vzh', h + 'em');
+  });
+  book.classList.remove('measuring');
+}
+
+return { pw, ph, portrait, availW };
+}
+
+function build(start) {
+  const { pw, ph, portrait, availW } = layout();
+  pageFlip = new St.PageFlip(book, {
+    width: pw, height: ph, size: 'stretch',
+    /* in single-page mode the minimum must exceed half the available width, or the library shows two narrow pages */
+    minWidth: portrait ? Math.min(pw, Math.ceil(availW / 2) + 1) : Math.floor(pw * 0.9), maxWidth: pw,
+    minHeight: 300, maxHeight: ph,
+    usePortrait: true, showCover: false, autoSize: true,
+    mobileScrollSupport: true, disableFlipByClick: true, showPageCorners: false,
+    flippingTime: reduce ? 350 : 850, maxShadowOpacity: 0.45, startPage: start,
+  });
+  pageFlip.loadFromHTML(pageEls);
+  /* the library turns a page by faking a tap on a page corner; on one-page (phone) screens the back corner lies off the page,
+     so the no-turn-on-tap guard dropped every backward turn and left a backward jump half done. Lift the guard for deliberate turns only. */
+  ['flipNext', 'flipPrev', 'flip'].forEach(k => {
+    const f = pageFlip[k].bind(pageFlip);
+    pageFlip[k] = (...a) => { const s = pageFlip.getSettings(); s.disableFlipByClick = false; try { f(...a); } finally { s.disableFlipByClick = true; } };
+  });
+  window.pageFlip = pageFlip;
+  flipState = 'read';
+  pageFlip.on('flip', e => onPage(e.data));
+  pageFlip.on('changeOrientation', () => { sideClasses(); onPage(pageFlip.getCurrentPageIndex()); });
+  pageFlip.on('changeState', e => { flipState = e.data; });
+  sideClasses();
+  onPage(pageFlip.getCurrentPageIndex());
+}
+
+/* re-fit in place, keeping the open page and every activity as it is (a reload would also leave full screen) */
+function rebuild() {
+  if (flipState !== 'read') { setTimeout(rebuild, 300); return; }
+  const cur = pageFlip.getCurrentPageIndex();
+  pageFlip.destroy();
+  book = document.createElement('div'); book.id = 'book';
+  wrap.appendChild(book);
+  pageEls.forEach(el => { el.removeAttribute('style'); el.className = 'page'; book.appendChild(el); });
+  build(cur);
+}
+
+function sideClasses() {
+  const land = pageFlip.getOrientation() === 'landscape';
+  pageEls.forEach((el, i) => { el.classList.toggle('left', land && i % 2 === 0); el.classList.toggle('right', !land || i % 2 === 1); });
+}
+function onPage(i) {
+  const n = pages.length, land = pageFlip.getOrientation() === 'landscape';
+  const l = land ? i - (i % 2) : i;
+  $('#pageCounter').textContent = land && l + 1 < n ? `${l + 1}–${l + 2} / ${n}` : `${l + 1} / ${n}`;
+  [l, land ? l + 1 : l].forEach(k => { if (k < n) progress.visited[k] = true; });
+  save(); refreshContents();
+  history.replaceState(null, '', '#p' + (i + 1));
+  if (window.bookNav && bookNav.onPage) bookNav.onPage(i);
+}
+build(hashPage);
+
+$('#btnNext').addEventListener('click', () => pageFlip.flipNext('bottom'));
+$('#btnPrev').addEventListener('click', () => pageFlip.flipPrev('bottom'));
+$('#btnToc').addEventListener('click', () => pageFlip.flip(0, 'bottom'));
+wrap.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) pageFlip.flip(+g.dataset.go, 'bottom'); });
+document.addEventListener('keydown', e => {
+  if ((e.target.closest && e.target.closest('input, textarea, select')) || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFull(); return; }
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); pageFlip.flipNext('bottom'); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); pageFlip.flipPrev('bottom'); }
+  else if (e.key === 'Home') { e.preventDefault(); pageFlip.flip(0, 'bottom'); }
+});
+
+function canScroll(t, dy) {
+  for (let n = t; n && n !== wrap; n = n.parentElement) {
+    if (n.scrollHeight > n.clientHeight + 2) {
+      const oy = getComputedStyle(n).overflowY;
+      if ((oy === 'auto' || oy === 'scroll') && ((dy > 0 && n.scrollTop + n.clientHeight < n.scrollHeight - 1) || (dy < 0 && n.scrollTop > 0))) return true;
+    }
+  }
+  return false;
+}
+let wheelAcc = 0, wheelLock = 0;
+wrap.addEventListener('wheel', e => {
+  if (e.ctrlKey) return;
+  const d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+  if (canScroll(e.target, d)) return;
+  e.preventDefault();
+  const now = Date.now();
+  if (now < wheelLock || flipState !== 'read') { wheelAcc = 0; return; }
+  wheelAcc += d;
+  if (Math.abs(wheelAcc) > 40) { wheelAcc > 0 ? pageFlip.flipNext('bottom') : pageFlip.flipPrev('bottom'); wheelAcc = 0; wheelLock = now + (reduce ? 450 : 1000); }
+}, { passive: false });
+
+/* when the window, the phone's orientation or full screen changes the space, fit the book again */
+let rT;
+function refit(force) {
+  clearTimeout(rT);
+  rT = setTimeout(() => {
+    const hTol = coarse && !force ? 140 : 24;   /* phone address bars change the height while scrolling */
+    const small = window.innerWidth < 700 || window.innerHeight < 560;
+    const top = small ? $('.book-topbar').offsetHeight : Math.max(wrap.getBoundingClientRect().top + window.scrollY, 0);
+    if (force || Math.abs(wrap.clientWidth - fitW) > 24 || Math.abs(window.innerHeight - fitH) > hTol || Math.abs(top - fitTop) > 8) rebuild();
+  }, 250);
+}
+window.addEventListener('resize', () => refit(false));
+/* the site header can settle a moment after the book (web fonts); check once more */
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => refit(false));
+window.addEventListener('load', () => refit(false));
+/* on a phone, open with the book's controls at the top of the screen */
+if (window.innerWidth < 700 || window.innerHeight < 560) requestAnimationFrame(() => $('.book-topbar').scrollIntoView({ block: 'start' }));
+window.addEventListener('orientationchange', () => refit(true));
+
+/* full screen: the book takes the whole screen; where the browser has no full-screen mode (iPhone), the site header is hidden instead */
+const root = document.documentElement;
+const fsOn = () => document.fullscreenElement || document.webkitFullscreenElement;
+const btnFull = $('#btnFull');
+function setFocus(on) {
+  document.body.classList.toggle('focus', on);
+  btnFull.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+  btnFull.title = on ? 'Exit full screen (F or Esc)' : 'Full screen (F)';
+  if (on) window.scrollTo(0, 0);
+  refit(true);
+}
+function toggleFull() {
+  if (document.body.classList.contains('focus')) {
+    if (fsOn()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else setFocus(false);
+  } else {
+    setFocus(true);
+    const req = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (req) { const p = req.call(root); if (p && p.catch) p.catch(() => {}); }
+  }
+}
+btnFull.addEventListener('click', toggleFull);
+['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => { if (!fsOn() && document.body.classList.contains('focus')) setFocus(false); else refit(true); }));
+})();
+</script>
+<script src="assets/js/intmath-nav.js?v=1"></script>
+</body>
+</html>

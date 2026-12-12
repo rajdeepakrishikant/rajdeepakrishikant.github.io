@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Limits and Derivatives | Mathematics Class XI | Dr. Rishikant Rajdeepak</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KFVC3ZDESG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KFVC3ZDESG');
+  </script>
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+
+  <style>
+    /* ------------------------------------------------------------------
+       Text and lines are dark; filled areas are light.
+       A teal · B navy · C plum · gold fill = the result · crimson = error
+       ------------------------------------------------------------------ */
+    :root {
+      --ink: #0F172A; --ink2: #1E293B; --mut: #334155; --line: #334155;
+      --paper: #FFFDF8; --desk: #EDE6D6; --rh: #5B4A2A;
+      --A: #0F766E; --As: #DDF3EF; --B: #1E3A8A; --Bs: #E3EAFA; --C: #6B2F5F;
+      --gold: #D97706; --goldd: #92400E; --golds: #FEF3D6;
+      --red: #BE123C; --reds: #FFE8EB;
+      --serif: Georgia, 'Times New Roman', serif;
+      --math: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif;
+    }
+    body.sets-book { background: var(--desk); margin: 0; }
+
+    .book-topbar { max-width: 1600px; margin: 0 auto; padding: 6px 14px; height: 40px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .crumb { font-size: 0.86rem; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .crumb a { color: var(--goldd); text-decoration: none; font-weight: 700; }
+    .crumb a:hover { text-decoration: underline; }
+    .crumb b { color: var(--ink); }
+    .book-ctrls { display: flex; align-items: center; gap: 6px; flex: none; }
+    .bk-btn { cursor: pointer; border: 1px solid var(--line); background: var(--paper); color: var(--ink); padding: 4px 11px; border-radius: 4px; font-size: 0.86rem; font-weight: 700; line-height: 1.2; font-family: inherit; }
+    .bk-btn:hover { background: var(--golds); }
+    .bk-count { font-size: 0.86rem; font-weight: 700; color: var(--ink); min-width: 68px; text-align: center; }
+    #bookWrap { display: flex; justify-content: center; padding: 0 12px 14px; overflow: hidden; overflow: clip; }   /* a turning page must never widen the document: a tablet would zoom out */
+    #book { margin: 0 auto; }
+    .bk-full { padding: 4px 8px; display: inline-flex; align-items: center; }
+    .bk-full svg { width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .bk-full .fs-out, body.focus .bk-full .fs-in { display: none; }
+    body.focus .bk-full .fs-out { display: inline; }
+    /* full screen: only the book and its controls */
+    body.focus .site-header { display: none; }
+    /* phones: the site header scrolls away instead of covering a quarter of the book */
+    @media (max-width: 699px), (max-height: 559px) { body.sets-book .site-header { position: static; } }
+    .rot-tip { display: none; margin: 0 0 6px; text-align: center; font-size: 0.8rem; color: var(--rh); }
+    @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) { .rot-tip { display: block; } }
+    body.focus .book-topbar { max-width: none; }
+    :root:fullscreen, :root:-webkit-full-screen { background: var(--desk); }
+    @media (max-width: 420px) {
+      .book-topbar { padding: 6px 8px; gap: 6px; }
+      .book-ctrls { gap: 4px; }
+      .bk-btn { padding: 4px 8px; }
+      .bk-count { min-width: 52px; }
+    }
+
+    /* page */
+    .page { background: var(--paper); color: var(--ink); overflow: hidden; font-size: var(--fs, 17px); }
+    .page.left  { background: linear-gradient(to left,  rgba(110,86,40,0.15), rgba(110,86,40,0) 5%), var(--paper); }
+    .page.right { background: linear-gradient(to right, rgba(110,86,40,0.15), rgba(110,86,40,0) 5%), var(--paper); }
+    .page-in { height: 100%; display: flex; flex-direction: column; padding: 1.1em 2.8em 1em; box-sizing: border-box; }
+    .rh { display: flex; justify-content: space-between; font-size: 0.68em; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rh); border-bottom: 1px solid #CDBF9F; padding-bottom: 0.4em; margin-bottom: 0.75em; flex: none; }
+    .pbody { flex: 1; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; display: flex; flex-direction: column; }
+    .pbody::-webkit-scrollbar { display: none; }
+    /* the scrollbar shows only while a proof, answer or solution is open on the page */
+    .pbody.opened { scrollbar-width: thin; scrollbar-color: #CDBF9F transparent; }
+    .pbody.opened::-webkit-scrollbar { display: block; width: 6px; }
+    .pbody.opened::-webkit-scrollbar-thumb { background: #CDBF9F; border-radius: 3px; }
+    .pbody > * { flex-shrink: 0; }   /* blocks keep their height; they never squeeze into each other */
+    .pbody > .grow { flex: 1 1 0; }
+    .pfoot { font-size: 0.72em; color: var(--rh); padding-top: 0.3em; flex: none; }
+    .left .pfoot { text-align: left; } .right .pfoot { text-align: right; }
+
+    .pt { font-family: var(--serif); font-size: 1.7em; line-height: 1.15; color: var(--ink); margin: 0 0 0.4em; font-weight: 700; }
+    .pt .pn { color: var(--goldd); margin-right: 0.35em; }
+    .lead { font-family: var(--serif); font-style: italic; font-size: 1.04em; color: var(--ink2); line-height: 1.45; margin: 0 0 0.7em; }
+    .pbody p, .pbody li { font-size: 1em; line-height: 1.55; color: var(--ink2); margin: 0 0 0.5em; }
+    .def { border: 1px solid var(--B); border-left-width: 4px; background: #F1F5FD; padding: 0.5em 0.8em; border-radius: 0 0.35em 0.35em 0; color: var(--ink); margin: 0.2em 0 0.7em; }
+    .def p { color: var(--ink) !important; margin: 0 0 0.3em !important; }
+    .def p:last-child { margin-bottom: 0 !important; }
+    .ex { border: 1px solid var(--line); border-radius: 0.35em; padding: 0.45em 0.8em; margin: 0 0 0.7em; background: #FFFCF4; }
+    .ex-h { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); margin-bottom: 0.15em; }
+    .ex p { margin: 0 0 0.25em !important; }
+    .m { font-family: var(--math); font-size: 1.06em; white-space: nowrap; }
+    .note { font-size: 0.9em !important; color: var(--ink2) !important; font-style: italic; }
+    .tag { display: inline-block; font-size: 0.66em; font-weight: 800; letter-spacing: 0.06em; color: var(--B); background: var(--Bs); border: 1px solid var(--B); border-radius: 0.2em; padding: 0 0.35em; vertical-align: 0.15em; font-style: normal; }
+    .ok { color: var(--goldd); font-weight: 700; }
+    .bad { color: var(--red); font-weight: 700; }
+    .facts { margin: 0 0 0.6em; padding-left: 1.1em; }
+    .facts li { margin-bottom: 0.2em !important; }
+
+    /* figures on concept pages */
+    .fig { margin: 0.2em 0 0.7em; }
+    .fig svg { width: 100%; height: auto; display: block; max-height: 8em; margin: 0 auto; }
+    .figrow { display: grid; gap: 0.6em; }
+    .figrow .vz { max-height: 6.4em; }
+    .figcap { font-size: 0.82em; color: var(--ink2); text-align: center; margin-top: 0.25em; line-height: 1.35; }
+    .figcap b { color: var(--ink); }
+    .fc { text-align: center; font-family: var(--math); font-size: 1.02em; color: var(--ink); margin-top: 0.15em; }
+    .forms { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.5em; align-items: stretch; }
+    .forms .card { border: 1px solid var(--line); border-radius: 0.35em; padding: 0.45em 0.6em; background: #fff; }
+    .forms .card h4 { margin: 0 0 0.25em; font-size: 0.74em; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); }
+    .forms .arrow { align-self: center; font-size: 1.4em; color: var(--ink); }
+    .kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5em; }
+    .kinds .card { border: 1px solid var(--line); border-radius: 0.35em; padding: 0.4em 0.4em 0.35em; background: #fff; text-align: center; }
+    .kinds .big { font-family: var(--math); font-size: 1.15em; color: var(--ink); min-height: 1.6em; display: flex; align-items: center; justify-content: center; }
+    .kinds .cap { font-size: 0.78em; color: var(--ink2); margin-top: 0.2em; }
+
+    /* activity pages */
+    .xt { font-family: var(--serif); font-size: 1.3em; font-weight: 700; color: var(--ink); margin: 0 0 0.35em; }
+    .vz { width: 100%; height: auto; display: block; max-height: var(--vzh, 12.5em); margin: 0.2em auto 0.3em; }
+    .vz.click { cursor: pointer; }
+    .vz-u { fill: #fff; stroke: #334155; stroke-width: 1.6; }
+    .vz circle { transition: cx .55s ease, cy .55s ease, r .55s ease; }
+    .vz-o { stroke-width: 2.4; }
+    .vz-o.k0 { stroke: var(--A); } .vz-o.k1 { stroke: var(--B); } .vz-o.k2 { stroke: var(--C); }
+    .vz-o.dash { stroke-dasharray: 6 5; }
+    .vz-t.k0 { fill: rgba(15,118,110,0.07); } .vz-t.k1 { fill: rgba(30,58,138,0.06); } .vz-t.k2 { fill: rgba(107,47,95,0.06); }
+    .vz-reg { transition: opacity .45s ease; }
+    .vz-l { font-family: var(--math); font-size: 22px; font-weight: 700; }
+    .mini .vz-l { font-size: 34px; }
+    .vz-l.k0 { fill: var(--A); } .vz-l.k1 { fill: var(--B); } .vz-l.k2 { fill: var(--C); } .vz-l.ku { fill: #334155; }
+    .tok { transition: transform .6s cubic-bezier(.2,.8,.2,1); cursor: pointer; }
+    .tok rect { fill: transparent; stroke: none; }
+    .tok text { font-family: var(--math); font-size: 17px; font-weight: 500; fill: var(--ink); pointer-events: none; transition: fill .3s; }
+    .tok.hit text { font-weight: 700; fill: #0F172A; }
+    .tok.dim text { fill: #334155; }
+    .tok.inA text { fill: var(--A); font-weight: 700; } .tok.inB text { fill: var(--B); font-weight: 700; } .tok.inAB text { fill: #0F172A; font-weight: 700; }
+    .tok.bad text { fill: var(--red); font-weight: 700; text-decoration: underline; }
+
+    .sel { display: flex; flex-wrap: wrap; gap: 0.22em; align-items: center; margin: 0.18em 0; }
+    .sel-l { font-family: var(--math); font-weight: 700; width: 1.2em; font-size: 1.1em; }
+    .tg { cursor: pointer; min-width: 1.85em; height: 1.75em; padding: 0 0.3em; border-radius: 0.2em; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 0.86em; font-weight: 600; font-family: var(--math); transition: background .2s; }
+    .tg:hover { background: #F8F4EA; }
+    .tg.onA { background: var(--As); border-color: var(--A); color: #0B4F49; font-weight: 800; }
+    .tg.onB { background: var(--Bs); border-color: var(--B); color: #14286B; font-weight: 800; }
+    .btn { cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 0.25em; padding: 0.18em 0.55em; font-size: 0.86em; font-weight: 600; font-family: inherit; }
+    .btn.mth { font-family: var(--math); font-size: 0.95em; font-weight: 500; }
+    .btn:hover { background: #F8F4EA; }
+    .btn.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .row { display: flex; flex-wrap: wrap; gap: 0.3em; align-items: center; margin: 0.3em 0; }
+    .row.c { justify-content: center; }
+    .inp { border: 1px solid var(--line); border-radius: 0.25em; padding: 0.22em 0.5em; font-size: 0.92em; font-weight: 600; color: var(--ink); background: #fff; font-family: inherit; min-width: 0; }
+    .inp:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+    .step { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 0.25em; overflow: hidden; background: #fff; font-size: 0.9em; }
+    .step button { border: none; background: #fff; cursor: pointer; width: 1.7em; height: 1.7em; font-size: 1.05em; font-weight: 700; color: var(--ink); }
+    .step button:hover { background: var(--golds); }
+    .step span { min-width: 2em; text-align: center; font-weight: 800; }
+    .out { background: #fff; border: 1px solid var(--line); border-radius: 0.3em; padding: 0.4em 0.7em; margin: 0.35em 0; font-size: 0.95em; line-height: 1.5; color: var(--ink); min-height: 1.5em; }
+    .out .big { font-family: var(--math); font-size: 1.12em; font-weight: 700; }
+    .lbl { font-size: 0.9em; color: var(--ink2); }
+
+    .goals { margin-top: 0.5em; border-top: 1px solid #CDBF9F; padding-top: 0.35em; }
+    .gh { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); margin-bottom: 0.15em; }
+    .goal { display: flex; gap: 0.45em; font-size: 0.9em; color: var(--ink2); line-height: 1.4; margin: 0.12em 0; }
+    .gk { width: 1em; flex: none; color: var(--ink2); font-weight: 800; }
+    .goal.done .gk { color: var(--goldd); }
+    .why { display: block; color: var(--goldd); font-style: italic; font-size: 0.95em; }
+
+    .qc { border-top: 1px solid #CDBF9F; padding-top: 0.5em; margin: 0.4em 0 1em; }
+    .qc-h { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); margin-bottom: 0.2em; }
+    .qc-q { font-size: 0.98em; color: var(--ink); line-height: 1.45; margin-bottom: 0.3em; }
+    .qc-o { display: flex; flex-wrap: wrap; gap: 0.3em; }
+    .qo { cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 0.25em; padding: 0.18em 0.6em; font-family: var(--math); font-size: 0.98em; color: var(--ink); }
+    .qo:hover:not(:disabled) { background: #F8F4EA; }
+    .qo.right { background: var(--golds); border-color: var(--goldd); font-weight: 700; }
+    .qo.wrong { background: var(--reds); border-color: var(--red); }
+    .qo:disabled { cursor: default; }
+    .qc-f { font-size: 0.9em; margin-top: 0.3em; line-height: 1.45; color: var(--ink2); }
+
+    .qcard { border: 1px solid var(--line); background: #fff; border-radius: 0.3em; padding: 0.35em 0.6em; margin: 0.25em 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.2em 0.6em; }
+    .qcard .qt { font-size: 0.95em; color: var(--ink); line-height: 1.4; flex: 1 1 12em; }
+    .qcard .qa { display: flex; gap: 0.25em; flex-wrap: wrap; margin-left: auto; }
+    .qcard .fb { font-size: 0.88em; line-height: 1.4; flex: 1 1 100%; color: var(--ink2); }
+    .qcard.right { border-color: var(--goldd); background: #FFFBF0; }
+    .qcard.wrong { border-color: var(--red); background: #FFF6F7; }
+    .score { font-size: 0.92em; font-weight: 700; color: var(--ink); display: flex; justify-content: space-between; align-items: center; margin-top: 0.3em; gap: 0.5em; }
+    .opt { display: block; width: 100%; text-align: left; cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 0.3em; padding: 0.45em 0.75em; margin: 0.35em 0; font-size: 1em; color: var(--ink); font-family: var(--math); }
+    .opt:hover:not(:disabled) { background: #F8F4EA; }
+    .opt.right { border-color: var(--goldd); background: var(--golds); font-weight: 700; }
+    .opt.wrong { border-color: var(--red); background: var(--reds); }
+    .opt:disabled { cursor: default; }
+    .dots { display: flex; flex-wrap: wrap; gap: 0.35em; margin: 0.2em 0 0.6em; padding: 3px 0 3px 4px; }
+    .dots i { width: 0.6em; height: 0.6em; border-radius: 50%; background: #fff; border: 1px solid var(--line); display: block; }
+    .dots i.r { background: var(--gold); border-color: var(--goldd); } .dots i.w { background: var(--red); border-color: var(--red); } .dots i.c { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+    .grid { display: grid; gap: 0.2em; margin: 0.35em 0; }
+    .gc { cursor: pointer; height: 1.65em; border-radius: 0.2em; border: 1px solid #94A3B8; background: #fff; font-size: 0.8em; font-weight: 600; color: var(--ink2); font-family: inherit; padding: 0; transition: background .35s, color .35s, border-color .35s; }
+    .gc.in { background: #FCE7B2; border-color: var(--goldd); color: #0F172A; font-weight: 800; }
+    .gc.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
+    .tiles { display: flex; flex-wrap: wrap; gap: 0.25em; margin: 0.35em 0; }
+    .tile { min-width: 1.9em; height: 1.9em; display: inline-flex; align-items: center; justify-content: center; border-radius: 0.2em; background: #FCE7B2; border: 1px solid var(--goldd); font-weight: 800; color: var(--ink); font-size: 0.95em; padding: 0 0.3em; box-sizing: border-box; transition: opacity .4s, transform .4s; }
+    .tile.dup { opacity: 0.45; transform: translateY(0.35em) scale(0.9); background: #fff; border-style: dashed; color: var(--ink2); text-decoration: line-through; }
+    .tile.s { background: #fff; border-color: var(--line); font-weight: 500; font-family: var(--math); }
+
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6em; }
+    .two .vz { max-height: 11.5em; }
+    .two .cap { text-align: center; font-family: var(--math); font-weight: 700; font-size: 1.08em; color: var(--ink); }
+    .steps { display: flex; flex-wrap: wrap; gap: 0.2em; justify-content: center; margin-top: 0.2em; }
+    .steps .btn { font-family: var(--math); font-weight: 500; font-size: 0.82em; padding: 0.12em 0.4em; }
+    .steps .btn .sn { font-family: system-ui, sans-serif; font-size: 0.8em; font-weight: 800; margin-right: 0.3em; color: var(--goldd); }
+    .steps .btn.on .sn { color: #FCD34D; }
+    .lawtab { width: 100%; border-collapse: collapse; font-size: 0.86em; margin: 0.2em 0 0.6em; }
+    .lawtab th { text-align: left; font-size: 0.78em; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink2); border-bottom: 1.5px solid var(--line); padding: 0.2em 0.3em; }
+    .lawtab td { padding: 0.22em 0.3em; border-bottom: 1px solid #CBD5E1; color: var(--ink); vertical-align: top; }
+    .lawtab td:first-child { color: var(--ink2); font-weight: 600; white-space: nowrap; }
+    /* narrow pages: each law on its own, union and intersection forms one under the other */
+    .pbody { container-type: inline-size; }
+    @container (max-width: 470px) {
+      .lawtab thead { display: none; }
+      .lawtab, .lawtab tbody { display: block; }
+      .lawtab tr { display: flex; flex-wrap: wrap; column-gap: 1.1em; padding: 0.18em 0.3em; border-bottom: 1px solid #CBD5E1; }
+      .lawtab td { display: block; border: 0; padding: 0; }
+      .lawtab td:first-child { flex: 0 0 100%; }
+      .lawtab tr:not(:last-child) td:first-child { flex: 0 0 auto; min-width: 6.6em; }
+    }
+    /* result blocks: click anywhere to open the proof */
+    .res { border: 1px solid var(--line); border-left: 4px solid var(--goldd); background: #FFFCF4; border-radius: 0 0.35em 0.35em 0; padding: 0.38em 0.75em; margin: 0 0 0.5em; cursor: pointer; }
+    .res-h { display: flex; gap: 0.5em; align-items: baseline; color: var(--ink); line-height: 1.45; }
+    .res-k { color: var(--goldd); font-size: 0.75em; flex: none; transition: transform .2s ease; }
+    .res.open .res-k { transform: rotate(90deg); }
+    .res-b { display: none; margin-top: 0.35em; padding-top: 0.35em; border-top: 1px dashed var(--line); color: var(--ink2); line-height: 1.5; }
+    .res.open .res-b { display: block; }
+    .measuring .res.open .res-b, .measuring .sol { display: none !important; }
+    .res-b p { margin: 0 0 0.3em !important; color: var(--ink2) !important; }
+    .res-b p:last-child { margin-bottom: 0 !important; }
+    .res-t { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); }
+    /* end exercise: problems with Answer / Solution */
+    .exl { margin: 0; padding-left: 1.7em; }
+    .exl > li { margin: 0 0 0.8em !important; color: var(--ink); line-height: 1.5; }
+    .exl > li::marker { color: var(--goldd); font-weight: 700; }
+    .exl .pp { display: block; }
+    .sol-b { font: inherit; font-size: 0.8em; font-weight: 700; letter-spacing: 0.04em; color: var(--B); background: none; border: none; padding: 0.1em 0; cursor: pointer; }
+    .sol-b::after { content: ' ▾'; }
+    .sol-b.on::after { content: ' ▴'; }
+    .sol { margin: 0.3em 0 0.1em; padding: 0.45em 0.75em; background: #F1F5FD; border-left: 3px solid var(--B); border-radius: 0 0.3em 0.3em 0; color: var(--ink); }
+    .sol .st { margin: 0 0 0.3em; }
+    .sol .st:last-of-type { margin-bottom: 0; }
+    .sol .nx { display: flex; gap: 1em; margin-top: 0.35em; }
+    .sol .nx button { font: inherit; font-size: 0.8em; font-weight: 700; color: var(--B); background: none; border: none; padding: 0; cursor: pointer; }
+    /* reset by clicking a task or an answered question */
+    .goal.rs { cursor: pointer; border-radius: 0.2em; }
+    .goal.rs:hover { background: var(--golds); }
+    .goal.rs:hover > span:last-child::after, .qc.done .qc-q:hover::after { content: ' ↺'; color: var(--goldd); font-weight: 700; }
+    .qc.done .qc-q { cursor: pointer; }
+
+    .cover-t { font-family: var(--serif); font-size: 2.1em; font-weight: 700; color: var(--ink); margin: 0 0 0.3em; line-height: 1.05; }
+    .toc { list-style: none; margin: 0; padding: 0; }
+    .toc button { width: 100%; display: flex; align-items: baseline; gap: 0.4em; background: none; border: none; cursor: pointer; padding: 0.02em 0.15em; font-family: inherit; font-size: 0.86em; color: var(--ink); text-align: left; border-radius: 0.2em; }
+    .toc button:hover { background: var(--golds); }
+    .toc .tl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .toc .dl { flex: 1; border-bottom: 1px dotted #8A7A55; transform: translateY(-0.2em); min-width: 1em; }
+    .toc .tp { color: var(--ink2); font-weight: 700; min-width: 1.4em; text-align: right; }
+    .toc .tk { width: 0.9em; color: var(--goldd); font-weight: 800; flex: none; }
+    .toc .tn { min-width: 2.1em; color: var(--ink2); font-weight: 600; flex: none; }
+    .toc-ch button { font-weight: 800; font-size: 1.02em; margin-top: 0.3em; }
+    .toc-ch .tn { color: var(--goldd); }
+    .opener { display: flex; flex-direction: column; height: 100%; justify-content: center; }
+    .op-k { font-size: 0.8em; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--goldd); }
+    .op-t { font-family: var(--serif); font-size: 4em; font-weight: 700; line-height: 1; margin: 0.05em 0 0.25em; color: var(--ink); }
+    .op-p { font-family: var(--serif); font-size: 1.08em; line-height: 1.6; color: var(--ink2); max-width: 30em; }
+    .refs { padding-left: 1.2em; }
+    .sumlist { padding-left: 1.1em; margin: 0; }
+    .sumlist li { margin-bottom: 0.85em !important; line-height: 1.55; }
+
+    @media (prefers-reduced-motion: reduce) { .vz circle, .vz-reg, .tok, .tok text, .gc, .tile { transition: none !important; } }
+    @media (max-width: 899px) { .page-in { padding: 0.95em 1.4em 0.9em; } .crumb .hide-s { display: none; } }
+  </style>
+</head>
+
+<body class="sets-book">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="site-brand">
+        <a href="index.html" class="site-title">Dr. Rishikant Rajdeepak</a>
+      </div>
+      <nav class="main-nav site-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="teaching.html" class="active">Teaching</a></li>
+          <li><a href="activities.html">Activities</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="book-topbar">
+    <div class="crumb"><a href="teaching.html">Teaching</a> <span class="hide-s">&rsaquo; <a href="intermediate-maths-11.html#p4">Mathematics Class XI</a></span> &rsaquo; <b>Chapter 12: Limits and Derivatives</b></div>
+    <div class="book-ctrls">
+      <button class="bk-btn" id="btnToc" aria-label="Go to chapter contents">Contents</button>
+      <button class="bk-btn" id="btnPrev" aria-label="Previous page">&larr;</button>
+      <span class="bk-count" id="pageCounter" aria-live="polite"></span>
+      <button class="bk-btn" id="btnNext" aria-label="Next page">&rarr;</button>
+      <button class="bk-btn bk-full" id="btnFull" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="fs-in" d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4"/><path class="fs-out" d="M5.5 1.5v4h-4M14.5 5.5h-4v-4M10.5 14.5v-4h4M1.5 10.5h4v4"/></svg></button>
+    </div>
+  </div>
+
+  <p class="rot-tip">Turn your phone upright to see a whole page.</p>
+  <div id="bookWrap"><div id="book"></div></div>
+
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   Utilities
+   ===================================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uniq = a => [...new Set(a)];
+const roster = a => (a.length ? '{' + a.join(', ') + '}' : 'φ');
+const num = v => (v < 0 ? '−' + Math.abs(v) : String(v));
+const sorted = s => [...s].sort((a, b) => a - b);
+const range = (a, b) => Array.from({ length: Math.max(0, b - a + 1) }, (_, i) => a + i);
+const setEq = (A, B) => A.size === B.size && [...A].every(x => B.has(x));
+const subset = (A, B) => [...A].every(x => B.has(x));
+const M = s => `<span class="m">${s}</span>`;
+const inA = m => !!(m & 1), inB = m => !!(m & 2), inC = m => !!(m & 4);
+const ANS = 'rgba(245,190,70,0.55)', STEP = 'rgba(96,165,250,0.28)', CUT = 'rgba(244,63,94,0.18)';
+const randSub = (pool, p) => pool.filter(() => Math.random() < p);
+
+const STORE = 'intMathLimitV1';
+let progress;
+try { progress = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { progress = {}; }
+progress.goals = progress.goals || {}; progress.visited = progress.visited || {};
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(progress)); } catch (e) { /* storage unavailable */ } };
+let refreshContents = () => {};
+
+/* bring an opened block fully into view; the page scrolls only while something is open */
+function markOpen(b) { if (b) b.classList.toggle('opened', !!b.querySelector('.res.open, .sol:not([hidden])')); }
+function reveal(el) {
+  const b = el.closest('.pbody'); if (!b) return;
+  markOpen(b);
+  requestAnimationFrame(() => {
+    const br = b.getBoundingClientRect(), er = el.getBoundingClientRect(), k = (br.height / b.clientHeight) || 1;
+    if (er.bottom > br.bottom - 6) b.scrollTop += (Math.min(er.bottom - br.bottom + 14, er.top - br.top)) / k;
+    else if (er.top < br.top) b.scrollTop -= (br.top - er.top + 8) / k;
+  });
+}
+
+function goalsHTML(goals, st, resettable) {
+  return `<div class="goals"><div class="gh">Exercises</div>${goals.map(g => {
+    const now = g.test(st);
+    if (now && !progress.goals[g.id]) { progress.goals[g.id] = true; save(); setTimeout(() => refreshContents(), 0); }
+    const ok = now || progress.goals[g.id];
+    return `<div class="goal ${ok ? 'done' : ''} ${resettable ? 'rs' : ''}" ${resettable ? `data-goal="${g.id}" title="Start again"` : ''}><span class="gk">${ok ? '✓' : '□'}</span><span>${g.text}${ok && g.why ? `<span class="why">${g.why}</span>` : ''}</span></div>`;
+  }).join('')}</div>`;
+}
+
+function quick(host, q) {
+  let pick = null;
+  const draw = () => {
+    host.innerHTML = `<div class="qc ${pick != null ? 'done' : ''}"><div class="qc-h">Question</div><div class="qc-q" ${pick != null ? 'title="Try again"' : ''}>${q.q}</div>
+      <div class="qc-o">${q.o.map((o, k) => {
+        let c = '';
+        if (pick != null) c = k === q.a ? 'right' : (k === pick ? 'wrong' : '');
+        return `<button class="qo ${c}" data-k="${k}" ${pick != null ? 'disabled' : ''}>${o}</button>`;
+      }).join('')}</div>
+      ${pick != null ? `<div class="qc-f">${pick === q.a ? '<span class="ok">✓ Right.</span>' : '<span class="bad">✗ Not quite.</span>'} ${q.w}</div>` : ''}</div>`;
+  };
+  host.addEventListener('click', e => {
+    if (pick != null && e.target.closest('.qc-q')) { pick = null; draw(); return; }   /* clicking the question starts it again */
+    const b = e.target.closest('[data-k]'); if (b && pick == null) { pick = +b.dataset.k; draw(); }
+  });
+  draw();
+}
+
+/* =====================================================================
+   SVG engine — shapes persist, so every change animates
+   ===================================================================== */
+const NS = 'http://www.w3.org/2000/svg';
+let VID = 0;
+function sv(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function setC(nd, c) {
+  nd.setAttribute('cx', c.cx); nd.setAttribute('cy', c.cy); nd.setAttribute('r', c.r);
+  nd.style.cx = c.cx + 'px'; nd.style.cy = c.cy + 'px'; nd.style.r = c.r + 'px';
+}
+function svgPoint(svg, e) {
+  const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+  return p.matrixTransform(svg.getScreenCTM().inverse());
+}
+
+/* elements are plain text that glides between positions */
+class Tokens {
+  constructor(svg) { this.g = sv('g', {}, svg); this.map = new Map(); }
+  set(list) {
+    const seen = new Set();
+    list.forEach(t => {
+      const key = String(t.v);
+      let g = this.map.get(key);
+      if (!g) {
+        g = sv('g', { class: 'tok', 'data-el': key }, this.g);
+        const w = Math.max(26, String(t.v).length * 9.5 + 8);
+        sv('rect', { x: -w / 2, y: -13, width: w, height: 26 }, g);
+        const tx = sv('text', { 'text-anchor': 'middle', 'dominant-baseline': 'central', y: 1 }, g);
+        tx.textContent = t.v;
+        const f = t.from || t;
+        g.style.transform = `translate(${f.x}px, ${f.y}px)`;
+        this.map.set(key, g);
+        g.getBoundingClientRect();
+      }
+      g.setAttribute('class', 'tok ' + (t.cls || ''));
+      g.style.transform = `translate(${t.x}px, ${t.y}px)`;
+      seen.add(key);
+    });
+    for (const [k, g] of this.map) if (!seen.has(k)) { g.remove(); this.map.delete(k); }
+  }
+}
+
+const UR = { x: 8, y: 8 };
+class Venn {
+  constructor(host, { n = 2, U = true, H = 280, crop = null, mini = false } = {}) {
+    this.n = n; this.U = U; this.W = 400; this.H = H; this.id = 'vz' + (++VID);
+    const W = this.W;
+    this.svg = sv('svg', { viewBox: crop || `0 0 ${W} ${H}`, class: 'vz', role: 'img', 'aria-label': 'Venn diagram', 'data-interactive': '' }, host);
+    const defs = sv('defs', {}, this.svg);
+    const pat = sv('pattern', { id: this.id + 'h', width: 9, height: 9, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
+    sv('rect', { width: 9, height: 9, fill: 'rgba(190,18,60,0.08)' }, pat);
+    sv('line', { x1: 0, y1: 0, x2: 0, y2: 9, stroke: '#BE123C', 'stroke-width': 3 }, pat);
+    this.nodes = Array.from({ length: n }, () => []);
+    for (let i = 0; i < n; i++) { const cp = sv('clipPath', { id: `${this.id}c${i}` }, defs); this.nodes[i].push(sv('circle', {}, cp)); }
+    this.uw = W - 16; this.uh = H - 16;
+    if (U) sv('rect', { x: UR.x, y: UR.y, width: this.uw, height: this.uh, rx: 10, class: 'vz-u' }, this.svg);
+    for (let i = 0; i < n; i++) this.nodes[i].push(sv('circle', { class: `vz-t k${i}` }, this.svg));
+    this.regions = [];
+    for (let m = 0; m < (1 << n); m++) {
+      const mask = sv('mask', { id: `${this.id}m${m}`, maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: W, height: H }, defs);
+      sv('rect', { width: W, height: H, fill: '#fff' }, mask);
+      for (let i = 0; i < n; i++) if (!((m >> i) & 1)) this.nodes[i].push(sv('circle', { fill: '#000' }, mask));
+      const g = sv('g', { mask: `url(#${this.id}m${m})`, class: 'vz-reg' }, this.svg);
+      g.style.opacity = 0;
+      let inner = g;
+      for (let i = 0; i < n; i++) if ((m >> i) & 1) inner = sv('g', { 'clip-path': `url(#${this.id}c${i})` }, inner);
+      const rect = sv('rect', { x: UR.x, y: UR.y, width: this.uw, height: this.uh, rx: 10, fill: ANS }, inner);
+      this.regions.push({ g, rect });
+    }
+    this.outl = []; this.lbls = [];
+    for (let i = 0; i < n; i++) { const o = sv('circle', { class: `vz-o k${i}`, fill: 'none' }, this.svg); this.outl.push(o); this.nodes[i].push(o); }
+    for (let i = 0; i < n; i++) this.lbls.push(sv('text', { class: `vz-l k${i}`, 'text-anchor': 'middle' }, this.svg));
+    if (U) { const t = sv('text', { x: 26, y: 36, class: 'vz-l ku' }, this.svg); t.textContent = 'U'; }
+    this.tok = new Tokens(this.svg);
+    this.cur = null;
+  }
+  geom(circles) {
+    circles.forEach((c, i) => {
+      this.nodes[i].forEach(nd => setC(nd, c));
+      this.outl[i].classList.toggle('dash', !!c.dashed);
+      const L = this.lbls[i];
+      L.textContent = c.label != null ? c.label : 'ABC'[i];
+      L.setAttribute('x', c.lx); L.setAttribute('y', c.ly);
+    });
+    this.cur = circles;
+  }
+  fill(fn) {
+    this.regions.forEach((r, m) => {
+      const col = fn ? fn(m) : null;
+      if (col) { r.rect.setAttribute('fill', col === 'HATCH' ? `url(#${this.id}h)` : col); r.g.style.opacity = 1; }
+      else r.g.style.opacity = 0;
+    });
+  }
+  regionAt(e) {
+    const p = svgPoint(this.svg, e);
+    if (this.U && (p.x < UR.x || p.x > UR.x + this.uw || p.y < UR.y || p.y > UR.y + this.uh)) return null;
+    let m = 0;
+    this.cur.forEach((c, i) => { if ((p.x - c.cx) ** 2 + (p.y - c.cy) ** 2 <= c.r * c.r) m |= 1 << i; });
+    return m;
+  }
+}
+
+const L2 = {
+  overlap:  { c: [[150, 140, 90], [250, 140, 90]],  a: { 1: [104, 140, 2], 3: [200, 140, 1], 2: [296, 140, 2] } },
+  AinB:     { c: [[168, 144, 60], [214, 140, 112]], a: { 3: [168, 148, 3], 2: [290, 140, 2] } },
+  BinA:     { c: [[186, 140, 112], [232, 144, 60]], a: { 3: [232, 148, 3], 1: [110, 140, 2] } },
+  equal:    { c: [[200, 140, 100], [200, 140, 100]], a: { 3: [200, 140, 3] } },
+  disjoint: { c: [[108, 140, 86], [292, 140, 86]],  a: { 1: [108, 140, 2], 2: [292, 140, 2] } },
+  Aempty:   { c: [[146, 140, 24], [224, 140, 108]], a: { 2: [258, 140, 3] } },
+  Bempty:   { c: [[176, 140, 108], [254, 140, 24]], a: { 1: [142, 140, 3] } },
+  empty:    { c: [[168, 140, 28], [232, 140, 28]],  a: {} },
+};
+function rel2(A, B) {
+  if (!A.size && !B.size) return 'empty';
+  if (!A.size) return 'Aempty';
+  if (!B.size) return 'Bempty';
+  const ab = subset(A, B), ba = subset(B, A);
+  if (ab && ba) return 'equal';
+  if (ab) return 'AinB';
+  if (ba) return 'BinA';
+  if (![...A].some(x => B.has(x))) return 'disjoint';
+  return 'overlap';
+}
+function geom2(rel) {
+  const g = L2[rel];
+  const c = g.c.map(q => ({ cx: q[0], cy: q[1], r: q[2] }));
+  c[0].lx = c[0].cx - c[0].r * 0.72 - 8; c[0].ly = c[0].cy - c[0].r * 0.72 - 4;
+  c[1].lx = c[1].cx + c[1].r * 0.72 + 8; c[1].ly = c[1].cy - c[1].r * 0.72 - 4;
+  if (rel === 'AinB') { c[0].lx = c[0].cx; c[0].ly = c[0].cy - c[0].r + 24; }
+  if (rel === 'BinA') { c[1].lx = c[1].cx; c[1].ly = c[1].cy - c[1].r + 24; }
+  if (rel === 'equal') { c[0].label = 'A = B'; c[0].lx = 200; c[0].ly = 32; c[1].label = ''; c[1].dashed = true; }
+  if (rel === 'disjoint') { c[0].lx = 108; c[0].ly = 44; c[1].lx = 292; c[1].ly = 44; }
+  if (rel === 'Aempty' || rel === 'empty') Object.assign(c[0], { dashed: true, label: 'A = φ', lx: c[0].cx, ly: c[0].cy - c[0].r - 10 });
+  if (rel === 'Bempty' || rel === 'empty') Object.assign(c[1], { dashed: true, label: 'B = φ', lx: c[1].cx, ly: c[1].cy - c[1].r - 10 });
+  return c;
+}
+const GEOM3 = [
+  { cx: 160, cy: 118, r: 80, lx: 80, ly: 50 },
+  { cx: 240, cy: 118, r: 80, lx: 320, ly: 50 },
+  { cx: 200, cy: 186, r: 80, lx: 110, ly: 268 },
+];
+function placeTokens(groups, anchors, outsideY) {
+  const out = [];
+  Object.keys(groups).forEach(k => {
+    const m = +k, items = groups[k];
+    if (!items.length) return;
+    if (m === 0) { items.forEach((e, i) => out.push(Object.assign({}, e, { x: 40 + 30 * i, y: outsideY || 260 }))); return; }
+    const an = anchors[m]; if (!an) return;
+    let [ax, ay, cols] = an;
+    cols = Math.min(cols, items.length);
+    const rows = Math.ceil(items.length / cols);
+    items.forEach((e, i) => {
+      const r = Math.floor(i / cols), c = i % cols;
+      out.push(Object.assign({}, e, { x: ax + (c - (cols - 1) / 2) * 30, y: ay + (r - (rows - 1) / 2) * 27 }));
+    });
+  });
+  return out;
+}
+function show2(vz, A, B, o = {}) {
+  const rel = o.layout || rel2(A, B);
+  vz.geom(geom2(rel));
+  vz.fill(o.fill || null);
+  const pool = o.universe || uniq([...A, ...B]).sort((a, b) => a - b);
+  const groups = { 0: [], 1: [], 2: [], 3: [] };
+  pool.forEach(v => {
+    const m = (A.has(v) ? 1 : 0) | (B.has(v) ? 2 : 0);
+    if (m === 0 && !o.universe) return;
+    groups[m].push({ v, cls: o.cls ? o.cls(v, m) : '' });
+  });
+  vz.tok.set(placeTokens(groups, L2[rel].a, vz.H - 20));
+  return rel;
+}
+function selRow(key, pool, S) {
+  return `<div class="sel"><span class="sel-l" style="color:var(--${key})">${key}</span>${pool.map(v => `<button class="tg ${S.has(v) ? 'on' + key : ''}" data-s="${key}" data-v="${v}">${v}</button>`).join('')}</div>`;
+}
+
+
+/* =====================================================================
+   Chapter 12 — Limits and Derivatives
+   ===================================================================== */
+const CH = 12;
+document.head.insertAdjacentHTML('beforeend', `<style>
+  .mw { font-family: var(--math); font-size: 1.06em; }
+  .fig svg.pl { max-height: 9.5em; }
+  [data-ctl] + svg.vz { max-height: 12.2em; }
+  .exl .m { white-space: normal; }
+  .ktab { border-collapse: collapse; margin: 0.2em auto; font-size: 0.92em; }
+  .ktab td, .ktab th { border-bottom: 1px solid #E2D8C3; padding: 0.2em 0.55em; color: var(--ink2); text-align: left; }
+  .ktab th { color: var(--goldd); font-size: 0.88em; }
+  svg [data-set], svg [data-flip] { cursor: pointer; }
+  .lm { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin-right: 0.25em; } .lm i { font-style: normal; font-size: 0.68em; }
+</style>`);
+
+const C_A = '#0F766E', C_B = '#1E3A8A', C_F = '#B45309', C_R = '#BE123C', C_G = '#15803D', GR = '#94A3B8';
+const Mw = s => `<span class="mw">${s}</span>`;
+
+const SUP = n => String(n).split('').map(d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]).join('');
+const SUB = n => String(n).split('').map(d => '₀₁₂₃₄₅₆₇₈₉'[+d]).join('');
+
+/* ---------- fractions [p, q], q > 0 ---------- */
+const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
+const fq = (p, q = 1) => { const g = gcd(p, q) || 1, s = q < 0 ? -1 : 1; return [s * p / g, s * q / g]; };
+const ft = ([p, q]) => num(p) + (q === 1 ? '' : '/' + q);
+const fv = ([p, q]) => p / q;
+const geo = (a, r, k) => fq(a * r[0] ** k, r[1] ** k);
+const signed = list => list.map((t, i) => (i === 0 ? t : t[0] === '−' ? ' − ' + t.slice(1) : ' + ' + t)).join('');
+const d4 = v => { const t = Math.abs(v).toFixed(4).replace(/\.?0+$/, ''); return (v < 0 && +t ? '−' : '') + t; };
+const Sg = (hi, body) => `<span class="sg"><i>${hi}</i><b>∑</b><i>k = 1</i></span>${body}`;
+const CO = [C_A, C_B, C_F, C_R, '#6B2F5F', C_G], CF = ['#CCFBF1', '#DBEAFE', '#FEF3C7', '#FFE4E6', '#F3E8FF', '#DCFCE7'];
+
+/* ---------- drawing ---------- */
+const T = (x, y, t, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || 'middle'}" font-size="${o.fs || 13}" font-weight="${o.w || 700}" fill="${o.c || '#334155'}"${o.m ? ' font-family="Cambria Math, serif"' : ''}>${t}</text>`;
+const boxT = (x, y, w, h, t, o = {}) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.rx === undefined ? 4 : o.rx}" fill="${o.f || '#fff'}" stroke="${o.s || '#CBD5E1'}" stroke-width="${o.sw || 1.2}"/>` + (t === '' ? '' : T(x + w / 2, y + h / 2 + (o.fs || 13) * 0.36, t, o));
+
+const ln = (x1, y1, x2, y2, c = '#334155', w = 1.4, d = '') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d ? ` stroke-dasharray="${d}"` : ''}/>`;
+
+const stepper = (k, v, d = 1) => `<span class="step"><button data-s="${k}" data-v="${-d}" aria-label="decrease">−</button><span>${num(v)}</span><button data-s="${k}" data-v="${d}" aria-label="increase">+</button></span>`;
+/* an activity whose controls are steppers and buttons: cfg.ctl, cfg.draw, cfg.out, cfg.act */
+function sim(el, cfg) {
+  let st = cfg.init();
+  el.innerHTML = `<div class="xt">${cfg.title}</div>${cfg.note ? `<p class="note" style="margin:0 0 0.2em">${cfg.note}</p>` : ''}<div data-ctl></div>
+    ${cfg.vb ? `<svg viewBox="0 0 400 ${cfg.vb}" class="vz"${cfg.tap ? ' data-interactive' : ''} role="img" aria-label="${cfg.aria}"></svg>` : ''}
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg');
+  const draw = () => {
+    el.querySelector('[data-ctl]').innerHTML = cfg.ctl(st);
+    if (svg) svg.innerHTML = cfg.draw(st);
+    el.querySelector('[data-out]').innerHTML = cfg.out(st);
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(cfg.goals, st, true);
+  };
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { st = cfg.init(); draw(); return; }
+    const b = e.target.closest('[data-s]');
+    if (b) { const k = b.dataset.s, [lo, hi] = cfg.lim(k, st); st[k] = Math.max(lo, Math.min(hi, st[k] + +b.dataset.v)); if (cfg.fix) cfg.fix(st); draw(); return; }
+    if (cfg.act && cfg.act(e, st)) draw();
+  });
+  draw();
+}
+const ctlRow = (...xs) => `<div class="row c">${xs.join('')}</div>`;
+const lab = t => `<span class="lbl">${t}</span>`;
+const sb = (attr, v, t, on, cls = 'btn') => `<button class="${cls}${on ? ' on' : ''}" data-${attr}="${v}">${t}</button>`;
+
+const cap = (n, t) => `<div class="figcap"><b>Fig. ${CH}.${n}</b> ${t}</div>`;
+const pp = (...xs) => xs.map((x, k) => `<span class="pp">(${['i', 'ii', 'iii', 'iv', 'v', 'vi'][k]}) ${x}</span>`).join('');
+/* a sum of terms with its signs: terms([[2, 'x'], [−1, 'y'], [3, '']]) is 2x − y + 3 */
+const terms = list => signed(list.filter(([c]) => c).map(([c, v]) => (c < 0 ? '−' : '') + (v && Math.abs(c) === 1 ? '' : d4(Math.abs(c))) + v)) || '0';
+/* the square root of a whole number, simplified */
+const rt = n => { let k = 1; for (let i = 2; i * i <= n; i++) while (n % (i * i) === 0) { n /= i * i; k *= i; } return n === 0 ? '0' : n === 1 ? String(k) : (k === 1 ? '' : k) + '√' + n; };
+const d2 = v => d4(Math.round(v * 100) / 100);
+const pt = (x, y) => `(${num(x)}, ${num(y)})`;
+/* buttons that set one value of an activity, and on/off buttons */
+const opts = (k, list, s) => list.map(o => { const [v, t] = Array.isArray(o) ? o : [o, typeof o === 'number' ? num(o) : o]; return `<button class="btn mth${String(s[k]) === String(v) ? ' on' : ''}" data-set="${k}" data-val="${v}">${t}</button>`; }).join('');
+const play = (el, cfg) => sim(el, { ...cfg, lim: k => cfg.lim[k], act: (e, s) => {
+  const b = e.target.closest('[data-set]'), f = e.target.closest('[data-flip]');
+  if (b) { const v = b.dataset.val; s[b.dataset.set] = v === '' || isNaN(+v) ? v : +v; } else if (f) { const A = s[f.dataset.flip], v = +f.dataset.val; s[f.dataset.flip] = A.includes(v) ? A.filter(x => x !== v) : [...A, v].sort((a, b) => a - b); } else return false;
+  if (cfg.fix) cfg.fix(s);
+  return true;
+} });
+/* a coordinate plane that shows x0..x1 and y0..y1 */
+function plane(x0, x1, y0, y1, H = 190, o = {}) {
+  const u = Math.min(392 / (x1 - x0), (H - 6) / (y1 - y0)), ox = 200 - (x0 + x1) / 2 * u, oy = H / 2 + (y0 + y1) / 2 * u, r = v => Math.round(v * 100) / 100, X = x => r(ox + x * u), Y = y => r(oy - y * u), lb = o.lb || 2;
+  let g = '';
+  for (let x = Math.ceil(x0); x <= x1; x++) g += ln(X(x), Y(y0), X(x), Y(y1), '#E8EDF3', 0.8);
+  for (let y = Math.ceil(y0); y <= y1; y++) g += ln(X(x0), Y(y), X(x1), Y(y), '#E8EDF3', 0.8);
+  g += ln(X(x0), Y(0), X(x1), Y(0), '#64748B', 1.3) + ln(X(0), Y(y0), X(0), Y(y1), '#64748B', 1.3);
+  for (let x = Math.ceil(x0); x <= x1; x++) if (x && x % lb === 0) g += T(X(x), Y(0) + 11, num(x), { fs: 9.5, c: '#64748B', w: 600 });
+  for (let y = Math.ceil(y0); y <= y1; y++) if (y && y % lb === 0 && Y(y) > 8 && Y(y) < H - 4) g += T(X(0) - 4, Y(y) + 3.5, num(y), { fs: 9.5, c: '#64748B', w: 600, a: 'end' });
+  const inside = (x, y) => x >= x0 - 1e-6 && x <= x1 + 1e-6 && y >= y0 - 1e-6 && y <= y1 + 1e-6;
+  return { u, X, Y, H, g,
+    seg: (a, b, c, d, col, w, dash) => ln(X(a), Y(b), X(c), Y(d), col, w, dash),
+    dot: (x, y, col, t = '', dx = 9, dy = -7) => `<circle cx="${X(x)}" cy="${Y(y)}" r="4.5" fill="${col}"/>` + (t ? T(X(x) + dx, Y(y) + dy, t, { c: col, fs: 13, a: dx < 0 ? 'end' : 'start' }) : ''),
+    /* the line ax + by + c = 0, cut off at the edges */
+    line: (a, b, c, col, w = 2.2, dash) => {
+      const p = [];
+      if (b) [x0, x1].forEach(x => { const y = -(a * x + c) / b; if (inside(x, y)) p.push([x, y]); });
+      if (a) [y0, y1].forEach(y => { const x = -(b * y + c) / a; if (inside(x, y)) p.push([x, y]); });
+      if (p.length < 2) return '';
+      const q = p.reduce((m, z) => (Math.hypot(z[0] - p[0][0], z[1] - p[0][1]) > Math.hypot(m[0] - p[0][0], m[1] - p[0][1]) ? z : m), p[0]);
+      return ln(X(p[0][0]), Y(p[0][1]), X(q[0]), Y(q[1]), col, w, dash);
+    },
+    /* a curve through many points; parts outside are left out */
+    path: (pts, col, w = 2.2, dash) => { let d = '', on = false; pts.forEach(([x, y]) => { if (isFinite(y) && isFinite(x) && inside(x, y)) { d += `${on ? 'L' : 'M'}${X(x)} ${Y(y)}`; on = true; } else on = false; }); return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`; } };
+}
+const many = (a, b, n, f) => Array.from({ length: n + 1 }, (_, i) => f(a + (b - a) * i / n));
+const svgP = (P, inner, aria) => `<svg viewBox="0 0 400 ${P.H}" class="pl" role="img" aria-label="${aria}">${P.g}${inner}</svg>`;
+const svgF = (h, inner, aria) => `<svg viewBox="0 0 400 ${h}" class="pl" role="img" aria-label="${aria}">${inner}</svg>`;
+const tabF = (rows, head = true) => `<table class="ktab">${rows.map((r, i) => `<tr>${r.map(c => (head && i === 0 ? `<th>${c}</th>` : `<td>${c}</td>`)).join('')}</tr>`).join('')}</table>`;
+
+const Lim = (to, body) => M(`<span class="lm">lim<i>${to}</i></span>${body}`);
+const dn = (v, k) => (v < 0 ? '−' : '') + Math.abs(v).toFixed(k);
+/* a graph with its own scale in each direction */
+function graph(x0, x1, y0, y1, H = 190, o = {}) {
+  const r = v => Math.round(v * 100) / 100, L = 26, R = 388, t = 8, b = H - 8, X = x => r(L + (x - x0) / (x1 - x0) * (R - L)), Y = y => r(b - (y - y0) / (y1 - y0) * (b - t)), ax = Math.max(Math.min(Y(0), b), t), ay = Math.max(Math.min(X(0), R), L), sx = o.sx || 1, sy = o.sy || 1;
+  let g = '';
+  for (let x = Math.ceil(x0 / sx) * sx; x <= x1 + 1e-9; x += sx) g += ln(X(x), t, X(x), b, '#E8EDF3', 0.8) + (Math.abs(x) > 1e-9 ? T(X(x), ax + 11, d4(x), { fs: 9.5, c: '#64748B', w: 600 }) : '');
+  for (let y = Math.ceil(y0 / sy) * sy; y <= y1 + 1e-9; y += sy) g += ln(L, Y(y), R, Y(y), '#E8EDF3', 0.8) + (Math.abs(y) > 1e-9 ? T(ay - 4, Y(y) + 3.5, d4(y), { fs: 9.5, c: '#64748B', w: 600, a: 'end' }) : '');
+  g += ln(L, ax, R, ax, '#64748B', 1.3) + ln(ay, t, ay, b, '#64748B', 1.3);
+  const ins = (x, y) => isFinite(y) && x >= x0 - 1e-9 && x <= x1 + 1e-9 && y >= y0 - 1e-9 && y <= y1 + 1e-9;
+  return { X, Y, H, g,
+    fn: (f, a, c, col, w = 2.4, d) => { let p = '', on = false; many(a, c, 240, x => [x, f(x)]).forEach(([x, y]) => { if (ins(x, y)) { p += `${on ? 'L' : 'M'}${X(x)} ${Y(y)}`; on = true; } else on = false; }); return `<path d="${p}" fill="none" stroke="${col}" stroke-width="${w}"${d ? ` stroke-dasharray="${d}"` : ''}/>`; },
+    seg: (a, p, c, q, col, w, d) => ln(X(a), Y(p), X(c), Y(q), col, w, d),
+    /* the line through (a, p) with slope m, cut at the edges */
+    tan: (a, p, m, col, w = 2.2, d) => { const xs = many(x0, x1, 400, x => x).filter(x => ins(x, p + m * (x - a))); return xs.length > 1 ? ln(X(xs[0]), Y(p + m * (xs[0] - a)), X(xs[xs.length - 1]), Y(p + m * (xs[xs.length - 1] - a)), col, w, d) : ''; },
+    dot: (x, y, col, open) => `<circle cx="${X(x)}" cy="${Y(y)}" r="4.8" fill="${open ? '#fff' : col}" stroke="${col}" stroke-width="2"/>` };
+}
+
+const FIGS = {
+  fall: h => { h.innerHTML = tabF([['from t = 2 to', '3', '2.5', '2.1', '2.01'], ['distance (m)', '25', '11.25', '2.05', '0.2005'], ['average speed (m/s)', '25', '22.5', '20.5', '20.05']]) + cap(1, `A stone falls ${M('5t²')} metres in t seconds. The averages close in on 20.`); },
+  hole: h => { const G = graph(-1, 4, 0, 6, 118); h.innerHTML = svgP(G, G.fn(x => x + 2, -1, 3.9, C_B) + G.seg(2, 0, 2, 4, C_F, 1.4, '4 3') + G.seg(0, 4, 2, 4, C_F, 1.4, '4 3') + G.dot(2, 4, C_B, true), 'The line y = x + 2 with the point at x = 2 missing') + cap(2, `${M('f(x) = (x² − 4)/(x − 2)')} has no value at 2, but its limit there is 4.`); },
+  jump: h => { const G = graph(-2, 3, -0.5, 3.5, 118); h.innerHTML = svgP(G, G.fn(x => x + 1, -1.5, 1, C_B) + G.fn(x => 4 - x, 1, 3, C_F) + G.dot(1, 2, C_B, true) + G.dot(1, 3, C_F), 'A graph that jumps from 2 to 3 at x = 1') + cap(3, 'From the left 2, from the right 3: there is no limit at 1.'); },
+  alg: h => { h.innerHTML = tabF([['Form at x = a', 'What to do'], ['polynomial', 'put x = a'], ['quotient, denominator not 0', 'put x = a'], [`quotient ${M('0/0')}`, `cancel the factor ${M('x − a')}, then try again`], [`quotient ${M('k/0, k ≠ 0')}`, 'no limit']]) + cap(4, 'Limits of polynomials and their quotients.'); },
+  pow: h => { const s = 74, d = 20, x = 160, y = 8; h.innerHTML = svgF(116, boxT(x, y + d, s, s, 'a²', { f: '#DBEAFE', s: C_B, c: C_B, rx: 0, m: 1, fs: 17 }) + boxT(x, y, s, d, 'a(x − a)', { f: '#FEF3C7', s: C_F, c: C_F, rx: 0, fs: 11.5, m: 1 }) + boxT(x + s, y, d, s + d, '', { f: '#FEF3C7', s: C_F, rx: 0 }) + T(x + s + d + 8, y + 52, 'x(x − a)', { c: C_F, m: 1, fs: 12.5, a: 'start' }) + T(x - 8, y + d + 42, 'a', { m: 1, fs: 15, a: 'end' }) + T(x + 47, 114, 'x', { m: 1, fs: 15 }), 'A square of side a inside a square of side x') + cap(5, `${M('x² − a² = (x + a)(x − a)')}: as ${M('x → a')} the strip has length near ${M('2a')}.`); },
+  sec: h => { const r = 92, t = 0.72, x = 130, y = 100, c = Math.cos(t), s = Math.sin(t); h.innerHTML = svgF(112, `<path d="M${x} ${y}L${x + r} ${y}L${x + r} ${y - r * Math.tan(t)}Z" fill="#FEF3C7" stroke="${C_F}" stroke-width="1.6"/><path d="M${x} ${y}L${x + r} ${y}A${r} ${r} 0 0 0 ${x + r * c} ${y - r * s}Z" fill="#DBEAFE" stroke="${C_B}" stroke-width="1.6"/><path d="M${x} ${y}L${x + r} ${y}L${x + r * c} ${y - r * s}Z" fill="#CCFBF1" stroke="${C_A}" stroke-width="1.6"/>` + T(x + 22, y - 5, 'x', { m: 1, fs: 15 }) + T(x + r + 7, y - 36, 'tan x', { m: 1, fs: 14, c: C_F, a: 'start' }) + T(x + 42, y + 11, '1', { m: 1, fs: 13 }), 'A triangle inside a sector inside a larger triangle') + cap(6, `Areas: ${M('(1/2) sin x < (1/2)x < (1/2) tan x')}, x in radians.`); },
+  tang: h => { const G = graph(-0.5, 3.2, -0.6, 4.2, 118), f = x => x * x / 2; h.innerHTML = svgP(G, G.fn(f, -0.5, 3.2, C_B) + G.tan(1, 0.5, 1.75, GR, 1.5) + G.tan(1, 0.5, 1.35, GR, 1.5) + G.tan(1, 0.5, 1, C_R, 2.4) + G.dot(2.5, f(2.5), GR) + G.dot(1.7, f(1.7), GR) + G.dot(1, 0.5, C_R), 'Chords of a curve turning into the tangent at a point') + cap(7, 'As the second point slides towards the first, the chord turns into the tangent.'); },
+  fder: h => { h.innerHTML = tabF([[M('f(x)'), M('f′(x)'), M('f(x)'), M('f′(x)')], [M('c'), M('0'), M('sin x'), M('cos x')], [M('x'), M('1'), M('cos x'), M('−sin x')], [M('xⁿ'), M('nxⁿ⁻¹'), M('tan x'), M('sec² x')]]) + cap(8, 'Derivatives worth knowing by heart.'); },
+  prod: h => { h.innerHTML = svgF(112, boxT(120, 30, 130, 66, 'uv', { f: '#DBEAFE', s: C_B, c: C_B, rx: 0, m: 1, fs: 18 }) + boxT(120, 12, 130, 18, 'u dv', { f: '#FEF3C7', s: C_F, c: C_F, rx: 0, m: 1, fs: 13 }) + boxT(250, 30, 26, 66, '', { f: '#CCFBF1', s: C_A, rx: 0 }) + boxT(250, 12, 26, 18, '', { f: '#FFE4E6', s: C_R, rx: 0 }) + T(284, 68, 'v du', { c: C_A, m: 1, fs: 14, a: 'start' }) + T(284, 24, 'du dv, very small', { c: C_R, fs: 11.5, a: 'start' }) + T(185, 110, 'u', { m: 1, fs: 15 }) + T(110, 68, 'v', { m: 1, fs: 15, a: 'end' }), 'A rectangle u by v that grows a little on two sides') + cap(9, `When u and v grow a little, ${M('uv')} gains the two strips.`); },
+  poly: h => { const G = graph(-2.2, 2.2, -3, 3, 118); h.innerHTML = svgP(G, G.fn(x => x ** 3 - 3 * x, -2.2, 2.2, C_B) + G.seg(-1.7, 2, -0.3, 2, C_R, 2.2) + G.seg(0.3, -2, 1.7, -2, C_R, 2.2) + G.dot(-1, 2, C_R) + G.dot(1, -2, C_R), 'The graph of x cubed minus 3x with its two horizontal tangents') + cap(10, `${M('f(x) = x³ − 3x')}: ${M('f′(x) = 3x² − 3')} is 0 at ${M('x = ±1')}.`); },
+};
+
+const HS = [1, 0.5, 0.1, 0.01, -0.01, -0.1, -0.5];
+const simFall = el => play(el, {
+  title: 'Speed at one instant', vb: 190, aria: 'The distance fallen against time, with a chord',
+  init: () => ({ t: 1, h: 1 }), lim: { t: [1, 3] },
+  ctl: s => ctlRow(lab(`instant ${M('t')}`), stepper('t', s.t)) + ctlRow(lab(M('h')), opts('h', HS.map(v => [v, num(v)]), s)),
+  draw: s => { const G = graph(0, 4, 0, 80, 190, { sy: 20 }), f = t => 5 * t * t; return G.g + G.fn(f, 0, 4, C_B) + G.tan(s.t, f(s.t), 10 * s.t + 5 * s.h, C_F, 2) + G.dot(s.t + s.h, f(s.t + s.h), C_F) + G.dot(s.t, f(s.t), C_R); },
+  out: s => { const v = 10 * s.t + 5 * s.h; return `From ${M(`t = ${s.t}`)} to ${M(d4(s.t + s.h))}: average speed ${M(`${d4(v)}`)} m/s<br>${M(`(5(t + h)² − 5t²)/h = 10t + 5h`)}, which closes in on ${M(`10t = ${10 * s.t}`)}.`; },
+  goals: [
+    { id: 'a1', text: `From ${M('t = 2')}, find an average speed of 25 m/s.`, test: s => s.t === 2 && s.h === 1, why: '(45 − 20)/1 = 25.' },
+    { id: 'a2', text: `At ${M('t = 2')}, get within 0.1 of the speed 20 m/s.`, test: s => s.t === 2 && Math.abs(5 * s.h) < 0.1, why: 'h = 0.01 gives 20.05, h = −0.01 gives 19.95.' },
+    { id: 'a3', text: 'Find an instant at which the speed is 30 m/s.', test: s => s.t === 3, why: '10t = 30.' },
+  ],
+});
+
+const FN = { a: ['x²', x => x * x, 4], b: ['(x² − 4)/(x − 2)', x => x + 2, null], c: ['x + 1, but f(2) = 1', x => x + 1, 1] };
+const simLim = el => play(el, {
+  title: 'Closing in on 2', vb: 180, aria: 'The graph near x = 2 with two points closing in from both sides',
+  init: () => ({ f: 'a', n: 0 }), lim: { n: [0, 4] },
+  ctl: s => ctlRow(opts('f', Object.keys(FN).map(k => [k, FN[k][0]]), s)) + ctlRow(lab(`distance from 2: ${M(String(1 / 10 ** s.n))}`), stepper('n', s.n)),
+  draw: s => { const [, f, v] = FN[s.f], G = graph(-1, 4, -1, 9, 180, { sy: 2 }), d = 1 / 10 ** s.n; return G.g + G.fn(f, -1, 4, C_B) + G.seg(2 - d, 0, 2 - d, f(2 - d), C_A, 1.6, '4 3') + G.seg(2 + d, 0, 2 + d, f(2 + d), C_F, 1.6, '4 3') + G.dot(2 - d, f(2 - d), C_A) + G.dot(2 + d, f(2 + d), C_F) + (v === f(2) ? '' : G.dot(2, f(2), C_B, true)) + (v !== null && v !== f(2) ? G.dot(2, v, C_B) : ''); },
+  out: s => { const [, f, v] = FN[s.f], d = 1 / 10 ** s.n, k = s.n + 1; return `${M(`f(${d4(2 - d)}) = ${d4(+f(2 - d).toFixed(8))}`)}, &nbsp;${M(`f(${d4(2 + d)}) = ${d4(+f(2 + d).toFixed(8))}`)}<br>${Lim('x → 2', `f(x) = ${f(2)}`)}, &nbsp;while ${v === null ? `${M('f(2)')} does not exist` : M(`f(2) = ${v}`)}.`; },
+  goals: [
+    { id: 'b1', text: 'Find the function that has a limit at 2 but no value there.', test: s => s.f === 'b', why: 'For x ≠ 2 it equals x + 2; at 2 it is 0/0.' },
+    { id: 'b2', text: 'Find the one whose limit and value at 2 are different.', test: s => s.f === 'c', why: 'The limit is 3, the value 1. The value at 2 plays no part in the limit.' },
+    { id: 'b3', text: `For ${M('x²')}, bring both values within 0.01 of 4.`, test: s => s.f === 'a' && s.n >= 3, why: '2.001² = 4.004001.' },
+  ],
+});
+
+const simSide = el => play(el, {
+  title: 'Two sides and a value', vb: 180, aria: 'A graph in two pieces that meet or jump at x = 1',
+  init: () => ({ c: 5, v: 1 }), lim: { c: [0, 6], v: [-1, 5] },
+  ctl: s => ctlRow(lab(`right piece ${M('−x + c')}, &nbsp;c`), stepper('c', s.c)) + ctlRow(lab(M('f(1)')), stepper('v', s.v)),
+  draw: s => { const G = graph(-2, 4, -2, 6, 180); return G.g + G.fn(x => x + 1, -2, 1, C_A) + G.fn(x => s.c - x, 1, 4, C_F) + G.dot(1, 2, C_A, true) + G.dot(1, s.c - 1, C_F, true) + G.dot(1, s.v, C_R); },
+  out: s => `${M('f(x) = x + 1')} for ${M('x < 1')}, ${M(`${s.c} − x`)} for ${M('x > 1')}<br>left limit ${M('2')}, right limit ${M(num(s.c - 1))}: ${s.c === 3 ? `the limit is ${M('2')}${s.v === 2 ? ', equal to the value: no break' : ', but the value is ' + M(num(s.v))}` : 'no limit at 1'}`,
+  goals: [
+    { id: 'c1', text: `Make the limit at 1 exist, with ${M('f(1) ≠ 2')}.`, test: s => s.c === 3 && s.v !== 2, why: 'Both sides approach 2 when c = 3, whatever f(1) is.' },
+    { id: 'c2', text: 'Close every gap in the graph.', test: s => s.c === 3 && s.v === 2, why: 'Left limit, right limit and value all equal 2.' },
+    { id: 'c3', text: 'Make the right limit 2 less than the left limit.', test: s => s.c === 1, why: 'c − 1 = 0.' },
+  ],
+});
+
+const fac = v => (v === 0 ? 'x' : `(x ${v < 0 ? '+' : '−'} ${Math.abs(v)})`);
+const simAlg = el => play(el, {
+  title: 'Does the zero cancel?', vb: 180, aria: 'The graph of the quotient near x = 2',
+  init: () => ({ p: 1, q: 3 }), lim: { p: [-4, 4], q: [-4, 4] },
+  ctl: s => ctlRow(lab(`numerator ${M('(x − p)(x − q)')}: &nbsp;p`), stepper('p', s.p), lab('q'), stepper('q', s.q)),
+  draw: s => { const G = graph(-3, 7, -10, 10, 180, { sy: 5 }), f = x => (x - s.p) * (x - s.q) / (x - 2), z = s.p === 2 || s.q === 2, o = s.p === 2 ? s.q : s.p; return G.g + G.seg(2, -10, 2, 10, GR, 1.2, '4 4') + (z ? G.fn(x => x - o, -3, 7, C_B) + G.dot(2, 2 - o, C_B, true) : G.fn(f, -3, 1.999, C_B) + G.fn(f, 2.001, 7, C_B)); },
+  out: s => { const z = s.p === 2 || s.q === 2, o = s.p === 2 ? s.q : s.p; return `${M(`f(x) = ${s.p === s.q ? fac(s.p) + '²' : fac(s.p) + fac(s.q)}/(x − 2)`)}, at 2: ${M(`${num((2 - s.p) * (2 - s.q))}/0`)}<br>${z ? Lim('x → 2', `f(x) = ${o === 0 ? '2' : `2 ${o < 0 ? '+' : '−'} ${Math.abs(o)}`} = ${num(2 - o)}`) : 'The numerator is not 0 at 2: the values grow without bound, no limit.'}`; },
+  goals: [
+    { id: 'd1', text: 'Make a limit exist at 2.', test: s => s.p === 2 || s.q === 2, why: 'The numerator must also have the factor x − 2.' },
+    { id: 'd2', text: 'Make the limit 5.', test: s => (s.p === 2 && s.q === -3) || (s.q === 2 && s.p === -3), why: '(x − 2)(x + 3)/(x − 2) = x + 3 → 5.' },
+    { id: 'd3', text: 'Make the limit 0.', test: s => s.p === 2 && s.q === 2, why: '(x − 2)²/(x − 2) = x − 2 → 0.' },
+  ],
+});
+
+const pw = (a, k) => (k === 0 ? '' : k === 1 ? a : a + SUP(k));
+const simPow = el => play(el, {
+  title: 'n equal terms', vb: 110, aria: 'The n terms left after cancelling x minus a',
+  init: () => ({ n: 3, a: 1 }), lim: { n: [1, 5], a: [1, 6] },
+  ctl: s => ctlRow(lab(M('n')), stepper('n', s.n), '<span style="width:0.6em"></span>', lab(M('a')), stepper('a', s.a)),
+  draw: s => { const w = 70, x0 = 200 - s.n * (w + 6) / 2; return range(0, s.n - 1).map(i => { const t = pw('x', s.n - 1 - i) + pw('a', i) || '1', x = x0 + i * (w + 6) + 3; return boxT(x, 10, w, 34, t, { s: C_B, c: C_B, m: 1, fs: 16, rx: 6 }) + ln(x + w / 2, 48, x + w / 2, 60, GR) + `<path d="M${x + w / 2} 66l-4 -8h8z" fill="${GR}"/>` + boxT(x, 70, w, 34, s.a ** (s.n - 1), { s: C_F, c: C_F, f: '#FEF3C7', m: 1, fs: 16, rx: 6 }) + (i ? T(x - 3, 32, '+', { fs: 13 }) + T(x - 3, 92, '+', { fs: 13 }) : ''); }).join(''); },
+  out: s => `${M(`(x${s.n > 1 ? SUP(s.n) : ''} − ${s.a ** s.n})/(x − ${s.a})`)} is the top row. Now let ${M(`x → ${s.a}`)}:<br>${M(`limit = ${s.n} × ${s.a}${SUP(s.n - 1)} = ${s.n * s.a ** (s.n - 1)}`)}`,
+  goals: [
+    { id: 'e1', text: 'Make the limit 12.', test: s => s.n * s.a ** (s.n - 1) === 12, why: '3 × 2² = 12, or 2 × 6 = 12.' },
+    { id: 'e2', text: 'Make the limit 32.', test: s => s.n * s.a ** (s.n - 1) === 32, why: '4 × 2³ = 32.' },
+    { id: 'e3', text: 'Find an n for which the limit does not depend on a.', test: s => s.n === 1, why: '(x − a)/(x − a) = 1.' },
+  ],
+});
+
+const simSin = el => play(el, {
+  title: 'Squeezing (sin x)/x', vb: 176, aria: 'A triangle, a sector and a larger triangle with the same angle x',
+  init: () => ({ d: 45 }), lim: {},
+  ctl: s => ctlRow(lab('angle'), opts('d', [60, 45, 30, 15, 5, 1].map(v => [v, v + '°']), s)),
+  draw: s => { const t = s.d * Math.PI / 180, r = 92, x = 130, y = 166, c = Math.cos(t), q = Math.sin(t); return `<path d="M${x} ${y}L${x + r} ${y}L${x + r} ${y - r * Math.tan(t)}Z" fill="#FEF3C7" stroke="${C_F}" stroke-width="1.6"/><path d="M${x} ${y}L${x + r} ${y}A${r} ${r} 0 0 0 ${x + r * c} ${y - r * q}Z" fill="#DBEAFE" stroke="${C_B}" stroke-width="1.6"/><path d="M${x} ${y}L${x + r} ${y}L${x + r * c} ${y - r * q}Z" fill="#CCFBF1" stroke="${C_A}" stroke-width="1.6"/>` + T(250, 40, 'sin x', { c: C_A, m: 1, fs: 15, a: 'start' }) + T(250, 62, 'x', { c: C_B, m: 1, fs: 15, a: 'start' }) + T(250, 84, 'tan x', { c: C_F, m: 1, fs: 15, a: 'start' }) + [q, t, Math.tan(t)].map((v, i) => T(308, 40 + 22 * i, v.toFixed(5), { m: 1, fs: 15, a: 'start' })).join(''); },
+  out: s => { const t = s.d * Math.PI / 180; return `${M(`x = ${t.toFixed(4)}`)} radians<br>${Mw(`cos x < (sin x)/x < 1: &nbsp;${Math.cos(t).toFixed(5)} < ${(Math.sin(t) / t).toFixed(5)} < 1`)}`; },
+  goals: [
+    { id: 'f1', text: `Bring ${M('(sin x)/x')} above 0.95.`, test: s => s.d <= 30, why: 'At 30° it is already 0.95493.' },
+    { id: 'f2', text: 'Bring it within 0.001 of 1.', test: s => s.d === 1, why: 'At 1° it is 0.99995; at 5° still 0.99873.' },
+    { id: 'f3', text: 'Make the large triangle twice the small one.', test: s => s.d === 60, why: '(tan x)/(sin x) = 1/(cos x) = 2 at 60°.' },
+  ],
+});
+
+const simTan = el => play(el, {
+  title: 'From chord to tangent', vb: 190, aria: 'The curve y = x squared with a chord through the point x = a',
+  init: () => ({ a: 1, h: 2 }), lim: { a: [-2, 2] },
+  ctl: s => ctlRow(lab(M('a')), stepper('a', s.a)) + ctlRow(lab(M('h')), opts('h', [2, 1, 0.5, 0.1, 0.01], s)),
+  draw: s => { const G = graph(-3, 4, -4, 16, 190, { sy: 4 }), f = x => x * x; return G.g + G.fn(f, -3, 4, C_B) + G.tan(s.a, f(s.a), 2 * s.a + s.h, C_F, 2.2) + G.dot(s.a + s.h, f(s.a + s.h), C_F) + G.dot(s.a, f(s.a), C_R); },
+  out: s => `slope of the chord ${M(`((a + h)² − a²)/h = 2a + h = ${d4(2 * s.a + s.h)}`)}<br>as ${M('h → 0')}: &nbsp;${M(`f′(${num(s.a)}) = 2a = ${num(2 * s.a)}`)}`,
+  goals: [
+    { id: 'g1', text: 'Make a chord of slope 3.', test: s => 2 * s.a + s.h === 3, why: '2a + h = 3: a = 1, h = 1.' },
+    { id: 'g2', text: 'Find the point where the tangent is horizontal, with a chord close to it.', test: s => s.a === 0 && s.h <= 0.1, why: 'f′(0) = 0.' },
+    { id: 'g3', text: `Come within 0.01 of ${M('f′(2)')}.`, test: s => s.a === 2 && s.h === 0.01, why: 'f′(2) = 4, and the chord has slope 4.01.' },
+  ],
+});
+
+const DF = { a: ['x²/2', x => x * x / 2, 'x', x => x], b: ['x³/6', x => x ** 3 / 6, 'x²/2', x => x * x / 2], c: ['sin x', Math.sin, 'cos x', Math.cos] };
+const simDer = el => play(el, {
+  title: 'Slope becomes a function', vb: 190, aria: 'A function with its tangent, and the slopes plotted as a second graph',
+  init: () => ({ f: 'a', t: 2 }), lim: { t: [-6, 6] },
+  ctl: s => ctlRow(lab(M('f(x) =')), opts('f', Object.keys(DF).map(k => [k, DF[k][0]]), s)) + ctlRow(lab(`${M(`x = ${d4(s.t / 2)}`)}, &nbsp;move`), stepper('t', s.t)),
+  draw: s => { const [, f, , g] = DF[s.f], x = s.t / 2, G = graph(-3.4, 3.4, -4.6, 4.6, 190, { sy: 2 }); return G.g + G.fn(f, -3.4, 3.4, C_B) + G.fn(g, -3.4, x, C_F, 2.2, '5 3') + G.seg(Math.max(-3.4, x - 1), f(x) - g(x) * (x - Math.max(-3.4, x - 1)), Math.min(3.4, x + 1), f(x) + g(x) * (Math.min(3.4, x + 1) - x), C_R, 2.4) + G.dot(x, f(x), C_R) + G.dot(x, g(x), C_F); },
+  out: s => { const [a, , b, g] = DF[s.f], x = s.t / 2, v = +g(x).toFixed(4); return `${M(`f(x) = ${a}, &nbsp;f′(x) = ${b}`)} (dashed)<br>at ${M(`x = ${d4(x)}`)} the slope is ${M(d4(v))}`; },
+  goals: [
+    { id: 'h1', text: `On ${M('x²/2')}, find the point with slope ${M('−1')}.`, test: s => s.f === 'a' && s.t === -2, why: 'f′(x) = x = −1.' },
+    { id: 'h2', text: `On ${M('sin x')}, find the point with slope exactly 1.`, test: s => s.f === 'c' && s.t === 0, why: 'cos 0 = 1.' },
+    { id: 'h3', text: `On ${M('x³/6')}, find a point with slope 2.`, test: s => s.f === 'b' && Math.abs(s.t) === 4, why: 'x²/2 = 2 gives x = ±2.' },
+  ],
+});
+
+const simProd = el => play(el, {
+  title: 'A rectangle that changes', vb: 150, aria: 'A rectangle u by v with strips for the change in u and v',
+  init: () => ({ u: 4, v: 3, p: 1, q: 1 }), lim: { u: [1, 6], v: [1, 6], p: [-3, 3], q: [-3, 3] },
+  ctl: s => ctlRow(lab(M('u')), stepper('u', s.u), lab(M('u′')), stepper('p', s.p)) + ctlRow(lab(M('v')), stepper('v', s.v), lab(M('v′')), stepper('q', s.q)),
+  draw: s => { const k = 19, x = 110, y = 138, U = s.u * k, V = s.v * k, a = s.p * 5, b = s.q * 5; return boxT(x, y - V, U, V, 'uv', { f: '#DBEAFE', s: C_B, c: C_B, rx: 0, m: 1 }) + (a ? boxT(a > 0 ? x + U : x + U + a, y - V, Math.abs(a), V, '', { f: a > 0 ? '#CCFBF1' : '#FFE4E6', s: a > 0 ? C_A : C_R, rx: 0 }) : '') + (b ? boxT(x, b > 0 ? y - V - b : y - V, U, Math.abs(b), '', { f: b > 0 ? '#FEF3C7' : '#FFE4E6', s: b > 0 ? C_F : C_R, rx: 0 }) : '') + T(x + U / 2, y + 12, 'u', { m: 1, fs: 15 }) + T(x - 9, y - V / 2 + 4, 'v', { m: 1, fs: 15 }); },
+  out: s => { const r = s.p * s.v + s.u * s.q, w = t => (t < 0 ? `(${num(t)})` : t); return `${M(`(uv)′ = u′v + uv′ = ${w(s.p)} × ${s.v} + ${s.u} × ${w(s.q)} = ${num(r)}`)}<br>${M(`(u/v)′ = (u′v − uv′)/v² = ${ft(fq(s.p * s.v - s.u * s.q, s.v ** 2))}`)}`; },
+  goals: [
+    { id: 'i1', text: `Make ${M('(uv)′ = 12')} with ${M('u′ = 1')} and ${M('v′ = 2')}.`, test: s => s.p === 1 && s.q === 2 && s.v + 2 * s.u === 12, why: 'v + 2u = 12: u = 4, v = 4, for example.' },
+    { id: 'i2', text: 'Let u grow while the area, at this moment, stays the same.', test: s => s.p > 0 && s.p * s.v + s.u * s.q === 0, why: 'v must shrink so that uv′ = −u′v.' },
+    { id: 'i3', text: `Let both grow with ${M('(u/v)′ = 0')}.`, test: s => s.p > 0 && s.q > 0 && s.p * s.v === s.u * s.q, why: 'u′/u = v′/v: both grow in the same proportion.' },
+  ],
+});
+
+const simPoly = el => play(el, {
+  title: 'Term by term', vb: 190, aria: 'A cubic and its derivative',
+  init: () => ({ a: 0, b: 1, c: 2 }), lim: { a: [-1, 1], b: [-3, 3], c: [-4, 4] },
+  ctl: s => ctlRow(stepper('a', s.a), lab(M('x³ +')), stepper('b', s.b), lab(M('x² +')), stepper('c', s.c), lab(M('x'))),
+  draw: s => { const G = graph(-3, 3, -8, 8, 190, { sy: 4 }); return G.g + G.fn(x => s.a * x ** 3 + s.b * x * x + s.c * x, -3, 3, C_B, 2.6) + G.fn(x => 3 * s.a * x * x + 2 * s.b * x + s.c, -3, 3, C_F, 2, '5 3'); },
+  out: s => { const v = 3 * s.a + 2 * s.b + s.c; return `${M(`f(x) = ${terms([[s.a, 'x³'], [s.b, 'x²'], [s.c, 'x']])}`)}<br>${M(`f′(x) = ${terms([[3 * s.a, 'x²'], [2 * s.b, 'x'], [s.c, '']])}`)} (dashed), &nbsp;${M(`f′(1) = ${num(v)}`)}`; },
+  goals: [
+    { id: 'j1', text: `Make ${M('f′(x) = 6x − 4')}.`, test: s => s.a === 0 && s.b === 3 && s.c === -4, why: 'f(x) = 3x² − 4x.' },
+    { id: 'j2', text: `Make ${M('f′(x) = 3x² − 3')}.`, test: s => s.a === 1 && s.b === 0 && s.c === -3, why: 'f(x) = x³ − 3x.' },
+    { id: 'j3', text: `With an ${M('x³')} term, make the derivative positive everywhere.`, test: s => s.a === 1 && 4 * s.b ** 2 - 12 * s.c < 0, why: '3x² + 2bx + c has no root when b² < 3c: for example x³ + x.' },
+  ],
+});
+
+const EXERCISE = [
+  [
+    { q: `Find${pp(Lim('x → 3', '(x² − 2x)'), Lim('x → 1', '(x² + 4)/(x + 4)'))}`, ans: `(i) ${M('9 − 6 = 3')}. (ii) ${M('5/5 = 1')}.` },
+    { q: `Find ${Lim('x → 3', '(x² − x − 6)/(x − 3)')}.`, ans: `${M('(x − 3)(x + 2)/(x − 3) = x + 2')}: the limit is 5.` },
+    { q: `Find ${Lim('x → 3', '(x³ − 27)/(x² − 9)')}.`, ans: `Divide both by ${M('x − 3')}: ${M('(3 × 3²)/(2 × 3) = 27/6 = 9/2')}.` },
+    { q: `Find ${Lim('x → 0', '(√(4 + x) − 2)/x')}.`, steps: [`Multiply above and below by ${M('√(4 + x) + 2')}: the numerator becomes ${M('4 + x − 4 = x')}.`, `${M('1/(√(4 + x) + 2) → 1/4')}.`] },
+    { q: `Find ${Lim('x → 2', '(x⁵ − 32)/(x³ − 8)')}.`, ans: `${M('(5 × 2⁴)/(3 × 2²) = 80/12 = 20/3')}.` },
+  ],
+  [
+    { q: `Find ${Lim('x → 0', '(sin 5x)/(3x)')}.`, ans: `${M('(5/3) × (sin 5x)/(5x) → 5/3')}.` },
+    { q: `Find ${Lim('x → 0', '(1 − cos 4x)/x²')}.`, ans: `${M('1 − cos 4x = 2 sin² 2x')}, so the quotient is ${M('8 × ((sin 2x)/(2x))² → 8')}.` },
+    { q: `Find ${Lim('x → 0', '(tan 3x)/(sin 2x)')}.`, ans: `${M('(3/2) × (tan 3x)/(3x) × (2x)/(sin 2x) → 3/2')}.` },
+    { q: `Does ${M('f(x) = |x − 1|/(x − 1)')} have a limit at 1?`, ans: `For ${M('x > 1')} it is 1, for ${M('x < 1')} it is ${M('−1')}. The one-sided limits differ: no limit.` },
+    { q: `${M('f(x) = kx + 1')} for ${M('x < 3')} and ${M('f(x) = x² − 5')} for ${M('x > 3')}. For which k does f have a limit at 3?`, ans: `${M('3k + 1 = 4')}, so ${M('k = 1')}.` },
+  ],
+  [
+    { q: `Find the derivative of ${M('x² + 3x')} from the definition.`, ans: `${M('[(x + h)² + 3(x + h) − x² − 3x]/h = 2x + h + 3 → 2x + 3')}.` },
+    { q: `Find the derivative of ${M('1/(x + 1)')} from the definition.`, steps: [`${M('1/(x + h + 1) − 1/(x + 1) = −h/[(x + h + 1)(x + 1)]')}.`, `Divide by h and let ${M('h → 0')}: ${M('−1/(x + 1)²')}.`] },
+    { q: `Differentiate${pp(M('4x³ − 5x² + 7'), M('(x + 2)(x² − 1)'))}`, ans: `(i) ${M('12x² − 10x')}. (ii) ${M('(x² − 1) + (x + 2)(2x) = 3x² + 4x − 1')}.` },
+    { q: `Differentiate ${M('(2x + 1)/(x − 3)')}.`, ans: `${M('[2(x − 3) − (2x + 1)]/(x − 3)² = −7/(x − 3)²')}.` },
+    { q: `Differentiate${pp(M('x sin x'), M('tan x'))}`, steps: [`(i) ${M('sin x + x cos x')}.`, `(ii) ${M('(sin x/cos x)′ = (cos² x + sin² x)/cos² x = 1/cos² x = sec² x')}.`] },
+  ],
+  [
+    { q: `A point on a line is at ${M('s = t³ − 6t² + 9t')} metres after t seconds. When is it at rest?`, ans: `${M('s′ = 3t² − 12t + 9 = 3(t − 1)(t − 3)')}: at ${M('t = 1')} and ${M('t = 3')}.` },
+    { q: `Find the tangent to ${M('y = x² − 4x')} at the point where ${M('x = 3')}.`, ans: `Point ${M('(3, −3)')}, slope ${M('2 × 3 − 4 = 2')}: ${M('y = 2x − 9')}.` },
+    { q: `At which points of ${M('y = x³ − 12x')} is the tangent parallel to the x-axis?`, ans: `${M('3x² − 12 = 0')}, ${M('x = ±2')}: the points ${M('(2, −16)')} and ${M('(−2, 16)')}.` },
+    { q: 'How fast does the area of a circle grow with its radius, when the radius is 5 cm?', ans: `${M('A = πr²')}, ${M('A′ = 2πr = 10π')} cm² per cm.` },
+    { q: `Show from the definition that the derivative of ${M('cos x')} is ${M('−sin x')}.`, steps: [`${M('cos(x + h) − cos x = −2 sin(x + h/2) sin(h/2)')}.`, `Divide by h: ${M('−sin(x + h/2) × (sin(h/2))/(h/2)')}.`, `As ${M('h → 0')} the last factor tends to 1, and the limit is ${M('−sin x')}.`] },
+  ],
+];
+
+function exercisePage(body, part) {
+  const start = EXERCISE.slice(0, part).reduce((n, g) => n + g.length, 1);
+  body.innerHTML = `${part === 0 ? '<h2 class="pt">Exercise</h2>' : ''}<ol class="exl" start="${start}">${EXERCISE[part].map((x, k) =>
+    `<li data-x="${k}"><div>${x.q}</div><button class="sol-b">${x.steps ? 'Solution' : 'Answer'}</button><div class="sol" hidden></div></li>`).join('')}</ol>`;
+  body.addEventListener('click', e => {
+    const li = e.target.closest('li[data-x]'); if (!li) return;
+    const x = EXERCISE[part][+li.dataset.x], box = li.querySelector('.sol'), btn = li.querySelector('.sol-b');
+    let shown = +(box.dataset.n || 0);
+    if (e.target.closest('.sol-b')) {
+      if (!box.hidden) { box.hidden = true; btn.classList.remove('on'); markOpen(body); return; }
+      box.hidden = false; btn.classList.add('on'); if (!shown) shown = 1;
+    } else if (e.target.closest('[data-more]')) shown++;
+    else if (e.target.closest('[data-all]')) shown = x.steps.length;
+    else return;
+    box.dataset.n = shown;
+    box.innerHTML = x.steps
+      ? x.steps.slice(0, shown).map(s => `<p class="st">${s}</p>`).join('') +
+        (shown < x.steps.length ? `<div class="nx"><button data-more>Next step ▸</button><button data-all>Show all</button></div>` : '')
+      : x.ans;
+    reveal(box);
+  });
+}
+
+/* =====================================================================
+   Content
+   ===================================================================== */
+const res = (head, body) => `<div class="res"><div class="res-h"><span class="res-k">▶</span><span><span class="res-t">Result</span> &nbsp;${head}</span></div><div class="res-b">${body}</div></div>`;
+const exm = (t, h = 'Example') => `<div class="ex"><div class="ex-h">${h}</div><p>${t}</p></div>`;
+
+const sections = [
+  { n: '12.1', t: 'Speed at an Instant', toc: 'Speed at an instant', fig: 'fall',
+    left: `<ul class="facts"><li><b>Average speed</b> over a stretch of time is distance divided by time.</li><li>At one instant no time passes and no distance is covered: ${M('0/0')}. So we take shorter and shorter stretches and see where the averages are heading.</li></ul>
+      <div data-fig></div>
+      <ul class="facts"><li>That number is the speed at the instant. It is the first example of a <b>derivative</b>.</li></ul>`,
+    quick: { q: `A stone falls ${M('5t²')} metres in t seconds. Its average speed over the first 3 seconds is`, o: ['30 m/s', '45 m/s', '15 m/s', '5 m/s'], a: 2, w: '45 m in 3 s.' }, sim: simFall },
+  { n: '12.2', t: 'Limit', toc: 'Limit', fig: 'hole',
+    left: `<div class="def"><p>If the values ${M('f(x)')} come as close as we like to a number l when x is near enough to a, but not equal to a, then l is the <b>limit</b> of f at a: ${Lim('x → a', 'f(x) = l')}.</p></div>
+      <div data-fig></div>
+      <ul class="facts"><li>The value ${M('f(a)')} plays no part. It may be different, or missing.</li></ul>`,
+    quick: { q: `${Lim('x → 5', '(x² − 25)/(x − 5)')} is`, o: ['10', '0', 'not defined', '5'], a: 0, w: 'It equals x + 5 for x ≠ 5.' }, sim: simLim },
+  { n: '12.3', t: 'One-Sided Limits', toc: 'One-sided limits', fig: 'jump',
+    left: `<div class="def"><p>Using only ${M('x < a')} gives the <b>left limit</b>, ${Lim('x → a⁻', 'f(x)')}; using only ${M('x > a')} the <b>right limit</b>, ${Lim('x → a⁺', 'f(x)')}. The limit exists when both exist and are equal.</p></div>
+      <div data-fig></div>
+      ${exm(`${M('f(x) = |x|/x')}: the left limit at 0 is ${M('−1')}, the right limit is 1, so there is no limit at 0.`)}`,
+    quick: { q: `${M('f(x) = 2x')} for ${M('x < 1')}, ${M('f(x) = 3 − x')} for ${M('x ≥ 1')}. The limit at 1 is`, o: ['1', '3', 'does not exist', '2'], a: 3, w: 'Both sides give 2.' }, sim: simSide },
+  { n: '12.4', t: 'Rules for Limits', toc: 'Rules for limits', fig: 'alg',
+    left: `<ul class="facts"><li>If f and g have limits at a, the limit of ${M('f + g, f − g, fg')} is the sum, difference, product of the limits; for ${M('f/g')} the quotient, if the limit of g is not 0.</li></ul>
+      <div data-fig></div>
+      ${exm(`${Lim('x → 2', '(x² + x − 6)/(x² − 4)')}: cancel ${M('x − 2')} to get ${M('(x + 3)/(x + 2) → 5/4')}.`)}`,
+    quick: { q: `${Lim('x → 1', '(x² − 3x + 2)/(x − 1)')} is`, o: ['0', '−1', '1', 'does not exist'], a: 1, w: 'It equals x − 2 for x ≠ 1.' }, sim: simAlg },
+  { n: '12.5', t: 'A Limit for Powers', toc: 'A limit for powers', fig: 'pow',
+    left: `${res(`For a natural number n, &nbsp;${Lim('x → a', '(xⁿ − aⁿ)/(x − a) = naⁿ⁻¹')}`, `<p>${Mw('xⁿ − aⁿ = (x − a)(xⁿ⁻¹ + xⁿ⁻²a + … + xaⁿ⁻² + aⁿ⁻¹)')}.</p><p>After cancelling, n terms are left, and each tends to ${M('aⁿ⁻¹')}.</p>`)}
+      <div data-fig></div>
+      <ul class="facts"><li>For ${M('a > 0')} the formula also holds when n is any fraction or negative number.</li></ul>
+      ${exm(`${Lim('x → 1', '(x¹⁵ − 1)/(x¹⁰ − 1)')} ${M('= 15/10 = 3/2')}: divide above and below by ${M('x − 1')}.`)}`,
+    quick: { q: `${Lim('x → 2', '(x³ − 8)/(x − 2)')} is`, o: ['8', '6', '12', '4'], a: 2, w: '3 × 2².' }, sim: simPow },
+  { n: '12.6', t: 'Limits of Trigonometric Functions', toc: 'Limits of trigonometric functions', fig: 'sec',
+    left: `${res(`With x in radians, &nbsp;${Lim('x → 0', '(sin x)/x = 1')}`, `<p>For ${M('0 < x < π/2')}, divide ${M('sin x < x < tan x')} by ${M('sin x')}: ${M('1 < x/(sin x) < 1/(cos x)')}.</p><p>So ${M('cos x < (sin x)/x < 1')}. As ${M('x → 0')}, ${M('cos x → 1')}, and the middle has no other choice: the <b>sandwich theorem</b>. For ${M('x < 0')} the quotient is the same as for ${M('−x')}.</p>`)}
+      <div data-fig></div>
+      <ul class="facts"><li>${Lim('x → 0', '(1 − cos x)/x = 0')}, since ${M('1 − cos x = 2 sin²(x/2)')}.</li></ul>
+      ${exm(`${M('(sin 4x)/x = 4 × (sin 4x)/(4x) → 4')}.`)}`,
+    quick: { q: `${Lim('x → 0', '(sin 3x)/(sin 2x)')} is`, o: ['1', '3/2', '2/3', '0'], a: 1, w: '3x/(2x), times two factors that tend to 1.' }, sim: simSin },
+  { n: '12.7', t: 'Derivative at a Point', toc: 'Derivative at a point', fig: 'tang',
+    left: `<div class="def"><p>The <b>derivative</b> of f at a is ${M('f′(a) =')} ${Lim('h → 0', '(f(a + h) − f(a))/h')}, if this limit exists.</p></div>
+      <div data-fig></div>
+      <ul class="facts"><li>The quotient is the slope of a chord; the limit is the slope of the <b>tangent</b>.</li><li>It is also the rate at which ${M('f(x)')} changes at ${M('x = a')}.</li></ul>`,
+    quick: { q: `For ${M('f(x) = x²')}, ${M('f′(5)')} is`, o: ['25', '5', '2', '10'], a: 3, w: '(10h + h²)/h → 10.' }, sim: simTan },
+  { n: '12.8', t: 'Derivative as a Function', toc: 'Derivative as a function', fig: 'fder',
+    left: `<div class="def"><p>Finding the derivative at every x gives a new function, ${M('f′(x) =')} ${Lim('h → 0', '(f(x + h) − f(x))/h')}, also written ${M('dy/dx')}. Finding it from this limit is called working from <b>first principles</b>.</p></div>
+      <div data-fig></div>
+      ${exm(`${M('f(x) = 1/x')}: ${Mw('(1/(x + h) − 1/x)/h = −1/(x(x + h)) → −1/x²')}.`)}`,
+    quick: { q: `The derivative of ${M('x⁷')} is`, o: [M('7x⁶'), M('6x⁷'), M('7x⁸'), M('x⁶')], a: 0, w: 'n xⁿ⁻¹ with n = 7.' }, sim: simDer },
+  { n: '12.9', t: 'Rules for Derivatives', toc: 'Rules for derivatives', fig: 'prod',
+    left: `${res(`${M('(u ± v)′ = u′ ± v′')}, &nbsp;${M('(uv)′ = u′v + uv′')}, &nbsp;${M('(u/v)′ = (u′v − uv′)/v²')}`, `<p>Product: ${Mw('u(x + h)v(x + h) − u(x)v(x) = [u(x + h) − u(x)]v(x + h) + u(x)[v(x + h) − v(x)]')}.</p><p>Divide by h and let ${M('h → 0')}; ${M('v(x + h) → v(x)')}. The quotient rule follows in the same way.</p>`)}
+      <div data-fig></div>
+      ${exm(`${M('(x² sin x)′ = 2x sin x + x² cos x')}.`)}`,
+    quick: { q: `The derivative of ${M('x cos x')} is`, o: [M('−sin x'), M('cos x + x sin x'), M('cos x − x sin x'), M('−x sin x')], a: 2, w: '1 × cos x + x × (−sin x).' }, sim: simProd },
+  { n: '12.10', t: 'Derivatives of Polynomials', toc: 'Derivatives of polynomials', fig: 'poly',
+    left: `<ul class="facts"><li>Differentiate term by term: ${M('(cxⁿ)′ = cnxⁿ⁻¹')}, and a constant term gives 0.</li></ul>
+      <div data-fig></div>
+      <ul class="facts"><li>Where ${M('f′(x) > 0')} the graph rises; where ${M('f′(x) < 0')} it falls.</li></ul>
+      ${exm(`${M('f(x) = 2x⁴ − 5x² + x − 8')}: ${M('f′(x) = 8x³ − 10x + 1')}.`)}`,
+    quick: { q: `For ${M('f(x) = 3x² − 5x + 9')}, ${M('f′(1)')} is`, o: ['7', '1', '−5', '6'], a: 1, w: '6x − 5 at x = 1.' }, sim: simPoly },
+];
+
+const summaryHTML = `<h2 class="pt">Summary</h2>
+  <ul class="sumlist">
+    <li>A limit at a looks at values near a, never at a itself.</li>
+    <li>It exists when the left and right limits are equal.</li>
+    <li>For ${M('0/0')}, cancel the common factor first.</li>
+    <li>${M('(xⁿ − aⁿ)/(x − a) → naⁿ⁻¹')} as ${M('x → a')}; &nbsp;${M('(sin x)/x → 1')} as ${M('x → 0')}.</li>
+    <li>${M('f′(x)')} is the limit of ${M('(f(x + h) − f(x))/h')} as ${M('h → 0')}: slope of the tangent, rate of change.</li>
+    <li>${M('(xⁿ)′ = nxⁿ⁻¹')}, ${M('(sin x)′ = cos x')}, ${M('(cos x)′ = −sin x')}.</li>
+    <li>${M('(uv)′ = u′v + uv′')}; &nbsp;${M('(u/v)′ = (u′v − uv′)/v²')}.</li>
+  </ul>`;
+const OPENER = `<div class="opener"><div class="op-k">Chapter 12</div><div class="op-t" style="font-size:min(2.6em, 10vw)">Limits and Derivatives</div>
+    <svg viewBox="0 0 400 140" class="vz" style="max-height:9em;margin:0.3em 0 0.8em" aria-hidden="true">${(() => { const G = graph(-0.4, 4, -0.8, 5, 140), f = x => 0.3 * x * x + 0.3; return ln(26, G.Y(0), 388, G.Y(0), '#64748B') + G.fn(f, -0.4, 3.9, C_B, 2.8) + G.tan(2, f(2), 2.1, '#CBD5E1', 1.8) + G.tan(2, f(2), 1.65, '#CBD5E1', 1.8) + G.tan(2, f(2), 1.2, C_R, 2.6) + G.dot(2, f(2), C_R); })()}</svg>
+    <p class="op-p">A speedometer shows a speed at every instant, yet in an instant no distance is covered. The way out is the idea of a limit: not what happens at a point, but what is approached near it. From it comes the derivative, which gives the speed of any change and the slope of any smooth curve.</p></div>`;
+const ENDSVG = `<svg viewBox="0 0 130 70" style="width:7em" aria-hidden="true"><path d="M8 62Q66 62 112 6" fill="none" stroke="${C_B}" stroke-width="2.6"/>${ln(28, 66, 116, 22, C_R, 2.2)}<circle cx="71" cy="44" r="4.5" fill="${C_R}"/></svg>`;
+
+const REFS = `<h2 class="pt">References</h2><ol class="refs"><li><i>Mathematics: Textbook for Class XI</i>, Chapter 12 “Limits and Derivatives”. National Council of Educational Research and Training (NCERT), New Delhi. Reprint 2026–27.</li></ol>`;
+const ENDPAGE = `<div class="opener" style="align-items:center;text-align:center">${ENDSVG}
+  <div class="op-k" style="margin-top:0.6em">End of Chapter 12</div>
+  <div class="row c" style="margin-top:0.8em"><button class="btn" data-go="0">Chapter contents</button><a class="btn" href="intermediate-maths-11.html#p4" style="text-decoration:none">Book contents</a></div></div>`;
+const SEC_GOALS = Object.fromEntries([...'abcdefghij'].map((c, k) => [k, [1, 2, 3].map(i => c + i)]));
+
+
+
+
+
+
+/* =====================================================================
+   Assemble pages
+   ===================================================================== */
+const pages = [];
+pages.push({ kind: 'toc' });
+pages.push({ kind: 'opener' });
+sections.forEach(s => { pages.push({ kind: 'concept', s }); pages.push({ kind: 'explore', s }); });
+pages.push({ kind: 'summary' });
+EXERCISE.forEach((_, part) => pages.push({ kind: 'ex', part }));
+pages.push({ kind: 'refs' });
+pages.push({ kind: 'end' });
+
+let book = $('#book');
+const wrap = $('#bookWrap');
+const STOP = 'button, input, select, textarea, a, label, [data-interactive], .row, .sel, .steps, .two, .qc, .qcard, .toc, .goals, .grid, .tiles, .out, .opt, .res, .exl';
+
+/* result blocks open and close on a click anywhere in the block */
+wrap.addEventListener('click', e => {
+  const r = e.target.closest('.res'); if (!r) return;
+  r.classList.toggle('open');
+  if (r.classList.contains('open')) reveal(r); else markOpen(r.closest('.pbody'));
+});
+
+pages.forEach((p, i) => {
+  const page = document.createElement('div');
+  page.className = 'page';
+  const inner = document.createElement('div');
+  inner.className = 'page-in';
+  const isLeft = i % 2 === 0;
+  let rh = '<span>&nbsp;</span>';
+  if (p.kind === 'concept' || p.kind === 'explore') rh = isLeft ? '<span>Chapter 12 · Limits and Derivatives</span><span></span>' : `<span></span><span>${p.s.n} ${p.s.t}</span>`;
+  else if (p.kind === 'summary' || p.kind === 'ex') rh = isLeft ? '<span>Chapter 12 · Limits and Derivatives</span><span></span>' : `<span></span><span>${p.kind === 'ex' ? 'Exercise' : 'Summary'}</span>`;
+  inner.innerHTML = `<div class="rh">${rh}</div><div class="pbody"></div><div class="pfoot">${p.kind === 'toc' || p.kind === 'opener' || p.kind === 'end' ? '&nbsp;' : i + 1}</div>`;
+  const body = inner.querySelector('.pbody');
+  page.appendChild(inner);
+  book.appendChild(page);
+
+  if (p.kind === 'toc') {
+    const sum = pages.findIndex(q => q.kind === 'summary'), ref = pages.findIndex(q => q.kind === 'refs');
+    body.innerHTML = `<h1 class="cover-t">Contents</h1>
+      <ol class="toc">
+        <li class="toc-ch"><button data-go="1"><span class="tk"></span><span class="tn">12</span><span class="tl">Limits and Derivatives</span><span class="dl"></span><span class="tp">3</span></button></li>
+        ${sections.map((s, k) => `<li><button data-go="${2 + 2 * k}"><span class="tk" data-tick="${k}"></span><span class="tn">${s.n}</span><span class="tl">${s.toc}</span><span class="dl"></span><span class="tp">${3 + 2 * k}</span></button></li>`).join('')}
+        <li><button data-go="${sum}"><span class="tk" data-tick="q"></span><span class="tn"></span><span class="tl">Summary and exercise</span><span class="dl"></span><span class="tp">${sum + 1}</span></button></li>
+        <li class="toc-ch"><button data-go="${ref}"><span class="tk"></span><span class="tn"></span><span class="tl">References</span><span class="dl"></span><span class="tp">${ref + 1}</span></button></li>
+      </ol>`;
+  } else if (p.kind === 'opener') {
+    body.innerHTML = OPENER;
+  } else if (p.kind === 'concept') {
+    const s = p.s;
+    body.innerHTML = `<h2 class="pt"><span class="pn">${s.n}</span>${s.t}</h2>${s.left}<div class="grow"></div><div data-q></div>`;
+    const f = body.querySelector('[data-fig]');
+    if (f && FIGS[s.fig]) { f.className = 'fig'; FIGS[s.fig](f); }
+    if (s.quick) quick(body.querySelector('[data-q]'), s.quick);
+  } else if (p.kind === 'explore') {
+    p.s.sim(body);
+    (p.s.more || []).forEach(q => { const d = document.createElement('div'); body.appendChild(d); quick(d, q); });
+  } else if (p.kind === 'summary') {
+    body.innerHTML = summaryHTML;
+  } else if (p.kind === 'ex') {
+    exercisePage(body, p.part);
+  } else if (p.kind === 'refs') {
+    body.innerHTML = REFS;
+  } else if (p.kind === 'end') {
+    body.innerHTML = ENDPAGE;
+  }
+  page.addEventListener('mousedown', e => { if (e.target.closest(STOP)) e.stopPropagation(); });
+  page.addEventListener('touchstart', e => { if (e.target.closest(STOP)) e.stopPropagation(); }, { passive: true });
+});
+
+const pageEls = [...book.querySelectorAll('.page')];
+window.bookNav = { kind: 'chapter', ch: '12', title: "Limits and Derivatives", pageEls, kinds: pages.map(p => p.kind + (p.kind === 'ex' ? p.part : '')), secs: sections.map(s => [s.n, s.t]) };
+const secGoals = SEC_GOALS;
+refreshContents = () => {
+  sections.forEach((s, k) => {
+    const t = pageEls[0].querySelector(`[data-tick="${k}"]`); if (!t) return;
+    const pg = 2 + 2 * k, seen = progress.visited[pg] || progress.visited[pg + 1];
+    t.textContent = secGoals[k] ? (secGoals[k].every(g => progress.goals[g]) ? '✓' : (seen ? '·' : '')) : (seen ? '✓' : '');
+  });
+  const q = pageEls[0].querySelector('[data-tick="q"]');
+  if (q) q.textContent = pages.some((p, k) => p.kind === 'ex' && progress.visited[k]) ? '✓' : '';
+};
+refreshContents();
+
+/* =====================================================================
+   Page-turn engine and sizing
+   ===================================================================== */
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const coarse = window.matchMedia('(pointer: coarse)').matches;
+const hashPage = (() => { const m = /^#p(\d+)$/.exec(location.hash); return m ? Math.min(Math.max(+m[1] - 1, 0), pages.length - 1) : 0; })();
+let pageFlip = null, flipState = 'read', fitW = 0, fitH = 0, fitTop = 0;
+
+/* size the book to the space it has (window, rotated phone or full screen) and fit one type size to every page */
+function layout() {
+const availW = wrap.clientWidth - 24;
+/* on phones (upright or turned) the site header scrolls away and the book fills the screen below its controls */
+const small = window.innerWidth < 700 || window.innerHeight < 560;
+const top = small ? $('.book-topbar').offsetHeight : Math.max(wrap.getBoundingClientRect().top + window.scrollY, 0);
+const availH = window.innerHeight - top - 14;
+/* two pages side by side only on a wide screen that is not taller than it is wide; otherwise one large page */
+const portrait = availW < 1076 || availH > availW;
+let pw, ph, fs;
+if (portrait) {
+  pw = Math.min(availW, 760); ph = Math.max(Math.min(availH, 1150), small ? 340 : 520);
+  fs = Math.max(14.5, Math.min(18.5, pw / 23, ph / 32));
+} else {
+  pw = Math.min(Math.floor(availW / 2), 960); ph = Math.max(Math.min(availH, 1240, Math.round(pw * 1.42)), 500);
+  fs = Math.max(14.5, Math.min(23, pw / 38, ph / 34));
+}
+fitW = wrap.clientWidth; fitH = window.innerHeight; fitTop = top;
+book.style.setProperty('--fs', fs.toFixed(2) + 'px');
+book.style.width = '100%';
+book.style.maxWidth = (portrait ? pw : pw * 2) + 'px';
+book.style.height = ph + 'px';
+/* one type size for the whole book: the largest at which every page fits, with a line to spare */
+{
+  const all = pageEls;
+  const need = (pg, f) => {
+    pg.style.cssText = `position:absolute;left:-9999px;top:0;visibility:hidden;width:${pw}px;height:${ph}px`;
+    const b = pg.querySelector('.pbody');
+    pg.querySelector('.page-in').style.fontSize = f + 'px';
+    const room = b.clientHeight; b.style.flex = 'none'; b.style.height = 'auto';
+    const r = b.scrollHeight / (room - f * 0.6);
+    b.style.flex = ''; b.style.height = ''; pg.style.cssText = '';
+    return r;
+  };
+  /* measure with every proof and solution closed, and diagrams at their base size */
+  book.classList.add('measuring');
+  all.forEach(pg => pg.querySelector('.page-in').style.removeProperty('--vzh'));
+  let f = fs * 1.1;
+  const floor = Math.min(fs * 0.8, 13.5);
+  const most = pg => (pg.querySelector('[data-ctl]') ? 0.9 : 1);
+  while (f > floor && all.some(pg => need(pg, f) > most(pg))) f -= 0.1;
+  /* a very small screen: rather than overflow, the page grows a little taller than the screen */
+  while (ph < 1600 && all.some(pg => need(pg, f) > most(pg))) ph += 16;
+  book.style.height = ph + 'px';
+  all.forEach(pg => { pg.querySelector('.page-in').style.fontSize = f + 'px'; });
+  /* a page with room to spare lets its diagrams grow into it, keeping two lines free for answers that appear */
+  all.forEach(pg => {
+    if (!pg.querySelector('.vz')) return;
+    let h = 12.5;
+    const inn = pg.querySelector('.page-in');
+    while (h < 19) { inn.style.setProperty('--vzh', (h + 0.5) + 'em'); if (need(pg, f) > (pg.querySelector('[data-ctl]') ? 0.88 : 0.94)) break; h += 0.5; }
+    inn.style.setProperty('--vzh', h + 'em');
+  });
+  book.classList.remove('measuring');
+}
+
+return { pw, ph, portrait, availW };
+}
+
+function build(start) {
+  const { pw, ph, portrait, availW } = layout();
+  pageFlip = new St.PageFlip(book, {
+    width: pw, height: ph, size: 'stretch',
+    /* in single-page mode the minimum must exceed half the available width, or the library shows two narrow pages */
+    minWidth: portrait ? Math.min(pw, Math.ceil(availW / 2) + 1) : Math.floor(pw * 0.9), maxWidth: pw,
+    minHeight: 300, maxHeight: ph,
+    usePortrait: true, showCover: false, autoSize: true,
+    mobileScrollSupport: true, disableFlipByClick: true, showPageCorners: false,
+    flippingTime: reduce ? 350 : 850, maxShadowOpacity: 0.45, startPage: start,
+  });
+  pageFlip.loadFromHTML(pageEls);
+  /* the library turns a page by faking a tap on a page corner; on one-page (phone) screens the back corner lies off the page,
+     so the no-turn-on-tap guard dropped every backward turn and left a backward jump half done. Lift the guard for deliberate turns only. */
+  ['flipNext', 'flipPrev', 'flip'].forEach(k => {
+    const f = pageFlip[k].bind(pageFlip);
+    pageFlip[k] = (...a) => { const s = pageFlip.getSettings(); s.disableFlipByClick = false; try { f(...a); } finally { s.disableFlipByClick = true; } };
+  });
+  window.pageFlip = pageFlip;
+  flipState = 'read';
+  pageFlip.on('flip', e => onPage(e.data));
+  pageFlip.on('changeOrientation', () => { sideClasses(); onPage(pageFlip.getCurrentPageIndex()); });
+  pageFlip.on('changeState', e => { flipState = e.data; });
+  sideClasses();
+  onPage(pageFlip.getCurrentPageIndex());
+}
+
+/* re-fit in place, keeping the open page and every activity as it is (a reload would also leave full screen) */
+function rebuild() {
+  if (flipState !== 'read') { setTimeout(rebuild, 300); return; }
+  const cur = pageFlip.getCurrentPageIndex();
+  pageFlip.destroy();
+  book = document.createElement('div'); book.id = 'book';
+  wrap.appendChild(book);
+  pageEls.forEach(el => { el.removeAttribute('style'); el.className = 'page'; book.appendChild(el); });
+  build(cur);
+}
+
+function sideClasses() {
+  const land = pageFlip.getOrientation() === 'landscape';
+  pageEls.forEach((el, i) => { el.classList.toggle('left', land && i % 2 === 0); el.classList.toggle('right', !land || i % 2 === 1); });
+}
+function onPage(i) {
+  const n = pages.length, land = pageFlip.getOrientation() === 'landscape';
+  const l = land ? i - (i % 2) : i;
+  $('#pageCounter').textContent = land && l + 1 < n ? `${l + 1}–${l + 2} / ${n}` : `${l + 1} / ${n}`;
+  [l, land ? l + 1 : l].forEach(k => { if (k < n) progress.visited[k] = true; });
+  save(); refreshContents();
+  history.replaceState(null, '', '#p' + (i + 1));
+  if (window.bookNav && bookNav.onPage) bookNav.onPage(i);
+}
+build(hashPage);
+
+$('#btnNext').addEventListener('click', () => pageFlip.flipNext('bottom'));
+$('#btnPrev').addEventListener('click', () => pageFlip.flipPrev('bottom'));
+$('#btnToc').addEventListener('click', () => pageFlip.flip(0, 'bottom'));
+wrap.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) pageFlip.flip(+g.dataset.go, 'bottom'); });
+document.addEventListener('keydown', e => {
+  if ((e.target.closest && e.target.closest('input, textarea, select')) || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFull(); return; }
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); pageFlip.flipNext('bottom'); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); pageFlip.flipPrev('bottom'); }
+  else if (e.key === 'Home') { e.preventDefault(); pageFlip.flip(0, 'bottom'); }
+});
+
+function canScroll(t, dy) {
+  for (let n = t; n && n !== wrap; n = n.parentElement) {
+    if (n.scrollHeight > n.clientHeight + 2) {
+      const oy = getComputedStyle(n).overflowY;
+      if ((oy === 'auto' || oy === 'scroll') && ((dy > 0 && n.scrollTop + n.clientHeight < n.scrollHeight - 1) || (dy < 0 && n.scrollTop > 0))) return true;
+    }
+  }
+  return false;
+}
+let wheelAcc = 0, wheelLock = 0;
+wrap.addEventListener('wheel', e => {
+  if (e.ctrlKey) return;
+  const d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+  if (canScroll(e.target, d)) return;
+  e.preventDefault();
+  const now = Date.now();
+  if (now < wheelLock || flipState !== 'read') { wheelAcc = 0; return; }
+  wheelAcc += d;
+  if (Math.abs(wheelAcc) > 40) { wheelAcc > 0 ? pageFlip.flipNext('bottom') : pageFlip.flipPrev('bottom'); wheelAcc = 0; wheelLock = now + (reduce ? 450 : 1000); }
+}, { passive: false });
+
+/* when the window, the phone's orientation or full screen changes the space, fit the book again */
+let rT;
+function refit(force) {
+  clearTimeout(rT);
+  rT = setTimeout(() => {
+    const hTol = coarse && !force ? 140 : 24;   /* phone address bars change the height while scrolling */
+    const small = window.innerWidth < 700 || window.innerHeight < 560;
+    const top = small ? $('.book-topbar').offsetHeight : Math.max(wrap.getBoundingClientRect().top + window.scrollY, 0);
+    if (force || Math.abs(wrap.clientWidth - fitW) > 24 || Math.abs(window.innerHeight - fitH) > hTol || Math.abs(top - fitTop) > 8) rebuild();
+  }, 250);
+}
+window.addEventListener('resize', () => refit(false));
+/* the site header can settle a moment after the book (web fonts); check once more */
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => refit(false));
+window.addEventListener('load', () => refit(false));
+/* on a phone, open with the book's controls at the top of the screen */
+if (window.innerWidth < 700 || window.innerHeight < 560) requestAnimationFrame(() => $('.book-topbar').scrollIntoView({ block: 'start' }));
+window.addEventListener('orientationchange', () => refit(true));
+
+/* full screen: the book takes the whole screen; where the browser has no full-screen mode (iPhone), the site header is hidden instead */
+const root = document.documentElement;
+const fsOn = () => document.fullscreenElement || document.webkitFullscreenElement;
+const btnFull = $('#btnFull');
+function setFocus(on) {
+  document.body.classList.toggle('focus', on);
+  btnFull.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+  btnFull.title = on ? 'Exit full screen (F or Esc)' : 'Full screen (F)';
+  if (on) window.scrollTo(0, 0);
+  refit(true);
+}
+function toggleFull() {
+  if (document.body.classList.contains('focus')) {
+    if (fsOn()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else setFocus(false);
+  } else {
+    setFocus(true);
+    const req = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (req) { const p = req.call(root); if (p && p.catch) p.catch(() => {}); }
+  }
+}
+btnFull.addEventListener('click', toggleFull);
+['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => { if (!fsOn() && document.body.classList.contains('focus')) setFocus(false); else refit(true); }));
+})();
+</script>
+<script src="assets/js/intmath-nav.js?v=1"></script>
+</body>
+</html>

@@ -151,7 +151,14 @@ const $ = s => document.querySelector(s);
    --------------------------------------------------------------------- */
 const SETS = 'intermediate-maths-sets.html', REL = 'intermediate-maths-relations.html', TRIG = 'intermediate-maths-trigonometry.html', CPLX = 'intermediate-maths-complex.html', INEQ = 'intermediate-maths-inequalities.html',
   PERM = 'intermediate-maths-permutations.html', BINOM = 'intermediate-maths-binomial.html',
-  SEQ = 'intermediate-maths-sequences.html';
+  SEQ = 'intermediate-maths-sequences.html', LINE = 'intermediate-maths-lines.html', CONIC = 'intermediate-maths-conics.html', SPACE = 'intermediate-maths-space.html',
+  LIMIT = 'intermediate-maths-limits.html', STAT = 'intermediate-maths-statistics.html', PROB = 'intermediate-maths-probability.html';
+const probSecs = ['Outcomes and events', 'Kinds of events', 'Algebra of events', 'Exclusive and exhaustive events', 'The axioms of probability', 'Equally likely outcomes', 'Probability of A or B', 'Probability of not A', 'Counting with combinations'];
+const statSecs = ['Spread and range', 'Mean deviation about the mean', 'Mean deviation about the median', 'Frequency distributions', 'Variance and standard deviation', 'Variance from frequencies', 'Shifting and scaling', 'Comparing two sets'];
+const limitSecs = ['Speed at an instant', 'Limit', 'One-sided limits', 'Rules for limits', 'A limit for powers', 'Limits of trigonometric functions', 'Derivative at a point', 'Derivative as a function', 'Rules for derivatives', 'Derivatives of polynomials'];
+const spaceSecs = ['Axes and planes in space', 'Coordinates of a point', 'Octants', 'Distance between two points', 'Distance from an axis', 'Using distances'];
+const conicSecs = ['Sections of a cone', 'Circle', 'Circle: the expanded form', 'Parabola', 'Parabola: four positions', 'Ellipse', 'Equation of an ellipse', 'Hyperbola', 'Equation of a hyperbola', 'Eccentricity'];
+const lineSecs = ['Slope of a line', 'Slope and angle', 'Parallel and perpendicular', 'Angle between two lines', 'Point and slope', 'Slope and intercept', 'Intercept form', 'The general equation', 'Distance from a line', 'Distance between parallel lines'];
 const seqSecs = ['Sequences', 'Terms from earlier terms', 'Series', 'Arithmetic progressions', 'Geometric progressions',
   'Sum of n terms of a G.P.', 'Infinite G.P.', 'Geometric mean', 'A.M. and G.M.', 'Growing and shrinking'];
 const binomSecs = ['Squares and cubes of a + b', 'One letter from each bracket', 'From one power to the next', 'The binomial theorem', 'Using the theorem',
@@ -186,14 +193,20 @@ const CHAPTERS = [
     secs: binomSecs.map((s, k) => [`7.${k + 1}`, s, `${BINOM}#p${3 + 2 * k}`]).concat([['', 'Summary', `${BINOM}#p21`], ['', 'Exercise', `${BINOM}#p22`]]) },
   { n: 8, t: 'Sequences and Series', href: SEQ + '#p2',
     secs: seqSecs.map((s, k) => [`8.${k + 1}`, s, `${SEQ}#p${3 + 2 * k}`]).concat([['', 'Summary', `${SEQ}#p23`], ['', 'Exercise', `${SEQ}#p24`]]) },
-  { n: 9, t: 'Straight Lines', secs: [['9.1', 'Introduction'], ['9.2', 'Slope of a Line'], ['9.3', 'Various Forms of the Equation of a Line'], ['9.4', 'Distance of a Point From a Line']] },
-  { n: 10, t: 'Conic Sections', secs: [['10.1', 'Introduction'], ['10.2', 'Sections of a Cone'], ['10.3', 'Circle'], ['10.4', 'Parabola'], ['10.5', 'Ellipse'], ['10.6', 'Hyperbola']] },
-  { n: 11, t: 'Introduction to Three Dimensional Geometry', secs: [['11.1', 'Introduction'], ['11.2', 'Coordinate Axes and Coordinate Planes in Three Dimensional Space'], ['11.3', 'Coordinates of a Point in Space'], ['11.4', 'Distance between Two Points']] },
-  { n: 12, t: 'Limits and Derivatives', secs: [['12.1', 'Introduction'], ['12.2', 'Intuitive Idea of Derivatives'], ['12.3', 'Limits'], ['12.4', 'Limits of Trigonometric Functions'], ['12.5', 'Derivatives']] },
-  { n: 13, t: 'Statistics', secs: [['13.1', 'Introduction'], ['13.2', 'Measures of Dispersion'], ['13.3', 'Range'], ['13.4', 'Mean Deviation'], ['13.5', 'Variance and Standard Deviation']] },
-  { n: 14, t: 'Probability', secs: [['14.1', 'Event'], ['14.2', 'Axiomatic Approach to Probability']] },
+  { n: 9, t: 'Straight Lines', href: LINE + '#p2',
+    secs: lineSecs.map((s, k) => [`9.${k + 1}`, s, `${LINE}#p${3 + 2 * k}`]).concat([['', 'Summary', `${LINE}#p23`], ['', 'Exercise', `${LINE}#p24`]]) },
+  { n: 10, t: 'Conic Sections', href: CONIC + '#p2',
+    secs: conicSecs.map((s, k) => [`10.${k + 1}`, s, `${CONIC}#p${3 + 2 * k}`]).concat([['', 'Summary', `${CONIC}#p23`], ['', 'Exercise', `${CONIC}#p24`]]) },
+  { n: 11, t: 'Introduction to Three Dimensional Geometry', href: SPACE + '#p2',
+    secs: spaceSecs.map((s, k) => [`11.${k + 1}`, s, `${SPACE}#p${3 + 2 * k}`]).concat([['', 'Summary', `${SPACE}#p15`], ['', 'Exercise', `${SPACE}#p16`]]) },
+  { n: 12, t: 'Limits and Derivatives', href: LIMIT + '#p2',
+    secs: limitSecs.map((s, k) => [`12.${k + 1}`, s, `${LIMIT}#p${3 + 2 * k}`]).concat([['', 'Summary', `${LIMIT}#p23`], ['', 'Exercise', `${LIMIT}#p24`]]) },
+  { n: 13, t: 'Statistics', href: STAT + '#p2',
+    secs: statSecs.map((s, k) => [`13.${k + 1}`, s, `${STAT}#p${3 + 2 * k}`]).concat([['', 'Summary', `${STAT}#p19`], ['', 'Exercise', `${STAT}#p20`]]) },
+  { n: 14, t: 'Probability', href: PROB + '#p2',
+    secs: probSecs.map((s, k) => [`14.${k + 1}`, s, `${PROB}#p${3 + 2 * k}`]).concat([['', 'Summary', `${PROB}#p21`], ['', 'Exercise', `${PROB}#p22`]]) },
 ];
-const contentsPages = [[1], [2], [3], [4, 5], [6, 7], [8], [9, 10, 11], [12, 13, 14]];
+const contentsPages = [[1], [2], [3], [4, 5], [6, 7], [8, 9], [10, 11], [12, 13], [14]];
 
 function chapterHTML(c) {
   const ready = !!c.href;
@@ -206,7 +219,7 @@ function chapterHTML(c) {
 }
 
 /* ---------------------------------------------------------------------
-   Pages: cover · title · preface · contents ×6 · notation ×4 · glossary ×6 · back cover (an even count)
+   Pages: cover · title · preface · contents ×9 · notation ×7 · glossary ×12 · back cover (an even count)
    --------------------------------------------------------------------- */
 const pages = [];
 pages.push({ hard: true, html: '<div data-cover></div>' });
@@ -220,13 +233,45 @@ pages.push({ foot: 'Preface', html: `<div class="ph">Preface</div><div class="pr
     <p>Most ideas in Class XI mathematics are easier to understand in a picture than in a paragraph, and easier still in a picture you can change. This book gives every idea such a picture.</p>
     <p>It is written for students reading on their own and for teachers in class. It covers the Class XI syllabus, with chapters in the order of the NCERT textbook so that the two can be used together; the explanations, figures, activities and problems are my own.</p>
     <p>Each section takes two facing pages: the idea, with a figure and an example, on the left, and an activity with a few tasks on the right. Boxes labelled Result open to show the proof. Each chapter ends with a summary and an exercise with worked solutions.</p>
-    <p>Chapters are added one at a time; corrections and suggestions are welcome.</p>
+    <p>Corrections and suggestions are welcome.</p>
     <div class="ack-h">Acknowledgements</div>
     <p class="ack">I thank my wife for her patience and support, my parents for everything they have given me, and my friends for their encouragement.</p>
     <div class="sig">Rishikant Rajdeepak<small>Pune, 2026</small></div></div>` });
 /* back matter: symbols and terms, each linked to the section that defines it (section c.n is page 2n + 1 of chapter c's book);
    a plain number n means section 1.n */
-const BOOKS = { 1: SETS, 2: REL, 3: TRIG, 4: CPLX, 5: INEQ, 6: PERM, 7: BINOM, 8: SEQ };
+const BOOKS = { 1: SETS, 2: REL, 3: TRIG, 4: CPLX, 5: INEQ, 6: PERM, 7: BINOM, 8: SEQ, 9: LINE, 10: CONIC, 11: SPACE, 12: LIMIT, 13: STAT, 14: PROB };
+const NOTATION14 = [
+  ['S', 'sample space', '14.1'],
+  ['A ∪ B, A ∩ B, A′', 'A or B, A and B, not A', '14.3'],
+  ['P(A)', 'probability of the event A', '14.5'],
+  ['n(A)/n(S)', 'P(A) for equally likely outcomes', '14.6'],
+];
+const NOTATION13 = [
+  ['x̄', 'mean of the observations', '13.2'],
+  ['M.D.(a)', 'mean deviation about a', '13.2'],
+  ['fᵢ, N', 'frequency of xᵢ; total frequency', '13.4'],
+  ['σ², σ', 'variance, standard deviation', '13.5'],
+];
+const NOTATION12 = [
+  ['x → a', 'x tends to a', '12.2'],
+  ['x → a⁻, x → a⁺', 'x tends to a from the left, from the right', '12.3'],
+  ['f′(a)', 'derivative of f at a', '12.7'],
+  ['f′(x), dy/dx', 'derivative of f, of y = f(x)', '12.8'],
+];
+const NOTATION11 = [
+  ['(x, y, z)', 'coordinates of a point in space', '11.2'],
+  ['I to VIII', 'the eight octants', '11.3'],
+];
+const NOTATION10 = [
+  ['a, b, c', 'half axes and centre-to-focus distance of an ellipse or hyperbola', '10.7'],
+  ['e', 'eccentricity: c/a, or PF/PM', '10.10'],
+];
+const NOTATION9 = [
+  ['m', 'slope of a line: tan θ', '9.2'],
+  ['c', 'y-intercept in y = mx + c', '9.6'],
+  ['a, b', 'intercepts in x/a + y/b = 1', '9.7'],
+  ['Ax + By + C = 0', 'general equation of a line', '9.8'],
+];
 const NOTATION8 = [
   ['aₙ', 'nth term of a sequence', '8.1'],
   ['Sₙ', 'sum of the first n terms', '8.3'],
@@ -392,6 +437,55 @@ const GLOSSARY = [
   ['Geometric progression', 'G.P.: each term multiplies by a fixed r', '8.5'],
   ['Common ratio', 'r = aₙ₊₁/aₙ in a G.P.', '8.5'],
   ['Geometric mean', '√(ab), for positive a and b', '8.8'],
+  ['Slope', '(y₂ − y₁)/(x₂ − x₁) for two points of a line', '9.1'],
+  ['Collinear points', 'points on one line', '9.1'],
+  ['Inclination', 'angle of a line with the positive x-axis', '9.2'],
+  ['y-intercept', 'where a line meets the y-axis', '9.6'],
+  ['x-intercept', 'where a line meets the x-axis', '9.6'],
+  ['Intercept form', 'x/a + y/b = 1', '9.7'],
+  ['General equation of a line', 'Ax + By + C = 0', '9.8'],
+  ['Double cone', 'swept out by a line turning about a line it crosses', '10.1'],
+  ['Conic section', 'the curve in which a plane cuts a double cone', '10.1'],
+  ['Circle', 'points at a fixed distance from the centre', '10.2'],
+  ['Radius', 'distance from the centre to the circle', '10.2'],
+  ['Parabola', 'points equally far from focus and directrix', '10.4'],
+  ['Directrix', 'the fixed line of a parabola', '10.4'],
+  ['Focus', 'the fixed point of a conic', '10.4'],
+  ['Vertex of a parabola', 'where the axis meets it', '10.5'],
+  ['Latus rectum', 'chord through a focus, at right angles to the axis', '10.5'],
+  ['Ellipse', 'points with a constant sum of distances from two foci', '10.6'],
+  ['Major axis', 'the longest chord of an ellipse, length 2a', '10.6'],
+  ['Hyperbola', 'points with a constant difference of distances from two foci', '10.8'],
+  ['Eccentricity', 'e = c/a = PF/PM', '10.10'],
+  ['Coordinate planes', 'the xy-, yz- and zx-planes', '11.1'],
+  ['Octant', 'one of the eight parts of space between the planes', '11.3'],
+  ['Sphere', 'points at a fixed distance from a point in space', '11.6'],
+  ['Average speed', 'distance divided by time', '12.1'],
+  ['Limit', 'the number f(x) comes close to as x comes near a', '12.2'],
+  ['Left limit', 'limit using only x < a', '12.3'],
+  ['Right limit', 'limit using only x > a', '12.3'],
+  ['Sandwich theorem', 'a function between two with the same limit has that limit', '12.6'],
+  ['Derivative', 'limit of (f(x + h) − f(x))/h as h → 0', '12.7'],
+  ['Tangent to a curve', 'the limit of the chords through a point', '12.7'],
+  ['First principles', 'finding a derivative from the limit itself', '12.8'],
+  ['Product rule', '(uv)′ = u′v + uv′', '12.9'],
+  ['Quotient rule', '(u/v)′ = (u′v − uv′)/v²', '12.9'],
+  ['Measure of dispersion', 'a number for the spread of data', '13.1'],
+  ['Range of data', 'largest value minus smallest', '13.1'],
+  ['Mean deviation', 'mean distance of the data from a number', '13.2'],
+  ['Median', 'the middle value of ordered data', '13.3'],
+  ['Variance', 'mean of the squared deviations, σ²', '13.5'],
+  ['Standard deviation', 'σ, the square root of the variance', '13.5'],
+  ['Random experiment', 'one whose result cannot be foretold', '14.1'],
+  ['Sample space', 'the set of all outcomes', '14.1'],
+  ['Event', 'a subset of the sample space', '14.1'],
+  ['Simple event', 'an event with one outcome', '14.2'],
+  ['Compound event', 'an event with several outcomes', '14.2'],
+  ['Impossible event', 'the empty set', '14.2'],
+  ['Sure event', 'the whole sample space', '14.2'],
+  ['Mutually exclusive events', 'no two can occur together', '14.4'],
+  ['Exhaustive events', 'at least one must occur', '14.4'],
+  ['Probability', 'a number from 0 to 1 for each event', '14.5'],
 ];
 GLOSSARY.sort((a, b) => a[0].localeCompare(b[0]));
 const ntab = (rows, ch) => `<div class="bm-ch">${ch}</div><table class="ntab"><tbody>${rows.map(([s, m, n]) => `<tr><td>${s}</td><td>${m}</td><td>${sec(n)}</td></tr>`).join('')}</tbody></table>`;
@@ -400,9 +494,11 @@ const notation2HTML = `<div class="bm">${ntab(NOTATION2, 'Chapter 2 · Relations
 const notation3HTML = `<div class="bm">${ntab(NOTATION3, 'Chapter 3 · Trigonometric Functions')}</div>`;
 const notation3bHTML = `<div class="bm">${ntab(NOTATION4, 'Chapter 4 · Complex Numbers and Quadratic Equations')}</div>`;
 const notation4HTML = `<div class="bm">${ntab(NOTATION5, 'Chapter 5 · Linear Inequalities')}${ntab(NOTATION6, 'Chapter 6 · Permutations and Combinations')}${ntab(NOTATION7, 'Chapter 7 · Binomial Theorem')}${ntab(NOTATION8, 'Chapter 8 · Sequences and Series')}</div>`;
+const notation5HTML = `<div class="bm">${ntab(NOTATION9, 'Chapter 9 · Straight Lines')}${ntab(NOTATION10, 'Chapter 10 · Conic Sections')}${ntab(NOTATION11, 'Chapter 11 · Introduction to Three Dimensional Geometry')}</div>`;
+const notation6HTML = `<div class="bm">${ntab(NOTATION12, 'Chapter 12 · Limits and Derivatives')}${ntab(NOTATION13, 'Chapter 13 · Statistics')}${ntab(NOTATION14, 'Chapter 14 · Probability')}</div>`;
 const glist = rows => `<ul class="gl">${rows.map(([t, d, n]) => `<li><b>${t}</b><span class="gd">${d}</span><span class="gs">${sec(n)}</span></li>`).join('')}</ul>`;
 /* GPAGES glossary pages; the first also carries the heading, so it takes two fewer terms */
-const GPAGES = 7, GPER = (GLOSSARY.length + 2) / GPAGES;
+const GPAGES = 12, GPER = (GLOSSARY.length + 2) / GPAGES;
 const GCUT = Array.from({ length: GPAGES + 1 }, (_, k) => (k === 0 ? 0 : k === GPAGES ? GLOSSARY.length : Math.round(k * GPER) - 2));
 const glossaryPages = GCUT.slice(0, -1).map((c, k) => `${k === 0 ? '<div class="ph">Glossary</div>' : ''}<div class="bm">${glist(GLOSSARY.slice(c, GCUT[k + 1]))}</div>`);
 
@@ -415,6 +511,8 @@ pages.push({ foot: 'Notation', html: notation2HTML });
 pages.push({ foot: 'Notation', html: notation3HTML });
 pages.push({ foot: 'Notation', html: notation3bHTML });
 pages.push({ foot: 'Notation', html: notation4HTML });
+pages.push({ foot: 'Notation', html: notation5HTML });
+pages.push({ foot: 'Notation', html: notation6HTML });
 glossaryPages.forEach((html, k) => pages.push(k === 0 ? { foot: 'Glossary', id: 'glossary', html } : { foot: 'Glossary', html }));
 pages.push({ hard: true, back: true, html: `<div class="back">
     <p>Fourteen chapters. Every definition with a picture, every picture something you can move.</p>
@@ -456,7 +554,7 @@ book.querySelectorAll('.page').forEach(pg => {
   if (!b) return;
   pg.style.cssText = `position:absolute;left:-9999px;top:0;visibility:hidden;width:${pw}px;height:${ph}px`;
   let f = fs;
-  while (b.scrollHeight > b.clientHeight + 2 && f > fs * 0.8) { f -= 0.25; inn.style.fontSize = f + 'px'; }
+  while (b.scrollHeight > b.clientHeight && f > fs * 0.8) { f -= 0.25; inn.style.fontSize = f + 'px'; }
   pg.style.cssText = '';
 });
 
@@ -464,7 +562,8 @@ const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hashPage = (() => { const m = /^#p(\d+)$/.exec(location.hash); return m ? Math.min(Math.max(+m[1] - 1, 0), pages.length - 1) : 0; })();
 const pageFlip = new St.PageFlip(book, {
   width: pw, height: ph, size: 'stretch',
-  minWidth: Math.ceil(pw * 0.55), maxWidth: pw, minHeight: 300, maxHeight: ph,
+  /* in single-page mode the minimum must exceed half the available width, or the library shows two narrow pages */
+  minWidth: portrait ? Math.min(pw, Math.ceil(availW / 2) + 1) : Math.ceil(pw * 0.55), maxWidth: pw, minHeight: 300, maxHeight: ph,
   usePortrait: true, showCover: true, autoSize: true,
   mobileScrollSupport: true, disableFlipByClick: true, showPageCorners: false,
   flippingTime: reduce ? 350 : 900, maxShadowOpacity: 0.45, startPage: hashPage,
@@ -486,7 +585,7 @@ window.bookNav = { kind: 'home', pageEls,
   export: { contents: FIRST_CONTENTS, notationPage: pages.findIndex(p => p.id === 'notation'), glossaryPage: pages.findIndex(p => p.id === 'glossary'),
     chapters: CHAPTERS.map(c => ({ n: c.n, t: c.t, file: c.href ? c.href.split('#')[0] : null, secs: c.secs.map(s => [s[0], s[1], s[2] || null]) })),
     glossary: GLOSSARY.map(([t, d, n]) => [t, d, ...secRef(n)]),
-    notation: [NOTATION, NOTATION2, NOTATION3, NOTATION4, NOTATION5, NOTATION6, NOTATION7, NOTATION8].flatMap(rows => rows.map(([s, m, n]) => [s, m, ...secRef(n)])) } };
+    notation: [NOTATION, NOTATION2, NOTATION3, NOTATION4, NOTATION5, NOTATION6, NOTATION7, NOTATION8, NOTATION9, NOTATION10, NOTATION11, NOTATION12, NOTATION13, NOTATION14].flatMap(rows => rows.map(([s, m, n]) => [s, m, ...secRef(n)])) } };
 function sideClasses() {
   const land = pageFlip.getOrientation() === 'landscape';
   /* with a stand-alone cover, odd pages sit on the left */

@@ -8,12 +8,14 @@
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-KFVC3ZDESG"></script>
   <script>
+    window['ga-disable-G-KFVC3ZDESG'] = /[?&]ghost\b/.test(location.search);   /* the hidden copy used for a page turn is not a visit */
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-KFVC3ZDESG');
   </script>
 
+  <link rel="expect" href="#bookEnd" blocking="render" />   <!-- show the page only once the book is built -->
   <link rel="stylesheet" href="assets/css/style.css" />
   <link rel="stylesheet" href="assets/css/pages.css" />
   <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
@@ -312,7 +314,7 @@
 
 <script src="assets/js/intmath-book.js?v=cb656bfb80"></script>
 <script src="assets/js/intmath-x/ch12.js?v=a35d116ae8"></script>
-<script src="assets/js/intmath-x.js?v=052c5d3799"></script>
+<script src="assets/js/intmath-x.js?v=89d18988e9"></script>
 <script>
 (() => {
 'use strict';
@@ -1252,5 +1254,6 @@ btnFull.addEventListener('click', toggleFull);
 })();
 </script>
 <script src="assets/js/intmath-nav.js?v=0040be8695"></script>
+<i id="bookEnd" hidden></i>
 </body>
 </html>

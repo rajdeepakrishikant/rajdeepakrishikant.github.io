@@ -18,6 +18,11 @@ const GROUPS = { mcq: 'Multiple choice', think: 'Reasoning', more: 'Going furthe
 const mth = s => s.replace(/\\/g, '').replace(/\^\{(.+?)\}/g, '<sup>$1</sup>').replace(/_\{(.+?)\}/g, '<sub>$1</sub>');
 const T = s => s.replace(/\$\$(.+?)\$\$/g, (m, a) => `<span class="xd">${mth(a)}</span>`)
   .replace(/\$(.+?)\$/g, (m, a) => `<span class="m${a.length > 26 ? ' wrap' : ''}">${mth(a)}</span>`);
+
+/* a hidden copy of this file, opened by its neighbour to draw a page turn, must leave no trace */
+const ghost = /[?&]ghost(=focus)?/.exec(location.search);
+if (ghost) { Storage.prototype.setItem = () => {}; Storage.prototype.removeItem = () => {}; Element.prototype.scrollIntoView = () => {}; if (ghost[1]) document.body.classList.add('focus'); }
+
 const escH = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const css = document.createElement('style');
@@ -165,17 +170,143 @@ const XB = window.XB = {
   count(l, land, n) { const a = me.base + l + 1; return land && l + 1 < n ? `${a}–${a + 1}` : `${a}`; },
   /* at the first or last page a turn leads into the neighbouring file */
   edge(k, n, i, land, cover) {
+    if (turning) return true;
     const left = land ? (cover ? (i % 2 ? i : i - 1) : i - (i % 2)) : i, to = k === 'flipNext' ? at + 1 : at - 1;
     if (k === 'flipNext' ? left + (land ? 2 : 1) < n : left > 0) return false;
     const b = BOOK[to]; if (!b) return false;
     try { if (document.body.classList.contains('focus')) sessionStorage.setItem('intMathFocus', '1'); } catch (e) { /* storage off */ }
-    location.href = `${b.f}#p${k === 'flipNext' ? 1 : b.count}`;
+    turn(k === 'flipNext' ? 1 : -1, b, land, i, left);
     return true;
   },
-  flow: () => flow, setCuts: c => { cuts = c; },
+  /* one page size for the whole book: the size the chapters start from */
+  size(wrap) {
+    const availW = wrap.clientWidth - 24, small = window.innerWidth < 700 || window.innerHeight < 560;
+    const top = small ? document.querySelector('.book-topbar').offsetHeight : Math.max(wrap.getBoundingClientRect().top + window.scrollY, 0);
+    const availH = window.innerHeight - top - 14, portrait = availW < 1076 || availH > availW;
+    let pw, ph, fs;
+    if (portrait) { pw = Math.min(availW, 760); ph = Math.max(Math.min(availH, 1150), small ? 340 : 520); fs = Math.max(14.5, Math.min(18.5, pw / 23, ph / 32)); }
+    else { pw = Math.min(Math.floor(availW / 2), 960); ph = Math.max(Math.min(availH, 1240, Math.round(pw * 1.42)), 500); fs = Math.max(14.5, Math.min(23, pw / 38, ph / 34)); }
+    return { pw, ph, fs, portrait, availW };
+  },
+  /* on a small screen the page grows taller until everything fits; parts that open (skip) do not count */
+  grow(book, pw, ph, fs, skip) {
+    const hid = [...book.querySelectorAll(skip)].map(e => [e, e.style.display]); hid.forEach(([e]) => { e.style.display = 'none'; });
+    book.style.setProperty('--fs', fs + 'px');
+    [...book.children].forEach(p => {
+      const b = p.querySelector('.pbody'); if (!b) return; const o = p.style.cssText;
+      p.style.cssText = `position:absolute;left:-9999px;top:0;visibility:hidden;width:${pw}px;height:${ph}px`;
+      const d = b.scrollHeight - b.clientHeight; if (d > 0) ph = Math.min(1600, ph + d + 2);
+      p.style.cssText = o;
+    });
+    hid.forEach(([e, d]) => { e.style.display = d; });
+    return ph;
+  },
+  copyOf: dir => copyOf(dir), flow: () => flow, setCuts: c => { cuts = c; },
 };
 
+/* ---------------------------------------------------------------------
+   A turn from one file into the next. The neighbour is opened out of
+   sight, its first (or last) pages are copied, and a small book made of
+   this spread and that one turns on top of the real one. The neighbour
+   then opens at the same place, with the same pages in view.
+   --------------------------------------------------------------------- */
+let turning = false;
+const copies = {}, sizeKey = () => innerWidth + 'x' + innerHeight + document.body.classList.contains('focus');
+function copyOf(dir) {
+  const b = BOOK[at + dir], key = sizeKey();
+  if (!b) return null;
+  if (copies[dir] && copies[dir].key === key) return copies[dir].p;
+  const p = new Promise(done => {
+    const f = document.createElement('iframe'); let over = false;
+    const end = r => { if (over) return; over = true; f.remove(); if (!r) delete copies[dir]; done(r); };
+    f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
+    f.style.cssText = `position:fixed;left:0;top:0;width:${innerWidth}px;height:${innerHeight}px;border:0;visibility:hidden;pointer-events:none;z-index:-1`;
+    f.onload = () => setTimeout(() => {
+      try {
+        const w = f.contentWindow, d = f.contentDocument, els = w.bookNav.pageEls, n = els.length, two = w.pageFlip.getOrientation() === 'landscape';
+        const pick = dir > 0 ? (two ? [0, 1] : [0]) : (two ? [n - 2, n - 1] : [n - 1]), bk = d.getElementById('book'), r = w.pageFlip.getBoundsRect();
+        const css = [...d.styleSheets].map(s => { try { return [...s.cssRules].map(x => x.cssText).join('\n'); } catch (e) { return ''; } }).join('\n').replace(/:root\b/g, ':host');
+        end({ two, css, w: r.pageWidth, h: r.height, fs: bk.style.getPropertyValue('--fs'), html: pick.map(i => els[i].outerHTML),
+          count: d.getElementById('pageCounter').textContent, crumb: d.querySelector('.crumb').innerHTML, title: d.title });
+      } catch (e) { end(null); }
+    }, 450);
+    f.onerror = () => end(null); setTimeout(() => end(null), 15000);
+    f.src = `${b.f}?ghost${document.body.classList.contains('focus') ? '=focus' : ''}#p${dir > 0 ? 1 : b.count}`;
+    document.body.appendChild(f);
+  });
+  copies[dir] = { key, p };
+  return p;
+}
+async function turn(dir, b, land, i, left) {
+  turning = true;
+  const go = () => { location.href = `${b.f}#p${dir > 0 ? 1 : b.count}`; };
+  const c = await Promise.race([copyOf(dir), new Promise(r => setTimeout(r, 2500))]);
+  if (!c || c.two !== land) { go(); setTimeout(() => { turning = false; }, 1500); return; }
+  const pf = window.pageFlip, book = document.getElementById('book'), wrap = document.getElementById('bookWrap'), els = window.bookNav.pageEls, s = pf.getSettings(), R = pf.getBoundsRect();
+  const B = book.getBoundingClientRect(), Wr = wrap.getBoundingClientRect();
+  /* the library makes its box as wide as it can, so it stands in a holder of the right size */
+  const hold = document.createElement('div'), over = document.createElement('div'); over.className = 'xturn'; hold.appendChild(over);
+  hold.style.cssText = `position:absolute;left:${B.left - Wr.left}px;top:${B.top - Wr.top}px;width:${B.width}px;height:${B.height}px;z-index:5`;
+  over.style.setProperty('--fs', book.style.getPropertyValue('--fs'));
+  const mine = (land ? [left, left + 1] : [i]).map(k => { const e = els[k].cloneNode(true); e.removeAttribute('style'); e.className = els[k].className.replace(/\bstf__\S+|--\S+/g, ''); return e; });
+  const theirs = c.html.map((h, k) => {
+    const e = document.createElement('div'), sh = e.attachShadow({ mode: 'open' });
+    e.style.overflow = 'hidden';
+    sh.innerHTML = `<style>${c.css}\n:host { display: block; }</style><div id="book" style="--fs:${c.fs};margin:0;max-width:none;width:${c.w}px;height:${c.h}px;transform-origin:0 0;transform:scale(${R.pageWidth / c.w},${R.height / c.h})">${h}</div>`;
+    const p = sh.querySelector('.page'); p.style.cssText = `position:relative;display:block;width:${c.w}px;height:${c.h}px`;
+    p.classList.remove('left', 'right'); p.classList.add(land && k === 0 ? 'left' : 'right');
+    return e;
+  });
+  const all = dir > 0 ? [...mine, ...theirs] : [...theirs, ...mine];
+  wrap.style.position = 'relative'; wrap.appendChild(hold); all.forEach(e => over.appendChild(e));
+  /* one page at a time on a narrow screen: there the library needs a minimum wider than half the book */
+  const one = land ? {} : { width: R.pageWidth, height: R.height, maxWidth: R.pageWidth, maxHeight: R.height, minWidth: Math.floor(R.pageWidth) - 1 };
+  const t = new St.PageFlip(over, { ...s, ...one, showCover: false, startPage: dir > 0 ? 0 : theirs.length, disableFlipByClick: false, useMouseEvents: false });
+  t.loadFromHTML(all);
+  /* the copy of this page stays scrolled as the reader left it */
+  (land ? [left, left + 1] : [i]).forEach((k, j) => { const a = els[k].querySelector('.pbody'), z = mine[j].querySelector('.pbody'); if (a && z) z.scrollTop = a.scrollTop; });
+  book.style.visibility = 'hidden';
+  XB.lastTurn = { w: c.w, h: c.h, mw: R.pageWidth, mh: R.height };
+  let gone = false;
+  const finish = () => {
+    if (gone) return; gone = true;
+    document.getElementById('pageCounter').textContent = c.count; document.querySelector('.crumb').innerHTML = c.crumb; document.title = c.title;
+    XB.done = true;
+    if (!XB.hold) go();
+  };
+  t.on('flip', () => setTimeout(finish, 30));
+  setTimeout(finish, s.flippingTime + 1200);
+  requestAnimationFrame(() => requestAnimationFrame(() => (dir > 0 ? t.flipNext('bottom') : t.flipPrev('bottom'))));
+}
+/* the browser's Back button can bring this page back as it was left, in the middle of a turn */
+window.addEventListener('pageshow', e => { if (e.persisted && turning) location.reload(); });
+/* near either end of a file the neighbour is made ready, while nothing is moving */
+if (!ghost && BOOK.length) setInterval(() => {
+  const pf = window.pageFlip; if (turning || document.hidden || !pf || pf.getState() !== 'read') return;
+  const i = pf.getCurrentPageIndex(), n = pf.getPageCount(), want = i >= n - 4 ? 1 : i < 4 ? -1 : 0;
+  if (!want || !BOOK[at + want] || (copies[want] && copies[want].key === sizeKey())) return;
+  (window.requestIdleCallback || setTimeout)(() => copyOf(want));
+}, 600);
+
 /* full screen cannot pass from one file to the next, but the book stays without the site header */
+{ /* the contents and the back pages have the same controls as the chapters; here the larger view only hides the site header */
+  const bar = document.querySelector('.book-ctrls');
+  if (bar && !document.getElementById('btnFull')) {
+    const b = document.createElement('button'), s = document.createElement('style');
+    s.textContent = `.bk-btn { border-color: #334155; border-radius: 4px; } .bk-btn:hover { border-color: #334155; }
+.bk-full { padding: 4px 8px; display: inline-flex; align-items: center; } .bk-full svg { width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.bk-full .fs-out, body.focus .bk-full .fs-in { display: none; } body.focus .bk-full .fs-out { display: inline; }
+body.focus .site-header { display: none; } body.focus .book-topbar { max-width: none; }
+@media (max-width: 420px) { .book-topbar { padding: 6px 8px; gap: 6px; } .book-ctrls { gap: 4px; } .bk-btn { padding: 4px 8px; } .bk-count { min-width: 52px; } }`;
+    document.head.appendChild(s);
+    b.id = 'btnFull'; b.className = 'bk-btn bk-full'; b.title = 'Larger view (F)'; b.setAttribute('aria-label', 'Larger view');
+    b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path class="fs-in" d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4"/><path class="fs-out" d="M5.5 1.5v4h-4M14.5 5.5h-4v-4M10.5 14.5v-4h4M1.5 10.5h4v4"/></svg>';
+    bar.appendChild(b);
+    const flip = () => { try { if (!document.body.classList.contains('focus')) sessionStorage.setItem('intMathFocus', '1'); } catch (e) { /* storage off */ } location.reload(); };
+    b.addEventListener('click', flip);
+    document.addEventListener('keydown', e => { if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest('input, textarea, select')) { e.preventDefault(); flip(); } });
+  }
+}
 try { if (sessionStorage.getItem('intMathFocus')) { sessionStorage.removeItem('intMathFocus'); if (document.getElementById('btnFull')) document.body.classList.add('focus'); } } catch (e) { /* storage off */ }
 
 /* a swipe past the first or last page */
@@ -193,5 +324,5 @@ window.addEventListener('touchend', e => {
 }, { capture: true, passive: true });
 
 /* fetch the next file quietly, so that the turn is quick */
-window.addEventListener('load', () => { const b = BOOK[at + 1]; if (!b) return; const l = document.createElement('link'); l.rel = 'prefetch'; l.href = b.f; document.head.appendChild(l); });
+window.addEventListener('load', () => { const b = BOOK[at + 1]; if (!b || ghost) return; const l = document.createElement('link'); l.rel = 'prefetch'; l.href = b.f; document.head.appendChild(l); });
 })();

@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Revision, Notation and Glossary | Mathematics Class XI | Dr. Rishikant Rajdeepak</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KFVC3ZDESG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KFVC3ZDESG');
+  </script>
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+
+  <style>
+    :root { --ink: #0F172A; --ink2: #334155; --mut: #64748B; --paper: #FFFDF8; --desk: #EDE6D6; --rule: #E6DCC4; --rh: #9A8458;
+            --gold: #D97706; --goldd: #B45309; --golds: #FDF0CF; --navy: #1E3A8A; --serif: Georgia, 'Times New Roman', serif; }
+    body.mbook { background: var(--desk); margin: 0; }
+    .book-topbar { max-width: 1600px; margin: 0 auto; padding: 6px 14px; height: 40px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .crumb { font-size: 0.86rem; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .crumb a { color: var(--goldd); text-decoration: none; font-weight: 700; }
+    .crumb b { color: var(--ink); }
+    .book-ctrls { display: flex; align-items: center; gap: 6px; flex: none; }
+    .bk-btn { cursor: pointer; border: 1px solid #CDBF9F; background: var(--paper); color: var(--ink); padding: 4px 11px; border-radius: 6px; font-size: 0.86rem; font-weight: 700; line-height: 1.2; font-family: inherit; }
+    .bk-btn:hover { background: var(--golds); border-color: var(--gold); }
+    .bk-count { font-size: 0.86rem; font-weight: 700; color: var(--ink); min-width: 68px; text-align: center; }
+    #bookWrap { display: flex; justify-content: center; padding: 0 12px 14px; overflow: hidden; overflow: clip; }   /* a turning page must never widen the document: a tablet would zoom out */
+    #book { margin: 0 auto; transition: transform .7s ease; }
+    @media (prefers-reduced-motion: reduce) { #book { transition: none; } }
+
+    .page { background: var(--paper); color: var(--ink); overflow: hidden; font-size: var(--fs, 17px); }
+    .page.left  { background: linear-gradient(to left,  rgba(110,86,40,0.15), rgba(110,86,40,0) 5%), var(--paper); }
+    .page.right { background: linear-gradient(to right, rgba(110,86,40,0.15), rgba(110,86,40,0) 5%), var(--paper); }
+    .page.hard { background: transparent; }
+    .page.hard [data-cover] { height: 100%; }
+    .page.hard .bc { aspect-ratio: auto; height: 100%; border-radius: 3px 12px 12px 3px; }
+    .page-in { height: 100%; display: flex; flex-direction: column; padding: 1.1em 2.2em 0.6em; box-sizing: border-box; }
+    .pbody { flex: 1; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: #D9CDB0 transparent; }
+    .pfoot { font-size: 0.72em; color: var(--rh); padding-top: 0.3em; flex: none; text-align: center; letter-spacing: 0.1em; }
+
+    /* title page */
+    .tp { height: 100%; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+    .tp-k { font-family: ui-monospace, Consolas, monospace; font-size: 0.8em; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #1D4ED8; }
+    .tp-t { font-family: var(--serif); font-size: 2.6em; font-weight: 600; color: var(--ink); margin: 0.2em 0 0.1em; line-height: 1.05; }
+    .tp-r { width: 3.5em; height: 3px; border-radius: 2px; background: #BFDBFE; margin: 0.9em auto 1.6em; }
+    .tp-a { font-family: var(--serif); font-size: 1.2em; color: var(--ink); }
+    .tp-af { font-size: 0.86em; color: var(--ink2); line-height: 1.55; margin-top: 0.4em; }
+
+    /* preface */
+    .ph { font-family: var(--serif); font-size: 1.9em; font-weight: 700; color: var(--ink); margin: 0.2em 0 0.6em; }
+    .pre p { font-family: var(--serif); font-size: 1em; line-height: 1.68; color: var(--ink2); margin: 0 0 0.8em; text-align: justify; hyphens: auto; }
+    .pre p:first-of-type::first-letter { float: left; font-size: 3.1em; line-height: 0.85; padding: 0.06em 0.08em 0 0; color: var(--goldd); font-weight: 700; }
+    .ack-h { font-family: var(--serif); font-weight: 700; font-size: 1.05em; color: var(--ink); margin: 1em 0 0.3em; }
+    .pre p.ack { margin-bottom: 0.4em; }
+    .sig { text-align: right; font-family: var(--serif); font-style: italic; color: var(--ink); margin-top: 1em; line-height: 1.5; }
+    .sig small { display: block; font-style: normal; font-size: 0.8em; color: var(--mut); }
+    .tag { font-size: 0.7em; font-weight: 800; color: #1E3A8A; background: #DCE5F7; border-radius: 0.3em; padding: 0.05em 0.4em; font-family: system-ui, sans-serif; letter-spacing: 0.05em; }
+
+    /* contents: a list of chapters; the arrow opens the sections of one chapter */
+    .ch { border-bottom: 1px solid #E2D8C3; }
+    .ch-r { display: flex; align-items: center; gap: 0.3em; }
+    .ch-h { flex: 1; display: flex; align-items: baseline; gap: 0.5em; text-decoration: none; color: var(--ink); padding: 0.42em 0.3em; border-radius: 0.35em; }
+    .ch-h:hover { background: var(--golds); }
+    .ch-n { font-family: var(--serif); font-size: 1.35em; font-weight: 700; color: var(--gold); min-width: 1.3em; }
+    .ch-t { font-family: var(--serif); font-size: 1.08em; font-weight: 700; flex: 1; }
+    .ch-b { flex: none; width: 2.4em; height: 2.4em; display: grid; place-items: center; border: 0; background: none; border-radius: 0.35em; color: var(--goldd); font: inherit; cursor: pointer; }
+    .ch-b:hover { background: var(--golds); }
+    .ch-b svg { width: 1em; height: 1em; transition: transform 0.2s; }
+    .ch-b[aria-expanded="true"] svg { transform: rotate(180deg); }
+    .ch-h:focus-visible, .ch-b:focus-visible, .secs a:focus-visible { outline: 2px solid var(--goldd); outline-offset: -2px; }
+    .secs { list-style: none; margin: 0; padding: 0 0 0.6em 2.15em; }
+    .secs[hidden] { display: none; }
+    .secs li { font-size: 0.9em; line-height: 1.5; }
+    .secs .sn { min-width: 2.3em; color: var(--mut); flex: none; }
+    .secs a { color: var(--ink2); text-decoration: none; display: flex; gap: 0.55em; padding: 0.06em 0; border-radius: 0.25em; }
+    .secs a:hover { color: var(--ink); background: var(--golds); }
+    @media (prefers-reduced-motion: reduce) { .ch-b svg { transition: none; } }
+
+    /* notation and glossary */
+    .bm-ch { font-family: system-ui, sans-serif; font-size: 0.68em; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--goldd); margin: 0 0 0.4em; }
+    .ntab { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+    .ntab td { padding: 0.24em 0.35em; border-bottom: 1px solid #E2D8C3; vertical-align: baseline; color: var(--ink2); line-height: 1.4; }
+    .ntab td:first-child { font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif; font-size: 1.08em; color: var(--ink); white-space: nowrap; }
+    .ntab td:last-child, .gl .gs { text-align: right; white-space: nowrap; }
+    .bm a { color: var(--goldd); text-decoration: none; font-weight: 700; font-size: 0.9em; }
+    .bm a:hover { text-decoration: underline; }
+    .gl { list-style: none; margin: 0; padding: 0; font-size: 0.9em; }
+    .gl li { display: flex; gap: 0.5em; align-items: baseline; padding: 0.2em 0.35em; border-bottom: 1px solid #E2D8C3; line-height: 1.4; color: var(--ink2); }
+    .gl b { color: var(--ink); white-space: nowrap; }
+    .gl .gd { flex: 1; }
+    .bm-links { margin-top: 0.8em; font-size: 0.86em; color: var(--mut); }
+    .bm-links button { font: inherit; font-weight: 700; color: var(--goldd); background: none; border: 0; padding: 0.1em 0.3em; cursor: pointer; border-radius: 0.25em; }
+    .bm-links button:hover { background: var(--golds); }
+
+    /* back cover */
+    .back { height: 100%; position: relative; border-radius: 12px 3px 3px 12px; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 12% 12%; box-sizing: border-box; text-align: center;
+            border: 1px solid #BFDBFE; box-sizing: border-box; background: radial-gradient(circle at 22% 22%, rgba(255,255,255,.85) 0, transparent 55%), linear-gradient(200deg, #EFF6FF 0%, #F5F3FF 100%); }
+    
+    .back p { font-family: var(--serif); font-size: 1.02em; line-height: 1.65; color: var(--ink2); margin: 0 0 1em; }
+    .go { display: inline-block; margin-top: 0.4em; background: #1D4ED8; color: #fff; text-decoration: none; font-weight: 700; border-radius: 0.5em; padding: 0.5em 1.1em; font-size: 0.95em; position: relative; z-index: 2; }
+    .go:hover { background: #1E40AF; }
+
+    @media (max-width: 899px) { .page-in { padding: 0.9em 1.3em 0.5em; } }
+
+    /* rows that run on from page to page */
+    .br { display: flex; gap: 0.7em; align-items: baseline; padding: 0.2em 0.35em; border-bottom: 1px solid #E2D8C3; line-height: 1.4; color: var(--ink2); font-size: 0.92em; }
+    .br .s { font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif; font-size: 1.06em; color: var(--ink); flex: 0 0 29%; }
+    .br b { color: var(--ink); } .br .d { flex: 1; } .br a { flex: none; color: var(--goldd); text-decoration: none; font-weight: 700; font-size: 0.92em; }
+    .br a:hover { text-decoration: underline; }
+    .bh { font-size: 0.7em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); padding: 0.9em 0.5em 0.25em; }
+    .fm { display: block; padding: 0.22em 0.35em; font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif; font-size: 1.02em; color: var(--ink); line-height: 1.45; border-bottom: 1px solid #F0E8D6; }
+    .bp { line-height: 1.6; color: var(--ink2); margin: 0 0 0.7em; } .bp a { color: var(--goldd); }
+    .pn { float: right; }
+  </style>
+</head>
+
+<body class="mbook">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="site-brand">
+        <a href="index.html" class="site-title">Dr. Rishikant Rajdeepak</a>
+      </div>
+      <nav class="main-nav site-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="teaching.html" class="active">Teaching</a></li>
+          <li><a href="activities.html">Activities</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="book-topbar">
+    <div class="crumb"><a href="teaching.html">Teaching</a> &rsaquo; <a href="intermediate-maths-11.html#contents">Mathematics Class XI</a> &rsaquo; <b>Back of the book</b></div>
+    <div class="book-ctrls">
+      <button class="bk-btn" id="btnToc" aria-label="Go to contents">Contents</button>
+      <button class="bk-btn" id="btnPrev" aria-label="Previous page">&larr;</button>
+      <span class="bk-count" id="pageCounter" aria-live="polite"></span>
+      <button class="bk-btn" id="btnNext" aria-label="Next page">&rarr;</button>
+    </div>
+  </div>
+
+  <div id="bookWrap"><div id="book"></div></div>
+
+<script src="assets/js/intmath-book.js?v=cb656bfb80"></script>
+<script src="assets/js/intmath-x.js?v=052c5d3799"></script>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s), T = XB.T, BOOK = window.INTMATH_BOOK || [];
+const CH = n => BOOK.find(b => b.n === n) || { f: 'intermediate-maths-11.html', t: '', marks: [] };
+
+/* ---------------------------------------------------------------------
+   Symbols and terms, each with the section that explains it:
+   n is section 1.n, 'c.n' section n of chapter c, 'c.g' its pages Going further
+   --------------------------------------------------------------------- */
+const NOTATION14 = [
+  ['S', 'sample space', '14.1'],
+  ['A ∪ B, A ∩ B, A′', 'A or B, A and B, not A', '14.3'],
+  ['P(A)', 'probability of the event A', '14.5'],
+  ['n(A)/n(S)', 'P(A) for equally likely outcomes', '14.6'],
+];
+const NOTATION13 = [
+  ['x̄', 'mean of the observations', '13.2'],
+  ['M.D.(a)', 'mean deviation about a', '13.2'],
+  ['fᵢ, N', 'frequency of xᵢ; total frequency', '13.4'],
+  ['σ², σ', 'variance, standard deviation', '13.5'],
+];
+const NOTATION12 = [
+  ['x → a', 'x tends to a', '12.2'],
+  ['x → a⁻, x → a⁺', 'x tends to a from the left, from the right', '12.3'],
+  ['f′(a)', 'derivative of f at a', '12.7'],
+  ['f′(x), dy/dx', 'derivative of f, of y = f(x)', '12.8'],
+];
+const NOTATION11 = [
+  ['(x, y, z)', 'coordinates of a point in space', '11.2'],
+  ['I to VIII', 'the eight octants', '11.3'],
+];
+const NOTATION10 = [
+  ['a, b, c', 'half axes and centre-to-focus distance of an ellipse or hyperbola', '10.7'],
+  ['e', 'eccentricity: c/a, or PF/PM', '10.10'],
+];
+const NOTATION9 = [
+  ['m', 'slope of a line: tan θ', '9.2'],
+  ['c', 'y-intercept in y = mx + c', '9.6'],
+  ['a, b', 'intercepts in x/a + y/b = 1', '9.7'],
+  ['Ax + By + C = 0', 'general equation of a line', '9.8'],
+];
+const NOTATION8 = [
+  ['aₙ', 'nth term of a sequence', '8.1'],
+  ['Sₙ', 'sum of the first n terms', '8.3'],
+  ['Σ', 'sum of the terms that follow', '8.3'],
+  ['a, d; a, r', 'first term and common difference; first term and common ratio', '8.5'],
+  ['A, G', 'arithmetic mean, geometric mean', '8.8'],
+];
+const NOTATION7 = [
+  ['(a + b)ⁿ', 'nth power of the sum a + b', '7.4'],
+  ['Tᵣ₊₁', 'general term ⁿCᵣ aⁿ⁻ʳ bʳ of (a + b)ⁿ', '7.9'],
+];
+const NOTATION6 = [
+  ['n!', 'n(n − 1) … 2 · 1; 0! = 1', '6.4'],
+  ['ⁿPᵣ', 'arrangements of r objects from n: n!/(n − r)!', '6.5'],
+  ['ⁿCᵣ', 'selections of r objects from n: n!/(r!(n − r)!)', '6.8'],
+];
+const NOTATION5 = [
+  ['a < b, a > b', 'a is less than b, greater than b', '5.1'],
+  ['a ≤ b, a ≥ b', 'a is at most b, at least b', '5.2'],
+  ['⇔', 'has exactly the same solutions as', '5.4'],
+  ['[a, ∞), (a, ∞)', 'all x ≥ a, all x > a', '5.7'],
+  ['(−∞, a], (−∞, a)', 'all x ≤ a, all x < a', '5.7'],
+];
+const NOTATION4 = [
+  ['i', 'the imaginary unit: i² = −1', '4.1'],
+  ['a + ib', 'a complex number, a and b real', '4.2'],
+  ['Re z, Im z', 'real part, imaginary part of z', '4.2'],
+  ['C', 'the set of complex numbers', '4.2'],
+  ['z̄', 'conjugate of z = a + ib: a − ib', '4.7'],
+  ['|z|', 'modulus of z: √(a² + b²)', '4.8'],
+  ['arg z', 'an argument of z', '4.8'],
+  ['r(cos θ + i sin θ)', 'polar form', '4.8'],
+  ['z⁻¹', 'multiplicative inverse of z', '4.9'],
+];
+const NOTATION3 = [
+  ['°, ′, ″', 'degree, minute, second: 1° = 60′, 1′ = 60″', '3.1'],
+  ['θ = l/r', 'an angle in radians: arc over radius', '3.2'],
+  ['π rad = 180°', 'radians and degrees', '3.3'],
+  ['sin x, cos x', 'coordinates of the point at angle x on the unit circle', '3.4'],
+  ['sin²x', '(sin x)²', '3.4'],
+  ['tan x, cot x', 'sin x/cos x, cos x/sin x', '3.5'],
+  ['sec x, cosec x', '1/cos x, 1/sin x', '3.5'],
+];
+const NOTATION2 = [
+  ['(a, b)', 'ordered pair: first entry a, second entry b', '2.1'],
+  ['A × B', 'Cartesian product: all pairs (a, b), a ∈ A, b ∈ B', '2.2'],
+  ['R × R', 'the plane', '2.3'],
+  ['(a, b, c)', 'ordered triple', '2.3'],
+  ['R ⊂ A × B', 'a relation from A to B', '2.4'],
+  ['f : A → B', 'f is a function from A to B', '2.6'],
+  ['f(x)', 'image of x under f', '2.6'],
+  ['|x|', 'modulus of x', '2.9'],
+  ['sgn x', 'signum of x', '2.9'],
+  ['[x]', 'greatest integer not more than x', '2.9'],
+  ['f ± g, fg, f/g', 'sum, difference, product, quotient of functions', '2.10'],
+  ['αf', 'f multiplied by the number α', '2.10'],
+];
+const NOTATION = [
+  ['∈, ∉', 'belongs to, does not belong to', 1],
+  ['{a, b, c}', 'roster form', 2],
+  ['{x : P(x)}', 'set-builder form: all x with property P', 2],
+  ['φ', 'empty set', 3],
+  ['n(A)', 'number of elements of A', 3],
+  ['A = B', 'equal sets', 4],
+  ['A ⊂ B, A ⊄ B', 'A is, is not, a subset of B', 5],
+  ['N, Z, Q, R', 'natural numbers, integers, rationals, reals', 6],
+  ['T', 'irrational numbers, R − Q', 6],
+  ['(a, b), [a, b]', 'open interval, closed interval', 7],
+  ['[a, b), (a, b]', 'half-open intervals', 7],
+  ['U', 'universal set', 8],
+  ['A ∪ B, A ∩ B', 'union, intersection', 9],
+  ['A − B', 'difference: in A, not in B', 10],
+  ['A′', 'complement, U − A', 11],
+  ['P(A)', 'power set: all subsets of A', 15],
+];
+const GLOSSARY = [
+  ['Complement', 'elements of U not in A', 11],
+  ["De Morgan's laws", '(A ∪ B)′ = A′ ∩ B′, (A ∩ B)′ = A′ ∪ B′', 13],
+  ['Difference', 'elements of A not in B', 10],
+  ['Disjoint sets', 'no element in common', 9],
+  ['Element', 'a member of a set', 1],
+  ['Empty set', 'the set with no elements', 3],
+  ['Equal sets', 'exactly the same elements', 4],
+  ['Finite set', 'elements can be counted to an end', 3],
+  ['Infinite set', 'not finite', 3],
+  ['Intersection', 'elements in both sets', 9],
+  ['Interval', 'all real numbers between two ends', 7],
+  ['Power set', 'the set of all subsets', 15],
+  ['Proper subset', 'a subset not equal to the set', 5],
+  ['Roster form', 'elements listed in braces', 2],
+  ['Set', 'a well-defined collection of objects', 1],
+  ['Set-builder form', 'the rule elements satisfy', 2],
+  ['Singleton', 'a set with one element', 3],
+  ['Subset', 'every element lies in the other set', 5],
+  ['Union', 'elements in either set', 9],
+  ['Universal set', 'everything under discussion', 8],
+  ['Venn diagram', 'sets drawn as regions of a rectangle', 8],
+  ['Cartesian product', 'all ordered pairs (a, b) with a ∈ A, b ∈ B', '2.2'],
+  ['Codomain', 'the set B of a relation or function from A to B', '2.4'],
+  ['Constant function', 'the same value for every x', '2.8'],
+  ['Domain', 'first entries of a relation; inputs of a function', '2.4'],
+  ['Function', 'a relation giving each element exactly one image', '2.6'],
+  ['Greatest integer function', '[x], the greatest integer not more than x', '2.9'],
+  ['Identity function', 'f(x) = x', '2.8'],
+  ['Image', 'b, when (a, b) is in the relation', '2.4'],
+  ['Modulus function', '|x|: x if x ≥ 0, −x if x < 0', '2.9'],
+  ['Ordered pair', 'a pair with a first and a second entry', '2.1'],
+  ['Polynomial function', 'a₀ + a₁x + … + aₙxⁿ', '2.8'],
+  ['Range', 'second entries of a relation; values of a function', '2.4'],
+  ['Rational function', 'p(x)/q(x), p and q polynomials, q(x) ≠ 0', '2.8'],
+  ['Real function', 'domain and codomain inside R', '2.7'],
+  ['Relation', 'a subset of A × B', '2.4'],
+  ['Signum function', 'sgn x: 1, 0 or −1 by the sign of x', '2.9'],
+  ['Angle', 'the amount a ray turns about its end point', '3.1'],
+  ['Initial side', 'where the turning ray starts', '3.1'],
+  ['Terminal side', 'where the turning ray stops', '3.1'],
+  ['Degree', 'one 360th of a full turn', '3.1'],
+  ['Radian', 'the angle cutting off an arc equal to the radius', '3.2'],
+  ['Unit circle', 'the circle of radius 1 about the origin', '3.4'],
+  ['Sine', 'y-coordinate of the point at angle x on the unit circle', '3.4'],
+  ['Cosine', 'x-coordinate of the point at angle x on the unit circle', '3.4'],
+  ['Tangent', 'sin x/cos x', '3.5'],
+  ['Quadrant', 'one of the four parts the axes cut the plane into', '3.5'],
+  ['Periodic function', 'f(x + p) = f(x) for every x', '3.6'],
+  ['Period', 'the smallest such positive p', '3.6'],
+  ['Allied angles', '−x, π/2 − x, π ± x: same values as x, up to sign', '3.7'],
+  ['Imaginary unit', 'i, a number with i² = −1', '4.1'],
+  ['Complex number', 'a + ib with a, b real', '4.2'],
+  ['Real part', 'a, in z = a + ib', '4.2'],
+  ['Imaginary part', 'b, in z = a + ib', '4.2'],
+  ['Purely imaginary', 'ib with b ≠ 0', '4.2'],
+  ['Argand plane', 'the plane in which a + ib is the point (a, b)', '4.3'],
+  ['Real axis', 'the x-axis of the Argand plane', '4.3'],
+  ['Imaginary axis', 'the y-axis of the Argand plane', '4.3'],
+  ['Conjugate', 'a − ib, the reflection of a + ib in the real axis', '4.7'],
+  ['Modulus', '|z|, the distance of z from O', '4.8'],
+  ['Argument', 'the angle z makes with the positive real axis', '4.8'],
+  ['Polar form', 'z = r(cos θ + i sin θ)', '4.8'],
+  ['Multiplicative inverse', 'z⁻¹ with z z⁻¹ = 1', '4.9'],
+  ['Discriminant', 'D = b² − 4ac of ax² + bx + c', '4.10'],
+  ['Inequality', 'two expressions compared by <, >, ≤ or ≥', '5.2'],
+  ['Strict inequality', 'one using < or >', '5.2'],
+  ['Slack inequality', 'one using ≤ or ≥', '5.2'],
+  ['Linear inequality', 'each variable only to the first power', '5.2'],
+  ['Solution set', 'all values that make an inequality true', '5.3'],
+  ['Double inequality', 'a < px + q < b: two inequalities at once', '5.8'],
+  ['System of inequalities', 'inequalities that must all hold together', '5.9'],
+  ['Multiplication principle', 'm ways, then n ways: m × n ways together', '6.1'],
+  ['Addition principle', 'm ways or n other ways: m + n ways', '6.2'],
+  ['Factorial', 'n!, the product n(n − 1) … 2 · 1', '6.4'],
+  ['Permutation', 'an arrangement in a definite order', '6.5'],
+  ['Combination', 'a selection, order not considered', '6.8'],
+  ['Binomial', 'an expression with two terms, like a + b', '7.1'],
+  ['Binomial theorem', 'the expansion of (a + b)ⁿ', '7.4'],
+  ['General term', 'Tᵣ₊₁ = ⁿCᵣ aⁿ⁻ʳ bʳ', '7.9'],
+  ['Sequence', 'numbers in a definite order', '8.1'],
+  ['Recurrence relation', 'a rule making each term from earlier ones', '8.2'],
+  ['Fibonacci sequence', '1, 1, 2, 3, 5, 8, …', '8.2'],
+  ['Series', 'the sum of the terms of a sequence', '8.3'],
+  ['Arithmetic progression', 'A.P.: each term adds a fixed d', '8.4'],
+  ['Arithmetic mean', '(a + b)/2', '8.4'],
+  ['Geometric progression', 'G.P.: each term multiplies by a fixed r', '8.5'],
+  ['Common ratio', 'r = aₙ₊₁/aₙ in a G.P.', '8.5'],
+  ['Geometric mean', '√(ab), for positive a and b', '8.8'],
+  ['Slope', '(y₂ − y₁)/(x₂ − x₁) for two points of a line', '9.1'],
+  ['Collinear points', 'points on one line', '9.1'],
+  ['Inclination', 'angle of a line with the positive x-axis', '9.2'],
+  ['y-intercept', 'where a line meets the y-axis', '9.6'],
+  ['x-intercept', 'where a line meets the x-axis', '9.6'],
+  ['Intercept form', 'x/a + y/b = 1', '9.7'],
+  ['General equation of a line', 'Ax + By + C = 0', '9.8'],
+  ['Double cone', 'swept out by a line turning about a line it crosses', '10.1'],
+  ['Conic section', 'the curve in which a plane cuts a double cone', '10.1'],
+  ['Circle', 'points at a fixed distance from the centre', '10.2'],
+  ['Radius', 'distance from the centre to the circle', '10.2'],
+  ['Parabola', 'points equally far from focus and directrix', '10.4'],
+  ['Directrix', 'the fixed line of a parabola', '10.4'],
+  ['Focus', 'the fixed point of a conic', '10.4'],
+  ['Vertex of a parabola', 'where the axis meets it', '10.5'],
+  ['Latus rectum', 'chord through a focus, at right angles to the axis', '10.5'],
+  ['Ellipse', 'points with a constant sum of distances from two foci', '10.6'],
+  ['Major axis', 'the longest chord of an ellipse, length 2a', '10.6'],
+  ['Hyperbola', 'points with a constant difference of distances from two foci', '10.8'],
+  ['Eccentricity', 'e = c/a = PF/PM', '10.10'],
+  ['Coordinate planes', 'the xy-, yz- and zx-planes', '11.1'],
+  ['Octant', 'one of the eight parts of space between the planes', '11.3'],
+  ['Sphere', 'points at a fixed distance from a point in space', '11.6'],
+  ['Average speed', 'distance divided by time', '12.1'],
+  ['Limit', 'the number f(x) comes close to as x comes near a', '12.2'],
+  ['Left limit', 'limit using only x < a', '12.3'],
+  ['Right limit', 'limit using only x > a', '12.3'],
+  ['Sandwich theorem', 'a function between two with the same limit has that limit', '12.6'],
+  ['Derivative', 'limit of (f(x + h) − f(x))/h as h → 0', '12.7'],
+  ['Tangent to a curve', 'the limit of the chords through a point', '12.7'],
+  ['First principles', 'finding a derivative from the limit itself', '12.8'],
+  ['Product rule', '(uv)′ = u′v + uv′', '12.9'],
+  ['Quotient rule', '(u/v)′ = (u′v − uv′)/v²', '12.9'],
+  ['Measure of dispersion', 'a number for the spread of data', '13.1'],
+  ['Range of data', 'largest value minus smallest', '13.1'],
+  ['Mean deviation', 'mean distance of the data from a number', '13.2'],
+  ['Median', 'the middle value of ordered data', '13.3'],
+  ['Variance', 'mean of the squared deviations, σ²', '13.5'],
+  ['Standard deviation', 'σ, the square root of the variance', '13.5'],
+  ['Random experiment', 'one whose result cannot be foretold', '14.1'],
+  ['Sample space', 'the set of all outcomes', '14.1'],
+  ['Event', 'a subset of the sample space', '14.1'],
+  ['Simple event', 'an event with one outcome', '14.2'],
+  ['Compound event', 'an event with several outcomes', '14.2'],
+  ['Impossible event', 'the empty set', '14.2'],
+  ['Sure event', 'the whole sample space', '14.2'],
+  ['Mutually exclusive events', 'no two can occur together', '14.4'],
+  ['Exhaustive events', 'at least one must occur', '14.4'],
+  ['Probability', 'a number from 0 to 1 for each event', '14.5'],
+  /* terms of the pages Going further: 'c.g' */
+  ['Symmetric difference', 'elements in exactly one of two sets', '1.g'],
+  ['One-one function', 'different inputs have different images', '2.g'],
+  ['Onto function', 'every element of the codomain is an image', '2.g'],
+  ['Composite function', 'g∘f: first f, then g', '2.g'],
+  ['Even function', 'f(−x) = f(x)', '2.g'],
+  ['Odd function', 'f(−x) = −f(x)', '2.g'],
+  ['De Moivre’s theorem', '(cos θ + i sin θ)ⁿ = cos nθ + i sin nθ', '4.g'],
+  ['Cube roots of unity', '1, ω, ω², the roots of x³ = 1', '4.g'],
+  ['Pigeonhole principle', 'more objects than boxes: some box has two', '6.g'],
+  ['Direction cosines', 'cosines of the angles of a line with the axes', '11.g'],
+  ['Chain rule', 'dy/dx = (dy/du)(du/dx)', '12.g'],
+  ['Coefficient of variation', '(σ/x̄) × 100%', '13.g'],
+  ['Conditional probability', 'P(A | B) = P(A ∩ B)/P(B)', '14.g'],
+  ['Independent events', 'P(A ∩ B) = P(A) · P(B)', '14.g'],
+  ['Bayes’ theorem', 'P(B | A) from P(A | B), P(B) and P(A)', '14.g'],
+];
+
+const NOTATIONS = [NOTATION, NOTATION2, NOTATION3, NOTATION4, NOTATION5, NOTATION6, NOTATION7, NOTATION8, NOTATION9, NOTATION10, NOTATION11, NOTATION12, NOTATION13, NOTATION14];
+GLOSSARY.sort((a, b) => a[0].localeCompare(b[0]));
+const secRef = s => { const [c, n] = typeof s === 'number' ? [1, s] : s.split('.'), b = CH(+c); if (n === 'g') { const m = b.marks.find(x => x[0] === 'Going further'); return ['Ch ' + c, `${b.f}#p${(m ? m[1] : 0) + 1}`]; } return [`${c}.${n}`, `${b.f}#p${2 * +n + 3}`]; };
+const sec = s => { const [l, h] = secRef(s); return `<a href="${h}">${l}</a>`; };
+
+const FORMULAS = [
+  ['$A − B = A ∩ B′$; $(A ∪ B)′ = A′ ∩ B′$; $(A ∩ B)′ = A′ ∪ B′$', '$n(A ∪ B) = n(A) + n(B) − n(A ∩ B)$', 'n elements: $2ⁿ$ subsets'],
+  ['$n(A × B) = n(A) n(B)$; relations from A to B: $2ᵖᑫ$', '$|x| = x$ for $x ≥ 0$, $−x$ for $x < 0$; $[x] ≤ x < [x] + 1$', 'From p to q elements: $qᵖ$ functions'],
+  ['$l = rθ$; $π$ rad $= 180°$', '$sin²x + cos²x = 1$; $1 + tan²x = sec²x$; $1 + cot²x = cosec²x$', '$sin(x ± y) = sin x cos y ± cos x sin y$', '$cos(x ± y) = cos x cos y ∓ sin x sin y$', '$tan(x ± y) = (tan x ± tan y)/(1 ∓ tan x tan y)$', '$sin 2x = 2 sin x cos x$; $cos 2x = 2 cos²x − 1 = 1 − 2 sin²x$', '$sin 3x = 3 sin x − 4 sin³x$; $cos 3x = 4 cos³x − 3 cos x$', '$sin x + sin y = 2 sin((x + y)/2) cos((x − y)/2)$', '$cos x + cos y = 2 cos((x + y)/2) cos((x − y)/2)$'],
+  ['$i² = −1$; $z z̄ = |z|² = a² + b²$; $z⁻¹ = z̄/|z|²$', '$z = r(cos θ + i sin θ)$, $r = |z|$', '$x = (−b ± √(b² − 4ac))/(2a)$', '$(cos θ + i sin θ)ⁿ = cos nθ + i sin nθ$'],
+  ['Multiplying or dividing by a negative number turns the sign over', '$|x − a| < k ⇔ a − k < x < a + k$ for $k > 0$'],
+  ['$ⁿPᵣ = n!/(n − r)!$; $ⁿCᵣ = n!/(r! (n − r)!)$', '$ⁿCᵣ = ⁿCₙ₋ᵣ$; $ⁿCᵣ₋₁ + ⁿCᵣ = ⁿ⁺¹Cᵣ$', 'With p and q alike: $n!/(p! q!)$; around a table: $(n − 1)!$'],
+  ['$(a + b)ⁿ = ⁿC₀aⁿ + ⁿC₁aⁿ⁻¹b + … + ⁿCₙbⁿ$', '$Tᵣ₊₁ = ⁿCᵣ aⁿ⁻ʳbʳ$; $ⁿC₀ + ⁿC₁ + … + ⁿCₙ = 2ⁿ$'],
+  ['A.P.: $aₙ = a + (n − 1)d$; $Sₙ = (n/2)[2a + (n − 1)d]$', 'G.P.: $aₙ = arⁿ⁻¹$; $Sₙ = a(rⁿ − 1)/(r − 1)$', 'Infinite G.P., $|r| < 1$: $a/(1 − r)$', '$(a + b)/2 ≥ √(ab)$ for $a, b > 0$', '$1² + 2² + … + n² = n(n + 1)(2n + 1)/6$', '$1³ + 2³ + … + n³ = [n(n + 1)/2]²$'],
+  ['$m = (y₂ − y₁)/(x₂ − x₁) = tan θ$', 'Parallel: $m₁ = m₂$. Perpendicular: $m₁m₂ = −1$', '$tan θ = |(m₂ − m₁)/(1 + m₁m₂)|$', '$y − y₁ = m(x − x₁)$; $y = mx + c$; $x/a + y/b = 1$', 'Distance from a point: $|Ax₁ + By₁ + C|/√(A² + B²)$'],
+  ['Circle: $(x − h)² + (y − k)² = r²$', 'Parabola $y² = 4ax$: focus $(a, 0)$, directrix $x = −a$', 'Ellipse $x²/a² + y²/b² = 1$: $c² = a² − b²$', 'Hyperbola $x²/a² − y²/b² = 1$: $c² = a² + b²$', '$e = c/a$; latus rectum $2b²/a$ (parabola: $4a$)'],
+  ['$PQ = √((x₂ − x₁)² + (y₂ − y₁)² + (z₂ − z₁)²)$', 'Distance from the x-axis: $√(y² + z²)$', '$cos²α + cos²β + cos²γ = 1$'],
+  ['$(xⁿ − aⁿ)/(x − a) → naⁿ⁻¹$ as $x → a$', '$(sin x)/x → 1$, $(1 − cos x)/x → 0$, $(eˣ − 1)/x → 1$ as $x → 0$', '$(xⁿ)′ = nxⁿ⁻¹$; $(sin x)′ = cos x$; $(cos x)′ = −sin x$; $(tan x)′ = sec²x$', '$(uv)′ = u′v + uv′$; $(u/v)′ = (u′v − uv′)/v²$', '$dy/dx = (dy/du)(du/dx)$'],
+  ['$x̄ = Σfᵢxᵢ/N$; M.D.(a) $= Σfᵢ|xᵢ − a|/N$', '$σ² = Σfᵢ(xᵢ − x̄)²/N = Σfᵢxᵢ²/N − x̄²$', '$y = hx + k$: $σ_{y} = |h| σ_{x}$; C.V. $= (σ/x̄) × 100%$'],
+  ['$P(A) = n(A)/n(S)$ for equally likely outcomes', '$P(A ∪ B) = P(A) + P(B) − P(A ∩ B)$; $P(A′) = 1 − P(A)$', '$P(A | B) = P(A ∩ B)/P(B)$; independent: $P(A ∩ B) = P(A)P(B)$'],
+];
+
+/* problems that need more than one chapter */
+const REVISION = [
+  ['Chapters 1 to 5', [
+    { q: 'For which real k are the roots of $x² + kx + k + 3 = 0$ not real? Give the answer as an interval.', s: ['$k² − 4(k + 3) < 0$, that is $k² − 4k − 12 < 0$.', '$(k − 6)(k + 2) < 0$.', '$k ∈ (−2, 6)$.'] },
+    { q: 'Find the domain of $f(x) = √(sin x)$ within $[0, 2π]$, and the range of f there.', s: ['$sin x ≥ 0$ is needed.', 'Within $[0, 2π]$ this holds on $[0, π]$ and at $2π$: the domain is $[0, π] ∪ {2π}$.', '$sin x$ takes all values from 0 to 1, so the range is $[0, 1]$.'] },
+    { q: '$A = {z : |z| ≤ 2}$ and $B = {z : Re z ≥ 1}$ are sets of complex numbers. Describe $A ∩ B$ and find its area.', s: ['A is the disc of radius 2 about O, B the half-plane to the right of $x = 1$. $A ∩ B$ is a segment of the disc.', '$x = 1$ meets the circle at angles $±π/3$. The sector has area $(1/2) · 4 · (2π/3) = 4π/3$.', 'Take away the triangle with base $2√3$ and height 1: $4π/3 − √3$.'] },
+    { q: 'R is the relation on $\\{1, 2, …, 10\\}$ with $(a, b) ∈ R$ when $a + 2b = 10$. Write R. Is it a function on the whole set?', a: '$\\{(8, 1), (6, 2), (4, 3), (2, 4)\\}$. It is not a function on the whole set, because 1, for example, has no image.' },
+    { q: 'Find the modulus and the polar form of $1 + cos 2θ + i sin 2θ$ for $0 < θ < π/2$.', s: ['$1 + cos 2θ = 2 cos²θ$ and $sin 2θ = 2 sin θ cos θ$.', 'The number is $2 cos θ (cos θ + i sin θ)$.', '$cos θ > 0$, so the modulus is $2 cos θ$ and the argument θ.'] }]],
+  ['Chapters 6 to 10', [
+    { q: 'How many triangles have their corners among the points $(x, y)$ with x and y in $\\{0, 1, 2\\}$?', s: ['Three of 9 points: $⁹C₃ = 84$ choices.', 'Three on a line: 3 rows, 3 columns and 2 diagonals, 8 in all.', '$84 − 8 = 76$ triangles.'] },
+    { q: 'The numbers $ⁿC₁, ⁿC₂, ⁿC₃$ are in A.P., and $n ≥ 3$. Find n.', s: ['$2 · n(n − 1)/2 = n + n(n − 1)(n − 2)/6$.', 'Divide by n: $6(n − 1) = 6 + (n − 1)(n − 2)$, or $n² − 9n + 14 = 0$.', '$(n − 2)(n − 7) = 0$ and $n ≥ 3$: $n = 7$. The numbers are $7, 21, 35$.'] },
+    { q: 'Circles with the radii $1, 1/2, 1/4, …$ lie in a row with their centres on the x-axis, each touching the next from outside. How long is the row? What is the total area of the circles?', s: ['The diameters form an infinite G.P.: $2 + 1 + 1/2 + … = 4$.', 'The areas are $π, π/4, π/16, …$', '$π/(1 − 1/4) = 4π/3$.'] },
+    { q: 'Find the equation of the circle that has its centre on $y = x$ and passes through (1, 0) and (3, 2).', s: ['The centre (h, h) is equally far from both: $(h − 1)² + h² = (h − 3)² + (h − 2)²$.', '$−2h + 1 = −10h + 13$, so $h = 3/2$.', '$r² = 1/4 + 9/4 = 5/2$: $(x − 3/2)² + (y − 3/2)² = 5/2$.'] },
+    { q: 'The points where $y = mx + 1$ meets $y² = 4x$ coincide. Find m and the point. Then find the area of the triangle that this tangent makes with the axes.', s: ['$c = a/m$ with $a = 1$, $c = 1$: $m = 1$.', '$y = x + 1$ touches the parabola at (1, 2).', 'The intercepts are −1 and 1: the area is $1/2$.'] }]],
+  ['Chapters 11 to 14', [
+    { q: 'A point moves so that after t seconds it is at $(3t, 4t, 12t)$. How fast does it move?', s: ['Its distance from O is $√(9 + 16 + 144) t = 13t$.', 'The derivative of 13t is 13: 13 units a second.'] },
+    { q: 'For the numbers $x₁, …, xₙ$ let $f(a) = Σ(xᵢ − a)²$. Find the least value of f with a derivative.', s: ['$f′(a) = −2Σ(xᵢ − a) = 2(na − Σxᵢ)$.', 'It is negative for $a < x̄$ and positive for $a > x̄$.', 'So f is least at $a = x̄$, and the least value is $nσ²$.'] },
+    { q: 'X is the number shown by a fair die. Find the mean and the variance of the six equally likely values.', s: ['Mean $21/6 = 3.5$.', 'Mean of the squares $91/6$.', '$91/6 − 49/4 = 35/12 ≈ 2.92$.'] },
+    { q: 'A corner of the cube with corners $(±1, ±1, ±1)$ is chosen at random, and then another one. How likely is it that their distance is $2√2$?', s: ['From any corner there are 3 corners at distance 2, 3 at $2√2$ and 1 at $2√3$.', '7 equally likely corners are left.', 'The probability is $3/7$.'] },
+    { q: 'An event has the probability p in each of two independent trials. For which p is “exactly one success” most likely?', s: ['$P = 2p(1 − p) = 2p − 2p²$.', 'The derivative $2 − 4p$ is positive for $p < 1/2$ and negative after.', '$p = 1/2$, where the probability is $1/2$.'] }]],
+];
+
+const MT = [['Cantor', 'Cantor'], ['De_Morgan', 'De Morgan'], ['Aryabhata_I', 'Aryabhata'], ['Cardan', 'Cardano'], ['Bombelli', 'Bombelli'], ['Wessel', 'Wessel'], ['Argand', 'Argand'], ['Harriot', 'Harriot'], ['Dantzig_George', 'Dantzig'], ['Mahavira', 'Mahavira'], ['Bhaskara_II', 'Bhaskara'], ['Bernoulli_Jacob', 'Jacob Bernoulli'], ['Pascal', 'Pascal'], ['Newton', 'Newton'], ['Fibonacci', 'Fibonacci'], ['Madhava', 'Madhava'], ['Descartes', 'Descartes'], ['Fermat', 'Fermat'], ['Menaechmus', 'Menaechmus'], ['Apollonius', 'Apollonius'], ['Kepler', 'Kepler'], ['Clairaut', 'Clairaut'], ['Euler', 'Euler'], ['Leibniz', 'Leibniz'], ['Cauchy', 'Cauchy'], ['Pearson', 'Pearson'], ['Mahalanobis', 'Mahalanobis'], ['Kolmogorov', 'Kolmogorov']];
+const link = (u, t) => `<a href="https://mathshistory.st-andrews.ac.uk/${u}/" target="_blank" rel="noopener">${t}</a>`;
+
+/* ---------------------------------------------------------------------
+   Blocks, laid out on as many pages as this screen needs
+   --------------------------------------------------------------------- */
+let qn = 1;
+const parts = [
+  { id: 'revision', t: 'Revision', b: [{ h: '<p class="bp">These problems join ideas from several chapters.</p>' }, ...REVISION.flatMap(([t, qs]) => [{ h: `<h3 class="xt2" style="padding-top:0.5em">${t}</h3>`, keep: 1 }, ...qs.map(q => ({ h: XB.prob(q, qn++) }))])] },
+  { id: 'formulas', t: 'Formulas', b: FORMULAS.flatMap((f, k) => [{ h: `<div class="bh">Chapter ${k + 1} · ${CH(k + 1).t}</div>`, keep: 1 }, ...f.map(x => ({ h: `<div class="fm">${T(x)}</div>` }))]) },
+  { id: 'notation', t: 'Notation', b: NOTATIONS.flatMap((rows, k) => [{ h: `<div class="bh">Chapter ${k + 1} · ${CH(k + 1).t}</div>`, keep: 1 }, ...rows.map(([s, m, n]) => ({ h: `<div class="br"><span class="s">${s}</span><span class="d">${m}</span>${sec(n)}</div>` }))]) },
+  { id: 'glossary', t: 'Glossary', b: GLOSSARY.map(([t, d, n]) => ({ h: `<div class="br"><span class="d"><b>${t}</b> &nbsp;${d}</span>${sec(n)}</div>` })) },
+  { id: 'references', t: 'References and further reading', foot: 'References', b: [
+    { h: '<h3 class="xt2">References</h3>', keep: 1 },
+    { h: '<p class="bp"><i>Mathematics: Textbook for Class XI</i>. National Council of Educational Research and Training (NCERT), New Delhi. Reprint 2026–27. It sets the syllabus and the order of the chapters.</p>' },
+    { h: `<p class="bp">J. J. O’Connor and E. F. Robertson, <i>MacTutor History of Mathematics Archive</i>, University of St Andrews. Used for the pages “Where it comes from”: ${link('HistTopics/Functions', 'The function concept')}, ${link('HistTopics/Trigonometric_functions', 'The trigonometric functions')}, and the lives of ${MT.map(([u, t]) => link('Biographies/' + u, t)).join(', ')}.</p>` },
+    { h: '<h3 class="xt2">Further reading</h3>', keep: 1 },
+    ...[['R. Courant and H. Robbins', 'What Is Mathematics?', 'the main ideas of mathematics for a patient reader'], ['G. Pólya', 'How to Solve It', 'how to begin when a problem looks too hard'], ['I. M. Gelfand and M. Saul', 'Trigonometry', 'Chapter 3, slowly and with many questions'], ['S. L. Loney', 'Plane Trigonometry', 'a large store of problems for Chapter 3'], ['S. L. Loney', 'The Elements of Coordinate Geometry', 'lines and conics, Chapters 9 and 10'], ['H. S. Hall and S. R. Knight', 'Higher Algebra', 'harder problems for Chapters 4 to 8']].map(([a, t, d]) => ({ h: `<p class="bp">${a}, <i>${t}</i>: ${d}.</p>` }))] },
+];
+const backCover = `<div class="back">
+    <p>Fourteen chapters. Every definition with a picture, every picture something you can move.</p>
+    <p>Sets · Functions · Trigonometry · Complex numbers · Inequalities · Counting · Binomial theorem · Sequences · Straight lines · Conic sections · 3D geometry · Limits and derivatives · Statistics · Probability</p>
+    <div><a class="go" href="intermediate-maths-11.html#contents">Contents →</a></div></div>`;
+
+const book = $('#book'), wrap = $('#bookWrap');
+const availW = wrap.clientWidth - 24, availH = window.innerHeight - Math.max(wrap.getBoundingClientRect().top, 0) - 14, portrait = availW < 760;
+let pw, ph;
+if (portrait) { pw = Math.min(availW, 560); ph = Math.round(Math.max(pw * 1.2, Math.min(availH, pw * 1.65))); }
+else { ph = Math.max(Math.min(availH, 940), 520); pw = Math.min(Math.round(ph / 1.2), Math.floor(availW / 2)); ph = Math.round(pw * 1.2); }
+const fs = Math.max(13.5, Math.min(19, pw / 29));
+book.style.setProperty('--fs', fs.toFixed(2) + 'px');
+book.style.width = '100%'; book.style.maxWidth = (portrait ? pw : pw * 2) + 'px'; book.style.height = ph + 'px';
+
+const pages = [];
+const shell = p => `<div class="page-in"><div class="pbody">${p.html}</div><div class="pfoot">${p.foot || '&nbsp;'}${p.foot ? `<span class="pn">${XB.base + p.i + 1}</span>` : ''}</div></div>`;
+{
+  const probe = document.createElement('div'); probe.className = 'page right';
+  probe.style.cssText = `position:absolute;left:-9999px;top:0;visibility:hidden;width:${pw}px;height:${ph}px`;
+  probe.innerHTML = shell({ html: '', foot: 'x', i: 0 }); book.appendChild(probe);
+  const b = probe.querySelector('.pbody'), room = b.clientHeight;
+  parts.forEach(s => {
+    let cur = `<div class="ph">${s.t}</div>`, first = true;
+    const put = () => { pages.push({ html: cur, foot: s.foot || s.t, id: first ? s.id : '' }); first = false; cur = ''; };
+    for (let k = 0; k < s.b.length; k++) {
+      let chunk = s.b[k].h; while (s.b[k].keep && k + 1 < s.b.length) chunk += s.b[++k].h;   /* a heading stays with what follows */
+      b.innerHTML = cur + chunk;
+      if (b.scrollHeight > room && cur) { put(); cur = chunk; } else cur += chunk;
+    }
+    put();
+  });
+  probe.remove();
+}
+if (pages.length % 2 === 0) pages.push({ html: '' });   /* the back cover stands on the right */
+pages.push({ hard: true, back: true, html: backCover });
+pages.forEach((p, i) => { p.i = i; });
+
+const STOP = 'button, input, select, textarea, a, label, [data-interactive]';
+pages.forEach(p => {
+  const page = document.createElement('div');
+  page.className = 'page' + (p.hard ? ' hard' : '');
+  if (p.hard) page.setAttribute('data-density', 'hard');
+  page.innerHTML = p.hard ? p.html : shell(p);
+  page.addEventListener('mousedown', e => { if (e.target.closest(STOP)) e.stopPropagation(); });
+  page.addEventListener('touchstart', e => { if (e.target.closest(STOP)) e.stopPropagation(); }, { passive: true });
+  book.appendChild(page);
+});
+const pageEls = [...book.querySelectorAll('.page')], N = pages.length;
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* #glossary opens the part, #p7 the page */
+const startPage = (() => { const h = location.hash.slice(1), k = pages.findIndex(p => p.id && p.id === h), m = /^p(\d+)$/.exec(h); return k >= 0 ? k : m ? Math.min(Math.max(+m[1] - 1, 0), N - 1) : 0; })();
+const pageFlip = window.pageFlip = new St.PageFlip(book, {
+  width: pw, height: ph, size: 'stretch',
+  minWidth: portrait ? Math.min(pw, Math.ceil(availW / 2) + 1) : Math.ceil(pw * 0.55), maxWidth: pw, minHeight: 300, maxHeight: ph,
+  usePortrait: true, showCover: false, autoSize: true,
+  mobileScrollSupport: true, disableFlipByClick: true, showPageCorners: false,
+  flippingTime: reduce ? 350 : 900, maxShadowOpacity: 0.45, startPage,
+});
+pageFlip.loadFromHTML(pageEls);
+const land = () => pageFlip.getOrientation() === 'landscape';
+['flipNext', 'flipPrev', 'flip'].forEach(k => {
+  const f = pageFlip[k].bind(pageFlip);
+  pageFlip[k] = (...a) => { if (k !== 'flip' && XB.edge(k, N, pageFlip.getCurrentPageIndex(), land())) return; const s = pageFlip.getSettings(); s.disableFlipByClick = false; try { f(...a); } finally { s.disableFlipByClick = true; } };
+});
+window.bookNav = { kind: 'back', title: 'Back of the book', pageEls, kinds: pages.map(p => p.id || ''), titles: pages.map(p => (p.back ? 'Back cover' : p.foot || 'Blank page')),
+  marks: parts.map(s => [s.foot || s.t, pages.findIndex(p => p.id === s.id), s.id]),
+  export: { glossary: GLOSSARY.map(([t, d, n]) => [t, d, ...secRef(n)]), notation: NOTATIONS.flatMap(rows => rows.map(([s, m, n]) => [s, m, ...secRef(n)])), parts: parts.map(s => [s.id, s.foot || s.t]) } };
+function sideClasses() { pageEls.forEach((el, i) => { el.classList.toggle('left', land() && i % 2 === 0); el.classList.toggle('right', !land() || i % 2 === 1); }); }
+let flipState = 'read';
+function onPage(i) {
+  const l = land() ? i - (i % 2) : i;
+  $('#pageCounter').textContent = pages[l].back ? 'Back cover' : XB.count(l, land(), N);
+  history.replaceState(null, '', '#p' + (i + 1));
+  if (window.bookNav && bookNav.onPage) bookNav.onPage(i);
+}
+pageFlip.on('flip', e => onPage(e.data));
+pageFlip.on('changeOrientation', () => { sideClasses(); onPage(pageFlip.getCurrentPageIndex()); });
+pageFlip.on('changeState', e => { flipState = e.data; });
+sideClasses(); onPage(pageFlip.getCurrentPageIndex());
+
+$('#btnNext').addEventListener('click', () => pageFlip.flipNext('bottom'));
+$('#btnPrev').addEventListener('click', () => pageFlip.flipPrev('bottom'));
+document.addEventListener('keydown', e => {
+  if ((e.target.closest && e.target.closest('input, textarea, select')) || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); pageFlip.flipNext('bottom'); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); pageFlip.flipPrev('bottom'); }
+  else if (e.key === 'Home') { e.preventDefault(); pageFlip.flip(0, 'bottom'); }
+});
+function canScroll(t, dy) {
+  for (let n = t; n && n !== wrap; n = n.parentElement) if (n.scrollHeight > n.clientHeight + 2) {
+    const oy = getComputedStyle(n).overflowY;
+    if ((oy === 'auto' || oy === 'scroll') && ((dy > 0 && n.scrollTop + n.clientHeight < n.scrollHeight - 1) || (dy < 0 && n.scrollTop > 0))) return true;
+  }
+  return false;
+}
+let acc = 0, lock = 0;
+wrap.addEventListener('wheel', e => {
+  if (e.ctrlKey) return;
+  const d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+  if (canScroll(e.target, d)) return;
+  e.preventDefault();
+  const now = Date.now();
+  if (now < lock || flipState !== 'read') { acc = 0; return; }
+  acc += d;
+  if (Math.abs(acc) > 40) { acc > 0 ? pageFlip.flipNext('bottom') : pageFlip.flipPrev('bottom'); acc = 0; lock = now + (reduce ? 450 : 1000); }
+}, { passive: false });
+/* another width needs other pages: open again at the part being read */
+let rT; const lastW = window.innerWidth;
+window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => {
+  if (((wrap.clientWidth - 24) < 760) === portrait && Math.abs(window.innerWidth - lastW) <= 160) return;
+  let k = pageFlip.getCurrentPageIndex(); while (k > 0 && !pages[k].id) k--;
+  location.hash = pages[k].id; location.reload();
+}, 400); });
+
+})();
+</script>
+<script src="assets/js/intmath-nav.js?v=0040be8695"></script>
+</body>
+</html>

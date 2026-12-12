@@ -58,6 +58,8 @@
     .pre p { font-family: var(--serif); font-size: 1em; line-height: 1.68; color: var(--ink2); margin: 0 0 0.8em; text-align: justify; hyphens: auto; }
     .pre p:first-of-type::first-letter { float: left; font-size: 3.1em; line-height: 0.85; padding: 0.06em 0.08em 0 0; color: var(--goldd); font-weight: 700; }
     .ack-h { font-family: var(--serif); font-weight: 700; font-size: 1.05em; color: var(--ink); margin: 1em 0 0.3em; }
+    .pre2 p:first-of-type::first-letter, .cr p:first-of-type::first-letter { all: unset; }
+    .cr { margin-top: auto; } .cr p { text-align: left; } .cr a { color: var(--goldd); }
     .pre p.ack { margin-bottom: 0.4em; }
     .sig { text-align: right; font-family: var(--serif); font-style: italic; color: var(--ink); margin-top: 1em; line-height: 1.5; }
     .sig small { display: block; font-style: normal; font-size: 0.8em; color: var(--mut); }
@@ -96,8 +98,8 @@
     .gl b { color: var(--ink); white-space: nowrap; }
     .gl .gd { flex: 1; }
     .bm-links { margin-top: 0.8em; font-size: 0.86em; color: var(--mut); }
-    .bm-links button { font: inherit; font-weight: 700; color: var(--goldd); background: none; border: 0; padding: 0.1em 0.3em; cursor: pointer; border-radius: 0.25em; }
-    .bm-links button:hover { background: var(--golds); }
+    .bm-links a { font-weight: 700; color: var(--goldd); text-decoration: none; padding: 0.1em 0.2em; border-radius: 0.25em; }
+    .bm-links a:hover { background: var(--golds); }
 
     /* back cover */
     .back { height: 100%; position: relative; border-radius: 12px 3px 3px 12px; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 12% 12%; box-sizing: border-box; text-align: center;
@@ -141,6 +143,8 @@
 
   <div id="bookWrap"><div id="book"></div></div>
 
+<script src="assets/js/intmath-book.js?v=cb656bfb80"></script>
+<script src="assets/js/intmath-x.js?v=052c5d3799"></script>
 <script>
 (() => {
 'use strict';
@@ -179,33 +183,33 @@ const setsSecs = ['What is a set?', 'Roster and set-builder form', 'Empty, finit
   'Complement of a set', 'Laws of union and intersection', "De Morgan's laws", 'Reading Venn regions', 'Counting subsets'];
 const CHAPTERS = [
   { n: 1, t: 'Sets', href: SETS + '#p2',
-    secs: setsSecs.map((s, k) => [`1.${k + 1}`, s, `${SETS}#p${3 + 2 * k}`]).concat([['', 'Summary', `${SETS}#p33`], ['', 'Exercise', `${SETS}#p34`]]) },
+    secs: setsSecs.map((s, k) => [`1.${k + 1}`, s, `${SETS}#p${5 + 2 * k}`]) },
   { n: 2, t: 'Relations and Functions', href: REL + '#p2',
-    secs: relSecs.map((s, k) => [`2.${k + 1}`, s, `${REL}#p${3 + 2 * k}`]).concat([['', 'Summary', `${REL}#p23`], ['', 'Exercise', `${REL}#p24`]]) },
+    secs: relSecs.map((s, k) => [`2.${k + 1}`, s, `${REL}#p${5 + 2 * k}`]) },
   { n: 3, t: 'Trigonometric Functions', href: TRIG + '#p2',
-    secs: trigSecs.map((s, k) => [`3.${k + 1}`, s, `${TRIG}#p${3 + 2 * k}`]).concat([['', 'Summary', `${TRIG}#p23`], ['', 'Exercise', `${TRIG}#p24`]]) },
+    secs: trigSecs.map((s, k) => [`3.${k + 1}`, s, `${TRIG}#p${5 + 2 * k}`]) },
   { n: 4, t: 'Complex Numbers and Quadratic Equations', href: CPLX + '#p2',
-    secs: cplxSecs.map((s, k) => [`4.${k + 1}`, s, `${CPLX}#p${3 + 2 * k}`]).concat([['', 'Summary', `${CPLX}#p23`], ['', 'Exercise', `${CPLX}#p24`]]) },
+    secs: cplxSecs.map((s, k) => [`4.${k + 1}`, s, `${CPLX}#p${5 + 2 * k}`]) },
   { n: 5, t: 'Linear Inequalities', href: INEQ + '#p2',
-    secs: ineqSecs.map((s, k) => [`5.${k + 1}`, s, `${INEQ}#p${3 + 2 * k}`]).concat([['', 'Summary', `${INEQ}#p23`], ['', 'Exercise', `${INEQ}#p24`]]) },
+    secs: ineqSecs.map((s, k) => [`5.${k + 1}`, s, `${INEQ}#p${5 + 2 * k}`]) },
   { n: 6, t: 'Permutations and Combinations', href: PERM + '#p2',
-    secs: permSecs.map((s, k) => [`6.${k + 1}`, s, `${PERM}#p${3 + 2 * k}`]).concat([['', 'Summary', `${PERM}#p25`], ['', 'Exercise', `${PERM}#p26`]]) },
+    secs: permSecs.map((s, k) => [`6.${k + 1}`, s, `${PERM}#p${5 + 2 * k}`]) },
   { n: 7, t: 'Binomial Theorem', href: BINOM + '#p2',
-    secs: binomSecs.map((s, k) => [`7.${k + 1}`, s, `${BINOM}#p${3 + 2 * k}`]).concat([['', 'Summary', `${BINOM}#p21`], ['', 'Exercise', `${BINOM}#p22`]]) },
+    secs: binomSecs.map((s, k) => [`7.${k + 1}`, s, `${BINOM}#p${5 + 2 * k}`]) },
   { n: 8, t: 'Sequences and Series', href: SEQ + '#p2',
-    secs: seqSecs.map((s, k) => [`8.${k + 1}`, s, `${SEQ}#p${3 + 2 * k}`]).concat([['', 'Summary', `${SEQ}#p23`], ['', 'Exercise', `${SEQ}#p24`]]) },
+    secs: seqSecs.map((s, k) => [`8.${k + 1}`, s, `${SEQ}#p${5 + 2 * k}`]) },
   { n: 9, t: 'Straight Lines', href: LINE + '#p2',
-    secs: lineSecs.map((s, k) => [`9.${k + 1}`, s, `${LINE}#p${3 + 2 * k}`]).concat([['', 'Summary', `${LINE}#p23`], ['', 'Exercise', `${LINE}#p24`]]) },
+    secs: lineSecs.map((s, k) => [`9.${k + 1}`, s, `${LINE}#p${5 + 2 * k}`]) },
   { n: 10, t: 'Conic Sections', href: CONIC + '#p2',
-    secs: conicSecs.map((s, k) => [`10.${k + 1}`, s, `${CONIC}#p${3 + 2 * k}`]).concat([['', 'Summary', `${CONIC}#p23`], ['', 'Exercise', `${CONIC}#p24`]]) },
+    secs: conicSecs.map((s, k) => [`10.${k + 1}`, s, `${CONIC}#p${5 + 2 * k}`]) },
   { n: 11, t: 'Introduction to Three Dimensional Geometry', href: SPACE + '#p2',
-    secs: spaceSecs.map((s, k) => [`11.${k + 1}`, s, `${SPACE}#p${3 + 2 * k}`]).concat([['', 'Summary', `${SPACE}#p15`], ['', 'Exercise', `${SPACE}#p16`]]) },
+    secs: spaceSecs.map((s, k) => [`11.${k + 1}`, s, `${SPACE}#p${5 + 2 * k}`]) },
   { n: 12, t: 'Limits and Derivatives', href: LIMIT + '#p2',
-    secs: limitSecs.map((s, k) => [`12.${k + 1}`, s, `${LIMIT}#p${3 + 2 * k}`]).concat([['', 'Summary', `${LIMIT}#p23`], ['', 'Exercise', `${LIMIT}#p24`]]) },
+    secs: limitSecs.map((s, k) => [`12.${k + 1}`, s, `${LIMIT}#p${5 + 2 * k}`]) },
   { n: 13, t: 'Statistics', href: STAT + '#p2',
-    secs: statSecs.map((s, k) => [`13.${k + 1}`, s, `${STAT}#p${3 + 2 * k}`]).concat([['', 'Summary', `${STAT}#p19`], ['', 'Exercise', `${STAT}#p20`]]) },
+    secs: statSecs.map((s, k) => [`13.${k + 1}`, s, `${STAT}#p${5 + 2 * k}`]) },
   { n: 14, t: 'Probability', href: PROB + '#p2',
-    secs: probSecs.map((s, k) => [`14.${k + 1}`, s, `${PROB}#p${3 + 2 * k}`]).concat([['', 'Summary', `${PROB}#p21`], ['', 'Exercise', `${PROB}#p22`]]) },
+    secs: probSecs.map((s, k) => [`14.${k + 1}`, s, `${PROB}#p${5 + 2 * k}`]) },
 ];
 const contentsPages = [[1, 2, 3, 4, 5, 6, 7], [8, 9, 10, 11, 12, 13, 14]];
 
@@ -214,7 +218,7 @@ const chapterHTML = c => `<div class="ch">
     <ul class="secs" id="secs${c.n}" hidden>${c.secs.map(s => `<li><a href="${s[2]}"><span class="sn">${s[0]}</span><span>${s[1]}</span></a></li>`).join('')}</ul></div>`;
 
 /* ---------------------------------------------------------------------
-   Pages: cover · title · preface · contents ×2 · notation ×7 · glossary ×13 · back cover (an even count)
+   Pages: cover · title · copyright · preface ×2 · contents ×2; then Chapter 1 begins
    --------------------------------------------------------------------- */
 const pages = [];
 pages.push({ hard: true, html: '<div data-cover></div>' });
@@ -224,295 +228,28 @@ pages.push({ html: `<div class="tp">
     <div class="tp-r"></div>
     <div class="tp-a">Dr. Rishikant Rajdeepak</div>
   </div>` });
+pages.push({ foot: 'About this book', html: `<div class="pre cr">
+    <p><b>Mathematics, Class XI</b><br>Dr. Rishikant Rajdeepak<br>Online edition, 2026</p>
+    <p>© 2026 Rishikant Rajdeepak. You may read this book and use it in class free of charge, and link to it. Please ask before copying or reprinting any part.</p>
+    <p>The programs are written in Python 3. Every output shown comes from running them.</p>
+    <p>If you find a mistake, please write to me with the page number. The address is on the <a href="about.html#contact">contact page</a>.</p></div>` });
 pages.push({ foot: 'Preface', html: `<div class="ph">Preface</div><div class="pre">
     <p>Most ideas in Class XI mathematics are easier to understand in a picture than in a paragraph, and easier still in a picture you can change. This book gives every idea such a picture.</p>
-    <p>It is written for students reading on their own and for teachers in class. It covers the Class XI syllabus, with chapters in the order of the NCERT textbook so that the two can be used together; the explanations, figures, activities and problems are my own.</p>
-    <p>Each section takes two facing pages: the idea, with a figure and an example, on the left, and an activity with a few tasks on the right. Boxes labelled Result open to show the proof. Each chapter ends with a summary and an exercise with worked solutions.</p>
+    <p>It is written for students reading on their own and for teachers in class. It covers the Class XI syllabus, with chapters in the order of the NCERT textbook so that the two can be used together; the explanations, figures, activities and problems are my own.</p></div>` });
+pages.push({ foot: 'Preface', html: `<div class="pre pre2">
+    <p>Each section takes two facing pages: the idea, with a figure and an example, on the left, and an activity with a few tasks on the right. Boxes labelled Result open to show the proof. Each chapter opens with what you should already know and where its ideas come from. It ends with a summary, common mistakes, and problems of several kinds: worked solutions, multiple choice, reasoning, harder problems with the little extra theory they need, and short programs in Python.</p>
     <p>Corrections and suggestions are welcome.</p>
     <div class="ack-h">Acknowledgements</div>
     <p class="ack">I thank my wife for her patience and support, my parents for everything they have given me, and my friends for their encouragement.</p>
     <div class="sig">Rishikant Rajdeepak<small>Pune, 2026</small></div></div>` });
-/* back matter: symbols and terms, each linked to the section that defines it (section c.n is page 2n + 1 of chapter c's book);
-   a plain number n means section 1.n */
-const BOOKS = { 1: SETS, 2: REL, 3: TRIG, 4: CPLX, 5: INEQ, 6: PERM, 7: BINOM, 8: SEQ, 9: LINE, 10: CONIC, 11: SPACE, 12: LIMIT, 13: STAT, 14: PROB };
-const NOTATION14 = [
-  ['S', 'sample space', '14.1'],
-  ['A ∪ B, A ∩ B, A′', 'A or B, A and B, not A', '14.3'],
-  ['P(A)', 'probability of the event A', '14.5'],
-  ['n(A)/n(S)', 'P(A) for equally likely outcomes', '14.6'],
-];
-const NOTATION13 = [
-  ['x̄', 'mean of the observations', '13.2'],
-  ['M.D.(a)', 'mean deviation about a', '13.2'],
-  ['fᵢ, N', 'frequency of xᵢ; total frequency', '13.4'],
-  ['σ², σ', 'variance, standard deviation', '13.5'],
-];
-const NOTATION12 = [
-  ['x → a', 'x tends to a', '12.2'],
-  ['x → a⁻, x → a⁺', 'x tends to a from the left, from the right', '12.3'],
-  ['f′(a)', 'derivative of f at a', '12.7'],
-  ['f′(x), dy/dx', 'derivative of f, of y = f(x)', '12.8'],
-];
-const NOTATION11 = [
-  ['(x, y, z)', 'coordinates of a point in space', '11.2'],
-  ['I to VIII', 'the eight octants', '11.3'],
-];
-const NOTATION10 = [
-  ['a, b, c', 'half axes and centre-to-focus distance of an ellipse or hyperbola', '10.7'],
-  ['e', 'eccentricity: c/a, or PF/PM', '10.10'],
-];
-const NOTATION9 = [
-  ['m', 'slope of a line: tan θ', '9.2'],
-  ['c', 'y-intercept in y = mx + c', '9.6'],
-  ['a, b', 'intercepts in x/a + y/b = 1', '9.7'],
-  ['Ax + By + C = 0', 'general equation of a line', '9.8'],
-];
-const NOTATION8 = [
-  ['aₙ', 'nth term of a sequence', '8.1'],
-  ['Sₙ', 'sum of the first n terms', '8.3'],
-  ['Σ', 'sum of the terms that follow', '8.3'],
-  ['a, d; a, r', 'first term and common difference; first term and common ratio', '8.5'],
-  ['A, G', 'arithmetic mean, geometric mean', '8.8'],
-];
-const NOTATION7 = [
-  ['(a + b)ⁿ', 'nth power of the sum a + b', '7.4'],
-  ['Tᵣ₊₁', 'general term ⁿCᵣ aⁿ⁻ʳ bʳ of (a + b)ⁿ', '7.9'],
-];
-const NOTATION6 = [
-  ['n!', 'n(n − 1) … 2 · 1; 0! = 1', '6.4'],
-  ['ⁿPᵣ', 'arrangements of r objects from n: n!/(n − r)!', '6.5'],
-  ['ⁿCᵣ', 'selections of r objects from n: n!/(r!(n − r)!)', '6.8'],
-];
-const NOTATION5 = [
-  ['a < b, a > b', 'a is less than b, greater than b', '5.1'],
-  ['a ≤ b, a ≥ b', 'a is at most b, at least b', '5.2'],
-  ['⇔', 'has exactly the same solutions as', '5.4'],
-  ['[a, ∞), (a, ∞)', 'all x ≥ a, all x > a', '5.7'],
-  ['(−∞, a], (−∞, a)', 'all x ≤ a, all x < a', '5.7'],
-];
-const NOTATION4 = [
-  ['i', 'the imaginary unit: i² = −1', '4.1'],
-  ['a + ib', 'a complex number, a and b real', '4.2'],
-  ['Re z, Im z', 'real part, imaginary part of z', '4.2'],
-  ['C', 'the set of complex numbers', '4.2'],
-  ['z̄', 'conjugate of z = a + ib: a − ib', '4.7'],
-  ['|z|', 'modulus of z: √(a² + b²)', '4.8'],
-  ['arg z', 'an argument of z', '4.8'],
-  ['r(cos θ + i sin θ)', 'polar form', '4.8'],
-  ['z⁻¹', 'multiplicative inverse of z', '4.9'],
-];
-const NOTATION3 = [
-  ['°, ′, ″', 'degree, minute, second: 1° = 60′, 1′ = 60″', '3.1'],
-  ['θ = l/r', 'an angle in radians: arc over radius', '3.2'],
-  ['π rad = 180°', 'radians and degrees', '3.3'],
-  ['sin x, cos x', 'coordinates of the point at angle x on the unit circle', '3.4'],
-  ['sin²x', '(sin x)²', '3.4'],
-  ['tan x, cot x', 'sin x/cos x, cos x/sin x', '3.5'],
-  ['sec x, cosec x', '1/cos x, 1/sin x', '3.5'],
-];
-const sec = s => { const [c, n] = typeof s === 'number' ? [1, s] : s.split('.').map(Number); return `<a href="${BOOKS[c]}#p${2 * n + 1}">${c}.${n}</a>`; };
-const NOTATION2 = [
-  ['(a, b)', 'ordered pair: first entry a, second entry b', '2.1'],
-  ['A × B', 'Cartesian product: all pairs (a, b), a ∈ A, b ∈ B', '2.2'],
-  ['R × R', 'the plane', '2.3'],
-  ['(a, b, c)', 'ordered triple', '2.3'],
-  ['R ⊂ A × B', 'a relation from A to B', '2.4'],
-  ['f : A → B', 'f is a function from A to B', '2.6'],
-  ['f(x)', 'image of x under f', '2.6'],
-  ['|x|', 'modulus of x', '2.9'],
-  ['sgn x', 'signum of x', '2.9'],
-  ['[x]', 'greatest integer not more than x', '2.9'],
-  ['f ± g, fg, f/g', 'sum, difference, product, quotient of functions', '2.10'],
-  ['αf', 'f multiplied by the number α', '2.10'],
-];
-const NOTATION = [
-  ['∈, ∉', 'belongs to, does not belong to', 1],
-  ['{a, b, c}', 'roster form', 2],
-  ['{x : P(x)}', 'set-builder form: all x with property P', 2],
-  ['φ', 'empty set', 3],
-  ['n(A)', 'number of elements of A', 3],
-  ['A = B', 'equal sets', 4],
-  ['A ⊂ B, A ⊄ B', 'A is, is not, a subset of B', 5],
-  ['N, Z, Q, R', 'natural numbers, integers, rationals, reals', 6],
-  ['T', 'irrational numbers, R − Q', 6],
-  ['(a, b), [a, b]', 'open interval, closed interval', 7],
-  ['[a, b), (a, b]', 'half-open intervals', 7],
-  ['U', 'universal set', 8],
-  ['A ∪ B, A ∩ B', 'union, intersection', 9],
-  ['A − B', 'difference: in A, not in B', 10],
-  ['A′', 'complement, U − A', 11],
-  ['P(A)', 'power set: all subsets of A', 15],
-];
-const GLOSSARY = [
-  ['Complement', 'elements of U not in A', 11],
-  ["De Morgan's laws", '(A ∪ B)′ = A′ ∩ B′, (A ∩ B)′ = A′ ∪ B′', 13],
-  ['Difference', 'elements of A not in B', 10],
-  ['Disjoint sets', 'no element in common', 9],
-  ['Element', 'a member of a set', 1],
-  ['Empty set', 'the set with no elements', 3],
-  ['Equal sets', 'exactly the same elements', 4],
-  ['Finite set', 'elements can be counted to an end', 3],
-  ['Infinite set', 'not finite', 3],
-  ['Intersection', 'elements in both sets', 9],
-  ['Interval', 'all real numbers between two ends', 7],
-  ['Power set', 'the set of all subsets', 15],
-  ['Proper subset', 'a subset not equal to the set', 5],
-  ['Roster form', 'elements listed in braces', 2],
-  ['Set', 'a well-defined collection of objects', 1],
-  ['Set-builder form', 'the rule elements satisfy', 2],
-  ['Singleton', 'a set with one element', 3],
-  ['Subset', 'every element lies in the other set', 5],
-  ['Union', 'elements in either set', 9],
-  ['Universal set', 'everything under discussion', 8],
-  ['Venn diagram', 'sets drawn as regions of a rectangle', 8],
-  ['Cartesian product', 'all ordered pairs (a, b) with a ∈ A, b ∈ B', '2.2'],
-  ['Codomain', 'the set B of a relation or function from A to B', '2.4'],
-  ['Constant function', 'the same value for every x', '2.8'],
-  ['Domain', 'first entries of a relation; inputs of a function', '2.4'],
-  ['Function', 'a relation giving each element exactly one image', '2.6'],
-  ['Greatest integer function', '[x], the greatest integer not more than x', '2.9'],
-  ['Identity function', 'f(x) = x', '2.8'],
-  ['Image', 'b, when (a, b) is in the relation', '2.4'],
-  ['Modulus function', '|x|: x if x ≥ 0, −x if x < 0', '2.9'],
-  ['Ordered pair', 'a pair with a first and a second entry', '2.1'],
-  ['Polynomial function', 'a₀ + a₁x + … + aₙxⁿ', '2.8'],
-  ['Range', 'second entries of a relation; values of a function', '2.4'],
-  ['Rational function', 'p(x)/q(x), p and q polynomials, q(x) ≠ 0', '2.8'],
-  ['Real function', 'domain and codomain inside R', '2.7'],
-  ['Relation', 'a subset of A × B', '2.4'],
-  ['Signum function', 'sgn x: 1, 0 or −1 by the sign of x', '2.9'],
-  ['Angle', 'the amount a ray turns about its end point', '3.1'],
-  ['Initial side', 'where the turning ray starts', '3.1'],
-  ['Terminal side', 'where the turning ray stops', '3.1'],
-  ['Degree', 'one 360th of a full turn', '3.1'],
-  ['Radian', 'the angle cutting off an arc equal to the radius', '3.2'],
-  ['Unit circle', 'the circle of radius 1 about the origin', '3.4'],
-  ['Sine', 'y-coordinate of the point at angle x on the unit circle', '3.4'],
-  ['Cosine', 'x-coordinate of the point at angle x on the unit circle', '3.4'],
-  ['Tangent', 'sin x/cos x', '3.5'],
-  ['Quadrant', 'one of the four parts the axes cut the plane into', '3.5'],
-  ['Periodic function', 'f(x + p) = f(x) for every x', '3.6'],
-  ['Period', 'the smallest such positive p', '3.6'],
-  ['Allied angles', '−x, π/2 − x, π ± x: same values as x, up to sign', '3.7'],
-  ['Imaginary unit', 'i, a number with i² = −1', '4.1'],
-  ['Complex number', 'a + ib with a, b real', '4.2'],
-  ['Real part', 'a, in z = a + ib', '4.2'],
-  ['Imaginary part', 'b, in z = a + ib', '4.2'],
-  ['Purely imaginary', 'ib with b ≠ 0', '4.2'],
-  ['Argand plane', 'the plane in which a + ib is the point (a, b)', '4.3'],
-  ['Real axis', 'the x-axis of the Argand plane', '4.3'],
-  ['Imaginary axis', 'the y-axis of the Argand plane', '4.3'],
-  ['Conjugate', 'a − ib, the reflection of a + ib in the real axis', '4.7'],
-  ['Modulus', '|z|, the distance of z from O', '4.8'],
-  ['Argument', 'the angle z makes with the positive real axis', '4.8'],
-  ['Polar form', 'z = r(cos θ + i sin θ)', '4.8'],
-  ['Multiplicative inverse', 'z⁻¹ with z z⁻¹ = 1', '4.9'],
-  ['Discriminant', 'D = b² − 4ac of ax² + bx + c', '4.10'],
-  ['Inequality', 'two expressions compared by <, >, ≤ or ≥', '5.2'],
-  ['Strict inequality', 'one using < or >', '5.2'],
-  ['Slack inequality', 'one using ≤ or ≥', '5.2'],
-  ['Linear inequality', 'each variable only to the first power', '5.2'],
-  ['Solution set', 'all values that make an inequality true', '5.3'],
-  ['Double inequality', 'a < px + q < b: two inequalities at once', '5.8'],
-  ['System of inequalities', 'inequalities that must all hold together', '5.9'],
-  ['Multiplication principle', 'm ways, then n ways: m × n ways together', '6.1'],
-  ['Addition principle', 'm ways or n other ways: m + n ways', '6.2'],
-  ['Factorial', 'n!, the product n(n − 1) … 2 · 1', '6.4'],
-  ['Permutation', 'an arrangement in a definite order', '6.5'],
-  ['Combination', 'a selection, order not considered', '6.8'],
-  ['Binomial', 'an expression with two terms, like a + b', '7.1'],
-  ['Binomial theorem', 'the expansion of (a + b)ⁿ', '7.4'],
-  ['General term', 'Tᵣ₊₁ = ⁿCᵣ aⁿ⁻ʳ bʳ', '7.9'],
-  ['Sequence', 'numbers in a definite order', '8.1'],
-  ['Recurrence relation', 'a rule making each term from earlier ones', '8.2'],
-  ['Fibonacci sequence', '1, 1, 2, 3, 5, 8, …', '8.2'],
-  ['Series', 'the sum of the terms of a sequence', '8.3'],
-  ['Arithmetic progression', 'A.P.: each term adds a fixed d', '8.4'],
-  ['Arithmetic mean', '(a + b)/2', '8.4'],
-  ['Geometric progression', 'G.P.: each term multiplies by a fixed r', '8.5'],
-  ['Common ratio', 'r = aₙ₊₁/aₙ in a G.P.', '8.5'],
-  ['Geometric mean', '√(ab), for positive a and b', '8.8'],
-  ['Slope', '(y₂ − y₁)/(x₂ − x₁) for two points of a line', '9.1'],
-  ['Collinear points', 'points on one line', '9.1'],
-  ['Inclination', 'angle of a line with the positive x-axis', '9.2'],
-  ['y-intercept', 'where a line meets the y-axis', '9.6'],
-  ['x-intercept', 'where a line meets the x-axis', '9.6'],
-  ['Intercept form', 'x/a + y/b = 1', '9.7'],
-  ['General equation of a line', 'Ax + By + C = 0', '9.8'],
-  ['Double cone', 'swept out by a line turning about a line it crosses', '10.1'],
-  ['Conic section', 'the curve in which a plane cuts a double cone', '10.1'],
-  ['Circle', 'points at a fixed distance from the centre', '10.2'],
-  ['Radius', 'distance from the centre to the circle', '10.2'],
-  ['Parabola', 'points equally far from focus and directrix', '10.4'],
-  ['Directrix', 'the fixed line of a parabola', '10.4'],
-  ['Focus', 'the fixed point of a conic', '10.4'],
-  ['Vertex of a parabola', 'where the axis meets it', '10.5'],
-  ['Latus rectum', 'chord through a focus, at right angles to the axis', '10.5'],
-  ['Ellipse', 'points with a constant sum of distances from two foci', '10.6'],
-  ['Major axis', 'the longest chord of an ellipse, length 2a', '10.6'],
-  ['Hyperbola', 'points with a constant difference of distances from two foci', '10.8'],
-  ['Eccentricity', 'e = c/a = PF/PM', '10.10'],
-  ['Coordinate planes', 'the xy-, yz- and zx-planes', '11.1'],
-  ['Octant', 'one of the eight parts of space between the planes', '11.3'],
-  ['Sphere', 'points at a fixed distance from a point in space', '11.6'],
-  ['Average speed', 'distance divided by time', '12.1'],
-  ['Limit', 'the number f(x) comes close to as x comes near a', '12.2'],
-  ['Left limit', 'limit using only x < a', '12.3'],
-  ['Right limit', 'limit using only x > a', '12.3'],
-  ['Sandwich theorem', 'a function between two with the same limit has that limit', '12.6'],
-  ['Derivative', 'limit of (f(x + h) − f(x))/h as h → 0', '12.7'],
-  ['Tangent to a curve', 'the limit of the chords through a point', '12.7'],
-  ['First principles', 'finding a derivative from the limit itself', '12.8'],
-  ['Product rule', '(uv)′ = u′v + uv′', '12.9'],
-  ['Quotient rule', '(u/v)′ = (u′v − uv′)/v²', '12.9'],
-  ['Measure of dispersion', 'a number for the spread of data', '13.1'],
-  ['Range of data', 'largest value minus smallest', '13.1'],
-  ['Mean deviation', 'mean distance of the data from a number', '13.2'],
-  ['Median', 'the middle value of ordered data', '13.3'],
-  ['Variance', 'mean of the squared deviations, σ²', '13.5'],
-  ['Standard deviation', 'σ, the square root of the variance', '13.5'],
-  ['Random experiment', 'one whose result cannot be foretold', '14.1'],
-  ['Sample space', 'the set of all outcomes', '14.1'],
-  ['Event', 'a subset of the sample space', '14.1'],
-  ['Simple event', 'an event with one outcome', '14.2'],
-  ['Compound event', 'an event with several outcomes', '14.2'],
-  ['Impossible event', 'the empty set', '14.2'],
-  ['Sure event', 'the whole sample space', '14.2'],
-  ['Mutually exclusive events', 'no two can occur together', '14.4'],
-  ['Exhaustive events', 'at least one must occur', '14.4'],
-  ['Probability', 'a number from 0 to 1 for each event', '14.5'],
-];
-GLOSSARY.sort((a, b) => a[0].localeCompare(b[0]));
-const ntab = (rows, ch) => `<div class="bm-ch">${ch}</div><table class="ntab"><tbody>${rows.map(([s, m, n]) => `<tr><td>${s}</td><td>${m}</td><td>${sec(n)}</td></tr>`).join('')}</tbody></table>`;
-const notationHTML = `<div class="ph">Notation</div><div class="bm">${ntab(NOTATION, 'Chapter 1 · Sets')}</div>`;
-const notation2HTML = `<div class="bm">${ntab(NOTATION2, 'Chapter 2 · Relations and Functions')}</div>`;
-const notation3HTML = `<div class="bm">${ntab(NOTATION3, 'Chapter 3 · Trigonometric Functions')}</div>`;
-const notation3bHTML = `<div class="bm">${ntab(NOTATION4, 'Chapter 4 · Complex Numbers and Quadratic Equations')}</div>`;
-const notation4HTML = `<div class="bm">${ntab(NOTATION5, 'Chapter 5 · Linear Inequalities')}${ntab(NOTATION6, 'Chapter 6 · Permutations and Combinations')}${ntab(NOTATION7, 'Chapter 7 · Binomial Theorem')}${ntab(NOTATION8, 'Chapter 8 · Sequences and Series')}</div>`;
-const notation5HTML = `<div class="bm">${ntab(NOTATION9, 'Chapter 9 · Straight Lines')}${ntab(NOTATION10, 'Chapter 10 · Conic Sections')}${ntab(NOTATION11, 'Chapter 11 · Introduction to Three Dimensional Geometry')}</div>`;
-const notation6HTML = `<div class="bm">${ntab(NOTATION12, 'Chapter 12 · Limits and Derivatives')}${ntab(NOTATION13, 'Chapter 13 · Statistics')}${ntab(NOTATION14, 'Chapter 14 · Probability')}</div>`;
-const glist = rows => `<ul class="gl">${rows.map(([t, d, n]) => `<li><b>${t}</b><span class="gd">${d}</span><span class="gs">${sec(n)}</span></li>`).join('')}</ul>`;
-/* GPAGES glossary pages; the first also carries the heading, so it takes two fewer terms */
-const GPAGES = 13, GPER = (GLOSSARY.length + 2) / GPAGES;
-const GCUT = Array.from({ length: GPAGES + 1 }, (_, k) => (k === 0 ? 0 : k === GPAGES ? GLOSSARY.length : Math.round(k * GPER) - 2));
-const glossaryPages = GCUT.slice(0, -1).map((c, k) => `${k === 0 ? '<div class="ph">Glossary</div>' : ''}<div class="bm">${glist(GLOSSARY.slice(c, GCUT[k + 1]))}</div>`);
-
+const marks = f => ((window.INTMATH_BOOK || []).find(b => b.f === f) || { marks: [] }).marks;
+CHAPTERS.forEach(c => { const f = c.href.split('#')[0], m = marks(f); c.secs = [...m.slice(0, 1), ...c.secs, ...m.slice(2)].map(s => (s.length === 2 ? ['', s[0], `${f}#p${s[1] + 1}`] : s)); });
+const BACK = 'intermediate-maths-back.html';
+const backAt = t => `${BACK}#${t}`;
 contentsPages.forEach((list, k) => pages.push({
   foot: 'Contents', contents: true,
-  html: `${k === 0 ? '<div class="ph">Contents</div>' : ''}${list.map(n => chapterHTML(CHAPTERS[n - 1])).join('')}${k === contentsPages.length - 1 ? '<div class="bm-links">At the back: <button data-go="notation">Notation</button> · <button data-go="glossary">Glossary</button></div>' : ''}`,
+  html: `${k === 0 ? '<div class="ph">Contents</div>' : ''}${list.map(n => chapterHTML(CHAPTERS[n - 1])).join('')}${k === contentsPages.length - 1 ? `<div class="bm-links">At the back: ${[['revision', 'Revision'], ['formulas', 'Formulas'], ['notation', 'Notation'], ['glossary', 'Glossary'], ['references', 'References']].map(([k, n]) => `<a href="${backAt(k)}">${n}</a>`).join(' · ')}</div>` : ''}`,
 }));
-pages.push({ foot: 'Notation', id: 'notation', html: notationHTML });
-pages.push({ foot: 'Notation', html: notation2HTML });
-pages.push({ foot: 'Notation', html: notation3HTML });
-pages.push({ foot: 'Notation', html: notation3bHTML });
-pages.push({ foot: 'Notation', html: notation4HTML });
-pages.push({ foot: 'Notation', html: notation5HTML });
-pages.push({ foot: 'Notation', html: notation6HTML });
-glossaryPages.forEach((html, k) => pages.push(k === 0 ? { foot: 'Glossary', id: 'glossary', html } : { foot: 'Glossary', html }));
-pages.push({ hard: true, back: true, html: `<div class="back">
-    <p>Fourteen chapters. Every definition with a picture, every picture something you can move.</p>
-    <p>Sets · Functions · Trigonometry · Complex numbers · Inequalities · Counting · Binomial theorem · Sequences · Straight lines · Conic sections · 3D geometry · Limits and derivatives · Statistics · Probability</p>
-    <div><a class="go" href="${SETS}#p2">Begin with Chapter 1: Sets →</a></div></div>` });
 
 const FIRST_CONTENTS = pages.findIndex(p => p.contents);
 const book = $('#book');
@@ -522,7 +259,7 @@ pages.forEach((p, i) => {
   page.className = 'page' + (p.hard ? ' hard' : '');
   if (p.hard) page.setAttribute('data-density', 'hard');
   if (p.hard) page.innerHTML = p.html;
-  else page.innerHTML = `<div class="page-in"><div class="pbody">${p.html}</div><div class="pfoot">${p.foot ? p.foot : '&nbsp;'}</div></div>`;
+  else page.innerHTML = `<div class="page-in"><div class="pbody">${p.html}</div><div class="pfoot">${p.foot ? p.foot : '&nbsp;'}${XB.foot(i, pages.length)}</div></div>`;
   page.addEventListener('mousedown', e => { if (e.target.closest(STOP)) e.stopPropagation(); });
   page.addEventListener('touchstart', e => { if (e.target.closest(STOP)) e.stopPropagation(); }, { passive: true });
   book.appendChild(page);
@@ -545,7 +282,7 @@ book.style.width = '100%';
 book.style.maxWidth = (portrait ? pw : pw * 2) + 'px';
 book.style.height = ph + 'px';
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const hashPage = (() => { const m = /^#p(\d+)$/.exec(location.hash); return m ? Math.min(Math.max(+m[1] - 1, 0), pages.length - 1) : 0; })();
+const hashPage = (() => { if (location.hash === '#contents') return FIRST_CONTENTS; const m = /^#p(\d+)$/.exec(location.hash); return m ? Math.min(Math.max(+m[1] - 1, 0), pages.length - 1) : 0; })();
 const pageFlip = new St.PageFlip(book, {
   width: pw, height: ph, size: 'stretch',
   /* in single-page mode the minimum must exceed half the available width, or the library shows two narrow pages */
@@ -559,19 +296,16 @@ pageFlip.loadFromHTML(book.querySelectorAll('.page'));
    so the no-turn-on-tap guard dropped every backward turn and left a backward jump half done. Lift the guard for deliberate turns only. */
 ['flipNext', 'flipPrev', 'flip'].forEach(k => {
   const f = pageFlip[k].bind(pageFlip);
-  pageFlip[k] = (...a) => { const s = pageFlip.getSettings(); s.disableFlipByClick = false; try { f(...a); } finally { s.disableFlipByClick = true; } };
+  pageFlip[k] = (...a) => { if (k !== 'flip' && XB.edge(k, pages.length, pageFlip.getCurrentPageIndex(), pageFlip.getOrientation() === 'landscape', true)) return; const s = pageFlip.getSettings(); s.disableFlipByClick = false; try { f(...a); } finally { s.disableFlipByClick = true; } };
 });
 window.pageFlip = pageFlip;
 
 const pageEls = [...book.querySelectorAll('.page')];
-const secRef = s => { const [c, n] = typeof s === 'number' ? [1, s] : s.split('.').map(Number); return [`${c}.${n}`, BOOKS[c] ? `${BOOKS[c]}#p${2 * n + 1}` : null]; };
 window.bookNav = { kind: 'home', pageEls,
   kinds: pages.map(p => (p.contents ? 'contents' : p.id || '')),
   titles: pages.map((p, i) => (i === 0 ? 'Cover' : p.back ? 'Back cover' : p.foot || (i === 1 ? 'Title page' : 'Page ' + (i + 1)))),
-  export: { contents: FIRST_CONTENTS, notationPage: pages.findIndex(p => p.id === 'notation'), glossaryPage: pages.findIndex(p => p.id === 'glossary'),
-    chapters: CHAPTERS.map(c => ({ n: c.n, t: c.t, file: c.href ? c.href.split('#')[0] : null, secs: c.secs.map(s => [s[0], s[1], s[2] || null]) })),
-    glossary: GLOSSARY.map(([t, d, n]) => [t, d, ...secRef(n)]),
-    notation: [NOTATION, NOTATION2, NOTATION3, NOTATION4, NOTATION5, NOTATION6, NOTATION7, NOTATION8, NOTATION9, NOTATION10, NOTATION11, NOTATION12, NOTATION13, NOTATION14].flatMap(rows => rows.map(([s, m, n]) => [s, m, ...secRef(n)])) } };
+  export: { contents: FIRST_CONTENTS, count: pages.length,
+    chapters: CHAPTERS.map(c => ({ n: c.n, t: c.t, file: c.href.split('#')[0], secs: c.secs.map(s => [s[0], s[1], s[2] || null]) })) } };
 function sideClasses() {
   const land = pageFlip.getOrientation() === 'landscape';
   /* with a stand-alone cover, odd pages sit on the left */
@@ -583,8 +317,8 @@ function onPage(i) {
   let txt;
   if (i === 0) txt = 'Cover';
   else if (i === n - 1 && (!land || n % 2 === 0)) txt = 'Back cover';
-  else if (land) { const l = i % 2 === 1 ? i : i - 1; txt = `${l + 1}–${l + 2} / ${n}`; }
-  else txt = `${i + 1} / ${n}`;
+  else if (land) { const l = i % 2 === 1 ? i : i - 1; txt = `${l + 1}–${l + 2}`; }
+  else txt = `${i + 1}`;
   $('#pageCounter').textContent = txt;
   /* a closed book sits in one half of the spread: slide it to the centre */
   book.style.transform = !land ? '' : i === 0 ? 'translateX(-25%)' : (i === n - 1 && n % 2 === 0) ? 'translateX(25%)' : '';
@@ -663,6 +397,6 @@ window.addEventListener('resize', () => {
 });
 })();
 </script>
-<script src="assets/js/intmath-nav.js?v=1"></script>
+<script src="assets/js/intmath-nav.js?v=0040be8695"></script>
 </body>
 </html>

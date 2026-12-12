@@ -12,11 +12,14 @@
 const BN = window.bookNav;
 if (!BN) return;
 
-const DATA_V = '3d9ff94214';                 /* replaced by the index builder */
-const HOME = 'intermediate-maths-11.html';
+const DATA_V = '1b3794bfd8';                 /* replaced by the index builder */
+const HOME = 'intermediate-maths-11.html', BACKF = 'intermediate-maths-back.html';
+const BOOK = window.INTMATH_BOOK || [];
+const entry = f => BOOK.find(b => b.f === f) || { base: 0, count: 0 };
+const pn = (f, p) => entry(f).base + p + 1;      /* printed page number, running through the book */
 const LS_BM = 'intMathBookmarks', LS_LAST = 'intMathLast', SS_BACK = 'intMathBack';
 const file = decodeURIComponent(location.pathname.split('/').pop()) || HOME;
-const isHome = BN.kind === 'home';
+const isHome = BN.kind === 'home', isCh = BN.kind === 'chapter';
 const N = BN.pageEls.length;
 const pf = () => window.pageFlip;
 const cur = () => pf().getCurrentPageIndex();
@@ -25,7 +28,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const $ = (s, r = document) => r.querySelector(s);
 const load = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
 const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } };
-const chLabel = isHome ? 'Book' : 'Ch ' + BN.ch;
+const chLabel = isCh ? 'Ch ' + BN.ch : 'Book';
 
 /* ---------------------------------------------------------------------
    Page titles, as the panel, bookmarks and search show them
@@ -34,14 +37,28 @@ const titles = BN.titles || BN.kinds.map((k, i) => {
   const s = BN.secs || [];
   if (k === 'toc') return 'Contents';
   if (k === 'opener') return 'Chapter opening';
-  if (k === 'concept' || k === 'explore') { const sec = s[Math.floor((i - 2) / 2)]; return sec ? `${sec[0]} ${sec[1]}${k === 'explore' ? ' · activity' : ''}` : 'Page ' + (i + 1); }
+  if (k === 'concept' || k === 'explore') { const sec = s[Math.floor((i - 4) / 2)]; return sec ? `${sec[0]} ${sec[1]}${k === 'explore' ? ' · activity' : ''}` : 'Page ' + (i + 1); }
   if (k === 'summary') return 'Summary';
   if (/^ex\d/.test(k)) return 'Exercise · part ' + 'ABCDEFGH'[+k.slice(2) || 0];
-  if (k === 'refs') return 'References';
-  if (k === 'end') return 'End of chapter';
+  if (k === 'x') return BN.xt[i];
   return 'Page ' + (i + 1);
 });
 BN.titles = titles;
+
+/* places saved before the page order changed: two pages came before the first section, one after the summary,
+   and notation and glossary moved to the back of the book */
+if (!load('intMathPagesV2')) {
+  const mv = b => {
+    if (!b) return b;
+    if (b.f === HOME) return b.p >= 5 ? { ...b, f: BACKF, p: 0 } : b.p > 2 ? { ...b, p: b.p + 2 } : b.p === 2 ? { ...b, p: 3 } : b;
+    if (/^(References|End of chapter)/.test(b.t || '')) return { ...b, p: entry(b.f).count - 1, t: 'Coding' };
+    const add = /^Exercise/.test(b.t || '') ? 3 : b.p > 1 ? 2 : 0;
+    return { ...b, p: b.p + add };
+  };
+  const a = load(LS_BM), l = load(LS_LAST);
+  if (a) store(LS_BM, a.map(mv)); if (l) store(LS_LAST, mv(l));
+  store('intMathPagesV2', 1);
+}
 
 /* ---------------------------------------------------------------------
    Index mode: the builder opens each file with ?navindex and reads this
@@ -49,11 +66,11 @@ BN.titles = titles;
 if (/[?&]navindex\b/.test(location.search)) {
   const blocks = el => {
     const seen = new Set(), r = [];
-    el.querySelectorAll('h3, p, li, td, figcaption, .goal, .ex-h + *').forEach(b => {
+    el.querySelectorAll('h3, p, li, td, figcaption, .goal, .ex-h + *, .xq > div, .xw, .xe').forEach(b => {
       if (b.closest('svg, .rh, .pfoot, .toc, h1, h2')) return;
-      if (b.querySelector('p, li, td')) return;
+      if (b.querySelector('p, li, td, .xw')) return;
       const c = b.cloneNode(true);
-      c.querySelectorAll('button, .tk, svg').forEach(x => x.remove());
+      c.querySelectorAll('button, .tk, svg, pre, .xa, .xf, .xl').forEach(x => x.remove());
       const t = c.textContent.replace(/\s+/g, ' ').replace(/^[□☐✓✔·]\s*/, '').trim();
       if (t.length < 4 || seen.has(t)) return;
       seen.add(t);
@@ -61,8 +78,8 @@ if (/[?&]navindex\b/.test(location.search)) {
     });
     return r;
   };
-  const out = { file, kind: BN.kind, ch: BN.ch || null, title: BN.title || '', titles, kinds: BN.kinds };
-  if (isHome) Object.assign(out, BN.export);
+  const out = { file, count: BN.pageEls.length, marks: BN.marks || [], kind: BN.kind, ch: BN.ch || null, title: BN.title || '', titles, kinds: BN.kinds };
+  if (!isCh) Object.assign(out, BN.export);
   else out.pages = BN.pageEls.map((el, i) => (BN.kinds[i] === 'toc' ? [] : blocks(el)));
   const pre = document.createElement('pre');
   pre.id = 'navindex';
@@ -194,12 +211,12 @@ panel.className = 'nv-panel';
 panel.setAttribute('role', 'dialog');
 panel.setAttribute('aria-label', 'Contents, bookmarks and search');
 panel.innerHTML = `<div class="nv-head"><input class="nv-q" type="search" placeholder="Search terms, topics, examples" aria-label="Search the book" autocomplete="off" spellcheck="false"><button class="nv-x" aria-label="Close">×</button></div>
-  <div class="nv-tabs" role="tablist">${isHome ? '' : '<button role="tab" data-tab="ch">This chapter</button>'}<button role="tab" data-tab="book">Book</button><button role="tab" data-tab="bm">Bookmarks</button></div>
+  <div class="nv-tabs" role="tablist">${isCh ? '<button role="tab" data-tab="ch">This chapter</button>' : ''}<button role="tab" data-tab="book">Book</button><button role="tab" data-tab="bm">Bookmarks</button></div>
   <div class="nv-body"></div>`;
 document.body.appendChild(scrim);
 document.body.appendChild(panel);
 const qIn = $('.nv-q', panel), body = $('.nv-body', panel);
-let tab = isHome ? 'book' : 'ch', isOpen = false;
+let tab = isCh ? 'ch' : 'book', isOpen = false;
 
 function openPanel(t, focusSearch) {
   if (t) tab = t;
@@ -254,13 +271,20 @@ function jump(p) {
   else if (p === cur()) return;
   pf().flip(p, 'bottom');
 }
-function go(f, p) {
+function go(f, p, id) {
   if (!f || f === file) { jump(p); return; }
-  try { sessionStorage.setItem(SS_BACK, JSON.stringify({ to: f, f: file, p: cur(), label: isHome ? 'the book contents' : `Ch ${BN.ch} · p.${cur() + 1}` })); } catch (e) { /* ignore */ }
-  location.href = f + '#p' + (p + 1);
+  try { sessionStorage.setItem(SS_BACK, JSON.stringify({ to: f, f: file, p: cur(), label: isHome ? 'the book contents' : isCh ? `Ch ${BN.ch} · p.${pn(file, cur())}` : `${titles[cur()]} · p.${pn(file, cur())}` })); } catch (e) { /* ignore */ }
+  location.href = f + '#' + (id || 'p' + (p + 1));
 }
 const hrefTo = h => { const m = /^([^#]*)#p(\d+)$/.exec(h || ''); return m ? [m[1] || file, +m[2] - 1] : null; };
+/* the back of the book has as many pages as the screen needs, so its parts are opened by name */
+function goPart(id) {
+  const m = BN.kind === 'back' && BN.marks.find(x => x[2] === id);
+  if (m) { jump(m[1]); return; }
+  go(BACKF, 0, id);
+}
 body.addEventListener('click', e => {
+  const g = e.target.closest('[data-part]'); if (g) { goPart(g.dataset.part); return; }
   const r = e.target.closest('[data-f]');
   if (!r || r.classList.contains('off')) return;
   e.preventDefault();
@@ -302,25 +326,30 @@ function render() {
   else body.innerHTML = bmHTML();
 }
 
+const gotoHTML = () => `<div class="nv-goto"><label for="nvPg">Page</label><input id="nvPg" type="number" inputmode="numeric" min="1" value="${pn(file, cur())}"><span>of the book</span><button data-goto>Go</button></div>`;
+/* a page number of the book: the file that holds it */
+function gotoPage(v) {
+  if (!(v >= 1)) return;
+  const b = BOOK.find(x => v > x.base && v <= x.base + (x.count || 1e6)); if (!b) return;
+  go(b.f, v - b.base - 1);
+}
 function chapterHTML() {
-  const K = BN.kinds, secs = BN.secs || [];
+  const K = BN.kinds, secs = BN.secs || [], M = BN.marks || [], P = p => 'p.' + pn(file, p);
   const tick = k => { const t = BN.pageEls[0].querySelector(`[data-tick="${k}"]`); return t ? t.textContent : ''; };
-  let h = `<div class="nv-goto"><label for="nvPg">Page</label><input id="nvPg" type="number" inputmode="numeric" min="1" max="${N}" value="${cur() + 1}"><span>of ${N}</span><button data-goto>Go</button></div>`;
+  let h = gotoHTML();
   h += `<div class="nv-h">Chapter ${esc(BN.ch)} · ${esc(BN.title)}</div>`;
-  h += row(file, 0, '', 'Contents page', 'p.1', { here: here(0) });
-  h += row(file, 1, '', 'Chapter opening', 'p.2', { here: here(1) });
+  h += row(file, 0, '', 'Contents page', P(0), { here: here(0) });
+  h += row(file, 1, '', 'Chapter opening', P(1), { here: here(1) });
+  M.slice(0, 2).forEach(([t, p]) => { h += row(file, p, '', t, P(p), { here: here(p) }); });
   secs.forEach((s, k) => {
-    const p = 2 + 2 * k;
-    h += row(file, p, esc(s[0]), esc(s[1]), `p.${p + 1}–${p + 2}`, { here: here(p) || here(p + 1), tick: tick(k) });
+    const p = 4 + 2 * k;
+    h += row(file, p, esc(s[0]), esc(s[1]), P(p), { here: here(p) || here(p + 1), tick: tick(k) });
   });
-  const sum = K.indexOf('summary'), ex = K.findIndex(k => /^ex\d/.test(k)), refs = K.indexOf('refs');
-  if (sum >= 0) h += row(file, sum, '', 'Summary', 'p.' + (sum + 1), { here: here(sum) });
-  if (ex >= 0) {
-    const parts = K.map((k, i) => [k, i]).filter(([k]) => /^ex\d/.test(k));
-    h += row(file, ex, '', 'Exercise', `p.${ex + 1}–${parts[parts.length - 1][1] + 1}`, { here: parts.some(([, i]) => here(i)) });
-    h += `<div class="nv-parts">${parts.map(([k, i]) => `<button data-f="${esc(file)}" data-p="${i}">Part ${'ABCDEFGH'[+k.slice(2) || 0]}</button>`).join('')}</div>`;
-  }
-  if (refs >= 0) h += row(file, refs, '', 'References', 'p.' + (refs + 1), { here: here(refs) });
+  M.slice(2).forEach(([t, p], k, a) => {
+    const end = a[k + 1] ? Math.max(a[k + 1][1], p + 1) : N, on = Array.from({ length: end - p }, (_, q) => p + q).some(here);
+    h += row(file, p, '', t, P(p), { here: on });
+    if (t === 'Exercise') h += `<div class="nv-parts">${K.map((x, i) => [x, i]).filter(([x]) => /^ex\d/.test(x)).map(([x, i]) => `<button data-f="${esc(file)}" data-p="${i}">Part ${'ABCDEFGH'[+x.slice(2) || 0]}</button>`).join('')}</div>`;
+  });
   h += `<div class="nv-key">Keys: <kbd>←</kbd> <kbd>→</kbd> turn · <kbd>/</kbd> search · <kbd>Esc</kbd> close</div>`;
   return h;
 }
@@ -328,21 +357,22 @@ function chapterHTML() {
 function continueHTML() {
   const L = load(LS_LAST);
   if (!L || (L.f === file && here(L.p))) return '';
-  return `<button class="nv-cont" data-f="${esc(L.f)}" data-p="${L.p}"><small>Continue reading</small><span>${esc(L.c)} · ${esc(L.t)} · p.${L.p + 1}</span></button>`;
+  return `<button class="nv-cont" data-f="${esc(L.f)}" data-p="${L.p}"><small>Continue reading</small><span>${esc(L.c)} · ${esc(L.t)} · p.${pn(L.f, L.p)}</span></button>`;
 }
 
 function bookHTML() {
   if (!DATA) return '<div class="nv-empty">Loading the book contents…</div>';
   const H = DATA.home;
   let h = continueHTML();
-  h += `<div class="nv-links"><button class="nv-act" data-f="${HOME}" data-p="${H.contents}">Book contents</button><button class="nv-act" data-f="${HOME}" data-p="${H.notationPage}">Notation</button><button class="nv-act" data-f="${HOME}" data-p="${H.glossaryPage}">Glossary</button></div>`;
+  h += `<div class="nv-links"><button class="nv-act" data-f="${HOME}" data-p="${H.contents}">Book contents</button>${H.parts.map(([id, t]) => `<button class="nv-act" data-part="${id}">${t}</button>`).join('')}</div>`;
+  h += gotoHTML();
   H.chapters.forEach(c => {
     const mine = c.file === file;
     h += `<details class="nv-ch"${mine ? ' open' : ''}><summary><span class="cn">${c.n}</span><span class="ct">${esc(c.t)}</span>${c.file ? '' : '<span class="cb">In preparation</span>'}</summary>`;
     if (c.file) h += row(c.file, 1, '', 'Chapter opening', '', { here: mine && here(1) });
     c.secs.forEach(s => {
       const t = hrefTo(s[2]);
-      h += t ? row(t[0], t[1], esc(s[0]), esc(s[1]), '', { here: mine && (here(t[1]) || here(t[1] + 1)) }) : row('', 0, esc(s[0]), esc(s[1]), '', { off: true });
+      h += t ? row(t[0], t[1], esc(s[0]), esc(s[1]), '', { here: mine && here(t[1]) }) : row('', 0, esc(s[0]), esc(s[1]), '', { off: true });
     });
     h += '</details>';
   });
@@ -359,7 +389,7 @@ function toggleBm() {
   if (k >= 0) { a.splice(k, 1); saveBm(a); toast('Bookmark removed'); }
   else {
     const p = curMark();
-    a.push({ f: file, p, t: titles[p], c: chLabel, o: isHome ? 0 : +BN.ch, n: '', at: Date.now() });
+    a.push({ f: file, p, t: titles[p], c: chLabel, o: isCh ? +BN.ch : isHome ? 0 : 99, n: '', at: Date.now() });
     saveBm(a);
     toast('Page bookmarked', 'Add a note', () => openPanel('bm'));
   }
@@ -376,13 +406,13 @@ function bmHTML() {
   let last = '';
   a.forEach(b => {
     if (b.c !== last) { h += `<div class="nv-h">${esc(b.c === 'Book' ? 'Book pages' : 'Chapter ' + b.c.slice(3))}</div>`; last = b.c; }
-    h += `<div class="nv-bmrow" data-i="${b.i}">${row(b.f, b.p, '', esc(b.t), 'p.' + (b.p + 1), { here: b.f === file && here(b.p), sub: b.n ? esc(b.n) : '' })}<button class="i" data-note title="Add or edit a note" aria-label="Note">✎</button><button class="i" data-del title="Delete bookmark" aria-label="Delete">×</button></div>`;
+    h += `<div class="nv-bmrow" data-i="${b.i}">${row(b.f, b.p, '', esc(b.t), 'p.' + pn(b.f, b.p), { here: b.f === file && here(b.p), sub: b.n ? esc(b.n) : '' })}<button class="i" data-note title="Add or edit a note" aria-label="Note">✎</button><button class="i" data-del title="Delete bookmark" aria-label="Delete">×</button></div>`;
   });
   return h + '<div class="nv-key">Bookmarks are saved on this device and browser.</div>';
 }
 body.addEventListener('click', e => {
   if (e.target.closest('[data-bmtoggle]')) { toggleBm(); return; }
-  if (e.target.closest('[data-goto]')) { const v = +$('#nvPg', body).value; if (v >= 1 && v <= N) jump(v - 1); return; }
+  if (e.target.closest('[data-goto]')) { gotoPage(+$('#nvPg', body).value); return; }
   const r = e.target.closest('.nv-bmrow'); if (!r) return;
   const i = +r.dataset.i, a = bookmarks();
   if (e.target.closest('[data-del]')) { a.splice(i, 1); saveBm(a); render(); }
@@ -396,7 +426,7 @@ body.addEventListener('click', e => {
     r.after(inp); inp.focus();
   }
 });
-body.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'nvPg') { const v = +e.target.value; if (v >= 1 && v <= N) jump(v - 1); } });
+body.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'nvPg') gotoPage(+e.target.value); });
 
 /* ---------------------------------------------------------------------
    Search: glossary · notation · sections · page text
@@ -432,7 +462,7 @@ function searchHTML(q) {
     const m = bl.filter(hit);
     if (!m.length) return;
     const tm = hit(F.titles[p]);
-    txt.push({ score: (tm ? 10 : 0) + m.length, h: row(F.file, p, '', `<span style="color:#92400E;font-weight:700">Ch ${F.ch}</span> · ${esc(F.titles[p])}`, 'p.' + (p + 1), { sub: m.slice(0, 2).map(b => mark(snippet(b, toks), toks)).join('<br>'), here: F.file === file && here(p) }) });
+    txt.push({ score: (tm ? 10 : 0) + m.length, h: row(F.file, p, '', `<span style="color:#92400E;font-weight:700">Ch ${F.ch}</span> · ${esc(F.titles[p])}`, 'p.' + pn(F.file, p), { sub: m.slice(0, 2).map(b => mark(snippet(b, toks), toks)).join('<br>'), here: F.file === file && here(p) }) });
   }));
   txt.sort((a, b) => b.score - a.score);
   if (txt.length) out.push(`<div class="nv-h">In the pages · ${txt.length} page${txt.length > 1 ? 's' : ''}</div>` + txt.slice(0, 30).map(x => x.h).join(''));
@@ -471,12 +501,12 @@ function onPage(i) {
     const from = prev;
     history.replaceState(null, '', '#p' + (from + 1));
     history.pushState(null, '', '#p' + (i + 1));
-    showChip(`↩ Back to p.${from + 1}${titles[from] && !/^Page /.test(titles[from]) ? ' · ' + titles[from] : ''}`, () => jump(from));
+    showChip(`↩ Back to p.${pn(file, from)}${titles[from] && !/^Page /.test(titles[from]) ? ' · ' + titles[from] : ''}`, () => jump(from));
   }
   prev = i;
   btnBm.classList.toggle('on', findBm() >= 0);
   btnBm.setAttribute('aria-pressed', findBm() >= 0 ? 'true' : 'false');
-  if (!isHome && BN.kinds[i] !== 'toc') store(LS_LAST, { f: file, p: i, t: titles[i], c: chLabel });
+  if (isCh && BN.kinds[i] !== 'toc') store(LS_LAST, { f: file, p: i, t: titles[i], c: chLabel });
   if (isOpen && !qIn.value.trim()) render();
 }
 BN.onPage = onPage;
@@ -514,11 +544,11 @@ pop.hidden = true;
 document.body.appendChild(pop);
 function hidePop() { pop.hidden = true; }
 function markTerms() {
-  if (!DATA || isHome) return;
+  if (!DATA || !isCh) return;
   const G = new Map();
   DATA.home.glossary.forEach(g => G.set(norm(g[0]), g));
   const find = t => { t = norm(t.trim()); return G.get(t) || G.get(t.replace(/s$/, '')) || G.get(t.replace(/es$/, '')); };
-  BN.pageEls.forEach(el => el.querySelectorAll('.def b, .def strong').forEach(b => {
+  BN.pageEls.forEach(el => el.querySelectorAll('.def b, .def strong, .xb > p > b').forEach(b => {
     const g = find(b.textContent);
     if (g) { b.classList.add('nv-term'); b.dataset.term = g[0]; b.setAttribute('tabindex', '0'); }
   }));

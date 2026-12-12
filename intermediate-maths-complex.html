@@ -297,7 +297,7 @@
   </header>
 
   <div class="book-topbar">
-    <div class="crumb"><a href="teaching.html">Teaching</a> <span class="hide-s">&rsaquo; <a href="intermediate-maths-11.html#p4">Mathematics Class XI</a></span> &rsaquo; <b>Chapter 4: Complex Numbers</b></div>
+    <div class="crumb"><a href="teaching.html">Teaching</a> <span class="hide-s">&rsaquo; <a href="intermediate-maths-11.html#contents">Mathematics Class XI</a></span> &rsaquo; <b>Chapter 4: Complex Numbers</b></div>
     <div class="book-ctrls">
       <button class="bk-btn" id="btnToc" aria-label="Go to chapter contents">Contents</button>
       <button class="bk-btn" id="btnPrev" aria-label="Previous page">&larr;</button>
@@ -310,6 +310,9 @@
   <p class="rot-tip">Turn your phone upright to see a whole page.</p>
   <div id="bookWrap"><div id="book"></div></div>
 
+<script src="assets/js/intmath-book.js?v=cb656bfb80"></script>
+<script src="assets/js/intmath-x/ch4.js?v=807257083c"></script>
+<script src="assets/js/intmath-x.js?v=052c5d3799"></script>
 <script>
 (() => {
 'use strict';
@@ -335,6 +338,8 @@ const STORE = 'intMathCplxV1';
 let progress;
 try { progress = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { progress = {}; }
 progress.goals = progress.goals || {}; progress.visited = progress.visited || {};
+/* two pages were added before the first section: page marks saved earlier move with it */
+if (!progress.v2) { const o = progress.visited; progress.visited = {}; Object.keys(o).forEach(k => { progress.visited[+k > 1 ? +k + 2 : k] = true; }); progress.v2 = true; }
 const save = () => { try { localStorage.setItem(STORE, JSON.stringify(progress)); } catch (e) { /* storage unavailable */ } };
 let refreshContents = () => {};
 
@@ -1253,10 +1258,6 @@ const OPENER = (() => {
       ${P.map((p, k) => A.vec(0, 0, p[0], p[1], C[k], 2.6)).join('')}${P.map((p, k) => A.pt(p[0], p[1], C[k], '', 6)).join('')}</svg>
     <p class="op-p">The equation ${M('x² + 1 = 0')} has no real root. Adding one new number ${M('i')}, with ${M('i² = −1')}, gives a larger system in which every quadratic equation can be solved. This chapter builds these complex numbers, does arithmetic with them, draws them as points of a plane, and solves quadratic equations with a negative discriminant.</p></div>`;
 })();
-const REFS = `<h2 class="pt">References</h2><ol class="refs"><li><i>Mathematics: Textbook for Class XI</i>, Chapter 4 “Complex Numbers and Quadratic Equations”. National Council of Educational Research and Training (NCERT), New Delhi. Reprint 2026–27.</li></ol>`;
-const ENDPAGE = `<div class="opener" style="align-items:center;text-align:center"><svg viewBox="0 0 120 60" style="width:5em" aria-hidden="true"><circle cx="60" cy="30" r="22" fill="none" stroke="#B45309" stroke-width="3"/><circle cx="82" cy="30" r="4" fill="#B45309"/><circle cx="60" cy="8" r="4" fill="#B45309"/></svg>
-  <div class="op-k" style="margin-top:0.6em">End of Chapter 4</div>
-  <div class="row c" style="margin-top:0.8em"><button class="btn" data-go="0">Chapter contents</button><a class="btn" href="intermediate-maths-11.html#p4" style="text-decoration:none">Book contents</a></div></div>`;
 const SEC_GOALS = { 0: ['e1', 'e2', 'e3'], 1: ['c1', 'c2', 'c3'], 2: ['p1', 'p2', 'p3'], 3: ['d1', 'd2', 'd3'], 4: ['m1', 'm2', 'm3'], 5: ['w1', 'w2', 'w3'], 6: ['j1', 'j2', 'j3'], 7: ['r1', 'r2', 'r3'], 8: ['q1', 'q2', 'q3'], 9: ['k1', 'k2', 'k3'] };
 
 
@@ -1270,11 +1271,11 @@ pages.push({ kind: 'opener' });
 sections.forEach(s => { pages.push({ kind: 'concept', s }); pages.push({ kind: 'explore', s }); });
 pages.push({ kind: 'summary' });
 EXERCISE.forEach((_, part) => pages.push({ kind: 'ex', part }));
-pages.push({ kind: 'refs' });
-pages.push({ kind: 'end' });
+XB.extend(pages, EXERCISE.flat().length);   /* extra pages: assets/js/intmath-x */
 
 let book = $('#book');
 const wrap = $('#bookWrap');
+wrap.dataset.res = '1';   /* results open here */
 const STOP = 'button, input, select, textarea, a, label, [data-interactive], .row, .sel, .steps, .two, .qc, .qcard, .toc, .goals, .grid, .tiles, .out, .opt, .res, .exl';
 
 /* result blocks open and close on a click anywhere in the block */
@@ -1292,21 +1293,14 @@ pages.forEach((p, i) => {
   const isLeft = i % 2 === 0;
   let rh = '<span>&nbsp;</span>';
   if (p.kind === 'concept' || p.kind === 'explore') rh = isLeft ? '<span>Chapter 4 · Complex Numbers and Quadratic Equations</span><span></span>' : `<span></span><span>${p.s.n} ${p.s.t}</span>`;
-  else if (p.kind === 'summary' || p.kind === 'ex') rh = isLeft ? '<span>Chapter 4 · Complex Numbers and Quadratic Equations</span><span></span>' : `<span></span><span>${p.kind === 'ex' ? 'Exercise' : 'Summary'}</span>`;
-  inner.innerHTML = `<div class="rh">${rh}</div><div class="pbody"></div><div class="pfoot">${p.kind === 'toc' || p.kind === 'opener' || p.kind === 'end' ? '&nbsp;' : i + 1}</div>`;
+  else if (p.kind === 'summary' || p.kind === 'ex' || p.kind === 'x') rh = isLeft ? '<span>Chapter 4 · Complex Numbers and Quadratic Equations</span><span></span>' : `<span></span><span>${XB.head(p)}</span>`;
+  inner.innerHTML = `<div class="rh">${rh}</div><div class="pbody"></div><div class="pfoot">${XB.foot(i, pages.length)}${XB.base + i + 1}</div>`;
   const body = inner.querySelector('.pbody');
   page.appendChild(inner);
   book.appendChild(page);
 
   if (p.kind === 'toc') {
-    const sum = pages.findIndex(q => q.kind === 'summary'), ref = pages.findIndex(q => q.kind === 'refs');
-    body.innerHTML = `<h1 class="cover-t">Contents</h1>
-      <ol class="toc">
-        <li class="toc-ch"><button data-go="1"><span class="tk"></span><span class="tn">4</span><span class="tl">Complex Numbers and Quadratic Equations</span><span class="dl"></span><span class="tp">3</span></button></li>
-        ${sections.map((s, k) => `<li><button data-go="${2 + 2 * k}"><span class="tk" data-tick="${k}"></span><span class="tn">${s.n}</span><span class="tl">${s.toc}</span><span class="dl"></span><span class="tp">${3 + 2 * k}</span></button></li>`).join('')}
-        <li><button data-go="${sum}"><span class="tk" data-tick="q"></span><span class="tn"></span><span class="tl">Summary and exercise</span><span class="dl"></span><span class="tp">${sum + 1}</span></button></li>
-        <li class="toc-ch"><button data-go="${ref}"><span class="tk"></span><span class="tn"></span><span class="tl">References</span><span class="dl"></span><span class="tp">${ref + 1}</span></button></li>
-      </ol>`;
+    body.innerHTML = XB.toc(sections, pages, 4, "Complex Numbers and Quadratic Equations");
   } else if (p.kind === 'opener') {
     body.innerHTML = OPENER;
   } else if (p.kind === 'concept') {
@@ -1322,22 +1316,20 @@ pages.forEach((p, i) => {
     body.innerHTML = summaryHTML;
   } else if (p.kind === 'ex') {
     exercisePage(body, p.part);
-  } else if (p.kind === 'refs') {
-    body.innerHTML = REFS;
-  } else if (p.kind === 'end') {
-    body.innerHTML = ENDPAGE;
+  } else if (p.kind === 'x') {
+    XB.render(body, p);
   }
   page.addEventListener('mousedown', e => { if (e.target.closest(STOP)) e.stopPropagation(); });
   page.addEventListener('touchstart', e => { if (e.target.closest(STOP)) e.stopPropagation(); }, { passive: true });
 });
 
 const pageEls = [...book.querySelectorAll('.page')];
-window.bookNav = { kind: 'chapter', ch: '4', title: "Complex Numbers and Quadratic Equations", pageEls, kinds: pages.map(p => p.kind + (p.kind === 'ex' ? p.part : '')), secs: sections.map(s => [s.n, s.t]) };
+window.bookNav = { kind: 'chapter', ch: '4', title: "Complex Numbers and Quadratic Equations", pageEls, kinds: pages.map(p => p.kind + (p.kind === 'ex' ? p.part : '')), xt: pages.map(p => p.t || ''), marks: XB.marks(pages), secs: sections.map(s => [s.n, s.t]) };
 const secGoals = SEC_GOALS;
 refreshContents = () => {
   sections.forEach((s, k) => {
     const t = pageEls[0].querySelector(`[data-tick="${k}"]`); if (!t) return;
-    const pg = 2 + 2 * k, seen = progress.visited[pg] || progress.visited[pg + 1];
+    const pg = 4 + 2 * k, seen = progress.visited[pg] || progress.visited[pg + 1];
     t.textContent = secGoals[k] ? (secGoals[k].every(g => progress.goals[g]) ? '✓' : (seen ? '·' : '')) : (seen ? '✓' : '');
   });
   const q = pageEls[0].querySelector('[data-tick="q"]');
@@ -1377,7 +1369,7 @@ book.style.maxWidth = (portrait ? pw : pw * 2) + 'px';
 book.style.height = ph + 'px';
 /* one type size for the whole book: the largest at which every page fits, with a line to spare */
 {
-  const all = pageEls;
+  const all = pageEls, core = pageEls.filter((_, i) => pages[i].kind !== 'x');   /* the extra pages never make the type smaller */
   const need = (pg, f) => {
     pg.style.cssText = `position:absolute;left:-9999px;top:0;visibility:hidden;width:${pw}px;height:${ph}px`;
     const b = pg.querySelector('.pbody');
@@ -1392,7 +1384,7 @@ book.style.height = ph + 'px';
   all.forEach(pg => pg.querySelector('.page-in').style.removeProperty('--vzh'));
   let f = fs * 1.1;
   const floor = Math.min(fs * 0.8, 13.5);
-  while (f > floor && all.some(pg => need(pg, f) > 1)) f -= 0.1;
+  while (f > floor && core.some(pg => need(pg, f) > 1)) f -= 0.1;
   /* a very small screen: rather than overflow, the page grows a little taller than the screen */
   while (ph < 1600 && all.some(pg => need(pg, f) > 1)) ph += 16;
   book.style.height = ph + 'px';
@@ -1427,7 +1419,7 @@ function build(start) {
      so the no-turn-on-tap guard dropped every backward turn and left a backward jump half done. Lift the guard for deliberate turns only. */
   ['flipNext', 'flipPrev', 'flip'].forEach(k => {
     const f = pageFlip[k].bind(pageFlip);
-    pageFlip[k] = (...a) => { const s = pageFlip.getSettings(); s.disableFlipByClick = false; try { f(...a); } finally { s.disableFlipByClick = true; } };
+    pageFlip[k] = (...a) => { if (k !== 'flip' && XB.edge(k, pages.length, pageFlip.getCurrentPageIndex(), pageFlip.getOrientation() === 'landscape')) return; const s = pageFlip.getSettings(); s.disableFlipByClick = false; try { f(...a); } finally { s.disableFlipByClick = true; } };
   });
   window.pageFlip = pageFlip;
   flipState = 'read';
@@ -1456,7 +1448,7 @@ function sideClasses() {
 function onPage(i) {
   const n = pages.length, land = pageFlip.getOrientation() === 'landscape';
   const l = land ? i - (i % 2) : i;
-  $('#pageCounter').textContent = land && l + 1 < n ? `${l + 1}–${l + 2} / ${n}` : `${l + 1} / ${n}`;
+  $('#pageCounter').textContent = XB.count(l, land, n);
   [l, land ? l + 1 : l].forEach(k => { if (k < n) progress.visited[k] = true; });
   save(); refreshContents();
   history.replaceState(null, '', '#p' + (i + 1));
@@ -1541,6 +1533,6 @@ btnFull.addEventListener('click', toggleFull);
 ['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => { if (!fsOn() && document.body.classList.contains('focus')) setFocus(false); else refit(true); }));
 })();
 </script>
-<script src="assets/js/intmath-nav.js?v=1"></script>
+<script src="assets/js/intmath-nav.js?v=0040be8695"></script>
 </body>
 </html>

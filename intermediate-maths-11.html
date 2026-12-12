@@ -63,24 +63,25 @@
     .sig small { display: block; font-style: normal; font-size: 0.8em; color: var(--mut); }
     .tag { font-size: 0.7em; font-weight: 800; color: #1E3A8A; background: #DCE5F7; border-radius: 0.3em; padding: 0.05em 0.4em; font-family: system-ui, sans-serif; letter-spacing: 0.05em; }
 
-    /* contents */
-    .ch { margin: 0 0 0.75em; }
-    .ch-h { display: flex; align-items: baseline; gap: 0.5em; text-decoration: none; color: var(--ink); padding: 0.18em 0.3em; border-radius: 0.35em; }
-    a.ch-h:hover { background: var(--golds); }
+    /* contents: a list of chapters; the arrow opens the sections of one chapter */
+    .ch { border-bottom: 1px solid #E2D8C3; }
+    .ch-r { display: flex; align-items: center; gap: 0.3em; }
+    .ch-h { flex: 1; display: flex; align-items: baseline; gap: 0.5em; text-decoration: none; color: var(--ink); padding: 0.42em 0.3em; border-radius: 0.35em; }
+    .ch-h:hover { background: var(--golds); }
     .ch-n { font-family: var(--serif); font-size: 1.35em; font-weight: 700; color: var(--gold); min-width: 1.3em; }
     .ch-t { font-family: var(--serif); font-size: 1.08em; font-weight: 700; flex: 1; }
-    .badge { font-family: system-ui, sans-serif; font-size: 0.66em; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 999px; padding: 0.12em 0.6em; flex: none; }
-    .badge.open { background: #FEF3C7; color: var(--goldd); }
-    .badge.soon { background: #F1F5F9; color: var(--mut); }
-    .secs { list-style: none; margin: 0.1em 0 0; padding: 0 0 0 2.15em; }
-    .secs li { font-size: 0.86em; line-height: 1.5; color: var(--ink2); display: flex; gap: 0.55em; }
+    .ch-b { flex: none; width: 2.4em; height: 2.4em; display: grid; place-items: center; border: 0; background: none; border-radius: 0.35em; color: var(--goldd); font: inherit; cursor: pointer; }
+    .ch-b:hover { background: var(--golds); }
+    .ch-b svg { width: 1em; height: 1em; transition: transform 0.2s; }
+    .ch-b[aria-expanded="true"] svg { transform: rotate(180deg); }
+    .ch-h:focus-visible, .ch-b:focus-visible, .secs a:focus-visible { outline: 2px solid var(--goldd); outline-offset: -2px; }
+    .secs { list-style: none; margin: 0; padding: 0 0 0.6em 2.15em; }
+    .secs[hidden] { display: none; }
+    .secs li { font-size: 0.9em; line-height: 1.5; }
     .secs .sn { min-width: 2.3em; color: var(--mut); flex: none; }
-    .secs a { color: var(--ink2); text-decoration: none; display: flex; gap: 0.55em; flex: 1; border-radius: 0.25em; }
+    .secs a { color: var(--ink2); text-decoration: none; display: flex; gap: 0.55em; padding: 0.06em 0; border-radius: 0.25em; }
     .secs a:hover { color: var(--ink); background: var(--golds); }
-    .ch.soon .secs li { color: #94A3B8; }
-    .secs-in { margin: 0.1em 0 0; padding: 0 0 0 2.45em; font-size: 0.86em; line-height: 1.5; color: #94A3B8; }
-    .secs-in .sn { color: var(--mut); margin-right: 0.3em; }
-    .ch.soon .ch-t { color: #475569; }
+    @media (prefers-reduced-motion: reduce) { .ch-b svg { transition: none; } }
 
     /* notation and glossary */
     .bm-ch { font-family: system-ui, sans-serif; font-size: 0.68em; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--goldd); margin: 0 0 0.4em; }
@@ -94,7 +95,7 @@
     .gl li { display: flex; gap: 0.5em; align-items: baseline; padding: 0.2em 0.35em; border-bottom: 1px solid #E2D8C3; line-height: 1.4; color: var(--ink2); }
     .gl b { color: var(--ink); white-space: nowrap; }
     .gl .gd { flex: 1; }
-    .bm-links { margin-top: 0.4em; padding-top: 0.5em; border-top: 1px solid #E2D8C3; font-size: 0.86em; color: var(--mut); }
+    .bm-links { margin-top: 0.8em; font-size: 0.86em; color: var(--mut); }
     .bm-links button { font: inherit; font-weight: 700; color: var(--goldd); background: none; border: 0; padding: 0.1em 0.3em; cursor: pointer; border-radius: 0.25em; }
     .bm-links button:hover { background: var(--golds); }
 
@@ -206,20 +207,14 @@ const CHAPTERS = [
   { n: 14, t: 'Probability', href: PROB + '#p2',
     secs: probSecs.map((s, k) => [`14.${k + 1}`, s, `${PROB}#p${3 + 2 * k}`]).concat([['', 'Summary', `${PROB}#p21`], ['', 'Exercise', `${PROB}#p22`]]) },
 ];
-const contentsPages = [[1], [2], [3], [4, 5], [6, 7], [8, 9], [10, 11], [12, 13], [14]];
+const contentsPages = [[1, 2, 3, 4, 5, 6, 7], [8, 9, 10, 11, 12, 13, 14]];
 
-function chapterHTML(c) {
-  const ready = !!c.href;
-  const head = `<span class="ch-n">${c.n}</span><span class="ch-t">${c.t}</span><span class="badge ${ready ? 'open' : 'soon'}">${ready ? 'Open' : 'In preparation'}</span>`;
-  return `<div class="ch ${ready ? '' : 'soon'}">
-    ${ready ? `<a class="ch-h" href="${c.href}">${head}</a>` : `<div class="ch-h">${head}</div>`}
-    ${ready
-      ? `<ul class="secs">${c.secs.map(s => `<li><a href="${s[2]}"><span class="sn">${s[0]}</span><span>${s[1]}</span></a></li>`).join('')}</ul>`
-      : `<p class="secs-in">${c.secs.map(s => `<span class="sn">${s[0]}</span>${s[1]}`).join(' · ')}</p>`}</div>`;
-}
+const chapterHTML = c => `<div class="ch">
+    <div class="ch-r"><a class="ch-h" href="${c.href}"><span class="ch-n">${c.n}</span><span class="ch-t">${c.t}</span></a><button class="ch-b" data-ch="${c.n}" aria-expanded="false" aria-controls="secs${c.n}" aria-label="Sections of Chapter ${c.n}" title="Sections"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    <ul class="secs" id="secs${c.n}" hidden>${c.secs.map(s => `<li><a href="${s[2]}"><span class="sn">${s[0]}</span><span>${s[1]}</span></a></li>`).join('')}</ul></div>`;
 
 /* ---------------------------------------------------------------------
-   Pages: cover · title · preface · contents ×9 · notation ×7 · glossary ×12 · back cover (an even count)
+   Pages: cover · title · preface · contents ×2 · notation ×7 · glossary ×13 · back cover (an even count)
    --------------------------------------------------------------------- */
 const pages = [];
 pages.push({ hard: true, html: '<div data-cover></div>' });
@@ -498,7 +493,7 @@ const notation5HTML = `<div class="bm">${ntab(NOTATION9, 'Chapter 9 · Straight 
 const notation6HTML = `<div class="bm">${ntab(NOTATION12, 'Chapter 12 · Limits and Derivatives')}${ntab(NOTATION13, 'Chapter 13 · Statistics')}${ntab(NOTATION14, 'Chapter 14 · Probability')}</div>`;
 const glist = rows => `<ul class="gl">${rows.map(([t, d, n]) => `<li><b>${t}</b><span class="gd">${d}</span><span class="gs">${sec(n)}</span></li>`).join('')}</ul>`;
 /* GPAGES glossary pages; the first also carries the heading, so it takes two fewer terms */
-const GPAGES = 12, GPER = (GLOSSARY.length + 2) / GPAGES;
+const GPAGES = 13, GPER = (GLOSSARY.length + 2) / GPAGES;
 const GCUT = Array.from({ length: GPAGES + 1 }, (_, k) => (k === 0 ? 0 : k === GPAGES ? GLOSSARY.length : Math.round(k * GPER) - 2));
 const glossaryPages = GCUT.slice(0, -1).map((c, k) => `${k === 0 ? '<div class="ph">Glossary</div>' : ''}<div class="bm">${glist(GLOSSARY.slice(c, GCUT[k + 1]))}</div>`);
 
@@ -549,15 +544,6 @@ book.style.setProperty('--fs', fs.toFixed(2) + 'px');
 book.style.width = '100%';
 book.style.maxWidth = (portrait ? pw : pw * 2) + 'px';
 book.style.height = ph + 'px';
-book.querySelectorAll('.page').forEach(pg => {
-  const b = pg.querySelector('.pbody'), inn = pg.querySelector('.page-in');
-  if (!b) return;
-  pg.style.cssText = `position:absolute;left:-9999px;top:0;visibility:hidden;width:${pw}px;height:${ph}px`;
-  let f = fs;
-  while (b.scrollHeight > b.clientHeight && f > fs * 0.8) { f -= 0.25; inn.style.fontSize = f + 'px'; }
-  pg.style.cssText = '';
-});
-
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hashPage = (() => { const m = /^#p(\d+)$/.exec(location.hash); return m ? Math.min(Math.max(+m[1] - 1, 0), pages.length - 1) : 0; })();
 const pageFlip = new St.PageFlip(book, {
@@ -626,6 +612,24 @@ book.addEventListener('click', e => {
   const k = pages.findIndex(p => p.id === g.dataset.go);
   if (k >= 0) pageFlip.flip(k, 'bottom');
 });
+/* contents: one chapter open at a time, remembered while the tab is open */
+const OPEN = 'intMath11Open';
+function openChapter(n, show) {
+  book.querySelectorAll('.ch-b').forEach(b => {
+    const on = +b.dataset.ch === n, ul = book.querySelector('#secs' + b.dataset.ch);
+    b.setAttribute('aria-expanded', on); ul.hidden = !on;
+    if (on && show) {
+      const box = b.closest('.pbody'), R = box.getBoundingClientRect(), r = b.closest('.ch').getBoundingClientRect();
+      if (r.bottom > R.bottom || r.top < R.top) box.scrollTop += Math.min(r.bottom - R.bottom, r.top - R.top);
+    }
+  });
+  try { n ? sessionStorage.setItem(OPEN, n) : sessionStorage.removeItem(OPEN); } catch (e) { /* storage off */ }
+}
+book.addEventListener('click', e => {
+  const b = e.target.closest('.ch-b');
+  if (b) openChapter(b.getAttribute('aria-expanded') === 'true' ? 0 : +b.dataset.ch, true);
+});
+try { const n = +sessionStorage.getItem(OPEN); if (n) openChapter(n, false); } catch (e) { /* storage off */ }
 document.addEventListener('keydown', e => {
   if ((e.target.closest && e.target.closest('input, textarea, select')) || e.altKey || e.ctrlKey || e.metaKey) return;
   if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); pageFlip.flipNext('bottom'); }

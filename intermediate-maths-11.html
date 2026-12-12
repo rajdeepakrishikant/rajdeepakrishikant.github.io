@@ -150,7 +150,10 @@ const $ = s => document.querySelector(s);
    (each links to its page); the rest list the syllabus sections.
    --------------------------------------------------------------------- */
 const SETS = 'intermediate-maths-sets.html', REL = 'intermediate-maths-relations.html', TRIG = 'intermediate-maths-trigonometry.html', CPLX = 'intermediate-maths-complex.html', INEQ = 'intermediate-maths-inequalities.html',
-  PERM = 'intermediate-maths-permutations.html', BINOM = 'intermediate-maths-binomial.html';
+  PERM = 'intermediate-maths-permutations.html', BINOM = 'intermediate-maths-binomial.html',
+  SEQ = 'intermediate-maths-sequences.html';
+const seqSecs = ['Sequences', 'Terms from earlier terms', 'Series', 'Arithmetic progressions', 'Geometric progressions',
+  'Sum of n terms of a G.P.', 'Infinite G.P.', 'Geometric mean', 'A.M. and G.M.', 'Growing and shrinking'];
 const binomSecs = ['Squares and cubes of a + b', 'One letter from each bracket', 'From one power to the next', 'The binomial theorem', 'Using the theorem',
   'Special cases and sums', 'Powers of numbers', 'Remainders', 'Finding one term'];
 const permSecs = ['The multiplication principle', 'And, or: multiply, add', 'Filling places', 'Factorial notation', 'Permutations', 'Objects that are alike',
@@ -181,7 +184,8 @@ const CHAPTERS = [
     secs: permSecs.map((s, k) => [`6.${k + 1}`, s, `${PERM}#p${3 + 2 * k}`]).concat([['', 'Summary', `${PERM}#p25`], ['', 'Exercise', `${PERM}#p26`]]) },
   { n: 7, t: 'Binomial Theorem', href: BINOM + '#p2',
     secs: binomSecs.map((s, k) => [`7.${k + 1}`, s, `${BINOM}#p${3 + 2 * k}`]).concat([['', 'Summary', `${BINOM}#p21`], ['', 'Exercise', `${BINOM}#p22`]]) },
-  { n: 8, t: 'Sequences and Series', secs: [['8.1', 'Introduction'], ['8.2', 'Sequences'], ['8.3', 'Series'], ['8.4', 'Geometric Progression (G.P.)'], ['8.5', 'Relationship Between A.M. and G.M.']] },
+  { n: 8, t: 'Sequences and Series', href: SEQ + '#p2',
+    secs: seqSecs.map((s, k) => [`8.${k + 1}`, s, `${SEQ}#p${3 + 2 * k}`]).concat([['', 'Summary', `${SEQ}#p23`], ['', 'Exercise', `${SEQ}#p24`]]) },
   { n: 9, t: 'Straight Lines', secs: [['9.1', 'Introduction'], ['9.2', 'Slope of a Line'], ['9.3', 'Various Forms of the Equation of a Line'], ['9.4', 'Distance of a Point From a Line']] },
   { n: 10, t: 'Conic Sections', secs: [['10.1', 'Introduction'], ['10.2', 'Sections of a Cone'], ['10.3', 'Circle'], ['10.4', 'Parabola'], ['10.5', 'Ellipse'], ['10.6', 'Hyperbola']] },
   { n: 11, t: 'Introduction to Three Dimensional Geometry', secs: [['11.1', 'Introduction'], ['11.2', 'Coordinate Axes and Coordinate Planes in Three Dimensional Space'], ['11.3', 'Coordinates of a Point in Space'], ['11.4', 'Distance between Two Points']] },
@@ -189,7 +193,7 @@ const CHAPTERS = [
   { n: 13, t: 'Statistics', secs: [['13.1', 'Introduction'], ['13.2', 'Measures of Dispersion'], ['13.3', 'Range'], ['13.4', 'Mean Deviation'], ['13.5', 'Variance and Standard Deviation']] },
   { n: 14, t: 'Probability', secs: [['14.1', 'Event'], ['14.2', 'Axiomatic Approach to Probability']] },
 ];
-const contentsPages = [[1], [2, 3], [4, 5], [6, 7], [8, 9, 10, 11], [12, 13, 14]];
+const contentsPages = [[1], [2], [3], [4, 5], [6, 7], [8], [9, 10, 11], [12, 13, 14]];
 
 function chapterHTML(c) {
   const ready = !!c.href;
@@ -222,7 +226,14 @@ pages.push({ foot: 'Preface', html: `<div class="ph">Preface</div><div class="pr
     <div class="sig">Rishikant Rajdeepak<small>Pune, 2026</small></div></div>` });
 /* back matter: symbols and terms, each linked to the section that defines it (section c.n is page 2n + 1 of chapter c's book);
    a plain number n means section 1.n */
-const BOOKS = { 1: SETS, 2: REL, 3: TRIG, 4: CPLX, 5: INEQ, 6: PERM, 7: BINOM };
+const BOOKS = { 1: SETS, 2: REL, 3: TRIG, 4: CPLX, 5: INEQ, 6: PERM, 7: BINOM, 8: SEQ };
+const NOTATION8 = [
+  ['aₙ', 'nth term of a sequence', '8.1'],
+  ['Sₙ', 'sum of the first n terms', '8.3'],
+  ['Σ', 'sum of the terms that follow', '8.3'],
+  ['a, d; a, r', 'first term and common difference; first term and common ratio', '8.5'],
+  ['A, G', 'arithmetic mean, geometric mean', '8.8'],
+];
 const NOTATION7 = [
   ['(a + b)ⁿ', 'nth power of the sum a + b', '7.4'],
   ['Tᵣ₊₁', 'general term ⁿCᵣ aⁿ⁻ʳ bʳ of (a + b)ⁿ', '7.9'],
@@ -372,16 +383,26 @@ const GLOSSARY = [
   ['Binomial', 'an expression with two terms, like a + b', '7.1'],
   ['Binomial theorem', 'the expansion of (a + b)ⁿ', '7.4'],
   ['General term', 'Tᵣ₊₁ = ⁿCᵣ aⁿ⁻ʳ bʳ', '7.9'],
+  ['Sequence', 'numbers in a definite order', '8.1'],
+  ['Recurrence relation', 'a rule making each term from earlier ones', '8.2'],
+  ['Fibonacci sequence', '1, 1, 2, 3, 5, 8, …', '8.2'],
+  ['Series', 'the sum of the terms of a sequence', '8.3'],
+  ['Arithmetic progression', 'A.P.: each term adds a fixed d', '8.4'],
+  ['Arithmetic mean', '(a + b)/2', '8.4'],
+  ['Geometric progression', 'G.P.: each term multiplies by a fixed r', '8.5'],
+  ['Common ratio', 'r = aₙ₊₁/aₙ in a G.P.', '8.5'],
+  ['Geometric mean', '√(ab), for positive a and b', '8.8'],
 ];
 GLOSSARY.sort((a, b) => a[0].localeCompare(b[0]));
 const ntab = (rows, ch) => `<div class="bm-ch">${ch}</div><table class="ntab"><tbody>${rows.map(([s, m, n]) => `<tr><td>${s}</td><td>${m}</td><td>${sec(n)}</td></tr>`).join('')}</tbody></table>`;
 const notationHTML = `<div class="ph">Notation</div><div class="bm">${ntab(NOTATION, 'Chapter 1 · Sets')}</div>`;
 const notation2HTML = `<div class="bm">${ntab(NOTATION2, 'Chapter 2 · Relations and Functions')}</div>`;
-const notation3HTML = `<div class="bm">${ntab(NOTATION3, 'Chapter 3 · Trigonometric Functions')}${ntab(NOTATION4, 'Chapter 4 · Complex Numbers and Quadratic Equations')}</div>`;
-const notation4HTML = `<div class="bm">${ntab(NOTATION5, 'Chapter 5 · Linear Inequalities')}${ntab(NOTATION6, 'Chapter 6 · Permutations and Combinations')}${ntab(NOTATION7, 'Chapter 7 · Binomial Theorem')}</div>`;
+const notation3HTML = `<div class="bm">${ntab(NOTATION3, 'Chapter 3 · Trigonometric Functions')}</div>`;
+const notation3bHTML = `<div class="bm">${ntab(NOTATION4, 'Chapter 4 · Complex Numbers and Quadratic Equations')}</div>`;
+const notation4HTML = `<div class="bm">${ntab(NOTATION5, 'Chapter 5 · Linear Inequalities')}${ntab(NOTATION6, 'Chapter 6 · Permutations and Combinations')}${ntab(NOTATION7, 'Chapter 7 · Binomial Theorem')}${ntab(NOTATION8, 'Chapter 8 · Sequences and Series')}</div>`;
 const glist = rows => `<ul class="gl">${rows.map(([t, d, n]) => `<li><b>${t}</b><span class="gd">${d}</span><span class="gs">${sec(n)}</span></li>`).join('')}</ul>`;
 /* GPAGES glossary pages; the first also carries the heading, so it takes two fewer terms */
-const GPAGES = 6, GPER = (GLOSSARY.length + 2) / GPAGES;
+const GPAGES = 7, GPER = (GLOSSARY.length + 2) / GPAGES;
 const GCUT = Array.from({ length: GPAGES + 1 }, (_, k) => (k === 0 ? 0 : k === GPAGES ? GLOSSARY.length : Math.round(k * GPER) - 2));
 const glossaryPages = GCUT.slice(0, -1).map((c, k) => `${k === 0 ? '<div class="ph">Glossary</div>' : ''}<div class="bm">${glist(GLOSSARY.slice(c, GCUT[k + 1]))}</div>`);
 
@@ -392,6 +413,7 @@ contentsPages.forEach((list, k) => pages.push({
 pages.push({ foot: 'Notation', id: 'notation', html: notationHTML });
 pages.push({ foot: 'Notation', html: notation2HTML });
 pages.push({ foot: 'Notation', html: notation3HTML });
+pages.push({ foot: 'Notation', html: notation3bHTML });
 pages.push({ foot: 'Notation', html: notation4HTML });
 glossaryPages.forEach((html, k) => pages.push(k === 0 ? { foot: 'Glossary', id: 'glossary', html } : { foot: 'Glossary', html }));
 pages.push({ hard: true, back: true, html: `<div class="back">
@@ -464,7 +486,7 @@ window.bookNav = { kind: 'home', pageEls,
   export: { contents: FIRST_CONTENTS, notationPage: pages.findIndex(p => p.id === 'notation'), glossaryPage: pages.findIndex(p => p.id === 'glossary'),
     chapters: CHAPTERS.map(c => ({ n: c.n, t: c.t, file: c.href ? c.href.split('#')[0] : null, secs: c.secs.map(s => [s[0], s[1], s[2] || null]) })),
     glossary: GLOSSARY.map(([t, d, n]) => [t, d, ...secRef(n)]),
-    notation: [NOTATION, NOTATION2, NOTATION3, NOTATION4, NOTATION5, NOTATION6, NOTATION7].flatMap(rows => rows.map(([s, m, n]) => [s, m, ...secRef(n)])) } };
+    notation: [NOTATION, NOTATION2, NOTATION3, NOTATION4, NOTATION5, NOTATION6, NOTATION7, NOTATION8].flatMap(rows => rows.map(([s, m, n]) => [s, m, ...secRef(n)])) } };
 function sideClasses() {
   const land = pageFlip.getOrientation() === 'landscape';
   /* with a stand-alone cover, odd pages sit on the left */

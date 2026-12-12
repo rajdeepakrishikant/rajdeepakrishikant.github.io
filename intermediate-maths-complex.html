@@ -1171,14 +1171,14 @@ const sections = [
       <div data-fig></div>
       ${res(`${M('√a · √b = √(ab)')} fails when a and b are both negative.`, `<p>${M('√−4 · √−9 = (2i)(3i) = 6i² = −6')}, while ${M('√((−4)(−9)) = √36 = 6')}.</p><p>The rule holds when at least one of a, b is not negative.</p>`)}
       <div class="ex"><div class="ex-h">Example</div><p>${M('√−50 = i√50 = 5i√2')}.</p></div>`,
-    quick: { q: `${M('√−16 + √−9')} equals`, o: ['7i', '−7', '7', '5i'], a: 0, w: '4i + 3i = 7i.' },
+    quick: { q: `${M('√−16 + √−9')} equals`, o: ['−7', '7i', '7', '5i'], a: 1, w: '4i + 3i = 7i.' },
     sim: simRoot },
   { n: '4.2', t: 'Complex Numbers', toc: 'Complex numbers', fig: 'parts',
     left: `<div class="def"><p>A <b>complex number</b> is ${M('z = a + ib')} with a and b real: a is the <b>real part</b> ${M('Re z')}, b the <b>imaginary part</b> ${M('Im z')}. The set of all of them is ${M('C')}.</p></div>
       <div data-fig></div>
       <ul class="facts"><li>${M('b = 0')}: z is real, so ${M('R ⊂ C')}. ${M('a = 0, b ≠ 0')}: z is <b>purely imaginary</b>.</li><li>${M('a + ib = c + id')} exactly when ${M('a = c')} and ${M('b = d')}.</li></ul>
       <div class="ex"><div class="ex-h">Example</div><p>${M('(x + y) + (x − y)i = 7 + i')} gives ${M('x + y = 7')}, ${M('x − y = 1')}: ${M('x = 4')}, ${M('y = 3')}.</p></div>`,
-    quick: { q: `${M('Im(3 − 5i)')} is`, o: ['−5', '5', '−5i', '3'], a: 0, w: 'The imaginary part is the real number multiplying i.' },
+    quick: { q: `${M('Im(3 − 5i)')} is`, o: ['5', '−5i', '−5', '3'], a: 2, w: 'The imaginary part is the real number multiplying i.' },
     sim: simParts },
   { n: '4.3', t: 'The Argand Plane', toc: 'The Argand plane', fig: 'argand',
     left: `<div class="def"><p>Draw ${M('a + ib')} as the point ${M('(a, b)')}. The x-axis then holds the real numbers (the <b>real axis</b>), the y-axis the purely imaginary ones (the <b>imaginary axis</b>). This is the <b>Argand plane</b>.</p></div>
@@ -1191,34 +1191,34 @@ const sections = [
       <div data-fig></div>
       ${res('Addition obeys the same laws as for real numbers.', `<p>It is commutative and associative, ${M('0')} is the identity, and ${M('−z = −a − ib')} is the additive inverse of ${M('z')}.</p><p>Each law holds because it holds for the real parts and for the imaginary parts separately.</p>`)}
       <div class="ex"><div class="ex-h">Example</div><p>${M('(2 + 3i) − (5 − i) = −3 + 4i')}.</p></div>`,
-    quick: { q: `${M('(4 − i) + (−4 + 3i)')} is`, o: ['2i', '8 + 2i', '−4i', '0'], a: 0, w: 'Real parts 4 − 4 = 0, imaginary parts −1 + 3 = 2.' },
+    quick: { q: `${M('(4 − i) + (−4 + 3i)')} is`, o: ['8 + 2i', '−4i', '0', '2i'], a: 3, w: 'Real parts 4 − 4 = 0, imaginary parts −1 + 3 = 2.' },
     sim: simAdd },
   { n: '4.5', t: 'Multiplication', toc: 'Multiplication', fig: 'rot',
     left: `<div class="def"><p>${Mw('(a + ib)(c + id) = (ac − bd) + i(ad + bc)')}: multiply out and use ${M('i² = −1')}.</p></div>
       <div data-fig></div>
       ${res(`Multiplying by ${M('i')} turns z through a right angle about O.`, `<p>${M('i(a + ib) = −b + ia')}: the point ${M('(a, b)')} goes to ${M('(−b, a)')}.</p><p>Both are at distance ${M('√(a² + b²)')} from O, and ${M('a(−b) + b(a) = 0')}, so the two lines from O are perpendicular.</p>`)}
       <div class="ex"><div class="ex-h">Example</div><p>${Mw('(3 + 2i)(1 − 4i) = 3 − 12i + 2i − 8i² = 11 − 10i')}.</p></div>`,
-    quick: { q: `${M('(1 + i)²')} is`, o: ['2i', '2', '0', '1 − i'], a: 0, w: '1 + 2i + i² = 2i.' },
+    quick: { q: `${M('(1 + i)²')} is`, o: ['2', '2i', '0', '1 − i'], a: 1, w: '1 + 2i + i² = 2i.' },
     sim: simMul },
   { n: '4.6', t: 'Powers of i', toc: 'Powers of i', fig: 'pow',
     left: `<div class="def"><p>${M('i¹ = i')}, ${M('i² = −1')}, ${M('i³ = −i')}, ${M('i⁴ = 1')}, and then the values repeat. If ${M('n = 4q + r')} with ${M('0 ≤ r ≤ 3')}, then ${M('iⁿ = iʳ')}.</p></div>
       <div data-fig></div>
       <ul class="facts"><li>${M('i⁻¹ = 1/i = −i')}, since ${M('i(−i) = 1')}.</li><li>Four consecutive powers add to ${M('0')}: ${M('iⁿ(1 + i − 1 − i) = 0')}.</li></ul>
       <div class="ex"><div class="ex-h">Examples</div><p>${M('i⁵⁰ = i⁴⁸ · i² = −1')}; ${M('i⁻⁵ = i⁻⁸ · i³ = −i')}.</p></div>`,
-    quick: { q: `${M('i³⁵')} is`, o: ['−i', 'i', '1', '−1'], a: 0, w: '35 = 4 × 8 + 3, and i³ = −i.' },
+    quick: { q: `${M('i³⁵')} is`, o: ['i', '1', '−1', '−i'], a: 3, w: '35 = 4 × 8 + 3, and i³ = −i.' },
     sim: simPow },
   { n: '4.7', t: 'The Conjugate', toc: 'The conjugate', fig: 'conj',
     left: `<div class="def"><p>The <b>conjugate</b> of ${M('z = a + ib')} is ${M('z̄ = a − ib')}, the reflection of z in the real axis.</p></div>
       <div data-fig></div>
       <ul class="facts"><li>${M('z + z̄ = 2 Re z')}, &nbsp;${M('z − z̄ = 2i Im z')}.</li><li>${M('z z̄ = a² + b²')}: real and never negative.</li><li>The conjugate of a sum, difference, product or quotient is the sum, difference, product or quotient of the conjugates.</li></ul>
       <div class="ex"><div class="ex-h">Example</div><p>${M('z = 4 − 3i')}: ${M('z̄ = 4 + 3i')}, ${M('z z̄ = 16 + 9 = 25')}.</p></div>`,
-    quick: { q: `The conjugate of ${M('−2 − 7i')} is`, o: ['−2 + 7i', '2 + 7i', '2 − 7i', '7 − 2i'], a: 0, w: 'Change the sign of the imaginary part only.' },
+    quick: { q: `The conjugate of ${M('−2 − 7i')} is`, o: ['2 + 7i', '2 − 7i', '−2 + 7i', '7 − 2i'], a: 2, w: 'Change the sign of the imaginary part only.' },
     sim: simConj },
   { n: '4.8', t: 'Modulus and Polar Form', toc: 'Modulus and polar form', fig: 'mod',
     left: `<div class="def"><p>The <b>modulus</b> ${M('|z| = √(a² + b²)')} is the distance of z from O. If z makes the angle θ with the positive real axis, θ is an <b>argument</b> of z and ${M('z = r(cos θ + i sin θ)')}, ${M('r = |z|')}: the <b>polar form</b>. The argument in ${M('(−π, π]')} is the principal one.</p></div>
       <div data-fig></div>
       ${res(`${M('|z₁z₂| = |z₁| |z₂|')}.`, `<p>${M('|z|² = z z̄')}. So ${M('|z₁z₂|² = z₁z₂ · z̄₁z̄₂ = (z₁z̄₁)(z₂z̄₂) = |z₁|²|z₂|²')}.</p><p>Take square roots.</p>`)}`,
-    quick: { q: `${M('|5 − 12i|')} is`, o: ['13', '17', '7', '√119'], a: 0, w: '√(25 + 144) = √169 = 13.' },
+    quick: { q: `${M('|5 − 12i|')} is`, o: ['17', '13', '7', '√119'], a: 1, w: '√(25 + 144) = √169 = 13.' },
     sim: simMod },
   { n: '4.9', t: 'Division', toc: 'Division', fig: 'div',
     left: `<div class="def"><p>For ${M('z = a + ib ≠ 0')}, ${Mw('z⁻¹ = 1/z = z̄/|z|² = (a − ib)/(a² + b²)')}. To find ${M('z₁/z₂')}, multiply above and below by ${M('z̄₂')}.</p></div>
@@ -1232,7 +1232,7 @@ const sections = [
       <div data-fig></div>
       ${res('Complex roots come in conjugate pairs.', `<p>When ${M('D &lt; 0')} the roots are ${M('p ± iq')}, with ${M('p = −b/2a')} and ${M('q = √(−D)/2a')}: each is the conjugate of the other.</p><p>Their sum ${M('−b/a')} and product ${M('c/a')} are real.</p>`)}
       <div class="ex"><div class="ex-h">Example</div><p>${M('x² + 2x + 5 = 0')}: ${M('D = −16')}, ${M('x = (−2 ± 4i)/2 = −1 ± 2i')}.</p></div>`,
-    quick: { q: `The roots of ${M('x² + 4 = 0')} are`, o: ['±2i', '±2', '±4i', '2 ± i'], a: 0, w: 'x² = −4, so x = ±2i.' },
+    quick: { q: `The roots of ${M('x² + 4 = 0')} are`, o: ['±2', '±4i', '±2i', '2 ± i'], a: 2, w: 'x² = −4, so x = ±2i.' },
     sim: simQuad },
 ];
 

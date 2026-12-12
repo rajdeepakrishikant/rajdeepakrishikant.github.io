@@ -1186,21 +1186,21 @@ const sections = [
       <div data-fig></div>
       <p>An angle may exceed ${M('360°')}: ${M('405°')} is one turn and ${M('45°')} more, and ends where ${M('45°')} does.</p>
       <div class="ex"><div class="ex-h">Example</div><p>${M('47.5° = 47° 30′')}, since ${M('0.5° = 30′')}.</p></div>`,
-    quick: { q: 'An anticlockwise turn of one and a quarter turns is', o: ['450°', '405°', '360°', '90°'], a: 0, w: '360° + 90° = 450°.' },
+    quick: { q: 'An anticlockwise turn of one and a quarter turns is', o: ['405°', '360°', '90°', '450°'], a: 3, w: '360° + 90° = 450°.' },
     sim: simAngle },
   { n: '3.2', t: 'Radian Measure', toc: 'Radian measure', fig: 'radian',
     left: `<div class="def"><p>An angle at the centre of a circle that cuts off an arc as long as the radius measures <b>1 radian</b>.</p><p>In a circle of radius r, an arc of length l subtends ${M('θ = l/r')} radians: ${M('l = rθ')}.</p></div>
       <div data-fig></div>
       ${res(`A full turn is ${M('2π')} radians.`, `<p>The whole circle has length ${M('2πr')} and subtends one full turn.</p><p>So a full turn measures ${M('2πr/r = 2π')} radians, whatever the radius.</p>`)}
       <div class="ex"><div class="ex-h">Example</div><p>In a circle of radius 5 cm, an arc of 15 cm subtends ${M('15/5 = 3')} radians.</p></div>`,
-    quick: { q: `The arc cut off by ${M('θ = π/3')} in a circle of radius 6 has length`, o: ['2π', 'π', '18/π', '6π'], a: 0, w: 'l = 6 × π/3 = 2π.' },
+    quick: { q: `The arc cut off by ${M('θ = π/3')} in a circle of radius 6 has length`, o: ['π', '2π', '18/π', '6π'], a: 1, w: 'l = 6 × π/3 = 2π.' },
     sim: simArc },
   { n: '3.3', t: 'Degrees and Radians', toc: 'Degrees and radians', fig: 'conv',
     left: `<div class="def"><p>${M('π')} radians ${M('= 180°')}. So ${M('1 rad = 180°/π ≈ 57° 16′')} and ${M('1° = π/180 rad ≈ 0.01746 rad')}.</p></div>
       <div data-fig></div>
       <p class="note">A radian measure is usually written without a unit: ${M('x = π/4')} means ${M('π/4')} radians.</p>
       <div class="ex"><div class="ex-h">Examples</div><p>${M('225° = 225 × π/180 = 5π/4')}.</p><p>${M('2 rad = 360°/π ≈ 114° 35′')}.</p></div>`,
-    quick: { q: `${M('5π/6')} in degrees is`, o: ['150°', '120°', '300°', '75°'], a: 0, w: '(5π/6) × (180/π) = 150°.' },
+    quick: { q: `${M('5π/6')} in degrees is`, o: ['120°', '300°', '150°', '75°'], a: 2, w: '(5π/6) × (180/π) = 150°.' },
     sim: simConvert },
   { n: '3.4', t: 'Sine and Cosine', toc: 'Sine and cosine', fig: 'unit',
     left: `<div class="def"><p>On the <b>unit circle</b> (centre O, radius 1), turn through x radians from ${M('(1, 0)')} to a point P. Then ${M('cos x')} is the x-coordinate of P and ${M('sin x')} its y-coordinate.</p></div>
@@ -1241,14 +1241,14 @@ const sections = [
         <p>Squaring: ${Mw('(cos x − cos y)² + (sin x + sin y)² = (cos(x + y) − 1)² + sin²(x + y)')}.</p>
         <p>Expanding with ${M('cos² + sin² = 1')}: ${Mw('2 − 2 cos x cos y + 2 sin x sin y = 2 − 2 cos(x + y)')}.</p>
         <p>Replacing y by −y gives ${M('cos(x − y)')}; using ${M('sin z = cos(π/2 − z)')} gives the sine formulas.</p>`)}`,
-    quick: { q: `${M('cos x cos y + sin x sin y')} equals`, o: ['cos(x − y)', 'cos(x + y)', 'sin(x + y)', 'sin(x − y)'], a: 0, w: 'The difference formula for cosine.' },
+    quick: { q: `${M('cos x cos y + sin x sin y')} equals`, o: ['cos(x + y)', 'sin(x + y)', 'sin(x − y)', 'cos(x − y)'], a: 3, w: 'The difference formula for cosine.' },
     sim: simSum },
   { n: '3.9', t: 'Double and Triple Angles', toc: 'Double and triple angles', fig: 'double',
     left: `<div class="def idf"><p>${Mw('sin 2x = 2 sin x cos x')}</p><p>${Mw('cos 2x = cos²x − sin²x = 2 cos²x − 1 = 1 − 2 sin²x')}</p><p>${Mw('tan 2x = 2 tan x/(1 − tan²x)')}</p><p>${Mw('sin 3x = 3 sin x − 4 sin³x')}, &nbsp;${Mw('cos 3x = 4 cos³x − 3 cos x')}</p></div>
       <div data-fig></div>
       ${res(`${M('sin 3x = 3 sin x − 4 sin³x')}.`, `<p>${M('sin 3x = sin(2x + x) = sin 2x cos x + cos 2x sin x')}.</p><p>${Mw('= 2 sin x cos²x + (1 − 2 sin²x) sin x')}.</p><p>With ${M('cos²x = 1 − sin²x')}: ${Mw('2 sin x − 2 sin³x + sin x − 2 sin³x = 3 sin x − 4 sin³x')}.</p>`)}
       <div class="ex"><div class="ex-h">Example</div><p>${M('sin x = 3/5')}, x in Quadrant I: ${M('sin 2x = 24/25')}, ${M('cos 2x = 7/25')}.</p></div>`,
-    quick: { q: `${M('cos²15° − sin²15°')} is`, o: ['√3/2', '1/2', '1', '0'], a: 0, w: 'cos 30° = √3/2.' },
+    quick: { q: `${M('cos²15° − sin²15°')} is`, o: ['1/2', '√3/2', '1', '0'], a: 1, w: 'cos 30° = √3/2.' },
     sim: simDouble },
   { n: '3.10', t: 'Sums and Products', toc: 'Sums and products', fig: 'sumprod',
     left: `<div class="def idf"><p>${Mw('cos x + cos y = 2 cos((x + y)/2) cos((x − y)/2)')}</p><p>${Mw('cos x − cos y = −2 sin((x + y)/2) sin((x − y)/2)')}</p><p>${Mw('sin x ± sin y = 2 sin((x ± y)/2) cos((x ∓ y)/2)')}</p></div>

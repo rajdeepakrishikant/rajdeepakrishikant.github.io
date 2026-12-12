@@ -1277,14 +1277,14 @@ const sections = [
       <div data-fig></div>
       ${res(`If ${M('a &lt; b')} and ${M('b &lt; c')}, then ${M('a &lt; c')}.`, `<p>${M('b − a')} and ${M('c − b')} are positive, so their sum ${M('c − a')} is positive.</p>`)}
       <ul class="facts"><li>For any a, b exactly one of ${M('a &lt; b')}, ${M('a = b')}, ${M('a &gt; b')} holds.</li><li>Of two negative numbers, the one farther from 0 is the smaller: ${M('−7 &lt; −3')}.</li></ul>`,
-    quick: { q: 'Which is true?', o: ['−6 &lt; −2', '−6 &gt; −2', '−2 &lt; −6', '−6 = −2'], a: 0, w: 'On the line −6 is to the left of −2.' },
+    quick: { q: 'Which is true?', o: ['−6 &gt; −2', '−2 &lt; −6', '−6 &lt; −2', '−6 = −2'], a: 2, w: 'On the line −6 is to the left of −2.' },
     sim: simOrder },
   { n: '5.2', t: 'Inequalities', toc: 'Inequalities', fig: 'kinds',
     left: `<div class="def"><p>An <b>inequality</b> compares two expressions with ${M('&lt;')}, ${M('&gt;')}, ${M('≤')} or ${M('≥')}. ${M('a ≤ b')} means ${M('a &lt; b')} or ${M('a = b')}.</p></div>
       <div data-fig></div>
       <ul class="facts"><li>${M('&lt;')} and ${M('&gt;')} are <b>strict</b>; ${M('≤')} and ${M('≥')} are <b>slack</b>.</li><li>An inequality is <b>linear</b> when each variable appears only to the first power.</li></ul>
       <div class="ex"><div class="ex-h">Example</div><p>${M('4 ≤ 4')} is true; ${M('4 &lt; 4')} is false.</p></div>`,
-    quick: { q: `${M('3x − 2y ≥ 7')} is`, o: ['linear in two variables', 'linear in one variable', 'quadratic', 'numerical'], a: 0, w: 'Two variables, each to the first power.' },
+    quick: { q: `${M('3x − 2y ≥ 7')} is`, o: ['linear in one variable', 'linear in two variables', 'quadratic', 'numerical'], a: 1, w: 'Two variables, each to the first power.' },
     sim: simSort },
   { n: '5.3', t: 'Solutions and Solution Sets', toc: 'Solutions and solution sets', fig: 'domain',
     left: `<div class="def"><p>A <b>solution</b> of an inequality in x is a value of x that makes it true. All the solutions form the <b>solution set</b>, which depends on the values x may take.</p></div>
@@ -1298,7 +1298,7 @@ const sections = [
       ${res(`${M('a &lt; b')} gives ${M('a + c &lt; b + c')}.`, `<p>${M('(b + c) − (a + c) = b − a')}, which is positive.</p>`)}
       <ul class="facts"><li>So a term may cross to the other side with its sign changed: ${M('x + 5 &gt; 2 ⇔ x &gt; 2 − 5')}.</li></ul>
       <div class="ex"><div class="ex-h">Example</div><p>${M('2x + 3 &lt; x + 1')}: ${M('2x − x &lt; 1 − 3')}, so ${M('x &lt; −2')}.</p></div>`,
-    quick: { q: `${M('x − 7 ≥ 2')} gives`, o: ['x ≥ 9', 'x ≥ −5', 'x ≤ 9', 'x ≥ 5'], a: 0, w: 'Add 7 to both sides.' },
+    quick: { q: `${M('x − 7 ≥ 2')} gives`, o: ['x ≥ −5', 'x ≤ 9', 'x ≥ 5', 'x ≥ 9'], a: 3, w: 'Add 7 to both sides.' },
     sim: simShift },
   { n: '5.5', t: 'Multiplying and Dividing', toc: 'Multiplying and dividing', fig: 'flip',
     left: `<div class="def"><p><b>Rule 2.</b> Multiplying or dividing both sides by a <b>positive</b> number keeps the sign; by a <b>negative</b> number it <b>reverses</b> the sign.</p></div>
@@ -1306,20 +1306,20 @@ const sections = [
       ${res(`If ${M('a &lt; b')} and ${M('k &lt; 0')}, then ${M('ka &gt; kb')}.`, `<p>${M('kb − ka = k(b − a)')}: a negative number times a positive one, so negative.</p><p>Hence ${M('kb &lt; ka')}.</p>`)}
       <ul class="facts"><li>Never multiply both sides by an expression of unknown sign, such as ${M('x')}.</li></ul>
       <div class="ex"><div class="ex-h">Example</div><p>${M('−3x &lt; 12')}: dividing by ${M('−3')} reverses the sign, ${M('x &gt; −4')}.</p></div>`,
-    quick: { q: `${M('−x/2 ≥ 3')} gives`, o: ['x ≤ −6', 'x ≥ −6', 'x ≤ 6', 'x ≥ 6'], a: 0, w: 'Multiply by −2 and reverse ≥.' },
+    quick: { q: `${M('−x/2 ≥ 3')} gives`, o: ['x ≥ −6', 'x ≤ −6', 'x ≤ 6', 'x ≥ 6'], a: 1, w: 'Multiply by −2 and reverse ≥.' },
     sim: simScale },
   { n: '5.6', t: 'Solving Linear Inequalities', toc: 'Solving linear inequalities', fig: 'solve',
     left: `<div class="def"><p>To solve a linear inequality: remove brackets and fractions; collect the x-terms on one side and the numbers on the other (Rule 1); divide by the coefficient of x (Rule 2: reverse the sign if it is negative).</p></div>
       <div data-fig></div>
       <ul class="facts"><li>Check with one value: ${M('x = 0')} gives ${M('5 ≥ −7')}, true, and indeed ${M('0 ≤ 4')}.</li></ul>
       <div class="ex"><div class="ex-h">Example</div><p>${M('(x + 1)/2 &lt; (x − 3)/3')}: multiply by 6, ${M('3x + 3 &lt; 2x − 6')}, so ${M('x &lt; −9')}.</p></div>`,
-    quick: { q: `${M('4 − 3x &gt; 10')} gives`, o: ['x &lt; −2', 'x &gt; −2', 'x &lt; 2', 'x &gt; 2'], a: 0, w: '−3x > 6; dividing by −3 reverses: x < −2.' },
+    quick: { q: `${M('4 − 3x &gt; 10')} gives`, o: ['x &gt; −2', 'x &lt; 2', 'x &lt; −2', 'x &gt; 2'], a: 2, w: '−3x > 6; dividing by −3 reverses: x < −2.' },
     sim: simSolve },
   { n: '5.7', t: 'Graphs and Intervals', toc: 'Graphs and intervals', fig: 'graph',
     left: `<div class="def"><p>On the number line a <b>filled dot</b> means the end is included (${M('≤')}, ${M('≥')}); an <b>open dot</b> means it is not (${M('&lt;')}, ${M('&gt;')}). The solution set is written as an <b>interval</b>.</p></div>
       <div data-fig></div>
       <ul class="facts"><li>${M('x ≥ a')}: ${M('[a, ∞)')}; ${M('x &gt; a')}: ${M('(a, ∞)')}; ${M('x ≤ a')}: ${M('(−∞, a]')}; ${M('x &lt; a')}: ${M('(−∞, a)')}.</li><li>∞ is not a number: its end always takes a round bracket.</li></ul>`,
-    quick: { q: `${M('x &gt; −1')} as an interval is`, o: ['(−1, ∞)', '[−1, ∞)', '(−∞, −1)', '(−∞, −1]'], a: 0, w: 'Strict, to the right of −1: round bracket.' },
+    quick: { q: `${M('x &gt; −1')} as an interval is`, o: ['[−1, ∞)', '(−∞, −1)', '(−∞, −1]', '(−1, ∞)'], a: 3, w: 'Strict, to the right of −1: round bracket.' },
     sim: simGraph },
   { n: '5.8', t: 'Double Inequalities', toc: 'Double inequalities', fig: 'double',
     left: `<div class="def"><p>${M('a &lt; px + q &lt; b')} holds when ${M('a &lt; px + q')} and ${M('px + q &lt; b')} both hold. Apply each step to <b>all three parts</b> at once.</p></div>
@@ -1333,13 +1333,13 @@ const sections = [
       <div data-fig></div>
       <ul class="facts"><li>The common part may be an interval, a ray, a single number, or empty: then the system has no solution.</li></ul>
       <div class="ex"><div class="ex-h">Example</div><p>${M('3x − 2 &lt; 7')} and ${M('2x + 5 ≥ 1')}: ${M('x &lt; 3')} and ${M('x ≥ −2')}, so ${M('[−2, 3)')}.</p></div>`,
-    quick: { q: `${M('x &gt; 2')} and ${M('x &lt; 1')} together:`, o: ['no solution', '1 &lt; x &lt; 2', 'x &gt; 2', 'x &lt; 1'], a: 0, w: 'No number is both above 2 and below 1.' },
+    quick: { q: `${M('x &gt; 2')} and ${M('x &lt; 1')} together:`, o: ['1 &lt; x &lt; 2', 'x &gt; 2', 'x &lt; 1', 'no solution'], a: 3, w: 'No number is both above 2 and below 1.' },
     sim: simSystem },
   { n: '5.10', t: 'Word Problems', toc: 'Word problems', fig: 'words',
     left: `<div class="def"><p>Name the unknown, turn the words into an inequality, solve it, and answer in words. Check the answer makes sense: people and marks come in whole numbers.</p></div>
       <div data-fig></div>
       <div class="ex"><div class="ex-h">Example</div><p>“Twice a number, decreased by 5, is at most 11”: ${M('2n − 5 ≤ 11')}, so ${M('n ≤ 8')}.</p></div>`,
-    quick: { q: '“x is at least 18” is', o: ['x ≥ 18', 'x &gt; 18', 'x ≤ 18', 'x &lt; 18'], a: 0, w: '18 itself is allowed.' },
+    quick: { q: '“x is at least 18” is', o: ['x &gt; 18', 'x ≤ 18', 'x ≥ 18', 'x &lt; 18'], a: 2, w: '18 itself is allowed.' },
     sim: simWords },
 ];
 

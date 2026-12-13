@@ -1201,7 +1201,7 @@ window.addEventListener('resize', () => refit(false));
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => refit(false));
 window.addEventListener('load', () => refit(false));
 /* on a phone, open with the book's controls at the top of the screen */
-if (window.innerWidth < 700 || window.innerHeight < 560) requestAnimationFrame(() => $('.book-topbar').scrollIntoView({ block: 'start' }));
+if (window.innerWidth < 700 || window.innerHeight < 560) requestAnimationFrame(() => $('.book-topbar').scrollIntoView({ block: 'start', behavior: 'instant' }));
 window.addEventListener('orientationchange', () => refit(true));
 
 /* full screen: the book takes the whole screen; where the browser has no full-screen mode (iPhone), the site header is hidden instead */

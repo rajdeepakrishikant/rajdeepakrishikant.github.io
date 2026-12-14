@@ -314,8 +314,9 @@
   <div id="bookWrap"><div id="book"></div></div>
 
 <script src="assets/js/intmath-book.js?v=cb656bfb80"></script>
+<script src="assets/js/intmath-3d.js?v=41d201792c"></script>
 <script src="assets/js/intmath-x/ch10.js?v=bc85808632"></script>
-<script src="assets/js/intmath-x.js?v=89d18988e9"></script>
+<script src="assets/js/intmath-x.js?v=b278d7fc82"></script>
 <script>
 (() => {
 'use strict';
@@ -574,7 +575,7 @@ const CH = 10;
 document.head.insertAdjacentHTML('beforeend', `<style>
   .mw { font-family: var(--math); font-size: 1.06em; }
   .fig svg.pl { max-height: 9.5em; }
-  [data-ctl] + svg.vz { max-height: 12.2em; }
+  [data-ctl] + svg.vz, .measuring [data-ctl] + .orb > svg.vz { max-height: 12.2em; }
   .exl .m { white-space: normal; }
   .ktab { border-collapse: collapse; margin: 0.2em auto; font-size: 0.92em; }
   .ktab td, .ktab th { border-bottom: 1px solid #E2D8C3; padding: 0.2em 0.55em; color: var(--ink2); text-align: left; }
@@ -614,6 +615,8 @@ function sim(el, cfg) {
     ${cfg.vb ? `<svg viewBox="0 0 400 ${cfg.vb}" class="vz"${cfg.tap ? ' data-interactive' : ''} role="img" aria-label="${cfg.aria}"></svg>` : ''}
     <div class="out" data-out></div><div data-goals></div>`;
   const svg = el.querySelector('svg');
+  /* a picture of space: the reader turns it by dragging; st.v and st.el hold the view */
+  if (cfg.turn && svg) { const h = cfg.init(); View3D.orbit(svg, { get: () => [st.v, st.el], set: (a, e) => { st.v = a; st.el = e; svg.innerHTML = cfg.draw(st); }, home: [h.v, h.el] }); }
   const draw = () => {
     el.querySelector('[data-ctl]').innerHTML = cfg.ctl(st);
     if (svg) svg.innerHTML = cfg.draw(st);
@@ -696,21 +699,37 @@ const FIGS = {
   ecc: h => { h.innerHTML = svgF(104, ln(30, 60, 370, 60, '#334155', 1.6) + [[60, '0', 'circle'], [200, '1', 'parabola']].map(([x, t, n]) => `<circle cx="${x}" cy="60" r="5" fill="${C_F}"/>` + T(x, 82, t, { m: 1, fs: 15 }) + T(x, 40, n, { c: C_F })).join('') + T(130, 40, 'ellipse', { c: C_B }) + T(290, 40, 'hyperbola', { c: C_R }) + ln(68, 60, 192, 60, C_B, 4) + ln(208, 60, 370, 60, C_R, 4) + T(376, 82, 'e', { m: 1, fs: 16 }), 'A number line of e: circle at 0, ellipse up to 1, parabola at 1, hyperbola beyond') + cap(10, 'One number decides the shape.'); },
 };
 
+/* a flat figure that can also show its curve where a plane cuts the double cone; t is the plane's angle with the axis */
+function coneSwitch(h, t) {
+  const flat = h.innerHTML, vb = h.querySelector('svg').getAttribute('viewBox').split(' ').map(Number), HOME = [200, 24];
+  h.classList.add('cswf');
+  const pic = (a, e) => View3D.cone({ az: a, el: e, t, H: vb[3], W: vb[2], small: true, half: t >= 30 });   /* only a hyperbola needs both halves */
+  const show = on => {
+    h.innerHTML = flat;
+    if (on) {
+      const s = h.querySelector('svg'); let v = [...HOME];
+      s.innerHTML = pic(...v);
+      s.setAttribute('aria-label', 'The same curve where a plane cuts a double cone');
+      View3D.orbit(s, { get: () => v, set: (a, e) => { v = [a, e]; s.innerHTML = pic(a, e); }, home: HOME });
+    }
+    h.insertAdjacentHTML('afterbegin', `<button type="button" class="csw${on ? ' on' : ''}" aria-pressed="${on}">${on ? 'Flat' : 'On the cone'}</button>`);
+    h.querySelector('.csw').onclick = e => { e.stopPropagation(); show(!on); };
+  };
+  show(false);
+}
+document.head.insertAdjacentHTML('beforeend', `<style>
+  .cswf { position: relative; }
+  .csw { position: absolute; top: 0; left: 0; z-index: 3; cursor: pointer; font: inherit; font-size: 0.68em; font-weight: 600; line-height: 1.3; padding: 0.12em 0.5em;
+    border: 1px solid #93C5FD; border-radius: 0.3em; background: rgba(239,246,255,0.95); color: #1E3A8A; }
+  .csw:hover { border-color: #1E3A8A; }
+  .csw.on { background: #1E3A8A; color: #fff; border-color: #1E3A8A; }
+</style>`);
+
 const simCone = el => play(el, {
-  title: 'Cutting a cone', vb: 180, aria: 'A double cone seen from the side with the cutting plane, and the curve it makes',
-  init: () => ({ t: 70 }), lim: { t: [0, 90] },
+  title: 'Cutting a cone', vb: 190, turn: true, aria: 'A double cone, the cutting plane, and the curve in which the plane cuts the cone',
+  init: () => ({ t: 70, v: 200, el: 24 }), lim: { t: [0, 90] },
   ctl: s => ctlRow(lab('angle between plane and axis, in degrees'), stepper('t', s.t, 10)),
-  draw: s => {
-    const r = s.t * Math.PI / 180, e = Math.cos(r) / Math.cos(Math.PI / 6), w = 80 * Math.tan(Math.PI / 6), x = 115, y = 130, a = Math.sin(r), b = -Math.cos(r), K = 300, c = 90;
-    let g = `<path d="M100 90L${100 - w} 10L${100 + w} 10ZM100 90L${100 - w} 170L${100 + w} 170Z" fill="#FEF3C7" stroke="${C_F}" stroke-width="1.5"/><ellipse cx="100" cy="10" rx="${w}" ry="6" fill="#FDE68A" stroke="${C_F}"/><ellipse cx="100" cy="170" rx="${w}" ry="6" fill="#FDE68A" stroke="${C_F}"/>` + ln(100, 2, 100, 178, GR, 1.2, '5 4');
-    const up = s.t < 30 ? 125 : 62, dn = s.t < 30 ? 44 : 62;
-    g += ln(x - a * dn, y - b * dn, x + a * up, y + b * up, C_B, 3) + T(60, 94, '30°', { fs: 11, c: C_F });
-    const P = (pts) => `<path d="${pts.map(([p, q], i) => `${i ? 'L' : 'M'}${(K + p).toFixed(1)} ${(c - q).toFixed(1)}`).join('')}" fill="none" stroke="${C_B}" stroke-width="2.6"/>`;
-    if (s.t === 30) g += P(many(-75, 75, 60, q => [q * q / 60 - 50, q]));
-    else if (s.t > 30) { const B = 78 * Math.sqrt(1 - e * e); g += P(many(0, 2 * Math.PI, 80, t => [78 * Math.cos(t), B * Math.sin(t)])); }
-    else { const A = 34, B = 34 * Math.sqrt(e * e - 1) * 1.6; [1, -1].forEach(k => { g += P(many(-1.75, 1.75, 50, t => [k * A * Math.cosh(t), B * Math.sinh(t)])); }); }
-    return g;
-  },
+  draw: s => View3D.cone({ az: s.v, el: s.el, t: s.t, H: 190 }),
   out: s => `The lines of this cone make 30° with its axis.<br>${s.t === 90 ? 'At 90° the section is a <b>circle</b>.' : s.t > 30 ? 'More than 30°: an <b>ellipse</b>.' : s.t === 30 ? 'Exactly 30°, parallel to a line of the cone: a <b>parabola</b>.' : 'Less than 30°: the plane cuts both halves in a <b>hyperbola</b>.'}`,
   goals: [
     { id: 'a1', text: 'Cut a circle.', test: s => s.t === 90, why: 'The plane is at right angles to the axis.' },
@@ -909,7 +928,7 @@ const sections = [
       <div data-fig></div>
       <ul class="facts"><li>If the plane passes through the vertex, the section shrinks to a point, a line or two crossing lines.</li></ul>`,
     quick: { q: 'A plane parallel to a line of the cone, not through the vertex, cuts', o: ['a circle', 'an ellipse', 'two lines', 'a parabola'], a: 3, w: 'It cuts one half only, and the curve never closes.' }, sim: simCone },
-  { n: '10.2', t: 'Circle', toc: 'Circle', fig: 'circ',
+  { n: '10.2', t: 'Circle', toc: 'Circle', fig: 'circ', cone: 90,
     left: `<div class="def"><p>A <b>circle</b> is the set of all points of a plane at a fixed distance, the <b>radius</b>, from a fixed point, the <b>centre</b>.</p></div>
       <div data-fig></div>
       ${res(`Centre ${M('(h, k)')}, radius r: &nbsp;${M('(x − h)² + (y − k)² = r²')}`, `<p>${M('CP = r')} means ${M('√((x − h)² + (y − k)²) = r')}. Both sides are positive, so squaring changes nothing.</p>`)}
@@ -920,7 +939,7 @@ const sections = [
       <div data-fig></div>
       ${exm(`${M('x² + y² + 4x − 6y − 12 = 0')}: ${M('(x + 2)² + (y − 3)² = 12 + 4 + 9 = 25')}. Centre ${M('(−2, 3)')}, radius 5.`)}`,
     quick: { q: `The centre of ${M('x² + y² − 10x + 2y = 0')} is`, o: [M('(5, −1)'), M('(−5, 1)'), M('(10, −2)'), M('(5, 1)')], a: 0, w: 'Half of each coefficient, with the sign changed.' }, sim: simGen },
-  { n: '10.4', t: 'Parabola', toc: 'Parabola', fig: 'par',
+  { n: '10.4', t: 'Parabola', toc: 'Parabola', fig: 'par', cone: 30,
     left: `<div class="def"><p>A <b>parabola</b> is the set of points of a plane equally far from a fixed line, the <b>directrix</b>, and a fixed point, the <b>focus</b>, not on the line.</p></div>
       <div data-fig></div>
       ${res(`Focus ${M('(a, 0)')}, directrix ${M('x = −a')}: &nbsp;${M('y² = 4ax')}`, `<p>${M('PF = PM')} is ${M('√((x − a)² + y²) = x + a')}. Square: ${Mw('x² − 2ax + a² + y² = x² + 2ax + a²')}.</p><p>What remains is ${M('y² = 4ax')}.</p>`)}
@@ -931,7 +950,7 @@ const sections = [
       <div data-fig></div>
       ${exm(`${M('x² = −10y')} opens down with ${M('4a = 10')}: focus ${M('(0, −5/2)')}.`)}`,
     quick: { q: `${M('y² = −12x')} opens`, o: ['up', 'left', 'down', 'right'], a: 1, w: 'x cannot be positive.' }, sim: simFour },
-  { n: '10.6', t: 'Ellipse', toc: 'Ellipse', fig: 'sum',
+  { n: '10.6', t: 'Ellipse', toc: 'Ellipse', fig: 'sum', cone: 60,
     left: `<div class="def"><p>An <b>ellipse</b> is the set of points of a plane whose distances from two fixed points, the <b>foci</b>, have a constant sum, greater than the distance between the foci.</p></div>
       <div data-fig></div>
       <ul class="facts"><li>The sum is called ${M('2a')}, the distance between the foci ${M('2c')}.</li><li>The longest chord, through the foci, is the <b>major axis</b>, of length ${M('2a')}.</li></ul>`,
@@ -941,7 +960,7 @@ const sections = [
       <div data-fig></div>
       <ul class="facts"><li>If the larger number is under ${M('y²')}, the foci are on the y-axis.</li><li><b>Eccentricity</b> ${M('e = c/a')}, with ${M('0 ≤ e < 1')}. Latus rectum ${M('2b²/a')}.</li></ul>`,
     quick: { q: `The foci of ${M('x²/169 + y²/144 = 1')} are`, o: [M('(±5, 0)'), M('(0, ±5)'), M('(±13, 0)'), M('(±25, 0)')], a: 0, w: '169 − 144 = 25.' }, sim: simEll },
-  { n: '10.8', t: 'Hyperbola', toc: 'Hyperbola', fig: 'dif',
+  { n: '10.8', t: 'Hyperbola', toc: 'Hyperbola', fig: 'dif', cone: 0,
     left: `<div class="def"><p>A <b>hyperbola</b> is the set of points of a plane whose distances from two fixed points, the foci, have a constant difference, the larger minus the smaller.</p></div>
       <div data-fig></div>
       <ul class="facts"><li>The difference is ${M('2a')}; it is less than ${M('2c')}, the distance between the foci.</li><li>The curve has two branches. They meet the line of the foci at the <b>vertices</b>, ${M('2a')} apart.</li></ul>`,
@@ -1026,7 +1045,7 @@ pages.forEach((p, i) => {
     const s = p.s;
     body.innerHTML = `<h2 class="pt"><span class="pn">${s.n}</span>${s.t}</h2>${s.left}<div class="grow"></div><div data-q></div>`;
     const f = body.querySelector('[data-fig]');
-    if (f && FIGS[s.fig]) { f.className = 'fig'; FIGS[s.fig](f); }
+    if (f && FIGS[s.fig]) { f.className = 'fig'; FIGS[s.fig](f); if (s.cone !== undefined) coneSwitch(f, s.cone); }
     if (s.quick) quick(body.querySelector('[data-q]'), s.quick);
   } else if (p.kind === 'explore') {
     p.s.sim(body);

@@ -314,8 +314,9 @@
   <div id="bookWrap"><div id="book"></div></div>
 
 <script src="assets/js/intmath-book.js?v=cb656bfb80"></script>
+<script src="assets/js/intmath-3d.js?v=41d201792c"></script>
 <script src="assets/js/intmath-x/ch11.js?v=8bcbe4e37c"></script>
-<script src="assets/js/intmath-x.js?v=89d18988e9"></script>
+<script src="assets/js/intmath-x.js?v=b278d7fc82"></script>
 <script>
 (() => {
 'use strict';
@@ -574,7 +575,8 @@ const CH = 11;
 document.head.insertAdjacentHTML('beforeend', `<style>
   .mw { font-family: var(--math); font-size: 1.06em; }
   .fig svg.pl { max-height: 9.5em; }
-  [data-ctl] + svg.vz { max-height: 12.2em; }
+  [data-ctl] + svg.vz, .measuring [data-ctl] + .orb > svg.vz { max-height: 12.2em; }
+  .fig svg.orbf { aspect-ratio: 400 / 134; }
   .exl .m { white-space: normal; }
   .ktab { border-collapse: collapse; margin: 0.2em auto; font-size: 0.92em; }
   .ktab td, .ktab th { border-bottom: 1px solid #E2D8C3; padding: 0.2em 0.55em; color: var(--ink2); text-align: left; }
@@ -614,6 +616,8 @@ function sim(el, cfg) {
     ${cfg.vb ? `<svg viewBox="0 0 400 ${cfg.vb}" class="vz"${cfg.tap ? ' data-interactive' : ''} role="img" aria-label="${cfg.aria}"></svg>` : ''}
     <div class="out" data-out></div><div data-goals></div>`;
   const svg = el.querySelector('svg');
+  /* a picture of space: the reader turns it by dragging; st.v and st.el hold the view */
+  if (cfg.turn && svg) { const h = cfg.init(); View3D.orbit(svg, { get: () => [st.v, st.el], set: (a, e) => { st.v = a; st.el = e; svg.innerHTML = cfg.draw(st); }, home: [h.v, h.el] }); }
   const draw = () => {
     el.querySelector('[data-ctl]').innerHTML = cfg.ctl(st);
     if (svg) svg.innerHTML = cfg.draw(st);
@@ -678,35 +682,47 @@ const svgP = (P, inner, aria) => `<svg viewBox="0 0 400 ${P.H}" class="pl" role=
 const svgF = (h, inner, aria) => `<svg viewBox="0 0 400 ${h}" class="pl" role="img" aria-label="${aria}">${inner}</svg>`;
 const tabF = (rows, head = true) => `<table class="ktab">${rows.map((r, i) => `<tr>${r.map(c => (head && i === 0 ? `<th>${c}</th>` : `<td>${c}</td>`)).join('')}</tr>`).join('')}</table>`;
 
-/* a picture of space: az turns it about the z-axis */
-function space(u, cx, cy, az = 30) {
-  const a = az * Math.PI / 180, e = 22 * Math.PI / 180, r = v => Math.round(v * 10) / 10;
-  const p = (x, y, z) => [r(cx + u * (-x * Math.sin(a) + y * Math.cos(a))), r(cy - u * (z * Math.cos(e) - (x * Math.cos(a) + y * Math.sin(a)) * Math.sin(e)))];
+/* a picture of space that the reader can turn: az about the z-axis, el above the xy-plane.
+   The scale and centre keep the points pts in view from every side, in a box of height H. */
+function space(az, el, pts, H, umax, W = 400) { return spaceOf(View3D.cam({ az, el, ...View3D.fit(pts, H, umax, W) })); }
+/* a fixed picture of space with the origin at (cx, cy), for the chapter's opening and closing pages */
+const spaceAt = (u, cx, cy) => spaceOf(View3D.cam({ u, cx, cy }));
+function spaceOf(C) {
+  const p = C.p;
   const seg = (A, B, c, w = 1.6, d) => ln(...p(...A), ...p(...B), c, w, d);
   return { p, seg,
     face: (pts, f, s = 'none', o = 0.6) => `<path d="${pts.map((q, i) => (i ? 'L' : 'M') + p(...q).join(' ')).join('')}Z" fill="${f}" fill-opacity="${o}" stroke="${s}"/>`,
     dot: (A, c, t = '', dx = 8, dy = -6) => { const [x, y] = p(...A); return `<circle cx="${x}" cy="${y}" r="4.8" fill="${c}"/>` + (t ? T(x + dx, y + dy, t, { c, a: dx < 0 ? 'end' : 'start', fs: 13 }) : ''); },
-    axes: (n, m = n, q = Math.min(n, (cy - 15) / (u * Math.cos(e)) - 0.55)) => [[[1, 0, 0], 'x', C_R], [[0, 1, 0], 'y', C_A], [[0, 0, 1], 'z', C_B]].map(([d, t, c]) => seg(d.map(v => -v * m), [0, 0, 0], c, 1.1, '4 3') + seg([0, 0, 0], d.map(v => v * (t === 'z' ? q : n)), c, 2) + T(...p(...d.map(v => v * ((t === 'z' ? q : n) + 0.55))).map((v, i) => v + (i ? 4 : 0)), t, { c, m: 1, fs: 16 })).join('') };
+    lab: (A, t, o = {}) => { const [x, y] = p(...A); return T(x, y + 4, t, o); },
+    axes: (n, m = n, q = n) => [[[1, 0, 0], 'x', C_R], [[0, 1, 0], 'y', C_A], [[0, 0, 1], 'z', C_B]].map(([d, t, c]) => (m ? seg(d.map(v => -v * m), [0, 0, 0], c, 1.1, '4 3') : '') + seg([0, 0, 0], d.map(v => v * (t === 'z' ? q : n)), c, 2) + T(...p(...d.map(v => v * ((t === 'z' ? q : n) + 0.55))).map((v, i) => v + (i ? 5 : 0)), t, { c, m: 1, fs: 16 })).join('') };
+}
+/* the ends of the axes, with room for their letters: the points a picture must keep in view */
+const axPts = (n, m = n) => [[n + 0.8, 0, 0], [0, n + 0.8, 0], [0, 0, n + 0.8], [-m, 0, 0], [0, -m, 0], [0, 0, -m]];
+const V0 = [30, 22], FW = 300, FH = 150;   /* turnable figures on the concept pages: a squarer frame, so the picture can be larger */
+/* a figure that the reader can turn: draw(az, el) gives the inside of the svg */
+function turnFig(h, H, draw, aria, caption) {
+  h.innerHTML = `<svg viewBox="0 0 ${FW} ${H}" class="pl orbf" role="img" aria-label="${aria}">${draw(...V0)}</svg>` + caption;
+  const svg = h.querySelector('svg');
+  let v = [...V0];
+  View3D.orbit(svg, { get: () => v, set: (a, e) => { v = [a, e]; svg.innerHTML = draw(a, e); }, home: V0 });
 }
 const p3 = (x, y, z) => `(${num(x)}, ${num(y)}, ${num(z)})`;
 /* the box from the origin to a point */
 const boxTo = (S, x, y, z) => S.face([[0, 0, 0], [x, 0, 0], [x, y, 0], [0, y, 0]], '#E2E8F0') + [[[x, 0, 0], [x, y, 0]], [[0, y, 0], [x, y, 0]], [[0, 0, z], [x, 0, z]], [[0, 0, z], [0, y, z]], [[x, 0, z], [x, y, z]], [[0, y, z], [x, y, z]], [[x, 0, 0], [x, 0, z]], [[0, y, 0], [0, y, z]]].map(([A, B]) => S.seg(A, B, '#94A3B8', 1.1, '4 3')).join('') + S.seg([x, y, 0], [x, y, z], C_F, 2.2);
-const turn = s => `${lab('turn the picture')}${stepper('v', s.v, 15)}`;
-
 const FIGS = {
-  axes: h => { const S = space(20, 200, 72); h.innerHTML = svgF(128, S.face([[0, 0, 0], [3, 0, 0], [3, 3, 0], [0, 3, 0]], '#E2E8F0') + S.face([[0, 0, 0], [0, 3, 0], [0, 3, 2.6], [0, 0, 2.6]], '#CCFBF1') + S.face([[0, 0, 0], [3, 0, 0], [3, 0, 2.6], [0, 0, 2.6]], '#DBEAFE') + S.axes(3.4, 1.2) + T(300, 46, 'yz-plane: x = 0', { c: C_A, a: 'start', fs: 11.5 }) + T(80, 34, 'zx-plane: y = 0', { c: C_B, a: 'middle', fs: 11.5 }) + T(206, 124, 'xy-plane: z = 0', { fs: 11.5, a: 'start' }), 'Three perpendicular axes and the three planes they make') + cap(1, 'Three axes, each perpendicular to the other two.'); },
-  point: h => { const S = space(20, 190, 84); h.innerHTML = svgF(132, S.axes(4.4, 0.6) + boxTo(S, 3, 4, 3) + S.dot([3, 4, 3], C_F, 'P(3, 4, 3)', 8, -3) + S.dot([3, 4, 0], '#64748B', 'L', 7, 10), 'The point P above its foot L in the xy-plane') + cap(2, '3 along x, 4 along y to reach L, then 3 up to P.'); },
+  axes: h => turnFig(h, FH, (a, e) => { const S = space(a, e, [...axPts(3.4, 1.2), [3, 3, 2.6]], FH, 40, FW); return S.face([[0, 0, 0], [3, 0, 0], [3, 3, 0], [0, 3, 0]], '#E2E8F0') + S.face([[0, 0, 0], [0, 3, 0], [0, 3, 2.6], [0, 0, 2.6]], '#CCFBF1') + S.face([[0, 0, 0], [3, 0, 0], [3, 0, 2.6], [0, 0, 2.6]], '#DBEAFE') + S.axes(3.4, 1.2) + S.lab([0, 3.2, 2.3], 'yz-plane: x = 0', { c: C_A, fs: 11.5, a: 'start' }) + S.lab([3.2, 0, 2.3], 'zx-plane: y = 0', { c: C_B, fs: 11.5, a: 'end' }) + S.lab([3.3, 3.3, 0], 'xy-plane: z = 0', { fs: 11.5, a: 'start' }); }, 'Three perpendicular axes and the three planes they make', cap(1, 'Three axes, each perpendicular to the other two.')),
+  point: h => turnFig(h, FH, (a, e) => { const S = space(a, e, [...axPts(4.4, 0.6), [3, 4, 3]], FH, 40, FW); return S.axes(4.4, 0.6) + boxTo(S, 3, 4, 3) + S.dot([3, 4, 3], C_F, 'P(3, 4, 3)', 8, -3) + S.dot([3, 4, 0], '#64748B', 'L', 7, 10); }, 'The point P above its foot L in the xy-plane', cap(2, '3 along x, 4 along y to reach L, then 3 up to P.')),
   oct: h => { h.innerHTML = tabF([['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'], [M('x'), '+', '−', '−', '+', '+', '−', '−', '+'], [M('y'), '+', '+', '−', '−', '+', '+', '−', '−'], [M('z'), '+', '+', '+', '+', '−', '−', '−', '−']]) + cap(3, 'I to IV go round above the xy-plane, V to VIII below it.'); },
-  diag: h => { const S = space(23, 180, 80); h.innerHTML = svgF(132, boxTo(S, 2, 5, 2.6) + S.seg([0, 0, 0], [2, 5, 0], C_A, 2.2) + S.seg([0, 0, 0], [2, 5, 2.6], C_R, 2.6) + S.seg([0, 0, 0], [2, 0, 0], '#64748B', 1.6) + S.seg([0, 0, 0], [0, 5, 0], '#64748B', 1.6) + S.dot([0, 0, 0], C_B, 'P', -8, -2) + S.dot([2, 5, 2.6], C_B, 'Q', 8, -2) + S.dot([2, 5, 0], '#64748B', 'R', 8, 8), 'A box with the diagonal PQ and the diagonal PR of its base') + cap(4, `Pythagoras twice: ${M('PQ² = PR² + RQ²')}.`); },
-  axd: h => { const S = space(21, 190, 87); h.innerHTML = svgF(135, S.axes(4.4, 0.6) + boxTo(S, 2, 4, 3) + S.seg([0, 4, 0], [2, 4, 3], C_R, 2.4) + S.dot([2, 4, 3], C_F, 'P', 8, -3) + S.dot([0, 4, 0], C_A, 'N', 2, 18), 'The perpendicular from P to the y-axis') + cap(5, `The foot on the y-axis is ${M('N(0, y, 0)')}, so ${M('PN = √(x² + z²)')}.`); },
-  tri: h => { const S = space(21, 190, 88); h.innerHTML = svgF(138, S.axes(4, 0.6) + S.face([[3, 0, 0], [0, 3, 0], [0, 0, 3]], '#FDE68A', C_F, 0.75) + S.dot([3, 0, 0], C_F, 'A', -8, -4) + S.dot([0, 3, 0], C_F, 'B', 8, 14) + S.dot([0, 0, 3], C_F, 'C', 9, 0), 'A triangle with one corner on each axis') + cap(6, `${M('A(3, 0, 0), B(0, 3, 0), C(0, 0, 3)')}: every side is ${M('3√2')}.`); },
+  diag: h => turnFig(h, FH, (a, e) => { const S = space(a, e, [[-0.4, -0.4, -0.4], [2.4, 5.4, 3]], FH, 40, FW); return boxTo(S, 2, 5, 2.6) + S.seg([0, 0, 0], [2, 5, 0], C_A, 2.2) + S.seg([0, 0, 0], [2, 5, 2.6], C_R, 2.6) + S.seg([0, 0, 0], [2, 0, 0], '#64748B', 1.6) + S.seg([0, 0, 0], [0, 5, 0], '#64748B', 1.6) + S.dot([0, 0, 0], C_B, 'P', -8, -2) + S.dot([2, 5, 2.6], C_B, 'Q', 8, -2) + S.dot([2, 5, 0], '#64748B', 'R', 8, 8); }, 'A box with the diagonal PQ and the diagonal PR of its base', cap(4, `Pythagoras twice: ${M('PQ² = PR² + RQ²')}.`)),
+  axd: h => turnFig(h, FH, (a, e) => { const S = space(a, e, [...axPts(4.4, 0.6), [2, 4, 3]], FH, 40, FW); return S.axes(4.4, 0.6) + boxTo(S, 2, 4, 3) + S.seg([0, 4, 0], [2, 4, 3], C_R, 2.4) + S.dot([2, 4, 3], C_F, 'P', 8, -3) + S.dot([0, 4, 0], C_A, 'N', 2, 18); }, 'The perpendicular from P to the y-axis', cap(5, `The foot on the y-axis is ${M('N(0, y, 0)')}, so ${M('PN = √(x² + z²)')}.`)),
+  tri: h => turnFig(h, FH, (a, e) => { const S = space(a, e, axPts(4, 0.6), FH, 40, FW); return S.axes(4, 0.6) + S.face([[3, 0, 0], [0, 3, 0], [0, 0, 3]], '#FDE68A', C_F, 0.75) + S.dot([3, 0, 0], C_F, 'A', -8, -4) + S.dot([0, 3, 0], C_F, 'B', 8, 14) + S.dot([0, 0, 3], C_F, 'C', 9, 0); }, 'A triangle with one corner on each axis', cap(6, `${M('A(3, 0, 0), B(0, 3, 0), C(0, 0, 3)')}: every side is ${M('3√2')}.`)),
 };
 
 const simAxes = el => play(el, {
   title: 'On an axis, in a plane', vb: 190, aria: 'A point in space with the three axes',
-  init: () => ({ x: 2, y: 3, z: 2, v: 30 }), lim: { x: [-4, 4], y: [-4, 4], z: [-3, 3], v: [0, 75] },
-  ctl: s => ctlRow(lab(M('x')), stepper('x', s.x), lab(M('y')), stepper('y', s.y), lab(M('z')), stepper('z', s.z)) + ctlRow(turn(s)),
-  draw: s => { const S = space(20, 200, 95, s.v); return S.axes(4.2, 4.2) + boxTo(S, s.x, s.y, s.z) + S.dot([s.x, s.y, s.z], C_F, 'P'); },
+  init: () => ({ x: 2, y: 3, z: 2, v: 30, el: 22 }), lim: { x: [-4, 4], y: [-4, 4], z: [-3, 3] }, turn: true,
+  ctl: s => ctlRow(lab(M('x')), stepper('x', s.x), lab(M('y')), stepper('y', s.y), lab(M('z')), stepper('z', s.z)),
+  draw: s => { const S = space(s.v, s.el, axPts(4.2), 190, 20); return S.axes(4.2, 4.2) + boxTo(S, s.x, s.y, s.z) + S.dot([s.x, s.y, s.z], C_F, 'P'); },
   out: s => { const z = [s.x, s.y, s.z].map(v => v === 0), n = z.filter(Boolean).length; return `${M('P = ' + p3(s.x, s.y, s.z))}<br>${n === 3 ? 'The origin.' : n === 2 ? `On the ${'xyz'[z.indexOf(false)]}-axis: the other two coordinates are 0.` : n === 1 ? `In the ${['yz', 'zx', 'xy'][z.indexOf(true)]}-plane: ${M('xyz'[z.indexOf(true)] + ' = 0')}.` : 'Off all three planes.'}`; },
   goals: [
     { id: 'a1', text: 'Put P on the z-axis, not at the origin.', test: s => !s.x && !s.y && s.z !== 0, why: 'x = y = 0.' },
@@ -717,9 +733,9 @@ const simAxes = el => play(el, {
 
 const simPoint = el => play(el, {
   title: 'Reaching a point', vb: 190, aria: 'The box from the origin to P',
-  init: () => ({ x: 1, y: 2, z: 1, v: 30 }), lim: { x: [-4, 4], y: [-4, 4], z: [-3, 4], v: [0, 75] },
-  ctl: s => ctlRow(lab(M('x')), stepper('x', s.x), lab(M('y')), stepper('y', s.y), lab(M('z')), stepper('z', s.z)) + ctlRow(turn(s)),
-  draw: s => { const S = space(20, 200, 98, s.v); return S.axes(4.2, 4.2) + boxTo(S, s.x, s.y, s.z) + S.seg([0, 0, 0], [s.x, 0, 0], C_F, 3) + S.seg([s.x, 0, 0], [s.x, s.y, 0], C_F, 3) + S.dot([s.x, s.y, s.z], C_F, 'P') + S.dot([s.x, s.y, 0], '#64748B', 'L', 7, 12); },
+  init: () => ({ x: 1, y: 2, z: 1, v: 30, el: 22 }), lim: { x: [-4, 4], y: [-4, 4], z: [-3, 4] }, turn: true,
+  ctl: s => ctlRow(lab(M('x')), stepper('x', s.x), lab(M('y')), stepper('y', s.y), lab(M('z')), stepper('z', s.z)),
+  draw: s => { const S = space(s.v, s.el, axPts(4.2), 190, 20); return S.axes(4.2, 4.2) + boxTo(S, s.x, s.y, s.z) + S.seg([0, 0, 0], [s.x, 0, 0], C_F, 3) + S.seg([s.x, 0, 0], [s.x, s.y, 0], C_F, 3) + S.dot([s.x, s.y, s.z], C_F, 'P') + S.dot([s.x, s.y, 0], '#64748B', 'L', 7, 12); },
   out: s => `${M('P = ' + p3(s.x, s.y, s.z))}, foot ${M('L = ' + p3(s.x, s.y, 0))}<br>Distance from the yz-plane ${M(Math.abs(s.x))}, zx-plane ${M(Math.abs(s.y))}, xy-plane ${M(Math.abs(s.z))}.`,
   goals: [
     { id: 'b1', text: 'All coordinates positive; P is 3 from the yz-plane, 2 from the zx-plane, 4 from the xy-plane.', test: s => s.x === 3 && s.y === 2 && s.z === 4, why: 'These distances are |x|, |y|, |z|: (3, 2, 4).' },
@@ -732,9 +748,9 @@ const octN = s => { const q = s.x > 0 ? (s.y > 0 ? 0 : 3) : (s.y > 0 ? 1 : 2); r
 const ROM = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'], SG = [[1, '+'], [-1, '−']];
 const simOct = el => play(el, {
   title: 'The eight octants', vb: 190, aria: 'One of the eight parts of space, shown as a block',
-  init: () => ({ x: 1, y: 1, z: 1, v: 30 }), lim: { v: [0, 75] },
-  ctl: s => ctlRow(lab(M('x')), opts('x', SG, s), lab(M('y')), opts('y', SG, s), lab(M('z')), opts('z', SG, s)) + ctlRow(turn(s)),
-  draw: s => { const S = space(21, 200, 95, s.v), n = 2.8, x = s.x * n, y = s.y * n, z = s.z * n; const F = [[[0, 0, 0], [x, 0, 0], [x, y, 0], [0, y, 0]], [[0, 0, 0], [x, 0, 0], [x, 0, z], [0, 0, z]], [[0, 0, 0], [0, y, 0], [0, y, z], [0, 0, z]], [[0, 0, z], [x, 0, z], [x, y, z], [0, y, z]], [[0, y, 0], [x, y, 0], [x, y, z], [0, y, z]], [[x, 0, 0], [x, y, 0], [x, y, z], [x, 0, z]]]; return S.axes(4.2, 4) + F.map(f => S.face(f, '#FDE68A', C_F, 0.28)).join('') + T(...S.p(x / 2, y / 2, z / 2).map((v, i) => v + (i ? 7 : 0)), ROM[octN(s)], { fs: 22, c: C_F }); },
+  init: () => ({ x: 1, y: 1, z: 1, v: 30, el: 22 }), lim: {}, turn: true,
+  ctl: s => ctlRow(lab(M('x')), opts('x', SG, s), lab(M('y')), opts('y', SG, s), lab(M('z')), opts('z', SG, s)),
+  draw: s => { const S = space(s.v, s.el, axPts(4.2, 4), 190, 21), n = 2.8, x = s.x * n, y = s.y * n, z = s.z * n; const F = [[[0, 0, 0], [x, 0, 0], [x, y, 0], [0, y, 0]], [[0, 0, 0], [x, 0, 0], [x, 0, z], [0, 0, z]], [[0, 0, 0], [0, y, 0], [0, y, z], [0, 0, z]], [[0, 0, z], [x, 0, z], [x, y, z], [0, y, z]], [[0, y, 0], [x, y, 0], [x, y, z], [0, y, z]], [[x, 0, 0], [x, y, 0], [x, y, z], [x, 0, z]]]; return S.axes(4.2, 4) + F.map(f => S.face(f, '#FDE68A', C_F, 0.28)).join('') + T(...S.p(x / 2, y / 2, z / 2).map((v, i) => v + (i ? 7 : 0)), ROM[octN(s)], { fs: 22, c: C_F }); },
   out: s => `Signs ${M(`(${[s.x, s.y, s.z].map(v => (v > 0 ? '+' : '−')).join(', ')})`)}: octant ${M(ROM[octN(s)])}<br>For example ${M(p3(2 * s.x, 5 * s.y, 3 * s.z))}.`,
   goals: [
     { id: 'c1', text: 'Go to octant VI.', test: s => octN(s) === 5, why: 'II is (−, +, +); VI is below it: (−, +, −).' },
@@ -745,9 +761,9 @@ const simOct = el => play(el, {
 
 const simDist = el => play(el, {
   title: 'The diagonal of a box', vb: 190, aria: 'The box from P to Q with its diagonal',
-  init: () => ({ x: 2, y: 4, z: 1, v: 30 }), lim: { x: [0, 6], y: [0, 6], z: [0, 6], v: [0, 75] },
-  ctl: s => ctlRow(lab(M('x')), stepper('x', s.x), lab(M('y')), stepper('y', s.y), lab(M('z')), stepper('z', s.z)) + ctlRow(turn(s)),
-  draw: s => { const S = space(18, 170, 122, s.v), Q = [s.x, s.y, s.z]; return S.axes(6.3, 0) + boxTo(S, ...Q) + S.seg([0, 0, 0], [s.x, s.y, 0], C_A, 2.2) + S.seg([0, 0, 0], Q, C_R, 2.8) + S.dot([0, 0, 0], C_B, 'P', -8, -3) + S.dot(Q, C_B, 'Q'); },
+  init: () => ({ x: 2, y: 4, z: 1, v: 30, el: 22 }), lim: { x: [0, 6], y: [0, 6], z: [0, 6] }, turn: true,
+  ctl: s => ctlRow(lab(M('x')), stepper('x', s.x), lab(M('y')), stepper('y', s.y), lab(M('z')), stepper('z', s.z)),
+  draw: s => { const S = space(s.v, s.el, axPts(6.3, 0), 190, 18), Q = [s.x, s.y, s.z]; return S.axes(6.3, 0) + boxTo(S, ...Q) + S.seg([0, 0, 0], [s.x, s.y, 0], C_A, 2.2) + S.seg([0, 0, 0], Q, C_R, 2.8) + S.dot([0, 0, 0], C_B, 'P', -8, -3) + S.dot(Q, C_B, 'Q'); },
   out: s => { const n = s.x ** 2 + s.y ** 2 + s.z ** 2; return `${M(`P = (1, 1, 1), &nbsp;Q = ${p3(1 + s.x, 1 + s.y, 1 + s.z)}`)}; the differences are ${M(`${s.x}, ${s.y}, ${s.z}`)}<br>${M(`PQ = √(${s.x ** 2} + ${s.y ** 2} + ${s.z ** 2}) = √${n}${rt(n) === '√' + n ? '' : ' = ' + rt(n)}`)}`; },
   goals: [
     { id: 'd1', text: 'Make the distance 3, with no difference equal to 0.', test: s => s.x * s.y * s.z > 0 && s.x ** 2 + s.y ** 2 + s.z ** 2 === 9, why: '1 + 4 + 4 = 9.' },
@@ -759,9 +775,9 @@ const simDist = el => play(el, {
 const axD = s => ({ x: s.y ** 2 + s.z ** 2, y: s.x ** 2 + s.z ** 2, z: s.x ** 2 + s.y ** 2 });
 const simAxD = el => play(el, {
   title: 'How far from an axis?', vb: 190, aria: 'The perpendicular from P to the chosen axis',
-  init: () => ({ k: 'z', x: 1, y: 2, z: 3 }), lim: { x: [0, 4], y: [0, 4], z: [0, 4] },
+  init: () => ({ k: 'z', x: 1, y: 2, z: 3, v: 30, el: 22 }), lim: { x: [0, 4], y: [0, 4], z: [0, 4] }, turn: true,
   ctl: s => ctlRow(lab(M('x')), stepper('x', s.x), lab(M('y')), stepper('y', s.y), lab(M('z')), stepper('z', s.z)) + ctlRow(lab('distance from'), opts('k', [['x', 'x-axis'], ['y', 'y-axis'], ['z', 'z-axis']], s)),
-  draw: s => { const S = space(25, 185, 112), Q = [s.x, s.y, s.z], N = Q.map((v, i) => ('xyz'[i] === s.k ? v : 0)); return S.axes(4.4, 0) + boxTo(S, ...Q) + S.seg(N, Q, C_R, 2.8) + S.dot(N, '#64748B', 'N', -8, 12) + S.dot(Q, C_F, 'P'); },
+  draw: s => { const S = space(s.v, s.el, axPts(4.4, 0), 190, 25), Q = [s.x, s.y, s.z], N = Q.map((v, i) => ('xyz'[i] === s.k ? v : 0)); return S.axes(4.4, 0) + boxTo(S, ...Q) + S.seg(N, Q, C_R, 2.8) + S.dot(N, '#64748B', 'N', -8, 12) + S.dot(Q, C_F, 'P'); },
   out: s => { const D = axD(s), o = 'xyz'.replace(s.k, ''); return `${M('P = ' + p3(s.x, s.y, s.z))}<br>from the ${s.k}-axis: ${M(`√(${o[0]}² + ${o[1]}²) = √${D[s.k]}${rt(D[s.k]) === '√' + D[s.k] ? '' : ' = ' + rt(D[s.k])}`)}`; },
   goals: [
     { id: 'e1', text: 'Put P at distance 5 from the x-axis.', test: s => s.k === 'x' && axD(s).x === 25, why: 'y and z are 3 and 4; x does not matter.' },
@@ -772,9 +788,9 @@ const simAxD = el => play(el, {
 
 const simTri = el => play(el, {
   title: 'What kind of triangle?', vb: 190, aria: 'The triangle with corners A, B and C',
-  init: () => ({ x: 1, y: 3, z: 2, v: 30 }), lim: { x: [0, 4], y: [0, 4], z: [0, 4], v: [0, 75] },
-  ctl: s => ctlRow(lab('C'), stepper('x', s.x), stepper('y', s.y), stepper('z', s.z)) + ctlRow(turn(s)),
-  draw: s => { const S = space(25, 185, 112, s.v), A = [2, 0, 0], B = [0, 2, 0], C = [s.x, s.y, s.z]; return S.axes(4.2, 0) + S.seg([s.x, s.y, 0], C, '#94A3B8', 1.1, '4 3') + S.face([A, B, C], '#FDE68A', C_F, 0.7) + S.dot(A, C_B, 'A', -8, -4) + S.dot(B, C_B, 'B', 5, 16) + S.dot(C, C_F, 'C'); },
+  init: () => ({ x: 1, y: 3, z: 2, v: 30, el: 22 }), lim: { x: [0, 4], y: [0, 4], z: [0, 4] }, turn: true,
+  ctl: s => ctlRow(lab('C'), stepper('x', s.x), stepper('y', s.y), stepper('z', s.z)),
+  draw: s => { const S = space(s.v, s.el, axPts(4.2, 0), 190, 25), A = [2, 0, 0], B = [0, 2, 0], C = [s.x, s.y, s.z]; return S.axes(4.2, 0) + S.seg([s.x, s.y, 0], C, '#94A3B8', 1.1, '4 3') + S.face([A, B, C], '#FDE68A', C_F, 0.7) + S.dot(A, C_B, 'A', -8, -4) + S.dot(B, C_B, 'B', 5, 16) + S.dot(C, C_F, 'C'); },
   out: s => { const a = s.x ** 2 + (s.y - 2) ** 2 + s.z ** 2, b = (s.x - 2) ** 2 + s.y ** 2 + s.z ** 2, c = 8, on = Math.abs(Math.sqrt(a) + Math.sqrt(b) - Math.sqrt(c)) < 1e-9 || Math.abs(Math.abs(Math.sqrt(a) - Math.sqrt(b)) - Math.sqrt(c)) < 1e-9; const m = [a, b, c].sort((p, q) => p - q), k = []; if (a === b && b === c) k.push('equilateral'); else if (a === b || b === c || a === c) k.push('isosceles'); if (m[0] + m[1] === m[2]) k.push('right-angled'); return `${M('A = (2, 0, 0), &nbsp;B = (0, 2, 0)')}, &nbsp;${M('C = ' + p3(s.x, s.y, s.z))}<br>${M(`AB² = 8, &nbsp;BC² = ${a}, &nbsp;CA² = ${b}`)}: ${on ? 'collinear, no triangle' : k.join(', ') || 'no special shape'}`; },
   goals: [
     { id: 'f1', text: 'Make the triangle equilateral.', test: s => s.x ** 2 + (s.y - 2) ** 2 + s.z ** 2 === 8 && (s.x - 2) ** 2 + s.y ** 2 + s.z ** 2 === 8, why: 'For example C = (0, 0, 2): all sides are 2√2.' },
@@ -890,9 +906,9 @@ const summaryHTML = `<h2 class="pt">Summary</h2>
     <li>Distances decide whether points are collinear and what kind of triangle they form.</li>
   </ul>`;
 const OPENER = `<div class="opener"><div class="op-k">Chapter 11</div><div class="op-t" style="font-size:min(2.3em, 8.6vw)">Introduction to Three Dimensional Geometry</div>
-    <svg viewBox="0 0 400 150" class="vz" style="max-height:9.5em;margin:0.3em 0 0.8em" aria-hidden="true">${(() => { const S = space(22, 190, 92); return S.axes(4.6, 0.8) + boxTo(S, 3, 4, 3) + S.dot([3, 4, 3], C_F); })()}</svg>
+    <svg viewBox="0 0 400 150" class="vz" style="max-height:9.5em;margin:0.3em 0 0.8em" aria-hidden="true">${(() => { const S = spaceAt(22, 190, 92); return S.axes(4.6, 0.8, 3.2) + boxTo(S, 3, 4, 3) + S.dot([3, 4, 3], C_F); })()}</svg>
     <p class="op-p">Two numbers fix a point on a page. To fix the position of a lamp in a room, or of an aircraft, a third is needed: the height. This chapter adds a third axis, names the parts of space, and extends the distance formula by one more square.</p></div>`;
-const ENDSVG = `<svg viewBox="0 0 130 80" style="width:7em" aria-hidden="true">${(() => { const S = space(13, 60, 46); return S.axes(2.9, 0) + boxTo(S, 1.8, 2.4, 1.8) + S.dot([1.8, 2.4, 1.8], C_F); })()}</svg>`;
+const ENDSVG = `<svg viewBox="0 0 130 80" style="width:7em" aria-hidden="true">${(() => { const S = spaceAt(13, 60, 46); return S.axes(2.9, 0, 2) + boxTo(S, 1.8, 2.4, 1.8) + S.dot([1.8, 2.4, 1.8], C_F); })()}</svg>`;
 
 const SEC_GOALS = Object.fromEntries([...'abcdef'].map((c, k) => [k, [1, 2, 3].map(i => c + i)]));
 
@@ -1020,7 +1036,7 @@ book.style.height = ph + 'px';
   };
   /* measure with every proof and solution closed, and diagrams at their base size */
   book.classList.add('measuring');
-  all.forEach(pg => pg.querySelector('.page-in').style.removeProperty('--vzh'));
+  all.forEach(pg => { pg.querySelector('.page-in').style.removeProperty('--vzh'); pg.querySelectorAll('svg.orbf').forEach(s => { s.style.cssText = ''; }); });
   let f = fs * 1.1;
   const floor = Math.min(fs * 0.8, 13.5);
   const most = pg => (pg.querySelector('[data-ctl]') ? 0.9 : 1);
@@ -1036,6 +1052,16 @@ book.style.height = ph + 'px';
     const inn = pg.querySelector('.page-in');
     while (h < 19) { inn.style.setProperty('--vzh', (h + 0.5) + 'em'); if (need(pg, f) > (pg.querySelector('[data-ctl]') ? 0.88 : 0.94)) break; h += 0.5; }
     inn.style.setProperty('--vzh', h + 'em');
+  });
+  /* a turnable figure starts at the size of a flat one and grows into any room its page has */
+  all.forEach(pg => {
+    const figs = [...pg.querySelectorAll('svg.orbf')]; if (!figs.length) return;
+    const put = h => figs.forEach(s => { s.style.cssText = h ? `height:${h}px;aspect-ratio:auto;max-height:none` : ''; });
+    put(0); pg.style.cssText = `position:absolute;left:-9999px;top:0;visibility:hidden;width:${pw}px;height:${ph}px`;
+    pg.querySelector('.page-in').style.fontSize = f + 'px'; const w = figs[0].clientWidth, h0 = figs[0].getBoundingClientRect().height; pg.style.cssText = '';
+    let h = h0; const top = Math.min(w * 0.62, f * 13);
+    while (h + f * 0.5 <= top) { put(h + f * 0.5); if (need(pg, f) > 0.94) break; h += f * 0.5; }
+    put(h);
   });
   book.classList.remove('measuring');
 }

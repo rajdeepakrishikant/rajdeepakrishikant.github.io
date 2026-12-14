@@ -313,7 +313,7 @@ try { if (sessionStorage.getItem('intMathFocus')) { sessionStorage.removeItem('i
 let sw = null;
 window.addEventListener('touchstart', e => {
   const t = e.touches[0], pf = window.pageFlip; sw = null;
-  if (e.touches.length > 1 || !pf || !e.target.closest('#bookWrap') || e.target.closest('pre, input, select')) return;
+  if (e.touches.length > 1 || !pf || !e.target.closest('#bookWrap') || e.target.closest('pre, input, select, [data-orbit]')) return;
   const i = pf.getCurrentPageIndex(), land = pf.getOrientation() === 'landscape', n = pf.getPageCount();
   sw = { x: t.clientX, y: t.clientY, first: i === 0, last: i >= n - (land ? 2 : 1) };
 }, { capture: true, passive: true });

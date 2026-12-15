@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matrices | Mathematics Class XII | Dr. Rishikant Rajdeepak</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KFVC3ZDESG"></script>
+  <script>
+    window['ga-disable-G-KFVC3ZDESG'] = /[?&]ghost\b/.test(location.search);   /* the hidden copy used for a page turn is not a visit */
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KFVC3ZDESG');
+  </script>
+
+  <link rel="expect" href="#bookEnd" blocking="render" />   <!-- show the page only once the book is built -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+
+  <style>
+    /* ------------------------------------------------------------------
+       Text and lines are dark; filled areas are light.
+       A teal · B navy · C plum · gold fill = the result · crimson = error
+       ------------------------------------------------------------------ */
+    :root {
+      --ink: #0F172A; --ink2: #1E293B; --mut: #334155; --line: #334155;
+      --paper: #FFFDF8; --desk: #EDE6D6; --rh: #5B4A2A;
+      --A: #0F766E; --As: #DDF3EF; --B: #1E3A8A; --Bs: #E3EAFA; --C: #6B2F5F;
+      --gold: #D97706; --goldd: #92400E; --golds: #FEF3D6;
+      --red: #BE123C; --reds: #FFE8EB;
+      --serif: Georgia, 'Times New Roman', serif;
+      --math: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif;
+    }
+    body.sets-book { background: var(--desk); margin: 0; }
+
+    .book-topbar { max-width: 1600px; margin: 0 auto; padding: 6px 14px; height: 40px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .crumb { font-size: 0.86rem; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .crumb a { color: var(--goldd); text-decoration: none; font-weight: 700; }
+    .crumb a:hover { text-decoration: underline; }
+    .crumb b { color: var(--ink); }
+    .book-ctrls { display: flex; align-items: center; gap: 6px; flex: none; }
+    .bk-btn { cursor: pointer; border: 1px solid var(--line); background: var(--paper); color: var(--ink); padding: 4px 11px; border-radius: 4px; font-size: 0.86rem; font-weight: 700; line-height: 1.2; font-family: inherit; }
+    .bk-btn:hover { background: var(--golds); }
+    .bk-count { font-size: 0.86rem; font-weight: 700; color: var(--ink); min-width: 68px; text-align: center; }
+    #bookWrap { display: flex; justify-content: center; padding: 0 12px 14px; overflow: hidden; overflow: clip; }   /* a turning page must never widen the document: a tablet would zoom out */
+    #book { margin: 0 auto; }
+    .bk-full { padding: 4px 8px; display: inline-flex; align-items: center; }
+    .bk-full svg { width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .bk-full .fs-out, body.focus .bk-full .fs-in { display: none; }
+    body.focus .bk-full .fs-out { display: inline; }
+    /* full screen: only the book and its controls */
+    body.focus .site-header { display: none; }
+    /* phones: the site header scrolls away instead of covering a quarter of the book */
+    @media (max-width: 699px), (max-height: 559px) { body.sets-book .site-header { position: static; } }
+    .rot-tip { display: none; margin: 0 0 6px; text-align: center; font-size: 0.8rem; color: var(--rh); }
+    @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) { .rot-tip { display: block; } }
+    body.focus .book-topbar { max-width: none; }
+    :root:fullscreen, :root:-webkit-full-screen { background: var(--desk); }
+    @media (max-width: 420px) {
+      .book-topbar { padding: 6px 8px; gap: 6px; }
+      .book-ctrls { gap: 4px; }
+      .bk-btn { padding: 4px 8px; }
+      .bk-count { min-width: 52px; }
+    }
+
+    /* page */
+    .page { background: var(--paper); color: var(--ink); overflow: hidden; font-size: var(--fs, 17px); }
+    .page.left  { background: linear-gradient(to left,  rgba(110,86,40,0.15), rgba(110,86,40,0) 5%), var(--paper); }
+    .page.right { background: linear-gradient(to right, rgba(110,86,40,0.15), rgba(110,86,40,0) 5%), var(--paper); }
+    .page-in { height: 100%; display: flex; flex-direction: column; padding: 1.1em 2.8em 1em; box-sizing: border-box; }
+    .rh { display: flex; justify-content: space-between; font-size: 0.68em; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rh); border-bottom: 1px solid #CDBF9F; padding-bottom: 0.4em; margin-bottom: 0.75em; flex: none; }
+    .pbody { flex: 1; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; display: flex; flex-direction: column; }
+    .pbody::-webkit-scrollbar { display: none; }
+    /* the scrollbar shows only while a proof, answer or solution is open on the page */
+    .pbody.opened { scrollbar-width: thin; scrollbar-color: #CDBF9F transparent; }
+    .pbody.opened::-webkit-scrollbar { display: block; width: 6px; }
+    .pbody.opened::-webkit-scrollbar-thumb { background: #CDBF9F; border-radius: 3px; }
+    .pbody > * { flex-shrink: 0; }   /* blocks keep their height; they never squeeze into each other */
+    .pbody > .grow { flex: 1 1 0; }
+    .pfoot { font-size: 0.72em; color: var(--rh); padding-top: 0.3em; flex: none; }
+    .left .pfoot { text-align: left; } .right .pfoot { text-align: right; }
+
+    .pt { font-family: var(--serif); font-size: 1.7em; line-height: 1.15; color: var(--ink); margin: 0 0 0.4em; font-weight: 700; }
+    .pt .pn { color: var(--goldd); margin-right: 0.35em; }
+    .lead { font-family: var(--serif); font-style: italic; font-size: 1.04em; color: var(--ink2); line-height: 1.45; margin: 0 0 0.7em; }
+    .pbody p, .pbody li { font-size: 1em; line-height: 1.55; color: var(--ink2); margin: 0 0 0.5em; }
+    .def { border: 1px solid var(--B); border-left-width: 4px; background: #F1F5FD; padding: 0.5em 0.8em; border-radius: 0 0.35em 0.35em 0; color: var(--ink); margin: 0.2em 0 0.7em; }
+    .def p { color: var(--ink) !important; margin: 0 0 0.3em !important; }
+    .def p:last-child { margin-bottom: 0 !important; }
+    .ex { border: 1px solid var(--line); border-radius: 0.35em; padding: 0.45em 0.8em; margin: 0 0 0.7em; background: #FFFCF4; }
+    .ex-h { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); margin-bottom: 0.15em; }
+    .ex p { margin: 0 0 0.25em !important; }
+    .m { font-family: var(--math); font-size: 1.06em; white-space: nowrap; }
+    .note { font-size: 0.9em !important; color: var(--ink2) !important; font-style: italic; }
+    .tag { display: inline-block; font-size: 0.66em; font-weight: 800; letter-spacing: 0.06em; color: var(--B); background: var(--Bs); border: 1px solid var(--B); border-radius: 0.2em; padding: 0 0.35em; vertical-align: 0.15em; font-style: normal; }
+    .ok { color: var(--goldd); font-weight: 700; }
+    .bad { color: var(--red); font-weight: 700; }
+    .facts { margin: 0 0 0.6em; padding-left: 1.1em; }
+    .facts li { margin-bottom: 0.2em !important; }
+
+    /* figures on concept pages */
+    .fig { margin: 0.2em 0 0.7em; }
+    .fig svg { width: 100%; height: auto; display: block; max-height: 8em; margin: 0 auto; }
+    .figrow { display: grid; gap: 0.6em; }
+    .figrow .vz { max-height: 6.4em; }
+    .figcap { font-size: 0.82em; color: var(--ink2); text-align: center; margin-top: 0.25em; line-height: 1.35; }
+    .figcap b { color: var(--ink); }
+    .fc { text-align: center; font-family: var(--math); font-size: 1.02em; color: var(--ink); margin-top: 0.15em; }
+    .forms { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.5em; align-items: stretch; }
+    .forms .card { border: 1px solid var(--line); border-radius: 0.35em; padding: 0.45em 0.6em; background: #fff; }
+    .forms .card h4 { margin: 0 0 0.25em; font-size: 0.74em; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); }
+    .forms .arrow { align-self: center; font-size: 1.4em; color: var(--ink); }
+    .kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5em; }
+    .kinds .card { border: 1px solid var(--line); border-radius: 0.35em; padding: 0.4em 0.4em 0.35em; background: #fff; text-align: center; }
+    .kinds .big { font-family: var(--math); font-size: 1.15em; color: var(--ink); min-height: 1.6em; display: flex; align-items: center; justify-content: center; }
+    .kinds .cap { font-size: 0.78em; color: var(--ink2); margin-top: 0.2em; }
+
+    /* activity pages */
+    .xt { font-family: var(--serif); font-size: 1.3em; font-weight: 700; color: var(--ink); margin: 0 0 0.35em; }
+    .vz { width: 100%; height: auto; display: block; max-height: var(--vzh, 12.5em); margin: 0.2em auto 0.3em; }
+    .vz.click { cursor: pointer; }
+    .vz-u { fill: #fff; stroke: #334155; stroke-width: 1.6; }
+    .vz circle { transition: cx .55s ease, cy .55s ease, r .55s ease; }
+    .vz-o { stroke-width: 2.4; }
+    .vz-o.k0 { stroke: var(--A); } .vz-o.k1 { stroke: var(--B); } .vz-o.k2 { stroke: var(--C); }
+    .vz-o.dash { stroke-dasharray: 6 5; }
+    .vz-t.k0 { fill: rgba(15,118,110,0.07); } .vz-t.k1 { fill: rgba(30,58,138,0.06); } .vz-t.k2 { fill: rgba(107,47,95,0.06); }
+    .vz-reg { transition: opacity .45s ease; }
+    .vz-l { font-family: var(--math); font-size: 22px; font-weight: 700; }
+    .mini .vz-l { font-size: 34px; }
+    .vz-l.k0 { fill: var(--A); } .vz-l.k1 { fill: var(--B); } .vz-l.k2 { fill: var(--C); } .vz-l.ku { fill: #334155; }
+    .tok { transition: transform .6s cubic-bezier(.2,.8,.2,1); cursor: pointer; }
+    .tok rect { fill: transparent; stroke: none; }
+    .tok text { font-family: var(--math); font-size: 17px; font-weight: 500; fill: var(--ink); pointer-events: none; transition: fill .3s; }
+    .tok.hit text { font-weight: 700; fill: #0F172A; }
+    .tok.dim text { fill: #334155; }
+    .tok.inA text { fill: var(--A); font-weight: 700; } .tok.inB text { fill: var(--B); font-weight: 700; } .tok.inAB text { fill: #0F172A; font-weight: 700; }
+    .tok.bad text { fill: var(--red); font-weight: 700; text-decoration: underline; }
+
+    .sel { display: flex; flex-wrap: wrap; gap: 0.22em; align-items: center; margin: 0.18em 0; }
+    .sel-l { font-family: var(--math); font-weight: 700; width: 1.2em; font-size: 1.1em; }
+    .tg { cursor: pointer; min-width: 1.85em; height: 1.75em; padding: 0 0.3em; border-radius: 0.2em; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 0.86em; font-weight: 600; font-family: var(--math); transition: background .2s; }
+    .tg:hover { background: #F8F4EA; }
+    .tg.onA { background: var(--As); border-color: var(--A); color: #0B4F49; font-weight: 800; }
+    .tg.onB { background: var(--Bs); border-color: var(--B); color: #14286B; font-weight: 800; }
+    .btn { cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 0.25em; padding: 0.18em 0.55em; font-size: 0.86em; font-weight: 600; font-family: inherit; }
+    .btn.mth { font-family: var(--math); font-size: 0.95em; font-weight: 500; }
+    .btn:hover { background: #F8F4EA; }
+    .btn.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .row { display: flex; flex-wrap: wrap; gap: 0.3em; align-items: center; margin: 0.3em 0; }
+    .row.c { justify-content: center; }
+    .inp { border: 1px solid var(--line); border-radius: 0.25em; padding: 0.22em 0.5em; font-size: 0.92em; font-weight: 600; color: var(--ink); background: #fff; font-family: inherit; min-width: 0; }
+    .inp:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+    .step { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 0.25em; overflow: hidden; background: #fff; font-size: 0.9em; }
+    .step button { border: none; background: #fff; cursor: pointer; width: 1.7em; height: 1.7em; font-size: 1.05em; font-weight: 700; color: var(--ink); }
+    .step button:hover { background: var(--golds); }
+    .step span { min-width: 2em; text-align: center; font-weight: 800; }
+    .out { background: #fff; border: 1px solid var(--line); border-radius: 0.3em; padding: 0.4em 0.7em; margin: 0.35em 0; font-size: 0.95em; line-height: 1.5; color: var(--ink); min-height: 1.5em; }
+    .out .big { font-family: var(--math); font-size: 1.12em; font-weight: 700; }
+    .lbl { font-size: 0.9em; color: var(--ink2); }
+
+    .goals { margin-top: 0.5em; border-top: 1px solid #CDBF9F; padding-top: 0.35em; }
+    .gh { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); margin-bottom: 0.15em; }
+    .goal { display: flex; gap: 0.45em; font-size: 0.9em; color: var(--ink2); line-height: 1.4; margin: 0.12em 0; }
+    .gk { width: 1em; flex: none; color: var(--ink2); font-weight: 800; }
+    .goal.done .gk { color: var(--goldd); }
+    .why { display: block; color: var(--goldd); font-style: italic; font-size: 0.95em; }
+
+    .qc { border-top: 1px solid #CDBF9F; padding-top: 0.5em; margin: 0.4em 0 1em; }
+    .qc-h { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); margin-bottom: 0.2em; }
+    .qc-q { font-size: 0.98em; color: var(--ink); line-height: 1.45; margin-bottom: 0.3em; }
+    .qc-o { display: flex; flex-wrap: wrap; gap: 0.3em; }
+    .qo { cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 0.25em; padding: 0.18em 0.6em; font-family: var(--math); font-size: 0.98em; color: var(--ink); }
+    .qo:hover:not(:disabled) { background: #F8F4EA; }
+    .qo.right { background: var(--golds); border-color: var(--goldd); font-weight: 700; }
+    .qo.wrong { background: var(--reds); border-color: var(--red); }
+    .qo:disabled { cursor: default; }
+    .qc-f { font-size: 0.9em; margin-top: 0.3em; line-height: 1.45; color: var(--ink2); }
+
+    .qcard { border: 1px solid var(--line); background: #fff; border-radius: 0.3em; padding: 0.35em 0.6em; margin: 0.25em 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.2em 0.6em; }
+    .qcard .qt { font-size: 0.95em; color: var(--ink); line-height: 1.4; flex: 1 1 12em; }
+    .qcard .qa { display: flex; gap: 0.25em; flex-wrap: wrap; margin-left: auto; }
+    .qcard .fb { font-size: 0.88em; line-height: 1.4; flex: 1 1 100%; color: var(--ink2); }
+    .qcard.right { border-color: var(--goldd); background: #FFFBF0; }
+    .qcard.wrong { border-color: var(--red); background: #FFF6F7; }
+    .score { font-size: 0.92em; font-weight: 700; color: var(--ink); display: flex; justify-content: space-between; align-items: center; margin-top: 0.3em; gap: 0.5em; }
+    .opt { display: block; width: 100%; text-align: left; cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 0.3em; padding: 0.45em 0.75em; margin: 0.35em 0; font-size: 1em; color: var(--ink); font-family: var(--math); }
+    .opt:hover:not(:disabled) { background: #F8F4EA; }
+    .opt.right { border-color: var(--goldd); background: var(--golds); font-weight: 700; }
+    .opt.wrong { border-color: var(--red); background: var(--reds); }
+    .opt:disabled { cursor: default; }
+    .dots { display: flex; flex-wrap: wrap; gap: 0.35em; margin: 0.2em 0 0.6em; padding: 3px 0 3px 4px; }
+    .dots i { width: 0.6em; height: 0.6em; border-radius: 50%; background: #fff; border: 1px solid var(--line); display: block; }
+    .dots i.r { background: var(--gold); border-color: var(--goldd); } .dots i.w { background: var(--red); border-color: var(--red); } .dots i.c { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+    .grid { display: grid; gap: 0.2em; margin: 0.35em 0; }
+    .gc { cursor: pointer; height: 1.65em; border-radius: 0.2em; border: 1px solid #94A3B8; background: #fff; font-size: 0.8em; font-weight: 600; color: var(--ink2); font-family: inherit; padding: 0; transition: background .35s, color .35s, border-color .35s; }
+    .gc.in { background: #FCE7B2; border-color: var(--goldd); color: #0F172A; font-weight: 800; }
+    .gc.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
+    .tiles { display: flex; flex-wrap: wrap; gap: 0.25em; margin: 0.35em 0; }
+    .tile { min-width: 1.9em; height: 1.9em; display: inline-flex; align-items: center; justify-content: center; border-radius: 0.2em; background: #FCE7B2; border: 1px solid var(--goldd); font-weight: 800; color: var(--ink); font-size: 0.95em; padding: 0 0.3em; box-sizing: border-box; transition: opacity .4s, transform .4s; }
+    .tile.dup { opacity: 0.45; transform: translateY(0.35em) scale(0.9); background: #fff; border-style: dashed; color: var(--ink2); text-decoration: line-through; }
+    .tile.s { background: #fff; border-color: var(--line); font-weight: 500; font-family: var(--math); }
+
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6em; }
+    .two .vz { max-height: 11.5em; }
+    .two .cap { text-align: center; font-family: var(--math); font-weight: 700; font-size: 1.08em; color: var(--ink); }
+    .steps { display: flex; flex-wrap: wrap; gap: 0.2em; justify-content: center; margin-top: 0.2em; }
+    .steps .btn { font-family: var(--math); font-weight: 500; font-size: 0.82em; padding: 0.12em 0.4em; }
+    .steps .btn .sn { font-family: system-ui, sans-serif; font-size: 0.8em; font-weight: 800; margin-right: 0.3em; color: var(--goldd); }
+    .steps .btn.on .sn { color: #FCD34D; }
+    .lawtab { width: 100%; border-collapse: collapse; font-size: 0.86em; margin: 0.2em 0 0.6em; }
+    .lawtab th { text-align: left; font-size: 0.78em; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink2); border-bottom: 1.5px solid var(--line); padding: 0.2em 0.3em; }
+    .lawtab td { padding: 0.22em 0.3em; border-bottom: 1px solid #CBD5E1; color: var(--ink); vertical-align: top; }
+    .lawtab td:first-child { color: var(--ink2); font-weight: 600; white-space: nowrap; }
+    /* narrow pages: each law on its own, union and intersection forms one under the other */
+    .pbody { container-type: inline-size; }
+    @container (max-width: 470px) {
+      .lawtab thead { display: none; }
+      .lawtab, .lawtab tbody { display: block; }
+      .lawtab tr { display: flex; flex-wrap: wrap; column-gap: 1.1em; padding: 0.18em 0.3em; border-bottom: 1px solid #CBD5E1; }
+      .lawtab td { display: block; border: 0; padding: 0; }
+      .lawtab td:first-child { flex: 0 0 100%; }
+      .lawtab tr:not(:last-child) td:first-child { flex: 0 0 auto; min-width: 6.6em; }
+    }
+    /* result blocks: click anywhere to open the proof */
+    .res { border: 1px solid var(--line); border-left: 4px solid var(--goldd); background: #FFFCF4; border-radius: 0 0.35em 0.35em 0; padding: 0.38em 0.75em; margin: 0 0 0.5em; cursor: pointer; }
+    .res-h { display: flex; gap: 0.5em; align-items: baseline; color: var(--ink); line-height: 1.45; }
+    .res-k { color: var(--goldd); font-size: 0.75em; flex: none; transition: transform .2s ease; }
+    .res.open .res-k { transform: rotate(90deg); }
+    .res-b { display: none; margin-top: 0.35em; padding-top: 0.35em; border-top: 1px dashed var(--line); color: var(--ink2); line-height: 1.5; }
+    .res.open .res-b { display: block; }
+    .measuring .res.open .res-b, .measuring .sol { display: none !important; }
+    .res-b p { margin: 0 0 0.3em !important; color: var(--ink2) !important; }
+    .res-b p:last-child { margin-bottom: 0 !important; }
+    .res-t { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); }
+    /* end exercise: problems with Answer / Solution */
+    .exl { margin: 0; padding-left: 1.7em; }
+    .exl > li { margin: 0 0 0.8em !important; color: var(--ink); line-height: 1.5; }
+    .exl > li::marker { color: var(--goldd); font-weight: 700; }
+    .exl .pp { display: block; }
+    .sol-b { font: inherit; font-size: 0.8em; font-weight: 700; letter-spacing: 0.04em; color: var(--B); background: none; border: none; padding: 0.1em 0; cursor: pointer; }
+    .sol-b::after { content: ' ▾'; }
+    .sol-b.on::after { content: ' ▴'; }
+    .sol { margin: 0.3em 0 0.1em; padding: 0.45em 0.75em; background: #F1F5FD; border-left: 3px solid var(--B); border-radius: 0 0.3em 0.3em 0; color: var(--ink); }
+    .sol .st { margin: 0 0 0.3em; }
+    .sol .st:last-of-type { margin-bottom: 0; }
+    .sol .nx { display: flex; gap: 1em; margin-top: 0.35em; }
+    .sol .nx button { font: inherit; font-size: 0.8em; font-weight: 700; color: var(--B); background: none; border: none; padding: 0; cursor: pointer; }
+    /* reset by clicking a task or an answered question */
+    .goal.rs { cursor: pointer; border-radius: 0.2em; }
+    .goal.rs:hover { background: var(--golds); }
+    .goal.rs:hover > span:last-child::after, .qc.done .qc-q:hover::after { content: ' ↺'; color: var(--goldd); font-weight: 700; }
+    .qc.done .qc-q { cursor: pointer; }
+
+    .cover-t { font-family: var(--serif); font-size: 2.1em; font-weight: 700; color: var(--ink); margin: 0 0 0.3em; line-height: 1.05; }
+    .toc { list-style: none; margin: 0; padding: 0; }
+    .toc button { width: 100%; display: flex; align-items: baseline; gap: 0.4em; background: none; border: none; cursor: pointer; padding: 0.02em 0.15em; font-family: inherit; font-size: 0.86em; color: var(--ink); text-align: left; border-radius: 0.2em; }
+    .toc button:hover { background: var(--golds); }
+    .toc .tl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .toc .dl { flex: 1; border-bottom: 1px dotted #8A7A55; transform: translateY(-0.2em); min-width: 1em; }
+    .toc .tp { color: var(--ink2); font-weight: 700; min-width: 1.4em; text-align: right; }
+    .toc .tk { width: 0.9em; color: var(--goldd); font-weight: 800; flex: none; }
+    .toc .tn { min-width: 2.1em; color: var(--ink2); font-weight: 600; flex: none; }
+    .toc-ch button { font-weight: 800; font-size: 1.02em; margin-top: 0.3em; }
+    .toc-ch .tn { color: var(--goldd); }
+    .opener { display: flex; flex-direction: column; height: 100%; justify-content: center; }
+    .op-k { font-size: 0.8em; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--goldd); }
+    .op-t { font-family: var(--serif); font-size: 4em; font-weight: 700; line-height: 1; margin: 0.05em 0 0.25em; color: var(--ink); }
+    .op-p { font-family: var(--serif); font-size: 1.08em; line-height: 1.6; color: var(--ink2); max-width: 30em; }
+    .refs { padding-left: 1.2em; }
+    .sumlist { padding-left: 1.1em; margin: 0; }
+    .sumlist li { margin-bottom: 0.85em !important; line-height: 1.55; }
+
+    @media (prefers-reduced-motion: reduce) { .vz circle, .vz-reg, .tok, .tok text, .gc, .tile { transition: none !important; } }
+    @media (max-width: 899px) { .page-in { padding: 0.95em 1.4em 0.9em; } .crumb .hide-s { display: none; } }
+  </style>
+<script src="assets/js/copy-guard.js?v=6950c47261"></script>
+</head>
+
+<body class="sets-book">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="site-brand">
+        <a href="index.html" class="site-title">Dr. Rishikant Rajdeepak</a>
+      </div>
+      <nav class="main-nav site-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="teaching.html" class="active">Teaching</a></li>
+          <li><a href="activities.html">Activities</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="book-topbar">
+    <div class="crumb"><a href="teaching.html">Teaching</a> <span class="hide-s">&rsaquo; <a href="intermediate-maths-12.html#contents">Mathematics Class XII</a></span> &rsaquo; <b>Chapter 3: Matrices</b></div>
+    <div class="book-ctrls">
+      <button class="bk-btn" id="btnToc" aria-label="Go to chapter contents">Contents</button>
+      <button class="bk-btn" id="btnPrev" aria-label="Previous page">&larr;</button>
+      <span class="bk-count" id="pageCounter" aria-live="polite"></span>
+      <button class="bk-btn" id="btnNext" aria-label="Next page">&rarr;</button>
+      <button class="bk-btn bk-full" id="btnFull" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="fs-in" d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4"/><path class="fs-out" d="M5.5 1.5v4h-4M14.5 5.5h-4v-4M10.5 14.5v-4h4M1.5 10.5h4v4"/></svg></button>
+    </div>
+  </div>
+
+  <p class="rot-tip">Turn your phone upright to see a whole page.</p>
+  <div id="bookWrap"><div id="book"></div></div>
+
+<script src="assets/js/intmath12-book.js?v=bf4504fe97"></script>
+<script src="assets/js/intmath12-x/ch3.js?v=addde834df"></script>
+<script src="assets/js/intmath-3d.js?v=67c92d751d"></script>
+<script src="assets/js/intmath-x.js?v=b278d7fc82"></script>
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   Utilities
+   ===================================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uniq = a => [...new Set(a)];
+const roster = a => (a.length ? '{' + a.join(', ') + '}' : 'φ');
+const num = v => (v < 0 ? '−' + Math.abs(v) : String(v));
+const sorted = s => [...s].sort((a, b) => a - b);
+const range = (a, b) => Array.from({ length: Math.max(0, b - a + 1) }, (_, i) => a + i);
+const setEq = (A, B) => A.size === B.size && [...A].every(x => B.has(x));
+const subset = (A, B) => [...A].every(x => B.has(x));
+const M = s => `<span class="m">${s}</span>`;
+const inA = m => !!(m & 1), inB = m => !!(m & 2), inC = m => !!(m & 4);
+const ANS = 'rgba(245,190,70,0.55)', STEP = 'rgba(96,165,250,0.28)', CUT = 'rgba(244,63,94,0.18)';
+const randSub = (pool, p) => pool.filter(() => Math.random() < p);
+
+const STORE = 'intMath12Ch3';
+let progress;
+try { progress = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { progress = {}; }
+progress.goals = progress.goals || {}; progress.visited = progress.visited || {};
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(progress)); } catch (e) { /* storage unavailable */ } };
+let refreshContents = () => {};
+
+/* bring an opened block fully into view; the page scrolls only while something is open */
+function markOpen(b) { if (b) b.classList.toggle('opened', !!b.querySelector('.res.open, .sol:not([hidden])')); }
+function reveal(el) {
+  const b = el.closest('.pbody'); if (!b) return;
+  markOpen(b);
+  requestAnimationFrame(() => {
+    const br = b.getBoundingClientRect(), er = el.getBoundingClientRect(), k = (br.height / b.clientHeight) || 1;
+    if (er.bottom > br.bottom - 6) b.scrollTop += (Math.min(er.bottom - br.bottom + 14, er.top - br.top)) / k;
+    else if (er.top < br.top) b.scrollTop -= (br.top - er.top + 8) / k;
+  });
+}
+
+function goalsHTML(goals, st, resettable) {
+  return `<div class="goals"><div class="gh">Exercises</div>${goals.map(g => {
+    const now = g.test(st);
+    if (now && !progress.goals[g.id]) { progress.goals[g.id] = true; save(); setTimeout(() => refreshContents(), 0); }
+    const ok = now || progress.goals[g.id];
+    return `<div class="goal ${ok ? 'done' : ''} ${resettable ? 'rs' : ''}" ${resettable ? `data-goal="${g.id}" title="Start again"` : ''}><span class="gk">${ok ? '✓' : '□'}</span><span>${g.text}${ok && g.why ? `<span class="why">${g.why}</span>` : ''}</span></div>`;
+  }).join('')}</div>`;
+}
+
+function quick(host, q) {
+  let pick = null;
+  const draw = () => {
+    host.innerHTML = `<div class="qc ${pick != null ? 'done' : ''}"><div class="qc-h">Question</div><div class="qc-q" ${pick != null ? 'title="Try again"' : ''}>${q.q}</div>
+      <div class="qc-o">${q.o.map((o, k) => {
+        let c = '';
+        if (pick != null) c = k === q.a ? 'right' : (k === pick ? 'wrong' : '');
+        return `<button class="qo ${c}" data-k="${k}" ${pick != null ? 'disabled' : ''}>${o}</button>`;
+      }).join('')}</div>
+      ${pick != null ? `<div class="qc-f">${pick === q.a ? '<span class="ok">✓ Right.</span>' : '<span class="bad">✗ Not quite.</span>'} ${q.w}</div>` : ''}</div>`;
+  };
+  host.addEventListener('click', e => {
+    if (pick != null && e.target.closest('.qc-q')) { pick = null; draw(); return; }   /* clicking the question starts it again */
+    const b = e.target.closest('[data-k]'); if (b && pick == null) { pick = +b.dataset.k; draw(); }
+  });
+  draw();
+}
+
+/* =====================================================================
+   SVG engine — shapes persist, so every change animates
+   ===================================================================== */
+const NS = 'http://www.w3.org/2000/svg';
+let VID = 0;
+function sv(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function setC(nd, c) {
+  nd.setAttribute('cx', c.cx); nd.setAttribute('cy', c.cy); nd.setAttribute('r', c.r);
+  nd.style.cx = c.cx + 'px'; nd.style.cy = c.cy + 'px'; nd.style.r = c.r + 'px';
+}
+function svgPoint(svg, e) {
+  const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+  return p.matrixTransform(svg.getScreenCTM().inverse());
+}
+
+
+const C_A = '#0F766E', C_B = '#1E3A8A', C_F = '#B45309', C_R = '#BE123C', AR = '#92400E';
+const Mw = s => `<span class="mw">${s}</span>`;   /* maths that may wrap */
+const INF = Infinity;
+const fmt = v => (Number.isFinite(v) ? num(Math.round(v * 1000) / 1000) : '—');
+let PID = 0;
+
+/* a coordinate plane drawn in a 400-wide SVG */
+function plane(xr, yr, H = 250) {
+  const W = 400, [x0, x1] = xr, [y0, y1] = yr, pl = 24, pr = 10, pt = 10, pb = 20, id = 'cl' + (++PID);
+  const X = x => pl + (x - x0) / (x1 - x0) * (W - pl - pr);
+  const Y = y => H - pb - (y - y0) / (y1 - y0) * (H - pt - pb);
+  const toX = px => x0 + (px - pl) / (W - pl - pr) * (x1 - x0);
+  const toY = py => y0 + (H - pb - py) / (H - pt - pb) * (y1 - y0);
+  const ax = Math.min(Math.max(0, x0), x1), ay = Math.min(Math.max(0, y0), y1);
+  const defs = `<defs><clipPath id="${id}"><rect x="${pl}" y="${pt}" width="${W - pl - pr}" height="${H - pt - pb}"/></clipPath></defs>`;
+  function axes(labels = true) {
+    const lab = x1 - x0 > 12 ? 2 : 1;
+    let s = '';
+    for (let x = Math.ceil(x0); x <= x1; x++) s += `<line x1="${X(x)}" y1="${Y(y0)}" x2="${X(x)}" y2="${Y(y1)}" stroke="#ECE5D3"/>`;
+    for (let y = Math.ceil(y0); y <= y1; y++) s += `<line x1="${X(x0)}" y1="${Y(y)}" x2="${X(x1)}" y2="${Y(y)}" stroke="#ECE5D3"/>`;
+    s += `<line x1="${X(x0)}" y1="${Y(ay)}" x2="${X(x1)}" y2="${Y(ay)}" stroke="#334155" stroke-width="1.4"/><line x1="${X(ax)}" y1="${Y(y0)}" x2="${X(ax)}" y2="${Y(y1)}" stroke="#334155" stroke-width="1.4"/>`;
+    if (labels) {
+      for (let x = Math.ceil(x0); x <= x1; x++) if (x !== 0 && x % lab === 0) s += `<text x="${X(x)}" y="${Y(ay) + 14}" text-anchor="middle" font-size="${H < 220 ? 14 : 12}" fill="#334155">${num(x)}</text>`;
+      for (let y = Math.ceil(y0); y <= y1; y++) if (y !== 0 && y % lab === 0) s += `<text x="${X(ax) - 5}" y="${Y(y) + 4}" text-anchor="end" font-size="${H < 220 ? 14 : 12}" fill="#334155">${num(y)}</text>`;
+    }
+    return s;
+  }
+  function curve(f, o = {}) {
+    const n = 600, brk = o.brk || (y1 - y0) * 0.35;
+    let d = '', prev = null;
+    for (let i = 0; i <= n; i++) {
+      const x = x0 + (x1 - x0) * i / n, y = f(x);
+      if (!Number.isFinite(y) || Math.abs(y) > 1e3) { prev = null; continue; }
+      if (prev !== null && Math.abs(y - prev) > brk) prev = null;
+      d += `${prev === null ? 'M' : 'L'}${X(x).toFixed(1)} ${Y(y).toFixed(1)}`;
+      prev = y;
+    }
+    return `<path d="${d}" fill="none" stroke="${o.c || C_F}" stroke-width="${o.w || 2.6}"${o.dash ? ' stroke-dasharray="6 5"' : ''} stroke-linejoin="round" stroke-linecap="round" clip-path="url(#${id})"/>`;
+  }
+  function dot(x, y, filled, col, r = 4.5) { return `<circle cx="${X(x)}" cy="${Y(y)}" r="${r}" fill="${filled ? col : '#fff'}" stroke="${col}" stroke-width="2"/>`; }
+  /* intervals [a, b, a closed?, b closed?] drawn as a thick bar along an axis */
+  function bar(ivs, axis, col) {
+    const lo = axis === 'x' ? x0 : y0, hi = axis === 'x' ? x1 : y1;
+    const P = (v) => (axis === 'x' ? [X(v), Y(ay)] : [X(ax), Y(v)]);
+    return ivs.map(([a, b, ac, bc]) => {
+      const aa = Math.max(a, lo), bb = Math.min(b, hi); if (aa > bb) return '';
+      const [p1x, p1y] = P(aa), [p2x, p2y] = P(bb);
+      let s = `<line x1="${p1x}" y1="${p1y}" x2="${p2x}" y2="${p2y}" stroke="${col}" stroke-width="7" stroke-opacity="0.5"/>`;
+      if (a >= lo) s += `<circle cx="${p1x}" cy="${p1y}" r="4.5" fill="${ac ? col : '#fff'}" stroke="${col}" stroke-width="2"/>`;
+      if (b <= hi) s += `<circle cx="${p2x}" cy="${p2y}" r="4.5" fill="${bc ? col : '#fff'}" stroke="${col}" stroke-width="2"/>`;
+      return s;
+    }).join('');
+  }
+  return { W, H, X, Y, toX, toY, defs, axes, curve, dot, bar, x0, x1, y0, y1 };
+}
+
+
+/* =====================================================================
+   Chapter 3 (Class XII) — Matrices
+   ===================================================================== */
+document.head.insertAdjacentHTML('beforeend', `<style>
+  .ptab { border-collapse: collapse; margin: 0.3em auto 0.2em; }
+  .ptab th, .ptab td { border: 1px solid #CBD5E1; padding: 0.16em 0.5em; text-align: center; font-family: var(--math); font-size: 0.92em; color: var(--ink); }
+  .ptab th { background: #F8F4EA; font-weight: 700; }
+  .minis { display: grid; gap: 0.5em; }
+  .minis svg { width: 100%; height: auto; max-height: 7.5em; display: block; }
+  .minis .fc { font-size: 0.86em; }
+  .mw { font-family: var(--math); font-size: 1.06em; }
+  .fig svg.pl { max-height: 10.5em; }
+  /* a grid of pairs (a, b): row a, column b */
+  .rg { display: grid; gap: 2px; margin: 0.2em auto; width: max-content; font-family: var(--math); }
+  .rg b { display: grid; place-items: center; font-size: 0.9em; color: var(--ink2); }
+  .rg b.ra { color: var(--A); } .rg b.rb { color: var(--B); }
+  .rg button { width: 1.75em; height: 1.75em; border: 1px solid #94A3B8; background: #fff; border-radius: 0.2em; cursor: pointer; padding: 0; transition: background .25s; }
+  .rg button.on { background: #F5BE46; border-color: var(--goldd); }
+  .rg button.dg { box-shadow: inset 0 0 0 1.5px #1E3A8A44; }
+  .rg button:hover { border-color: var(--ink); }
+  .split { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.8em; align-items: center; }
+  .split .vz { max-height: var(--vzh, 12.5em); }
+  .fig .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .fig .split svg { max-height: 9em; }
+  /* plain maths typed by the reader: shown as maths, typed as text */
+  .mf { display: inline-flex; align-items: baseline; gap: 0.3em; font-family: var(--math); font-size: 1.08em; color: var(--ink); cursor: text; border-bottom: 1.5px dashed #B45309; padding: 0 0.15em; min-width: 3em; }
+  .mf:hover { background: #FEF3D6; }
+  .mf input { font: inherit; font-family: ui-monospace, Consolas, monospace; font-size: 0.86em; border: 1px solid var(--line); border-radius: 0.2em; padding: 0.1em 0.35em; width: 11em; color: var(--ink); }
+  .mf.bad input { border-color: var(--red); background: var(--reds); }
+  .mf i, .m i, .out i { font-style: italic; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.25em; justify-content: center; margin: 0.25em 0; }
+  .chip { cursor: pointer; border: 1px solid #CBD5E1; background: #fff; border-radius: 999px; padding: 0.05em 0.6em; font-family: var(--math); font-size: 0.9em; color: var(--ink); }
+  .chip:hover { border-color: var(--goldd); background: #FEF3D6; }
+  .chip.on { border-color: var(--goldd); background: #FCE7B2; font-weight: 700; }
+  .ib { cursor: pointer; width: 1.9em; height: 1.9em; border: 1px solid var(--line); border-radius: 50%; background: #fff; display: inline-grid; place-items: center; padding: 0; color: var(--ink); flex: none; }
+  .ib:hover { background: #FEF3D6; }
+  .ib svg { width: 0.95em; height: 0.95em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .ib.on { background: var(--ink); color: #fff; }
+  .rng { flex: 1; min-width: 6em; accent-color: #B45309; }
+  .cls { border-collapse: collapse; width: 100%; font-size: 1em; margin: 0.2em 0 0.4em; }
+  .cls td { height: 2.3em; }
+  .cls th { font-size: 0.74em; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink2); padding: 0.15em 0.2em; border-bottom: 1.5px solid var(--line); }
+  .cls td { border-bottom: 1px solid #E2D8C3; padding: 0.22em 0.25em; vertical-align: middle; color: var(--ink); line-height: 1.35; }
+  .cls td.c { text-align: center; width: 2.4em; }
+  .cls button { width: 1.8em; height: 1.8em; border: 1px solid #94A3B8; border-radius: 0.25em; background: #fff; cursor: pointer; font-weight: 800; font-size: 0.95em; color: var(--ink2); padding: 0; }
+  .cls button.y { color: #0F766E; } .cls button.n { color: var(--red); }
+  .cls button.ok { background: #FCE7B2; border-color: var(--goldd); } .cls button.no { background: var(--reds); border-color: var(--red); }
+  .cls tr.eq td:first-child { box-shadow: inset 3px 0 0 #B45309; }
+  .pick { cursor: pointer; }
+  .gn { cursor: pointer; }
+  .gn:hover circle { stroke-width: 3; }
+  .mach { width: 100%; height: auto; display: block; max-height: 7.2em; margin: 0.1em auto; }
+  .leg { display: flex; gap: 1em; justify-content: center; font-family: var(--math); font-size: 0.92em; margin-top: -0.1em; }
+  .leg span::before { content: ''; display: inline-block; width: 1.2em; height: 0; border-top: 3px solid currentColor; vertical-align: 0.3em; margin-right: 0.35em; }
+  .leg .d::before { border-top-style: dashed; }
+  .orb { width: 100%; }
+</style>`);
+
+const ICON = {
+  reset: '<svg viewBox="0 0 16 16"><path d="M3.2 6.4A5.2 5.2 0 1 1 2.8 9.6"/><path d="M2.6 2.8v3.8h3.8"/></svg>',
+  play: '<svg viewBox="0 0 16 16"><path d="M5 3l8 5-8 5z" fill="currentColor"/></svg>',
+  minus: '<svg viewBox="0 0 16 16"><path d="M3.5 8h9"/></svg>',
+  plus: '<svg viewBox="0 0 16 16"><path d="M3.5 8h9M8 3.5v9"/></svg>',
+};
+const ib = (attr, icon, title) => `<button class="ib" ${attr} title="${title}" aria-label="${title}">${ICON[icon]}</button>`;
+const r2 = v => Math.round(v * 100) / 100;
+const n2 = v => (Math.abs(v) < 5e-3 ? '0' : num(r2(v)));
+const PAL = ['#0F766E', '#B45309', '#1E3A8A', '#BE123C', '#6B2F5F', '#4D7C0F'];
+const PALS = ['#CCFBF1', '#FDE7C2', '#DCE5F7', '#FFE1E7', '#F1DDEC', '#E3F2C9'];
+
+/* ---------------------------------------------------------------------
+   Plain maths typed by the reader: x^2 - 3x, sqrt(x + 1), |x|, 1/x, sin x,
+   and for relations x <= y, x^2 + y^2 < 4. Parsed once into a function
+   and into maths to show.
+   --------------------------------------------------------------------- */
+const FNS = { sqrt: Math.sqrt, abs: Math.abs, sin: Math.sin, cos: Math.cos, tan: Math.tan, exp: Math.exp, ln: Math.log, log: Math.log10, floor: Math.floor };
+function parseMath(src, vars = ['x']) {
+  const s = src.replace(/\*\*/g, '^').replace(/[−–]/g, '-').replace(/[×·]/g, '*').replace(/÷/g, '/').replace(/≤/g, '<=').replace(/≥/g, '>=').replace(/√/g, 'sqrt').replace(/²/g, '^2').replace(/³/g, '^3');
+  const T = []; let i = 0;
+  const names = [...Object.keys(FNS), 'pi'].sort((a, b) => b.length - a.length);
+  while (i < s.length) {
+    const c = s[i];
+    if (/\s/.test(c)) { i++; continue; }
+    if (/[0-9.]/.test(c)) { let j = i; while (j < s.length && /[0-9.]/.test(s[j])) j++; const v = Number(s.slice(i, j)); if (!Number.isFinite(v)) throw new Error('number'); T.push({ t: 'n', v, s: s.slice(i, j) }); i = j; continue; }
+    if (c === 'π') { T.push({ t: 'n', v: Math.PI, s: 'π' }); i++; continue; }
+    if (/[a-z]/i.test(c)) {
+      let j = i; while (j < s.length && /[a-z]/i.test(s[j])) j++;
+      const w = s.slice(i, j).toLowerCase(); let k = 0;
+      while (k < w.length) {
+        const m = names.find(n => w.startsWith(n, k));
+        if (m) { T.push(m === 'pi' ? { t: 'n', v: Math.PI, s: 'π' } : { t: 'f', v: m }); k += m.length; }
+        else if (vars.includes(w[k])) { T.push({ t: 'v', v: w[k] }); k++; }
+        else if (w[k] === 'e') { T.push({ t: 'n', v: Math.E, s: 'e' }); k++; }
+        else throw new Error('letter ' + w[k]);
+      }
+      i = j; continue;
+    }
+    if ('<>='.includes(c)) { let op = c; if (s[i + 1] === '=') { op += '='; i++; } T.push({ t: 'cmp', v: op === '==' ? '=' : op }); i++; continue; }
+    if ('+-*/^()|'.includes(c)) { T.push({ t: c }); i++; continue; }
+    throw new Error('sign ' + c);
+  }
+  let p = 0;
+  const peek = () => T[p], take = t => { if (!T[p] || T[p].t !== t) throw new Error('expected ' + t); return T[p++]; };
+  const starts = q => q && (q.t === 'n' || q.t === 'v' || q.t === 'f' || q.t === '(');
+  function expr() {
+    let a = term();
+    while (peek() && (peek().t === '+' || peek().t === '-')) { const o = T[p++].t; a = { k: o, a, b: term() }; }
+    return a;
+  }
+  function term() {
+    let a = unary();
+    for (;;) {
+      const q = peek();
+      if (q && (q.t === '*' || q.t === '/')) { p++; a = { k: q.t, a, b: unary() }; }
+      else if (starts(q) || (q && q.t === '|' && absOpen())) a = { k: '*', a, b: power(), imp: true };
+      else return a;
+    }
+  }
+  let depth = 0;
+  const absOpen = () => depth === 0;   /* outside |…| a bar opens a new one: 2|x| is 2 × |x| */
+  function unary() { if (peek() && peek().t === '-') { p++; return { k: 'neg', a: unary() }; } if (peek() && peek().t === '+') { p++; return unary(); } return power(); }
+  function power() { const a = atom(); if (peek() && peek().t === '^') { p++; return { k: '^', a, b: unary() }; } return a; }
+  function atom() {
+    const q = T[p++];
+    if (!q) throw new Error('end');
+    if (q.t === 'n') return { k: 'n', v: q.v, s: q.s };
+    if (q.t === 'v') return { k: 'v', v: q.v };
+    if (q.t === '(') { const e = expr(); take(')'); return { k: 'p', a: e }; }
+    if (q.t === '|') { depth++; const e = expr(); take('|'); depth--; return { k: 'abs', a: e }; }
+    if (q.t === 'f') {
+      if (peek() && peek().t === '^') { p++; const ex = unary(); const arg = atom(); return { k: '^', a: { k: 'f', f: q.v, a: arg }, b: ex, fp: true }; }   /* sin^2 x */
+      return { k: 'f', f: q.v, a: power() };
+    }
+    throw new Error('unexpected');
+  }
+  const lhs = expr();
+  let out = { lhs };
+  if (peek() && peek().t === 'cmp') { out.op = T[p++].v; out.rhs = expr(); }
+  if (p !== T.length) throw new Error('extra');
+  return out;
+}
+function evalOf(n) {
+  switch (n.k) {
+    case 'n': return () => n.v;
+    case 'v': return n.v === 'x' ? (x => x) : ((x, y) => y);
+    case 'p': return evalOf(n.a);
+    case 'neg': { const a = evalOf(n.a); return (x, y) => -a(x, y); }
+    case 'abs': { const a = evalOf(n.a); return (x, y) => Math.abs(a(x, y)); }
+    case 'f': { const a = evalOf(n.a), f = FNS[n.f]; return (x, y) => f(a(x, y)); }
+    case '^': { const a = evalOf(n.a), b = evalOf(n.b); return (x, y) => { const u = a(x, y), v = b(x, y); if (u < 0 && !Number.isInteger(v)) { const q = 1 / v; if (Number.isInteger(q) && q % 2) return -Math.pow(-u, v); } return Math.pow(u, v); }; }
+    default: { const a = evalOf(n.a), b = evalOf(n.b); return { '+': (x, y) => a(x, y) + b(x, y), '-': (x, y) => a(x, y) - b(x, y), '*': (x, y) => a(x, y) * b(x, y), '/': (x, y) => a(x, y) / b(x, y) }[n.k]; }
+  }
+}
+/* maths to show: <i>x</i>², 2<i>x</i>, √(<i>x</i> + 1), with brackets only where they are needed */
+const PREC = { '+': 1, '-': 1, '*': 2, '/': 2, neg: 2, '^': 4, n: 5, v: 5, p: 5, abs: 5, f: 3 };
+function show(n) {
+  const w = (m, need) => { while (m.k === 'p') m = m.a; return PREC[m.k] < need ? `(${show(m)})` : show(m); };
+  switch (n.k) {
+    case 'n': return n.s === 'π' || n.s === 'e' ? n.s : num(n.v);
+    case 'v': return `<i>${n.v}</i>`;
+    case 'p': return show(n.a);
+    case 'neg': return '−' + w(n.a, 2.5);
+    case 'abs': return `|${show(n.a)}|`;
+    case 'f': { const a = n.a.k === 'p' ? n.a.a : n.a, simple = a.k === 'v' || a.k === 'n'; return n.f === 'sqrt' ? `√${simple ? show(a) : `(${show(a)})`}` : `${n.f}${simple ? ' ' + show(a) : `(${show(a)})`}`; }
+    case '^': return n.fp ? `${n.a.f}<sup>${show(n.b)}</sup> ${show(n.a.a)}` : `${w(n.a, 5)}<sup>${show(n.b)}</sup>`;
+    case '+': return n.b.k === 'neg' ? `${show(n.a)} − ${w(n.b.a, 2)}` : `${show(n.a)} + ${show(n.b)}`;
+    case '-': return `${show(n.a)} − ${w(n.b, 2)}`;
+    case '*': return n.b.k === 'n' ? `${w(n.a, 2)} · ${w(n.b, 2.5)}` : `${w(n.a, 2)}${w(n.b, 2.5)}`;
+    case '/': return `${w(n.a, 2)}/${w(n.b, 3)}`;
+  }
+  return '';
+}
+const OPS = { '<': '&lt;', '<=': '≤', '>': '&gt;', '>=': '≥', '=': '=' };
+/* a function of x: { f, html } */
+function readFn(src) {
+  const P = parseMath(src, ['x']); if (P.op) throw new Error('relation');
+  const g = evalOf(P.lhs); return { f: x => g(x, 0), html: show(P.lhs), src };
+}
+/* a relation in x and y: { has(x, y), gap(x, y), eq, html } */
+function readRel(src) {
+  const P = parseMath(src, ['x', 'y']); if (!P.op) throw new Error('no comparison');
+  const a = evalOf(P.lhs), b = evalOf(P.rhs), op = P.op;
+  const gap = (x, y) => a(x, y) - b(x, y);
+  const has = (x, y) => { const d = gap(x, y); if (!Number.isFinite(d)) return false; return op === '<' ? d < -1e-12 : op === '<=' ? d <= 1e-12 : op === '>' ? d > 1e-12 : op === '>=' ? d >= -1e-12 : Math.abs(d) < 1e-9; };
+  return { has, gap, eq: op === '=', html: `${show(P.lhs)}&nbsp;${OPS[op]}&nbsp;${show(P.rhs)}`, src };
+}
+/* the field: shows maths; a click turns it into text to type; Enter or leaving shows the maths again */
+function mathField(host, o) {
+  let val = o.value, cur = o.read(val);
+  host.innerHTML = `<span class="mf" tabindex="0" title="Type to change"><span class="mf-l">${o.label || ''}</span><span class="mf-s">${cur.html}</span></span>`;
+  const box = host.querySelector('.mf'), sh = box.querySelector('.mf-s');
+  const open = () => {
+    if (box.querySelector('input')) return;
+    sh.innerHTML = `<input value="${esc(val)}" spellcheck="false" autocomplete="off" aria-label="${o.aria || 'Type the rule'}">`;
+    const inp = sh.querySelector('input'); inp.focus(); inp.select();
+    const done = () => { if (!sh.contains(inp)) return; sh.innerHTML = cur.html; box.classList.remove('bad'); };
+    inp.addEventListener('input', () => { try { const r = o.read(inp.value); cur = r; val = inp.value; box.classList.remove('bad'); o.change(r); } catch (e) { box.classList.add('bad'); } });
+    inp.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); done(); box.focus(); } });
+    inp.addEventListener('blur', () => setTimeout(done, 0));
+  };
+  box.addEventListener('click', open);
+  box.addEventListener('keydown', e => { if (e.key === 'Enter' && !box.querySelector('input')) { e.preventDefault(); open(); } });
+  return { set(src) { val = src; cur = o.read(src); sh.innerHTML = cur.html; box.classList.remove('bad'); o.change(cur); }, get: () => cur };
+}
+
+/* ---------------------------------------------------------------------
+   Drawing helpers
+   --------------------------------------------------------------------- */
+/* a square plane of half-width R in an S × S box */
+function sqPlane(R = 3, S = 300, pad = 14) {
+  const k = (S / 2 - pad) / R, X = x => S / 2 + x * k, Y = y => S / 2 - y * k;
+  const toX = px => (px - S / 2) / k, toY = py => (S / 2 - py) / k;
+  let ax = '';
+  for (let t = -R; t <= R; t++) ax += `<line x1="${X(t)}" y1="${Y(-R)}" x2="${X(t)}" y2="${Y(R)}" stroke="#ECE5D3"/><line x1="${X(-R)}" y1="${Y(t)}" x2="${X(R)}" y2="${Y(t)}" stroke="#ECE5D3"/>`;
+  ax += `<line x1="${X(-R)}" y1="${Y(0)}" x2="${X(R)}" y2="${Y(0)}" stroke="#334155" stroke-width="1.3"/><line x1="${X(0)}" y1="${Y(-R)}" x2="${X(0)}" y2="${Y(R)}" stroke="#334155" stroke-width="1.3"/>`;
+  for (let t = -R; t <= R; t++) if (t) ax += `<text x="${X(t)}" y="${Y(0) + 13}" text-anchor="middle" font-size="11" fill="#334155">${num(t)}</text><text x="${X(0) - 5}" y="${Y(t) + 4}" text-anchor="end" font-size="11" fill="#334155">${num(t)}</text>`;
+  return { R, S, k, X, Y, toX, toY, axes: ax };
+}
+/* the region of a relation on an N × N grid of cells over [−R, R]²: cell (i, j) has centre (−R + (i + ½)h, −R + (j + ½)h) */
+function cellsOf(rel, R = 3, N = 60) {
+  const h = 2 * R / N, on = [];
+  for (let i = 0; i < N; i++) {
+    on.push(new Uint8Array(N));
+    for (let j = 0; j < N; j++) {
+      const x = -R + (i + 0.5) * h, y = -R + (j + 0.5) * h;
+      if (rel.eq) {
+        const c = [rel.gap(x - h / 2, y - h / 2), rel.gap(x + h / 2, y - h / 2), rel.gap(x - h / 2, y + h / 2), rel.gap(x + h / 2, y + h / 2), rel.gap(x, y)].filter(Number.isFinite);
+        on[i][j] = c.length > 1 && Math.min(...c) <= 1e-12 && Math.max(...c) >= -1e-12 ? 1 : 0;
+      } else on[i][j] = rel.has(x, y) ? 1 : 0;
+    }
+  }
+  return { on, N, h, R };
+}
+/* cells drawn as runs along each row: one path */
+function cellPath(C, P) {
+  let d = '';
+  for (let j = 0; j < C.N; j++) {
+    let i = 0;
+    while (i < C.N) {
+      if (!C.on[i][j]) { i++; continue; }
+      let e = i; while (e < C.N && C.on[e][j]) e++;
+      const x0 = P.X(-C.R + i * C.h), x1 = P.X(-C.R + e * C.h), y0 = P.Y(-C.R + (j + 1) * C.h), y1 = P.Y(-C.R + j * C.h);
+      d += `M${x0.toFixed(1)} ${y0.toFixed(1)}H${x1.toFixed(1)}V${y1.toFixed(1)}H${x0.toFixed(1)}Z`;
+      i = e;
+    }
+  }
+  return d;
+}
+/* the diagonal y = x, tested at a = −R … R in steps of 0.01 */
+function diagFails(rel, R = 3) { const f = []; for (let k = -R * 100; k <= R * 100; k++) { const a = k / 100; if (!rel.has(a, a)) f.push(a); } return f; }
+
+/* a relation on {1, …, n} drawn as dots and arrows; a loop for (a, a) */
+function digraph(nodes, pairs, o = {}) {
+  /* loops stand out about 46 units from their dot: keep them inside the picture */
+  const n = nodes.length, W = o.W || 220, H = o.H || 200, cx = W / 2, cy = H / 2, rad = Math.min(o.rad || 72, Math.min(W, H) / 2 - (pairs.some(([a, b]) => a === b) || o.click ? 47 : 16)), mid = 'dg' + (++PID);
+  const pos = nodes.map((_, i) => { const t = -Math.PI / 2 + 2 * Math.PI * i / n; return [cx + rad * Math.cos(t), cy + rad * Math.sin(t)]; });
+  let s = `<defs>${['#92400E', '#BE123C', '#1E3A8A'].map((c, k) => `<marker id="${mid}${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="${c}"/></marker>`).join('')}</defs>`;
+  const arc = (a, b, col, k, dash, extra = '') => {
+    const [x1, y1] = pos[a], [x2, y2] = pos[b];
+    if (a === b) {
+      const ux = (x1 - cx) / rad, uy = (y1 - cy) / rad, px = -uy, py = ux, r = 13;
+      const sx = x1 + ux * r + px * 6, sy = y1 + uy * r + py * 6, ex = x1 + ux * r - px * 6, ey = y1 + uy * r - py * 6;
+      return `<path d="M${sx} ${sy} C${sx + ux * 34 + px * 16} ${sy + uy * 34 + py * 16} ${ex + ux * 34 - px * 16} ${ey + uy * 34 - py * 16} ${ex} ${ey}" fill="none" stroke="${col}" stroke-width="1.8"${dash ? ' stroke-dasharray="5 4"' : ''} marker-end="url(#${mid}${k})" ${extra}/>`;
+    }
+    const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, bend = 0.16 * L;
+    const mx = (x1 + x2) / 2 - uy * bend, my = (y1 + y2) / 2 + ux * bend;
+    const s1 = [x1 + ux * 14 - uy * 4, y1 + uy * 14 + ux * 4], e1 = [x2 - ux * 15 - uy * 4, y2 - uy * 15 + ux * 4];
+    return `<path d="M${s1[0].toFixed(1)} ${s1[1].toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${e1[0].toFixed(1)} ${e1[1].toFixed(1)}" fill="none" stroke="${col}" stroke-width="1.8"${dash ? ' stroke-dasharray="5 4"' : ''} marker-end="url(#${mid}${k})" ${extra}/>`;
+  };
+  pairs.forEach(([a, b]) => { s += arc(a, b, o.col || '#92400E', 0, false); });
+  (o.ghost || []).forEach(([a, b]) => { s += arc(a, b, '#BE123C', 1, true, `class="pick" data-add="${a},${b}" stroke-opacity="0.85"`) + arc(a, b, 'transparent', 1, false, `class="pick" data-add="${a},${b}"`).replace(/ marker-end="[^"]*"/, '').replace('stroke-width="1.8"', 'stroke-width="12"'); });
+  pos.forEach(([x, y], i) => {
+    const sel = o.sel === i;
+    s += `<g class="${o.click ? 'gn' : ''}" data-node="${i}"><circle cx="${x}" cy="${y}" r="13" fill="${sel ? '#FCE7B2' : '#fff'}" stroke="${sel ? '#92400E' : '#0F766E'}" stroke-width="2"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-family="Cambria Math, serif" font-size="16" font-weight="700" fill="#0F766E">${nodes[i]}</text></g>`;
+  });
+  return { s, W, H, pos };
+}
+/* an arrow diagram from A to B: elements as dots in two ovals */
+function arrows2(A, B, f, o = {}) {
+  const n = Math.max(A.length, B.length), H = o.H || Math.max(120, 30 + n * 36), xa = o.xa || 90, xb = o.xb || 250, W = o.W || 340, mid = 'a2' + (++PID);
+  const ya = i => H / 2 + (i - (A.length - 1) / 2) * 34, yb = j => H / 2 + (j - (B.length - 1) / 2) * 34;
+  const hit = B.map((_, j) => f.filter(v => v === j).length);
+  let s = `<defs><marker id="${mid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="${AR}"/></marker></defs>
+    <ellipse cx="${xa}" cy="${H / 2}" rx="38" ry="${H / 2 - 5}" fill="rgba(15,118,110,0.07)" stroke="${C_A}" stroke-width="2"/>
+    <ellipse cx="${xb}" cy="${H / 2}" rx="38" ry="${H / 2 - 5}" fill="rgba(30,58,138,0.06)" stroke="${C_B}" stroke-width="2"/>
+    <text x="${xa - 52}" y="22" class="vz-l k0" style="font-size:20px">${o.la || 'A'}</text><text x="${xb + 40}" y="22" class="vz-l k1" style="font-size:20px">${o.lb || 'B'}</text>`;
+  f.forEach((j, i) => { if (j == null || j < 0) return; s += `<line x1="${xa + 13}" y1="${ya(i)}" x2="${xb - 15}" y2="${yb(j)}" stroke="${AR}" stroke-width="1.9" marker-end="url(#${mid})"/>`; });
+  A.forEach((a, i) => { s += `<g data-a="${i}" class="${o.drag ? 'gn' : ''}"><circle cx="${xa}" cy="${ya(i)}" r="13" fill="${o.sel === i ? '#FCE7B2' : '#fff'}" stroke="${C_A}" stroke-width="${o.sel === i ? 2.6 : 1.6}"/><text x="${xa}" y="${ya(i)}" text-anchor="middle" dominant-baseline="central" font-family="Cambria Math, serif" font-size="16" font-weight="700" fill="${C_A}">${a}</text></g>`; });
+  B.forEach((b, j) => {
+    const c = o.marks ? (hit[j] === 0 ? C_R : hit[j] > 1 ? '#B45309' : C_B) : C_B;
+    s += `<g data-b="${j}"><circle cx="${xb}" cy="${yb(j)}" r="13" fill="${o.marks && hit[j] > 1 ? '#FDE7C2' : '#fff'}" stroke="${c}" stroke-width="${o.marks && hit[j] !== 1 ? 2.6 : 1.6}"${o.marks && hit[j] === 0 ? ' stroke-dasharray="4 3"' : ''}/><text x="${xb}" y="${yb(j)}" text-anchor="middle" dominant-baseline="central" font-family="Cambria Math, serif" font-size="16" font-weight="700" fill="${C_B}">${b}</text></g>`;
+  });
+  return { s, H, W, ya, yb, xa, xb };
+}
+
+/* ---------------------------------------------------------------------
+   A sheet of the plane turned about the line y = x, in space.
+   The sheet holds a region (cells) or curves; at θ = 180° every point
+   (a, b) has landed on (b, a).
+   --------------------------------------------------------------------- */
+const RT2 = Math.SQRT1_2;
+function turnY(p, th) {   /* Rodrigues: about the axis (1, 1, 0)/√2 through O */
+  const c = Math.cos(th), s = Math.sin(th), [x, y, z] = p, d = (x + y) * RT2;
+  return [x * c + (-z * RT2) * s + RT2 * d * (1 - c), y * c + (z * RT2) * s + RT2 * d * (1 - c), z * c + (x * RT2 - y * RT2) * s];
+}
+function sheetView(st, H = 300, W = 400) {
+  return View3D.cam({ az: st.az, el: st.el, u: 36 * st.zoom, cx: W / 2, cy: H / 2 + 6, pivot: [0, 0, 0] });
+}
+function sheetBase(C, R) {
+  const P = (x, y) => C.p(x, y, 0).join(' ');
+  let s = `<path d="M${P(-R, -R)}L${P(R, -R)}L${P(R, R)}L${P(-R, R)}Z" fill="#FFFDF8" fill-opacity="0.8" stroke="#CDBF9F" stroke-width="1.2"/>`;
+  for (let t = -R + 1; t < R; t++) s += `<path d="M${P(t, -R)}L${P(t, R)}M${P(-R, t)}L${P(R, t)}" stroke="#ECE5D3" stroke-width="0.8"/>`;
+  s += `<path d="M${P(-R, 0)}L${P(R, 0)}M${P(0, -R)}L${P(0, R)}" stroke="#334155" stroke-width="1.2"/>`;
+  const [xx, xy] = C.p(R + 0.35, 0, 0), [yx, yy] = C.p(0, R + 0.35, 0);
+  s += `<text x="${xx}" y="${xy}" text-anchor="middle" dominant-baseline="central" font-family="Cambria Math, serif" font-style="italic" font-size="15" fill="#334155">x</text><text x="${yx}" y="${yy}" text-anchor="middle" dominant-baseline="central" font-family="Cambria Math, serif" font-style="italic" font-size="15" fill="#334155">y</text>`;
+  return s;
+}
+const hinge = (C, R) => `<path d="M${C.p(-R, -R, 0).join(' ')}L${C.p(R, R, 0).join(' ')}" stroke="#B45309" stroke-width="2.2" stroke-dasharray="7 5"/>`;
+
+/* ---- shared with Chapter 1: sheets turned about y = x, graphs, one-one tests ---- */
+const D2R = Math.PI / 180;
+
+function turnSheet(el, svg, st, paint, onDone) {
+  const H = 300, W = 400;
+  const redraw = () => { svg.innerHTML = paint(sheetView(st, H, W)); onDone(); };
+  View3D.orbit(svg, { get: () => [st.az, st.el], set: (a, e) => { st.az = a; st.el = e; redraw(); }, home: [st.home[0], st.home[1]], bare: true,
+    zoom: { get: () => st.zoom, set: z => { st.zoom = z; redraw(); }, min: 0.6, max: 2.6, home: 1 } });
+  const rng = el.querySelector('[data-th]');
+  rng.addEventListener('input', () => { st.th = +rng.value; redraw(); });
+  let anim = 0;
+  el.querySelector('[data-play]').addEventListener('click', () => {
+    cancelAnimationFrame(anim);
+    const from = st.th >= 179 ? 0 : st.th, t0 = performance.now(), T = 1800 * (180 - from) / 180 + 200;
+    const step = t => { const u = Math.min(1, (t - t0) / T), e = u < 0.5 ? 2 * u * u : 1 - 2 * (1 - u) * (1 - u); st.th = Math.round(from + (180 - from) * e); rng.value = st.th; redraw(); if (u < 1) anim = requestAnimationFrame(step); };
+    anim = requestAnimationFrame(step);
+  });
+  return { redraw, stop: () => cancelAnimationFrame(anim) };
+}
+
+
+const turnRow = () => `<div class="row" style="flex-wrap:nowrap">${ib('data-play', 'play', 'Turn the sheet half a turn about y = x')}<input type="range" class="rng" data-th min="0" max="180" step="1" value="0" title="Turn the sheet about y = x" aria-label="Angle turned about y = x"></div>`;
+
+function oneOne(f, a, b, n = 900) {
+  const xs = [], ys = [];
+  for (let i = 0; i <= n; i++) { const x = a + (b - a) * i / n, y = f(x); xs.push(x); ys.push(Number.isFinite(y) && Math.abs(y) < 1e6 ? y : NaN); }
+  /* pieces where the graph is unbroken */
+  const pcs = []; let cur = null;
+  for (let i = 0; i <= n; i++) {
+    if (Number.isNaN(ys[i]) || (cur && Math.abs(ys[i] - ys[i - 1]) > 1.5 && Math.abs(ys[i] - ys[i - 1]) > 50 * Math.abs((ys[i - 1] - (ys[i - 2] ?? ys[i - 1])) || 1e-3))) { if (cur) pcs.push(cur); cur = Number.isNaN(ys[i]) ? null : [i]; continue; }
+    if (!cur) cur = [];
+    cur.push(i);
+  }
+  if (cur) pcs.push(cur);
+  const flat = (y1, y2) => Math.abs(y1 - y2) < 1e-9;
+  for (const pc of pcs) {
+    let dir = 0;
+    for (let t = 1; t < pc.length; t++) {
+      const dy = ys[pc[t]] - ys[pc[t - 1]];
+      if (flat(dy, 0)) return { ok: false, x1: xs[pc[t - 1]], x2: xs[pc[t]], c: ys[pc[t]] };
+      const sg = Math.sign(dy);
+      if (dir && sg !== dir) {
+        /* the graph turns at pc[t − 1]: a level a little inside meets it on both sides */
+        const m = pc[t - 1], c = ys[m] - dir * Math.min(Math.abs(ys[m] - ys[pc[0]]), Math.abs(ys[m] - ys[pc[pc.length - 1]]), 0.6) / 2;
+        const cross = (from, step) => { for (let q = from; q >= 0 && q <= n; q += step) { if (Number.isNaN(ys[q])) break; if ((ys[q] - c) * dir <= 0) return xs[q]; } return null; };
+        const x1 = cross(m, -1), x2 = cross(m, 1);
+        if (x1 !== null && x2 !== null) return { ok: false, x1, x2, c };
+        return { ok: false, x1: xs[pc[t - 2] ?? pc[0]], x2: xs[pc[t]], c: ys[m] };
+      }
+      dir = sg;
+    }
+  }
+  for (let p = 0; p < pcs.length; p++) for (let q = p + 1; q < pcs.length; q++) {
+    const R1 = pcs[p].map(i => ys[i]), R2 = pcs[q].map(i => ys[i]);
+    const lo = Math.max(Math.min(...R1), Math.min(...R2)), hi = Math.min(Math.max(...R1), Math.max(...R2));
+    if (hi - lo > 1e-6) { const c = (lo + hi) / 2, near = pc => pc.reduce((u, i) => (Math.abs(ys[i] - c) < Math.abs(ys[u] - c) ? i : u), pc[0]); return { ok: false, x1: xs[near(pcs[p])], x2: xs[near(pcs[q])], c }; }
+  }
+  return { ok: true };
+}
+
+
+function solveAt(f, c, a, b, n = 1200) {
+  const r = []; let px = a, py = f(a) - c;
+  for (let i = 1; i <= n; i++) {
+    const x = a + (b - a) * i / n, y = f(x) - c;
+    if (Number.isFinite(py) && Number.isFinite(y) && Math.abs(y - py) < 3) {
+      if (py === 0) r.push(px);
+      else if (py * y < 0) { let lo = px, hi = x; for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2, v = f(m) - c; if ((f(lo) - c) * v <= 0) hi = m; else lo = m; } r.push((lo + hi) / 2); }
+    }
+    px = x; py = y;
+  }
+  if (Number.isFinite(py) && Math.abs(py) < 1e-12) r.push(b);
+  return r.filter((x, i) => !i || Math.abs(x - r[i - 1]) > 1e-3);
+}
+
+
+const curveD = (P, f, a, b, ymax, n = 500) => {
+  let d = '', prev = null;
+  for (let i = 0; i <= n; i++) {
+    const x = a + (b - a) * i / n, y = f(x);
+    if (!Number.isFinite(y) || Math.abs(y) > ymax * 3) { prev = null; continue; }
+    if (prev !== null && Math.abs(y - prev) > ymax) prev = null;
+    d += `${prev === null ? 'M' : 'L'}${P.X(x).toFixed(1)} ${P.Y(y).toFixed(1)}`; prev = y;
+  }
+  return d;
+};
+
+function curved(f) {
+  for (let x = -2.5; x <= 1.5; x += 0.5) { const u = f(x), v = f(x + 0.5), w = f(x + 1); if ([u, v, w].every(Number.isFinite) && Math.abs(u + w - 2 * v) > 1e-6) return true; }
+  return false;
+}
+
+
+const pp = (...xs) => xs.map((x, k) => `<span class="pp">(${['i', 'ii', 'iii', 'iv', 'v', 'vi'][k]}) ${x}</span>`).join('');
+
+function exercisePage(body, part) {
+  const start = EXERCISE.slice(0, part).reduce((n, g) => n + g.length, 1);
+  body.innerHTML = `${part === 0 ? '<h2 class="pt">Exercise</h2>' : ''}<ol class="exl" start="${start}">${EXERCISE[part].map((x, k) =>
+    `<li data-x="${k}"><div>${x.q}</div><button class="sol-b">${x.steps ? 'Solution' : 'Answer'}</button><div class="sol" hidden></div></li>`).join('')}</ol>`;
+  body.addEventListener('click', e => {
+    const li = e.target.closest('li[data-x]'); if (!li) return;
+    const x = EXERCISE[part][+li.dataset.x], box = li.querySelector('.sol'), btn = li.querySelector('.sol-b');
+    let shown = +(box.dataset.n || 0);
+    if (e.target.closest('.sol-b')) {
+      if (!box.hidden) { box.hidden = true; btn.classList.remove('on'); markOpen(body); return; }
+      box.hidden = false; btn.classList.add('on'); if (!shown) shown = 1;
+    } else if (e.target.closest('[data-more]')) shown++;
+    else if (e.target.closest('[data-all]')) shown = x.steps.length;
+    else return;
+    box.dataset.n = shown;
+    box.innerHTML = x.steps
+      ? x.steps.slice(0, shown).map(s => `<p class="st">${s}</p>`).join('') +
+        (shown < x.steps.length ? `<div class="nx"><button data-more>Next step ▸</button><button data-all>Show all</button></div>` : '')
+      : x.ans;
+    reveal(box);
+  });
+}
+
+
+const res = (head, body) => `<div class="res"><div class="res-h"><span class="res-k">▶</span><span><span class="res-t">Result</span> &nbsp;${head}</span></div><div class="res-b">${body}</div></div>`;
+
+/* =====================================================================
+   Chapter 3 (Class XII) — Matrices
+   ===================================================================== */
+document.head.insertAdjacentHTML('beforeend', `<style>
+.mx{display:inline-block;vertical-align:middle;position:relative;padding:.08em .5em;margin:0 .15em;line-height:1.3}
+.mx::before,.mx::after{content:'';position:absolute;top:0;bottom:0;width:.3em;border:1.4px solid currentColor}
+.mx::before{left:0;border-right:0;border-radius:.2em 0 0 .2em}.mx::after{right:0;border-left:0;border-radius:0 .2em .2em 0}
+.mx-g{display:grid;gap:.04em .7em;text-align:center;font-family:'Cambria Math',Cambria,serif}
+.mx-g>span{min-width:1.1em;border-radius:.25em;padding:0 .12em}
+.mx-g>.hr{background:#FDE7C2}.mx-g>.hb{background:#DCE5F7}.mx-g>.hx{background:#F5BE46}.mx-g>.hd{background:#E2E8F0}.mx-g>.hg{color:#CBD5E1}
+.mx-g>[data-ij]{cursor:pointer;outline:1px dashed #CBD5E1;outline-offset:-1px}.mx-g>[data-ij]:hover{background:#FEF3C7}
+.mxrow{display:flex;align-items:center;justify-content:center;gap:.3em;flex-wrap:wrap;margin:.25em 0;font-family:'Cambria Math',Cambria,serif}
+.mxrow .lb{font-style:italic;margin-right:.1em}
+.badges{display:flex;flex-wrap:wrap;gap:.28em;justify-content:center;margin:.3em 0}
+.badge{font-size:.8em;padding:.02em .55em;border-radius:1em;border:1px solid #CBD5E1;color:#94A3B8}.badge.on{background:#DCFCE7;border-color:#0F766E;color:#0F766E}
+.mtab{border-collapse:collapse;font-size:.9em;margin:0 auto}.mtab td,.mtab th{border:1px solid #E2D8C3;padding:.05em .55em;text-align:center}.mtab th{font-weight:600;color:#6B5B3E;background:#FBF6EA}
+.minis .mxrow{margin:0}
+</style>`);
+const PI = Math.PI;
+/* axes with chosen ticks: xt, yt are lists of [value, label]; grid lines only at the ticks */
+function piAxes(P, o = {}) {
+  const ax = Math.min(Math.max(0, P.x0), P.x1), ay = Math.min(Math.max(0, P.y0), P.y1);
+  let s = '', t = '';
+  (o.xt || []).forEach(([v, l]) => { s += `<line x1="${P.X(v)}" y1="${P.Y(P.y0)}" x2="${P.X(v)}" y2="${P.Y(P.y1)}" stroke="#ECE5D3"/>`; t += `<text x="${P.X(v)}" y="${P.Y(ay) + 15}" text-anchor="middle" font-size="${o.fs || 12}" font-family="Cambria Math, serif" fill="#334155">${l}</text>`; });
+  (o.yt || []).forEach(([v, l]) => { s += `<line x1="${P.X(P.x0)}" y1="${P.Y(v)}" x2="${P.X(P.x1)}" y2="${P.Y(v)}" stroke="#ECE5D3"/>`; t += `<text x="${P.X(ax) - 5}" y="${P.Y(v) + 4}" text-anchor="end" font-size="${o.fs || 12}" font-family="Cambria Math, serif" fill="#334155">${l}</text>`; });
+  s += `<line x1="${P.X(P.x0)}" y1="${P.Y(ay)}" x2="${P.X(P.x1)}" y2="${P.Y(ay)}" stroke="#334155" stroke-width="1.4"/><line x1="${P.X(ax)}" y1="${P.Y(P.y0)}" x2="${P.X(ax)}" y2="${P.Y(P.y1)}" stroke="#334155" stroke-width="1.4"/>`;
+  return s + t;
+}
+/* an entry: a number shown with a true minus sign, or a string as it is */
+const ent = v => (typeof v === 'number' ? (Math.abs(v) < 1e-9 ? '0' : num(Math.round(v * 1000) / 1000)) : v);
+/* a matrix in brackets; o.hl(i, j) gives a class for an entry, o.click makes entries clickable */
+function mx(R, o = {}) {
+  const c = R[0].length;
+  return `<span class="mx"${o.st ? ` style="${o.st}"` : ''}><span class="mx-g" style="grid-template-columns:repeat(${c},auto)">${R.map((r, i) => r.map((v, j) => {
+    const h = o.hl ? o.hl(i, j) : ''; return `<span${h ? ` class="${h}"` : ''}${o.click ? ` data-ij="${i},${j}"` : ''}>${ent(v)}</span>`;
+  }).join('')).join('')}</span></span>`;
+}
+const mrow = (...xs) => `<div class="mxrow">${xs.join('')}</div>`;
+const lb = s => `<span class="lb">${s}</span>`;
+/* arithmetic on matrices given as arrays of rows */
+const mAdd = (A, B) => A.map((r, i) => r.map((v, j) => v + B[i][j]));
+const mSc = (k, A) => A.map(r => r.map(v => k * v));
+const mT = A => A[0].map((_, j) => A.map(r => r[j]));
+const mMul = (A, B) => A.map(r => B[0].map((_, j) => r.reduce((s, v, k) => s + v * B[k][j], 0)));
+const mEq = (A, B, e = 1e-9) => A.length === B.length && A[0].length === B[0].length && A.every((r, i) => r.every((v, j) => Math.abs(v - B[i][j]) < e));
+const mI = n => Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i === j ? 1 : 0)));
+const det2 = A => A[0][0] * A[1][1] - A[0][1] * A[1][0];
+const det3 = A => A[0][0] * (A[1][1] * A[2][2] - A[1][2] * A[2][1]) - A[0][1] * (A[1][0] * A[2][2] - A[1][2] * A[2][0]) + A[0][2] * (A[1][0] * A[2][1] - A[1][1] * A[2][0]);
+function inv3(A) {
+  const d = det3(A); if (Math.abs(d) < 1e-12) return null;
+  const c = (i, j) => { const r = [0, 1, 2].filter(k => k !== i), s = [0, 1, 2].filter(k => k !== j); return ((i + j) % 2 ? -1 : 1) * (A[r[0]][s[0]] * A[r[1]][s[1]] - A[r[0]][s[1]] * A[r[1]][s[0]]); };
+  return [0, 1, 2].map(i => [0, 1, 2].map(j => c(j, i) / d));
+}
+/* a value as a fraction with a small denominator when it is one: 1/2, -2/3 */
+function frac(v) {
+  if (Math.abs(v) < 1e-9) return '0';
+  for (let d = 1; d <= 12; d++) { const n = Math.round(v * d); if (Math.abs(v * d - n) < 1e-7) { const g = gcd0(Math.abs(n), d); return (n < 0 ? '−' : '') + Math.abs(n) / g + (d / g === 1 ? '' : '/' + d / g); } }
+  return n2(v);
+}
+const gcd0 = (a, b) => (b ? gcd0(b, a % b) : a);
+const mFr = A => A.map(r => r.map(frac));
+/* the letter F, a shape that shows turns and mirror images */
+const FSHAPE = [[0, 0], [0.4, 0], [0.4, 0.9], [1.1, 0.9], [1.1, 1.3], [0.4, 1.3], [0.4, 1.6], [1.4, 1.6], [1.4, 2], [0, 2]];
+const ap2 = (A, p) => [A[0][0] * p[0] + A[0][1] * p[1], A[1][0] * p[0] + A[1][1] * p[1]];
+const polyD = (P, pts) => 'M' + pts.map(p => `${P.X(p[0]).toFixed(1)} ${P.Y(p[1]).toFixed(1)}`).join('L') + 'Z';
+/* a square grid with axes, for maps of the plane */
+function gridPl(P, R) {
+  let s = '';
+  for (let k = -R; k <= R; k++) s += `<line x1="${P.X(k)}" y1="${P.Y(-R)}" x2="${P.X(k)}" y2="${P.Y(R)}" stroke="#F1EADB"/><line x1="${P.X(-R)}" y1="${P.Y(k)}" x2="${P.X(R)}" y2="${P.Y(k)}" stroke="#F1EADB"/>`;
+  return s + `<line x1="${P.X(-R)}" y1="${P.Y(0)}" x2="${P.X(R)}" y2="${P.Y(0)}" stroke="#94A3B8" stroke-width="1.2"/><line x1="${P.X(0)}" y1="${P.Y(-R)}" x2="${P.X(0)}" y2="${P.Y(R)}" stroke="#94A3B8" stroke-width="1.2"/>`;
+}
+/* a square plane: x and y from −R to R, S pixels square */
+function sqPl(R, S = 240) {
+  const pad = 12, u = (S - 2 * pad) / (2 * R);
+  return { X: x => pad + (x + R) * u, Y: y => S - pad - (y + R) * u, toX: px => (px - pad) / u - R, toY: py => (S - pad - py) / u - R, u, S, R };
+}
+const arrowD = (P, a, b, col, w = 2.6, id = '') => { const [x0, y0, x1, y1] = [P.X(a[0]), P.Y(a[1]), P.X(b[0]), P.Y(b[1])], L = Math.hypot(x1 - x0, y1 - y0) || 1, ux = (x1 - x0) / L, uy = (y1 - y0) / L, h = Math.min(10, L * 0.45);
+  return `<line x1="${x0}" y1="${y0}" x2="${x1 - ux * h * 0.7}" y2="${y1 - uy * h * 0.7}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/><path d="M${x1} ${y1}L${x1 - ux * h - uy * h * 0.5} ${y1 - uy * h + ux * h * 0.5}L${x1 - ux * h + uy * h * 0.5} ${y1 - uy * h - ux * h * 0.5}Z" fill="${col}"${id}/>`; };
+
+const FIGS = {
+  order: h => {
+    const S = [[12, 30, 4], [8, 25, 6], [15, 40, 2]];
+    h.innerHTML = `<div class="split" style="align-items:center"><table class="mtab"><tr><th></th><th>pens</th><th>books</th><th>bags</th></tr>${S.map((r, i) => `<tr><th>shop ${i + 1}</th>${r.map(v => `<td>${v}</td>`).join('')}</tr>`).join('')}</table>
+      ${mrow(lb('A ='), mx(S, { hl: (i, j) => (i === 1 && j === 2 ? 'hx' : i === 1 ? 'hr' : j === 2 ? 'hb' : '') }))}</div>
+      <div class="figcap"><b>Fig. 3.1</b> Sales in a table become a ${M('3 × 3')} matrix. Row 2 is shop 2, column 3 is bags: ${M('a<sub>23</sub> = 6')}.</div>`;
+  },
+  types: h => {
+    const T = [['row', [[2, 0, -1]]], ['column', [[1], [4]]], ['diagonal', [[2, 0], [0, -3]]], ['scalar', [[5, 0], [0, 5]]], ['identity', [[1, 0], [0, 1]]], ['zero', [[0, 0], [0, 0]]]];
+    h.innerHTML = `<div class="minis" style="grid-template-columns:repeat(3,1fr);row-gap:.3em">${T.map(([n, R]) => `<div>${mrow(mx(R))}<div class="fc">${n}</div></div>`).join('')}</div>
+      <div class="figcap"><b>Fig. 3.2</b> Six kinds of matrix. A scalar matrix is a diagonal one with equal diagonal entries; the identity is the scalar matrix with 1s.</div>`;
+  },
+  addsc: h => {
+    const A = [[2, 0], [1, 3]], B = [[-1, 4], [2, 0]];
+    h.innerHTML = `${mrow(mx(A, { hl: (i, j) => (i === 0 && j === 1 ? 'hr' : '') }), '+', mx(B, { hl: (i, j) => (i === 0 && j === 1 ? 'hb' : '') }), '=', mx(mAdd(A, B), { hl: (i, j) => (i === 0 && j === 1 ? 'hx' : '') }), '<span style="width:1.2em"></span>', '3', mx(A), '=', mx(mSc(3, A)))}
+      <div class="figcap"><b>Fig. 3.3</b> Matrices of the same order are added entry by entry: ${M('0 + 4 = 4')}. A scalar multiplies every entry.</div>`;
+  },
+  rowcol: h => {
+    const A = [[1, 0, 3], [2, -1, 1]], B = [[2, 1], [0, 5], [4, 2]], C = mMul(A, B);
+    h.innerHTML = `${mrow(mx(A, { hl: i => (i === 0 ? 'hr' : '') }), mx(B, { hl: (i, j) => (j === 1 ? 'hb' : '') }), '=', mx(C, { hl: (i, j) => (i === 0 && j === 1 ? 'hx' : '') }))}
+      <div class="mxrow" style="font-size:.95em"><span style="color:${C_F}">row 1</span>&nbsp;·&nbsp;<span style="color:${C_B}">column 2</span>&nbsp;= ${M('1 · 1 + 0 · 5 + 3 · 2 = 7')}</div>
+      <div class="figcap"><b>Fig. 3.4</b> ${M('(2 × 3)(3 × 2)')} gives a ${M('2 × 2')} matrix. Each entry is a row of A times a column of B.</div>`;
+  },
+  maps: h => {
+    const P = sqPl(2.6, 220), Sh = [[1, 1], [0, 1]], Rt = [[0, -1], [1, 0]];
+    const one = (A, col, cap) => `<div><svg viewBox="0 0 220 220">${gridPl(P, 2)}<path d="${polyD(P, FSHAPE.map(p => [p[0] * 0.9, p[1] * 0.9]))}" fill="#E2E8F0" stroke="#94A3B8"/><path d="${polyD(P, FSHAPE.map(p => ap2(A, [p[0] * 0.9, p[1] * 0.9])))}" fill="${col}" fill-opacity="0.35" stroke="${col}" stroke-width="2"/></svg><div class="fc">${cap}</div></div>`;
+    h.innerHTML = `<div class="minis" style="grid-template-columns:1fr 1fr 1fr">${one(Sh, C_F, `shear ${mx(Sh)}`)}${one(Rt, C_B, `turn ${mx(Rt)}`)}${one(mMul(Rt, Sh), '#0F766E', `turn after shear`)}</div>
+      <div class="figcap"><b>Fig. 3.5</b> A ${M('2 × 2')} matrix moves every point ${M('(x, y)')} of the plane: the grey F goes to the coloured one. Doing B first and then A is the product ${M('AB')}.</div>`;
+  },
+  mirror: h => {
+    const A = [[1, 4, 0], [-2, 3, 7]];
+    h.innerHTML = `${mrow(lb('A ='), mx(A, { hl: i => (i === 0 ? 'hr' : 'hb') }), '<span style="width:1.4em"></span>', lb('A′ ='), mx(mT(A), { hl: (i, j) => (j === 0 ? 'hr' : 'hb') }))}
+      <div class="figcap"><b>Fig. 3.6</b> The transpose turns rows into columns: a ${M('2 × 3')} matrix becomes ${M('3 × 2')}, and ${M('a′<sub>ij</sub> = a<sub>ji</sub>')}.</div>`;
+  },
+  undo: h => {
+    const P = sqPl(2.2, 200), A = [[2, 1], [1, 1]], Ai = [[1, -1], [-1, 2]], Fl = [[1, 2], [0.5, 1]];
+    const sq = [[0, 0], [1, 0], [1, 1], [0, 1]];
+    const pic = (body, cap) => `<div><svg viewBox="0 0 200 200">${gridPl(P, 2)}${body}</svg><div class="fc">${cap}</div></div>`;
+    h.innerHTML = `<div class="minis" style="grid-template-columns:1fr 1fr 1fr">
+      ${pic(`<path d="${polyD(P, sq)}" fill="#E2E8F0" stroke="#64748B" stroke-width="1.6"/>`, 'the unit square')}
+      ${pic(`<path d="${polyD(P, sq.map(p => ap2(A, p)))}" fill="${C_F}" fill-opacity="0.3" stroke="${C_F}" stroke-width="2"/>`, `${mx(A)} &nbsp;${mx(Ai)} brings it back`)}
+      ${pic(`<path d="${polyD(P, sq.map(p => ap2(Fl, p)))}" fill="none" stroke="${C_R}" stroke-width="3"/>`, `${mx([[1, 2], ['1/2', 1]])} flattens it`)}</div>
+      <div class="figcap"><b>Fig. 3.7</b> The first matrix has an inverse that moves the square back. The second presses the square onto a line: no matrix can undo that.</div>`;
+  },
+  towns: h => {
+    const c = (x, y, t, col) => `<circle cx="${x}" cy="${y}" r="26" fill="#FFFDF8" stroke="${col}" stroke-width="2.2"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-size="18" font-family="Cambria Math, serif" fill="${col}">${t}</text>`;
+    const lab = (x, y, t) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="14" font-family="Cambria Math, serif" fill="#334155">${t}</text>`;
+    h.innerHTML = `<div class="split" style="align-items:center"><svg viewBox="0 0 300 120" style="max-height:7em"><defs><marker id="tw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#475569"/></marker></defs>
+      <path d="M92 48Q150 12 208 48" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#tw)"/><path d="M208 72Q150 108 92 72" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#tw)"/>
+      <path d="M48 38a20 20 0 1 1 -14 -2" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#tw)" transform="translate(4 -6)"/><path d="M266 34a20 20 0 1 1 -14 2" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#tw)" transform="translate(-2 -4)"/>
+      ${c(66, 60, 'A', C_F)}${c(234, 60, 'B', C_B)}${lab(150, 22, '0.1')}${lab(150, 112, '0.2')}${lab(30, 16, '0.9')}${lab(272, 16, '0.8')}</svg>
+      ${mrow(lb('P ='), mx([[0.9, 0.2], [0.1, 0.8]]))}</div>
+      <div class="figcap"><b>Fig. 3.8</b> Each year 10% of town A moves to B and 20% of B moves to A. Column j of P says where the people of town j go.</div>`;
+  },
+};
+
+/* =====================================================================
+   Activities
+   ===================================================================== */
+ICON.next = '<svg viewBox="0 0 16 16"><path d="M6 3.5L10.5 8 6 12.5"/></svg>';
+ICON.swap = '<svg viewBox="0 0 16 16"><path d="M3 5.5h9.5M10 3l2.5 2.5L10 8M13 10.5H3.5M6 8l-2.5 2.5L6 13"/></svg>';
+ICON.undo = '<svg viewBox="0 0 16 16"><path d="M5.5 3.5L2.5 6.5l3 3M2.8 6.5H10a3.5 3.5 0 0 1 0 7H6"/></svg>';
+ICON.dice = '<svg viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><circle cx="5.6" cy="5.6" r=".9"/><circle cx="10.4" cy="10.4" r=".9"/><circle cx="8" cy="8" r=".9"/></svg>';
+const near = (a, b, e = 1e-6) => Math.abs(a - b) < e;
+function dragIn(svg, f) {
+  let on = false;
+  svg.addEventListener('pointerdown', e => { on = true; try { svg.setPointerCapture(e.pointerId); } catch (er) { /* none */ } f(svgPoint(svg, e), e); e.preventDefault(); });
+  svg.addEventListener('pointermove', e => { if (on) f(svgPoint(svg, e), e); });
+  svg.addEventListener('pointerup', () => { on = false; });
+  svg.addEventListener('pointercancel', () => { on = false; });
+}
+const stepper = (key, val, tl, tr) => `<span class="row" style="flex-wrap:nowrap">${ib(`data-d="${key},-1"`, 'minus', tl)}<span class="m" style="min-width:2.6em;text-align:center">${val}</span>${ib(`data-d="${key},1"`, 'plus', tr)}</span>`;
+const chips = (key, list, on) => list.map((t, k) => `<button class="chip ${k === on || t[0] === on ? 'on' : ''}" data-${key}="${Array.isArray(t) ? t[0] : k}">${Array.isArray(t) ? t[1] : t}</button>`).join('');
+
+/* 3.1 — build a matrix from a rule a_ij = f(i, j); click an entry to read its address */
+function simBuild(el) {
+  const RULES = [['i + j', (i, j) => i + j], ['i − j', (i, j) => i - j], ['i · j', (i, j) => i * j], ['|i − j|', (i, j) => Math.abs(i - j)], ['2i − j', (i, j) => 2 * i - j]];
+  const st = { m: 2, n: 2, r: 2, sel: null };
+  const goals = [
+    { id: 'b1', text: `Build the ${M('2 × 3')} matrix with ${M('a<sub>ij</sub> = i + j')}.`, test: s => s.m === 2 && s.n === 3 && s.r === 0, why: 'Row 1 is 2, 3, 4 and row 2 is 3, 4, 5: six entries in all.' },
+    { id: 'b2', text: `Click the entry ${M('a<sub>32</sub>')}.`, test: s => s.sel && s.sel[0] === 2 && s.sel[1] === 1, why: 'The row comes first: a₃₂ is in row 3, column 2, so the matrix needs at least 3 rows.' },
+    { id: 'b3', text: 'Build a square matrix, not zero, whose diagonal is all 0.', test: s => s.m === s.n && s.m > 1 && (s.r === 1 || s.r === 3), why: 'On the diagonal i = j, so i − j and |i − j| are 0 there.' },
+  ];
+  el.innerHTML = `<div class="xt">A matrix from a rule</div>
+    <div class="row c" data-ord></div><div class="chips" data-chips></div>
+    <div class="mxrow" style="font-size:1.45em;min-height:6.2em" data-mat></div>
+    <div class="out" data-out></div><div data-goals></div>`;
+  function draw() {
+    const f = RULES[st.r][1], A = Array.from({ length: st.m }, (_, i) => Array.from({ length: st.n }, (_, j) => f(i + 1, j + 1)));
+    if (st.sel && (st.sel[0] >= st.m || st.sel[1] >= st.n)) st.sel = null;
+    el.querySelector('[data-ord]').innerHTML = `${stepper('m', st.m, 'Fewer rows', 'More rows')}<span class="m">&nbsp;×&nbsp;</span>${stepper('n', st.n, 'Fewer columns', 'More columns')}`;
+    el.querySelector('[data-chips]').innerHTML = RULES.map((r, k) => `<button class="chip ${k === st.r ? 'on' : ''}" data-r="${k}">${M('a<sub>ij</sub> = ' + r[0])}</button>`).join('');
+    el.querySelector('[data-mat]').innerHTML = mx(A, { click: true, hl: (i, j) => (st.sel && st.sel[0] === i && st.sel[1] === j ? 'hx' : st.sel && st.sel[0] === i ? 'hr' : st.sel && st.sel[1] === j ? 'hb' : '') });
+    const [i, j] = st.sel || [];
+    el.querySelector('[data-out]').innerHTML = `Order ${M(`${st.m} × ${st.n}`)}: ${st.m * st.n} entries${st.m === st.n ? ', a square matrix' : ''}.` + (st.sel ? ` &nbsp;${M(`a<sub>${i + 1}${j + 1}</sub>`)}: <span style="color:${C_F}">row ${i + 1}</span>, <span style="color:${C_B}">column ${j + 1}</span>, ${M(`${RULES[st.r][0].replace('2i', '2 · i').replace(/i/g, i + 1).replace(/j/g, j + 1)} = ${ent(A[i][j])}`)}.` : ' Click an entry.');
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { Object.assign(st, { m: 2, n: 2, r: 2, sel: null }); draw(); return; }
+    const d = e.target.closest('[data-d]'), r = e.target.closest('[data-r]'), c = e.target.closest('[data-ij]');
+    if (d) { const [k, v] = d.dataset.d.split(','); st[k] = Math.max(1, Math.min(4, st[k] + +v)); }
+    else if (r) st.r = +r.dataset.r;
+    else if (c) st.sel = c.dataset.ij.split(',').map(Number);
+    else return;
+    draw();
+  });
+  draw();
+}
+
+/* 3.2 — click entries of a 3 × 3 matrix; the kinds it belongs to light up */
+function simTypes(el) {
+  const CYC = [0, 1, 2, -1];
+  const st = { A: [[1, 2, 0], [0, 1, 3], [0, 0, 1]], zero: false };
+  const K = A => {
+    const off = (f) => A.every((r, i) => r.every((v, j) => !f(i, j) || v === 0));
+    const diag = off((i, j) => i !== j), sc = diag && A[0][0] === A[1][1] && A[1][1] === A[2][2];
+    return { diagonal: diag, scalar: sc, identity: sc && A[0][0] === 1, zero: sc && A[0][0] === 0, 'upper triangular': off((i, j) => i > j), 'lower triangular': off((i, j) => i < j) };
+  };
+  const goals = [
+    { id: 'y1', text: 'Make a diagonal matrix that is not scalar.', test: s => K(s.A).diagonal && !K(s.A).scalar, why: 'Zeros off the diagonal, but the diagonal entries are not all equal.' },
+    { id: 'y2', text: 'Make a scalar matrix other than the zero matrix and the identity.', test: s => K(s.A).scalar && !K(s.A).identity && !K(s.A).zero, why: 'kI for k = 2 or −1: every scalar matrix is k times the identity.' },
+    { id: 'y3', text: 'Make the zero matrix, then the identity.', test: s => s.zero && K(s.A).identity, why: 'Both are diagonal, scalar, upper and lower triangular at once.' },
+  ];
+  el.innerHTML = `<div class="xt">What kind of matrix?</div>
+    <div class="mxrow" style="font-size:1.6em" data-mat></div><div class="badges" data-b></div>
+    <div class="out" data-out></div><div data-goals></div>`;
+  function draw() {
+    const k = K(st.A); if (k.zero) st.zero = true;
+    el.querySelector('[data-mat]').innerHTML = mx(st.A, { click: true, hl: (i, j) => (i === j ? 'hd' : '') });
+    el.querySelector('[data-b]').innerHTML = Object.keys(k).map(n => `<span class="badge ${k[n] ? 'on' : ''}">${n}</span>`).join('');
+    const below = st.A[1][0] === 0 && st.A[2][0] === 0 && st.A[2][1] === 0, above = st.A[0][1] === 0 && st.A[0][2] === 0 && st.A[1][2] === 0;
+    el.querySelector('[data-out]').innerHTML = `Click an entry to change it. Below the diagonal: ${below ? 'all 0' : 'not all 0'}; above it: ${above ? 'all 0' : 'not all 0'}.`;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { st.A = [[1, 2, 0], [0, 1, 3], [0, 0, 1]]; st.zero = false; draw(); return; }
+    const c = e.target.closest('[data-ij]'); if (!c) return;
+    const [i, j] = c.dataset.ij.split(',').map(Number); st.A[i][j] = CYC[(CYC.indexOf(st.A[i][j]) + 1) % CYC.length]; draw();
+  });
+  draw();
+}
+
+/* 3.3 — the columns of A and B as arrows; the columns of A + B are their sums */
+function simAdd(el) {
+  const st = { A: [[2, 0], [1, 1]], B: [[0, -1], [1, 1]], h: null };
+  const sum = s => mAdd(s.A, s.B);
+  const goals = [
+    { id: 'd1', text: `Make ${M('A + B = O')}, with A not O.`, test: s => mEq(sum(s), [[0, 0], [0, 0]]) && !mEq(s.A, [[0, 0], [0, 0]]), why: 'B = −A: each arrow of B points the opposite way to the arrow of A.' },
+    { id: 'd2', text: `Make ${M('A + B = I')}.`, test: s => mEq(sum(s), mI(2)), why: 'The green arrows must end at (1, 0) and (0, 1): B = I − A.' },
+    { id: 'd3', text: `Make ${M('A + B = 2A')}, with A not O.`, test: s => mEq(sum(s), mSc(2, s.A)) && !mEq(s.A, [[0, 0], [0, 0]]), why: 'That means B = A: the blue arrows lie on the gold ones.' },
+  ];
+  el.innerHTML = `<div class="xt">Adding matrices column by column</div>
+    <div data-mats></div>
+    <svg viewBox="0 0 300 300" class="vz" data-interactive style="cursor:pointer;touch-action:none" role="img" aria-label="the two columns of A as gold arrows, of B as blue arrows, and of A + B as green arrows; drag the tips"></svg>
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg.vz'), P = sqPl(3.6, 300);
+  const tips = () => [['A', 0], ['A', 1], ['B', 0], ['B', 1]].map(([m, c]) => ({ m, c, p: [st[m][0][c], st[m][1][c]] }));
+  function draw() {
+    const S = sum(st);
+    let s = gridPl(P, 3);
+    [0, 1].forEach(c => {
+      const a = [st.A[0][c], st.A[1][c]], b = [st.B[0][c], st.B[1][c]], t = [S[0][c], S[1][c]];
+      s += `<path d="M${P.X(a[0])} ${P.Y(a[1])}L${P.X(t[0])} ${P.Y(t[1])}L${P.X(b[0])} ${P.Y(b[1])}" fill="none" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 4"/>`;
+      s += arrowD(P, [0, 0], t, '#0F766E', 3) + arrowD(P, [0, 0], a, C_F, 2.4) + arrowD(P, [0, 0], b, C_B, 2.4);
+    });
+    tips().forEach(({ m, c, p }) => { s += `<circle cx="${P.X(p[0])}" cy="${P.Y(p[1])}" r="9" fill="#fff" stroke="${m === 'A' ? C_F : C_B}" stroke-width="2"/><text x="${P.X(p[0])}" y="${P.Y(p[1]) + 4}" text-anchor="middle" font-size="11" font-family="Cambria Math, serif" fill="${m === 'A' ? C_F : C_B}">${c + 1}</text>`; });
+    svg.innerHTML = s;
+    el.querySelector('[data-mats]').innerHTML = mrow(`<span style="color:${C_F}">${mx(st.A)}</span>`, '+', `<span style="color:${C_B}">${mx(st.B)}</span>`, '=', `<span style="color:#0F766E">${mx(S)}</span>`);
+    el.querySelector('[data-out]').innerHTML = `Drag the tips. Column 1 of ${M('A + B')} is column 1 of A plus column 1 of B: the arrows add tip to tail.`;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  dragIn(svg, (p, e) => {
+    const x = P.toX(p.x), y = P.toY(p.y);
+    if (e.type === 'pointerdown') { let best = null, bd = 0.9; tips().forEach(t => { const d = Math.hypot(t.p[0] - x, t.p[1] - y); if (d < bd) { bd = d; best = t; } }); st.h = best; }
+    if (!st.h) return;
+    const X = Math.max(-3, Math.min(3, Math.round(x))), Y = Math.max(-3, Math.min(3, Math.round(y)));
+    if (st[st.h.m][0][st.h.c] === X && st[st.h.m][1][st.h.c] === Y) return;
+    st[st.h.m][0][st.h.c] = X; st[st.h.m][1][st.h.c] = Y; st.h.p = [X, Y]; draw();
+  });
+  el.addEventListener('click', e => { if (e.target.closest('[data-goal]')) { st.A = [[2, 0], [1, 1]]; st.B = [[0, -1], [1, 1]]; draw(); } });
+  draw();
+}
+
+/* 3.4 — multiply: click an entry of the product to work it out, row by column */
+function simRowCol(el) {
+  const SH = [[2, 3, 3, 2], [2, 2, 2, 2], [1, 3, 3, 1], [2, 3, 2, 3]];
+  const rnd = (m, n) => Array.from({ length: m }, () => Array.from({ length: n }, () => Math.floor(Math.random() * 6) - 2));
+  const st = { s: 1, swap: false, A: null, B: null, fill: new Set(), sel: null, full: false, undef: false, both: [false, false] };
+  const make = () => { const [a, b, c, d] = SH[st.s]; st.A = rnd(a, b); st.B = rnd(c, d); st.fill = new Set(); st.sel = null; st.both = [false, false]; };
+  st.A = [[1, 2], [0, -1]]; st.B = [[3, 0], [1, 2]];
+  const goals = [
+    { id: 'r1', text: 'Work out every entry of a product.', test: s => s.full, why: 'Each entry of AB is one row of A times one column of B: m · n entries for an m × n product.' },
+    { id: 'r2', text: 'Find orders for which the product is not defined.', test: s => s.undef, why: 'A row of A must have as many entries as a column of B: (2 × 3)(2 × 3) fails, 3 ≠ 2.' },
+    { id: 'r3', text: `Work out both AB and BA for ${M('(2 × 3)(3 × 2)')}.`, test: s => s.both[0] && s.both[1], why: 'AB is 2 × 2 and BA is 3 × 3: they cannot even be equal.' },
+  ];
+  el.innerHTML = `<div class="xt">Row times column</div>
+    <div class="row c"><span class="chips" data-chips style="margin:0"></span>${ib('data-swap', 'swap', 'Multiply the other way round')}${ib('data-new', 'dice', 'New numbers')}</div>
+    <div class="mxrow" style="font-size:1.25em;min-height:5.2em" data-mat></div>
+    <div class="out" data-out></div><div data-goals></div>`;
+  function draw() {
+    const X = st.swap ? st.B : st.A, Y = st.swap ? st.A : st.B, nX = st.swap ? 'B' : 'A', nY = st.swap ? 'A' : 'B';
+    el.querySelector('[data-chips]').innerHTML = SH.map((s, k) => `<button class="chip ${k === st.s ? 'on' : ''}" data-s="${k}">${M(`(${s[0]} × ${s[1]})(${s[2]} × ${s[3]})`)}</button>`).join('');
+    const ok = X[0].length === Y.length;
+    if (!ok) { st.undef = true; el.querySelector('[data-mat]').innerHTML = mrow(mx(X), mx(Y), '= ?'); el.querySelector('[data-out]').innerHTML = `${M(`${nX}${nY}`)} is <span class="bad">not defined</span>: a row of ${nX} has ${X[0].length} entries, a column of ${nY} has ${Y.length}.`; }
+    else {
+      const C = mMul(X, Y), [si, sj] = st.sel || [-1, -1];
+      const Cs = C.map((r, i) => r.map((v, j) => (st.fill.has(i + ',' + j) ? v : '?')));
+      el.querySelector('[data-mat]').innerHTML = mrow(mx(X, { hl: i => (i === si ? 'hr' : '') }), mx(Y, { hl: (i, j) => (j === sj ? 'hb' : '') }), '=', mx(Cs, { click: true, hl: (i, j) => (i === si && j === sj ? 'hx' : '') }));
+      const done = st.fill.size === C.length * C[0].length;
+      if (done) { st.full = true; if (st.s === 0) st.both[st.swap ? 1 : 0] = true; }
+      el.querySelector('[data-out]').innerHTML = `${M(`${nX}${nY}`)} has order ${M(`${X.length} × ${Y[0].length}`)}. ` + (st.sel ? `Row ${si + 1} · column ${sj + 1}: ${M(X[si].map((v, k) => `${v < 0 ? `(${ent(v)})` : ent(v)} · ${Y[k][sj] < 0 ? `(${ent(Y[k][sj])})` : ent(Y[k][sj])}`).join(' + ') + ` = ${ent(C[si][sj])}`)}.` : 'Click a ? to work it out.') + (done ? ' <span class="ok">All done.</span>' : '');
+    }
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { Object.assign(st, { s: 1, swap: false, full: false, undef: false }); make(); draw(); return; }
+    const s = e.target.closest('[data-s]'), c = e.target.closest('[data-ij]');
+    if (s) { st.s = +s.dataset.s; st.swap = false; make(); }
+    else if (e.target.closest('[data-swap]')) { st.swap = !st.swap; st.fill = new Set(); st.sel = null; }
+    else if (e.target.closest('[data-new]')) { const sw = st.swap; make(); st.swap = sw; }
+    else if (c) { st.sel = c.dataset.ij.split(',').map(Number); st.fill.add(c.dataset.ij); }
+    else return;
+    draw();
+  });
+  draw();
+}
+
+/* 3.5 — matrices as maps of the plane: B then A is AB; A then B is BA */
+function simMaps(el) {
+  const MAPS = [['stretch', 'stretch', [[2, 0], [0, 1]]], ['shear', 'shear', [[1, 1], [0, 1]]], ['turn', 'quarter turn', [[0, -1], [1, 0]]], ['mirror', 'mirror in x-axis', [[1, 0], [0, -1]]], ['swap', 'mirror in y = x', [[0, 1], [1, 0]]]];
+  const G = k => MAPS.find(m => m[0] === k)[2];
+  const st = { a: 'shear', b: 'shear' };
+  const AB = s => mMul(G(s.a), G(s.b)), BA = s => mMul(G(s.b), G(s.a));
+  const goals = [
+    { id: 'q1', text: `Find A and B with ${M('AB ≠ BA')}.`, test: s => !mEq(AB(s), BA(s)), why: 'Shear then turn is not turn then shear: the gold and blue F differ.' },
+    { id: 'q2', text: `Find two different A and B with ${M('AB = BA')}.`, test: s => s.a !== s.b && mEq(AB(s), BA(s)), why: 'A stretch along x and a mirror in the x-axis act on separate directions, so the order does not matter.' },
+    { id: 'q3', text: `Find A, not I, with ${M('A<sup>2</sup> = I')}.`, test: s => s.a === s.b && mEq(AB(s), mI(2)), why: 'A mirror done twice puts every point back: the mirror matrix is its own inverse.' },
+  ];
+  el.innerHTML = `<div class="xt">First B, then A</div>
+    <div class="chips" data-ca></div><div class="chips" data-cb></div>
+    <svg viewBox="0 0 300 300" class="vz" role="img" aria-label="the letter F, its image under AB in gold and under BA in blue"></svg>
+    <div data-mats></div><div data-goals></div>`;
+  const svg = el.querySelector('svg.vz'), P = sqPl(3.6, 300), FS = FSHAPE.map(p => [p[0] * 0.6, p[1] * 0.6]);
+  function draw() {
+    el.querySelector('[data-ca]').innerHTML = `<span class="m" style="color:${C_F}">A</span> ` + MAPS.map(m => `<button class="chip ${m[0] === st.a ? 'on' : ''}" data-a="${m[0]}">${m[1]}</button>`).join('');
+    el.querySelector('[data-cb]').innerHTML = `<span class="m" style="color:${C_B}">B</span> ` + MAPS.map(m => `<button class="chip ${m[0] === st.b ? 'on' : ''}" data-b="${m[0]}">${m[1]}</button>`).join('');
+    const x = AB(st), y = BA(st), same = mEq(x, y);
+    svg.innerHTML = gridPl(P, 3) + `<path d="${polyD(P, FS)}" fill="#E2E8F0" stroke="#94A3B8"/>` +
+      `<path d="${polyD(P, FS.map(p => ap2(y, p)))}" fill="${C_B}" fill-opacity="0.22" stroke="${C_B}" stroke-width="2.2"/>` +
+      `<path d="${polyD(P, FS.map(p => ap2(x, p)))}" fill="${C_F}" fill-opacity="0.25" stroke="${C_F}" stroke-width="2.2"${same ? ' stroke-dasharray="6 4"' : ''}/>`;
+    el.querySelector('[data-mats]').innerHTML = mrow(`<span style="color:${C_F}">${lb('AB =')}${mx(x)}</span>`, '<span style="width:1em"></span>', `<span style="color:${C_B}">${lb('BA =')}${mx(y)}</span>`, `&nbsp;${same ? '<span class="ok">equal</span>' : '<span class="bad">not equal</span>'}`);
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { st.a = st.b = 'shear'; draw(); return; }
+    const a = e.target.closest('[data-a]'), b = e.target.closest('[data-b]');
+    if (a) st.a = a.dataset.a; else if (b) st.b = b.dataset.b; else return;
+    draw();
+  });
+  draw();
+}
+
+/* 3.6 — transpose; every square matrix is a symmetric part plus a skew-symmetric part */
+function simTranspose(el) {
+  const CYC = [0, 1, 2, -2, -1];
+  const A0 = () => [[1, 1, 0], [0, 3, 1], [1, 0, 2]];
+  const st = { A: A0() };
+  const Sm = A => mSc(0.5, mAdd(A, mT(A))), Kw = A => mSc(0.5, mAdd(A, mSc(-1, mT(A))));
+  const isO = A => A.every(r => r.every(v => v === 0)), diag = A => A.every((r, i) => r.every((v, j) => i === j || v === 0));
+  const goals = [
+    { id: 's1', text: 'Make A symmetric, but not diagonal.', test: s => mEq(s.A, mT(s.A)) && !diag(s.A), why: 'A′ = A: each entry equals its mirror image across the diagonal, a_ij = a_ji.' },
+    { id: 's2', text: 'Make A skew-symmetric, but not zero.', test: s => mEq(s.A, mSc(-1, mT(s.A))) && !isO(s.A), why: 'a_ij = −a_ji. On the diagonal that says a_ii = −a_ii, so the diagonal must be 0.' },
+    { id: 's3', text: `Set ${M('a<sub>12</sub> = 2')} and ${M('a<sub>21</sub> = 0')}, and read the two parts.`, test: s => s.A[0][1] === 2 && s.A[1][0] === 0, why: 'The symmetric part takes the average (2 + 0)/2 = 1; the skew part takes half the difference, (2 − 0)/2 = 1 above and −1 below.' },
+  ];
+  el.innerHTML = `<div class="xt">A mirror across the diagonal</div>
+    <div data-top></div><div data-parts></div><div class="badges" data-b></div><div data-goals></div>`;
+  function draw() {
+    const A = st.A, S = Sm(A), K = Kw(A), sym = mEq(A, mT(A)), sk = mEq(A, mSc(-1, mT(A)));
+    el.querySelector('[data-top]').innerHTML = mrow(lb('A ='), `<span style="font-size:1.25em">${mx(A, { click: true, hl: (i, j) => (i === j ? 'hd' : '') })}</span>`, '<span style="width:1em"></span>', lb('A′ ='), `<span style="font-size:1.25em">${mx(mT(A), { hl: (i, j) => (i === j ? 'hd' : '') })}</span>`);
+    el.querySelector('[data-parts]').innerHTML = mrow(lb('A ='), `<span style="color:#0F766E">${mx(mFr(S))}</span>`, '+', `<span style="color:${C_R}">${mx(mFr(K))}</span>`);
+    el.querySelector('[data-b]').innerHTML = `<span class="badge ${sym ? 'on' : ''}">symmetric: A′ = A</span><span class="badge ${sk ? 'on' : ''}">skew-symmetric: A′ = −A</span>`;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { st.A = A0(); draw(); return; }
+    const c = e.target.closest('[data-ij]'); if (!c) return;
+    const [i, j] = c.dataset.ij.split(',').map(Number); st.A[i][j] = CYC[(CYC.indexOf(st.A[i][j]) + 1) % CYC.length]; draw();
+  });
+  draw();
+}
+
+/* 3.7 — a 3 × 3 matrix moves the unit cube; an inverse moves it back, unless the cube was flattened */
+function simCube(el) {
+  const PRE = [['stretch', [[2, 0, 0], [0, 1, 0], [0, 0, 1]]], ['shear', [[1, 1, 0], [0, 1, 0], [0, 0, 1]]], ['turn', null], ['mirror', [[1, 0, 0], [0, 1, 0], [0, 0, -1]]], ['flatten', [[1, 0, 0], [0, 1, 0], [0, 0, 0]]]];
+  const st = { k: 'shear', t: 0, undone: false, back: false, az: 28, el: 20, zoom: 1, home: [28, 20] };
+  const at = (k, t) => { if (k === 'turn') { const a = t * PI / 2, c = Math.cos(a), s = Math.sin(a); return [[c, -s, 0], [s, c, 0], [0, 0, 1]]; } const A = PRE.find(p => p[0] === k)[1]; return mAdd(mSc(1 - t, mI(3)), mSc(t, A)); };
+  const goals = [
+    { id: 'v1', text: 'Flatten the cube completely.', test: s => s.k === 'flatten' && s.t === 1, why: 'Every point goes to z = 0: the volume is 0 and the matrix has no inverse.' },
+    { id: 'v2', text: 'Shear the cube, then undo the shear.', test: s => s.k === 'shear' && s.undone, why: 'The inverse of the shear [[1, 1, 0], …] is [[1, −1, 0], …]: it slides the top back.' },
+    { id: 'v3', text: 'Find the matrix here that is its own inverse, and apply it.', test: s => s.k === 'mirror' && s.t === 1, why: 'A mirror done twice gives I, so A · A = I and A⁻¹ = A.' },
+  ];
+  el.innerHTML = `<div class="xt">A matrix moves the cube</div>
+    <div class="chips" data-chips></div>
+    <svg viewBox="0 0 400 270" class="vz" role="img" aria-label="the unit cube and its image under a 3 by 3 matrix; drag to turn it, scroll to zoom"></svg>
+    <div class="row" style="flex-wrap:nowrap">${ib('data-play', 'play', 'Apply the matrix')}<input type="range" class="rng" data-t min="0" max="1" step="0.02" value="0" title="How far the matrix has acted" aria-label="How far the matrix has acted">${ib('data-undo', 'undo', 'Apply the inverse')}</div>
+    <div data-mats></div><div data-goals></div>`;
+  const svg = el.querySelector('svg.vz'), rng = el.querySelector('[data-t]');
+  const V8 = [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], [0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]];
+  const FACES = [[0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]];
+  const ap3 = (A, p) => A.map(r => r[0] * p[0] + r[1] * p[1] + r[2] * p[2]);
+  function paint() {
+    const C = View3D.cam({ az: st.az, el: st.el, u: 72 * st.zoom, cx: 200, cy: 140, pivot: [0.7, 0.6, 0.5] }), P = q => C.p(...q).map(v => v.toFixed(1)).join(' ');
+    const A = at(st.k, st.t), W = V8.map(p => ap3(A, p));
+    let s = '';
+    [[[2.4, 0, 0], '#BE123C'], [[0, 2.2, 0], '#0F766E'], [[0, 0, 2], '#1E3A8A']].forEach(([e, c]) => { s += `<path d="M${P([0, 0, 0])}L${P(e)}" stroke="${c}" stroke-width="1.4" stroke-opacity="0.7"/>`; });
+    s += FACES.map(f => `<path d="M${f.map(i => P(V8[i])).join('L')}Z" fill="none" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4 4"/>`).join('');
+    FACES.map(f => ({ f, d: f.reduce((a, i) => a + C.depth(...W[i]), 0) / 4 })).sort((p, q) => p.d - q.d).forEach(({ f }) => {
+      s += `<path d="M${f.map(i => P(W[i])).join('L')}Z" fill="${st.back ? '#60A5FA' : '#F5BE46'}" fill-opacity="0.28" stroke="${st.back ? C_B : C_F}" stroke-width="1.8" stroke-linejoin="round"/>`;
+    });
+    const q = C.p(...W[6]); s += `<circle cx="${q[0]}" cy="${q[1]}" r="4.5" fill="${st.back ? C_B : C_F}"/>`;
+    return s;
+  }
+  function draw() {
+    svg.innerHTML = paint();
+    el.querySelector('[data-chips]').innerHTML = PRE.map(p => `<button class="chip ${p[0] === st.k ? 'on' : ''}" data-k="${p[0]}">${p[0]}</button>`).join('');
+    const A = at(st.k, 1), d = det3(A), I = inv3(A), Mt = at(st.k, st.t);
+    el.querySelector('[data-mats]').innerHTML = mrow(lb('A ='), mx(mFr(A)), '<span style="width:.8em"></span>', I ? `${lb('A<sup>−1</sup> =')}${mx(mFr(I))}` : '<span class="bad">no inverse</span>') +
+      `<div class="out">Volume of the image: ${M(frac(Math.abs(det3(Mt))))} of the cube${st.t === 1 ? (I ? (st.back ? '. <span class="ok">The inverse moved it back.</span>' : '. Press undo to apply the inverse.') : ': flattened, and nothing can bring it back.') : '.'}${st.k === 'mirror' && st.t === 1 ? ' The mirror turned the cube inside out.' : ''}</div>`;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+    el.querySelector('[data-undo]').disabled = !(st.t === 1 && I);
+  }
+  let raf = null;
+  const stop = () => { if (raf) cancelAnimationFrame(raf); raf = null; };
+  const run = (to, then) => { stop(); const t0 = st.t, start = performance.now(); const step = now => { const u = Math.min(1, (now - start) / 1100); st.t = Math.round((t0 + (to - t0) * u) * 100) / 100; if (u === 1) st.t = to; rng.value = st.t; draw(); if (u < 1) raf = requestAnimationFrame(step); else { raf = null; if (then) then(); } }; raf = requestAnimationFrame(step); };
+  View3D.orbit(svg, { get: () => [st.az, st.el], set: (a, e) => { st.az = a; st.el = e; draw(); }, home: st.home, bare: true,
+    zoom: { get: () => st.zoom, set: z => { st.zoom = z; draw(); }, min: 0.6, max: 2.4, home: 1 } });
+  rng.addEventListener('input', () => { stop(); st.t = +rng.value; st.back = false; draw(); });
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { stop(); Object.assign(st, { k: 'shear', t: 0, undone: false, back: false }); rng.value = 0; draw(); return; }
+    const k = e.target.closest('[data-k]');
+    if (k) { stop(); st.k = k.dataset.k; st.t = 0; st.back = false; rng.value = 0; draw(); return; }
+    if (e.target.closest('[data-play]')) { st.back = false; if (st.t === 1) st.t = 0; run(1); return; }
+    if (e.target.closest('[data-undo]') && st.t === 1 && inv3(at(st.k, 1))) { st.back = true; run(0, () => { st.back = false; if (st.k === 'shear') st.undone = true; draw(); }); }
+  });
+  draw();
+}
+
+/* 3.8 — powers of a matrix: where the people of two towns are after n years */
+function simPowers(el) {
+  const P = [[0.9, 0.2], [0.1, 0.8]], STARTS = [[90, 0], [0, 90], [45, 45], [60, 30]], NMAX = 20;
+  const st = { s: 2, n: 0 };
+  const path = s => { const o = [STARTS[s].slice()]; for (let k = 0; k < NMAX; k++) { const [a, b] = o[k]; o.push([P[0][0] * a + P[0][1] * b, P[1][0] * a + P[1][1] * b]); } return o; };
+  const pw = n => { let R = mI(2); for (let k = 0; k < n; k++) R = mMul(P, R); return R; };
+  const goals = [
+    { id: 'w1', text: 'Start with everyone in A. Step until B has more than 25.', test: s => s.s === 0 && path(0)[s.n][1] > 25, why: 'B has 30(1 − 0.7ⁿ): it passes 25 at n = 6 and never quite reaches 30.' },
+    { id: 'w2', text: 'Start with everyone in B and step to year 20.', test: s => s.s === 1 && s.n === NMAX, why: 'Both starts end near (60, 30): after many years the start is forgotten.' },
+    { id: 'w3', text: 'Find the start that does not change at all.', test: s => s.s === 3 && s.n >= 1, why: 'P(60, 30) = (54 + 6, 6 + 24) = (60, 30): a steady state.' },
+  ];
+  el.innerHTML = `<div class="xt">The same matrix, year after year</div>
+    <div class="row c"><span class="chips" data-chips style="margin:0"></span><span data-n></span></div>
+    <svg viewBox="0 0 400 190" class="vz" role="img" aria-label="the number of people in town A (gold) and town B (blue) each year"></svg>
+    <div data-mats></div><div data-goals></div>`;
+  const svg = el.querySelector('svg.vz'), Pl = plane([-0.6, NMAX + 0.6], [-6, 96], 190);
+  function draw() {
+    const X = path(st.s), x = X[st.n];
+    el.querySelector('[data-chips]').innerHTML = STARTS.map((v, k) => `<button class="chip ${k === st.s ? 'on' : ''}" data-s="${k}">${M(`(${v[0]}, ${v[1]})`)}</button>`).join('');
+    el.querySelector('[data-n]').innerHTML = stepper('n', `n = ${st.n}`, 'One year back', 'One year on');
+    let s = Pl.defs + piAxes(Pl, { xt: [0, 5, 10, 15, 20].map(v => [v, String(v)]), yt: [[30, '30'], [60, '60'], [90, '90']] });
+    s += `<line x1="${Pl.X(st.n)}" y1="${Pl.Y(-6)}" x2="${Pl.X(st.n)}" y2="${Pl.Y(96)}" stroke="#94A3B8" stroke-dasharray="4 4"/>`;
+    [[0, C_F], [1, C_B]].forEach(([c, col]) => { s += `<path d="M${X.map((p, k) => `${Pl.X(k).toFixed(1)} ${Pl.Y(p[c]).toFixed(1)}`).join('L')}" fill="none" stroke="${col}" stroke-width="2.2"/>` + X.map((p, k) => `<circle cx="${Pl.X(k)}" cy="${Pl.Y(p[c])}" r="${k === st.n ? 5.5 : 2.4}" fill="${k === st.n ? col : '#fff'}" stroke="${col}" stroke-width="1.5"/>`).join(''); });
+    svg.innerHTML = s;
+    const r1 = v => (Math.round(v * 10) / 10).toFixed(1).replace(/\.0$/, '');
+    el.querySelector('[data-mats]').innerHTML = mrow(lb(`P<sup>${st.n}</sup> =`), mx(pw(st.n).map(r => r.map(v => (Math.round(v * 100) / 100).toString()))), '<span style="width:.8em"></span>', lb(`x<sub>${st.n}</sub> = P<sup>${st.n}</sup>x<sub>0</sub> =`), mx([[r1(x[0])], [r1(x[1])]]));
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { Object.assign(st, { s: 2, n: 0 }); draw(); return; }
+    const c = e.target.closest('[data-s]'), d = e.target.closest('[data-d]');
+    if (c) { st.s = +c.dataset.s; st.n = 0; } else if (d) st.n = Math.max(0, Math.min(NMAX, st.n + +d.dataset.d.split(',')[1])); else return;
+    draw();
+  });
+  draw();
+}
+
+/* =====================================================================
+   End-of-chapter exercise
+   ===================================================================== */
+const EXERCISE = [
+  [ /* order, kinds, equality */
+    { q: `Construct the ${M('2 × 3')} matrix with${pp(M('a<sub>ij</sub> = ij'), M('a<sub>ij</sub> = (i + 2j)<sup>2</sup>/2'), M('a<sub>ij</sub> = |2i − j|'))}`,
+      ans: `(i) ${mx([[1, 2, 3], [2, 4, 6]])} (ii) ${mx([['9/2', '25/2', '49/2'], [8, 18, 32]])} (iii) ${mx([[1, 0, 1], [3, 2, 1]])}` },
+    { q: 'A matrix has 18 entries. What orders can it have? What if it has 5 entries?',
+      ans: `${M('1 × 18, 2 × 9, 3 × 6, 6 × 3, 9 × 2, 18 × 1')}. With 5 entries: ${M('1 × 5')} or ${M('5 × 1')}, since 5 is prime.` },
+    { q: `Find x, y, z, w if ${mx([['x − y', '2x + z'], ['2x − y', '3z + w']])} = ${mx([[-1, 5], [0, 13]])}.`,
+      steps: [`Equal matrices have equal entries: ${M('x − y = −1')}, ${M('2x − y = 0')}, ${M('2x + z = 5')}, ${M('3z + w = 13')}.`, `Subtracting the first two: ${M('x = 1')}, so ${M('y = 2')}. Then ${M('z = 3')} and ${M('w = 4')}.`] },
+    { q: `Give an example of${pp(`a ${M('3 × 3')} scalar matrix other than I and O`, `a ${M('2 × 2')} upper triangular matrix that is not diagonal`, `a matrix that is both a row and a column matrix`)}`,
+      ans: `(i) ${mx([[2, 0, 0], [0, 2, 0], [0, 0, 2]])} (ii) ${mx([[1, 4], [0, 3]])} (iii) any ${M('1 × 1')} matrix, such as ${mx([[7]])}.` },
+  ],
+  [ /* operations */
+    { q: `Let ${M('A =')} ${mx([[2, 4], [3, 2]])}, ${M('B =')} ${mx([[1, 3], [-2, 5]])}, ${M('C =')} ${mx([[-2, 5], [3, 4]])}. Find${pp(M('A + B'), M('3A − C'), M('AB'), M('BA'))}`,
+      ans: `(i) ${mx([[3, 7], [1, 7]])} (ii) ${mx([[8, 7], [6, 2]])} (iii) ${mx([[-6, 26], [-1, 19]])} (iv) ${mx([[11, 10], [11, 2]])}: ${M('AB ≠ BA')}.` },
+    { q: `Find X and Y if ${M('X + Y =')} ${mx([[7, 0], [2, 5]])} and ${M('X − Y =')} ${mx([[3, 0], [0, 3]])}.`,
+      steps: [`Adding: ${M('2X =')} ${mx([[10, 0], [2, 8]])}, so ${M('X =')} ${mx([[5, 0], [1, 4]])}.`, `Then ${M('Y = (X + Y) − X =')} ${mx([[2, 0], [1, 1]])}.`] },
+    { q: `If ${M('A =')} ${mx([[3, -2], [4, -2]])}, find k with ${M('A<sup>2</sup> = kA − 2I')}.`,
+      steps: [`${M('A<sup>2</sup> =')} ${mx([[1, -2], [4, -4]])} and ${M('kA − 2I =')} ${mx([['3k − 2', '−2k'], ['4k', '−2k − 2']])}.`, `Comparing: ${M('−2k = −2')}, so ${M('k = 1')}; the other entries agree.`] },
+    { q: `Let ${M('A =')} ${mx([[0, 1], [0, 0]])} and ${M('B =')} ${mx([[1, 0], [0, 0]])}. Find AB and BA.`,
+      ans: `${M('AB = O')} although neither is O, while ${M('BA =')} ${mx([[0, 1], [0, 0]])}. So ${M('AB = O')} does not force ${M('A = O')} or ${M('B = O')}.` },
+    { q: `Show that ${M('A =')} ${mx([[5, 3], [-1, -2]])} satisfies ${M('A<sup>2</sup> − 3A − 7I = O')}.`,
+      steps: [`${M('A<sup>2</sup> =')} ${mx([[22, 9], [-3, 1]])} and ${M('3A =')} ${mx([[15, 9], [-3, -6]])}.`, `${M('A<sup>2</sup> − 3A =')} ${mx([[7, 0], [0, 7]])} ${M('= 7I')}.`] },
+  ],
+  [ /* transpose, symmetric, inverse */
+    { q: `For ${M('A =')} ${mx([[1, -1], [2, 3]])} and ${M('B =')} ${mx([[2, 0], [1, 1]])}, check that ${M('(AB)′ = B′A′')}.`,
+      steps: [`${M('AB =')} ${mx([[1, -1], [7, 3]])}, so ${M('(AB)′ =')} ${mx([[1, 7], [-1, 3]])}.`, `${M('B′A′ =')} ${mx([[2, 1], [0, 1]])}${mx([[1, 2], [-1, 3]])} ${M('=')} ${mx([[1, 7], [-1, 3]])}.`] },
+    { q: `Write ${M('A =')} ${mx([[3, 5], [1, -1]])} as a symmetric matrix plus a skew-symmetric one.`,
+      steps: [`${M('½(A + A′) =')} ${mx([[3, 3], [3, -1]])}, symmetric.`, `${M('½(A − A′) =')} ${mx([[0, 2], [-2, 0]])}, skew-symmetric. Their sum is A.`] },
+    { q: 'Show that a matrix that is both symmetric and skew-symmetric is a zero matrix.', ans: `${M('A = A′ = −A')}, so ${M('2A = O')} and ${M('A = O')}.` },
+    { q: `Find the inverse of${pp(mx([[2, 5], [1, 3]]), mx([[2, -6], [1, -2]]))}`,
+      ans: `(i) ${M('ad − bc = 1')}: ${mx([[3, -5], [-1, 2]])} (ii) ${M('ad − bc = 2')}: ${mx([[-1, 3], ['−1/2', 1]])}` },
+    { q: `A is invertible and ${M('A<sup>2</sup> = A')}. Show that ${M('A = I')}.`, ans: `Multiply ${M('AA = A')} on the left by ${M('A<sup>−1</sup>')}: ${M('A = I')}.` },
+    { q: `Show that ${M('(A′)<sup>−1</sup> = (A<sup>−1</sup>)′')} for an invertible A.`, ans: `${M('A′(A<sup>−1</sup>)′ = (A<sup>−1</sup>A)′ = I′ = I')}, and in the same way ${M('(A<sup>−1</sup>)′A′ = I')}.` },
+  ],
+];
+
+/* =====================================================================
+   Content
+   ===================================================================== */
+const sections = [
+  { n: '3.1', t: 'Matrices and Their Order', toc: 'Matrices and their order', fig: 'order',
+    left: `<div class="def"><p>A <b>matrix</b> is a rectangular array of numbers, its <b>entries</b>. With m rows and n columns it has <b>order</b> ${M('m × n')}.</p><p>The entry in row i and column j is ${M('a<sub>ij</sub>')}; we write ${M('A = [a<sub>ij</sub>]<sub>m × n</sub>')}.</p></div>
+      <div data-fig></div>
+      ${res(`A matrix with 12 entries has one of the orders ${M('1 × 12, 2 × 6, 3 × 4, 4 × 3, 6 × 2, 12 × 1')}.`, `<p>An ${M('m × n')} matrix has ${M('mn')} entries, so ${M('mn = 12')}: each divisor m of 12 gives one order.</p>`)}`,
+    quick: { q: 'A matrix has 8 entries. How many orders are possible?', o: ['2', '3', '4', '8'], a: 2, w: '1 × 8, 2 × 4, 4 × 2, 8 × 1.' },
+    sim: simBuild },
+  { n: '3.2', t: 'Kinds of Matrices', toc: 'Kinds of matrices', fig: 'types',
+    left: `<div class="def"><p>A <b>row</b> matrix has one row, a <b>column</b> matrix one column. A <b>square</b> matrix has ${M('m = n')}.</p><p>A square matrix is <b>diagonal</b> if ${M('a<sub>ij</sub> = 0')} for ${M('i ≠ j')}; <b>scalar</b> if it is diagonal with equal diagonal entries. ${M('I<sub>n</sub>')} is the scalar matrix with 1s; ${M('O')} has every entry 0.</p></div>
+      <div data-fig></div>
+      <div class="ex"><div class="ex-h">Equality</div><p><b>Equal</b> matrices have one order and equal entries: ${mx([['x', 'y + 1'], ['2z', 4]])} ${M('=')} ${mx([[3, 5], [8, 4]])} gives ${M('x = 3, y = 4, z = 4')}.</p></div>`,
+    quick: { q: 'How many entries of I₃ are 0?', o: ['3', '6', '9', '0'], a: 1, w: 'Nine entries, three of them 1 on the diagonal.' },
+    sim: simTypes },
+  { n: '3.3', t: 'Adding and Scaling', toc: 'Adding and scaling', fig: 'addsc',
+    left: `<div class="def"><p>For A, B of the same order: ${M('A + B = [a<sub>ij</sub> + b<sub>ij</sub>]')} and ${M('kA = [ka<sub>ij</sub>]')}. Also ${M('−A = (−1)A')} and ${M('A − B = A + (−B)')}.</p></div>
+      <div data-fig></div>
+      <ul class="facts"><li>${M('A + B = B + A')}, &nbsp;${M('(A + B) + C = A + (B + C)')}, &nbsp;${M('A + O = A')}.</li><li>${M('k(A + B) = kA + kB')}, &nbsp;${M('(k + l)A = kA + lA')}.</li></ul>
+      ${res(`If ${M('X + Y = P')} and ${M('X − Y = Q')}, then ${M('X = ½(P + Q)')} and ${M('Y = ½(P − Q)')}.`, `<p>Add the two equations: ${M('2X = P + Q')}. Subtract them: ${M('2Y = P − Q')}. Each step uses only the rules above, entry by entry.</p>`)}`,
+    quick: { q: 'If 2A − B = O and the entry b₂₁ of B is 6, then a₂₁ is', o: ['3', '6', '12', '−3'], a: 0, w: '2a₂₁ = b₂₁ = 6.' },
+    sim: simAdd },
+  { n: '3.4', t: 'Multiplying Matrices', toc: 'Multiplying matrices', fig: 'rowcol',
+    left: `<div class="def"><p>If A is ${M('m × n')} and B is ${M('n × p')}, then ${M('AB')} is the ${M('m × p')} matrix with ${M('c<sub>ik</sub> = a<sub>i1</sub>b<sub>1k</sub> + a<sub>i2</sub>b<sub>2k</sub> + … + a<sub>in</sub>b<sub>nk</sub>')}: row i of A times column k of B.</p></div>
+      <div data-fig></div>
+      <ul class="facts"><li>AB needs as many columns in A as rows in B.</li><li>In general ${M('AB ≠ BA')}, and ${M('AB = O')} can happen with ${M('A, B ≠ O')}.</li></ul>
+      ${res(`${M('(AB)C = A(BC)')}, &nbsp;${M('A(B + C) = AB + AC')}, &nbsp;${M('AI = IA = A')}.`, `<p>The entry in place ${M('(i, l)')} of both ${M('(AB)C')} and ${M('A(BC)')} is the sum of ${M('a<sub>ij</sub>b<sub>jk</sub>c<sub>kl</sub>')} over all j and k.</p>`)}`,
+    quick: { q: 'A is 3 × 2 and B is 2 × 4. The order of AB is', o: ['3 × 4', '2 × 2', '4 × 3', 'not defined'], a: 0, w: 'The inner 2s match; the outer numbers give the order.' },
+    sim: simRowCol },
+  { n: '3.5', t: 'Matrices as Maps', toc: 'Matrices as maps', fig: 'maps',
+    left: `<p class="lead">Beyond the textbook: why the row-by-column rule is the natural one.</p>
+      <div class="def"><p>A ${M('2 × 2')} matrix A sends the point ${M('(x, y)')}, written as a column, to ${M('A')}${mx([['x'], ['y']])}. Its columns are where ${M('(1, 0)')} and ${M('(0, 1)')} go.</p></div>
+      <div data-fig></div>
+      ${res(`Moving every point by B and then by A is the map of the product ${M('AB')}.`, `<p>${M('A(Bv) = (AB)v')} for every column v: that is the associative law of 3.4. So the product was defined to be "first B, then A".</p>`)}`,
+    quick: { q: 'The matrix with rows (0, −1), (1, 0) turns the plane by', o: ['90° anticlockwise', '90° clockwise', '180°', '45°'], a: 0, w: '(1, 0) goes to (0, 1), and (0, 1) to (−1, 0).' },
+    sim: simMaps },
+  { n: '3.6', t: 'Transpose and Symmetry', toc: 'Transpose and symmetry', fig: 'mirror',
+    left: `<div class="def"><p>The <b>transpose</b> ${M('A′')} of A has the rows of A as its columns: ${M('a′<sub>ij</sub> = a<sub>ji</sub>')}. A square A is <b>symmetric</b> if ${M('A′ = A')}, <b>skew-symmetric</b> if ${M('A′ = −A')}.</p></div>
+      <div data-fig></div>
+      <ul class="facts"><li>${M('(A′)′ = A')}, &nbsp;${M('(A + B)′ = A′ + B′')}, &nbsp;${M('(kA)′ = kA′')}, &nbsp;${M('(AB)′ = B′A′')}.</li></ul>
+      ${res(`Every square matrix is a symmetric matrix plus a skew-symmetric one: ${M('A = ½(A + A′) + ½(A − A′)')}.`, `<p>${M('(A + A′)′ = A′ + A')}, so the first part is symmetric. ${M('(A − A′)′ = A′ − A = −(A − A′)')}, so the second is skew-symmetric.</p>`)}`,
+    quick: { q: 'The diagonal entries of a skew-symmetric matrix are', o: ['all 1', 'all 0', 'all equal', 'any numbers'], a: 1, w: 'a_ii = −a_ii forces a_ii = 0.' },
+    sim: simTranspose },
+  { n: '3.7', t: 'Invertible Matrices', toc: 'Invertible matrices', fig: 'undo',
+    left: `<div class="def"><p>A square A is <b>invertible</b> if some B has ${M('AB = BA = I')}; this B is unique, the <b>inverse</b> ${M('A<sup>−1</sup>')}. For ${mx([['a', 'b'], ['c', 'd']])} with ${M('ad − bc ≠ 0')}: ${M('A<sup>−1</sup> =')} ${M('1/(ad − bc)')} ${mx([['d', '−b'], ['−c', 'a']])}.</p></div>
+      <div data-fig></div>
+      ${res(`If A and B are invertible, so is AB, and ${M('(AB)<sup>−1</sup> = B<sup>−1</sup>A<sup>−1</sup>')}.`, `<p>${M('(AB)(B<sup>−1</sup>A<sup>−1</sup>) = A(BB<sup>−1</sup>)A<sup>−1</sup> = AA<sup>−1</sup> = I')}, and the same on the other side. To undo "B, then A", undo A first.</p>`)}`,
+    quick: { q: 'The inverse of the matrix with rows (2, 1), (1, 1) has rows', o: ['(1, −1), (−1, 2)', '(1, 1), (1, 2)', '(−1, 1), (1, −2)', '(1/2, 1), (1, 1)'], a: 0, w: 'ad − bc = 1: swap a and d, change the signs of b and c.' },
+    sim: simCube },
+  { n: '3.8', t: 'Powers of a Matrix', toc: 'Powers of a matrix', fig: 'towns',
+    left: `<p class="lead">Beyond the textbook: one matrix applied again and again.</p>
+      <div class="def"><p>${M('A<sup>2</sup> = AA')} and ${M('A<sup>n</sup> = AA<sup>n − 1</sup>')}. If ${M('x<sub>n</sub> = Px<sub>n − 1</sub>')}, then ${M('x<sub>n</sub> = P<sup>n</sup>x<sub>0</sub>')}.</p></div>
+      <div data-fig></div>
+      <p>From 90 people in A and none in B: ${M('x<sub>1</sub> = (0.9 · 90, 0.1 · 90) = (81, 9)')}.</p>
+      ${res(`If ${M('Px = x')}, the numbers never change. For this P and 90 people, ${M('x = (60, 30)')}.`, `<p>${M('Px = x')} says ${M('0.9a + 0.2b = a')}, that is ${M('a = 2b')}. With ${M('a + b = 90')}: ${M('a = 60, b = 30')}.</p>`)}`,
+    quick: { q: 'If A has rows (1, 1), (0, 1), then A³ has rows', o: ['(1, 3), (0, 1)', '(3, 3), (0, 3)', '(1, 1), (0, 1)', '(1, 3), (0, 3)'], a: 0, w: 'Each power of this shear adds 1 to the top right entry.' },
+    sim: simPowers },
+];
+
+const summaryHTML = `<h2 class="pt">Summary</h2>
+  <ul class="sumlist">
+    <li>An ${M('m × n')} matrix has m rows and n columns; ${M('a<sub>ij</sub>')} is in row i, column j.</li>
+    <li>Diagonal, scalar, identity and zero matrices; equal matrices have the same order and the same entries.</li>
+    <li>Matrices of one order are added entry by entry; ${M('kA')} multiplies every entry by k.</li>
+    <li>${M('AB')} is defined when A has as many columns as B has rows; entry ${M('(i, k)')} is row i of A times column k of B.</li>
+    <li>${M('(AB)C = A(BC)')} and ${M('A(B + C) = AB + AC')}, but in general ${M('AB ≠ BA')}.</li>
+    <li>${M('(AB)′ = B′A′')}; ${M('A = ½(A + A′) + ½(A − A′)')}, symmetric plus skew-symmetric.</li>
+    <li>${M('A<sup>−1</sup>')} satisfies ${M('AA<sup>−1</sup> = A<sup>−1</sup>A = I')}; ${M('(AB)<sup>−1</sup> = B<sup>−1</sup>A<sup>−1</sup>')}.</li>
+  </ul>`;
+
+const OPENER = (() => {
+  const P = sqPl(2.4, 200), Sh = [[1, 0.6], [0, 1]], T = [[0.8, -0.6], [0.6, 0.8]];
+  const F = FSHAPE.map(p => [p[0] * 0.85 - 0.6, p[1] * 0.85 - 0.9]);
+  const fig = `${gridPl(P, 2)}<path d="${polyD(P, F)}" fill="#E2E8F0" stroke="#94A3B8"/><path d="${polyD(P, F.map(p => ap2(Sh, p)))}" fill="${C_F}" fill-opacity="0.25" stroke="${C_F}" stroke-width="2"/><path d="${polyD(P, F.map(p => ap2(T, p)))}" fill="${C_B}" fill-opacity="0.2" stroke="${C_B}" stroke-width="2"/>`;
+  return `<div class="opener"><div class="op-k">Chapter 3</div><div class="op-t" style="font-size:2.6em">Matrices</div>
+    <svg viewBox="0 0 200 200" class="vz" style="max-height:9em;margin:0.3em 0 0.8em" aria-hidden="true">${fig}</svg>
+    <p class="op-p">A spreadsheet of sales, the pixels of a photograph, the links between web pages: each is a table of numbers. A matrix is such a table treated as one object, which can be added, multiplied and sometimes inverted. Multiplying matrices turns out to mean doing one change of the plane after another, and inverting one means undoing it. Chapter 4 finds a single number that decides when that is possible.</p></div>`;
+})();
+const SEC_GOALS = { 0: ['b1', 'b2', 'b3'], 1: ['y1', 'y2', 'y3'], 2: ['d1', 'd2', 'd3'], 3: ['r1', 'r2', 'r3'], 4: ['q1', 'q2', 'q3'], 5: ['s1', 's2', 's3'], 6: ['v1', 'v2', 'v3'], 7: ['w1', 'w2', 'w3'] };
+
+/* =====================================================================
+   Assemble pages
+   ===================================================================== */
+const pages = [];
+pages.push({ kind: 'toc' });
+pages.push({ kind: 'opener' });
+sections.forEach(s => { pages.push({ kind: 'concept', s }); pages.push({ kind: 'explore', s }); });
+pages.push({ kind: 'summary' });
+EXERCISE.forEach((_, part) => pages.push({ kind: 'ex', part }));
+XB.extend(pages, EXERCISE.flat().length);   /* extra pages: assets/js/intmath-x */
+
+let book = $('#book');
+const wrap = $('#bookWrap');
+wrap.dataset.res = '1';   /* results open here */
+const STOP = 'button, input, select, textarea, a, label, [data-interactive], .row, .sel, .steps, .two, .qc, .qcard, .toc, .goals, .grid, .tiles, .out, .opt, .res, .exl';
+
+/* result blocks open and close on a click anywhere in the block */
+wrap.addEventListener('click', e => {
+  const r = e.target.closest('.res'); if (!r) return;
+  r.classList.toggle('open');
+  if (r.classList.contains('open')) reveal(r); else markOpen(r.closest('.pbody'));
+});
+
+pages.forEach((p, i) => {
+  const page = document.createElement('div');
+  page.className = 'page';
+  const inner = document.createElement('div');
+  inner.className = 'page-in';
+  const isLeft = i % 2 === 0;
+  let rh = '<span>&nbsp;</span>';
+  if (p.kind === 'concept' || p.kind === 'explore') rh = isLeft ? '<span>Chapter 3 · Matrices</span><span></span>' : `<span></span><span>${p.s.n} ${p.s.t}</span>`;
+  else if (p.kind === 'summary' || p.kind === 'ex' || p.kind === 'x') rh = isLeft ? '<span>Chapter 3 · Matrices</span><span></span>' : `<span></span><span>${XB.head(p)}</span>`;
+  inner.innerHTML = `<div class="rh">${rh}</div><div class="pbody"></div><div class="pfoot">${XB.foot(i, pages.length)}${XB.base + i + 1}</div>`;
+  const body = inner.querySelector('.pbody');
+  page.appendChild(inner);
+  book.appendChild(page);
+
+  if (p.kind === 'toc') {
+    body.innerHTML = XB.toc(sections, pages, 3, "Matrices");
+  } else if (p.kind === 'opener') {
+    body.innerHTML = OPENER;
+  } else if (p.kind === 'concept') {
+    const s = p.s;
+    body.innerHTML = `<h2 class="pt"><span class="pn">${s.n}</span>${s.t}</h2>${s.left}<div class="grow"></div><div data-q></div>`;
+    const f = body.querySelector('[data-fig]');
+    if (f && FIGS[s.fig]) { f.className = 'fig'; FIGS[s.fig](f); }
+    if (s.quick) quick(body.querySelector('[data-q]'), s.quick);
+  } else if (p.kind === 'explore') {
+    p.s.sim(body);
+    (p.s.more || []).forEach(q => { const d = document.createElement('div'); body.appendChild(d); quick(d, q); });
+  } else if (p.kind === 'summary') {
+    body.innerHTML = summaryHTML;
+  } else if (p.kind === 'ex') {
+    exercisePage(body, p.part);
+  } else if (p.kind === 'x') {
+    XB.render(body, p);
+  }
+  page.addEventListener('mousedown', e => { if (e.target.closest(STOP)) e.stopPropagation(); });
+  page.addEventListener('touchstart', e => { if (e.target.closest(STOP)) e.stopPropagation(); }, { passive: true });
+});
+
+const pageEls = [...book.querySelectorAll('.page')];
+window.bookNav = { kind: 'chapter', ch: '3', title: "Matrices", pageEls, kinds: pages.map(p => p.kind + (p.kind === 'ex' ? p.part : '')), xt: pages.map(p => p.t || ''), marks: XB.marks(pages), secs: sections.map(s => [s.n, s.t]) };
+const secGoals = SEC_GOALS;
+refreshContents = () => {
+  sections.forEach((s, k) => {
+    const t = pageEls[0].querySelector(`[data-tick="${k}"]`); if (!t) return;
+    const pg = 4 + 2 * k, seen = progress.visited[pg] || progress.visited[pg + 1];
+    t.textContent = secGoals[k] ? (secGoals[k].every(g => progress.goals[g]) ? '✓' : (seen ? '·' : '')) : (seen ? '✓' : '');
+  });
+  const q = pageEls[0].querySelector('[data-tick="q"]');
+  if (q) q.textContent = pages.some((p, k) => p.kind === 'ex' && progress.visited[k]) ? '✓' : '';
+};
+refreshContents();
+
+/* =====================================================================
+   Page-turn engine and sizing
+   ===================================================================== */
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const coarse = window.matchMedia('(pointer: coarse)').matches;
+const hashPage = (() => { const m = /^#p(\d+)$/.exec(location.hash); return m ? Math.min(Math.max(+m[1] - 1, 0), pages.length - 1) : 0; })();
+let pageFlip = null, flipState = 'read', fitW = 0, fitH = 0, fitTop = 0;
+
+/* size the book to the space it has (window, rotated phone or full screen) and fit one type size to every page */
+function layout() {
+const availW = wrap.clientWidth - 24;
+/* on phones (upright or turned) the site header scrolls away and the book fills the screen below its controls */
+const small = window.innerWidth < 700 || window.innerHeight < 560;
+const top = small ? $('.book-topbar').offsetHeight : Math.max(wrap.getBoundingClientRect().top + window.scrollY, 0);
+const availH = window.innerHeight - top - 14;
+/* two pages side by side only on a wide screen that is not taller than it is wide; otherwise one large page */
+const portrait = availW < 1076 || availH > availW;
+let pw, ph, fs;
+if (portrait) {
+  pw = Math.min(availW, 760); ph = Math.max(Math.min(availH, 1150), small ? 340 : 520);
+  fs = Math.max(14.5, Math.min(18.5, pw / 23, ph / 32));
+} else {
+  pw = Math.min(Math.floor(availW / 2), 960); ph = Math.max(Math.min(availH, 1240, Math.round(pw * 1.42)), 500);
+  fs = Math.max(14.5, Math.min(23, pw / 38, ph / 34));
+}
+fitW = wrap.clientWidth; fitH = window.innerHeight; fitTop = top;
+book.style.setProperty('--fs', fs.toFixed(2) + 'px');
+book.style.width = '100%';
+book.style.maxWidth = (portrait ? pw : pw * 2) + 'px';
+book.style.height = ph + 'px';
+/* one type size for the whole book: the largest at which every page fits, with a line to spare */
+{
+  const all = pageEls, core = pageEls.filter((_, i) => pages[i].kind !== 'x');   /* the extra pages never make the type smaller */
+  const need = (pg, f) => {
+    pg.style.cssText = `position:absolute;left:-9999px;top:0;visibility:hidden;width:${pw}px;height:${ph}px`;
+    const b = pg.querySelector('.pbody');
+    pg.querySelector('.page-in').style.fontSize = f + 'px';
+    const room = b.clientHeight; b.style.flex = 'none'; b.style.height = 'auto';
+    const r = b.scrollHeight / (room - f * 0.6);
+    b.style.flex = ''; b.style.height = ''; pg.style.cssText = '';
+    return r;
+  };
+  /* measure with every proof and solution closed, and diagrams at their base size */
+  book.classList.add('measuring');
+  all.forEach(pg => pg.querySelector('.page-in').style.removeProperty('--vzh'));
+  let f = fs * 1.1;
+  const floor = Math.min(fs * 0.8, 13.5);
+  while (f > floor && core.some(pg => need(pg, f) > 1)) f -= 0.1;
+  /* a very small screen: rather than overflow, the page grows a little taller than the screen */
+  while (ph < 1600 && all.some(pg => need(pg, f) > 1)) ph += 16;
+  book.style.height = ph + 'px';
+  all.forEach(pg => { pg.querySelector('.page-in').style.fontSize = f + 'px'; });
+  /* a page with room to spare lets its diagrams grow into it, keeping two lines free for answers that appear */
+  all.forEach(pg => {
+    if (!pg.querySelector('.vz')) return;
+    let h = 12.5;
+    const inn = pg.querySelector('.page-in');
+    while (h < 19) { inn.style.setProperty('--vzh', (h + 0.5) + 'em'); if (need(pg, f) > 0.94) break; h += 0.5; }
+    inn.style.setProperty('--vzh', h + 'em');
+  });
+  book.classList.remove('measuring');
+}
+
+return { pw, ph, portrait, availW };
+}
+
+function build(start) {
+  const { pw, ph, portrait, availW } = layout();
+  pageFlip = new St.PageFlip(book, {
+    width: pw, height: ph, size: 'stretch',
+    /* in single-page mode the minimum must exceed half the available width, or the library shows two narrow pages */
+    minWidth: portrait ? Math.min(pw, Math.ceil(availW / 2) + 1) : Math.floor(pw * 0.9), maxWidth: pw,
+    minHeight: 300, maxHeight: ph,
+    usePortrait: true, showCover: false, autoSize: true,
+    mobileScrollSupport: true, disableFlipByClick: true, showPageCorners: false,
+    flippingTime: reduce ? 350 : 850, maxShadowOpacity: 0.45, startPage: start,
+  });
+  pageFlip.loadFromHTML(pageEls);
+  /* the library turns a page by faking a tap on a page corner; on one-page (phone) screens the back corner lies off the page,
+     so the no-turn-on-tap guard dropped every backward turn and left a backward jump half done. Lift the guard for deliberate turns only. */
+  ['flipNext', 'flipPrev', 'flip'].forEach(k => {
+    const f = pageFlip[k].bind(pageFlip);
+    pageFlip[k] = (...a) => { if (k !== 'flip' && XB.edge(k, pages.length, pageFlip.getCurrentPageIndex(), pageFlip.getOrientation() === 'landscape')) return; const s = pageFlip.getSettings(); s.disableFlipByClick = false; try { f(...a); } finally { s.disableFlipByClick = true; } };
+  });
+  window.pageFlip = pageFlip;
+  flipState = 'read';
+  pageFlip.on('flip', e => onPage(e.data));
+  pageFlip.on('changeOrientation', () => { sideClasses(); onPage(pageFlip.getCurrentPageIndex()); });
+  pageFlip.on('changeState', e => { flipState = e.data; });
+  sideClasses();
+  onPage(pageFlip.getCurrentPageIndex());
+}
+
+/* re-fit in place, keeping the open page and every activity as it is (a reload would also leave full screen) */
+function rebuild() {
+  if (flipState !== 'read') { setTimeout(rebuild, 300); return; }
+  const cur = pageFlip.getCurrentPageIndex();
+  pageFlip.destroy();
+  book = document.createElement('div'); book.id = 'book';
+  wrap.appendChild(book);
+  pageEls.forEach(el => { el.removeAttribute('style'); el.className = 'page'; book.appendChild(el); });
+  build(cur);
+}
+
+function sideClasses() {
+  const land = pageFlip.getOrientation() === 'landscape';
+  pageEls.forEach((el, i) => { el.classList.toggle('left', land && i % 2 === 0); el.classList.toggle('right', !land || i % 2 === 1); });
+}
+function onPage(i) {
+  const n = pages.length, land = pageFlip.getOrientation() === 'landscape';
+  const l = land ? i - (i % 2) : i;
+  $('#pageCounter').textContent = XB.count(l, land, n);
+  [l, land ? l + 1 : l].forEach(k => { if (k < n) progress.visited[k] = true; });
+  save(); refreshContents();
+  history.replaceState(null, '', '#p' + (i + 1));
+  if (window.bookNav && bookNav.onPage) bookNav.onPage(i);
+}
+build(hashPage);
+
+$('#btnNext').addEventListener('click', () => pageFlip.flipNext('bottom'));
+$('#btnPrev').addEventListener('click', () => pageFlip.flipPrev('bottom'));
+$('#btnToc').addEventListener('click', () => pageFlip.flip(0, 'bottom'));
+wrap.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) pageFlip.flip(+g.dataset.go, 'bottom'); });
+document.addEventListener('keydown', e => {
+  if ((e.target.closest && e.target.closest('input, textarea, select')) || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFull(); return; }
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); pageFlip.flipNext('bottom'); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); pageFlip.flipPrev('bottom'); }
+  else if (e.key === 'Home') { e.preventDefault(); pageFlip.flip(0, 'bottom'); }
+});
+
+function canScroll(t, dy) {
+  for (let n = t; n && n !== wrap; n = n.parentElement) {
+    if (n.scrollHeight > n.clientHeight + 2) {
+      const oy = getComputedStyle(n).overflowY;
+      if ((oy === 'auto' || oy === 'scroll') && ((dy > 0 && n.scrollTop + n.clientHeight < n.scrollHeight - 1) || (dy < 0 && n.scrollTop > 0))) return true;
+    }
+  }
+  return false;
+}
+let wheelAcc = 0, wheelLock = 0;
+wrap.addEventListener('wheel', e => {
+  if (e.ctrlKey) return;
+  const d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+  if (canScroll(e.target, d)) return;
+  e.preventDefault();
+  const now = Date.now();
+  if (now < wheelLock || flipState !== 'read') { wheelAcc = 0; return; }
+  wheelAcc += d;
+  if (Math.abs(wheelAcc) > 40) { wheelAcc > 0 ? pageFlip.flipNext('bottom') : pageFlip.flipPrev('bottom'); wheelAcc = 0; wheelLock = now + (reduce ? 450 : 1000); }
+}, { passive: false });
+
+/* when the window, the phone's orientation or full screen changes the space, fit the book again */
+let rT;
+function refit(force) {
+  clearTimeout(rT);
+  rT = setTimeout(() => {
+    const hTol = coarse && !force ? 140 : 24;   /* phone address bars change the height while scrolling */
+    const small = window.innerWidth < 700 || window.innerHeight < 560;
+    const top = small ? $('.book-topbar').offsetHeight : Math.max(wrap.getBoundingClientRect().top + window.scrollY, 0);
+    if (force || Math.abs(wrap.clientWidth - fitW) > 24 || Math.abs(window.innerHeight - fitH) > hTol || Math.abs(top - fitTop) > 8) rebuild();
+  }, 250);
+}
+window.addEventListener('resize', () => refit(false));
+/* the site header can settle a moment after the book (web fonts); check once more */
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => refit(false));
+window.addEventListener('load', () => refit(false));
+/* on a phone, open with the book's controls at the top of the screen */
+if (window.innerWidth < 700 || window.innerHeight < 560) requestAnimationFrame(() => $('.book-topbar').scrollIntoView({ block: 'start', behavior: 'instant' }));
+window.addEventListener('orientationchange', () => refit(true));
+
+/* full screen: the book takes the whole screen; where the browser has no full-screen mode (iPhone), the site header is hidden instead */
+const root = document.documentElement;
+const fsOn = () => document.fullscreenElement || document.webkitFullscreenElement;
+const btnFull = $('#btnFull');
+function setFocus(on) {
+  document.body.classList.toggle('focus', on);
+  btnFull.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+  btnFull.title = on ? 'Exit full screen (F or Esc)' : 'Full screen (F)';
+  if (on) window.scrollTo(0, 0);
+  refit(true);
+}
+function toggleFull() {
+  if (document.body.classList.contains('focus')) {
+    if (fsOn()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else setFocus(false);
+  } else {
+    setFocus(true);
+    const req = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (req) { const p = req.call(root); if (p && p.catch) p.catch(() => {}); }
+  }
+}
+btnFull.addEventListener('click', toggleFull);
+['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => { if (!fsOn() && document.body.classList.contains('focus')) setFocus(false); else refit(true); }));
+})();
+</script>
+<script src="assets/js/intmath-nav.js?v=3fd6104bb6"></script>
+<i id="bookEnd" hidden></i>
+</body>
+</html>

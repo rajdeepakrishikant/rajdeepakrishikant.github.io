@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Revision, Notation and Glossary | Mathematics Class XII | Dr. Rishikant Rajdeepak</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KFVC3ZDESG"></script>
+  <script>
+    window['ga-disable-G-KFVC3ZDESG'] = /[?&]ghost\b/.test(location.search);   /* the hidden copy used for a page turn is not a visit */
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KFVC3ZDESG');
+  </script>
+
+  <link rel="expect" href="#bookEnd" blocking="render" />   <!-- show the page only once the book is built -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+
+  <style>
+    :root { --ink: #0F172A; --ink2: #334155; --mut: #64748B; --paper: #FFFDF8; --desk: #EDE6D6; --rule: #E6DCC4; --rh: #9A8458;
+            --gold: #D97706; --goldd: #B45309; --golds: #FDF0CF; --navy: #1E3A8A; --serif: Georgia, 'Times New Roman', serif; }
+    body.mbook { background: var(--desk); margin: 0; }
+    .book-topbar { max-width: 1600px; margin: 0 auto; padding: 6px 14px; height: 40px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .crumb { font-size: 0.86rem; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .crumb a { color: var(--goldd); text-decoration: none; font-weight: 700; }
+    .crumb b { color: var(--ink); }
+    .book-ctrls { display: flex; align-items: center; gap: 6px; flex: none; }
+    .bk-btn { cursor: pointer; border: 1px solid #CDBF9F; background: var(--paper); color: var(--ink); padding: 4px 11px; border-radius: 6px; font-size: 0.86rem; font-weight: 700; line-height: 1.2; font-family: inherit; }
+    .bk-btn:hover { background: var(--golds); border-color: var(--gold); }
+    .bk-count { font-size: 0.86rem; font-weight: 700; color: var(--ink); min-width: 68px; text-align: center; }
+    #bookWrap { display: flex; justify-content: center; padding: 0 12px 14px; overflow: hidden; overflow: clip; }   /* a turning page must never widen the document: a tablet would zoom out */
+    #book { margin: 0 auto; transition: transform .7s ease; }
+    @media (prefers-reduced-motion: reduce) { #book { transition: none; } }
+
+    .page { background: var(--paper); color: var(--ink); overflow: hidden; font-size: var(--fs, 17px); }
+    .page.left  { background: linear-gradient(to left,  rgba(110,86,40,0.15), rgba(110,86,40,0) 5%), var(--paper); }
+    .page.right { background: linear-gradient(to right, rgba(110,86,40,0.15), rgba(110,86,40,0) 5%), var(--paper); }
+    .page.hard { background: transparent; }
+    .page.hard [data-cover] { height: 100%; }
+    .page.hard .bc { aspect-ratio: auto; height: 100%; border-radius: 3px 12px 12px 3px; }
+    .page-in { height: 100%; display: flex; flex-direction: column; padding: 1.1em 2.2em 0.6em; box-sizing: border-box; }
+    .pbody { flex: 1; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: #D9CDB0 transparent; }
+    .pfoot { font-size: 0.72em; color: var(--rh); padding-top: 0.3em; flex: none; text-align: center; letter-spacing: 0.1em; }
+
+    /* phones: the site header scrolls away, as in the chapters */
+    @media (max-width: 699px), (max-height: 559px) { .site-header { position: static !important; } }
+
+    /* title page */
+    .tp { height: 100%; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+    .tp-k { font-family: ui-monospace, Consolas, monospace; font-size: 0.8em; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #1D4ED8; }
+    .tp-t { font-family: var(--serif); font-size: 2.6em; font-weight: 600; color: var(--ink); margin: 0.2em 0 0.1em; line-height: 1.05; }
+    .tp-r { width: 3.5em; height: 3px; border-radius: 2px; background: #BFDBFE; margin: 0.9em auto 1.6em; }
+    .tp-a { font-family: var(--serif); font-size: 1.2em; color: var(--ink); }
+    .tp-af { font-size: 0.86em; color: var(--ink2); line-height: 1.55; margin-top: 0.4em; }
+
+    /* preface */
+    .ph { font-family: var(--serif); font-size: 1.9em; font-weight: 700; color: var(--ink); margin: 0.2em 0 0.6em; }
+    .pre p { font-family: var(--serif); font-size: 1em; line-height: 1.68; color: var(--ink2); margin: 0 0 0.8em; text-align: justify; hyphens: auto; }
+    .pre p:first-of-type::first-letter { float: left; font-size: 3.1em; line-height: 0.85; padding: 0.06em 0.08em 0 0; color: var(--goldd); font-weight: 700; }
+    .ack-h { font-family: var(--serif); font-weight: 700; font-size: 1.05em; color: var(--ink); margin: 1em 0 0.3em; }
+    .pre p.ack { margin-bottom: 0.4em; }
+    .sig { text-align: right; font-family: var(--serif); font-style: italic; color: var(--ink); margin-top: 1em; line-height: 1.5; }
+    .sig small { display: block; font-style: normal; font-size: 0.8em; color: var(--mut); }
+    .tag { font-size: 0.7em; font-weight: 800; color: #1E3A8A; background: #DCE5F7; border-radius: 0.3em; padding: 0.05em 0.4em; font-family: system-ui, sans-serif; letter-spacing: 0.05em; }
+
+    /* contents: a list of chapters; the arrow opens the sections of one chapter */
+    .ch { border-bottom: 1px solid #E2D8C3; }
+    .ch-r { display: flex; align-items: center; gap: 0.3em; }
+    .ch-h { flex: 1; display: flex; align-items: baseline; gap: 0.5em; text-decoration: none; color: var(--ink); padding: 0.42em 0.3em; border-radius: 0.35em; }
+    .ch-h:hover { background: var(--golds); }
+    .ch-n { font-family: var(--serif); font-size: 1.35em; font-weight: 700; color: var(--gold); min-width: 1.3em; }
+    .ch-t { font-family: var(--serif); font-size: 1.08em; font-weight: 700; flex: 1; }
+    .ch-b { flex: none; width: 2.4em; height: 2.4em; display: grid; place-items: center; border: 0; background: none; border-radius: 0.35em; color: var(--goldd); font: inherit; cursor: pointer; }
+    .ch-b:hover { background: var(--golds); }
+    .ch-b svg { width: 1em; height: 1em; transition: transform 0.2s; }
+    .ch-b[aria-expanded="true"] svg { transform: rotate(180deg); }
+    .ch-h:focus-visible, .ch-b:focus-visible, .secs a:focus-visible { outline: 2px solid var(--goldd); outline-offset: -2px; }
+    .secs { list-style: none; margin: 0; padding: 0 0 0.6em 2.15em; }
+    .secs[hidden] { display: none; }
+    .secs li { font-size: 0.9em; line-height: 1.5; }
+    .secs .sn { min-width: 2.3em; color: var(--mut); flex: none; }
+    .secs a { color: var(--ink2); text-decoration: none; display: flex; gap: 0.55em; padding: 0.06em 0; border-radius: 0.25em; }
+    .secs a:hover { color: var(--ink); background: var(--golds); }
+    @media (prefers-reduced-motion: reduce) { .ch-b svg { transition: none; } }
+
+    /* notation and glossary */
+    .bm-ch { font-family: system-ui, sans-serif; font-size: 0.68em; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--goldd); margin: 0 0 0.4em; }
+    .ntab { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+    .ntab td { padding: 0.24em 0.35em; border-bottom: 1px solid #E2D8C3; vertical-align: baseline; color: var(--ink2); line-height: 1.4; }
+    .ntab td:first-child { font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif; font-size: 1.08em; color: var(--ink); white-space: nowrap; }
+    .ntab td:last-child, .gl .gs { text-align: right; white-space: nowrap; }
+    .bm a { color: var(--goldd); text-decoration: none; font-weight: 700; font-size: 0.9em; }
+    .bm a:hover { text-decoration: underline; }
+    .gl { list-style: none; margin: 0; padding: 0; font-size: 0.9em; }
+    .gl li { display: flex; gap: 0.5em; align-items: baseline; padding: 0.2em 0.35em; border-bottom: 1px solid #E2D8C3; line-height: 1.4; color: var(--ink2); }
+    .gl b { color: var(--ink); white-space: nowrap; }
+    .gl .gd { flex: 1; }
+    .bm-links { margin-top: 0.8em; font-size: 0.86em; color: var(--mut); }
+    .bm-links button { font: inherit; font-weight: 700; color: var(--goldd); background: none; border: 0; padding: 0.1em 0.3em; cursor: pointer; border-radius: 0.25em; }
+    .bm-links button:hover { background: var(--golds); }
+
+    /* back cover */
+    .back { height: 100%; position: relative; border-radius: 12px 3px 3px 12px; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 12% 12%; box-sizing: border-box; text-align: center;
+            border: 1px solid #BFDBFE; box-sizing: border-box; background: radial-gradient(circle at 22% 22%, rgba(255,255,255,.85) 0, transparent 55%), linear-gradient(200deg, #EFF6FF 0%, #F5F3FF 100%); }
+    
+    .back p { font-family: var(--serif); font-size: 1.02em; line-height: 1.65; color: var(--ink2); margin: 0 0 1em; }
+    .go { display: inline-block; margin-top: 0.4em; background: #1D4ED8; color: #fff; text-decoration: none; font-weight: 700; border-radius: 0.5em; padding: 0.5em 1.1em; font-size: 0.95em; position: relative; z-index: 2; }
+    .go:hover { background: #1E40AF; }
+
+    @media (max-width: 899px) { .page-in { padding: 0.9em 1.3em 0.5em; } }
+
+    /* rows that run on from page to page */
+    .br { display: flex; gap: 0.7em; align-items: baseline; padding: 0.2em 0.35em; border-bottom: 1px solid #E2D8C3; line-height: 1.4; color: var(--ink2); font-size: 0.92em; }
+    .br .s { font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif; font-size: 1.06em; color: var(--ink); flex: 0 0 29%; }
+    .br b { color: var(--ink); } .br .d { flex: 1; } .br a { flex: none; color: var(--goldd); text-decoration: none; font-weight: 700; font-size: 0.92em; }
+    .br a:hover { text-decoration: underline; }
+    .bh { font-size: 0.7em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); padding: 0.9em 0.5em 0.25em; }
+    .fm { display: block; padding: 0.22em 0.35em; font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif; font-size: 1.02em; color: var(--ink); line-height: 1.45; border-bottom: 1px solid #F0E8D6; }
+    .bp { line-height: 1.6; color: var(--ink2); margin: 0 0 0.7em; } .bp a { color: var(--goldd); }
+    .pn { float: right; }
+  </style>
+<script src="assets/js/copy-guard.js?v=6950c47261"></script>
+</head>
+
+<body class="mbook">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="site-brand">
+        <a href="index.html" class="site-title">Dr. Rishikant Rajdeepak</a>
+      </div>
+      <nav class="main-nav site-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="teaching.html" class="active">Teaching</a></li>
+          <li><a href="activities.html">Activities</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="book-topbar">
+    <div class="crumb"><a href="teaching.html">Teaching</a> &rsaquo; <a href="intermediate-maths-12.html#contents">Mathematics Class XII</a> &rsaquo; <b>Back of the book</b></div>
+    <div class="book-ctrls">
+      <button class="bk-btn" id="btnToc" aria-label="Go to contents">Contents</button>
+      <button class="bk-btn" id="btnPrev" aria-label="Previous page">&larr;</button>
+      <span class="bk-count" id="pageCounter" aria-live="polite"></span>
+      <button class="bk-btn" id="btnNext" aria-label="Next page">&rarr;</button>
+    </div>
+  </div>
+
+  <div id="bookWrap"><div id="book"></div></div>
+
+<script src="assets/js/intmath12-book.js?v=bf4504fe97"></script>
+<script src="assets/js/intmath-x.js?v=b278d7fc82"></script>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s), T = XB.T, BOOK = window.INTMATH_BOOK || [];
+const CH = n => BOOK.find(b => b.n === n) || { f: 'intermediate-maths-12.html', t: '', marks: [] };
+
+/* ---------------------------------------------------------------------
+   Symbols and terms, each with the section that explains it:
+   'c.n' is section n of chapter c, 'c.g' its pages Going further
+   --------------------------------------------------------------------- */
+const V = s => `<b>${s}</b>`;
+const NOTATIONS = [
+  [['(a, b) ∈ R', 'a is related to b by R', '1.1'], ['[a]', 'equivalence class of a', '1.6'], ['f : A → B', 'function from A to B', '1.7'], ['g ∘ f', 'composite: first f, then g', '1.9'], ['f<sup>−1</sup>', 'inverse of f', '1.10']],
+  [['sin<sup>−1</sup>x', 'inverse sine, with values in [−π/2, π/2]', '2.2'], ['cos<sup>−1</sup>x', 'inverse cosine, with values in [0, π]', '2.3'], ['tan<sup>−1</sup>x', 'inverse tangent, with values in (−π/2, π/2)', '2.4'], ['cot<sup>−1</sup>, sec<sup>−1</sup>, cosec<sup>−1</sup>', 'the other inverse functions', '2.5']],
+  [['[a<sub>ij</sub>]<sub>m × n</sub>', 'matrix of m rows and n columns', '3.1'], ['I, O', 'identity matrix, zero matrix', '3.2'], ['A′, A<sup>T</sup>', 'transpose of A', '3.6'], ['A<sup>−1</sup>', 'inverse of A', '3.7']],
+  [['|A|, det A', 'determinant of A', '4.1'], ['M<sub>ij</sub>, A<sub>ij</sub>', 'minor and cofactor of a<sub>ij</sub>', '4.3'], ['adj A', 'adjoint of A', '4.6']],
+  [['f′(x), dy/dx', 'derivative', '5.3'], ['e, log x', 'base of natural logarithms; logarithm to base e', '5.7'], ['f″(x), d<sup>2</sup>y/dx<sup>2</sup>', 'second derivative', '5.10']],
+  [['dA/dt', 'rate of change of A with time', '6.1'], ['f′(c) = 0', 'c is a critical point of f', '6.5']],
+  [['∫ f(x) dx', 'indefinite integral of f', '7.1'], ['C', 'constant of integration', '7.1'], ['∫<sub>a</sub><sup>b</sup> f(x) dx', 'definite integral from a to b', '7.6'], ['[F(x)]<sub>a</sub><sup>b</sup>', 'F(b) − F(a)', '7.7']],
+  [['A', 'area of a region', '8.1'], ['V', 'volume of a solid of revolution', '8.6']],
+  [['y′, y″', 'dy/dx, d<sup>2</sup>y/dx<sup>2</sup>', '9.1'], ['C, C<sub>1</sub>, C<sub>2</sub>', 'arbitrary constants', '9.2'], ['I.F.', 'integrating factor e<sup>∫P dx</sup>', '9.5']],
+  [[`${V('a')}, ${V('AB')}`, 'a vector; the vector from A to B', '10.1'], [`|${V('a')}|`, 'magnitude of a', '10.1'], [`${V('i')}, ${V('j')}, ${V('k')}`, 'unit vectors along the axes', '10.1'], [`${V('a')} · ${V('b')}`, 'scalar (dot) product', '10.4'], [`${V('a')} × ${V('b')}`, 'vector (cross) product', '10.5']],
+  [['l, m, n', 'direction cosines of a line', '11.1'], ['a, b, c', 'direction ratios of a line', '11.1'], [`${V('r')} = ${V('a')} + λ${V('b')}`, 'line through a, parallel to b', '11.2'], ['d', 'shortest distance between two lines', '11.4']],
+  [['Z = ax + by', 'objective function', '12.1'], ['x, y ≥ 0', 'non-negative constraints', '12.1']],
+  [['P(A | B)', 'probability of A given B', '13.1'], ['X', 'random variable', '13.4'], ['E(X), μ', 'mean (expectation) of X', '13.5'], ['Var(X), σ', 'variance and standard deviation of X', '13.5']],
+];
+const GLOSSARY = [
+  ['Reflexive relation', '(a, a) ∈ R for every a.', '1.2'], ['Symmetric relation', '(a, b) ∈ R gives (b, a) ∈ R.', '1.3'], ['Transitive relation', '(a, b) and (b, c) in R give (a, c) ∈ R.', '1.4'],
+  ['Equivalence relation', 'a relation that is reflexive, symmetric and transitive.', '1.5'], ['Equivalence class', 'all elements related to a given one; the classes split the set.', '1.6'],
+  ['One-one (injective)', 'different inputs give different outputs.', '1.7'], ['Onto (surjective)', 'every element of the codomain is an output.', '1.8'], ['Bijective', 'one-one and onto; exactly the invertible functions.', '1.10'],
+  ['Composition', 'g ∘ f applies f, then g.', '1.9'], ['Principal value', 'the value of an inverse trigonometric function in its chosen range.', '2.6'],
+  ['Matrix', 'a rectangular array of numbers.', '3.1'], ['Square matrix', 'a matrix with as many rows as columns.', '3.2'], ['Diagonal matrix', 'a square matrix with zeros off the main diagonal.', '3.2'],
+  ['Symmetric matrix', 'A′ = A.', '3.6'], ['Skew-symmetric matrix', 'A′ = −A; its diagonal is zero.', '3.6'], ['Invertible matrix', 'A with some B such that AB = BA = I.', '3.7'],
+  ['Determinant', 'a number attached to a square matrix; it measures how the matrix scales area or volume.', '4.1'], ['Minor', 'the determinant left after deleting the row and column of an element.', '4.3'],
+  ['Cofactor', 'the minor with the sign (−1)<sup>i + j</sup>.', '4.3'], ['Adjoint', 'the transpose of the matrix of cofactors.', '4.6'], ['Singular matrix', 'a square matrix with determinant 0; it has no inverse.', '4.6'],
+  ['Consistent system', 'a system of equations with at least one solution.', '4.7'], ['Continuous function', 'one whose limit at each point equals its value there.', '5.1'],
+  ['Differentiable', 'having a derivative at the point; it implies continuity.', '5.3'], ['Implicit function', 'y given by an equation in x and y rather than by a formula.', '5.6'],
+  ['Critical point', 'a point where f′ is zero or does not exist.', '6.5'], ['Increasing function', 'x<sub>1</sub> &lt; x<sub>2</sub> gives f(x<sub>1</sub>) ≤ f(x<sub>2</sub>); strictly if &lt;.', '6.3'],
+  ['Local maximum', 'a value larger than all nearby values.', '6.5'], ['Absolute maximum', 'the largest value on the whole interval.', '6.7'],
+  ['Antiderivative', 'F with F′ = f.', '7.1'], ['Partial fractions', 'writing a rational function as a sum of simpler fractions.', '7.4'], ['Definite integral', 'the limit of sums of strips, the signed area under a graph.', '7.6'],
+  ['Fundamental theorem of calculus', 'differentiation undoes integration: ∫<sub>a</sub><sup>b</sup> f = F(b) − F(a).', '7.7'], ['Solid of revolution', 'the solid swept out by turning a region about an axis.', '8.6'],
+  ['Order of a differential equation', 'the highest derivative it contains.', '9.1'], ['Degree', 'the power of the highest derivative, when the equation is a polynomial in the derivatives.', '9.1'],
+  ['General solution', 'a family of solutions with arbitrary constants.', '9.2'], ['Particular solution', 'the member of the family fixed by given conditions.', '9.2'], ['Homogeneous equation', 'dy/dx = F(y/x).', '9.4'],
+  ['Vector', 'a quantity with magnitude and direction.', '10.1'], ['Unit vector', 'a vector of length 1.', '10.1'], ['Position vector', 'the vector from the origin to a point.', '10.1'],
+  ['Scalar product', 'a · b = |a||b| cos θ.', '10.4'], ['Projection', 'the length of the shadow of a on the line of b: a · b/|b|.', '10.4'], ['Vector product', 'a × b, perpendicular to both, of length |a||b| sin θ.', '10.5'],
+  ['Direction cosines', 'the cosines of the angles a line makes with the axes.', '11.1'], ['Skew lines', 'lines in space that neither meet nor are parallel.', '11.4'],
+  ['Objective function', 'the linear expression to be made largest or smallest.', '12.1'], ['Constraint', 'a linear inequality the variables must satisfy.', '12.1'], ['Feasible region', 'the set of points satisfying every constraint.', '12.2'],
+  ['Optimal solution', 'a feasible point at which the objective is best.', '12.2'], ['Corner point', 'a vertex of the feasible region.', '12.3'], ['Unbounded region', 'a feasible region that cannot be enclosed in a circle.', '12.4'],
+  ['Conditional probability', 'P(A | B) = P(A ∩ B)/P(B).', '13.1'], ['Independent events', 'P(A ∩ B) = P(A)P(B).', '13.2'], ['Partition', 'events that never overlap and together fill the sample space.', '13.3'],
+  ['Bayes’ theorem', 'turns P(A | E<sub>i</sub>) into P(E<sub>i</sub> | A).', '13.3'], ['Random variable', 'a number attached to each outcome.', '13.4'], ['Probability distribution', 'the values of a random variable with their probabilities.', '13.4'],
+  ['Expectation', 'E(X) = Σ x<sub>i</sub>p<sub>i</sub>, the long-run average.', '13.5'], ['Variance', 'E[(X − μ)<sup>2</sup>], the mean squared distance from the mean.', '13.5'],
+];
+GLOSSARY.sort((a, b) => a[0].localeCompare(b[0]));
+const secRef = s => { const [c, n] = s.split('.'), b = CH(+c); if (n === 'g') { const m = b.marks.find(x => x[0] === 'Going further'); return ['Ch ' + c, `${b.f}#p${(m ? m[1] : 0) + 1}`]; } return [`${c}.${n}`, `${b.f}#p${2 * +n + 3}`]; };
+const sec = s => { const [l, h] = secRef(s); return `<a href="${h}">${l}</a>`; };
+
+const FORMULAS = [
+  ['Reflexive: $(a, a) ∈ R$; symmetric: $(a, b) ∈ R ⇒ (b, a) ∈ R$', 'Transitive: $(a, b), (b, c) ∈ R ⇒ (a, c) ∈ R$', 'One-one: $f(x_{1}) = f(x_{2}) ⇒ x_{1} = x_{2}$', '$(g ∘ f)(x) = g(f(x))$; f is invertible exactly when it is one-one and onto'],
+  ['$sin^{−1} : [−1, 1] → [−π/2, π/2]$; $cos^{−1} : [−1, 1] → [0, π]$', '$tan^{−1} : R → (−π/2, π/2)$', '$sin^{−1}(−x) = −sin^{−1}x$; $cos^{−1}(−x) = π − cos^{−1}x$', '$sin^{−1}x + cos^{−1}x = π/2$; $tan^{−1}x + cot^{−1}x = π/2$', '$tan^{−1}x + tan^{−1}y = tan^{−1}((x + y)/(1 − xy))$ for $xy &lt; 1$'],
+  ['$(AB)_{ij} = Σ_{k} a_{ik}b_{kj}$; in general $AB ≠ BA$', '$(A′)′ = A$; $(AB)′ = B′A′$', '$A = (A + A′)/2 + (A − A′)/2$: symmetric plus skew-symmetric', '$(AB)^{−1} = B^{−1}A^{−1}$'],
+  ['Order 2: rows $(a, b)$, $(c, d)$ give $ad − bc$', '$A_{ij} = (−1)^{i + j}M_{ij}$; $|A| = Σ_{j} a_{ij}A_{ij}$ along any row', 'Triangle: $(1/2)|x_{1}(y_{2} − y_{3}) + x_{2}(y_{3} − y_{1}) + x_{3}(y_{1} − y_{2})|$', '$A^{−1} = (adj A)/|A|$ for $|A| ≠ 0$; $AX = B ⇒ X = A^{−1}B$', '$|AB| = |A||B|$; $|kA| = k^{n}|A|$ for order n'],
+  ['Continuous at c: $lim_{x→c} f(x) = f(c)$', 'Chain rule: $dy/dx = (dy/du)(du/dx)$', '$(sin^{−1}x)′ = 1/√(1 − x^{2})$; $(tan^{−1}x)′ = 1/(1 + x^{2})$', '$(e^{x})′ = e^{x}$; $(log x)′ = 1/x$; $(a^{x})′ = a^{x} log a$', 'Parametric: $dy/dx = (dy/dt)/(dx/dt)$'],
+  ['Increasing where $f′(x) &gt; 0$; decreasing where $f′(x) &lt; 0$', 'Local maximum if $f′(c) = 0$ and $f″(c) &lt; 0$; minimum if $f″(c) &gt; 0$', 'On $[a, b]$ compare f at the critical points and at a and b', 'Tangent: $y − y_{1} = f′(x_{1})(x − x_{1})$'],
+  ['$∫x^{n} dx = x^{n + 1}/(n + 1) + C$ for $n ≠ −1$; $∫dx/x = log|x| + C$', '$∫dx/(x^{2} + a^{2}) = (1/a)tan^{−1}(x/a) + C$', '$∫dx/√(a^{2} − x^{2}) = sin^{−1}(x/a) + C$', '$∫dx/(x^{2} − a^{2}) = (1/(2a))log|(x − a)/(x + a)| + C$', 'By parts: $∫uv dx = u∫v dx − ∫(u′∫v dx) dx$', '$∫_{a}^{b} f(x) dx = F(b) − F(a)$ where $F′ = f$', '$∫_{0}^{a} f(x) dx = ∫_{0}^{a} f(a − x) dx$'],
+  ['Under $y = f(x) ≥ 0$: $∫_{a}^{b} y dx$; against the y-axis: $∫_{c}^{d} x dy$', 'Between curves, $f ≥ g$: $∫_{a}^{b} (f(x) − g(x)) dx$', 'Circle $πr^{2}$; ellipse $πab$', 'Solid of revolution: $V = ∫_{a}^{b} πy^{2} dx$'],
+  ['Separable: $dy/dx = g(x)h(y) ⇒ ∫dy/h(y) = ∫g(x) dx$', 'Homogeneous: put $y = vx$', 'Linear $dy/dx + Py = Q$: $y · I.F. = ∫Q · I.F. dx + C$, with $I.F. = e^{∫P dx}$'],
+  ['$|<b>a</b>| = √(a_{1}^{2} + a_{2}^{2} + a_{3}^{2})$', 'Section formula: $(m<b>b</b> + n<b>a</b>)/(m + n)$', '$<b>a</b> · <b>b</b> = |<b>a</b>||<b>b</b>| cos θ = a_{1}b_{1} + a_{2}b_{2} + a_{3}b_{3}$', '$|<b>a</b> × <b>b</b>| = |<b>a</b>||<b>b</b>| sin θ$, the area of the parallelogram'],
+  ['$l^{2} + m^{2} + n^{2} = 1$', 'Line: $<b>r</b> = <b>a</b> + λ<b>b</b>$; $(x − x_{1})/a = (y − y_{1})/b = (z − z_{1})/c$', '$cos θ = |<b>b</b>_{1} · <b>b</b>_{2}|/(|<b>b</b>_{1}||<b>b</b>_{2}|)$', '$d = |(<b>a</b>_{2} − <b>a</b>_{1}) · (<b>b</b>_{1} × <b>b</b>_{2})|/|<b>b</b>_{1} × <b>b</b>_{2}|$'],
+  ['Bounded region: the optimum is at a corner point', 'Unbounded: M is the maximum only if $ax + by &gt; M$ misses the region'],
+  ['$P(A | B) = P(A ∩ B)/P(B)$; $P(A ∩ B) = P(A)P(B | A)$', 'Independent: $P(A ∩ B) = P(A)P(B)$', '$P(E_{i} | A) = P(E_{i})P(A | E_{i})/Σ_{j} P(E_{j})P(A | E_{j})$', '$E(X) = Σx_{i}p_{i}$; $Var(X) = E(X^{2}) − [E(X)]^{2}$'],
+];
+
+/* problems that need more than one chapter */
+const REVISION = [
+  ['Chapters 1 to 4', [
+    { q: 'A is the matrix with rows $(cos θ, −sin θ)$ and $(sin θ, cos θ)$. Show that it is invertible for every θ, and that $A^{−1} = A′$.', s: ['$|A| = cos^{2}θ + sin^{2}θ = 1 ≠ 0$.', 'The cofactors give $adj A$ = rows $(cos θ, sin θ)$, $(−sin θ, cos θ)$, which is $A′$.', 'So $A^{−1} = adj A/|A| = A′$: A turns the plane through θ, and $A′$ turns it back.'] },
+    { q: 'Solve $tan^{−1} 2x + tan^{−1} 3x = π/4$.', s: ['$(2x + 3x)/(1 − 6x^{2}) = 1$, so $6x^{2} + 5x − 1 = 0$: $x = 1/6$ or $x = −1$.', 'At $x = −1$ both terms are negative, so the sum cannot be $π/4$.', '$x = 1/6$.'] },
+    { q: 'For which k does the system $x + y + z = 1$, $x + 2y + 3z = 2$, $x + 4y + kz = 4$ have exactly one solution?', s: ['The determinant of the coefficients is $1(2k − 12) − 1(k − 3) + 1(4 − 2) = k − 7$.', 'Exactly one solution when $k ≠ 7$.'] },
+    { q: 'On the set of $2 × 2$ matrices, A R B when $|A| = |B|$. Show that R is an equivalence relation, and describe the class of I.', s: ['Equality of numbers is reflexive, symmetric and transitive, so R is too.', 'The class of I is every matrix with determinant 1: the maps that keep area and orientation.'] }]],
+  ['Chapters 5 to 9', [
+    { q: 'Show that $y = e^{x} sin x$ satisfies $y″ − 2y′ + 2y = 0$.', s: ['$y′ = e^{x}(sin x + cos x)$, $y″ = 2e^{x} cos x$.', '$2e^{x} cos x − 2e^{x}(sin x + cos x) + 2e^{x} sin x = 0$.'] },
+    { q: 'The tangent to $y = x^{2}$ at (1, 1) meets the x-axis at A. Find the area between the curve, the tangent and the x-axis.', s: ['The tangent is $y = 2x − 1$; A is $(1/2, 0)$.', 'Area under the curve from 0 to 1 is $1/3$; the triangle under the tangent has area $(1/2)(1/2)(1) = 1/4$.', 'The area is $1/3 − 1/4 = 1/12$.'] },
+    { q: 'Find $∫_{0}^{π/2} sin x/(sin x + cos x) dx$.', s: ['Replace x by $π/2 − x$: the same integral equals $∫_{0}^{π/2} cos x/(sin x + cos x) dx$.', 'Adding, $2I = ∫_{0}^{π/2} 1 dx = π/2$, so $I = π/4$.'] },
+    { q: 'Water leaves a tank so that the depth h satisfies $dh/dt = −k√h$. The depth falls from 4 m to 1 m in an hour. When is the tank empty?', s: ['$2√h = −kt + C$; at $t = 0$, $C = 4$.', 'At $t = 1$: $2 = −k + 4$, so $k = 2$.', '$√h = 2 − t$ is 0 at $t = 2$: after two hours.'] },
+    { q: 'Find the largest rectangle, with sides parallel to the axes, inside the ellipse $x^{2}/a^{2} + y^{2}/b^{2} = 1$.', s: ['A corner $(a cos θ, b sin θ)$ gives area $4ab sin θ cos θ = 2ab sin 2θ$.', 'Largest at $θ = π/4$: sides $a√2$ and $b√2$, area $2ab$.'] }]],
+  ['Chapters 10 to 13', [
+    { q: 'Find the area of the triangle with corners A(1, 1, 1), B(1, 2, 3), C(2, 3, 1).', s: ['$AB = (0, 1, 2)$, $AC = (1, 2, 0)$, $AB × AC = (−4, 2, −1)$.', 'The area is $(1/2)√21$.'] },
+    { q: '$|<b>a</b>| = 3$, $|<b>b</b>| = 4$, $<b>a</b> · <b>b</b> = 6$. Find $|<b>a</b> × <b>b</b>|$ and $|<b>a</b> + <b>b</b>|$.', s: ['$|<b>a</b> × <b>b</b>|^{2} = 9 · 16 − 36 = 108$: $6√3$.', '$|<b>a</b> + <b>b</b>|^{2} = 9 + 16 + 12 = 37$: $√37$.'] },
+    { q: 'Find the angle between a diagonal of a cube and one of its edges.', s: ['Take the diagonal along $(1, 1, 1)$ and the edge along $(1, 0, 0)$.', '$cos θ = 1/√3$: $θ = cos^{−1}(1/√3) ≈ 54.7°$.'] },
+    { q: 'Maximise $Z = x + y$ subject to $x + 2y ≤ 10$, $2x + y ≤ 10$, $x, y ≥ 0$.', s: ['Corners $(0, 0)$, $(5, 0)$, $(10/3, 10/3)$, $(0, 5)$: values 0, 5, $20/3$, 5.', 'Maximum $20/3$ at $(10/3, 10/3)$.'] },
+    { q: 'Two balls are drawn without replacement from 4 red and 6 black. X is the number of red balls. Find the distribution of X and its mean.', s: ['$P(0) = 30/90 = 1/3$, $P(1) = 48/90 = 8/15$, $P(2) = 12/90 = 2/15$.', '$E(X) = 8/15 + 4/15 = 4/5$.'] }]],
+];
+
+const MT = [['Cantor', 'Cantor'], ['Dirichlet', 'Dirichlet'], ['Madhava', 'Madhava'], ['Cayley', 'Cayley'], ['Sylvester', 'Sylvester'], ['Seki', 'Seki'], ['Cauchy', 'Cauchy'], ['Weierstrass', 'Weierstrass'], ['Newton', 'Newton'], ['Leibniz', 'Leibniz'], ['Riemann', 'Riemann'], ['Bernoulli_Jacob', 'Jacob Bernoulli'], ['Euler', 'Euler'], ['Hamilton', 'Hamilton'], ['Gibbs', 'Gibbs'], ['Grassmann', 'Grassmann'], ['Lagrange', 'Lagrange'], ['Kantorovich', 'Kantorovich'], ['Dantzig_George', 'Dantzig'], ['Bayes', 'Bayes'], ['Laplace', 'Laplace'], ['Kolmogorov', 'Kolmogorov']];
+const link = (u, t) => `<a href="https://mathshistory.st-andrews.ac.uk/${u}/" target="_blank" rel="noopener">${t}</a>`;
+
+/* ---------------------------------------------------------------------
+   Blocks, laid out on as many pages as this screen needs
+   --------------------------------------------------------------------- */
+let qn = 1;
+const parts = [
+  { id: 'revision', t: 'Revision', b: [{ h: '<p class="bp">These problems join ideas from several chapters.</p>' }, ...REVISION.flatMap(([t, qs]) => [{ h: `<h3 class="xt2" style="padding-top:0.5em">${t}</h3>`, keep: 1 }, ...qs.map(q => ({ h: XB.prob(q, qn++) }))])] },
+  { id: 'formulas', t: 'Formulas', b: FORMULAS.flatMap((f, k) => [{ h: `<div class="bh">Chapter ${k + 1} · ${CH(k + 1).t}</div>`, keep: 1 }, ...f.map(x => ({ h: `<div class="fm">${T(x)}</div>` }))]) },
+  { id: 'notation', t: 'Notation', b: NOTATIONS.flatMap((rows, k) => [{ h: `<div class="bh">Chapter ${k + 1} · ${CH(k + 1).t}</div>`, keep: 1 }, ...rows.map(([s, m, n]) => ({ h: `<div class="br"><span class="s">${s}</span><span class="d">${m}</span>${sec(n)}</div>` }))]) },
+  { id: 'glossary', t: 'Glossary', b: GLOSSARY.map(([t, d, n]) => ({ h: `<div class="br"><span class="d"><b>${t}</b> &nbsp;${d}</span>${sec(n)}</div>` })) },
+  { id: 'references', t: 'References and further reading', foot: 'References', b: [
+    { h: '<h3 class="xt2">References</h3>', keep: 1 },
+    { h: '<p class="bp"><i>Mathematics: Textbook for Class XII</i>, Parts I and II. National Council of Educational Research and Training (NCERT), New Delhi. Reprint 2026–27. It sets the syllabus and the order of the chapters.</p>' },
+    { h: `<p class="bp">J. J. O’Connor and E. F. Robertson, <i>MacTutor History of Mathematics Archive</i>, University of St Andrews. Used for the pages “Where it comes from”: ${link('HistTopics/Matrices_and_determinants', 'Matrices and determinants')}, ${link('HistTopics/The_rise_of_calculus', 'The rise of calculus')}, and the lives of ${MT.map(([u, t]) => link('Biographies/' + u, t)).join(', ')}.</p>` },
+    { h: '<h3 class="xt2">Further reading</h3>', keep: 1 },
+    ...[['R. Courant and H. Robbins', 'What Is Mathematics?', 'calculus and its ideas for a patient reader'], ['G. Pólya', 'How to Solve It', 'how to begin when a problem looks too hard'], ['M. Spivak', 'Calculus', 'Chapters 5 to 9 done carefully, with proofs'], ['G. Strang', 'Introduction to Linear Algebra', 'matrices and determinants, Chapters 3 and 4, seen as maps'], ['S. L. Loney', 'The Elements of Coordinate Geometry', 'lines in the plane, before Chapter 11'], ['W. Feller', 'An Introduction to Probability Theory and Its Applications, Vol. 1', 'conditional probability and random variables, much further']].map(([a, t, d]) => ({ h: `<p class="bp">${a}, <i>${t}</i>: ${d}.</p>` }))] },
+];
+const backCover = `<div class="back">
+    <p>Thirteen chapters. Every definition with a picture, every picture something you can move.</p>
+    <p>Relations and functions · Inverse trigonometric functions · Matrices · Determinants · Continuity and differentiability · Applications of derivatives · Integrals · Applications of integrals · Differential equations · Vectors · 3D geometry · Linear programming · Probability</p>
+    <div><a class="go" href="intermediate-maths-12.html#contents">Contents →</a></div></div>`;
+
+const book = $('#book'), wrap = $('#bookWrap');
+let { pw, ph, fs, portrait, availW } = XB.size(wrap);
+ph = Math.max(ph, 520);
+book.style.setProperty('--fs', fs.toFixed(2) + 'px');
+book.style.width = '100%'; book.style.maxWidth = (portrait ? pw : pw * 2) + 'px'; book.style.height = ph + 'px';
+
+const pages = [];
+const shell = p => `<div class="page-in"><div class="pbody">${p.html}</div><div class="pfoot">${p.foot || '&nbsp;'}${p.foot ? `<span class="pn">${XB.base + p.i + 1}</span>` : ''}</div></div>`;
+{
+  const probe = document.createElement('div'); probe.className = 'page right';
+  probe.style.cssText = `position:absolute;left:-9999px;top:0;visibility:hidden;width:${pw}px;height:${ph}px`;
+  probe.innerHTML = shell({ html: '', foot: 'x', i: 0 }); book.appendChild(probe);
+  const b = probe.querySelector('.pbody'), room = b.clientHeight;
+  parts.forEach(s => {
+    let cur = `<div class="ph">${s.t}</div>`, first = true;
+    const put = () => { pages.push({ html: cur, foot: s.foot || s.t, id: first ? s.id : '' }); first = false; cur = ''; };
+    for (let k = 0; k < s.b.length; k++) {
+      let chunk = s.b[k].h; while (s.b[k].keep && k + 1 < s.b.length) chunk += s.b[++k].h;   /* a heading stays with what follows */
+      b.innerHTML = cur + chunk;
+      if (b.scrollHeight > room && cur) { put(); cur = chunk; } else cur += chunk;
+    }
+    put();
+  });
+  probe.remove();
+}
+if (pages.length % 2 === 0) pages.push({ html: '' });   /* the back cover stands on the right */
+pages.push({ hard: true, back: true, html: backCover });
+pages.forEach((p, i) => { p.i = i; });
+
+const STOP = 'button, input, select, textarea, a, label, [data-interactive]';
+pages.forEach(p => {
+  const page = document.createElement('div');
+  page.className = 'page' + (p.hard ? ' hard' : '');
+  if (p.hard) page.setAttribute('data-density', 'hard');
+  page.innerHTML = p.hard ? p.html : shell(p);
+  page.addEventListener('mousedown', e => { if (e.target.closest(STOP)) e.stopPropagation(); });
+  page.addEventListener('touchstart', e => { if (e.target.closest(STOP)) e.stopPropagation(); }, { passive: true });
+  book.appendChild(page);
+});
+const pageEls = [...book.querySelectorAll('.page')], N = pages.length;
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* #glossary opens the part, #p7 the page */
+const startPage = (() => { const h = location.hash.slice(1), k = pages.findIndex(p => p.id && p.id === h), m = /^p(\d+)$/.exec(h); return k >= 0 ? k : m ? Math.min(Math.max(+m[1] - 1, 0), N - 1) : 0; })();
+const pageFlip = window.pageFlip = new St.PageFlip(book, {
+  width: pw, height: ph, size: 'stretch',
+  minWidth: portrait ? Math.min(pw, Math.ceil(availW / 2) + 1) : Math.floor(pw * 0.9), maxWidth: pw, minHeight: 300, maxHeight: ph,
+  usePortrait: true, showCover: false, autoSize: true,
+  mobileScrollSupport: true, disableFlipByClick: true, showPageCorners: false,
+  flippingTime: reduce ? 350 : 900, maxShadowOpacity: 0.45, startPage,
+});
+pageFlip.loadFromHTML(pageEls);
+const land = () => pageFlip.getOrientation() === 'landscape';
+['flipNext', 'flipPrev', 'flip'].forEach(k => {
+  const f = pageFlip[k].bind(pageFlip);
+  pageFlip[k] = (...a) => { if (k !== 'flip' && XB.edge(k, N, pageFlip.getCurrentPageIndex(), land())) return; const s = pageFlip.getSettings(); s.disableFlipByClick = false; try { f(...a); } finally { s.disableFlipByClick = true; } };
+});
+window.bookNav = { kind: 'back', title: 'Back of the book', pageEls, kinds: pages.map(p => p.id || ''), titles: pages.map(p => (p.back ? 'Back cover' : p.foot || 'Blank page')),
+  marks: parts.map(s => [s.foot || s.t, pages.findIndex(p => p.id === s.id), s.id]),
+  export: { glossary: GLOSSARY.map(([t, d, n]) => [t, d, ...secRef(n)]), notation: NOTATIONS.flatMap(rows => rows.map(([s, m, n]) => [s, m, ...secRef(n)])), parts: parts.map(s => [s.id, s.foot || s.t]) } };
+function sideClasses() { pageEls.forEach((el, i) => { el.classList.toggle('left', land() && i % 2 === 0); el.classList.toggle('right', !land() || i % 2 === 1); }); }
+let flipState = 'read';
+function onPage(i) {
+  const l = land() ? i - (i % 2) : i;
+  $('#pageCounter').textContent = pages[l].back ? 'Back cover' : XB.count(l, land(), N);
+  history.replaceState(null, '', '#p' + (i + 1));
+  if (window.bookNav && bookNav.onPage) bookNav.onPage(i);
+}
+pageFlip.on('flip', e => onPage(e.data));
+pageFlip.on('changeOrientation', () => { sideClasses(); onPage(pageFlip.getCurrentPageIndex()); });
+pageFlip.on('changeState', e => { flipState = e.data; });
+sideClasses(); onPage(pageFlip.getCurrentPageIndex());
+
+$('#btnNext').addEventListener('click', () => pageFlip.flipNext('bottom'));
+$('#btnPrev').addEventListener('click', () => pageFlip.flipPrev('bottom'));
+document.addEventListener('keydown', e => {
+  if ((e.target.closest && e.target.closest('input, textarea, select')) || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); pageFlip.flipNext('bottom'); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); pageFlip.flipPrev('bottom'); }
+  else if (e.key === 'Home') { e.preventDefault(); pageFlip.flip(0, 'bottom'); }
+});
+function canScroll(t, dy) {
+  for (let n = t; n && n !== wrap; n = n.parentElement) if (n.scrollHeight > n.clientHeight + 2) {
+    const oy = getComputedStyle(n).overflowY;
+    if ((oy === 'auto' || oy === 'scroll') && ((dy > 0 && n.scrollTop + n.clientHeight < n.scrollHeight - 1) || (dy < 0 && n.scrollTop > 0))) return true;
+  }
+  return false;
+}
+let acc = 0, lock = 0;
+wrap.addEventListener('wheel', e => {
+  if (e.ctrlKey) return;
+  const d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+  if (canScroll(e.target, d)) return;
+  e.preventDefault();
+  const now = Date.now();
+  if (now < lock || flipState !== 'read') { acc = 0; return; }
+  acc += d;
+  if (Math.abs(acc) > 40) { acc > 0 ? pageFlip.flipNext('bottom') : pageFlip.flipPrev('bottom'); acc = 0; lock = now + (reduce ? 450 : 1000); }
+}, { passive: false });
+/* another width needs other pages: open again at the part being read */
+/* on a phone, open with the book's controls at the top of the screen */
+if (window.innerWidth < 700 || window.innerHeight < 560) requestAnimationFrame(() => $('.book-topbar').scrollIntoView({ block: 'start', behavior: 'instant' }));
+let rT; const lastW = window.innerWidth;
+window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => {
+  if (XB.size(wrap).portrait === portrait && Math.abs(window.innerWidth - lastW) <= 160) return;
+  let k = pageFlip.getCurrentPageIndex(); while (k > 0 && !pages[k].id) k--;
+  location.hash = pages[k].id; location.reload();
+}, 400); });
+})();
+</script>
+<script src="assets/js/intmath-nav.js?v=3fd6104bb6"></script>
+<i id="bookEnd" hidden></i>
+</body>
+</html>

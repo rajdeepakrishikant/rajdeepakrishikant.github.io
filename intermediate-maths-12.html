@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mathematics Class XII | Dr. Rishikant Rajdeepak</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KFVC3ZDESG"></script>
+  <script>
+    window['ga-disable-G-KFVC3ZDESG'] = /[?&]ghost\b/.test(location.search);   /* the hidden copy used for a page turn is not a visit */
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KFVC3ZDESG');
+  </script>
+
+  <link rel="expect" href="#bookEnd" blocking="render" />   <!-- show the page only once the book is built -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+  <script src="assets/js/book-covers.js"></script>
+
+  <style>
+    :root { --ink: #0F172A; --ink2: #334155; --mut: #64748B; --paper: #FFFDF8; --desk: #EDE6D6; --rule: #E6DCC4; --rh: #9A8458;
+            --gold: #D97706; --goldd: #B45309; --golds: #FDF0CF; --navy: #1E3A8A; --serif: Georgia, 'Times New Roman', serif; }
+    body.mbook { background: var(--desk); margin: 0; }
+    .book-topbar { max-width: 1600px; margin: 0 auto; padding: 6px 14px; height: 40px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .crumb { font-size: 0.86rem; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .crumb a { color: var(--goldd); text-decoration: none; font-weight: 700; }
+    .crumb b { color: var(--ink); }
+    .book-ctrls { display: flex; align-items: center; gap: 6px; flex: none; }
+    .bk-btn { cursor: pointer; border: 1px solid #CDBF9F; background: var(--paper); color: var(--ink); padding: 4px 11px; border-radius: 6px; font-size: 0.86rem; font-weight: 700; line-height: 1.2; font-family: inherit; }
+    .bk-btn:hover { background: var(--golds); border-color: var(--gold); }
+    .bk-count { font-size: 0.86rem; font-weight: 700; color: var(--ink); min-width: 68px; text-align: center; }
+    #bookWrap { display: flex; justify-content: center; padding: 0 12px 14px; overflow: hidden; overflow: clip; }   /* a turning page must never widen the document: a tablet would zoom out */
+    #book { margin: 0 auto; transition: transform .7s ease; }
+    @media (prefers-reduced-motion: reduce) { #book { transition: none; } }
+
+    .page { background: var(--paper); color: var(--ink); overflow: hidden; font-size: var(--fs, 17px); }
+    .page.left  { background: linear-gradient(to left,  rgba(110,86,40,0.15), rgba(110,86,40,0) 5%), var(--paper); }
+    .page.right { background: linear-gradient(to right, rgba(110,86,40,0.15), rgba(110,86,40,0) 5%), var(--paper); }
+    .page.hard { background: transparent; }
+    .page.hard [data-cover] { height: 100%; }
+    .page.hard .bc { aspect-ratio: auto; height: 100%; border-radius: 3px 12px 12px 3px; }
+    .page-in { height: 100%; display: flex; flex-direction: column; padding: 1.1em 2.2em 0.6em; box-sizing: border-box; }
+    .pbody { flex: 1; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: #D9CDB0 transparent; }
+    .pfoot { font-size: 0.72em; color: var(--rh); padding-top: 0.3em; flex: none; text-align: center; letter-spacing: 0.1em; }
+
+    /* phones: the site header scrolls away, as in the chapters */
+    @media (max-width: 699px), (max-height: 559px) { .site-header { position: static !important; } }
+
+    /* title page */
+    .tp { height: 100%; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+    .tp-k { font-family: ui-monospace, Consolas, monospace; font-size: 0.8em; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #1D4ED8; }
+    .tp-t { font-family: var(--serif); font-size: 2.6em; font-weight: 600; color: var(--ink); margin: 0.2em 0 0.1em; line-height: 1.05; }
+    .tp-r { width: 3.5em; height: 3px; border-radius: 2px; background: #BFDBFE; margin: 0.9em auto 1.6em; }
+    .tp-a { font-family: var(--serif); font-size: 1.2em; color: var(--ink); }
+    .tp-af { font-size: 0.86em; color: var(--ink2); line-height: 1.55; margin-top: 0.4em; }
+
+    /* preface */
+    .ph { font-family: var(--serif); font-size: 1.9em; font-weight: 700; color: var(--ink); margin: 0.2em 0 0.6em; }
+    .pre p { font-family: var(--serif); font-size: 1em; line-height: 1.68; color: var(--ink2); margin: 0 0 0.8em; text-align: justify; hyphens: auto; }
+    .pre p:first-of-type::first-letter { float: left; font-size: 3.1em; line-height: 0.85; padding: 0.06em 0.08em 0 0; color: var(--goldd); font-weight: 700; }
+    .ack-h { font-family: var(--serif); font-weight: 700; font-size: 1.05em; color: var(--ink); margin: 1em 0 0.3em; }
+    .pre2 p:first-of-type::first-letter, .cr p:first-of-type::first-letter { all: unset; }
+    .cr { margin-top: auto; } .cr p { text-align: left; } .cr a { color: var(--goldd); }
+    .pre p.ack { margin-bottom: 0.4em; }
+    .sig { text-align: right; font-family: var(--serif); font-style: italic; color: var(--ink); margin-top: 1em; line-height: 1.5; }
+    .sig small { display: block; font-style: normal; font-size: 0.8em; color: var(--mut); }
+    .tag { font-size: 0.7em; font-weight: 800; color: #1E3A8A; background: #DCE5F7; border-radius: 0.3em; padding: 0.05em 0.4em; font-family: system-ui, sans-serif; letter-spacing: 0.05em; }
+
+    /* contents: a list of chapters; the arrow opens the sections of one chapter */
+    .ch { border-bottom: 1px solid #E2D8C3; }
+    .ch-r { display: flex; align-items: center; gap: 0.3em; }
+    .ch-h { flex: 1; display: flex; align-items: baseline; gap: 0.5em; text-decoration: none; color: var(--ink); padding: 0.42em 0.3em; border-radius: 0.35em; }
+    .ch-h:hover { background: var(--golds); }
+    .ch-off, .ch-off:hover { background: none; } .ch-off .ch-t { color: var(--mut); font-weight: 600; } .ch-off .ch-n { color: #CBB98F; }
+    .ch-n { font-family: var(--serif); font-size: 1.35em; font-weight: 700; color: var(--gold); min-width: 1.3em; }
+    .ch-t { font-family: var(--serif); font-size: 1.08em; font-weight: 700; flex: 1; }
+    .ch-b { flex: none; width: 2.4em; height: 2.4em; display: grid; place-items: center; border: 0; background: none; border-radius: 0.35em; color: var(--goldd); font: inherit; cursor: pointer; }
+    .ch-b:hover { background: var(--golds); }
+    .ch-b svg { width: 1em; height: 1em; transition: transform 0.2s; }
+    .ch-b[aria-expanded="true"] svg { transform: rotate(180deg); }
+    .ch-h:focus-visible, .ch-b:focus-visible, .secs a:focus-visible { outline: 2px solid var(--goldd); outline-offset: -2px; }
+    .secs { list-style: none; margin: 0; padding: 0 0 0.6em 2.15em; }
+    .secs[hidden] { display: none; }
+    .secs li { font-size: 0.9em; line-height: 1.5; }
+    .secs .sn { min-width: 2.3em; color: var(--mut); flex: none; }
+    .secs a { color: var(--ink2); text-decoration: none; display: flex; gap: 0.55em; padding: 0.06em 0; border-radius: 0.25em; }
+    .secs a:hover { color: var(--ink); background: var(--golds); }
+    @media (prefers-reduced-motion: reduce) { .ch-b svg { transition: none; } }
+
+    /* notation and glossary */
+    .bm-ch { font-family: system-ui, sans-serif; font-size: 0.68em; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--goldd); margin: 0 0 0.4em; }
+    .ntab { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+    .ntab td { padding: 0.24em 0.35em; border-bottom: 1px solid #E2D8C3; vertical-align: baseline; color: var(--ink2); line-height: 1.4; }
+    .ntab td:first-child { font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif; font-size: 1.08em; color: var(--ink); white-space: nowrap; }
+    .ntab td:last-child, .gl .gs { text-align: right; white-space: nowrap; }
+    .bm a { color: var(--goldd); text-decoration: none; font-weight: 700; font-size: 0.9em; }
+    .bm a:hover { text-decoration: underline; }
+    .gl { list-style: none; margin: 0; padding: 0; font-size: 0.9em; }
+    .gl li { display: flex; gap: 0.5em; align-items: baseline; padding: 0.2em 0.35em; border-bottom: 1px solid #E2D8C3; line-height: 1.4; color: var(--ink2); }
+    .gl b { color: var(--ink); white-space: nowrap; }
+    .gl .gd { flex: 1; }
+    .bm-links { margin-top: 0.8em; font-size: 0.86em; color: var(--mut); }
+    .bm-links a { font-weight: 700; color: var(--goldd); text-decoration: none; padding: 0.1em 0.2em; border-radius: 0.25em; }
+    .bm-links a:hover { background: var(--golds); }
+
+    /* back cover */
+    .back { height: 100%; position: relative; border-radius: 12px 3px 3px 12px; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 12% 12%; box-sizing: border-box; text-align: center;
+            border: 1px solid #BFDBFE; box-sizing: border-box; background: radial-gradient(circle at 22% 22%, rgba(255,255,255,.85) 0, transparent 55%), linear-gradient(200deg, #EFF6FF 0%, #F5F3FF 100%); }
+    
+    .back p { font-family: var(--serif); font-size: 1.02em; line-height: 1.65; color: var(--ink2); margin: 0 0 1em; }
+    .go { display: inline-block; margin-top: 0.4em; background: #1D4ED8; color: #fff; text-decoration: none; font-weight: 700; border-radius: 0.5em; padding: 0.5em 1.1em; font-size: 0.95em; position: relative; z-index: 2; }
+    .go:hover { background: #1E40AF; }
+
+    @media (max-width: 899px) { .page-in { padding: 0.9em 1.3em 0.5em; } }
+  </style>
+<script src="assets/js/copy-guard.js?v=6950c47261"></script>
+</head>
+
+<body class="mbook">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="site-brand">
+        <a href="index.html" class="site-title">Dr. Rishikant Rajdeepak</a>
+      </div>
+      <nav class="main-nav site-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="teaching.html" class="active">Teaching</a></li>
+          <li><a href="activities.html">Activities</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="book-topbar">
+    <div class="crumb"><a href="teaching.html">Teaching</a> &rsaquo; <b>Mathematics Class XII</b></div>
+    <div class="book-ctrls">
+      <button class="bk-btn" id="btnToc" aria-label="Go to contents">Contents</button>
+      <button class="bk-btn" id="btnPrev" aria-label="Previous page">&larr;</button>
+      <span class="bk-count" id="pageCounter" aria-live="polite"></span>
+      <button class="bk-btn" id="btnNext" aria-label="Next page">&rarr;</button>
+    </div>
+  </div>
+
+  <div id="bookWrap"><div id="book"></div></div>
+
+<script src="assets/js/intmath12-book.js?v=bf4504fe97"></script>
+<script src="assets/js/intmath-x.js?v=b278d7fc82"></script>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+
+/* ---------------------------------------------------------------------
+   Chapters. Each lists its sections, and each section links to its page
+   in that chapter's book.
+   --------------------------------------------------------------------- */
+/* the written chapters: file and section titles (section k opens at page 5 + 2k) */
+const BACK = 'intermediate-maths-12-back.html', backAt = t => `${BACK}#${t}`;
+const WRITTEN = {
+  1: ['intermediate-maths-12-relations.html', ['Relations on a set', 'Reflexive relations', 'Symmetric relations', 'Transitive relations', 'Equivalence relations',
+    'Equivalence classes', 'One-one functions', 'Onto functions', 'Composition of functions', 'Invertible functions']],
+  2: ['intermediate-maths-12-inverse-trigonometric.html', ['Restricting the sine', 'The inverse sine', 'The inverse cosine', 'The inverse tangent',
+    'The other three inverses', 'Principal values', 'Inverse after function', 'Sums of inverse tangents']],
+  3: ['intermediate-maths-12-matrices.html', ['Matrices and their order', 'Kinds of matrices', 'Adding and scaling', 'Multiplying matrices',
+    'Matrices as maps', 'Transpose and symmetry', 'Invertible matrices', 'Powers of a matrix']],
+  4: ['intermediate-maths-12-determinants.html', ['Determinants of order two', 'Determinants of order three', 'Minors and cofactors',
+    'Expanding along any line', 'Area of a triangle', 'Adjoint and inverse', 'Two equations, two lines', 'Three equations, three planes']],
+  5: ['intermediate-maths-12-continuity-differentiability.html', ['Continuity', 'Combining continuous functions', 'Differentiability', 'The chain rule', 'Inverse trigonometric functions',
+    'Implicit functions', 'Exponential and logarithmic functions', 'Logarithmic differentiation', 'Parametric forms', 'Second order derivatives']],
+  6: ['intermediate-maths-12-application-of-derivatives.html', ['Rate of change', 'Related rates', 'Increasing and decreasing functions', 'Finding the intervals',
+    'Local maxima and minima', 'The second derivative test', 'Absolute maximum and minimum', 'Optimisation']],
+  7: ['intermediate-maths-12-integrals.html', ['Antiderivatives', 'Integration by substitution', 'Integrals of particular functions', 'Partial fractions',
+    'Integration by parts', 'The definite integral', 'The fundamental theorem', 'Substitution with limits', 'Properties of definite integrals']],
+  8: ['intermediate-maths-12-application-of-integrals.html', ['Area under a curve', 'Horizontal strips', 'Circles and ellipses', 'A curve and a line',
+    'Area and the integral', 'Going further: volumes']],
+  9: ['intermediate-maths-12-differential-equations.html', ['Order and degree', 'General and particular solutions', 'Variables separable',
+    'Homogeneous equations', 'Linear equations']],
+  10: ['intermediate-maths-12-vectors.html', ['Vectors and components', 'Adding vectors', 'The section formula', 'The scalar product', 'The vector product']],
+  11: ['intermediate-maths-12-three-dimensional-geometry.html', ['Direction cosines and ratios', 'Equation of a line', 'Angle between two lines', 'Shortest distance']],
+  12: ['intermediate-maths-12-linear-programming.html', ['A linear programming problem', 'The feasible region', 'The corner point method', 'Unbounded regions']],
+  13: ['intermediate-maths-12-probability.html', ['Conditional probability', 'Multiplication rule, independence', 'Bayes’ theorem', 'Random variables', 'Mean and variance']],
+};
+/* chapters still being written: listed, not linked */
+const TITLES = ['Relations and Functions', 'Inverse Trigonometric Functions', 'Matrices', 'Determinants', 'Continuity and Differentiability',
+  'Application of Derivatives', 'Integrals', 'Application of Integrals', 'Differential Equations', 'Vector Algebra',
+  'Three Dimensional Geometry', 'Linear Programming', 'Probability'];
+const CHAPTERS = TITLES.map((t, k) => ({ n: k + 1, t, href: null, secs: [] }));
+Object.entries(WRITTEN).forEach(([n, [f, secs]]) => Object.assign(CHAPTERS[n - 1], { href: f + '#p2', secs: secs.map((s, k) => [`${n}.${k + 1}`, s, `${f}#p${5 + 2 * k}`]) }));
+const contentsPages = [[1, 2, 3, 4, 5, 6, 7], [8, 9, 10, 11, 12, 13]];
+const chapterHTML = c => (!c.href ? `<div class="ch"><div class="ch-r"><span class="ch-h ch-off"><span class="ch-n">${c.n}</span><span class="ch-t">${c.t}</span></span></div></div>` : `<div class="ch">
+    <div class="ch-r"><a class="ch-h" href="${c.href}"><span class="ch-n">${c.n}</span><span class="ch-t">${c.t}</span></a><button class="ch-b" data-ch="${c.n}" aria-expanded="false" aria-controls="secs${c.n}" aria-label="Sections of Chapter ${c.n}" title="Sections"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    <ul class="secs" id="secs${c.n}" hidden>${c.secs.map(s => `<li><a href="${s[2]}"><span class="sn">${s[0]}</span><span>${s[1]}</span></a></li>`).join('')}</ul></div>`);
+
+/* ---------------------------------------------------------------------
+   Pages: cover · title · copyright · preface ×2 · contents ×2; then Chapter 1 begins
+   --------------------------------------------------------------------- */
+const pages = [];
+pages.push({ hard: true, html: '<div data-cover></div>' });
+pages.push({ html: `<div class="tp">
+    <div class="tp-k">Class XII</div>
+    <div class="tp-t">Mathematics</div>
+    <div class="tp-r"></div>
+    <div class="tp-a">Dr. Rishikant Rajdeepak</div>
+  </div>` });
+pages.push({ foot: 'About this book', html: `<div class="pre cr">
+    <p><b>Mathematics, Class XII</b><br>Dr. Rishikant Rajdeepak<br>Online edition, 2026</p>
+    <p>© 2026 Rishikant Rajdeepak. You may read this book and use it in class free of charge, and link to it. Please ask before copying or reprinting any part.</p>
+    <p>The programs are written in Python 3. Every output shown comes from running them.</p>
+    <p>If you find a mistake, please write to me with the page number. The address is on the <a href="about.html#contact">contact page</a>.</p></div>` });
+pages.push({ foot: 'Preface', html: `<div class="ph">Preface</div><div class="pre">
+    <p>Class XII mathematics moves into space and into change: vectors and lines in three dimensions, rates, areas and growth. These ideas are easier to understand in a picture than in a paragraph, and easier still in a picture you can turn, stretch and change. Wherever a third dimension helps, the figure is drawn in space and turns where it stands on the page.</p>
+    <p>It is written for students reading on their own and for teachers in class. It covers the Class XII syllabus, with chapters in the order of the NCERT textbook so that the two can be used together; the explanations, figures, activities and problems are my own.</p></div>` });
+pages.push({ foot: 'Preface', html: `<div class="pre pre2">
+    <p>Each section takes two facing pages: the idea, with a figure and an example, on the left, and an activity with a few tasks on the right. Drag, click and scroll the figures to find out what they do: a figure in space turns when you drag it and grows when you scroll or pinch. Boxes labelled Result open to show the proof. Each chapter opens with what you should already know and where its ideas come from. It ends with a summary, common mistakes, and problems of several kinds: worked solutions, multiple choice, reasoning, harder problems with the little extra theory they need, and short programs in Python.</p>
+    <p>Corrections and suggestions are welcome.</p>
+    <div class="ack-h">Acknowledgements</div>
+    <p class="ack">I thank my wife for her patience and support, my parents for everything they have given me, and my friends for their encouragement.</p>
+    <div class="sig">Rishikant Rajdeepak<small>Pune, 2026</small></div></div>` });
+const marks = f => ((window.INTMATH_BOOK || []).find(b => b.f === f) || { marks: [] }).marks;
+CHAPTERS.filter(c => c.href).forEach(c => { const f = c.href.split('#')[0], m = marks(f); c.secs = [...m.slice(0, 1), ...c.secs, ...m.slice(2)].map(s => (s.length === 2 ? ['', s[0], `${f}#p${s[1] + 1}`] : s)); });
+contentsPages.forEach((list, k) => pages.push({
+  foot: 'Contents', contents: true,
+  html: `${k === 0 ? '<div class="ph">Contents</div>' : ''}${list.map(n => chapterHTML(CHAPTERS[n - 1])).join('')}${k === contentsPages.length - 1 ? `<div class="bm-links">At the back: ${[['revision', 'Revision'], ['formulas', 'Formulas'], ['notation', 'Notation'], ['glossary', 'Glossary'], ['references', 'References']].map(([k, n]) => `<a href="${backAt(k)}">${n}</a>`).join(' · ')}</div>` : ''}`,
+}));
+
+const FIRST_CONTENTS = pages.findIndex(p => p.contents);
+const book = $('#book');
+const STOP = 'button, input, select, textarea, a, label, [data-interactive], .row, .sel, .steps, .two, .qc, .qcard, .toc, .goals, .grid, .tiles, .out, .opt';
+pages.forEach((p, i) => {
+  const page = document.createElement('div');
+  page.className = 'page' + (p.hard ? ' hard' : '');
+  if (p.hard) page.setAttribute('data-density', 'hard');
+  if (p.hard) page.innerHTML = p.html;
+  else page.innerHTML = `<div class="page-in"><div class="pbody">${p.html}</div><div class="pfoot">${p.foot ? p.foot : '&nbsp;'}${XB.foot(i, pages.length)}</div></div>`;
+  page.addEventListener('mousedown', e => { if (e.target.closest(STOP)) e.stopPropagation(); });
+  page.addEventListener('touchstart', e => { if (e.target.closest(STOP)) e.stopPropagation(); }, { passive: true });
+  book.appendChild(page);
+});
+BookCover.mount(book.querySelector('[data-cover]'), 'math12');
+
+/* ---------------------------------------------------------------------
+   Size: the same page as in the chapters; the cover stands alone
+   --------------------------------------------------------------------- */
+const wrap = $('#bookWrap');
+let { pw, ph, fs, portrait, availW } = XB.size(wrap);
+ph = XB.grow(book, pw, ph, fs, '.secs');
+book.style.setProperty('--fs', fs.toFixed(2) + 'px');
+book.style.width = '100%';
+book.style.maxWidth = (portrait ? pw : pw * 2) + 'px';
+book.style.height = ph + 'px';
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hashPage = (() => { if (location.hash === '#contents') return FIRST_CONTENTS; const m = /^#p(\d+)$/.exec(location.hash); return m ? Math.min(Math.max(+m[1] - 1, 0), pages.length - 1) : 0; })();
+const pageFlip = new St.PageFlip(book, {
+  width: pw, height: ph, size: 'stretch',
+  /* in single-page mode the minimum must exceed half the available width, or the library shows two narrow pages */
+  minWidth: portrait ? Math.min(pw, Math.ceil(availW / 2) + 1) : Math.floor(pw * 0.9), maxWidth: pw, minHeight: 300, maxHeight: ph,
+  usePortrait: true, showCover: true, autoSize: true,
+  mobileScrollSupport: true, disableFlipByClick: true, showPageCorners: false,
+  flippingTime: reduce ? 350 : 900, maxShadowOpacity: 0.45, startPage: hashPage,
+});
+pageFlip.loadFromHTML(book.querySelectorAll('.page'));
+/* the library turns a page by faking a tap on a page corner; on one-page (phone) screens the back corner lies off the page,
+   so the no-turn-on-tap guard dropped every backward turn and left a backward jump half done. Lift the guard for deliberate turns only. */
+['flipNext', 'flipPrev', 'flip'].forEach(k => {
+  const f = pageFlip[k].bind(pageFlip);
+  pageFlip[k] = (...a) => { if (k !== 'flip' && XB.edge(k, pages.length, pageFlip.getCurrentPageIndex(), pageFlip.getOrientation() === 'landscape', true)) return; const s = pageFlip.getSettings(); s.disableFlipByClick = false; try { f(...a); } finally { s.disableFlipByClick = true; } };
+});
+window.pageFlip = pageFlip;
+
+const pageEls = [...book.querySelectorAll('.page')];
+window.bookNav = { kind: 'home', pageEls,
+  kinds: pages.map(p => (p.contents ? 'contents' : p.id || '')),
+  titles: pages.map((p, i) => (i === 0 ? 'Cover' : p.back ? 'Back cover' : p.foot || (i === 1 ? 'Title page' : 'Page ' + (i + 1)))),
+  export: { contents: FIRST_CONTENTS, count: pages.length,
+    chapters: CHAPTERS.map(c => ({ n: c.n, t: c.t, file: c.href ? c.href.split('#')[0] : null, secs: c.secs.map(s => [s[0], s[1], s[2] || null]) })) } };
+function sideClasses() {
+  const land = pageFlip.getOrientation() === 'landscape';
+  /* with a stand-alone cover, odd pages sit on the left */
+  pageEls.forEach((el, i) => { el.classList.toggle('left', land && i % 2 === 1); el.classList.toggle('right', !land || i % 2 === 0); });
+}
+let flipState = 'read';
+function onPage(i) {
+  const n = pages.length, land = pageFlip.getOrientation() === 'landscape';
+  let txt;
+  if (i === 0) txt = 'Cover';
+  else if (pages[i].back) txt = 'Back cover';
+  else if (land) { const l = i % 2 === 1 ? i : i - 1; txt = `${l + 1}–${l + 2}`; }
+  else txt = `${i + 1}`;
+  $('#pageCounter').textContent = txt;
+  /* a closed book sits in one half of the spread: slide it to the centre */
+  book.style.transform = !land ? '' : i === 0 ? 'translateX(-25%)' : (i === n - 1 && n % 2 === 0) ? 'translateX(25%)' : '';
+  history.replaceState(null, '', '#p' + (i + 1));
+  if (window.bookNav && bookNav.onPage) bookNav.onPage(i);
+}
+pageFlip.on('flip', e => onPage(e.data));
+pageFlip.on('changeOrientation', () => { sideClasses(); onPage(pageFlip.getCurrentPageIndex()); });
+pageFlip.on('changeState', e => {
+  flipState = e.data;
+  /* opening from a closed cover: re-centre the spread while the page turns */
+  if (e.data !== 'read' && pageFlip.getOrientation() === 'landscape') {
+    const i = pageFlip.getCurrentPageIndex();
+    if (i === 0 || i === pages.length - 1) book.style.transform = '';
+  }
+});
+sideClasses();
+onPage(pageFlip.getCurrentPageIndex());
+
+$('#btnNext').addEventListener('click', () => pageFlip.flipNext('bottom'));
+$('#btnPrev').addEventListener('click', () => pageFlip.flipPrev('bottom'));
+$('#btnToc').addEventListener('click', () => pageFlip.flip(FIRST_CONTENTS, 'bottom'));
+book.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]'); if (!g) return;
+  const k = pages.findIndex(p => p.id === g.dataset.go);
+  if (k >= 0) pageFlip.flip(k, 'bottom');
+});
+/* contents: one chapter open at a time, remembered while the tab is open */
+const OPEN = 'intMath12Open';
+function openChapter(n, show) {
+  book.querySelectorAll('.ch-b').forEach(b => {
+    const on = +b.dataset.ch === n, ul = book.querySelector('#secs' + b.dataset.ch);
+    b.setAttribute('aria-expanded', on); ul.hidden = !on;
+    if (on && show) {
+      const box = b.closest('.pbody'), R = box.getBoundingClientRect(), r = b.closest('.ch').getBoundingClientRect();
+      if (r.bottom > R.bottom || r.top < R.top) box.scrollTop += Math.min(r.bottom - R.bottom, r.top - R.top);
+    }
+  });
+  try { n ? sessionStorage.setItem(OPEN, n) : sessionStorage.removeItem(OPEN); } catch (e) { /* storage off */ }
+}
+book.addEventListener('click', e => {
+  const b = e.target.closest('.ch-b');
+  if (b) openChapter(b.getAttribute('aria-expanded') === 'true' ? 0 : +b.dataset.ch, true);
+});
+try { const n = +sessionStorage.getItem(OPEN); if (n) openChapter(n, false); } catch (e) { /* storage off */ }
+document.addEventListener('keydown', e => {
+  if ((e.target.closest && e.target.closest('input, textarea, select')) || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); pageFlip.flipNext('bottom'); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); pageFlip.flipPrev('bottom'); }
+  else if (e.key === 'Home') { e.preventDefault(); pageFlip.flip(0, 'bottom'); }
+});
+function canScroll(t, dy) {
+  for (let n = t; n && n !== wrap; n = n.parentElement) {
+    if (n.scrollHeight > n.clientHeight + 2) {
+      const oy = getComputedStyle(n).overflowY;
+      if ((oy === 'auto' || oy === 'scroll') && ((dy > 0 && n.scrollTop + n.clientHeight < n.scrollHeight - 1) || (dy < 0 && n.scrollTop > 0))) return true;
+    }
+  }
+  return false;
+}
+let acc = 0, lock = 0;
+wrap.addEventListener('wheel', e => {
+  if (e.ctrlKey) return;
+  const d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+  if (canScroll(e.target, d)) return;
+  e.preventDefault();
+  const now = Date.now();
+  if (now < lock || flipState !== 'read') { acc = 0; return; }
+  acc += d;
+  if (Math.abs(acc) > 40) { acc > 0 ? pageFlip.flipNext('bottom') : pageFlip.flipPrev('bottom'); acc = 0; lock = now + (reduce ? 450 : 1000); }
+}, { passive: false });
+/* on a phone, open with the book's controls at the top of the screen */
+if (window.innerWidth < 700 || window.innerHeight < 560) requestAnimationFrame(() => $('.book-topbar').scrollIntoView({ block: 'start', behavior: 'instant' }));
+let rT, lastW = window.innerWidth;
+window.addEventListener('resize', () => {
+  clearTimeout(rT);
+  rT = setTimeout(() => { if (XB.size(wrap).portrait !== portrait || Math.abs(window.innerWidth - lastW) > 160) location.reload(); }, 400);
+});
+})();
+</script>
+<script src="assets/js/intmath-nav.js?v=3fd6104bb6"></script>
+<i id="bookEnd" hidden></i>
+</body>
+</html>

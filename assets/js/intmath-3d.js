@@ -19,6 +19,11 @@ document.head.insertAdjacentHTML('beforeend', `<style>
   .orb-b:hover { border-color: #94A3B8; color: #0F172A; }
   .orb-h { position: absolute; left: 0; bottom: 0; z-index: 1; pointer-events: none; font-size: 0.66em; font-weight: 600; color: #94A3B8; transition: opacity .4s ease; }
   .orb.turned .orb-h { opacity: 0; }
+  .orb-i { position: absolute; top: 0; right: 0; z-index: 2; cursor: pointer; width: 1.7em; height: 1.7em; padding: 0; display: grid; place-items: center;
+    border: 1px solid #CBD5E1; border-radius: 50%; background: rgba(255,255,255,0.92); color: #475569; font: inherit; opacity: 0; transition: opacity .3s; }
+  .orb-i svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .orb.turned .orb-i, .orb-i:focus-visible { opacity: 1; }
+  .orb-i:hover { border-color: #94A3B8; color: #0F172A; }
 </style>`);
 
 /* A camera looking at the pivot from azimuth az (turning about the z-axis) and elevation el (above the xy-plane), in degrees.
@@ -38,14 +43,20 @@ function fit(pts, H, umax, W = 400, pad = 10) {
   return { pivot, u: Math.min(umax, (Math.min(H, W) / 2 - pad) / R), cx: W / 2, cy: H / 2 };
 }
 
-/* Make an svg turnable. o.get() gives [az, el]; o.set(az, el) redraws; o.home gives the front view [az, el]. */
+/* Make an svg turnable. o.get() gives [az, el]; o.set(az, el) redraws; o.home gives the front view [az, el].
+   o.zoom (optional): { get() → scale, set(scale), min, max } lets the wheel and a two-finger pinch enlarge the picture where it stands.
+   o.bare: no words on the picture; a small round arrow, shown once the picture is turned, puts it back. */
 function orbit(svg, o) {
   let box = svg.parentNode;
   if (!box.classList || !box.classList.contains('orb')) {
     box = document.createElement('div'); box.className = 'orb';
     svg.parentNode.insertBefore(box, svg); box.appendChild(svg);
-    box.insertAdjacentHTML('beforeend', `<button type="button" class="orb-b" title="Back to the first view">Front view</button><span class="orb-h" aria-hidden="true">hold and drag to turn</span>`);
+    box.insertAdjacentHTML('beforeend', o.bare
+      ? `<button type="button" class="orb-b orb-i" title="First view" aria-label="First view"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 6.4A5.2 5.2 0 1 1 2.8 9.6"/><path d="M2.6 2.8v3.8h3.8"/></svg></button>`
+      : `<button type="button" class="orb-b" title="Back to the first view">Front view</button><span class="orb-h" aria-hidden="true">hold and drag to turn</span>`);
   }
+  const Z = o.zoom, pts = new Map();
+  const zput = s => { if (!Z) return; Z.set(Math.max(Z.min || 0.5, Math.min(Z.max || 3, s))); box.classList.add('turned'); };
   svg.setAttribute('data-interactive', '');
   svg.setAttribute('data-orbit', '');
   svg.setAttribute('tabindex', '0');
@@ -55,23 +66,31 @@ function orbit(svg, o) {
   let drag = null, raf = 0, want = null;
   const flush = () => { raf = 0; if (want) { const w = want; want = null; o.set(w[0], w[1]); } };
   const put = (az, el) => { want = [((Math.round(az) % 360) + 360) % 360, Math.max(-90, Math.min(90, Math.round(el)))]; if (!raf) raf = requestAnimationFrame(flush); };
-  const home = () => { box.classList.remove('turned'); put(...o.home); };
+  const home = () => { box.classList.remove('turned'); if (Z) Z.set(Z.home || 1); put(...o.home); };
   const stop = e => e.stopPropagation();
+  let pinch = null;
+  const gap = () => { const [a, b] = [...pts.values()]; return Math.hypot(a.x - b.x, a.y - b.y) || 1; };
   svg.addEventListener('pointerdown', e => {
     if (e.button) return;
-    const [az, el] = o.get();
-    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, az, el, k: 320 / Math.max(svg.getBoundingClientRect().width, 160) };
+    /* a press on a part the figure drags itself (a point, a handle) is the figure's */
+    if (o.grab && o.grab(e)) { e.stopPropagation(); return; }
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
     try { svg.setPointerCapture(e.pointerId); } catch (err) { /* no capture */ }
+    if (pts.size === 2 && Z) { drag = null; pinch = { d: gap(), s: Z.get() }; }
+    else if (pts.size === 1) { const [az, el] = o.get(); drag = { id: e.pointerId, x: e.clientX, y: e.clientY, az, el, k: 320 / Math.max(svg.getBoundingClientRect().width, 160) }; }
     e.preventDefault(); e.stopPropagation();
   });
   svg.addEventListener('pointermove', e => {
+    if (pts.has(e.pointerId)) pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && pts.size === 2) { zput(pinch.s * gap() / pinch.d); e.preventDefault(); e.stopPropagation(); return; }
     if (!drag || e.pointerId !== drag.id) return;
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (Math.abs(dx) + Math.abs(dy) > 2) box.classList.add('turned');
     put(drag.az - dx * drag.k, drag.el + dy * drag.k);
     e.preventDefault(); e.stopPropagation();
   });
-  const end = e => { if (drag && e.pointerId === drag.id) drag = null; };
+  if (Z) svg.addEventListener('wheel', e => { if (e.ctrlKey && !e.deltaY) return; e.preventDefault(); e.stopPropagation(); zput(Z.get() * Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
+  const end = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (drag && e.pointerId === drag.id) drag = null; };
   svg.addEventListener('pointerup', end);
   svg.addEventListener('pointercancel', end);
   /* the page-turn engine and the swipe-to-next-chapter code never see a press that starts on the picture */
@@ -82,6 +101,8 @@ function orbit(svg, o) {
     const k = { ArrowLeft: [step, 0], ArrowRight: [-step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
     if (k) { box.classList.add('turned'); put(az + k[0], el + k[1]); }
     else if (e.key === 'Home' || e.key === '0') home();
+    else if (Z && (e.key === '+' || e.key === '=')) zput(Z.get() * 1.15);
+    else if (Z && e.key === '-') zput(Z.get() / 1.15);
     else return;
     e.preventDefault(); e.stopPropagation();
   });

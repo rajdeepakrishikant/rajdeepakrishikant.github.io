@@ -13,11 +13,14 @@ const BN = window.bookNav;
 if (!BN) return;
 
 const DATA_V = '1b3794bfd8';                 /* replaced by the index builder */
-const HOME = 'intermediate-maths-11.html', BACKF = 'intermediate-maths-back.html';
+/* another book (Class XII) names its own files and keeps its own bookmarks: window.INTMATH_CFG, set by its book table */
+const CFG = window.INTMATH_CFG || {};
+const HOME = CFG.home || 'intermediate-maths-11.html', BACKF = CFG.back || 'intermediate-maths-back.html';
 const BOOK = window.INTMATH_BOOK || [];
 const entry = f => BOOK.find(b => b.f === f) || { base: 0, count: 0 };
 const pn = (f, p) => entry(f).base + p + 1;      /* printed page number, running through the book */
-const LS_BM = 'intMathBookmarks', LS_LAST = 'intMathLast', SS_BACK = 'intMathBack';
+const KEY = CFG.key || 'intMath';
+const LS_BM = KEY + 'Bookmarks', LS_LAST = KEY + 'Last', SS_BACK = KEY + 'Back';
 const file = decodeURIComponent(location.pathname.split('/').pop()) || HOME;
 const isHome = BN.kind === 'home', isCh = BN.kind === 'chapter';
 const N = BN.pageEls.length;
@@ -47,7 +50,7 @@ BN.titles = titles;
 
 /* places saved before the page order changed: two pages came before the first section, one after the summary,
    and notation and glossary moved to the back of the book */
-if (!load('intMathPagesV2')) {
+if (!CFG.key && !load('intMathPagesV2')) {
   const mv = b => {
     if (!b) return b;
     if (b.f === HOME) return b.p >= 5 ? { ...b, f: BACKF, p: 0 } : b.p > 2 ? { ...b, p: b.p + 2 } : b.p === 2 ? { ...b, p: 3 } : b;
@@ -299,7 +302,7 @@ function ensureData() {
   if (DATA) return Promise.resolve(DATA);
   if (!dataP) dataP = new Promise(res => {
     const s = document.createElement('script');
-    s.src = 'assets/js/intmath-data.js?v=' + DATA_V;
+    s.src = CFG.data ? CFG.data : 'assets/js/intmath-data.js?v=' + DATA_V;
     s.onload = () => { DATA = window.INTMATH_DATA || null; res(DATA); markTerms(); };
     s.onerror = () => res(null);
     document.head.appendChild(s);

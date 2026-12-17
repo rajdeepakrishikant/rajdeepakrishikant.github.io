@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Differential Equations | Applied Computational Mathematics | Dr. Rishikant Rajdeepak</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KFVC3ZDESG"></script>
+  <script>
+    window['ga-disable-G-KFVC3ZDESG'] = /[?&]ghost\b/.test(location.search);   /* the hidden copy used for a page turn is not a visit */
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KFVC3ZDESG');
+  </script>
+
+  <link rel="expect" href="#bookEnd" blocking="render" />   <!-- show the page only once the book is built -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/pages.css" />
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+
+  <style>
+    /* ------------------------------------------------------------------
+       Text and lines are dark; filled areas are light.
+       A teal · B navy · C plum · gold fill = the result · crimson = error
+       ------------------------------------------------------------------ */
+    :root {
+      --ink: #0F172A; --ink2: #1E293B; --mut: #334155; --line: #334155;
+      --paper: #FFFDF8; --desk: #EDE6D6; --rh: #5B4A2A;
+      --A: #0F766E; --As: #DDF3EF; --B: #1E3A8A; --Bs: #E3EAFA; --C: #6B2F5F;
+      --gold: #D97706; --goldd: #92400E; --golds: #FEF3D6;
+      --red: #BE123C; --reds: #FFE8EB;
+      --serif: Georgia, 'Times New Roman', serif;
+      --math: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif;
+    }
+    body.sets-book { background: var(--desk); margin: 0; }
+
+    .book-topbar { max-width: 1600px; margin: 0 auto; padding: 6px 14px; height: 40px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .crumb { font-size: 0.86rem; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .crumb a { color: var(--goldd); text-decoration: none; font-weight: 700; }
+    .crumb a:hover { text-decoration: underline; }
+    .crumb b { color: var(--ink); }
+    .book-ctrls { display: flex; align-items: center; gap: 6px; flex: none; }
+    .bk-btn { cursor: pointer; border: 1px solid var(--line); background: var(--paper); color: var(--ink); padding: 4px 11px; border-radius: 4px; font-size: 0.86rem; font-weight: 700; line-height: 1.2; font-family: inherit; }
+    .bk-btn:hover { background: var(--golds); }
+    .bk-count { font-size: 0.86rem; font-weight: 700; color: var(--ink); min-width: 68px; text-align: center; }
+    #bookWrap { display: flex; justify-content: center; padding: 0 12px 14px; overflow: hidden; overflow: clip; }   /* a turning page must never widen the document: a tablet would zoom out */
+    #book { margin: 0 auto; }
+    .bk-full { padding: 4px 8px; display: inline-flex; align-items: center; }
+    .bk-full svg { width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .bk-full .fs-out, body.focus .bk-full .fs-in { display: none; }
+    body.focus .bk-full .fs-out { display: inline; }
+    /* full screen: only the book and its controls */
+    body.focus .site-header { display: none; }
+    /* phones: the site header scrolls away instead of covering a quarter of the book */
+    @media (max-width: 699px), (max-height: 559px) { body.sets-book .site-header { position: static; } }
+    .rot-tip { display: none; margin: 0 0 6px; text-align: center; font-size: 0.8rem; color: var(--rh); }
+    @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) { .rot-tip { display: block; } }
+    body.focus .book-topbar { max-width: none; }
+    :root:fullscreen, :root:-webkit-full-screen { background: var(--desk); }
+    @media (max-width: 420px) {
+      .book-topbar { padding: 6px 8px; gap: 6px; }
+      .book-ctrls { gap: 4px; }
+      .bk-btn { padding: 4px 8px; }
+      .bk-count { min-width: 52px; }
+    }
+
+    /* page */
+    .page { background: var(--paper); color: var(--ink); overflow: hidden; font-size: var(--fs, 17px); }
+    .page.left  { background: linear-gradient(to left,  rgba(110,86,40,0.15), rgba(110,86,40,0) 5%), var(--paper); }
+    .page.right { background: linear-gradient(to right, rgba(110,86,40,0.15), rgba(110,86,40,0) 5%), var(--paper); }
+    .page-in { height: 100%; display: flex; flex-direction: column; padding: 1.1em 2.8em 1em; box-sizing: border-box; }
+    .rh { display: flex; justify-content: space-between; font-size: 0.68em; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rh); border-bottom: 1px solid #CDBF9F; padding-bottom: 0.4em; margin-bottom: 0.75em; flex: none; }
+    .pbody { flex: 1; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; display: flex; flex-direction: column; }
+    .pbody::-webkit-scrollbar { display: none; }
+    /* the scrollbar shows only while a proof, answer or solution is open on the page */
+    .pbody.opened { scrollbar-width: thin; scrollbar-color: #CDBF9F transparent; }
+    .pbody.opened::-webkit-scrollbar { display: block; width: 6px; }
+    .pbody.opened::-webkit-scrollbar-thumb { background: #CDBF9F; border-radius: 3px; }
+    .pbody > * { flex-shrink: 0; }   /* blocks keep their height; they never squeeze into each other */
+    .pbody > .grow { flex: 1 1 0; }
+    .pfoot { font-size: 0.72em; color: var(--rh); padding-top: 0.3em; flex: none; }
+    .left .pfoot { text-align: left; } .right .pfoot { text-align: right; }
+
+    .pt { font-family: var(--serif); font-size: 1.7em; line-height: 1.15; color: var(--ink); margin: 0 0 0.4em; font-weight: 700; }
+    .pt .pn { color: var(--goldd); margin-right: 0.35em; }
+    .lead { font-family: var(--serif); font-style: italic; font-size: 1.04em; color: var(--ink2); line-height: 1.45; margin: 0 0 0.7em; }
+    .pbody p, .pbody li { font-size: 1em; line-height: 1.55; color: var(--ink2); margin: 0 0 0.5em; }
+    .def { border: 1px solid var(--B); border-left-width: 4px; background: #F1F5FD; padding: 0.5em 0.8em; border-radius: 0 0.35em 0.35em 0; color: var(--ink); margin: 0.2em 0 0.7em; }
+    .def p { color: var(--ink) !important; margin: 0 0 0.3em !important; }
+    .def p:last-child { margin-bottom: 0 !important; }
+    .ex { border: 1px solid var(--line); border-radius: 0.35em; padding: 0.45em 0.8em; margin: 0 0 0.7em; background: #FFFCF4; }
+    .ex-h { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); margin-bottom: 0.15em; }
+    .ex p { margin: 0 0 0.25em !important; }
+    .m { font-family: var(--math); font-size: 1.06em; white-space: nowrap; }
+    .note { font-size: 0.9em !important; color: var(--ink2) !important; font-style: italic; }
+    .tag { display: inline-block; font-size: 0.66em; font-weight: 800; letter-spacing: 0.06em; color: var(--B); background: var(--Bs); border: 1px solid var(--B); border-radius: 0.2em; padding: 0 0.35em; vertical-align: 0.15em; font-style: normal; }
+    .ok { color: var(--goldd); font-weight: 700; }
+    .bad { color: var(--red); font-weight: 700; }
+    .facts { margin: 0 0 0.6em; padding-left: 1.1em; }
+    .facts li { margin-bottom: 0.2em !important; }
+
+    /* figures on concept pages */
+    .fig { margin: 0.2em 0 0.7em; }
+    .fig svg { width: 100%; height: auto; display: block; max-height: 8em; margin: 0 auto; }
+    .figrow { display: grid; gap: 0.6em; }
+    .figrow .vz { max-height: 6.4em; }
+    .figcap { font-size: 0.82em; color: var(--ink2); text-align: center; margin-top: 0.25em; line-height: 1.35; }
+    .figcap b { color: var(--ink); }
+    .fc { text-align: center; font-family: var(--math); font-size: 1.02em; color: var(--ink); margin-top: 0.15em; }
+    .forms { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.5em; align-items: stretch; }
+    .forms .card { border: 1px solid var(--line); border-radius: 0.35em; padding: 0.45em 0.6em; background: #fff; }
+    .forms .card h4 { margin: 0 0 0.25em; font-size: 0.74em; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); }
+    .forms .arrow { align-self: center; font-size: 1.4em; color: var(--ink); }
+    .kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5em; }
+    .kinds .card { border: 1px solid var(--line); border-radius: 0.35em; padding: 0.4em 0.4em 0.35em; background: #fff; text-align: center; }
+    .kinds .big { font-family: var(--math); font-size: 1.15em; color: var(--ink); min-height: 1.6em; display: flex; align-items: center; justify-content: center; }
+    .kinds .cap { font-size: 0.78em; color: var(--ink2); margin-top: 0.2em; }
+
+    /* activity pages */
+    .xt { font-family: var(--serif); font-size: 1.3em; font-weight: 700; color: var(--ink); margin: 0 0 0.35em; }
+    .vz { width: 100%; height: auto; display: block; max-height: var(--vzh, 12.5em); margin: 0.2em auto 0.3em; }
+    .vz.click { cursor: pointer; }
+    .vz-u { fill: #fff; stroke: #334155; stroke-width: 1.6; }
+    .vz circle { transition: cx .55s ease, cy .55s ease, r .55s ease; }
+    .vz-o { stroke-width: 2.4; }
+    .vz-o.k0 { stroke: var(--A); } .vz-o.k1 { stroke: var(--B); } .vz-o.k2 { stroke: var(--C); }
+    .vz-o.dash { stroke-dasharray: 6 5; }
+    .vz-t.k0 { fill: rgba(15,118,110,0.07); } .vz-t.k1 { fill: rgba(30,58,138,0.06); } .vz-t.k2 { fill: rgba(107,47,95,0.06); }
+    .vz-reg { transition: opacity .45s ease; }
+    .vz-l { font-family: var(--math); font-size: 22px; font-weight: 700; }
+    .mini .vz-l { font-size: 34px; }
+    .vz-l.k0 { fill: var(--A); } .vz-l.k1 { fill: var(--B); } .vz-l.k2 { fill: var(--C); } .vz-l.ku { fill: #334155; }
+    .tok { transition: transform .6s cubic-bezier(.2,.8,.2,1); cursor: pointer; }
+    .tok rect { fill: transparent; stroke: none; }
+    .tok text { font-family: var(--math); font-size: 17px; font-weight: 500; fill: var(--ink); pointer-events: none; transition: fill .3s; }
+    .tok.hit text { font-weight: 700; fill: #0F172A; }
+    .tok.dim text { fill: #334155; }
+    .tok.inA text { fill: var(--A); font-weight: 700; } .tok.inB text { fill: var(--B); font-weight: 700; } .tok.inAB text { fill: #0F172A; font-weight: 700; }
+    .tok.bad text { fill: var(--red); font-weight: 700; text-decoration: underline; }
+
+    .sel { display: flex; flex-wrap: wrap; gap: 0.22em; align-items: center; margin: 0.18em 0; }
+    .sel-l { font-family: var(--math); font-weight: 700; width: 1.2em; font-size: 1.1em; }
+    .tg { cursor: pointer; min-width: 1.85em; height: 1.75em; padding: 0 0.3em; border-radius: 0.2em; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 0.86em; font-weight: 600; font-family: var(--math); transition: background .2s; }
+    .tg:hover { background: #F8F4EA; }
+    .tg.onA { background: var(--As); border-color: var(--A); color: #0B4F49; font-weight: 800; }
+    .tg.onB { background: var(--Bs); border-color: var(--B); color: #14286B; font-weight: 800; }
+    .btn { cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 0.25em; padding: 0.18em 0.55em; font-size: 0.86em; font-weight: 600; font-family: inherit; }
+    .btn.mth { font-family: var(--math); font-size: 0.95em; font-weight: 500; }
+    .btn:hover { background: #F8F4EA; }
+    .btn.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .row { display: flex; flex-wrap: wrap; gap: 0.3em; align-items: center; margin: 0.3em 0; }
+    .row.c { justify-content: center; }
+    .inp { border: 1px solid var(--line); border-radius: 0.25em; padding: 0.22em 0.5em; font-size: 0.92em; font-weight: 600; color: var(--ink); background: #fff; font-family: inherit; min-width: 0; }
+    .inp:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+    .step { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 0.25em; overflow: hidden; background: #fff; font-size: 0.9em; }
+    .step button { border: none; background: #fff; cursor: pointer; width: 1.7em; height: 1.7em; font-size: 1.05em; font-weight: 700; color: var(--ink); }
+    .step button:hover { background: var(--golds); }
+    .step span { min-width: 2em; text-align: center; font-weight: 800; }
+    .out { background: #fff; border: 1px solid var(--line); border-radius: 0.3em; padding: 0.4em 0.7em; margin: 0.35em 0; font-size: 0.95em; line-height: 1.5; color: var(--ink); min-height: 1.5em; }
+    .out .big { font-family: var(--math); font-size: 1.12em; font-weight: 700; }
+    .lbl { font-size: 0.9em; color: var(--ink2); }
+
+    .goals { margin-top: 0.5em; border-top: 1px solid #CDBF9F; padding-top: 0.35em; }
+    .gh { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); margin-bottom: 0.15em; }
+    .goal { display: flex; gap: 0.45em; font-size: 0.9em; color: var(--ink2); line-height: 1.4; margin: 0.12em 0; }
+    .gk { width: 1em; flex: none; color: var(--ink2); font-weight: 800; }
+    .goal.done .gk { color: var(--goldd); }
+    .why { display: block; color: var(--goldd); font-style: italic; font-size: 0.95em; }
+
+    .qc { border-top: 1px solid #CDBF9F; padding-top: 0.5em; margin: 0.4em 0 1em; }
+    .qc-h { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); margin-bottom: 0.2em; }
+    .qc-q { font-size: 0.98em; color: var(--ink); line-height: 1.45; margin-bottom: 0.3em; }
+    .qc-o { display: flex; flex-wrap: wrap; gap: 0.3em; }
+    .qo { cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 0.25em; padding: 0.18em 0.6em; font-family: var(--math); font-size: 0.98em; color: var(--ink); }
+    .qo:hover:not(:disabled) { background: #F8F4EA; }
+    .qo.right { background: var(--golds); border-color: var(--goldd); font-weight: 700; }
+    .qo.wrong { background: var(--reds); border-color: var(--red); }
+    .qo:disabled { cursor: default; }
+    .qc-f { font-size: 0.9em; margin-top: 0.3em; line-height: 1.45; color: var(--ink2); }
+
+    .qcard { border: 1px solid var(--line); background: #fff; border-radius: 0.3em; padding: 0.35em 0.6em; margin: 0.25em 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.2em 0.6em; }
+    .qcard .qt { font-size: 0.95em; color: var(--ink); line-height: 1.4; flex: 1 1 12em; }
+    .qcard .qa { display: flex; gap: 0.25em; flex-wrap: wrap; margin-left: auto; }
+    .qcard .fb { font-size: 0.88em; line-height: 1.4; flex: 1 1 100%; color: var(--ink2); }
+    .qcard.right { border-color: var(--goldd); background: #FFFBF0; }
+    .qcard.wrong { border-color: var(--red); background: #FFF6F7; }
+    .score { font-size: 0.92em; font-weight: 700; color: var(--ink); display: flex; justify-content: space-between; align-items: center; margin-top: 0.3em; gap: 0.5em; }
+    .opt { display: block; width: 100%; text-align: left; cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 0.3em; padding: 0.45em 0.75em; margin: 0.35em 0; font-size: 1em; color: var(--ink); font-family: var(--math); }
+    .opt:hover:not(:disabled) { background: #F8F4EA; }
+    .opt.right { border-color: var(--goldd); background: var(--golds); font-weight: 700; }
+    .opt.wrong { border-color: var(--red); background: var(--reds); }
+    .opt:disabled { cursor: default; }
+    .dots { display: flex; flex-wrap: wrap; gap: 0.35em; margin: 0.2em 0 0.6em; padding: 3px 0 3px 4px; }
+    .dots i { width: 0.6em; height: 0.6em; border-radius: 50%; background: #fff; border: 1px solid var(--line); display: block; }
+    .dots i.r { background: var(--gold); border-color: var(--goldd); } .dots i.w { background: var(--red); border-color: var(--red); } .dots i.c { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+    .grid { display: grid; gap: 0.2em; margin: 0.35em 0; }
+    .gc { cursor: pointer; height: 1.65em; border-radius: 0.2em; border: 1px solid #94A3B8; background: #fff; font-size: 0.8em; font-weight: 600; color: var(--ink2); font-family: inherit; padding: 0; transition: background .35s, color .35s, border-color .35s; }
+    .gc.in { background: #FCE7B2; border-color: var(--goldd); color: #0F172A; font-weight: 800; }
+    .gc.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
+    .tiles { display: flex; flex-wrap: wrap; gap: 0.25em; margin: 0.35em 0; }
+    .tile { min-width: 1.9em; height: 1.9em; display: inline-flex; align-items: center; justify-content: center; border-radius: 0.2em; background: #FCE7B2; border: 1px solid var(--goldd); font-weight: 800; color: var(--ink); font-size: 0.95em; padding: 0 0.3em; box-sizing: border-box; transition: opacity .4s, transform .4s; }
+    .tile.dup { opacity: 0.45; transform: translateY(0.35em) scale(0.9); background: #fff; border-style: dashed; color: var(--ink2); text-decoration: line-through; }
+    .tile.s { background: #fff; border-color: var(--line); font-weight: 500; font-family: var(--math); }
+
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6em; }
+    .two .vz { max-height: 11.5em; }
+    .two .cap { text-align: center; font-family: var(--math); font-weight: 700; font-size: 1.08em; color: var(--ink); }
+    .steps { display: flex; flex-wrap: wrap; gap: 0.2em; justify-content: center; margin-top: 0.2em; }
+    .steps .btn { font-family: var(--math); font-weight: 500; font-size: 0.82em; padding: 0.12em 0.4em; }
+    .steps .btn .sn { font-family: system-ui, sans-serif; font-size: 0.8em; font-weight: 800; margin-right: 0.3em; color: var(--goldd); }
+    .steps .btn.on .sn { color: #FCD34D; }
+    .lawtab { width: 100%; border-collapse: collapse; font-size: 0.86em; margin: 0.2em 0 0.6em; }
+    .lawtab th { text-align: left; font-size: 0.78em; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink2); border-bottom: 1.5px solid var(--line); padding: 0.2em 0.3em; }
+    .lawtab td { padding: 0.22em 0.3em; border-bottom: 1px solid #CBD5E1; color: var(--ink); vertical-align: top; }
+    .lawtab td:first-child { color: var(--ink2); font-weight: 600; white-space: nowrap; }
+    /* narrow pages: each law on its own, union and intersection forms one under the other */
+    .pbody { container-type: inline-size; }
+    @container (max-width: 470px) {
+      .lawtab thead { display: none; }
+      .lawtab, .lawtab tbody { display: block; }
+      .lawtab tr { display: flex; flex-wrap: wrap; column-gap: 1.1em; padding: 0.18em 0.3em; border-bottom: 1px solid #CBD5E1; }
+      .lawtab td { display: block; border: 0; padding: 0; }
+      .lawtab td:first-child { flex: 0 0 100%; }
+      .lawtab tr:not(:last-child) td:first-child { flex: 0 0 auto; min-width: 6.6em; }
+    }
+    /* result blocks: click anywhere to open the proof */
+    .res { border: 1px solid var(--line); border-left: 4px solid var(--goldd); background: #FFFCF4; border-radius: 0 0.35em 0.35em 0; padding: 0.38em 0.75em; margin: 0 0 0.5em; cursor: pointer; }
+    .res-h { display: flex; gap: 0.5em; align-items: baseline; color: var(--ink); line-height: 1.45; }
+    .res-k { color: var(--goldd); font-size: 0.75em; flex: none; transition: transform .2s ease; }
+    .res.open .res-k { transform: rotate(90deg); }
+    .res-b { display: none; margin-top: 0.35em; padding-top: 0.35em; border-top: 1px dashed var(--line); color: var(--ink2); line-height: 1.5; }
+    .res.open .res-b { display: block; }
+    .measuring .res.open .res-b, .measuring .sol { display: none !important; }
+    .res-b p { margin: 0 0 0.3em !important; color: var(--ink2) !important; }
+    .res-b p:last-child { margin-bottom: 0 !important; }
+    .res-t { font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--goldd); }
+    /* end exercise: problems with Answer / Solution */
+    .exl { margin: 0; padding-left: 1.7em; }
+    .exl > li { margin: 0 0 0.8em !important; color: var(--ink); line-height: 1.5; }
+    .exl > li::marker { color: var(--goldd); font-weight: 700; }
+    .exl .pp { display: block; }
+    .sol-b { font: inherit; font-size: 0.8em; font-weight: 700; letter-spacing: 0.04em; color: var(--B); background: none; border: none; padding: 0.1em 0; cursor: pointer; }
+    .sol-b::after { content: ' ▾'; }
+    .sol-b.on::after { content: ' ▴'; }
+    .sol { margin: 0.3em 0 0.1em; padding: 0.45em 0.75em; background: #F1F5FD; border-left: 3px solid var(--B); border-radius: 0 0.3em 0.3em 0; color: var(--ink); }
+    .sol .st { margin: 0 0 0.3em; }
+    .sol .st:last-of-type { margin-bottom: 0; }
+    .sol .nx { display: flex; gap: 1em; margin-top: 0.35em; }
+    .sol .nx button { font: inherit; font-size: 0.8em; font-weight: 700; color: var(--B); background: none; border: none; padding: 0; cursor: pointer; }
+    /* reset by clicking a task or an answered question */
+    .goal.rs { cursor: pointer; border-radius: 0.2em; }
+    .goal.rs:hover { background: var(--golds); }
+    .goal.rs:hover > span:last-child::after, .qc.done .qc-q:hover::after { content: ' ↺'; color: var(--goldd); font-weight: 700; }
+    .qc.done .qc-q { cursor: pointer; }
+
+    .cover-t { font-family: var(--serif); font-size: 2.1em; font-weight: 700; color: var(--ink); margin: 0 0 0.3em; line-height: 1.05; }
+    .toc { list-style: none; margin: 0; padding: 0; }
+    .toc button { width: 100%; display: flex; align-items: baseline; gap: 0.4em; background: none; border: none; cursor: pointer; padding: 0.02em 0.15em; font-family: inherit; font-size: 0.86em; color: var(--ink); text-align: left; border-radius: 0.2em; }
+    .toc button:hover { background: var(--golds); }
+    .toc .tl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .toc .dl { flex: 1; border-bottom: 1px dotted #8A7A55; transform: translateY(-0.2em); min-width: 1em; }
+    .toc .tp { color: var(--ink2); font-weight: 700; min-width: 1.4em; text-align: right; }
+    .toc .tk { width: 0.9em; color: var(--goldd); font-weight: 800; flex: none; }
+    .toc .tn { min-width: 2.1em; color: var(--ink2); font-weight: 600; flex: none; }
+    .toc-ch button { font-weight: 800; font-size: 1.02em; margin-top: 0.3em; }
+    .toc-ch .tn { color: var(--goldd); }
+    .opener { display: flex; flex-direction: column; height: 100%; justify-content: center; }
+    .op-k { font-size: 0.8em; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--goldd); }
+    .op-t { font-family: var(--serif); font-size: 4em; font-weight: 700; line-height: 1; margin: 0.05em 0 0.25em; color: var(--ink); }
+    .op-p { font-family: var(--serif); font-size: 1.08em; line-height: 1.6; color: var(--ink2); max-width: 30em; }
+    .refs { padding-left: 1.2em; }
+    .sumlist { padding-left: 1.1em; margin: 0; }
+    .sumlist li { margin-bottom: 0.85em !important; line-height: 1.55; }
+
+    @media (prefers-reduced-motion: reduce) { .vz circle, .vz-reg, .tok, .tok text, .gc, .tile { transition: none !important; } }
+    @media (max-width: 899px) { .page-in { padding: 0.95em 1.4em 0.9em; } .crumb .hide-s { display: none; } }
+  </style>
+<script src="assets/js/copy-guard.js?v=6950c47261"></script>
+</head>
+
+<body class="sets-book">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="site-brand">
+        <a href="index.html" class="site-title">Dr. Rishikant Rajdeepak</a>
+      </div>
+      <nav class="main-nav site-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="teaching.html" class="active">Teaching</a></li>
+          <li><a href="activities.html">Activities</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="book-topbar">
+    <div class="crumb"><a href="teaching.html">Teaching</a> <span class="hide-s">&rsaquo; <a href="applied-maths.html#contents">Applied Computational Mathematics</a></span> &rsaquo; <b>Chapter 6: Differential Equations</b></div>
+    <div class="book-ctrls">
+      <button class="bk-btn" id="btnToc" aria-label="Go to chapter contents">Contents</button>
+      <button class="bk-btn" id="btnPrev" aria-label="Previous page">&larr;</button>
+      <span class="bk-count" id="pageCounter" aria-live="polite"></span>
+      <button class="bk-btn" id="btnNext" aria-label="Next page">&rarr;</button>
+      <button class="bk-btn bk-full" id="btnFull" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="fs-in" d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4"/><path class="fs-out" d="M5.5 1.5v4h-4M14.5 5.5h-4v-4M10.5 14.5v-4h4M1.5 10.5h4v4"/></svg></button>
+    </div>
+  </div>
+
+  <p class="rot-tip">Turn your phone upright to see a whole page.</p>
+  <div id="bookWrap"><div id="book"></div></div>
+
+<script src="assets/js/acm-book.js?v=552daeedfe"></script>
+<script src="assets/js/acm-x/ch6.js?v=4bc0c5a686"></script>
+<script src="assets/js/intmath-3d.js?v=67c92d751d"></script>
+<script src="assets/js/intmath-x.js?v=b278d7fc82"></script>
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   Utilities
+   ===================================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uniq = a => [...new Set(a)];
+const roster = a => (a.length ? '{' + a.join(', ') + '}' : 'φ');
+const num = v => (v < 0 ? '−' + Math.abs(v) : String(v));
+const sorted = s => [...s].sort((a, b) => a - b);
+const range = (a, b) => Array.from({ length: Math.max(0, b - a + 1) }, (_, i) => a + i);
+const setEq = (A, B) => A.size === B.size && [...A].every(x => B.has(x));
+const subset = (A, B) => [...A].every(x => B.has(x));
+const M = s => `<span class="m">${s}</span>`;
+const inA = m => !!(m & 1), inB = m => !!(m & 2), inC = m => !!(m & 4);
+const ANS = 'rgba(245,190,70,0.55)', STEP = 'rgba(96,165,250,0.28)', CUT = 'rgba(244,63,94,0.18)';
+const randSub = (pool, p) => pool.filter(() => Math.random() < p);
+
+const STORE = 'acmCh6';
+let progress;
+try { progress = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { progress = {}; }
+progress.goals = progress.goals || {}; progress.visited = progress.visited || {};
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(progress)); } catch (e) { /* storage unavailable */ } };
+let refreshContents = () => {};
+
+/* bring an opened block fully into view; the page scrolls only while something is open */
+function markOpen(b) { if (b) b.classList.toggle('opened', !!b.querySelector('.res.open, .sol:not([hidden])')); }
+function reveal(el) {
+  const b = el.closest('.pbody'); if (!b) return;
+  markOpen(b);
+  requestAnimationFrame(() => {
+    const br = b.getBoundingClientRect(), er = el.getBoundingClientRect(), k = (br.height / b.clientHeight) || 1;
+    if (er.bottom > br.bottom - 6) b.scrollTop += (Math.min(er.bottom - br.bottom + 14, er.top - br.top)) / k;
+    else if (er.top < br.top) b.scrollTop -= (br.top - er.top + 8) / k;
+  });
+}
+
+function goalsHTML(goals, st, resettable) {
+  return `<div class="goals"><div class="gh">Exercises</div>${goals.map(g => {
+    const now = g.test(st);
+    if (now && !progress.goals[g.id]) { progress.goals[g.id] = true; save(); setTimeout(() => refreshContents(), 0); }
+    const ok = now || progress.goals[g.id];
+    return `<div class="goal ${ok ? 'done' : ''} ${resettable ? 'rs' : ''}" ${resettable ? `data-goal="${g.id}" title="Start again"` : ''}><span class="gk">${ok ? '✓' : '□'}</span><span>${g.text}${ok && g.why ? `<span class="why">${g.why}</span>` : ''}</span></div>`;
+  }).join('')}</div>`;
+}
+
+function quick(host, q) {
+  let pick = null;
+  const draw = () => {
+    host.innerHTML = `<div class="qc ${pick != null ? 'done' : ''}"><div class="qc-h">Question</div><div class="qc-q" ${pick != null ? 'title="Try again"' : ''}>${q.q}</div>
+      <div class="qc-o">${q.o.map((o, k) => {
+        let c = '';
+        if (pick != null) c = k === q.a ? 'right' : (k === pick ? 'wrong' : '');
+        return `<button class="qo ${c}" data-k="${k}" ${pick != null ? 'disabled' : ''}>${o}</button>`;
+      }).join('')}</div>
+      ${pick != null ? `<div class="qc-f">${pick === q.a ? '<span class="ok">✓ Right.</span>' : '<span class="bad">✗ Not quite.</span>'} ${q.w}</div>` : ''}</div>`;
+  };
+  host.addEventListener('click', e => {
+    if (pick != null && e.target.closest('.qc-q')) { pick = null; draw(); return; }   /* clicking the question starts it again */
+    const b = e.target.closest('[data-k]'); if (b && pick == null) { pick = +b.dataset.k; draw(); }
+  });
+  draw();
+}
+
+/* =====================================================================
+   SVG engine — shapes persist, so every change animates
+   ===================================================================== */
+const NS = 'http://www.w3.org/2000/svg';
+let VID = 0;
+function sv(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function setC(nd, c) {
+  nd.setAttribute('cx', c.cx); nd.setAttribute('cy', c.cy); nd.setAttribute('r', c.r);
+  nd.style.cx = c.cx + 'px'; nd.style.cy = c.cy + 'px'; nd.style.r = c.r + 'px';
+}
+function svgPoint(svg, e) {
+  const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+  return p.matrixTransform(svg.getScreenCTM().inverse());
+}
+
+
+const C_A = '#0F766E', C_B = '#1E3A8A', C_F = '#B45309', C_R = '#BE123C', AR = '#92400E';
+const Mw = s => `<span class="mw">${s}</span>`;   /* maths that may wrap */
+const INF = Infinity;
+const fmt = v => (Number.isFinite(v) ? num(Math.round(v * 1000) / 1000) : '—');
+let PID = 0;
+
+/* a coordinate plane drawn in a 400-wide SVG */
+function plane(xr, yr, H = 250) {
+  const W = 400, [x0, x1] = xr, [y0, y1] = yr, pl = 24, pr = 10, pt = 10, pb = 20, id = 'cl' + (++PID);
+  const X = x => pl + (x - x0) / (x1 - x0) * (W - pl - pr);
+  const Y = y => H - pb - (y - y0) / (y1 - y0) * (H - pt - pb);
+  const toX = px => x0 + (px - pl) / (W - pl - pr) * (x1 - x0);
+  const toY = py => y0 + (H - pb - py) / (H - pt - pb) * (y1 - y0);
+  const ax = Math.min(Math.max(0, x0), x1), ay = Math.min(Math.max(0, y0), y1);
+  const defs = `<defs><clipPath id="${id}"><rect x="${pl}" y="${pt}" width="${W - pl - pr}" height="${H - pt - pb}"/></clipPath></defs>`;
+  function axes(labels = true) {
+    const lab = x1 - x0 > 12 ? 2 : 1;
+    let s = '';
+    for (let x = Math.ceil(x0); x <= x1; x++) s += `<line x1="${X(x)}" y1="${Y(y0)}" x2="${X(x)}" y2="${Y(y1)}" stroke="#ECE5D3"/>`;
+    for (let y = Math.ceil(y0); y <= y1; y++) s += `<line x1="${X(x0)}" y1="${Y(y)}" x2="${X(x1)}" y2="${Y(y)}" stroke="#ECE5D3"/>`;
+    s += `<line x1="${X(x0)}" y1="${Y(ay)}" x2="${X(x1)}" y2="${Y(ay)}" stroke="#334155" stroke-width="1.4"/><line x1="${X(ax)}" y1="${Y(y0)}" x2="${X(ax)}" y2="${Y(y1)}" stroke="#334155" stroke-width="1.4"/>`;
+    if (labels) {
+      for (let x = Math.ceil(x0); x <= x1; x++) if (x !== 0 && x % lab === 0) s += `<text x="${X(x)}" y="${Y(ay) + 14}" text-anchor="middle" font-size="${H < 220 ? 14 : 12}" fill="#334155">${num(x)}</text>`;
+      for (let y = Math.ceil(y0); y <= y1; y++) if (y !== 0 && y % lab === 0) s += `<text x="${X(ax) - 5}" y="${Y(y) + 4}" text-anchor="end" font-size="${H < 220 ? 14 : 12}" fill="#334155">${num(y)}</text>`;
+    }
+    return s;
+  }
+  function curve(f, o = {}) {
+    const n = 600, brk = o.brk || (y1 - y0) * 0.35;
+    let d = '', prev = null;
+    for (let i = 0; i <= n; i++) {
+      const x = x0 + (x1 - x0) * i / n, y = f(x);
+      if (!Number.isFinite(y) || Math.abs(y) > 1e3) { prev = null; continue; }
+      if (prev !== null && Math.abs(y - prev) > brk) prev = null;
+      d += `${prev === null ? 'M' : 'L'}${X(x).toFixed(1)} ${Y(y).toFixed(1)}`;
+      prev = y;
+    }
+    return `<path d="${d}" fill="none" stroke="${o.c || C_F}" stroke-width="${o.w || 2.6}"${o.dash ? ' stroke-dasharray="6 5"' : ''} stroke-linejoin="round" stroke-linecap="round" clip-path="url(#${id})"/>`;
+  }
+  function dot(x, y, filled, col, r = 4.5) { return `<circle cx="${X(x)}" cy="${Y(y)}" r="${r}" fill="${filled ? col : '#fff'}" stroke="${col}" stroke-width="2"/>`; }
+  /* intervals [a, b, a closed?, b closed?] drawn as a thick bar along an axis */
+  function bar(ivs, axis, col) {
+    const lo = axis === 'x' ? x0 : y0, hi = axis === 'x' ? x1 : y1;
+    const P = (v) => (axis === 'x' ? [X(v), Y(ay)] : [X(ax), Y(v)]);
+    return ivs.map(([a, b, ac, bc]) => {
+      const aa = Math.max(a, lo), bb = Math.min(b, hi); if (aa > bb) return '';
+      const [p1x, p1y] = P(aa), [p2x, p2y] = P(bb);
+      let s = `<line x1="${p1x}" y1="${p1y}" x2="${p2x}" y2="${p2y}" stroke="${col}" stroke-width="7" stroke-opacity="0.5"/>`;
+      if (a >= lo) s += `<circle cx="${p1x}" cy="${p1y}" r="4.5" fill="${ac ? col : '#fff'}" stroke="${col}" stroke-width="2"/>`;
+      if (b <= hi) s += `<circle cx="${p2x}" cy="${p2y}" r="4.5" fill="${bc ? col : '#fff'}" stroke="${col}" stroke-width="2"/>`;
+      return s;
+    }).join('');
+  }
+  return { W, H, X, Y, toX, toY, defs, axes, curve, dot, bar, x0, x1, y0, y1 };
+}
+
+
+/* =====================================================================
+   Chapter 6 — Differential Equations
+   ===================================================================== */
+document.head.insertAdjacentHTML('beforeend', `<style>
+  .ptab { border-collapse: collapse; margin: 0.3em auto 0.2em; }
+  .ptab th, .ptab td { border: 1px solid #CBD5E1; padding: 0.16em 0.5em; text-align: center; font-family: var(--math); font-size: 0.92em; color: var(--ink); }
+  .ptab th { background: #F8F4EA; font-weight: 700; }
+  .minis { display: grid; gap: 0.5em; }
+  .minis svg { width: 100%; height: auto; max-height: 7.5em; display: block; }
+  .minis .fc { font-size: 0.86em; }
+  .mw { font-family: var(--math); font-size: 1.06em; }
+  .fig svg.pl { max-height: 10.5em; }
+  /* a grid of pairs (a, b): row a, column b */
+  .rg { display: grid; gap: 2px; margin: 0.2em auto; width: max-content; font-family: var(--math); }
+  .rg b { display: grid; place-items: center; font-size: 0.9em; color: var(--ink2); }
+  .rg b.ra { color: var(--A); } .rg b.rb { color: var(--B); }
+  .rg button { width: 1.75em; height: 1.75em; border: 1px solid #94A3B8; background: #fff; border-radius: 0.2em; cursor: pointer; padding: 0; transition: background .25s; }
+  .rg button.on { background: #F5BE46; border-color: var(--goldd); }
+  .rg button.dg { box-shadow: inset 0 0 0 1.5px #1E3A8A44; }
+  .rg button:hover { border-color: var(--ink); }
+  .split { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.8em; align-items: center; }
+  .split .vz { max-height: var(--vzh, 12.5em); }
+  .fig .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .fig .split svg { max-height: 9em; }
+  /* plain maths typed by the reader: shown as maths, typed as text */
+  .mf { display: inline-flex; align-items: baseline; gap: 0.3em; font-family: var(--math); font-size: 1.08em; color: var(--ink); cursor: text; border-bottom: 1.5px dashed #B45309; padding: 0 0.15em; min-width: 3em; }
+  .mf:hover { background: #FEF3D6; }
+  .mf input { font: inherit; font-family: ui-monospace, Consolas, monospace; font-size: 0.86em; border: 1px solid var(--line); border-radius: 0.2em; padding: 0.1em 0.35em; width: 11em; color: var(--ink); }
+  .mf.bad input { border-color: var(--red); background: var(--reds); }
+  .mf i, .m i, .out i { font-style: italic; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.25em; justify-content: center; margin: 0.25em 0; }
+  .chip { cursor: pointer; border: 1px solid #CBD5E1; background: #fff; border-radius: 999px; padding: 0.05em 0.6em; font-family: var(--math); font-size: 0.9em; color: var(--ink); }
+  .chip:hover { border-color: var(--goldd); background: #FEF3D6; }
+  .chip.on { border-color: var(--goldd); background: #FCE7B2; font-weight: 700; }
+  .ib { cursor: pointer; width: 1.9em; height: 1.9em; border: 1px solid var(--line); border-radius: 50%; background: #fff; display: inline-grid; place-items: center; padding: 0; color: var(--ink); flex: none; }
+  .ib:hover { background: #FEF3D6; }
+  .ib svg { width: 0.95em; height: 0.95em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .ib.on { background: var(--ink); color: #fff; }
+  .rng { flex: 1; min-width: 6em; accent-color: #B45309; }
+  .cls { border-collapse: collapse; width: 100%; font-size: 1em; margin: 0.2em 0 0.4em; }
+  .cls td { height: 2.3em; }
+  .cls th { font-size: 0.74em; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink2); padding: 0.15em 0.2em; border-bottom: 1.5px solid var(--line); }
+  .cls td { border-bottom: 1px solid #E2D8C3; padding: 0.22em 0.25em; vertical-align: middle; color: var(--ink); line-height: 1.35; }
+  .cls td.c { text-align: center; width: 2.4em; }
+  .cls button { width: 1.8em; height: 1.8em; border: 1px solid #94A3B8; border-radius: 0.25em; background: #fff; cursor: pointer; font-weight: 800; font-size: 0.95em; color: var(--ink2); padding: 0; }
+  .cls button.y { color: #0F766E; } .cls button.n { color: var(--red); }
+  .cls button.ok { background: #FCE7B2; border-color: var(--goldd); } .cls button.no { background: var(--reds); border-color: var(--red); }
+  .cls tr.eq td:first-child { box-shadow: inset 3px 0 0 #B45309; }
+  .pick { cursor: pointer; }
+  .gn { cursor: pointer; }
+  .gn:hover circle { stroke-width: 3; }
+  .mach { width: 100%; height: auto; display: block; max-height: 7.2em; margin: 0.1em auto; }
+  .leg { display: flex; gap: 1em; justify-content: center; font-family: var(--math); font-size: 0.92em; margin-top: -0.1em; }
+  .leg span::before { content: ''; display: inline-block; width: 1.2em; height: 0; border-top: 3px solid currentColor; vertical-align: 0.3em; margin-right: 0.35em; }
+  .leg .d::before { border-top-style: dashed; }
+  .orb { width: 100%; }
+</style>`);
+
+const ICON = {
+  reset: '<svg viewBox="0 0 16 16"><path d="M3.2 6.4A5.2 5.2 0 1 1 2.8 9.6"/><path d="M2.6 2.8v3.8h3.8"/></svg>',
+  play: '<svg viewBox="0 0 16 16"><path d="M5 3l8 5-8 5z" fill="currentColor"/></svg>',
+  minus: '<svg viewBox="0 0 16 16"><path d="M3.5 8h9"/></svg>',
+  plus: '<svg viewBox="0 0 16 16"><path d="M3.5 8h9M8 3.5v9"/></svg>',
+};
+const ib = (attr, icon, title) => `<button class="ib" ${attr} title="${title}" aria-label="${title}">${ICON[icon]}</button>`;
+const r2 = v => Math.round(v * 100) / 100;
+const n2 = v => (Math.abs(v) < 5e-3 ? '0' : num(r2(v)));
+const PAL = ['#0F766E', '#B45309', '#1E3A8A', '#BE123C', '#6B2F5F', '#4D7C0F'];
+const PALS = ['#CCFBF1', '#FDE7C2', '#DCE5F7', '#FFE1E7', '#F1DDEC', '#E3F2C9'];
+
+/* ---------------------------------------------------------------------
+   Plain maths typed by the reader: x^2 - 3x, sqrt(x + 1), |x|, 1/x, sin x,
+   and for relations x <= y, x^2 + y^2 < 4. Parsed once into a function
+   and into maths to show.
+   --------------------------------------------------------------------- */
+const FNS = { sqrt: Math.sqrt, abs: Math.abs, sin: Math.sin, cos: Math.cos, tan: Math.tan, exp: Math.exp, ln: Math.log, log: Math.log10, floor: Math.floor };
+function parseMath(src, vars = ['x']) {
+  const s = src.replace(/\*\*/g, '^').replace(/[−–]/g, '-').replace(/[×·]/g, '*').replace(/÷/g, '/').replace(/≤/g, '<=').replace(/≥/g, '>=').replace(/√/g, 'sqrt').replace(/²/g, '^2').replace(/³/g, '^3');
+  const T = []; let i = 0;
+  const names = [...Object.keys(FNS), 'pi'].sort((a, b) => b.length - a.length);
+  while (i < s.length) {
+    const c = s[i];
+    if (/\s/.test(c)) { i++; continue; }
+    if (/[0-9.]/.test(c)) { let j = i; while (j < s.length && /[0-9.]/.test(s[j])) j++; const v = Number(s.slice(i, j)); if (!Number.isFinite(v)) throw new Error('number'); T.push({ t: 'n', v, s: s.slice(i, j) }); i = j; continue; }
+    if (c === 'π') { T.push({ t: 'n', v: Math.PI, s: 'π' }); i++; continue; }
+    if (/[a-z]/i.test(c)) {
+      let j = i; while (j < s.length && /[a-z]/i.test(s[j])) j++;
+      const w = s.slice(i, j).toLowerCase(); let k = 0;
+      while (k < w.length) {
+        const m = names.find(n => w.startsWith(n, k));
+        if (m) { T.push(m === 'pi' ? { t: 'n', v: Math.PI, s: 'π' } : { t: 'f', v: m }); k += m.length; }
+        else if (vars.includes(w[k])) { T.push({ t: 'v', v: w[k] }); k++; }
+        else if (w[k] === 'e') { T.push({ t: 'n', v: Math.E, s: 'e' }); k++; }
+        else throw new Error('letter ' + w[k]);
+      }
+      i = j; continue;
+    }
+    if ('<>='.includes(c)) { let op = c; if (s[i + 1] === '=') { op += '='; i++; } T.push({ t: 'cmp', v: op === '==' ? '=' : op }); i++; continue; }
+    if ('+-*/^()|'.includes(c)) { T.push({ t: c }); i++; continue; }
+    throw new Error('sign ' + c);
+  }
+  let p = 0;
+  const peek = () => T[p], take = t => { if (!T[p] || T[p].t !== t) throw new Error('expected ' + t); return T[p++]; };
+  const starts = q => q && (q.t === 'n' || q.t === 'v' || q.t === 'f' || q.t === '(');
+  function expr() {
+    let a = term();
+    while (peek() && (peek().t === '+' || peek().t === '-')) { const o = T[p++].t; a = { k: o, a, b: term() }; }
+    return a;
+  }
+  function term() {
+    let a = unary();
+    for (;;) {
+      const q = peek();
+      if (q && (q.t === '*' || q.t === '/')) { p++; a = { k: q.t, a, b: unary() }; }
+      else if (starts(q) || (q && q.t === '|' && absOpen())) a = { k: '*', a, b: power(), imp: true };
+      else return a;
+    }
+  }
+  let depth = 0;
+  const absOpen = () => depth === 0;   /* outside |…| a bar opens a new one: 2|x| is 2 × |x| */
+  function unary() { if (peek() && peek().t === '-') { p++; return { k: 'neg', a: unary() }; } if (peek() && peek().t === '+') { p++; return unary(); } return power(); }
+  function power() { const a = atom(); if (peek() && peek().t === '^') { p++; return { k: '^', a, b: unary() }; } return a; }
+  function atom() {
+    const q = T[p++];
+    if (!q) throw new Error('end');
+    if (q.t === 'n') return { k: 'n', v: q.v, s: q.s };
+    if (q.t === 'v') return { k: 'v', v: q.v };
+    if (q.t === '(') { const e = expr(); take(')'); return { k: 'p', a: e }; }
+    if (q.t === '|') { depth++; const e = expr(); take('|'); depth--; return { k: 'abs', a: e }; }
+    if (q.t === 'f') {
+      if (peek() && peek().t === '^') { p++; const ex = unary(); const arg = atom(); return { k: '^', a: { k: 'f', f: q.v, a: arg }, b: ex, fp: true }; }   /* sin^2 x */
+      return { k: 'f', f: q.v, a: power() };
+    }
+    throw new Error('unexpected');
+  }
+  const lhs = expr();
+  let out = { lhs };
+  if (peek() && peek().t === 'cmp') { out.op = T[p++].v; out.rhs = expr(); }
+  if (p !== T.length) throw new Error('extra');
+  return out;
+}
+function evalOf(n) {
+  switch (n.k) {
+    case 'n': return () => n.v;
+    case 'v': return n.v === 'x' ? (x => x) : ((x, y) => y);
+    case 'p': return evalOf(n.a);
+    case 'neg': { const a = evalOf(n.a); return (x, y) => -a(x, y); }
+    case 'abs': { const a = evalOf(n.a); return (x, y) => Math.abs(a(x, y)); }
+    case 'f': { const a = evalOf(n.a), f = FNS[n.f]; return (x, y) => f(a(x, y)); }
+    case '^': { const a = evalOf(n.a), b = evalOf(n.b); return (x, y) => { const u = a(x, y), v = b(x, y); if (u < 0 && !Number.isInteger(v)) { const q = 1 / v; if (Number.isInteger(q) && q % 2) return -Math.pow(-u, v); } return Math.pow(u, v); }; }
+    default: { const a = evalOf(n.a), b = evalOf(n.b); return { '+': (x, y) => a(x, y) + b(x, y), '-': (x, y) => a(x, y) - b(x, y), '*': (x, y) => a(x, y) * b(x, y), '/': (x, y) => a(x, y) / b(x, y) }[n.k]; }
+  }
+}
+/* maths to show: <i>x</i>², 2<i>x</i>, √(<i>x</i> + 1), with brackets only where they are needed */
+const PREC = { '+': 1, '-': 1, '*': 2, '/': 2, neg: 2, '^': 4, n: 5, v: 5, p: 5, abs: 5, f: 3 };
+function show(n) {
+  const w = (m, need) => { while (m.k === 'p') m = m.a; return PREC[m.k] < need ? `(${show(m)})` : show(m); };
+  switch (n.k) {
+    case 'n': return n.s === 'π' || n.s === 'e' ? n.s : num(n.v);
+    case 'v': return `<i>${n.v}</i>`;
+    case 'p': return show(n.a);
+    case 'neg': return '−' + w(n.a, 2.5);
+    case 'abs': return `|${show(n.a)}|`;
+    case 'f': { const a = n.a.k === 'p' ? n.a.a : n.a, simple = a.k === 'v' || a.k === 'n'; return n.f === 'sqrt' ? `√${simple ? show(a) : `(${show(a)})`}` : `${n.f}${simple ? ' ' + show(a) : `(${show(a)})`}`; }
+    case '^': return n.fp ? `${n.a.f}<sup>${show(n.b)}</sup> ${show(n.a.a)}` : `${w(n.a, 5)}<sup>${show(n.b)}</sup>`;
+    case '+': return n.b.k === 'neg' ? `${show(n.a)} − ${w(n.b.a, 2)}` : `${show(n.a)} + ${show(n.b)}`;
+    case '-': return `${show(n.a)} − ${w(n.b, 2)}`;
+    case '*': return n.b.k === 'n' ? `${w(n.a, 2)} · ${w(n.b, 2.5)}` : `${w(n.a, 2)}${w(n.b, 2.5)}`;
+    case '/': return `${w(n.a, 2)}/${w(n.b, 3)}`;
+  }
+  return '';
+}
+const OPS = { '<': '&lt;', '<=': '≤', '>': '&gt;', '>=': '≥', '=': '=' };
+/* a function of x: { f, html } */
+function readFn(src) {
+  const P = parseMath(src, ['x']); if (P.op) throw new Error('relation');
+  const g = evalOf(P.lhs); return { f: x => g(x, 0), html: show(P.lhs), src };
+}
+/* a relation in x and y: { has(x, y), gap(x, y), eq, html } */
+function readRel(src) {
+  const P = parseMath(src, ['x', 'y']); if (!P.op) throw new Error('no comparison');
+  const a = evalOf(P.lhs), b = evalOf(P.rhs), op = P.op;
+  const gap = (x, y) => a(x, y) - b(x, y);
+  const has = (x, y) => { const d = gap(x, y); if (!Number.isFinite(d)) return false; return op === '<' ? d < -1e-12 : op === '<=' ? d <= 1e-12 : op === '>' ? d > 1e-12 : op === '>=' ? d >= -1e-12 : Math.abs(d) < 1e-9; };
+  return { has, gap, eq: op === '=', html: `${show(P.lhs)}&nbsp;${OPS[op]}&nbsp;${show(P.rhs)}`, src };
+}
+/* the field: shows maths; a click turns it into text to type; Enter or leaving shows the maths again */
+function mathField(host, o) {
+  let val = o.value, cur = o.read(val);
+  host.innerHTML = `<span class="mf" tabindex="0" title="Type to change"><span class="mf-l">${o.label || ''}</span><span class="mf-s">${cur.html}</span></span>`;
+  const box = host.querySelector('.mf'), sh = box.querySelector('.mf-s');
+  const open = () => {
+    if (box.querySelector('input')) return;
+    sh.innerHTML = `<input value="${esc(val)}" spellcheck="false" autocomplete="off" aria-label="${o.aria || 'Type the rule'}">`;
+    const inp = sh.querySelector('input'); inp.focus(); inp.select();
+    const done = () => { if (!sh.contains(inp)) return; sh.innerHTML = cur.html; box.classList.remove('bad'); };
+    inp.addEventListener('input', () => { try { const r = o.read(inp.value); cur = r; val = inp.value; box.classList.remove('bad'); o.change(r); } catch (e) { box.classList.add('bad'); } });
+    inp.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); done(); box.focus(); } });
+    inp.addEventListener('blur', () => setTimeout(done, 0));
+  };
+  box.addEventListener('click', open);
+  box.addEventListener('keydown', e => { if (e.key === 'Enter' && !box.querySelector('input')) { e.preventDefault(); open(); } });
+  return { set(src) { val = src; cur = o.read(src); sh.innerHTML = cur.html; box.classList.remove('bad'); o.change(cur); }, get: () => cur };
+}
+
+/* ---------------------------------------------------------------------
+   Drawing helpers
+   --------------------------------------------------------------------- */
+/* a square plane of half-width R in an S × S box */
+function sqPlane(R = 3, S = 300, pad = 14) {
+  const k = (S / 2 - pad) / R, X = x => S / 2 + x * k, Y = y => S / 2 - y * k;
+  const toX = px => (px - S / 2) / k, toY = py => (S / 2 - py) / k;
+  let ax = '';
+  for (let t = -R; t <= R; t++) ax += `<line x1="${X(t)}" y1="${Y(-R)}" x2="${X(t)}" y2="${Y(R)}" stroke="#ECE5D3"/><line x1="${X(-R)}" y1="${Y(t)}" x2="${X(R)}" y2="${Y(t)}" stroke="#ECE5D3"/>`;
+  ax += `<line x1="${X(-R)}" y1="${Y(0)}" x2="${X(R)}" y2="${Y(0)}" stroke="#334155" stroke-width="1.3"/><line x1="${X(0)}" y1="${Y(-R)}" x2="${X(0)}" y2="${Y(R)}" stroke="#334155" stroke-width="1.3"/>`;
+  for (let t = -R; t <= R; t++) if (t) ax += `<text x="${X(t)}" y="${Y(0) + 13}" text-anchor="middle" font-size="11" fill="#334155">${num(t)}</text><text x="${X(0) - 5}" y="${Y(t) + 4}" text-anchor="end" font-size="11" fill="#334155">${num(t)}</text>`;
+  return { R, S, k, X, Y, toX, toY, axes: ax };
+}
+/* the region of a relation on an N × N grid of cells over [−R, R]²: cell (i, j) has centre (−R + (i + ½)h, −R + (j + ½)h) */
+function cellsOf(rel, R = 3, N = 60) {
+  const h = 2 * R / N, on = [];
+  for (let i = 0; i < N; i++) {
+    on.push(new Uint8Array(N));
+    for (let j = 0; j < N; j++) {
+      const x = -R + (i + 0.5) * h, y = -R + (j + 0.5) * h;
+      if (rel.eq) {
+        const c = [rel.gap(x - h / 2, y - h / 2), rel.gap(x + h / 2, y - h / 2), rel.gap(x - h / 2, y + h / 2), rel.gap(x + h / 2, y + h / 2), rel.gap(x, y)].filter(Number.isFinite);
+        on[i][j] = c.length > 1 && Math.min(...c) <= 1e-12 && Math.max(...c) >= -1e-12 ? 1 : 0;
+      } else on[i][j] = rel.has(x, y) ? 1 : 0;
+    }
+  }
+  return { on, N, h, R };
+}
+/* cells drawn as runs along each row: one path */
+function cellPath(C, P) {
+  let d = '';
+  for (let j = 0; j < C.N; j++) {
+    let i = 0;
+    while (i < C.N) {
+      if (!C.on[i][j]) { i++; continue; }
+      let e = i; while (e < C.N && C.on[e][j]) e++;
+      const x0 = P.X(-C.R + i * C.h), x1 = P.X(-C.R + e * C.h), y0 = P.Y(-C.R + (j + 1) * C.h), y1 = P.Y(-C.R + j * C.h);
+      d += `M${x0.toFixed(1)} ${y0.toFixed(1)}H${x1.toFixed(1)}V${y1.toFixed(1)}H${x0.toFixed(1)}Z`;
+      i = e;
+    }
+  }
+  return d;
+}
+/* the diagonal y = x, tested at a = −R … R in steps of 0.01 */
+function diagFails(rel, R = 3) { const f = []; for (let k = -R * 100; k <= R * 100; k++) { const a = k / 100; if (!rel.has(a, a)) f.push(a); } return f; }
+
+/* a relation on {1, …, n} drawn as dots and arrows; a loop for (a, a) */
+function digraph(nodes, pairs, o = {}) {
+  /* loops stand out about 46 units from their dot: keep them inside the picture */
+  const n = nodes.length, W = o.W || 220, H = o.H || 200, cx = W / 2, cy = H / 2, rad = Math.min(o.rad || 72, Math.min(W, H) / 2 - (pairs.some(([a, b]) => a === b) || o.click ? 47 : 16)), mid = 'dg' + (++PID);
+  const pos = nodes.map((_, i) => { const t = -Math.PI / 2 + 2 * Math.PI * i / n; return [cx + rad * Math.cos(t), cy + rad * Math.sin(t)]; });
+  let s = `<defs>${['#92400E', '#BE123C', '#1E3A8A'].map((c, k) => `<marker id="${mid}${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="${c}"/></marker>`).join('')}</defs>`;
+  const arc = (a, b, col, k, dash, extra = '') => {
+    const [x1, y1] = pos[a], [x2, y2] = pos[b];
+    if (a === b) {
+      const ux = (x1 - cx) / rad, uy = (y1 - cy) / rad, px = -uy, py = ux, r = 13;
+      const sx = x1 + ux * r + px * 6, sy = y1 + uy * r + py * 6, ex = x1 + ux * r - px * 6, ey = y1 + uy * r - py * 6;
+      return `<path d="M${sx} ${sy} C${sx + ux * 34 + px * 16} ${sy + uy * 34 + py * 16} ${ex + ux * 34 - px * 16} ${ey + uy * 34 - py * 16} ${ex} ${ey}" fill="none" stroke="${col}" stroke-width="1.8"${dash ? ' stroke-dasharray="5 4"' : ''} marker-end="url(#${mid}${k})" ${extra}/>`;
+    }
+    const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, bend = 0.16 * L;
+    const mx = (x1 + x2) / 2 - uy * bend, my = (y1 + y2) / 2 + ux * bend;
+    const s1 = [x1 + ux * 14 - uy * 4, y1 + uy * 14 + ux * 4], e1 = [x2 - ux * 15 - uy * 4, y2 - uy * 15 + ux * 4];
+    return `<path d="M${s1[0].toFixed(1)} ${s1[1].toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${e1[0].toFixed(1)} ${e1[1].toFixed(1)}" fill="none" stroke="${col}" stroke-width="1.8"${dash ? ' stroke-dasharray="5 4"' : ''} marker-end="url(#${mid}${k})" ${extra}/>`;
+  };
+  pairs.forEach(([a, b]) => { s += arc(a, b, o.col || '#92400E', 0, false); });
+  (o.ghost || []).forEach(([a, b]) => { s += arc(a, b, '#BE123C', 1, true, `class="pick" data-add="${a},${b}" stroke-opacity="0.85"`) + arc(a, b, 'transparent', 1, false, `class="pick" data-add="${a},${b}"`).replace(/ marker-end="[^"]*"/, '').replace('stroke-width="1.8"', 'stroke-width="12"'); });
+  pos.forEach(([x, y], i) => {
+    const sel = o.sel === i;
+    s += `<g class="${o.click ? 'gn' : ''}" data-node="${i}"><circle cx="${x}" cy="${y}" r="13" fill="${sel ? '#FCE7B2' : '#fff'}" stroke="${sel ? '#92400E' : '#0F766E'}" stroke-width="2"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-family="Cambria Math, serif" font-size="16" font-weight="700" fill="#0F766E">${nodes[i]}</text></g>`;
+  });
+  return { s, W, H, pos };
+}
+/* an arrow diagram from A to B: elements as dots in two ovals */
+function arrows2(A, B, f, o = {}) {
+  const n = Math.max(A.length, B.length), H = o.H || Math.max(120, 30 + n * 36), xa = o.xa || 90, xb = o.xb || 250, W = o.W || 340, mid = 'a2' + (++PID);
+  const ya = i => H / 2 + (i - (A.length - 1) / 2) * 34, yb = j => H / 2 + (j - (B.length - 1) / 2) * 34;
+  const hit = B.map((_, j) => f.filter(v => v === j).length);
+  let s = `<defs><marker id="${mid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="${AR}"/></marker></defs>
+    <ellipse cx="${xa}" cy="${H / 2}" rx="38" ry="${H / 2 - 5}" fill="rgba(15,118,110,0.07)" stroke="${C_A}" stroke-width="2"/>
+    <ellipse cx="${xb}" cy="${H / 2}" rx="38" ry="${H / 2 - 5}" fill="rgba(30,58,138,0.06)" stroke="${C_B}" stroke-width="2"/>
+    <text x="${xa - 52}" y="22" class="vz-l k0" style="font-size:20px">${o.la || 'A'}</text><text x="${xb + 40}" y="22" class="vz-l k1" style="font-size:20px">${o.lb || 'B'}</text>`;
+  f.forEach((j, i) => { if (j == null || j < 0) return; s += `<line x1="${xa + 13}" y1="${ya(i)}" x2="${xb - 15}" y2="${yb(j)}" stroke="${AR}" stroke-width="1.9" marker-end="url(#${mid})"/>`; });
+  A.forEach((a, i) => { s += `<g data-a="${i}" class="${o.drag ? 'gn' : ''}"><circle cx="${xa}" cy="${ya(i)}" r="13" fill="${o.sel === i ? '#FCE7B2' : '#fff'}" stroke="${C_A}" stroke-width="${o.sel === i ? 2.6 : 1.6}"/><text x="${xa}" y="${ya(i)}" text-anchor="middle" dominant-baseline="central" font-family="Cambria Math, serif" font-size="16" font-weight="700" fill="${C_A}">${a}</text></g>`; });
+  B.forEach((b, j) => {
+    const c = o.marks ? (hit[j] === 0 ? C_R : hit[j] > 1 ? '#B45309' : C_B) : C_B;
+    s += `<g data-b="${j}"><circle cx="${xb}" cy="${yb(j)}" r="13" fill="${o.marks && hit[j] > 1 ? '#FDE7C2' : '#fff'}" stroke="${c}" stroke-width="${o.marks && hit[j] !== 1 ? 2.6 : 1.6}"${o.marks && hit[j] === 0 ? ' stroke-dasharray="4 3"' : ''}/><text x="${xb}" y="${yb(j)}" text-anchor="middle" dominant-baseline="central" font-family="Cambria Math, serif" font-size="16" font-weight="700" fill="${C_B}">${b}</text></g>`;
+  });
+  return { s, H, W, ya, yb, xa, xb };
+}
+
+/* ---------------------------------------------------------------------
+   A sheet of the plane turned about the line y = x, in space.
+   The sheet holds a region (cells) or curves; at θ = 180° every point
+   (a, b) has landed on (b, a).
+   --------------------------------------------------------------------- */
+const RT2 = Math.SQRT1_2;
+function turnY(p, th) {   /* Rodrigues: about the axis (1, 1, 0)/√2 through O */
+  const c = Math.cos(th), s = Math.sin(th), [x, y, z] = p, d = (x + y) * RT2;
+  return [x * c + (-z * RT2) * s + RT2 * d * (1 - c), y * c + (z * RT2) * s + RT2 * d * (1 - c), z * c + (x * RT2 - y * RT2) * s];
+}
+function sheetView(st, H = 300, W = 400) {
+  return View3D.cam({ az: st.az, el: st.el, u: 36 * st.zoom, cx: W / 2, cy: H / 2 + 6, pivot: [0, 0, 0] });
+}
+function sheetBase(C, R) {
+  const P = (x, y) => C.p(x, y, 0).join(' ');
+  let s = `<path d="M${P(-R, -R)}L${P(R, -R)}L${P(R, R)}L${P(-R, R)}Z" fill="#FFFDF8" fill-opacity="0.8" stroke="#CDBF9F" stroke-width="1.2"/>`;
+  for (let t = -R + 1; t < R; t++) s += `<path d="M${P(t, -R)}L${P(t, R)}M${P(-R, t)}L${P(R, t)}" stroke="#ECE5D3" stroke-width="0.8"/>`;
+  s += `<path d="M${P(-R, 0)}L${P(R, 0)}M${P(0, -R)}L${P(0, R)}" stroke="#334155" stroke-width="1.2"/>`;
+  const [xx, xy] = C.p(R + 0.35, 0, 0), [yx, yy] = C.p(0, R + 0.35, 0);
+  s += `<text x="${xx}" y="${xy}" text-anchor="middle" dominant-baseline="central" font-family="Cambria Math, serif" font-style="italic" font-size="15" fill="#334155">x</text><text x="${yx}" y="${yy}" text-anchor="middle" dominant-baseline="central" font-family="Cambria Math, serif" font-style="italic" font-size="15" fill="#334155">y</text>`;
+  return s;
+}
+const hinge = (C, R) => `<path d="M${C.p(-R, -R, 0).join(' ')}L${C.p(R, R, 0).join(' ')}" stroke="#B45309" stroke-width="2.2" stroke-dasharray="7 5"/>`;
+
+/* ---- shared with the Class XII engine ---- */
+function exercisePage(body, part) {
+  const start = EXERCISE.slice(0, part).reduce((n, g) => n + g.length, 1);
+  body.innerHTML = `${part === 0 ? '<h2 class="pt">Exercise</h2>' : ''}<ol class="exl" start="${start}">${EXERCISE[part].map((x, k) =>
+    `<li data-x="${k}"><div>${x.q}</div><button class="sol-b">${x.steps ? 'Solution' : 'Answer'}</button><div class="sol" hidden></div></li>`).join('')}</ol>`;
+  body.addEventListener('click', e => {
+    const li = e.target.closest('li[data-x]'); if (!li) return;
+    const x = EXERCISE[part][+li.dataset.x], box = li.querySelector('.sol'), btn = li.querySelector('.sol-b');
+    let shown = +(box.dataset.n || 0);
+    if (e.target.closest('.sol-b')) {
+      if (!box.hidden) { box.hidden = true; btn.classList.remove('on'); markOpen(body); return; }
+      box.hidden = false; btn.classList.add('on'); if (!shown) shown = 1;
+    } else if (e.target.closest('[data-more]')) shown++;
+    else if (e.target.closest('[data-all]')) shown = x.steps.length;
+    else return;
+    box.dataset.n = shown;
+    box.innerHTML = x.steps
+      ? x.steps.slice(0, shown).map(s => `<p class="st">${s}</p>`).join('') +
+        (shown < x.steps.length ? `<div class="nx"><button data-more>Next step ▸</button><button data-all>Show all</button></div>` : '')
+      : x.ans;
+    reveal(box);
+  });
+}
+
+
+const res = (head, body) => `<div class="res"><div class="res-h"><span class="res-k">▶</span><span><span class="res-t">Result</span> &nbsp;${head}</span></div><div class="res-b">${body}</div></div>`;
+
+/* =====================================================================
+   Applied Computational Mathematics — helpers shared by every chapter
+   ===================================================================== */
+document.head.insertAdjacentHTML('beforeend', `<style>
+  .fig svg.pl.sm { max-height: 8.2em; }
+  .fig svg.pl.md { max-height: 10.5em; }
+  .fig svg.pl.lg { max-height: 12.5em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.3em; align-items: center; justify-content: center; margin: 0.25em 0; }
+  .ni { width: 3.4em; font: inherit; font-family: var(--math); font-size: 1em; padding: 0.1em 0.3em; border: 1px solid #CBD5E1; border-radius: 0.3em; background: #fff; color: var(--ink); text-align: center; }
+  .ni:focus { outline: 2px solid var(--goldd); outline-offset: 0; }
+  .ctab { border-collapse: collapse; margin: 0.25em auto; font-family: var(--math); font-size: 0.92em; }
+  .ctab th, .ctab td { border: 1px solid #CBD5E1; padding: 0.12em 0.55em; text-align: center; color: var(--ink); }
+  .ctab th { background: #F8F4EA; font-weight: 700; }
+  .ctab td.l { text-align: left; }
+  .ctab tr.hit td { background: #FCE7B2; font-weight: 700; }
+  .ans { display: inline-block; border: 1.5px solid #15803D; background: #F0FDF4; border-radius: 0.25em; padding: 0 0.3em; font-family: var(--math); font-weight: 700; color: #14532D; }
+  .chk { color: #15803D; font-weight: 800; }
+  .ex .st { margin: 0 0 0.2em !important; }
+  .mist { border-left: 3px solid #BE123C; background: #FFF1F2; padding: 0.3em 0.7em; margin: 0 0 0.6em; font-size: 0.93em; color: var(--ink); border-radius: 0 0.3em 0.3em 0; }
+  .mist b:first-child { color: #9F1239; }
+  .use { border-left: 3px solid #0369A1; background: #F0F9FF; padding: 0.3em 0.7em; margin: 0 0 0.6em; font-size: 0.93em; color: var(--ink); border-radius: 0 0.3em 0.3em 0; }
+  .use b:first-child { color: #075985; }
+  .lec { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 0.4em; overflow: hidden; background: #0F172A; margin: 0.4em 0 0.6em; cursor: pointer; border: 0; padding: 0; display: block; }
+  .lec img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.92; }
+  .lec .pl { position: absolute; left: 50%; top: 50%; width: 3.6em; height: 2.6em; transform: translate(-50%, -50%); border-radius: 0.7em; background: rgba(190,18,60,0.92); display: grid; place-items: center; }
+  .lec .pl::after { content: ''; border-style: solid; border-width: 0.6em 0 0.6em 1em; border-color: transparent transparent transparent #fff; margin-left: 0.2em; }
+  .lec:hover .pl { background: #BE123C; }
+  .lec iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .lec-c { font-size: 0.8em; color: var(--ink2); text-align: center; margin: -0.3em 0 0.5em; }
+  .mx { display: inline-grid; grid-template-columns: repeat(var(--c, 2), auto); gap: 0 0.55em; border-left: 1.5px solid currentColor; border-right: 1.5px solid currentColor; border-radius: 0.35em; padding: 0 0.35em; vertical-align: middle; font-family: var(--math); text-align: center; line-height: 1.25; margin: 0.1em 0; }
+  .mxin { display: inline-grid; grid-template-columns: repeat(var(--c, 2), auto); gap: 0.15em 0.25em; border-left: 1.5px solid #334155; border-right: 1.5px solid #334155; border-radius: 0.35em; padding: 0.1em 0.3em; vertical-align: middle; }
+  .vz.tall { max-height: 15em; }
+</style>`);
+
+/* svg text */
+const TX = (x, y, s, col = '#334155', fs = 13, anc = 'middle', w = 'bold') => `<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" text-anchor="${anc}" font-size="${fs}" font-family="Cambria Math, serif" font-weight="${w}" fill="${col}">${s}</text>`;
+const arrowTo = (x1, y1, x2, y2, col, w = 1.6, h = 7) => { const a = Math.atan2(y2 - y1, x2 - x1); if (Math.hypot(x2 - x1, y2 - y1) < 1) return ''; return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${(x2 - 4 * Math.cos(a)).toFixed(1)}" y2="${(y2 - 4 * Math.sin(a)).toFixed(1)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/><path d="M${x2.toFixed(1)} ${y2.toFixed(1)} L${(x2 - h * Math.cos(a - 0.42)).toFixed(1)} ${(y2 - h * Math.sin(a - 0.42)).toFixed(1)} L${(x2 - h * Math.cos(a + 0.42)).toFixed(1)} ${(y2 - h * Math.sin(a + 0.42)).toFixed(1)}Z" fill="${col}"/>`; };
+const box = (x, y, w, h, t, col = '#1E3A8A', fill = '#fff', fs = 13) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${fill}" stroke="${col}" stroke-width="1.4"/>` + TX(x + w / 2, y + h / 2 + fs * 0.36, t, col, fs);
+const neg = v => (v < 0 ? '−' + Math.abs(v) : String(v));
+const near = (a, b, e = 1e-6) => Math.abs(a - b) < e;
+const DEG = Math.PI / 180;
+const clampI = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(v)));
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const stepper = (key, val, tl, tr) => `<span class="row" style="flex-wrap:nowrap;margin:0">${ib(`data-d="${key},-1"`, 'minus', tl)}<span class="m" style="min-width:2.2em;text-align:center">${val}</span>${ib(`data-d="${key},1"`, 'plus', tr)}</span>`;
+const rng = (key, min, max, step, val, title) => `<input type="range" class="rng" data-s="${key}" min="${min}" max="${max}" step="${step}" value="${val}" title="${title}" aria-label="${title}" style="flex:1">`;
+const setR = (el, key, v) => { const r = el.querySelector(`[data-s="${key}"]`); if (r) r.value = v; };
+const numIn = (key, val, title, step = 1) => `<input type="number" class="ni" data-n="${key}" value="${val}" step="${step}" title="${title}" aria-label="${title}">`;
+/* a value as a short fraction when it is one (1/2, −3/4), else to 2 places */
+const fr = v => { if (!Number.isFinite(v)) return '—'; for (let q = 1; q <= 12; q++) { const p = Math.round(v * q); if (Math.abs(v - p / q) < 1e-9) return q === 1 ? neg(p) : `${p < 0 ? '−' : ''}${Math.abs(p)}/${q}`; } return n2(v); };
+/* a matrix in running text, entries row by row: MX(3, 3, 2, 5); MXc(3, …) for 3 columns */
+const MXc = (c, ...v) => `<span class="mx" style="--c:${c}">${v.map(x => `<span>${typeof x === 'number' ? fr(x) : x}</span>`).join('')}</span>`;
+const MX = (...v) => MXc(2, ...v);
+const VC = (...v) => MXc(1, ...v);
+const ANSB = s => `<span class="ans">${s}</span>`;
+const CHK = '<span class="chk">✓</span>';
+/* section questions written with the answer first: move it to a fixed, varied place */
+const mixQuick = S => S.forEach((s, i) => { const q = s.quick, r = (i * 3 + 2) % 4; if (q && q.a === 0 && r) { q.o = q.o.slice(-r).concat(q.o.slice(0, -r)); q.a = r; } });
+/* the author's lectures for a chapter: none or one on the opener (a second gets its own page: OPENER2) */
+const lectures = L => L.map(q => lecture(...q)).join('');
+/* a lecture video: a picture until it is clicked, so that nothing loads before the reader asks */
+function lecture(id, cap) {
+  return `<button class="lec" data-yt="${id}" title="Play the lecture" aria-label="Play the lecture: ${cap}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span class="pl"></span></button><div class="lec-c">${cap}</div>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('.lec[data-yt]'); if (!b || b.querySelector('iframe')) return;
+  b.insertAdjacentHTML('beforeend', `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0" title="Lecture video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`);
+});
+/* a function of x and y typed in plain form: { f(x, y), html } */
+function readF2(src) {
+  const P = parseMath(src, ['x', 'y']); if (P.op) throw new Error('relation');
+  const g = evalOf(P.lhs); g(0.31, -0.47); return { f: g, html: show(P.lhs), src };
+}
+
+/* ---------- the plane: a square of half-width R in an S × S box ---------- */
+function pl2(R = 3, S = 300, pad = 12, cx = 0, cy = 0) {
+  const k = (S / 2 - pad) / R, X = x => S / 2 + (x - cx) * k, Y = y => S / 2 - (y - cy) * k;
+  return { R, S, k, X, Y, toX: px => cx + (px - S / 2) / k, toY: py => cy + (S / 2 - py) / k, x0: cx - R, x1: cx + R, y0: cy - R, y1: cy + R };
+}
+function grid2(P, step = 1, axes = true) {
+  let s = '';
+  for (let v = Math.ceil(P.x0 / step) * step; v <= P.x1 + 1e-9; v += step) s += `<line x1="${P.X(v).toFixed(1)}" y1="${P.Y(P.y0)}" x2="${P.X(v).toFixed(1)}" y2="${P.Y(P.y1)}" stroke="${axes && near(v, 0) ? '#94A3B8' : '#EEE7D7'}" stroke-width="${axes && near(v, 0) ? 1.2 : 1}"/>`;
+  for (let v = Math.ceil(P.y0 / step) * step; v <= P.y1 + 1e-9; v += step) s += `<line x1="${P.X(P.x0)}" y1="${P.Y(v).toFixed(1)}" x2="${P.X(P.x1)}" y2="${P.Y(v).toFixed(1)}" stroke="${axes && near(v, 0) ? '#94A3B8' : '#EEE7D7'}" stroke-width="${axes && near(v, 0) ? 1.2 : 1}"/>`;
+  return s;
+}
+const arr2 = (P, a, b, col, w = 2.2, lab = '', lc) => arrowTo(P.X(a[0]), P.Y(a[1]), P.X(b[0]), P.Y(b[1]), col, w, 8) + (lab ? TX(P.X(b[0]) + (b[0] >= a[0] ? 9 : -9), P.Y(b[1]) - 6, lab, lc || col, 13, b[0] >= a[0] ? 'start' : 'end') : '');
+const pt2 = (P, p, col, r = 5, ring = '#fff') => `<circle cx="${P.X(p[0]).toFixed(1)}" cy="${P.Y(p[1]).toFixed(1)}" r="${r}" fill="${col}" stroke="${ring}" stroke-width="1.5"/>`;
+const handle2 = (P, p, col, key) => `<circle data-hd="${key}" cx="${P.X(p[0]).toFixed(1)}" cy="${P.Y(p[1]).toFixed(1)}" r="13" fill="${col}" fill-opacity="0.13" style="cursor:grab"/>` + pt2(P, p, col, 5.5);
+const path2 = (P, pts) => pts.map((q, i) => (q ? `${i && pts[i - 1] ? 'L' : 'M'}${P.X(q[0]).toFixed(1)} ${P.Y(q[1]).toFixed(1)}` : '')).join('');
+/* drag points on a plane: pick(x, y) gives a key or null; move(key, x, y) */
+function drag2(svg, getP, pick, move, end) {
+  let k = null;
+  const at = e => { const p = svgPoint(svg, e), P = getP(); return [P.toX(p.x), P.toY(p.y)]; };
+  svg.addEventListener('pointerdown', e => { const [x, y] = at(e); k = pick(x, y, e); if (k == null) return; try { svg.setPointerCapture(e.pointerId); } catch (er) { /* none */ } e.preventDefault(); e.stopPropagation(); move(k, x, y); });
+  svg.addEventListener('pointermove', e => { if (k == null) return; const [x, y] = at(e); move(k, x, y); });
+  const up = () => { if (k != null && end) end(k); k = null; };
+  svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
+  ['mousedown', 'touchstart'].forEach(t => svg.addEventListener(t, e => e.stopPropagation(), { passive: true }));
+}
+/* level curves of f on [x0, x1] × [y0, y1] by marching squares: list of segments [[x, y], [x, y]] */
+function contours(f, x0, x1, y0, y1, levels, n = 60) {
+  const hx = (x1 - x0) / n, hy = (y1 - y0) / n, Z = [];
+  for (let j = 0; j <= n; j++) { const r = []; for (let i = 0; i <= n; i++) r.push(f(x0 + i * hx, y0 + j * hy)); Z.push(r); }
+  return levels.map(L => {
+    const segs = [];
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+      const c = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].map(([a, b]) => [a, b, Z[b][a] - L]);
+      if (c.some(q => !Number.isFinite(q[2]))) continue;
+      const p = [];
+      for (let e = 0; e < 4; e++) { const A = c[e], B = c[(e + 1) % 4]; if ((A[2] < 0) !== (B[2] < 0)) { const t = A[2] / (A[2] - B[2]); p.push([x0 + (A[0] + t * (B[0] - A[0])) * hx, y0 + (A[1] + t * (B[1] - A[1])) * hy]); } }
+      if (p.length >= 2) segs.push([p[0], p[1]]); if (p.length === 4) segs.push([p[2], p[3]]);
+    }
+    return { L, segs };
+  });
+}
+/* a cool-to-warm colour for t in [0, 1] */
+const heat = t => { t = clamp(t, 0, 1); const a = [[30, 64, 175], [56, 189, 248], [253, 230, 138], [234, 88, 12]], k = Math.min(2, Math.floor(t * 3)), u = t * 3 - k; return `rgb(${a[k].map((v, i) => Math.round(v + (a[k + 1][i] - v) * u)).join(',')})`; };
+const levelsOf = (f, R, m = 9) => { const v = []; for (let i = 0; i <= 24; i++) for (let j = 0; j <= 24; j++) { const z = f(-R + 2 * R * i / 24, -R + 2 * R * j / 24); if (Number.isFinite(z)) v.push(z); } v.sort((a, b) => a - b); const lo = v[Math.floor(v.length * 0.03)], hi = v[Math.floor(v.length * 0.97)]; return Array.from({ length: m }, (_, k) => lo + (hi - lo) * (k + 0.5) / m); };
+function contourSvg(P, f, levels, w = 1.1) {
+  const lo = levels[0], hi = levels[levels.length - 1];
+  return contours(f, P.x0, P.x1, P.y0, P.y1, levels).map(({ L, segs }) => `<path d="${segs.map(([a, b]) => `M${P.X(a[0]).toFixed(1)} ${P.Y(a[1]).toFixed(1)}L${P.X(b[0]).toFixed(1)} ${P.Y(b[1]).toFixed(1)}`).join('')}" stroke="${heat((L - lo) / (hi - lo || 1))}" stroke-width="${w}" fill="none"/>`).join('');
+}
+
+/* ---------- space: View3D cameras with z up ---------- */
+const P3 = (C, q) => C.p(q[0], q[1], q[2]).map(v => v.toFixed(1)).join(' ');
+const seg3 = (C, a, b, col, w = 1.4, dash) => `<path d="M${P3(C, a)}L${P3(C, b)}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
+const line3 = (C, pts, col, w = 1.6, dash) => { let d = '', pen = false; pts.forEach(q => { if (!q) { pen = false; return; } d += (pen ? 'L' : 'M') + P3(C, q); pen = true; }); return d ? `<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linejoin="round" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>` : ''; };
+const arr3 = (C, a, b, col, w = 2.2, lab = '') => { const p = C.p(...a), q = C.p(...b); return arrowTo(p[0], p[1], q[0], q[1], col, w, 8) + (lab ? TX(q[0] + (q[0] >= p[0] ? 8 : -8), q[1] - 5, lab, col, 13, q[0] >= p[0] ? 'start' : 'end') : ''); };
+const pt3 = (C, q, col, r = 4.5) => { const p = C.p(...q); return `<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="${col}" stroke="#fff" stroke-width="1.4"/>`; };
+const poly3 = (C, pts, fill, op = 0.5, stroke = 'none', w = 1) => `<path d="M${pts.map(q => P3(C, q)).join('L')}Z" fill="${fill}" fill-opacity="${op}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"/>`;
+function axes3(C, L = 3, lab = ['x', 'y', 'z'], col = '#94A3B8') {
+  return [[L, 0, 0], [0, L, 0], [0, 0, L]].map((e, i) => { const q = C.p(...e); return seg3(C, e.map(v => -v * 0.35), e, col, 1.1) + TX(q[0] + 6, q[1] + 4, lab[i], '#64748B', 12, 'start', 'normal'); }).join('');
+}
+/* a surface z = f(x, y) over [x0, x1] × [y0, y1], quads painted back to front, coloured by height;
+   o: { n, zs (height scale), lo, hi (colour range), op, clip: [zmin, zmax] } */
+function surf3(C, f, x0, x1, y0, y1, o = {}) {
+  const n = o.n || 22, zs = o.zs || 1, Q = [], hx = (x1 - x0) / n, hy = (y1 - y0) / n, cz = o.clip || [-1e9, 1e9];
+  let lo = o.lo, hi = o.hi;
+  if (lo == null) { const v = []; for (let i = 0; i <= n; i++) for (let j = 0; j <= n; j++) { const z = f(x0 + i * hx, y0 + j * hy); if (Number.isFinite(z)) v.push(z); } lo = Math.min(...v); hi = Math.max(...v); }
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+    const c = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].map(([a, b]) => { const x = x0 + a * hx, y = y0 + b * hy, z = f(x, y); return [x, y, clamp(z, cz[0], cz[1]) * zs]; });
+    if (c.some(q => !Number.isFinite(q[2]))) continue;
+    const m = c.reduce((s, q) => [s[0] + q[0] / 4, s[1] + q[1] / 4, s[2] + q[2] / 4], [0, 0, 0]);
+    Q.push({ c, d: C.depth(...m), t: (m[2] / zs - lo) / (hi - lo || 1) });
+  }
+  Q.sort((a, b) => a.d - b.d);
+  return Q.map(q => { const col = heat(q.t); return `<path d="M${q.c.map(p => P3(C, p)).join('L')}Z" fill="${col}" fill-opacity="${o.op || 0.86}" stroke="#fff" stroke-opacity="0.45" stroke-width="0.5"/>`; }).join('');
+}
+/* make a picture turnable with zoom */
+function orb(svg, st, draw, zmax = 2.4) {
+  View3D.orbit(svg, { get: () => [st.az, st.el], set: (a, e) => { st.az = a; st.el = e; draw(); }, home: st.home, bare: true, grab: st.grab,
+    zoom: { get: () => st.zoom, set: z => { st.zoom = z; draw(); }, min: 0.6, max: zmax, home: 1 } });
+}
+/* 2 × 2 and 3 × 3 matrix tools */
+const mv = (A, v) => A.map(r => r.reduce((s, a, j) => s + a * v[j], 0));
+const mm = (A, B) => A.map(r => B[0].map((_, j) => r.reduce((s, a, k) => s + a * B[k][j], 0)));
+const det2 = A => A[0][0] * A[1][1] - A[0][1] * A[1][0];
+const det3 = A => A[0][0] * (A[1][1] * A[2][2] - A[1][2] * A[2][1]) - A[0][1] * (A[1][0] * A[2][2] - A[1][2] * A[2][0]) + A[0][2] * (A[1][0] * A[2][1] - A[1][1] * A[2][0]);
+const dot3 = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0);
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const nrm = a => Math.hypot(...a);
+/* rank of a matrix (rows), with a tolerance */
+function rankOf(A) { const M = A.map(r => r.slice()); let rk = 0; const n = M[0].length; for (let c = 0; c < n && rk < M.length; c++) { let p = rk; for (let i = rk; i < M.length; i++) if (Math.abs(M[i][c]) > Math.abs(M[p][c])) p = i; if (Math.abs(M[p][c]) < 1e-9) continue; [M[rk], M[p]] = [M[p], M[rk]]; for (let i = 0; i < M.length; i++) if (i !== rk) { const k = M[i][c] / M[rk][c]; for (let j = c; j < n; j++) M[i][j] -= k * M[rk][j]; } rk++; } return rk; }
+/* a matrix of number boxes, row by row */
+const mxIn = (key, A, step = 1) => `<span class="mxin" style="--c:${A[0].length}">${A.map((r, i) => r.map((v, j) => numIn(`${key}${i}${j}`, v, `Row ${i + 1}, column ${j + 1}`, step)).join('')).join('')}</span>`;
+/* the part of the plane n · x = d inside the box |x|, |y|, |z| ≤ B, as a polygon (Sutherland–Hodgman) */
+function planeIn(n, d, B = 3) {
+  const L = nrm(n); if (L < 1e-9) return [];
+  const u = n.map(v => v / L), p0 = u.map(v => v * d / L), a = Math.abs(u[0]) < 0.9 ? [1, 0, 0] : [0, 1, 0];
+  const e1 = cross(u, a), l1 = nrm(e1), E1 = e1.map(v => v / l1), E2 = cross(u, E1), S = 4 * B;
+  let poly = [[-S, -S], [S, -S], [S, S], [-S, S]].map(([s, t]) => p0.map((v, i) => v + s * E1[i] + t * E2[i]));
+  for (let ax = 0; ax < 3; ax++) for (const sg of [1, -1]) {
+    const inside = q => sg * q[ax] <= B + 1e-9, out = [];
+    poly.forEach((A, i) => { const C = poly[(i + 1) % poly.length], ia = inside(A), ic = inside(C); if (ia) out.push(A); if (ia !== ic) { const t = (sg * B - A[ax]) / (C[ax] - A[ax]); out.push(A.map((v, k) => v + t * (C[k] - v))); } });
+    poly = out; if (!poly.length) return [];
+  }
+  return poly;
+}
+/* reduced row echelon form of the rows of A, with the pivot columns */
+function rref(A) { const M = A.map(r => r.slice()), m = M.length, n = M[0].length, piv = []; let r = 0; for (let c = 0; c < n && r < m; c++) { let p = r; for (let i = r; i < m; i++) if (Math.abs(M[i][c]) > Math.abs(M[p][c])) p = i; if (Math.abs(M[p][c]) < 1e-9) continue; [M[r], M[p]] = [M[p], M[r]]; const k = M[r][c]; for (let j = 0; j < n; j++) M[r][j] /= k; for (let i = 0; i < m; i++) if (i !== r) { const f = M[i][c]; for (let j = 0; j < n; j++) M[i][j] -= f * M[r][j]; } piv.push(c); r++; } M.forEach(row => row.forEach((v, j) => { if (Math.abs(v) < 1e-10) row[j] = 0; })); return { M, piv }; }
+/* a matrix shown in an svg-free way: rows of numbers in a bracket, with an optional bar before the last column */
+const mxShow = (A, bar) => `<span class="mx" style="--c:${A[0].length}">${A.map(r => r.map((v, j) => `<span${bar && j === r.length - 1 ? ' style="border-left:1px solid #94A3B8;padding-left:.35em"' : ''}>${fr(v)}</span>`).join('')).join('')}</span>`;
+function readMx(el, key, A, lo = -9, hi = 9) { el.addEventListener('input', e => { const n = e.target.closest(`[data-n^="${key}"]`); if (!n || n.value === '' || n.value === '-') return; const [i, j] = n.dataset.n.slice(key.length).split('').map(Number); if (A[i] && j < A[i].length) { A[i][j] = clamp(+n.value, lo, hi); el.dispatchEvent(new CustomEvent('mx')); } }); }
+const putMx = (el, key, A) => A.forEach((r, i) => r.forEach((v, j) => { const n = el.querySelector(`[data-n="${key}${i}${j}"]`); if (n) n.value = v; }));
+
+/* =====================================================================
+   Chapter 6 — Differential Equations: figures
+   ===================================================================== */
+/* one RK4 run of y' = F(t, y) for a vector y; returns the points [t, ...y] */
+function rk4(F, y0, t0, t1, n) {
+  const h = (t1 - t0) / n, out = [[t0, ...y0]]; let y = y0.slice(), t = t0;
+  for (let i = 0; i < n; i++) {
+    const k1 = F(t, y), k2 = F(t + h / 2, y.map((v, j) => v + h / 2 * k1[j])), k3 = F(t + h / 2, y.map((v, j) => v + h / 2 * k2[j])), k4 = F(t + h, y.map((v, j) => v + h * k3[j]));
+    y = y.map((v, j) => v + h / 6 * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j])); t += h;
+    if (!y.every(Number.isFinite)) break; out.push([t, ...y]);
+  }
+  return out;
+}
+/* a plot box: x in [a, b], y in [c, d] inside W × H with margins */
+function box2(W, H, a, b, c, d, m = 26) { return { X: x => m + (x - a) / (b - a) * (W - m - 8), Y: y => H - m + 4 - (y - c) / (d - c) * (H - m - 8), a, b, c, d, W, H, m }; }
+function axes2(B, xl = 't', yl = 'y') {
+  const y0 = B.c <= 0 && B.d >= 0 ? B.Y(0) : B.Y(B.c), x0 = B.a <= 0 && B.b >= 0 ? B.X(0) : B.X(B.a);
+  return `<line x1="${B.X(B.a)}" y1="${y0}" x2="${B.X(B.b)}" y2="${y0}" stroke="#94A3B8"/><line x1="${x0}" y1="${B.Y(B.c)}" x2="${x0}" y2="${B.Y(B.d)}" stroke="#94A3B8"/>` + TX(B.X(B.b) - 2, y0 - 6, xl, '#64748B', 12, 'end') + TX(x0 + 6, B.Y(B.d) + 10, yl, '#64748B', 12, 'start');
+}
+const curve2 = (B, pts, col, w = 2, dash) => `<path d="${pts.map((p, i) => `${i ? 'L' : 'M'}${B.X(p[0]).toFixed(1)} ${B.Y(clamp(p[1], B.c - 1e3, B.d + 1e3)).toFixed(1)}`).join('')}" fill="none" stroke="${col}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
+function slopeField(P, f, R, n = 15, col = '#94A3B8') {
+  let s = ''; const L = R / n * 0.75;
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const x = -R + 2 * R * (i + 0.5) / n, y = -R + 2 * R * (j + 0.5) / n, m = f(x, y); if (!Number.isFinite(m)) continue; const k = L / Math.hypot(1, m); s += `<path d="M${P.X(x - k).toFixed(1)} ${P.Y(y - k * m).toFixed(1)}L${P.X(x + k).toFixed(1)} ${P.Y(y + k * m).toFixed(1)}" stroke="${col}" stroke-width="1.2" stroke-linecap="round"/>`; }
+  return s;
+}
+const FIGS = {
+  slopes: h => {
+    const P = pl2(2.2, 220, 6), f = (x, y) => y;
+    let s = `<rect width="220" height="220" fill="#FFFDF8"/>` + grid2(P, 1) + slopeField(P, f, 2.2, 13);
+    [-1, -0.3, 0.3, 1].forEach(c => { const pts = []; for (let x = -2.2; x <= 2.21; x += 0.05) { const y = c * Math.exp(x); pts.push(Math.abs(y) < 2.4 ? [x, y] : null); } s += `<path d="${path2(P, pts)}" fill="none" stroke="#BE123C" stroke-width="2"/>`; });
+    h.innerHTML = `<svg viewBox="0 0 220 220" class="pl md" role="img" aria-label="slope field of y′ = y with solution curves y = C e^x">${s}</svg>
+      <div class="figcap"><b>Fig. 6.1</b> The slope field of ${M('y′ = y')}: at each point a short segment of slope ${M('y')}. The solutions ${M('y = Ce<sup>x</sup>')} follow the segments.</div>`;
+  },
+  cool: h => {
+    const B = box2(400, 170, 0, 40, 0, 100), T = t => 20 + 70 * Math.exp(-0.08 * t), pts = []; for (let t = 0; t <= 40; t += 0.5) pts.push([t, T(t)]);
+    let s = axes2(B, 't (min)', 'T (°C)') + `<line x1="${B.X(0)}" y1="${B.Y(20)}" x2="${B.X(40)}" y2="${B.Y(20)}" stroke="#0F766E" stroke-dasharray="5 4"/>` + TX(B.X(39), B.Y(20) - 6, 'room 20°', '#0F766E', 11, 'end') + curve2(B, pts, '#BE123C', 2.4);
+    [0, 10, 20].forEach(t => { s += `<circle cx="${B.X(t)}" cy="${B.Y(T(t))}" r="3.5" fill="#BE123C"/>`; });
+    h.innerHTML = `<svg viewBox="0 0 400 170" class="pl md" role="img" aria-label="cooling from 90 degrees towards a room at 20 degrees">${s}</svg>
+      <div class="figcap"><b>Fig. 6.2</b> Newton’s cooling ${M('T′ = −k(T − 20)')}: the gap to room temperature shrinks by the same factor in every equal time step.</div>`;
+  },
+  spring: h => {
+    const B = box2(400, 170, 0, 10, -1.1, 1.1), run = c => rk4((t, y) => [y[1], -c * y[1] - 4 * y[0]], [1, 0], 0, 10, 400).map(p => [p[0], p[1]]);
+    const s = axes2(B, 't', 'y') + curve2(B, run(0.5), '#1E3A8A', 2) + curve2(B, run(4), '#0F766E', 2.2) + curve2(B, run(8), '#B45309', 2, '6 4') + TX(B.X(2.2), B.Y(-0.85), 'c = 0.5: under', '#1E3A8A', 11, 'start') + TX(B.X(6), B.Y(0.25), 'c = 4: critical', '#0F766E', 11, 'start') + TX(B.X(6), B.Y(0.62), 'c = 8: over', '#B45309', 11, 'start');
+    h.innerHTML = `<svg viewBox="0 0 400 170" class="pl md" role="img" aria-label="three damped springs: underdamped, critically damped and overdamped">${s}</svg>
+      <div class="figcap"><b>Fig. 6.3</b> ${M('y″ + cy′ + 4y = 0')}, ${M('y(0) = 1')}: light damping oscillates, ${M('c = 4')} returns fastest without overshoot, heavy damping creeps back.</div>`;
+  },
+  reso: h => {
+    const B = box2(400, 170, 0, 5, 0, 2.6), A = (w, c) => 1 / Math.hypot(4 - w * w, c * w);
+    let s = axes2(B, 'ω', 'amplitude');
+    [[0.2, '#BE123C'], [0.5, '#B45309'], [1, '#0F766E'], [2, '#1E3A8A']].forEach(([c, col]) => { const pts = []; for (let w = 0; w <= 5; w += 0.02) pts.push([w, Math.min(A(w, c), 2.6)]); s += curve2(B, pts, col, 2) + TX(B.X(2.15), B.Y(Math.min(A(2, c), 2.5)) - 2, `c = ${c}`, col, 11, 'start'); });
+    h.innerHTML = `<svg viewBox="0 0 400 170" class="pl md" role="img" aria-label="amplitude against forcing frequency for four dampings, peaking near 2">${s}</svg>
+      <div class="figcap"><b>Fig. 6.4</b> Steady amplitude of ${M('y″ + cy′ + 4y = cos ωt')}. The less damping, the higher and sharper the peak at the natural frequency ${M('ω = 2')}.</div>`;
+  },
+  phase: h => {
+    const P = pl2(2.2, 120, 4), M4 = [[[[-1, 0], [0, -2]], 'stable node'], [[[1, 0], [0, -1]], 'saddle'], [[[-0.3, 1], [-1, -0.3]], 'stable spiral'], [[[0, 1], [-1, 0]], 'centre']];
+    const one = ([A, t]) => { let s = `<rect width="120" height="120" fill="#FFFDF8"/>`; for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4 + 0.3, pts = rk4((tt, y) => mv(A, y), [2 * Math.cos(a), 2 * Math.sin(a)], 0, 6, 240).map(p => (Math.abs(p[1]) < 2.3 && Math.abs(p[2]) < 2.3 ? [p[1], p[2]] : null)); s += `<path d="${path2(P, pts)}" fill="none" stroke="#1E3A8A" stroke-width="1.2"/>`; } return `<div style="flex:1;text-align:center"><svg viewBox="0 0 120 120" class="pl" style="width:100%" role="img" aria-label="${t}">${s}</svg><div style="font-size:.8em">${t}</div></div>`; };
+    h.innerHTML = `<div class="row c" style="gap:.3em;flex-wrap:nowrap">${M4.map(one).join('')}</div>
+      <div class="figcap"><b>Fig. 6.5</b> Trajectories of ${M('x′ = Ax')}. The eigenvalues of ${M('A')} decide the picture: both negative, opposite signs, complex with negative real part, purely imaginary.</div>`;
+  },
+  euler: h => {
+    const B = box2(400, 170, 0, 2, 0, 7.6), ex = []; for (let t = 0; t <= 2.001; t += 0.02) ex.push([t, Math.exp(t)]);
+    const eu = [[0, 1]]; for (let i = 0; i < 4; i++) { const [t, y] = eu[i]; eu.push([t + 0.5, y * 1.5]); }
+    let s = axes2(B, 't', 'y') + curve2(B, ex, '#0F766E', 2.4) + curve2(B, eu, '#BE123C', 2) + eu.map(p => `<circle cx="${B.X(p[0])}" cy="${B.Y(p[1])}" r="3.5" fill="#BE123C"/>`).join('');
+    s += TX(B.X(1.95), B.Y(7.39) + 4, 'e² ≈ 7.39', '#0F766E', 11, 'end') + TX(B.X(1.95), B.Y(5.06) + 14, 'Euler 5.06', '#BE123C', 11, 'end');
+    h.innerHTML = `<svg viewBox="0 0 400 170" class="pl md" role="img" aria-label="Euler's method with step 0.5 falling below the exact curve e^t">${s}</svg>
+      <div class="figcap"><b>Fig. 6.6</b> Euler’s method for ${M('y′ = y')}, ${M('h = 0.5')}: each step follows the slope at its start, so it lags behind the curving solution.</div>`;
+  },
+};
+
+/* =====================================================================
+   Chapter 6 — Differential Equations: activities
+   ===================================================================== */
+const SM = [[0.7, -1.3], [-1.2, 0.4], [1.5, 1.1], [0.3, 0.9], [-0.8, -0.6]];
+const eig2c = A => { const tr = A[0][0] + A[1][1], dt = A[0][0] * A[1][1] - A[0][1] * A[1][0], D = tr * tr - 4 * dt; return { tr, dt, D }; };
+
+/* 6.1 — slope field and solution curves */
+function simSlope(el) {
+  const init = () => ({ src: 'x - y', seeds: [] });
+  const st = init(); st.fn = readF2(st.src);
+  const P = pl2(3, 300, 8), R = 3;
+  const isDef = s => s.fn.src.replace(/\s/g, '') === 'x-y';
+  const goals = [
+    { id: 's1', text: `For ${M('y′ = x − y')}, start the one solution that is a straight line.`, test: s => isDef(s) && s.seeds.some(([x, y]) => Math.abs(y - (x - 1)) < 0.11), why: 'Try y = x + b: y′ = 1 and x − y = −b, so b = −1. Every other solution approaches this line, as e<sup>−x</sup> dies away.' },
+    { id: 's2', text: 'Type an equation whose solutions are copies of one curve, shifted up and down.', test: s => SM.every(([x, y]) => Math.abs(s.fn.f(x, y) - s.fn.f(x, y + 1.3)) < 1e-9) && SM.some(([x, y]) => Math.abs(s.fn.f(x, y) - s.fn.f(x + 0.7, y)) > 1e-6), why: 'If y′ = g(x) does not involve y, then y = ∫g dx + C: changing C shifts the curve. The segments are the same along every vertical line.' },
+    { id: 's3', text: `Type an equation with the constant solution ${M('y = 2')} that attracts nearby solutions.`, test: s => [-2, -1, 0, 1, 2].every(x => Math.abs(s.fn.f(x, 2)) < 1e-9) && [-1.5, 0, 1.5].every(x => s.fn.f(x, 2.5) < -1e-6 && s.fn.f(x, 1.5) > 1e-6), why: 'For example y′ = 2 − y: below 2 the slope is positive, above it negative, so every solution heads for 2. A stable equilibrium.' },
+  ];
+  el.innerHTML = `<div class="xt">Slope field</div>
+    <div class="row c" data-f></div>
+    <svg viewBox="0 0 300 300" class="vz tall" role="img" aria-label="the slope field; click a point to draw the solution through it"></svg>
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg.vz');
+  const sol = (x0, y0) => { const g = (t, y) => [st.fn.f(t, y[0])], fw = rk4(g, [y0], x0, R + 0.2, 160), bw = rk4(g, [y0], x0, -R - 0.2, 160); return bw.reverse().concat(fw).map(p => (Math.abs(p[1]) < R + 0.3 ? [p[0], p[1]] : null)); };
+  function draw() {
+    let s = `<rect width="300" height="300" fill="#FFFDF8"/>` + grid2(P, 1) + slopeField(P, st.fn.f, R, 17);
+    st.seeds.forEach(([x, y]) => { s += `<path d="${path2(P, sol(x, y))}" fill="none" stroke="#BE123C" stroke-width="2"/>` + pt2(P, [x, y], '#BE123C', 4); });
+    svg.innerHTML = s;
+    const q = st.seeds[st.seeds.length - 1];
+    el.querySelector('[data-out]').innerHTML = q ? `Solution through ${M(`(${fr(q[0])}, ${fr(q[1])})`)}: its slope there is ${M(n2(st.fn.f(...q)))}.` : 'Click a point to start a solution there.';
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  svg.addEventListener('click', e => { const p = svgPoint(svg, e); st.seeds.push([Math.round(P.toX(p.x) * 10) / 10, Math.round(P.toY(p.y) * 10) / 10]); if (st.seeds.length > 6) st.seeds.shift(); draw(); });
+  const fld = mathField(el.querySelector('[data-f]'), { value: st.src, read: readF2, label: '<i>y</i>′ = ', aria: 'Type the right side f(x, y)', change: r => { st.fn = r; draw(); } });
+  el.addEventListener('click', e => { if (e.target.closest('[data-goal]')) { st.seeds = []; fld.set(init().src); } });
+  draw();
+}
+
+/* 6.2 — Newton's cooling */
+function simCool(el) {
+  const init = () => ({ k: 0.05, Ta: 20, T0: 90 });
+  const st = init(), B = box2(400, 210, 0, 40, 0, 100);
+  const T = (s, t) => s.Ta + (s.T0 - s.Ta) * Math.exp(-s.k * t);
+  const goals = [
+    { id: 'c1', text: 'Make the gap to room temperature halve every 10 minutes.', test: s => Math.abs(s.k - Math.LN2 / 10) < 0.0015 && s.T0 !== s.Ta, why: 'The gap is (T₀ − Tₐ)e<sup>−kt</sup>; it halves when e<sup>−10k</sup> = ½: k = ln 2/10 ≈ 0.069.' },
+    { id: 'c2', text: 'Coffee at 90° in a 20° room: make it reach 60° after exactly 5 minutes.', test: s => s.T0 === 90 && s.Ta === 20 && Math.abs(T(s, 5) - 60) < 0.25, why: '20 + 70e<sup>−5k</sup> = 60 gives k = ln(70/40)/5 ≈ 0.112.' },
+    { id: 'c3', text: 'Make the temperature never change.', test: s => s.T0 === s.Ta, why: 'T = Tₐ is the equilibrium: T′ = −k · 0 = 0.' },
+  ];
+  el.innerHTML = `<div class="xt">Cooling</div>
+    <div class="row c" style="gap:.4em"><span class="m">${M('T′ = −k(T − T<sub>a</sub>)')}: &nbsp;T₀</span><span data-c0></span><span class="m">Tₐ</span><span data-ca></span></div>
+    <svg viewBox="0 0 400 210" class="vz" role="img" aria-label="the temperature over 40 minutes"></svg>
+    <div class="row" style="flex-wrap:nowrap;gap:.5em"><span class="m" data-kv style="min-width:5.2em"></span>${rng('k', 0.01, 0.3, 0.001, st.k, 'The rate k')}</div>
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg.vz');
+  function draw() {
+    const pts = []; for (let t = 0; t <= 40; t += 0.4) pts.push([t, T(st, t)]);
+    let s = axes2(B, 't (min)', 'T (°C)') + `<line x1="${B.X(0)}" y1="${B.Y(st.Ta)}" x2="${B.X(40)}" y2="${B.Y(st.Ta)}" stroke="#0F766E" stroke-dasharray="5 4"/>` + curve2(B, pts, '#BE123C', 2.4);
+    [0, 5, 10, 20, 30].forEach(t => { s += `<circle cx="${B.X(t)}" cy="${B.Y(T(st, t))}" r="3.2" fill="#BE123C"/>` + TX(B.X(t), B.Y(0) + 14, String(t), '#64748B', 10); });
+    [20, 40, 60, 80, 100].forEach(v => { s += TX(B.X(0) - 4, B.Y(v) + 4, String(v), '#64748B', 10, 'end'); });
+    svg.innerHTML = s;
+    el.querySelector('[data-c0]').innerHTML = stepper('T0', st.T0, 'Cooler start', 'Hotter start');
+    el.querySelector('[data-ca]').innerHTML = stepper('Ta', st.Ta, 'Colder room', 'Warmer room');
+    el.querySelector('[data-kv]').innerHTML = M(`k = ${st.k.toFixed(3)}`);
+    el.querySelector('[data-out]').innerHTML = `${M(`T(t) = ${st.Ta} + ${st.T0 - st.Ta}e<sup>−${st.k.toFixed(3)}t</sup>`)}; ${M(`T(5) = ${n2(T(st, 5))}`)}, ${M(`T(10) = ${n2(T(st, 10))}`)}.`;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  el.addEventListener('input', e => { if (e.target.closest('[data-s="k"]')) { st.k = +e.target.value; draw(); } });
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { Object.assign(st, init()); setR(el, 'k', st.k); draw(); return; }
+    const d = e.target.closest('[data-d]'); if (d) { const [k, v] = d.dataset.d.split(','); st[k] = clamp(st[k] + 10 * v, 0, 100); draw(); }
+  });
+  draw();
+}
+
+/* 6.3 — a spring with damping */
+function simSpring(el) {
+  const init = () => ({ c: 0.5, k: 4 });
+  const st = init(), B = box2(300, 190, 0, 10, -1.1, 1.1), C = pl2(3.2, 110, 6);
+  const goals = [
+    { id: 'sp1', text: `Make it oscillate for ever with period ${M('π')}.`, test: s => s.c === 0 && near(s.k, 4), why: 'c = 0: y = cos(√k t), period 2π/√k = π when k = 4. The roots ±2i lie on the imaginary axis.' },
+    { id: 'sp2', text: 'Make it return to rest as fast as possible without overshooting.', test: s => near(s.c * s.c, 4 * s.k, 1e-9), why: 'Critical damping, c² = 4k: a double root r = −c/2, y = (1 + (c/2)t)e<sup>−ct/2</sup>.' },
+    { id: 'sp3', text: 'Make both roots real and the motion creep back without swinging.', test: s => s.c * s.c > 4 * s.k + 1e-9, why: 'Overdamped: c² > 4k, two negative real roots, a sum of two decaying exponentials.' },
+  ];
+  el.innerHTML = `<div class="xt">Damped spring</div>
+    <div class="row c" style="gap:.4em"><span class="m">${M('y″ + cy′ + ky = 0')}, ${M('y(0) = 1')}: &nbsp;c</span><span data-cc></span><span class="m">k</span><span data-ck></span></div>
+    <div class="row c" style="gap:.5em;flex-wrap:nowrap"><svg viewBox="0 0 300 190" class="vz" style="flex:2.6" role="img" aria-label="the displacement y(t)"></svg><svg viewBox="0 0 110 110" class="vz" data-roots style="flex:1" role="img" aria-label="the roots of r² + cr + k in the complex plane"></svg></div>
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg.vz'), rs = el.querySelector('[data-roots]');
+  function draw() {
+    const pts = rk4((t, y) => [y[1], -st.c * y[1] - st.k * y[0]], [1, 0], 0, 10, 500).map(p => [p[0], p[1]]);
+    svg.innerHTML = axes2(B, 't', 'y') + curve2(B, pts, '#1E3A8A', 2.2);
+    const D = st.c * st.c - 4 * st.k, r = D >= 0 ? [(-st.c + Math.sqrt(D)) / 2, 0, (-st.c - Math.sqrt(D)) / 2, 0] : [-st.c / 2, Math.sqrt(-D) / 2, -st.c / 2, -Math.sqrt(-D) / 2];
+    rs.innerHTML = `<rect width="110" height="110" fill="#FFFDF8"/>${grid2(C, 1)}` + TX(106, C.Y(0) - 4, 'Re', '#64748B', 9, 'end') + TX(C.X(0) + 4, 10, 'Im', '#64748B', 9, 'start') + pt2(C, [clamp(r[0], -3.1, 3.1), clamp(r[1], -3.1, 3.1)], '#BE123C', 4) + pt2(C, [clamp(r[2], -3.1, 3.1), clamp(r[3], -3.1, 3.1)], '#BE123C', 4);
+    el.querySelector('[data-cc]').innerHTML = stepper('c', fr(st.c), 'Less damping', 'More damping');
+    el.querySelector('[data-ck]').innerHTML = stepper('k', fr(st.k), 'Softer spring', 'Stiffer spring');
+    const kind = near(D, 0, 1e-9) ? 'critically damped' : D > 0 ? 'overdamped' : st.c === 0 ? 'undamped' : 'underdamped';
+    el.querySelector('[data-out]').innerHTML = `${M(`r<sup>2</sup> + ${fr(st.c)}r + ${fr(st.k)} = 0`)}: ${D >= 0 ? M(`r = ${n2(r[0])}, ${n2(r[2])}`) : M(`r = ${n2(r[0])} ± ${n2(r[1])}i`)}; <b>${kind}</b>.`;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { Object.assign(st, init()); draw(); return; }
+    const d = e.target.closest('[data-d]'); if (d) { const [k, v] = d.dataset.d.split(','); if (k === 'c') st.c = clamp(Math.round((st.c + 0.5 * v) * 2) / 2, 0, 8); else st.k = clamp(st.k + +v, 1, 9); draw(); }
+  });
+  draw();
+}
+
+/* 6.4 — forcing and resonance */
+function simForce(el) {
+  const init = () => ({ w: 1, c: 0.4 });
+  const st = init(), B = box2(300, 170, 0, 30, -3, 3), G = box2(120, 170, 0, 4, 0, 3, 18);
+  const A = s => 1 / Math.hypot(4 - s.w * s.w, s.c * s.w);
+  const goals = [
+    { id: 'r1', text: 'Find the forcing frequency that gives the largest swing.', test: s => s.c > 0 && Math.abs(s.w - Math.sqrt(Math.max(0, 4 - s.c * s.c / 2))) < 0.03, why: 'The amplitude 1/√((4 − ω²)² + c²ω²) peaks just below the natural frequency 2, at ω = √(4 − c²/2).' },
+    { id: 'r2', text: 'Make the steady swing smaller than 0.1.', test: s => A(s) < 0.1, why: 'Far above the natural frequency the mass cannot follow: the amplitude falls like 1/ω².' },
+    { id: 'r3', text: 'Remove the damping and force at ω = 2.', test: s => s.c === 0 && near(s.w, 2, 1e-9), why: 'Pure resonance: y = (t/4) sin 2t grows without bound. Bridges and wine glasses fail this way.' },
+  ];
+  el.innerHTML = `<div class="xt">Resonance</div>
+    <div class="row c" style="gap:.4em"><span class="m">${M('y″ + cy′ + 4y = cos ωt')}, at rest at ${M('t = 0')}: &nbsp;c</span><span data-cc></span></div>
+    <div class="row c" style="gap:.4em;flex-wrap:nowrap"><svg viewBox="0 0 300 170" class="vz" style="flex:2.5" role="img" aria-label="the motion y(t) for 30 seconds"></svg><svg viewBox="0 0 120 170" class="vz" data-g style="flex:1" role="img" aria-label="amplitude against ω, with the current ω marked"></svg></div>
+    <div class="row" style="flex-wrap:nowrap;gap:.5em"><span class="m" data-wv style="min-width:4.8em"></span>${rng('w', 0.2, 4, 0.01, st.w, 'Forcing frequency')}</div>
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg.vz'), g = el.querySelector('[data-g]');
+  function draw() {
+    const pts = rk4((t, y) => [y[1], Math.cos(st.w * t) - st.c * y[1] - 4 * y[0]], [0, 0], 0, 30, 1500).map(p => [p[0], clamp(p[1], -3.2, 3.2)]);
+    svg.innerHTML = axes2(B, 't', 'y') + curve2(B, pts, '#1E3A8A', 1.6);
+    const cur = []; for (let w = 0.02; w <= 4; w += 0.02) cur.push([w, Math.min(A({ w, c: st.c }), 3)]);
+    g.innerHTML = axes2(G, 'ω', '') + curve2(G, cur, '#0F766E', 1.8) + `<circle cx="${G.X(st.w)}" cy="${G.Y(Math.min(A(st), 3))}" r="4" fill="#BE123C"/>` + `<line x1="${G.X(2)}" y1="${G.Y(0)}" x2="${G.X(2)}" y2="${G.Y(3)}" stroke="#94A3B8" stroke-dasharray="3 3"/>`;
+    el.querySelector('[data-cc]').innerHTML = stepper('c', fr(st.c), 'Less damping', 'More damping');
+    el.querySelector('[data-wv]').innerHTML = M(`ω = ${st.w.toFixed(2)}`);
+    el.querySelector('[data-out]').innerHTML = st.c === 0 && near(st.w, 2, 1e-9) ? 'No steady state: the swing grows like t/4.' : `Steady amplitude ${M(`1/√((4 − ω²)² + c²ω²) = ${n2(A(st))}`)}.`;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  el.addEventListener('input', e => { if (e.target.closest('[data-s="w"]')) { let w = +e.target.value; if (Math.abs(w - 2) < 0.015) w = 2; const pk = Math.sqrt(Math.max(0, 4 - st.c * st.c / 2)); if (st.c > 0 && Math.abs(w - pk) < 0.012) w = pk; st.w = w; draw(); } });
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { Object.assign(st, init()); setR(el, 'w', st.w); draw(); return; }
+    const d = e.target.closest('[data-d]'); if (d) { st.c = clamp(Math.round((st.c + 0.2 * d.dataset.d.split(',')[1]) * 10) / 10, 0, 2); draw(); }
+  });
+  draw();
+}
+
+/* 6.5 — systems and phase portraits */
+function simPhase(el) {
+  const A0 = () => [[1, 0], [0, 2]];
+  const st = { A: A0(), seeds: [] }, P = pl2(3, 300, 8);
+  const E = s => eig2c(s.A);
+  const goals = [
+    { id: 'ph1', text: 'Make a saddle.', test: s => E(s).dt < -1e-9, why: 'det A < 0: one positive and one negative eigenvalue. Trajectories come in along one eigenvector and leave along the other.' },
+    { id: 'ph2', text: 'Make every trajectory spiral into the origin.', test: s => { const e = E(s); return e.D < -1e-9 && e.tr < -1e-9; }, why: 'Complex eigenvalues a ± bi with a = tr A/2 < 0: rotation with decay, a damped spring seen in the (y, y′) plane.' },
+    { id: 'ph3', text: 'Make closed orbits: a centre.', test: s => { const e = E(s); return Math.abs(e.tr) < 1e-9 && e.dt > 1e-9; }, why: 'tr A = 0 and det A > 0: eigenvalues ±bi, pure rotation, like the undamped spring.' },
+  ];
+  el.innerHTML = `<div class="xt">Phase portraits</div>
+    <div class="row c"><span class="m">${M('x′ = Ax')}, &nbsp;A =</span><span data-in></span></div>
+    <svg viewBox="0 0 300 300" class="vz tall" role="img" aria-label="trajectories of the system; click to start one more"></svg>
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg.vz');
+  const put = () => { el.querySelector('[data-in]').innerHTML = mxIn('a', st.A); };
+  function draw() {
+    let s = `<rect width="300" height="300" fill="#FFFDF8"/>` + grid2(P, 1) + quiverP(P, (x, y) => mv(st.A, [x, y]), 3, 13);
+    const starts = []; for (let k = 0; k < 10; k++) { const a = k * Math.PI / 5 + 0.2; starts.push([2.6 * Math.cos(a), 2.6 * Math.sin(a)]); }
+    starts.concat(st.seeds).forEach((q, i) => { const F = (t, y) => mv(st.A, y), fw = rk4(F, q, 0, 8, 400), bw = rk4((t, y) => mv(st.A, y).map(v => -v), q, 0, 8, 400); const pts = bw.reverse().concat(fw).map(p => (Math.abs(p[1]) < 3.1 && Math.abs(p[2]) < 3.1 ? [p[1], p[2]] : null)); s += `<path d="${path2(P, pts)}" fill="none" stroke="${i >= 10 ? '#BE123C' : '#1E3A8A'}" stroke-width="${i >= 10 ? 2 : 1.2}" stroke-opacity="${i >= 10 ? 1 : 0.7}"/>`; });
+    svg.innerHTML = s;
+    const e = E(st), ev = e.D >= 0 ? `${M(`λ = ${n2((e.tr + Math.sqrt(e.D)) / 2)}, ${n2((e.tr - Math.sqrt(e.D)) / 2)}`)}` : `${M(`λ = ${n2(e.tr / 2)} ± ${n2(Math.sqrt(-e.D) / 2)}i`)}`;
+    const kind = e.dt < -1e-9 ? 'saddle' : Math.abs(e.dt) < 1e-9 ? 'a line of equilibria' : e.D < -1e-9 ? (Math.abs(e.tr) < 1e-9 ? 'centre' : e.tr < 0 ? 'stable spiral' : 'unstable spiral') : e.tr < 0 ? 'stable node' : 'unstable node';
+    el.querySelector('[data-out]').innerHTML = `${ev}: <b>${kind}</b>. ${M(`tr A = ${fr(e.tr)}`)}, ${M(`det A = ${fr(e.dt)}`)}.`;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  svg.addEventListener('click', e => { const p = svgPoint(svg, e); st.seeds.push([P.toX(p.x), P.toY(p.y)]); if (st.seeds.length > 4) st.seeds.shift(); draw(); });
+  readMx(el, 'a', st.A, -5, 5); el.addEventListener('mx', () => { st.seeds = []; draw(); });
+  el.addEventListener('click', e => { if (e.target.closest('[data-goal]')) { A0().forEach((r, i) => { st.A[i] = r; }); st.seeds = []; put(); draw(); } });
+  put(); draw();
+}
+function quiverP(P, F, R, n, col = '#CBD5E1') { let s = ''; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const x = -R + 2 * R * (i + 0.5) / n, y = -R + 2 * R * (j + 0.5) / n, v = F(x, y), m = Math.hypot(...v); if (m < 1e-9) continue; const k = R / n * 0.7 / m; s += arrowTo(P.X(x), P.Y(y), P.X(x + v[0] * k), P.Y(y + v[1] * k), col, 1, 4); } return s; }
+
+/* 6.6 — Euler and Runge–Kutta */
+function simNum(el) {
+  const EQ = [{ t: 'y′ = y', f: (t, y) => y, ex: t => Math.exp(t), lo: 0, hi: 8 }, { t: 'y′ = −10y', f: (t, y) => -10 * y, ex: t => Math.exp(-10 * t), lo: -1.5, hi: 1.5 }];
+  const init = () => ({ q: 0, m: 0, h: 0.5 });
+  const st = init();
+  const run = s => { const e = EQ[s.q], n = Math.round(2 / s.h), pts = [[0, 1]]; let y = 1, t = 0; for (let i = 0; i < n; i++) { if (s.m === 0) y = y + s.h * e.f(t, y); else { const k1 = e.f(t, y), k2 = e.f(t + s.h / 2, y + s.h / 2 * k1), k3 = e.f(t + s.h / 2, y + s.h / 2 * k2), k4 = e.f(t + s.h, y + s.h * k3); y += s.h / 6 * (k1 + 2 * k2 + 2 * k3 + k4); } t += s.h; pts.push([t, y]); } return pts; };
+  const err = s => { const p = run(s), [t, y] = p[p.length - 1], ex = EQ[s.q].ex(t); return { abs: Math.abs(y - ex), rel: Math.abs(y - ex) / Math.abs(ex), y, t, n: p.length - 1 }; };
+  const goals = [
+    { id: 'n1', text: `For ${M('y′ = y')}, find the largest Euler step with error below 5% at ${M('t = 2')}.`, test: s => s.q === 0 && s.m === 0 && near(s.h, 0.05, 1e-9), why: 'Euler’s error is roughly proportional to h: h = 0.05 gives 4.7%, h = 0.1 about 9%. Halving h halves the error.' },
+    { id: 'n2', text: `For ${M('y′ = y')}, reach error below 0.01% with Runge–Kutta in only 8 steps.`, test: s => s.q === 0 && s.m === 1 && near(s.h, 0.25, 1e-9), why: 'RK4’s error is proportional to h⁴: four slope samples per step buy enormous accuracy. h = 0.25 gives about 0.005%.' },
+    { id: 'n3', text: `For ${M('y′ = −10y')}, make Euler swing and blow up although the true solution decays.`, test: s => s.q === 1 && s.m === 0 && s.h > 0.2 + 1e-9, why: 'Each Euler step multiplies y by 1 − 10h; once h > 0.2 that factor is below −1. Stiff equations need small steps or implicit methods.' },
+  ];
+  el.innerHTML = `<div class="xt">Euler and Runge–Kutta</div>
+    <div class="row c" style="gap:.5em"><button class="ni" data-eq title="Another equation" aria-label="Another equation"></button><button class="ni" data-me title="Another method" aria-label="Another method"></button></div>
+    <svg viewBox="0 0 400 220" class="vz" role="img" aria-label="the exact solution and the numerical one on 0 ≤ t ≤ 2"></svg>
+    <div class="row" style="flex-wrap:nowrap;gap:.5em"><span class="m" data-hv style="min-width:4.6em"></span>${rng('h', 0.01, 0.5, 0.01, st.h, 'Step size h')}</div>
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg.vz');
+  function draw() {
+    const e = EQ[st.q], B = box2(400, 220, 0, 2, e.lo, e.hi), ex = []; for (let t = 0; t <= 2.001; t += 0.01) ex.push([t, e.ex(t)]);
+    const p = run(st).map(([t, y]) => [t, clamp(y, e.lo - 1, e.hi + 1)]);
+    svg.innerHTML = axes2(B, 't', 'y') + curve2(B, ex, '#0F766E', 2.4) + curve2(B, p, '#BE123C', 1.8) + (p.length < 60 ? p.map(q => (q[1] >= e.lo && q[1] <= e.hi ? `<circle cx="${B.X(q[0])}" cy="${B.Y(q[1])}" r="3" fill="#BE123C"/>` : '')).join('') : '');
+    el.querySelector('[data-eq]').innerHTML = `<span class="m">${M(e.t)}, ${M('y(0) = 1')}</span>`;
+    el.querySelector('[data-me]').innerHTML = `<span class="m">${st.m ? 'Runge–Kutta 4' : 'Euler'}</span>`;
+    el.querySelector('[data-hv]').innerHTML = M(`h = ${st.h.toFixed(2)}`);
+    const r = err(st);
+    const ft = v => (Math.abs(v) < 1e-3 && v !== 0 || Math.abs(v) > 1e5 ? v.toExponential(2) : v.toFixed(5)).replace('-', '−'), tE = +r.t.toFixed(2);
+    el.querySelector('[data-out]').innerHTML = `${r.n} steps; at ${M(`t = ${tE}`)}: ${M(`y ≈ ${ft(r.y)}`)}, exact ${M(ft(e.ex(r.t)))}; ${st.q === 0 ? `error ${(100 * r.rel).toPrecision(2)}%` : `error ${r.abs.toExponential(1)}`}.`;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  el.addEventListener('input', e => { if (e.target.closest('[data-s="h"]')) { st.h = +e.target.value; draw(); } });
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { Object.assign(st, init()); setR(el, 'h', st.h); draw(); return; }
+    if (e.target.closest('[data-eq]')) { st.q = 1 - st.q; draw(); return; }
+    if (e.target.closest('[data-me]')) { st.m = 1 - st.m; draw(); }
+  });
+  draw();
+}
+
+/* =====================================================================
+   Chapter 6 — Differential Equations: exercise and content
+   ===================================================================== */
+const EXERCISE = [
+  [ /* first order */
+    { q: `Solve ${M('y′ = xy')}, ${M('y(0) = 3')}.`, steps: [`Separate: ${M('dy/y = x dx')}, so ${M('ln|y| = x<sup>2</sup>/2 + c')}.`, `${ANSB('y = 3e<sup>x²/2</sup>')}.`] },
+    { q: `Solve ${M('y′ + 2y = 4')}, ${M('y(0) = 0')}.`, steps: [`Integrating factor ${M('e<sup>2x</sup>')}: ${M('(ye<sup>2x</sup>)′ = 4e<sup>2x</sup>')}, ${M('ye<sup>2x</sup> = 2e<sup>2x</sup> + C')}.`, `${M('C = −2')}: ${ANSB('y = 2 − 2e<sup>−2x</sup>')}, rising to the equilibrium 2.`] },
+    { q: `Solve ${M('y′ + y/x = x<sup>2</sup>')}, ${M('y(1) = 1')}, for ${M('x > 0')}.`, steps: [`Factor ${M('x')}: ${M('(xy)′ = x<sup>3</sup>')}, ${M('xy = x<sup>4</sup>/4 + C')}.`, `${M('C = 3/4')}: ${ANSB('y = x<sup>3</sup>/4 + 3/(4x)')}.`] },
+    { q: `A body cools from 80° to 50° in 10 minutes in a 20° room. When does it reach 30°?`, steps: [`Gap ${M('60e<sup>−kt</sup>')}; ${M('60e<sup>−10k</sup> = 30')} gives ${M('k = ln 2/10')}: the gap halves every 10 minutes.`, `Gap 10 = 60/6: ${M('t = 10 log<sub>2</sub> 6 ≈')} ${ANSB('25.8 min')}.`] },
+    { q: `Find the equilibria of ${M('y′ = y(1 − y)')} and say which is stable.`, steps: [`${M('y = 0')} and ${M('y = 1')}.`, `Between them ${M('y′ > 0')}, above 1 ${M('y′ < 0')}: ${ANSB('y = 1 stable, y = 0 unstable')}. This is the logistic equation.`] },
+  ],
+  [ /* second order */
+    { q: `Solve ${M('y″ − 5y′ + 6y = 0')}, ${M('y(0) = 1')}, ${M('y′(0) = 0')}.`, steps: [`${M('r<sup>2</sup> − 5r + 6 = 0')}: ${M('r = 2, 3')}; ${M('y = Ae<sup>2x</sup> + Be<sup>3x</sup>')}.`, `${M('A + B = 1')}, ${M('2A + 3B = 0')}: ${ANSB('y = 3e<sup>2x</sup> − 2e<sup>3x</sup>')}.`] },
+    { q: `Solve ${M('y″ + 2y′ + 5y = 0')}, ${M('y(0) = 0')}, ${M('y′(0) = 2')}.`, steps: [`${M('r = −1 ± 2i')}: ${M('y = e<sup>−x</sup>(A cos 2x + B sin 2x)')}.`, `${M('A = 0')}, ${M('2B = 2')}: ${ANSB('y = e<sup>−x</sup> sin 2x')}.`] },
+    { q: `Find the general solution of ${M('y″ + 4y′ + 4y = 0')}.`, steps: [`${M('(r + 2)<sup>2</sup> = 0')}: a double root.`, `${ANSB('y = (A + Bx)e<sup>−2x</sup>')}: critical damping.`] },
+    { q: `Find a particular solution of ${M('y″ + y = 3e<sup>2x</sup>')}.`, steps: [`Try ${M('y = ae<sup>2x</sup>')}: ${M('4a + a = 3')}.`, `${ANSB('y<sub>p</sub> = (3/5)e<sup>2x</sup>')}.`] },
+    { q: `Find a particular solution of ${M('y″ + 4y = cos 2x')}.`, steps: [`${M('cos 2x')} solves the homogeneous equation: resonance. Try ${M('y = ax sin 2x')}.`, `${M('y″ + 4y = 4a cos 2x')}: ${ANSB('y<sub>p</sub> = (x/4) sin 2x')}, growing without bound.`] },
+  ],
+  [ /* systems and numerics */
+    { q: `Solve ${M('x′ = Ax')} with ${M('A =')} ${MX(1, 2, 2, 1)}, ${M('x(0) = (2, 0)')}.`, steps: [`${M('λ = 3')}, ${M('v = (1, 1)')}; ${M('λ = −1')}, ${M('v = (1, −1)')}. ${M('x(0) = (1, 1) + (1, −1)')}.`, `${ANSB('x = e<sup>3t</sup>(1, 1) + e<sup>−t</sup>(1, −1)')}: a saddle.`] },
+    { q: `Classify the origin for ${M('A =')} ${MX(-1, 3, -3, -1)}.`, steps: [`${M('tr = −2')}, ${M('det = 10')}, ${M('tr<sup>2</sup> − 4det < 0')}: ${M('λ = −1 ± 3i')}.`, `${ANSB('A stable spiral')}.`] },
+    { q: `Write ${M('y″ + 3y′ + 2y = 0')} as a system and find the eigenvalues.`, steps: [`${M('x = (y, y′)')}: ${M('A =')} ${MX(0, 1, -2, -3)}.`, `${M('λ<sup>2</sup> + 3λ + 2 = 0')}: ${ANSB('λ = −1, −2')}, the same roots as the characteristic equation.`] },
+    { q: `Two Euler steps of size ${M('0.1')} for ${M('y′ = x + y')}, ${M('y(0) = 1')}.`, steps: [`${M('y<sub>1</sub> = 1 + 0.1(0 + 1) = 1.1')}.`, `${M('y<sub>2</sub> = 1.1 + 0.1(0.1 + 1.1) =')} ${ANSB('1.22')} (exact ${M('2e<sup>0.2</sup> − 1.2 ≈ 1.2428')}).`] },
+    { q: `For ${M('y′ = −50y')}, which Euler steps keep the numbers from growing?`, steps: [`Each step multiplies by ${M('1 − 50h')}; need ${M('|1 − 50h| ≤ 1')}.`, `${ANSB('h ≤ 0.04')}. A stiff equation forces tiny steps on Euler.`] },
+  ],
+];
+
+const sections = [
+  { n: '6.1', t: 'Differential Equations and Slope Fields', toc: 'Slope fields', fig: 'slopes',
+    left: `<div class="def"><p>A <b>differential equation</b> links an unknown function to its derivatives. A first-order one, ${M('y′ = f(x, y)')}, gives the slope of the solution at every point; with an <b>initial value</b> ${M('y(x<sub>0</sub>) = y<sub>0</sub>')} it has one solution when ${M('f')} is smooth.</p><p>An <b>equilibrium</b> is a constant solution: ${M('f(x, c) = 0')} for all ${M('x')}.</p></div>
+      <div data-fig></div>
+      <div class="use"><b>In use.</b> Population, drug doses, charge in a circuit: any rate that depends on the current state.</div>`,
+    quick: { q: `The solution of ${M('y′ = y')} through ${M('(0, 2)')} is`, o: ['2e<sup>x</sup>', 'e<sup>2x</sup>', '2 + x', 'e<sup>x</sup> + 1'], a: 0, w: 'Ce^x with C = 2.' },
+    sim: simSlope },
+  { n: '6.2', t: 'Separable and Linear Equations', toc: 'Separable and linear equations', fig: 'cool',
+    left: `<div class="def"><p><b>Separable</b>: ${M('y′ = g(x)h(y)')}. Put ${M('dy/h(y) = g(x) dx')} and integrate both sides.</p><p><b>Linear</b>: ${M('y′ + p(x)y = q(x)')}. Multiply by the <b>integrating factor</b> ${M('μ = e<sup>∫p dx</sup>')}: the left side becomes ${M('(μy)′')}, so ${M('μy = ∫μq dx')}.</p></div>
+      <div data-fig></div>
+      <div class="ex"><div class="ex-h">Worked example</div><p class="st">${M('T′ = −k(T − 20)')}: separate, ${M('ln|T − 20| = −kt + c')}, so ${ANSB('T = 20 + (T<sub>0</sub> − 20)e<sup>−kt</sup>')}.</p></div>`,
+    quick: { q: `The integrating factor of ${M('y′ + 3y = x')} is`, o: ['e<sup>3x</sup>', 'e<sup>x</sup>', '3x', 'e<sup>−3x</sup>'], a: 0, w: 'e^{∫3 dx}.' },
+    sim: simCool },
+  { n: '6.3', t: 'Second-Order Linear Equations', toc: 'Second-order linear equations', fig: 'spring',
+    left: `<div class="def"><p>For ${M('y″ + by′ + cy = 0')}, try ${M('y = e<sup>rx</sup>')}: ${M('r<sup>2</sup> + br + c = 0')}, the <b>characteristic equation</b>. Two real roots give ${M('Ae<sup>r₁x</sup> + Be<sup>r₂x</sup>')}; a double root ${M('(A + Bx)e<sup>rx</sup>')}; ${M('r = α ± βi')} gives ${M('e<sup>αx</sup>(A cos βx + B sin βx)')}. The values ${M('y(0)')}, ${M('y′(0)')} fix ${M('A')}, ${M('B')}.</p></div>
+      <div data-fig></div>
+      <div class="use"><b>In use.</b> Springs, suspensions, RLC circuits.</div>`,
+    quick: { q: `${M('y″ + 9y = 0')} has solutions`, o: ['A cos 3x + B sin 3x', 'Ae<sup>3x</sup> + Be<sup>−3x</sup>', '(A + Bx)e<sup>3x</sup>', 'A cos 9x + B sin 9x'], a: 0, w: 'r = ±3i.' },
+    sim: simSpring },
+  { n: '6.4', t: 'Forced Oscillations and Resonance', toc: 'Forcing and resonance', fig: 'reso',
+    left: `<p>For ${M('y″ + by′ + cy = g(x)')}, every solution is ${M('y = y<sub>h</sub> + y<sub>p</sub>')}: the homogeneous solutions plus one <b>particular</b> solution. Guess ${M('y<sub>p</sub>')} in the form of ${M('g')}: a polynomial, ${M('e<sup>kx</sup>')}, or ${M('a cos ωx + b sin ωx')}. If the guess already solves the homogeneous equation, multiply it by ${M('x')}.</p>
+      <div data-fig></div>
+      ${res(`<b>Resonance.</b> With damping, ${M('y<sub>h</sub>')} dies out and the motion settles to ${M('y<sub>p</sub>')}; its amplitude is largest when ${M('ω')} is near the natural frequency ${M('√c')}. Without damping, at ${M('ω = √c')} it grows without bound.`, `<p>For ${M('y″ + by′ + cy = cos ωt')} the steady amplitude is ${M('1/√((c − ω<sup>2</sup>)<sup>2</sup> + b<sup>2</sup>ω<sup>2</sup>)')}.</p>`)}`,
+    quick: { q: `A trial ${M('y<sub>p</sub>')} for ${M('y″ − y = 2x')} is`, o: ['ax + b', 'ae<sup>x</sup>', 'ax<sup>2</sup>', 'a cos x'], a: 0, w: 'A polynomial of the same degree: y_p = −2x.' },
+    sim: simForce },
+  { n: '6.5', t: 'Systems and Phase Portraits', toc: 'Systems and phase portraits', fig: 'phase',
+    left: `<div class="def"><p>A <b>linear system</b> ${M('x′ = Ax')}. If ${M('Av = λv')}, then ${M('x = e<sup>λt</sup>v')} is a solution; with two independent eigenvectors, ${M('x = c<sub>1</sub>e<sup>λ₁t</sup>v<sub>1</sub> + c<sub>2</sub>e<sup>λ₂t</sup>v<sub>2</sub>')}.</p><p>A second-order equation becomes a system with ${M('x = (y, y′)')}.</p></div>
+      <div data-fig></div>
+      <p class="note">The origin is stable when every eigenvalue has negative real part: ${M('tr A < 0')} and ${M('det A > 0')} in 2D.</p>`,
+    quick: { q: `${M('A')} has eigenvalues ${M('2')} and ${M('−3')}. The origin is`, o: ['a saddle', 'a stable node', 'a spiral', 'a centre'], a: 0, w: 'Opposite signs.' },
+    sim: simPhase },
+  { n: '6.6', t: 'Numerical Solution', toc: 'Numerical solution', fig: 'euler',
+    left: `<div class="def"><p><b>Euler</b>: ${M('y<sub>n+1</sub> = y<sub>n</sub> + h f(x<sub>n</sub>, y<sub>n</sub>)')}. Follow the slope for one step; error proportional to ${M('h')}.</p><p><b>Runge–Kutta 4</b> samples four slopes per step and averages them with weights ${M('1, 2, 2, 1')}; error proportional to ${M('h<sup>4</sup>')}.</p></div>
+      <div data-fig></div>
+      <div class="use"><b>In use.</b> Almost no real equation has a formula solution; orbits, weather, circuits and epidemics are all stepped numerically.</div>`,
+    quick: { q: `Halving ${M('h')} in RK4 divides the error by about`, o: ['16', '2', '4', '8'], a: 0, w: 'Error ∝ h⁴.' },
+    sim: simNum },
+];
+
+mixQuick(sections);
+
+const summaryHTML = `<h2 class="pt">Summary</h2>
+  <ul class="sumlist">
+    <li>${M('y′ = f(x, y)')} gives a slope at every point; an initial value picks one solution.</li>
+    <li>Separable: ${M('∫dy/h(y) = ∫g(x) dx')}. Linear: multiply by ${M('e<sup>∫p dx</sup>')}.</li>
+    <li>${M('y″ + by′ + cy = 0')}: roots of ${M('r<sup>2</sup> + br + c')}: real, double or complex.</li>
+    <li>Forced: ${M('y = y<sub>h</sub> + y<sub>p</sub>')}; resonance near the natural frequency.</li>
+    <li>${M('x′ = Ax')}: eigenvalues decide node, saddle, spiral or centre.</li>
+    <li>Euler: error ${M('∝ h')}; RK4: error ${M('∝ h<sup>4</sup>')}; stiff equations need small steps.</li>
+  </ul>`;
+
+const OPENER = `<div class="opener"><div class="op-k">Chapter 6</div><div class="op-t" style="font-size:2.3em">Differential Equations</div>
+    ${lecture('jSsr_UjfTbU', 'Lecture · Differential Equations')}
+    <p class="op-p">Nature states laws as rates: how fast heat leaves, how hard a spring pulls back. A differential equation turns the law into a curve. Where formulas run out, a computer steps along the slopes.</p></div>`;
+const SEC_GOALS = { 0: ['s1', 's2', 's3'], 1: ['c1', 'c2', 'c3'], 2: ['sp1', 'sp2', 'sp3'], 3: ['r1', 'r2', 'r3'], 4: ['ph1', 'ph2', 'ph3'], 5: ['n1', 'n2', 'n3'] };
+
+/* =====================================================================
+   Assemble pages
+   ===================================================================== */
+const pages = [];
+pages.push({ kind: 'toc' });
+pages.push({ kind: 'opener' });
+sections.forEach(s => { pages.push({ kind: 'concept', s }); pages.push({ kind: 'explore', s }); });
+pages.push({ kind: 'summary' });
+EXERCISE.forEach((_, part) => pages.push({ kind: 'ex', part }));
+XB.extend(pages, EXERCISE.flat().length);
+if (typeof OPENER2 !== 'undefined') {
+  const [og] = pages.splice(pages.findIndex(p => p.g === 'origin'), 1);
+  pages.splice(pages.findIndex(p => p.g === 'watch') + 1, 0, og);
+  pages.splice(2, 0, { kind: 'opener2' });
+}   /* extra pages: assets/js/intmath-x */
+
+let book = $('#book');
+const wrap = $('#bookWrap');
+wrap.dataset.res = '1';   /* results open here */
+const STOP = 'button, input, select, textarea, a, label, [data-interactive], .row, .sel, .steps, .two, .qc, .qcard, .toc, .goals, .grid, .tiles, .out, .opt, .res, .exl';
+
+/* result blocks open and close on a click anywhere in the block */
+wrap.addEventListener('click', e => {
+  const r = e.target.closest('.res'); if (!r) return;
+  r.classList.toggle('open');
+  if (r.classList.contains('open')) reveal(r); else markOpen(r.closest('.pbody'));
+});
+
+pages.forEach((p, i) => {
+  const page = document.createElement('div');
+  page.className = 'page';
+  const inner = document.createElement('div');
+  inner.className = 'page-in';
+  const isLeft = i % 2 === 0;
+  let rh = '<span>&nbsp;</span>';
+  if (p.kind === 'concept' || p.kind === 'explore') rh = isLeft ? '<span>Chapter 6 · Differential Equations</span><span></span>' : `<span></span><span>${p.s.n} ${p.s.t}</span>`;
+  else if (p.kind === 'summary' || p.kind === 'ex' || p.kind === 'x') rh = isLeft ? '<span>Chapter 6 · Differential Equations</span><span></span>' : `<span></span><span>${XB.head(p)}</span>`;
+  inner.innerHTML = `<div class="rh">${rh}</div><div class="pbody"></div><div class="pfoot">${XB.foot(i, pages.length)}${XB.base + i + 1}</div>`;
+  const body = inner.querySelector('.pbody');
+  page.appendChild(inner);
+  book.appendChild(page);
+
+  if (p.kind === 'toc') {
+    body.innerHTML = XB.toc(sections, pages, 6, "Differential Equations");
+  } else if (p.kind === 'opener') {
+    body.innerHTML = OPENER;
+  } else if (p.kind === 'opener2') {
+    body.innerHTML = OPENER2;
+  } else if (p.kind === 'concept') {
+    const s = p.s;
+    body.innerHTML = `<h2 class="pt"><span class="pn">${s.n}</span>${s.t}</h2>${s.left}<div class="grow"></div><div data-q></div>`;
+    const f = body.querySelector('[data-fig]');
+    if (f && FIGS[s.fig]) { f.className = 'fig'; FIGS[s.fig](f); }
+    if (s.quick) quick(body.querySelector('[data-q]'), s.quick);
+  } else if (p.kind === 'explore') {
+    p.s.sim(body);
+    (p.s.more || []).forEach(q => { const d = document.createElement('div'); body.appendChild(d); quick(d, q); });
+  } else if (p.kind === 'summary') {
+    body.innerHTML = summaryHTML;
+  } else if (p.kind === 'ex') {
+    exercisePage(body, p.part);
+  } else if (p.kind === 'x') {
+    XB.render(body, p);
+  }
+  page.addEventListener('mousedown', e => { if (e.target.closest(STOP)) e.stopPropagation(); });
+  page.addEventListener('touchstart', e => { if (e.target.closest(STOP)) e.stopPropagation(); }, { passive: true });
+});
+
+const pageEls = [...book.querySelectorAll('.page')];
+window.bookNav = { kind: 'chapter', ch: '6', title: "Differential Equations", pageEls, kinds: pages.map(p => p.kind + (p.kind === 'ex' ? p.part : '')), xt: pages.map(p => p.t || ''), marks: XB.marks(pages), secs: sections.map(s => [s.n, s.t]) };
+const secGoals = SEC_GOALS;
+refreshContents = () => {
+  sections.forEach((s, k) => {
+    const t = pageEls[0].querySelector(`[data-tick="${k}"]`); if (!t) return;
+    const pg = 4 + 2 * k, seen = progress.visited[pg] || progress.visited[pg + 1];
+    t.textContent = secGoals[k] ? (secGoals[k].every(g => progress.goals[g]) ? '✓' : (seen ? '·' : '')) : (seen ? '✓' : '');
+  });
+  const q = pageEls[0].querySelector('[data-tick="q"]');
+  if (q) q.textContent = pages.some((p, k) => p.kind === 'ex' && progress.visited[k]) ? '✓' : '';
+};
+refreshContents();
+
+/* =====================================================================
+   Page-turn engine and sizing
+   ===================================================================== */
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const coarse = window.matchMedia('(pointer: coarse)').matches;
+const hashPage = (() => { const m = /^#p(\d+)$/.exec(location.hash); return m ? Math.min(Math.max(+m[1] - 1, 0), pages.length - 1) : 0; })();
+let pageFlip = null, flipState = 'read', fitW = 0, fitH = 0, fitTop = 0;
+
+/* size the book to the space it has (window, rotated phone or full screen) and fit one type size to every page */
+function layout() {
+const availW = wrap.clientWidth - 24;
+/* on phones (upright or turned) the site header scrolls away and the book fills the screen below its controls */
+const small = window.innerWidth < 700 || window.innerHeight < 560;
+const top = small ? $('.book-topbar').offsetHeight : Math.max(wrap.getBoundingClientRect().top + window.scrollY, 0);
+const availH = window.innerHeight - top - 14;
+/* two pages side by side only on a wide screen that is not taller than it is wide; otherwise one large page */
+const portrait = availW < 1076 || availH > availW;
+let pw, ph, fs;
+if (portrait) {
+  pw = Math.min(availW, 760); ph = Math.max(Math.min(availH, 1150), small ? 340 : 520);
+  fs = Math.max(14.5, Math.min(18.5, pw / 23, ph / 32));
+} else {
+  pw = Math.min(Math.floor(availW / 2), 960); ph = Math.max(Math.min(availH, 1240, Math.round(pw * 1.42)), 500);
+  fs = Math.max(14.5, Math.min(23, pw / 38, ph / 34));
+}
+fitW = wrap.clientWidth; fitH = window.innerHeight; fitTop = top;
+book.style.setProperty('--fs', fs.toFixed(2) + 'px');
+book.style.width = '100%';
+book.style.maxWidth = (portrait ? pw : pw * 2) + 'px';
+book.style.height = ph + 'px';
+/* one type size for the whole book: the largest at which every page fits, with a line to spare */
+{
+  const all = pageEls, core = pageEls.filter((_, i) => pages[i].kind !== 'x');   /* the extra pages never make the type smaller */
+  const need = (pg, f) => {
+    pg.style.cssText = `position:absolute;left:-9999px;top:0;visibility:hidden;width:${pw}px;height:${ph}px`;
+    const b = pg.querySelector('.pbody');
+    pg.querySelector('.page-in').style.fontSize = f + 'px';
+    const room = b.clientHeight; b.style.flex = 'none'; b.style.height = 'auto';
+    const r = b.scrollHeight / (room - f * 0.6);
+    b.style.flex = ''; b.style.height = ''; pg.style.cssText = '';
+    return r;
+  };
+  /* measure with every proof and solution closed, and diagrams at their base size */
+  book.classList.add('measuring');
+  all.forEach(pg => pg.querySelector('.page-in').style.removeProperty('--vzh'));
+  let f = fs * 1.1;
+  const floor = Math.min(fs * 0.8, 13.5);
+  while (f > floor && core.some(pg => need(pg, f) > 1)) f -= 0.1;
+  /* a very small screen: rather than overflow, the page grows a little taller than the screen */
+  while (ph < 1600 && all.some(pg => need(pg, f) > 1)) ph += 16;
+  book.style.height = ph + 'px';
+  all.forEach(pg => { pg.querySelector('.page-in').style.fontSize = f + 'px'; });
+  /* a page with room to spare lets its diagrams grow into it, keeping two lines free for answers that appear */
+  all.forEach(pg => {
+    if (!pg.querySelector('.vz')) return;
+    let h = 12.5;
+    const inn = pg.querySelector('.page-in');
+    while (h < 19) { inn.style.setProperty('--vzh', (h + 0.5) + 'em'); if (need(pg, f) > 0.94) break; h += 0.5; }
+    inn.style.setProperty('--vzh', h + 'em');
+  });
+  book.classList.remove('measuring');
+}
+
+return { pw, ph, portrait, availW };
+}
+
+function build(start) {
+  const { pw, ph, portrait, availW } = layout();
+  pageFlip = new St.PageFlip(book, {
+    width: pw, height: ph, size: 'stretch',
+    /* in single-page mode the minimum must exceed half the available width, or the library shows two narrow pages */
+    minWidth: portrait ? Math.min(pw, Math.ceil(availW / 2) + 1) : Math.floor(pw * 0.9), maxWidth: pw,
+    minHeight: 300, maxHeight: ph,
+    usePortrait: true, showCover: false, autoSize: true,
+    mobileScrollSupport: true, disableFlipByClick: true, showPageCorners: false,
+    flippingTime: reduce ? 350 : 850, maxShadowOpacity: 0.45, startPage: start,
+  });
+  pageFlip.loadFromHTML(pageEls);
+  /* the library turns a page by faking a tap on a page corner; on one-page (phone) screens the back corner lies off the page,
+     so the no-turn-on-tap guard dropped every backward turn and left a backward jump half done. Lift the guard for deliberate turns only. */
+  ['flipNext', 'flipPrev', 'flip'].forEach(k => {
+    const f = pageFlip[k].bind(pageFlip);
+    pageFlip[k] = (...a) => { if (k !== 'flip' && XB.edge(k, pages.length, pageFlip.getCurrentPageIndex(), pageFlip.getOrientation() === 'landscape')) return; const s = pageFlip.getSettings(); s.disableFlipByClick = false; try { f(...a); } finally { s.disableFlipByClick = true; } };
+  });
+  window.pageFlip = pageFlip;
+  flipState = 'read';
+  pageFlip.on('flip', e => onPage(e.data));
+  pageFlip.on('changeOrientation', () => { sideClasses(); onPage(pageFlip.getCurrentPageIndex()); });
+  pageFlip.on('changeState', e => { flipState = e.data; });
+  sideClasses();
+  onPage(pageFlip.getCurrentPageIndex());
+}
+
+/* re-fit in place, keeping the open page and every activity as it is (a reload would also leave full screen) */
+function rebuild() {
+  if (flipState !== 'read') { setTimeout(rebuild, 300); return; }
+  const cur = pageFlip.getCurrentPageIndex();
+  pageFlip.destroy();
+  book = document.createElement('div'); book.id = 'book';
+  wrap.appendChild(book);
+  pageEls.forEach(el => { el.removeAttribute('style'); el.className = 'page'; book.appendChild(el); });
+  build(cur);
+}
+
+function sideClasses() {
+  const land = pageFlip.getOrientation() === 'landscape';
+  pageEls.forEach((el, i) => { el.classList.toggle('left', land && i % 2 === 0); el.classList.toggle('right', !land || i % 2 === 1); });
+}
+function onPage(i) {
+  const n = pages.length, land = pageFlip.getOrientation() === 'landscape';
+  const l = land ? i - (i % 2) : i;
+  $('#pageCounter').textContent = XB.count(l, land, n);
+  [l, land ? l + 1 : l].forEach(k => { if (k < n) progress.visited[k] = true; });
+  save(); refreshContents();
+  history.replaceState(null, '', '#p' + (i + 1));
+  if (window.bookNav && bookNav.onPage) bookNav.onPage(i);
+}
+build(hashPage);
+
+$('#btnNext').addEventListener('click', () => pageFlip.flipNext('bottom'));
+$('#btnPrev').addEventListener('click', () => pageFlip.flipPrev('bottom'));
+$('#btnToc').addEventListener('click', () => pageFlip.flip(0, 'bottom'));
+wrap.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) pageFlip.flip(+g.dataset.go, 'bottom'); });
+document.addEventListener('keydown', e => {
+  if ((e.target.closest && e.target.closest('input, textarea, select')) || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFull(); return; }
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); pageFlip.flipNext('bottom'); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); pageFlip.flipPrev('bottom'); }
+  else if (e.key === 'Home') { e.preventDefault(); pageFlip.flip(0, 'bottom'); }
+});
+
+function canScroll(t, dy) {
+  for (let n = t; n && n !== wrap; n = n.parentElement) {
+    if (n.scrollHeight > n.clientHeight + 2) {
+      const oy = getComputedStyle(n).overflowY;
+      if ((oy === 'auto' || oy === 'scroll') && ((dy > 0 && n.scrollTop + n.clientHeight < n.scrollHeight - 1) || (dy < 0 && n.scrollTop > 0))) return true;
+    }
+  }
+  return false;
+}
+let wheelAcc = 0, wheelLock = 0;
+wrap.addEventListener('wheel', e => {
+  if (e.ctrlKey) return;
+  const d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+  if (canScroll(e.target, d)) return;
+  e.preventDefault();
+  const now = Date.now();
+  if (now < wheelLock || flipState !== 'read') { wheelAcc = 0; return; }
+  wheelAcc += d;
+  if (Math.abs(wheelAcc) > 40) { wheelAcc > 0 ? pageFlip.flipNext('bottom') : pageFlip.flipPrev('bottom'); wheelAcc = 0; wheelLock = now + (reduce ? 450 : 1000); }
+}, { passive: false });
+
+/* when the window, the phone's orientation or full screen changes the space, fit the book again */
+let rT;
+function refit(force) {
+  clearTimeout(rT);
+  rT = setTimeout(() => {
+    const hTol = coarse && !force ? 140 : 24;   /* phone address bars change the height while scrolling */
+    const small = window.innerWidth < 700 || window.innerHeight < 560;
+    const top = small ? $('.book-topbar').offsetHeight : Math.max(wrap.getBoundingClientRect().top + window.scrollY, 0);
+    if (force || Math.abs(wrap.clientWidth - fitW) > 24 || Math.abs(window.innerHeight - fitH) > hTol || Math.abs(top - fitTop) > 8) rebuild();
+  }, 250);
+}
+window.addEventListener('resize', () => refit(false));
+/* the site header can settle a moment after the book (web fonts); check once more */
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => refit(false));
+window.addEventListener('load', () => refit(false));
+/* on a phone, open with the book's controls at the top of the screen */
+if (window.innerWidth < 700 || window.innerHeight < 560) requestAnimationFrame(() => $('.book-topbar').scrollIntoView({ block: 'start', behavior: 'instant' }));
+window.addEventListener('orientationchange', () => refit(true));
+
+/* full screen: the book takes the whole screen; where the browser has no full-screen mode (iPhone), the site header is hidden instead */
+const root = document.documentElement;
+const fsOn = () => document.fullscreenElement || document.webkitFullscreenElement;
+const btnFull = $('#btnFull');
+function setFocus(on) {
+  document.body.classList.toggle('focus', on);
+  btnFull.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+  btnFull.title = on ? 'Exit full screen (F or Esc)' : 'Full screen (F)';
+  if (on) window.scrollTo(0, 0);
+  refit(true);
+}
+function toggleFull() {
+  if (document.body.classList.contains('focus')) {
+    if (fsOn()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else setFocus(false);
+  } else {
+    setFocus(true);
+    const req = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (req) { const p = req.call(root); if (p && p.catch) p.catch(() => {}); }
+  }
+}
+btnFull.addEventListener('click', toggleFull);
+['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => { if (!fsOn() && document.body.classList.contains('focus')) setFocus(false); else refit(true); }));
+})();
+</script>
+<script src="assets/js/intmath-nav.js?v=3fd6104bb6"></script>
+<i id="bookEnd" hidden></i>
+</body>
+</html>

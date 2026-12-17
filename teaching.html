@@ -362,7 +362,7 @@
                     <div class="int-meta"><b>Physics · Class XII</b><br><span class="int-badge soon">In preparation</span></div>
                 </div>
             </div>
-            <script src="assets/js/book-covers.js"></script>
+            <script src="assets/js/book-covers.js?v=20261217"></script>
             <script>
                 document.querySelectorAll('.int-cover[data-book]').forEach(function (el, i) {
                     BookCover.mount(el, el.dataset.book, { offset: i * 1.3 });
@@ -594,152 +594,46 @@
 
         </div>
 
-        <!-- Course 2: Cryptography -->
+        <!-- Course 2: Cryptography (the book) -->
         <div class="teaching-course-card" style="border-left: 5px solid #b45309; background: #fffdf9; margin-bottom: 1.8rem; padding: 1.45rem 1.6rem;">
 
-            <h3 style="font-size: 1.45rem; color: #0f172a; margin-bottom: 0.45rem;"><a href="cryptography.html" style="color: inherit; text-decoration: none;">Cryptography &#8599;</a></h3>
+            <h3 style="font-size: 1.45rem; color: #0f172a; margin-bottom: 0.45rem;"><a href="cryptography.html" style="color: inherit; text-decoration: none;">Mathematics for Cryptography &#8599;</a></h3>
 
-            <p style="font-size: 0.96rem; color: #334155; line-height: 1.58; margin-bottom: 0.65rem;">
-                Mathematical foundations of modern cryptography&mdash;building the number-theoretic, algebraic, and probabilistic rigor required to design, analyze, and cryptanalyze secure cryptosystems.
+            <p style="font-size: 0.96rem; color: #334155; line-height: 1.58; margin-bottom: 1rem;">
+                An interactive book: the number theory, algebra and probability behind RSA, Diffie&ndash;Hellman, AES and elliptic-curve cryptography.
             </p>
-
-            <details class="clo-accordion" style="margin-bottom: 1rem;">
-                <summary>Course Learning Outcomes</summary>
-                <ul class="course-outcomes-list">
-                    <li><span class="co-tag">CLO 1</span> Prove and execute divisibility, modular congruences, Extended Euclidean Algorithm, Chinese Remainder Theorem, Euler's totient theorem, and Miller-Rabin primality testing for Classical Ciphers and RSA.</li>
-                    <li><span class="co-tag">CLO 2</span> Analyze cyclic groups, primitive roots, polynomial rings, Galois Fields \(\mathrm{GF}(2^8)\), and LFSRs; evaluate SPN/Feistel confusion-diffusion and AES transformations.</li>
-                    <li><span class="co-tag">CLO 3</span> Apply quadratic residuosity and elliptic curve chord-and-tangent group laws over \(\mathbb{R}\) and \(E(\mathbb{F}_p)\) to Rabin, Goldwasser-Micali, DLP/ElGamal, and ECDH.</li>
-                    <li><span class="co-tag">CLO 4</span> Apply Bayes' theorem, concentration bounds, Birthday collision bounds, and Matsui's Piling-Up Lemma to frequency analysis, hash security reductions, and linear/differential cryptanalysis.</li>
-                    <li><span class="co-tag">CLO 5</span> Prove Shannon's entropy bounds, perfect secrecy, and unicity distance; analyze EUF-CMA digital signatures (RSA-FDH, ECDSA) and nonce-reuse vulnerabilities.</li>
-                </ul>
-            </details>
-
-            <!-- Units with Interactive Carousel -->
-            <div style="margin-top: 1rem; border-top: 1px solid #e2e8f0; padding-top: 0.9rem;">
-                <div class="acm-carousel-wrapper">
-                    <div class="acm-carousel-header">
-                        <div class="acm-carousel-title"></div>
-                        <div class="acm-carousel-controls">
-                            <div class="acm-carousel-dots">
-                                <span class="acm-carousel-dot crypto-carousel-dot active" onclick="scrollCryptoToCard(0)" title="Number Theory &amp; Modular Algebra"></span>
-                                <span class="acm-carousel-dot crypto-carousel-dot" onclick="scrollCryptoToCard(1)" title="Finite Fields &amp; Elliptic Curves"></span>
-                                <span class="acm-carousel-dot crypto-carousel-dot" onclick="scrollCryptoToCard(2)" title="Probability &amp; Cryptanalytic Bias"></span>
-                                <span class="acm-carousel-dot crypto-carousel-dot" onclick="scrollCryptoToCard(3)" title="Information Theory &amp; Digital Signatures"></span>
-                            </div>
-                            <button id="crypto-prev-btn" class="acm-nav-btn" onclick="scrollCryptoCarousel(-1)" aria-label="Previous Units" disabled>&lsaquo;</button>
-                            <button id="crypto-next-btn" class="acm-nav-btn" onclick="scrollCryptoCarousel(1)" aria-label="Next Units">&rsaquo;</button>
-                        </div>
-                    </div>
-
-                    <div id="crypto-carousel-track" class="acm-carousel-track">
-
-                        <!-- Unit 1 -->
-                        <div class="acm-unit-card" onclick="if(!event.target.closest('input,button,label,a')) window.location.href='cryptography.html#u1'" style="cursor:pointer;">
-                            <div>
-                                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.35rem;">
-                                    <div>
-                                        <h4 style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin: 0.15rem 0 0 0;">Number Theory &amp; Modular Algebra</h4>
-                                    </div>
-                                    <span style="font-family: var(--font-mono); font-size: 0.95rem; font-weight: 700; color: #b45309; padding: 0.1rem 0.3rem;" title="Open">&#8599;</span>
-                                </div>
-                                <div style="font-size: 0.78rem; font-family: var(--font-mono); color: #64748b; margin-bottom: 0.65rem;">
-                                    Congruences &bull; Inverses &bull; Trapdoors
-                                </div>
-                                <div style="height: 140px; background: #ffffff; border-radius: 6px; border: 1px solid #e2e8f0; position: relative; overflow: hidden; margin-bottom: 0.65rem;">
-                                    <canvas id="cryptoU1Canvas" style="width: 100%; height: 100%; display: block;"></canvas>
-                                </div>
-                                <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; font-family: var(--font-mono); color: #334155; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 4px; padding: 0.35rem 0.55rem;">
-                                    <span>Modulus m: <strong id="crypto-u1-m-val" style="color: #92400e;">17</strong></span>
-                                    <input type="range" id="crypto-u1-m" min="7" max="31" step="2" value="17" style="width: 95px; accent-color: #92400e;" oninput="drawCryptoU1()">
-                                    <span>\(x \mapsto 3x \bmod m\)</span>
-                                </div>
-                            </div>
-                            <p style="font-size: 0.82rem; color: #475569; line-height: 1.45; margin: 0.65rem 0 0 0; border-top: 1px solid #f1f5f9; padding-top: 0.5rem;">
-                                Explores modular orbits, coprime invertibility, and asymmetric key foundations.
-                            </p>
-                        </div>
-
-                        <!-- Unit 2 -->
-                        <div class="acm-unit-card" onclick="if(!event.target.closest('input,button,label,a')) window.location.href='cryptography.html#u2'" style="cursor:pointer;">
-                            <div>
-                                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.35rem;">
-                                    <div>
-                                        <h4 style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin: 0.15rem 0 0 0;">Finite Fields &amp; Elliptic Curves</h4>
-                                    </div>
-                                    <span style="font-family: var(--font-mono); font-size: 0.95rem; font-weight: 700; color: #b45309; padding: 0.1rem 0.3rem;" title="Open">&#8599;</span>
-                                </div>
-                                <div style="font-size: 0.78rem; font-family: var(--font-mono); color: #64748b; margin-bottom: 0.65rem;">
-                                    Cyclic Groups &bull; Finite Fields &bull; Elliptic Curves
-                                </div>
-                                <div style="height: 140px; background: #ffffff; border-radius: 6px; border: 1px solid #e2e8f0; position: relative; overflow: hidden; margin-bottom: 0.65rem;">
-                                    <canvas id="cryptoU2Canvas" style="width: 100%; height: 100%; display: block;"></canvas>
-                                </div>
-                                <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; font-family: var(--font-mono); color: #334155; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 4px; padding: 0.35rem 0.55rem;">
-                                    <span>a = <strong id="crypto-u2-a-val" style="color: #064e3b;">-2.0</strong></span>
-                                    <input type="range" id="crypto-u2-a" min="-3" max="1" step="0.5" value="-2" style="width: 90px; accent-color: #064e3b;" oninput="drawCryptoU2()">
-                                    <span>\(y^2 = x^3+ax+2\)</span>
-                                </div>
-                            </div>
-                            <p style="font-size: 0.82rem; color: #475569; line-height: 1.45; margin: 0.65rem 0 0 0; border-top: 1px solid #f1f5f9; padding-top: 0.5rem;">
-                                Visualizes algebraic group laws powering modern symmetric and curve-based ciphers.
-                            </p>
-                        </div>
-
-                        <!-- Unit 3 -->
-                        <div class="acm-unit-card" onclick="if(!event.target.closest('input,button,label,a')) window.location.href='cryptography.html#u3'" style="cursor:pointer;">
-                            <div>
-                                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.35rem;">
-                                    <div>
-                                        <h4 style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin: 0.15rem 0 0 0;">Probability &amp; Cryptanalysis</h4>
-                                    </div>
-                                    <span style="font-family: var(--font-mono); font-size: 0.95rem; font-weight: 700; color: #b45309; padding: 0.1rem 0.3rem;" title="Open">&#8599;</span>
-                                </div>
-                                <div style="font-size: 0.78rem; font-family: var(--font-mono); color: #64748b; margin-bottom: 0.65rem;">
-                                    Collisions &bull; Statistical Bias &bull; Leakage
-                                </div>
-                                <div style="height: 140px; background: #ffffff; border-radius: 6px; border: 1px solid #e2e8f0; position: relative; overflow: hidden; margin-bottom: 0.65rem;">
-                                    <canvas id="cryptoU3Canvas" style="width: 100%; height: 100%; display: block;"></canvas>
-                                </div>
-                                <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; font-family: var(--font-mono); color: #334155; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 4px; padding: 0.4rem 0.55rem;">
-                                    <span>Birthday Bound:</span>
-                                    <span style="color: #0284c7; font-weight: 700;">\(k \approx 1.177\sqrt{N}\)</span>
-                                </div>
-                            </div>
-                            <p style="font-size: 0.82rem; color: #475569; line-height: 1.45; margin: 0.65rem 0 0 0; border-top: 1px solid #f1f5f9; padding-top: 0.5rem;">
-                                Quantifies collision bounds and linear/differential bias in cryptographic primitives.
-                            </p>
-                        </div>
-
-                        <!-- Unit 4 -->
-                        <div class="acm-unit-card" onclick="if(!event.target.closest('input,button,label,a')) window.location.href='cryptography.html#u4'" style="cursor:pointer;">
-                            <div>
-                                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.35rem;">
-                                    <div>
-                                        <h4 style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin: 0.15rem 0 0 0;">Info Theory &amp; Digital Signatures</h4>
-                                    </div>
-                                    <span style="font-family: var(--font-mono); font-size: 0.95rem; font-weight: 700; color: #b45309; padding: 0.1rem 0.3rem;" title="Open">&#8599;</span>
-                                </div>
-                                <div style="font-size: 0.78rem; font-family: var(--font-mono); color: #64748b; margin-bottom: 0.65rem;">
-                                    Uncertainty &bull; Secrecy &bull; Authentication
-                                </div>
-                                <div style="height: 140px; background: #ffffff; border-radius: 6px; border: 1px solid #e2e8f0; position: relative; overflow: hidden; margin-bottom: 0.65rem;">
-                                    <canvas id="cryptoU4Canvas" style="width: 100%; height: 100%; display: block;"></canvas>
-                                </div>
-                                <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; font-family: var(--font-mono); color: #334155; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 4px; padding: 0.35rem 0.55rem;">
-                                    <span>p = <strong id="crypto-u4-p-val" style="color: #4f46e5;">0.50</strong></span>
-                                    <input type="range" id="crypto-u4-p" min="0" max="1" step="0.02" value="0.5" style="width: 75px; accent-color: #4f46e5;" oninput="drawCryptoU4()">
-                                    <span>\(H_2 = \) <strong id="crypto-u4-h-val" style="color: #064e3b;">1.00</strong></span>
-                                </div>
-                            </div>
-                            <p style="font-size: 0.82rem; color: #475569; line-height: 1.45; margin: 0.65rem 0 0 0; border-top: 1px solid #f1f5f9; padding-top: 0.5rem;">
-                                Connects information-theoretic uncertainty bounds to verifiable digital signatures.
-                            </p>
-                        </div>
-
-                    </div>
-                </div>
+            <style>
+                .cr-book { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 1.8rem; align-items: start; }
+                .cr-ch { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 1.6rem; }
+                .cr-ch li { break-inside: avoid; margin: 0 0 0.45rem; }
+                .cr-ch a { display: flex; gap: 0.55rem; text-decoration: none; color: #0f172a; font-size: 0.93rem; line-height: 1.4; }
+                .cr-ch a:hover span:last-child { color: #b45309; text-decoration: underline; }
+                .cr-ch .n { flex: none; width: 1.4rem; text-align: right; font-weight: 700; color: #b45309; font-family: var(--font-mono); }
+                @media (max-width: 700px) { .cr-book { grid-template-columns: 1fr; } .cr-book .int-book { width: 100%; max-width: 220px; margin: 0 auto; } .cr-ch { columns: 1; } }
+            </style>
+            <div class="cr-book">
+                <a href="cryptography.html" class="int-book">
+                    <div class="int-cover" data-book="crypto"></div>
+                </a>
+                <ol class="cr-ch">
+                    <li><a href="cryptography-number-theory.html#p2"><span class="n">1</span><span>Number Theory</span></a></li>
+                    <li><a href="cryptography-matrices-powers-crt.html#p2"><span class="n">2</span><span>Modular Matrices, Powers and CRT</span></a></li>
+                    <li><a href="cryptography-public-key.html#p2"><span class="n">3</span><span>Public-Key Systems</span></a></li>
+                    <li><a href="cryptography-finite-fields.html#p2"><span class="n">4</span><span>Finite Fields</span></a></li>
+                    <li><a href="cryptography-elliptic-curves.html#p2"><span class="n">5</span><span>Elliptic Curves</span></a></li>
+                    <li><a href="cryptography-primes-factoring.html#p2"><span class="n">6</span><span>Primes, Factoring and Discrete Logarithms</span></a></li>
+                    <li><a href="cryptography-quadratic-residues.html#p2"><span class="n">7</span><span>Quadratic Residues</span></a></li>
+                    <li><a href="cryptography-probability.html#p2"><span class="n">8</span><span>Probability</span></a></li>
+                    <li><a href="cryptography-random-variables.html#p2"><span class="n">9</span><span>Random Variables and Tail Bounds</span></a></li>
+                    <li><a href="cryptography-collisions-bias.html#p2"><span class="n">10</span><span>Collisions, Distance and Bias</span></a></li>
+                    <li><a href="cryptography-entropy-secrecy.html#p2"><span class="n">11</span><span>Entropy and Perfect Secrecy</span></a></li>
+                </ol>
             </div>
-
+            <script>
+                document.querySelectorAll('.cr-book .int-cover[data-book]').forEach(function (el) {
+                    BookCover.mount(el, el.dataset.book, { offset: 2.6 });
+                });
+            </script>
         </div>
 
     </section>
@@ -755,7 +649,6 @@
 </footer>
 
 <script src="assets/js/matrix-sim.js?v=20261127b"></script>
-<script src="assets/js/crypto-sim.js?v=20261128c"></script>
 
 </body>
 

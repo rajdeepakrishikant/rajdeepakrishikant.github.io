@@ -19,6 +19,10 @@
       tint: '#FFF7ED', tint2: '#FEFCE8', line: '#FED7AA', tag: '#B45309', scene: orbit },
     phy12:  { subject: 'Physics', cls: 'Class XII', alt: 'an electromagnetic wave',
       tint: '#FAF5FF', tint2: '#FDF2F8', line: '#E9D5FF', tag: '#7E22CE', scene: emwave },
+    crypto: { subject: 'Mathematics for Cryptography', cls: '', alt: 'two points on an elliptic curve being added',
+      tint: '#FFFBEB', tint2: '#F8FAFC', line: '#FDE68A', tag: '#92400E', scene: ecadd, small: true },
+    acm: { subject: 'Applied Computational Mathematics', cls: '', alt: 'a turning surface with a path running downhill along the gradient',
+      tint: '#F0F9FF', tint2: '#F8FAFC', line: '#BAE6FD', tag: '#0369A1', scene: surfdescent, small: true },
   };
 
   /* ------------------------------------------------------------- styles */
@@ -175,15 +179,80 @@
     stroke(ctx, Bc, '#60A5FA', 2.2); stroke(ctx, Ec, '#C084FC', 2.2);
   }
 
+  /* ===================================================================
+     Mathematics for Cryptography — adding points on the elliptic curve
+     y² = x³ − x + 1: the line through P and Q meets the curve again, and
+     the reflection of that point in the x-axis is P + Q. Q slides along
+     the curve, so the line and the sum move with it.
+     =================================================================== */
+  function ecadd(ctx, w, h, t) {
+    const x0 = -1.6, x1 = 2.1, yM = 2.95, f = x => x * x * x - x + 1, r0 = -1.3247;
+    const X = x => w * 0.08 + (x - x0) / (x1 - x0) * w * 0.84, Y = y => h / 2 - y / yM * h * 0.47;
+    const dot = (p, r, col) => { ctx.beginPath(); ctx.arc(X(p[0]), Y(p[1]), r, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill(); };
+    stroke(ctx, [[X(x0), Y(0)], [X(x1), Y(0)]], '#E2E8F0', 1.1);
+    stroke(ctx, [[X(0), Y(-yM)], [X(0), Y(yM)]], '#E2E8F0', 1.1);
+    const up = [], lo = [];
+    for (let i = 0; i <= 160; i++) { const u = i / 160, x = r0 + (x1 - r0) * u * u, y = Math.sqrt(Math.max(0, f(x))); up.push([X(x), Y(y)]); lo.push([X(x), Y(-y)]); }
+    const curve = lo.reverse().concat(up);
+    stroke(ctx, curve, 'rgba(253,230,138,.7)', 6); stroke(ctx, curve, '#B45309', 2.2);
+    const xp = -1.2, P = [xp, -Math.sqrt(f(xp))], xq = 1.1 + 0.7 * Math.sin(t * 0.45), Q = [xq, Math.sqrt(f(xq))];
+    const L = (Q[1] - P[1]) / (Q[0] - P[0]), x3 = L * L - P[0] - Q[0], y3 = P[1] + L * (x3 - P[0]), S = [x3, -y3];
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w, h); ctx.clip();
+    stroke(ctx, [[X(x0), Y(P[1] + L * (x0 - P[0]))], [X(x1), Y(P[1] + L * (x1 - P[0]))]], 'rgba(30,58,138,.55)', 1.4);
+    ctx.setLineDash([4, 4]); stroke(ctx, [[X(x3), Y(y3)], [X(x3), Y(-y3)]], 'rgba(190,24,93,.6)', 1.3); ctx.setLineDash([]);
+    ctx.restore();
+    dot([x3, y3], 3.2, '#94A3B8');
+    dot(P, 4.2, '#1E3A8A'); dot(Q, 4.2, '#1E3A8A');
+    dot(S, 7, 'rgba(244,114,182,.3)'); dot(S, 4.6, '#BE185D');
+  }
+
+  /* ===================================================================
+     Applied Computational Mathematics — the surface
+     z = 0.35(x² + 2y²) − 0.5 e^{−(x−0.6)² − (y+0.4)²·2} turns slowly; a point
+     runs downhill along −∇z from a corner, and its shadow traces the
+     same path across the level curves on the floor.
+     =================================================================== */
+  function surfdescent(ctx, w, h, t) {
+    const S = Math.min(w * 0.3, h * 0.36), P = camera(w, h, 0.6 + 0.5 * Math.sin(t * 0.18), 0.5, S, h * 0.56);
+    const f = (x, y) => 0.22 * (x * x + 2 * y * y) - 0.55 * Math.exp(-((x - 0.5) ** 2) - 2 * (y + 0.3) ** 2);
+    const R = 1.4, n = 18, base = -0.75, Q = (x, y, z) => P([x, z, y]);
+    const g = (x, y) => [0.44 * x + 1.1 * (x - 0.5) * Math.exp(-((x - 0.5) ** 2) - 2 * (y + 0.3) ** 2), 0.88 * y + 2.2 * (y + 0.3) * Math.exp(-((x - 0.5) ** 2) - 2 * (y + 0.3) ** 2)];
+    /* floor with level curves */
+    fill(ctx, [Q(-R, -R, base), Q(R, -R, base), Q(R, R, base), Q(-R, R, base)], 'rgba(224,242,254,.5)');
+    [-0.3, -0.15, 0, 0.2, 0.45].forEach(L => {
+      for (let i = 0; i < 64; i++) for (let j = 0; j < 64; j++) {
+        const x = -R + 2 * R * i / 64, y = -R + 2 * R * j / 64, d = 2 * R / 64, a = f(x, y) - L, b = f(x + d, y) - L, c = f(x, y + d) - L;
+        if (a * b < 0) { const s = a / (a - b), p = Q(x + s * d, y, base); ctx.fillStyle = 'rgba(14,116,144,.35)'; ctx.fillRect(p[0], p[1], 1.1, 1.1); }
+        if (a * c < 0) { const s = a / (a - c), p = Q(x, y + s * d, base); ctx.fillStyle = 'rgba(14,116,144,.35)'; ctx.fillRect(p[0], p[1], 1.1, 1.1); }
+      }
+    });
+    /* the surface: quads painted back to front */
+    const quads = [];
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+      const x0 = -R + 2 * R * i / n, x1 = x0 + 2 * R / n, y0 = -R + 2 * R * j / n, y1 = y0 + 2 * R / n;
+      const c = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(([x, y]) => Q(x, y, f(x, y)));
+      quads.push({ c, d: (c[0][2] + c[2][2]) / 2, z: f((x0 + x1) / 2, (y0 + y1) / 2) });
+    }
+    quads.sort((a, b) => b.d - a.d);
+    quads.forEach(q => { const k = Math.max(0, Math.min(1, (q.z + 0.4) / 1.3)); fill(ctx, q.c, `rgba(${Math.round(56 + 150 * k)},${Math.round(150 + 60 * k)},${Math.round(200 - 30 * k)},.62)`); stroke(ctx, q.c, 'rgba(255,255,255,.5)', 0.6, true); });
+    /* the descent */
+    const T = (t * 0.5) % 6, steps = Math.floor(T / 6 * 70);
+    let x = -1.25, y = 1.15; const path = [[x, y]];
+    for (let k = 0; k < steps; k++) { const [gx, gy] = g(x, y); x -= 0.09 * gx; y -= 0.09 * gy; path.push([x, y]); }
+    stroke(ctx, path.map(([a, b]) => Q(a, b, base)), 'rgba(190,24,93,.45)', 1.4);
+    stroke(ctx, path.map(([a, b]) => Q(a, b, f(a, b) + 0.02)), '#BE185D', 2.2);
+    const e = Q(x, y, f(x, y) + 0.02); ctx.beginPath(); ctx.arc(e[0], e[1], 4.2, 0, Math.PI * 2); ctx.fillStyle = '#BE185D'; ctx.fill();
+  }
+
   /* ------------------------------------------------------------- mount */
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function mount(el, id, opts) {
     const bk = BOOKS[id]; if (!bk) return;
     opts = opts || {};
     injectCSS();
-    el.innerHTML = `<div class="bc" role="img" aria-label="${bk.subject} ${bk.cls} book cover showing ${bk.alt}" style="--bc-line:${bk.line};--bc-tag:${bk.tag}">
+    el.innerHTML = `<div class="bc" role="img" aria-label="${bk.subject}${bk.cls ? ' ' + bk.cls : ''} book cover showing ${bk.alt}" style="--bc-line:${bk.line};--bc-tag:${bk.tag}">
       <div class="bc-bg" style="background:radial-gradient(circle at 78% 22%, rgba(255,255,255,.85) 0, transparent 55%), linear-gradient(160deg, ${bk.tint} 0%, ${bk.tint2} 100%)"></div>
-      <div class="bc-in"><div class="bc-cls">${bk.cls}</div><div class="bc-sub">${bk.subject}</div><div class="bc-rule"></div>
+      <div class="bc-in">${bk.cls ? `<div class="bc-cls">${bk.cls}</div>` : ''}<div class="bc-sub"${bk.small ? ' style="font-size:8.2cqw"' : ''}>${bk.subject}</div><div class="bc-rule"></div>
       <canvas class="bc-cv"></canvas>${opts.byline === false ? '' : '<div class="bc-by">Dr. Rishikant Rajdeepak</div>'}</div></div>`;
     const cv = el.querySelector('canvas'), ctx = cv.getContext('2d');
     let W = 0, H = 0, visible = true, raf = 0;

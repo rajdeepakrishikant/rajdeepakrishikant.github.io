@@ -373,7 +373,7 @@
         <!-- Course 1: Applied Computational Mathematics -->
         <div class="teaching-course-card course-acm" style="border-left: 5px solid #d97706; background: #fffdf9; margin-bottom: 1.8rem; padding: 1.45rem 1.6rem;">
 
-            <h3 style="font-size: 1.45rem; color: #0f172a; margin-bottom: 0.45rem;">Applied Computational Mathematics</h3>
+            <h3 style="font-size: 1.45rem; color: #0f172a; margin-bottom: 0.45rem;"><a href="applied-maths.html" style="color: inherit; text-decoration: none;">Applied Computational Mathematics &#8599;</a></h3>
 
             <p style="font-size: 0.96rem; color: #334155; line-height: 1.58; margin-bottom: 0.65rem;">
                 Foundational mathematics for computer science&mdash;developing the algebraic, analytic, and numerical rigor required for optimal algorithm design, system modeling, and computational intuition.
@@ -389,7 +389,24 @@
                 </ul>
             </details>
 
-            <!-- Units with Interactive Carousel -->
+            <!-- The book (cover and chapters; the cover is mounted by the script after the cryptography book) -->
+            <div class="cr-book" style="margin-bottom: 1rem;">
+                <a href="applied-maths.html" class="int-book">
+                    <div class="int-cover" data-book="acm"></div>
+                </a>
+                <ol class="cr-ch">
+                    <li><a href="applied-maths-matrices.html#p2"><span class="n">1</span><span>Matrices and Linear Systems</span></a></li>
+                    <li><a href="applied-maths-vector-spaces.html#p2"><span class="n">2</span><span>Vector Spaces and Linear Transformations</span></a></li>
+                    <li><a href="applied-maths-differential-calculus.html#p2"><span class="n">3</span><span>Differential Calculus of Several Variables</span></a></li>
+                    <li><a href="applied-maths-multiple-integrals.html#p2"><span class="n">4</span><span>Multiple Integrals</span></a></li>
+                    <li><a href="applied-maths-vector-calculus.html#p2"><span class="n">5</span><span>Vector Calculus</span></a></li>
+                    <li><a href="applied-maths-differential-equations.html#p2"><span class="n">6</span><span>Differential Equations</span></a></li>
+                </ol>
+            </div>
+
+            <!-- Earlier pages, with Interactive Carousel -->
+            <details class="clo-accordion" style="margin-bottom: 0; display: block; max-width: 100%; min-width: 0; overflow: hidden;">
+            <summary>Earlier pages: Fourier analysis, numerical methods and more</summary>
             <div style="margin-top: 1rem; border-top: 1px solid #e2e8f0; padding-top: 0.9rem;">
                 <!-- Units Carousel Header -->
                 <div class="acm-carousel-wrapper">
@@ -591,6 +608,7 @@
                 </div>
 
             </div>
+            </details>
 
         </div>
 

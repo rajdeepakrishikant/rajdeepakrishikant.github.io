@@ -313,8 +313,8 @@
   <p class="rot-tip">Turn your phone upright to see a whole page.</p>
   <div id="bookWrap"><div id="book"></div></div>
 
-<script src="assets/js/crypto-book.js?v=b5dd42676b"></script>
-<script src="assets/js/crypto-x/ch8.js?v=f148869b09"></script>
+<script src="assets/js/crypto-book.js?v=c6c2905707"></script>
+<script src="assets/js/crypto-x/ch8.js?v=d9e2e9914e"></script>
 <script src="assets/js/intmath-3d.js?v=67c92d751d"></script>
 <script src="assets/js/intmath-x.js?v=b278d7fc82"></script>
 <script>
@@ -862,7 +862,8 @@ const box = (x, y, w, h, t, col = '#1E3A8A', fill = '#fff', fs = 13) => `<rect x
 const svgMat = (x, y, v, col = '#334155', w = 60, fs = 14) => `<path d="M${x + 6} ${y} H${x} V${y + 46} H${x + 6} M${x + w - 6} ${y} H${x + w} V${y + 46} H${x + w - 6}" fill="none" stroke="${col}" stroke-width="1.5"/>`
   + TX(x + w * 0.3, y + 19, neg(v[0]), col, fs) + TX(x + w * 0.72, y + 19, neg(v[1]), col, fs) + TX(x + w * 0.3, y + 39, neg(v[2]), col, fs) + TX(x + w * 0.72, y + 39, neg(v[3]), col, fs);
 /* section questions written with the answer first: move it to a fixed, varied place */
-const mixQuick = S => S.forEach((s, i) => { const q = s.quick, r = (i * 3 + 2) % 4; if (q && q.a === 0 && r) { q.o = q.o.slice(-r).concat(q.o.slice(0, -r)); q.a = r; } });
+/* move each quick answer (written first) to an irregular, balanced place seeded by the chapter number */
+const mixQuick = S => { let s = (parseInt(S[0] && S[0].n) || 1) * 2654435761 % 2147483647 || 1; const rnd = () => (s = s * 48271 % 2147483647) / 2147483647; const T = []; while (T.length < S.length) { const B = [0, 1, 2, 3]; for (let k = 3; k > 0; k--) { const m = Math.floor(rnd() * (k + 1)); [B[k], B[m]] = [B[m], B[k]]; } if (T.length && B[0] === T[T.length - 1]) B.push(B.shift()); T.push(...B); } S.forEach((sec, i) => { const q = sec.quick, r = T[i]; if (q && q.a === 0 && r) { q.o = q.o.slice(-r).concat(q.o.slice(0, -r)); q.a = r; } }); };
 const ANSB = s => `<span class="ans">${s}</span>`;
 const CHK = '<span class="chk">✓</span>';
 const near = (a, b, e = 1e-9) => Math.abs(a - b) < e;

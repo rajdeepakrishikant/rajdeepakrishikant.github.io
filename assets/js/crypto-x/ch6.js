@@ -12,34 +12,34 @@ window.INTMATH_X = {
    [
     "$2^{10} mod 11 =$",
     [
-     "10",
-     "2",
      "0",
-     "1"
+     "1",
+     "10",
+     "2"
     ],
-    3,
+    1,
     "Fermat."
    ],
    [
     "$gcd(208, 299) =$",
     [
-     "23",
-     "16",
      "13",
-     "1"
+     "1",
+     "23",
+     "16"
     ],
-    2,
+    0,
     "208 = 16 · 13."
    ],
    [
     "$x ≡ 3 (mod 7)$, $x ≡ 10 (mod 13)$: $x =$",
     [
+     "23",
      "36",
      "10",
-     "3",
-     "23"
+     "3"
     ],
-    1,
+    2,
     "10 = 7 + 3."
    ]
   ]
@@ -102,67 +102,67 @@ window.INTMATH_X = {
   [
    "The smallest Carmichael number is",
    [
-    "561",
     "341",
     "91",
-    "1105"
+    "1105",
+    "561"
    ],
-   0,
+   3,
    "3 · 11 · 17."
   ],
   [
    "$2^{90} mod 91 =$",
    [
-    "1",
     "90",
     "2",
-    "64"
+    "64",
+    "1"
    ],
-   3,
+   2,
    "So 91 is composite."
   ],
   [
    "For n = 561, n − 1 =",
    [
-    "2⁵ · 17",
     "2 · 280",
     "2⁴ · 35",
-    "2³ · 70"
+    "2³ · 70",
+    "2⁵ · 17"
    ],
-   2,
+   1,
    "560 = 16 · 35."
   ],
   [
    "20 rounds of Miller–Rabin err with chance at most",
    [
-    "20⁻⁴",
     "4⁻²⁰",
     "2⁻²⁰",
-    "1/20"
+    "1/20",
+    "20⁻⁴"
    ],
-   1,
+   0,
    "(1/4)ᵗ."
   ],
   [
    "Pollard p − 1 finds p fast when",
    [
+    "n is even",
     "p − 1 is smooth",
     "p + 1 is prime",
-    "p is small",
-    "n is even"
+    "p is small"
    ],
-   0,
+   1,
    "p − 1 | k."
   ],
   [
    "ρ uses the map",
    [
+    "x ↦ x² + 1",
     "x ↦ 2x",
     "x ↦ x + 1",
-    "x ↦ xᵉ",
-    "x ↦ x² + 1"
+    "x ↦ xᵉ"
    ],
-   3,
+   0,
    "A pseudo-random map."
   ],
   [
@@ -179,12 +179,12 @@ window.INTMATH_X = {
   [
    "Pohlig–Hellman is stopped by",
    [
-    "p ≡ 3 (mod 4)",
-    "a large prime factor of p − 1",
     "a large p",
-    "an odd g"
+    "an odd g",
+    "p ≡ 3 (mod 4)",
+    "a large prime factor of p − 1"
    ],
-   1,
+   3,
    "Only the largest piece counts."
   ]
  ],

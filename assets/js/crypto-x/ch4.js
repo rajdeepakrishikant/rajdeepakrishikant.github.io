@@ -12,34 +12,34 @@ window.INTMATH_X = {
    [
     "$0xA$ in binary is",
     [
-     "1001",
-     "1010",
      "1100",
-     "0110"
+     "0110",
+     "1001",
+     "1010"
     ],
-    1,
+    3,
     "8 + 2."
    ],
    [
     "$1 + 1 mod 2 =$",
     [
-     "0",
-     "2",
      "1",
-     "−1"
+     "−1",
+     "0",
+     "2"
     ],
-    0,
+    2,
     "Two odd numbers make an even one."
    ],
    [
     "The remainder of $x^{3}$ on division by $x^{3} + x + 1$ is",
     [
-     "x + 1",
-     "1",
      "x³",
-     "−x − 1"
+     "−x − 1",
+     "x + 1",
+     "1"
     ],
-    3,
+    1,
     "Over F₂ this is x + 1."
    ]
   ]
@@ -113,78 +113,78 @@ window.INTMATH_X = {
   [
    "$0xAD ⊕ 0x35 =$",
    [
-    "0xBD",
     "0x98",
     "0xE2",
-    "0x88"
+    "0x88",
+    "0xBD"
    ],
-   1,
+   0,
    "Digit by digit: A ⊕ 3 = 9, D ⊕ 5 = 8."
   ],
   [
    "$(x^{2} + x + 1)(x + 1)$ over F₂ is",
    [
-    "x³ + 1",
     "x³ + 2x² + 2x + 1",
     "x³ + x + 1",
-    "x³ + x² + 1"
+    "x³ + x² + 1",
+    "x³ + 1"
    ],
-   0,
+   3,
    "Middle terms cancel."
   ],
   [
    "Which cubic is reducible over F₂?",
    [
-    "x³ + x + 1",
-    "x³ + x² + 1",
     "none",
-    "x³ + x² + x + 1"
+    "x³ + x² + x + 1",
+    "x³ + x + 1",
+    "x³ + x² + 1"
    ],
-   3,
+   1,
    "Four terms: f(1) = 0."
   ],
   [
    "In $GF(2^{3})$ with $m = x^{3} + x + 1$, $2^{−1} =$",
    [
-    "6",
-    "7",
     "5",
-    "4"
+    "4",
+    "6",
+    "7"
    ],
-   2,
+   0,
    "x(x² + 1) = 1."
   ],
   [
    "$xtime(0x57) =$",
    [
+    "0x47",
     "0x57",
     "0xAE",
-    "0xB5",
-    "0x47"
+    "0xB5"
    ],
-   1,
+   2,
    "Top bit 0: shift."
   ],
   [
    "$0x03 · 0x53 =$",
    [
-    "0xF5",
     "0xA6",
     "0x59",
-    "0xF9"
+    "0xF9",
+    "0xF5"
    ],
-   0,
+   3,
    "A6 ⊕ 53."
   ],
   [
    "$GF(2^{8})$ has",
    [
-    "255 elements",
-    "8 elements",
     "512 elements",
-    "256 elements"
+    "256 elements",
+    "255 elements",
+    "8 elements"
    ],
-   3,
+   1,
    "All the bytes."
   ]
  ],

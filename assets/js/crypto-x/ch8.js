@@ -12,23 +12,23 @@ window.INTMATH_X = {
    [
     "$1 − (1/2)^{3} =$",
     [
-     "3/8",
      "7/8",
      "1/8",
-     "1/2"
+     "1/2",
+     "3/8"
     ],
-    1,
+    0,
     "1 − 1/8."
    ],
    [
     "$1 ⊕ 1 =$",
     [
+     "11",
      "0",
      "1",
-     "2",
-     "11"
+     "2"
     ],
-    0,
+    1,
     "XOR: equal bits give 0."
    ],
    [
@@ -113,23 +113,23 @@ window.INTMATH_X = {
   [
    "P(at least one 6 in 4 rolls) ≈",
    [
-    "0.25",
     "0.52",
     "0.67",
-    "0.42"
+    "0.42",
+    "0.25"
    ],
-   1,
+   0,
    "1 − (5/6)⁴."
   ],
   [
    "The union bound gives P(A ∪ B) ≤",
    [
+    "P(A ∩ B)",
     "P(A) + P(B)",
     "P(A) P(B)",
-    "max(P(A), P(B))",
-    "P(A ∩ B)"
+    "max(P(A), P(B))"
    ],
-   0,
+   1,
    "Drop the overlap."
   ],
   [
@@ -157,12 +157,12 @@ window.INTMATH_X = {
   [
    "10 guesses among 100 keys, no repeats: success =",
    [
-    "10",
-    "1/10",
     "1/100",
-    "0.0956"
+    "0.0956",
+    "10",
+    "1/10"
    ],
-   1,
+   3,
    "t/N."
   ],
   [
@@ -179,12 +179,12 @@ window.INTMATH_X = {
   [
    "X, Y fair independent bits, Z = X ⊕ Y. P(X = Y = Z = 1) =",
    [
-    "1/8",
-    "1/4",
     "1/2",
-    "0"
+    "0",
+    "1/8",
+    "1/4"
    ],
-   3,
+   1,
    "X = Y = 1 forces Z = 0."
   ]
  ],
@@ -253,7 +253,7 @@ window.INTMATH_X = {
    "q": "Simulate at least one 6 in 4 rolls.",
    "code": "import random\n\nN = 100000\nhit = sum(\n    any(random.randint(1, 6) == 6\n        for _ in range(4))\n    for _ in range(N))\nprint(hit / N, 1 - (5 / 6) ** 4)",
    "note": "The simulation agrees with 0.518 to about two places.",
-   "out": "0.52051 0.5177469135802468"
+   "out": "0.51841 0.5177469135802468"
   }
  ],
  "cuts": {

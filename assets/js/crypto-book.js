@@ -1,5 +1,5 @@
 /* Cryptography book: where the book keeps its files and bookmarks, and its pages (written by scratch/crypto/index.js) */
-window.INTMATH_CFG = {"home":"cryptography.html","back":"cryptography.html","key":"cryptoBook","data":"assets/js/crypto-data.js?v=1eabe9dc25"};
+window.INTMATH_CFG = {"home":"cryptography.html","back":"cryptography.html","key":"cryptoBook","data":"assets/js/crypto-data.js?v=4336e4c0db"};
 window.INTMATH_BOOK = [{"f":"cryptography.html","t":"Contents","base":0,"count":7,"marks":[]},
 {"f":"cryptography-number-theory.html","n":1,"t":"Number Theory","base":7,"count":30,"marks":[["Before you begin",2],["Where it comes from",3],["Summary",20],["Watch out",21],["Exercise",22],["Multiple choice",25],["Reasoning",26],["Going further",27],["Challenge",28],["Coding",29]]},
 {"f":"cryptography-matrices-powers-crt.html","n":2,"t":"Modular Matrices, Powers and CRT","base":37,"count":28,"marks":[["Before you begin",2],["Where it comes from",3],["Summary",18],["Watch out",19],["Exercise",20],["Multiple choice",23],["Reasoning",24],["Going further",25],["Challenge",26],["Coding",27]]},

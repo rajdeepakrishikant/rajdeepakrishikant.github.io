@@ -313,8 +313,8 @@
   <p class="rot-tip">Turn your phone upright to see a whole page.</p>
   <div id="bookWrap"><div id="book"></div></div>
 
-<script src="assets/js/crypto-book.js?v=b5dd42676b"></script>
-<script src="assets/js/crypto-x/ch4.js?v=60cf2c3491"></script>
+<script src="assets/js/crypto-book.js?v=c6c2905707"></script>
+<script src="assets/js/crypto-x/ch4.js?v=a86648b11d"></script>
 <script src="assets/js/intmath-3d.js?v=67c92d751d"></script>
 <script src="assets/js/intmath-x.js?v=b278d7fc82"></script>
 <script>
@@ -862,7 +862,8 @@ const box = (x, y, w, h, t, col = '#1E3A8A', fill = '#fff', fs = 13) => `<rect x
 const svgMat = (x, y, v, col = '#334155', w = 60, fs = 14) => `<path d="M${x + 6} ${y} H${x} V${y + 46} H${x + 6} M${x + w - 6} ${y} H${x + w} V${y + 46} H${x + w - 6}" fill="none" stroke="${col}" stroke-width="1.5"/>`
   + TX(x + w * 0.3, y + 19, neg(v[0]), col, fs) + TX(x + w * 0.72, y + 19, neg(v[1]), col, fs) + TX(x + w * 0.3, y + 39, neg(v[2]), col, fs) + TX(x + w * 0.72, y + 39, neg(v[3]), col, fs);
 /* section questions written with the answer first: move it to a fixed, varied place */
-const mixQuick = S => S.forEach((s, i) => { const q = s.quick, r = (i * 3 + 2) % 4; if (q && q.a === 0 && r) { q.o = q.o.slice(-r).concat(q.o.slice(0, -r)); q.a = r; } });
+/* move each quick answer (written first) to an irregular, balanced place seeded by the chapter number */
+const mixQuick = S => { let s = (parseInt(S[0] && S[0].n) || 1) * 2654435761 % 2147483647 || 1; const rnd = () => (s = s * 48271 % 2147483647) / 2147483647; const T = []; while (T.length < S.length) { const B = [0, 1, 2, 3]; for (let k = 3; k > 0; k--) { const m = Math.floor(rnd() * (k + 1)); [B[k], B[m]] = [B[m], B[k]]; } if (T.length && B[0] === T[T.length - 1]) B.push(B.shift()); T.push(...B); } S.forEach((sec, i) => { const q = sec.quick, r = T[i]; if (q && q.a === 0 && r) { q.o = q.o.slice(-r).concat(q.o.slice(0, -r)); q.a = r; } }); };
 const ANSB = s => `<span class="ans">${s}</span>`;
 const CHK = '<span class="chk">✓</span>';
 const near = (a, b, e = 1e-9) => Math.abs(a - b) < e;
@@ -874,6 +875,19 @@ const numIn = (key, val, title, min, max) => `<input type="number" class="ni" da
 const powmod = (a, e, m) => { let r = 1; a = modp(a, m); while (e > 0) { if (e & 1) r = (r * a) % m; a = (a * a) % m; e = Math.floor(e / 2); } return r; };
 const phiOf = n => { let r = n, x = n; for (let p = 2; p * p <= x; p++) if (x % p === 0) { while (x % p === 0) x /= p; r -= r / p; } if (x > 1) r -= r / x; return r; };
 const setR = (el, key, v) => { const r = el.querySelector(`[data-s="${key}"]`); if (r) r.value = v; };
+/* probability: numbers, fractions, logs and a bar chart */
+const fmtP = (x, d = 3) => { if (x === 0) return '0'; if (x === 1) return '1'; const s = x.toFixed(d); return Math.abs(x) < 0.5 * 10 ** -d ? x.toExponential(1).replace('e', '×10^').replace(/\^(-?)(\d+)/, (_, s1, e) => '<sup>' + (s1 ? '−' : '') + e + '</sup>') : s.replace(/^-/, '−'); };
+const fracS = (a, b) => { const g = gcdOf(Math.abs(a), b) || 1; return b / g === 1 ? `${a / g}` : `${a / g}/${b / g}`; };
+const binom = (n, k) => { if (k < 0 || k > n) return 0; let r = 1; for (let i = 1; i <= k; i++) r = r * (n - k + i) / i; return Math.round(r); };
+const lg2 = x => Math.log(x) / Math.LN2;
+const H2 = p => p <= 0 || p >= 1 ? 0 : -p * lg2(p) - (1 - p) * lg2(1 - p);
+/* bars(vals, {x0, y0, w, h, lab, col, hi, max, top}) — an SVG bar chart; hi(i) marks a bar */
+const bars = (V, o = {}) => {
+  const { x0 = 30, y0 = 10, w = 340, h = 110, lab = i => i, col = '#1E3A8A', hi = () => false, max = Math.max(...V, 1e-9), top = null, fs = 10 } = o, bw = w / V.length;
+  let s = `<line x1="${x0}" y1="${y0 + h}" x2="${x0 + w}" y2="${y0 + h}" stroke="#94A3B8"/>`;
+  V.forEach((v, i) => { const bh = Math.max(0, v / max * h), H = hi(i); s += `<rect x="${(x0 + i * bw + bw * 0.12).toFixed(1)}" y="${(y0 + h - bh).toFixed(1)}" width="${(bw * 0.76).toFixed(1)}" height="${bh.toFixed(1)}" rx="1.5" fill="${H ? '#B45309' : col}" opacity="${H ? 1 : 0.8}"/>`; const L = lab(i); if (L !== '') s += TX(x0 + i * bw + bw / 2, y0 + h + 12, L, '#64748B', fs, 'middle', 'normal'); if (top) { const T = top(i); if (T !== '') s += TX(x0 + i * bw + bw / 2, y0 + h - bh - 3, T, H ? '#B45309' : '#334155', fs, 'middle', 'normal'); } });
+  return s;
+};
 /* a lecture video: a picture until it is clicked, so that nothing loads before the reader asks */
 function lecture(id, mins) {
   return `<button class="lec" data-yt="${id}" title="Play the lecture (${mins})" aria-label="Play the lecture (${mins})"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span class="pl"></span></button>`;

@@ -12,41 +12,41 @@ window.INTMATH_X = {
    [
     "$4^{2} mod 7 =$",
     [
-     "2",
      "4",
      "1",
-     "16"
+     "16",
+     "2"
     ],
-    0,
+    3,
     "16 − 14."
    ],
    [
     "$x ≡ 1 (mod 7)$, $x ≡ 2 (mod 11)$: $x =$",
     [
-     "13",
      "20",
      "64",
-     "57"
+     "57",
+     "13"
     ],
-    3,
+    2,
     "57 = 8 · 7 + 1 = 5 · 11 + 2."
    ],
    [
     "$3^{5} mod 11 =$",
     [
-     "10",
-     "5",
      "1",
-     "3"
+     "3",
+     "10",
+     "5"
     ],
-    2,
+    0,
     "243 = 22 · 11 + 1."
    ]
   ]
  },
  "origin": {
   "h": [
-   "Euler stated his criterion in 1748. Gauss proved quadratic reciprocity in 1796, aged 19, and called it the golden theorem; he gave eight proofs.",
+   "Euler stated his criterion in 1748. Gauss proved quadratic reciprocity in 1796, aged 18, and called it the golden theorem; he gave eight proofs.",
    "Jacobi extended the symbol in 1837. Michael Rabin proposed his cryptosystem in 1979, the first proved as hard as factoring."
   ],
   "use": [
@@ -102,34 +102,34 @@ window.INTMATH_X = {
   [
    "How many squares among the units mod 23?",
    [
-    "5",
-    "11",
     "22",
-    "12"
+    "12",
+    "5",
+    "11"
    ],
-   1,
+   3,
    "(23 − 1)/2."
   ],
   [
    "$(−1/p) = +1$ exactly when",
    [
+    "always",
     "p ≡ 1 (mod 4)",
     "p ≡ 3 (mod 4)",
-    "p ≡ 1 (mod 8)",
-    "always"
+    "p ≡ 1 (mod 8)"
    ],
-   0,
+   1,
    "−1 is a square mod 5, 13, 17, …"
   ],
   [
    "$(2/7) =$",
    [
+    "+1",
     "−1",
     "0",
-    "2",
-    "+1"
+    "2"
    ],
-   3,
+   0,
    "3² = 9 ≡ 2."
   ],
   [
@@ -146,34 +146,34 @@ window.INTMATH_X = {
   [
    "$(2/15) = +1$ means 2 is",
    [
-    "zero mod 15",
     "not necessarily a square mod 15",
     "a square mod 15",
-    "a non-square mod 5 only"
+    "a non-square mod 5 only",
+    "zero mod 15"
    ],
-   1,
+   0,
    "It is a square neither mod 3 nor mod 5."
   ],
   [
    "A root of 12 mod 23 is",
    [
-    "9",
     "6",
     "12",
-    "3"
+    "3",
+    "9"
    ],
-   0,
+   3,
    "81 ≡ 12."
   ],
   [
    "A square mod 77 (coprime to 77) has",
    [
-    "2 roots",
-    "1 root",
     "7 roots",
-    "4 roots"
+    "4 roots",
+    "2 roots",
+    "1 root"
    ],
-   3,
+   1,
    "2 · 2."
   ],
   [

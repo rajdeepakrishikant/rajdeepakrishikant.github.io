@@ -23,23 +23,23 @@ window.INTMATH_X = {
    [
     "$e^{−0.693} ≈$",
     [
-     "2",
-     "0.307",
      "0.5",
-     "0.693"
+     "0.693",
+     "2",
+     "0.307"
     ],
-    2,
+    0,
     "ln 2 ≈ 0.693."
    ],
    [
     "A bit with P(0) = 0.6 has ε =",
     [
+     "0.4",
      "0.2",
      "0.1",
-     "0.6",
-     "0.4"
+     "0.6"
     ],
-    1,
+    2,
     "0.6 − ½."
    ]
   ]
@@ -124,34 +124,34 @@ window.INTMATH_X = {
   [
    "A 160-bit hash resists collisions up to",
    [
-    "2⁴⁰",
     "160",
     "2⁸⁰",
-    "2¹⁶⁰"
+    "2¹⁶⁰",
+    "2⁴⁰"
    ],
-   2,
+   1,
    "Half the bits."
   ],
   [
    "Δ between a fair bit and P(1) = 0.9 is",
    [
+    "0.8",
     "0.45",
     "0.4",
-    "0.9",
-    "0.8"
+    "0.9"
    ],
-   1,
+   2,
    "½(0.4 + 0.4)."
   ],
   [
    "A random byte mod 16 is",
    [
+    "never 0",
     "exactly uniform",
     "biased towards 0",
-    "biased towards 15",
-    "never 0"
+    "biased towards 15"
    ],
-   0,
+   1,
    "16 | 256."
   ],
   [
@@ -179,12 +179,12 @@ window.INTMATH_X = {
   [
    "Bias 2⁻⁸ needs about",
    [
-    "8 samples",
     "2¹⁶ samples",
     "2⁸ samples",
-    "2⁴ samples"
+    "2⁴ samples",
+    "8 samples"
    ],
-   1,
+   0,
    "1/ε²."
   ]
  ],

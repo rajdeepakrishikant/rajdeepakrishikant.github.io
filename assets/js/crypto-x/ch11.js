@@ -12,34 +12,34 @@ window.INTMATH_X = {
    [
     "$log_2 32 =$",
     [
+     "32",
      "5",
      "16",
-     "2",
-     "32"
+     "2"
     ],
-    0,
+    1,
     "2⁵ = 32."
    ],
    [
     "$log_2(1/4) =$",
     [
-     "2",
      "¼",
      "−¼",
-     "−2"
+     "−2",
+     "2"
     ],
-    3,
+    2,
     "2⁻² = ¼."
    ],
    [
     "M biased, K fair and independent: M ⊕ K is",
     [
-     "always 0",
-     "equal to M",
      "fair",
-     "biased like M"
+     "biased like M",
+     "always 0",
+     "equal to M"
     ],
-    2,
+    0,
     "Chapter 8."
    ]
   ]
@@ -47,7 +47,7 @@ window.INTMATH_X = {
  "origin": {
   "h": [
    "Claude Shannon defined entropy in 1948 and proved the one-time pad perfectly secret in 1949, in work done during the war.",
-   "Gilbert Vernam patented the XOR pad in 1917; the Venona project broke Soviet messages in the 1940s because pads were reused."
+   "Gilbert Vernam built the XOR cipher in 1917; the Venona project broke Soviet messages in the 1940s because pads were reused."
   ],
   "use": [
    "Key and password strength is stated in bits of entropy.",
@@ -102,23 +102,23 @@ window.INTMATH_X = {
   [
    "Entropy of a fair coin",
    [
+    "2 bits",
     "½ bit",
     "1 bit",
-    "0 bits",
-    "2 bits"
+    "0 bits"
    ],
-   1,
+   2,
    "log₂ 2."
   ],
   [
    "Entropy of ½, ¼, ⅛, ⅛",
    [
+    "4",
     "1.75",
     "2",
-    "1.5",
-    "4"
+    "1.5"
    ],
-   0,
+   1,
    "Fig. 11.1."
   ],
   [
@@ -135,34 +135,34 @@ window.INTMATH_X = {
   [
    "Largest entropy for 10 values",
    [
-    "1",
-    "5",
     "log₂ 10",
-    "10"
+    "10",
+    "1",
+    "5"
    ],
-   2,
+   0,
    "Uniform."
   ],
   [
    "Y = X ⊕ N with N ∼ Bern(0.1), X fair: H(X, Y) =",
    [
+    "1",
     "0.469",
     "1.469",
-    "2",
-    "1"
+    "2"
    ],
-   1,
+   2,
    "1 + H₂(0.1)."
   ],
   [
    "I(X; Y) = 0 means",
    [
+    "Y constant",
     "independent",
     "equal",
-    "disjoint",
-    "Y constant"
+    "disjoint"
    ],
-   0,
+   1,
    "No shared information."
   ],
   [
@@ -179,12 +179,12 @@ window.INTMATH_X = {
   [
    "Unicity distance of a shift cipher on English",
    [
-    "4.7 letters",
-    "28 letters",
     "1.5 letters",
-    "26 letters"
+    "26 letters",
+    "4.7 letters",
+    "28 letters"
    ],
-   2,
+   0,
    "4.7/3.2."
   ]
  ],

@@ -12,12 +12,12 @@ window.INTMATH_X = {
    [
     "$2^{−1} mod 17 =$",
     [
+     "8",
      "2",
      "15",
-     "9",
-     "8"
+     "9"
     ],
-    2,
+    3,
     "2 · 9 = 18 ≡ 1."
    ],
    [
@@ -102,12 +102,12 @@ window.INTMATH_X = {
   [
    "A curve is usable when",
    [
-    "4a³ + 27b² ≡ 0",
-    "a ≠ b",
     "b ≢ 0",
-    "4a³ + 27b² ≢ 0"
+    "4a³ + 27b² ≢ 0",
+    "4a³ + 27b² ≡ 0",
+    "a ≠ b"
    ],
-   3,
+   1,
    "Non-singular."
   ],
   [
@@ -124,56 +124,56 @@ window.INTMATH_X = {
   [
    "Is (1, 1) on that curve?",
    [
-    "it is 𝒪",
     "no",
     "yes",
-    "only over ℝ"
+    "only over ℝ",
+    "it is 𝒪"
    ],
-   1,
+   0,
    "1 + 2 + 2 = 5 ≠ 1."
   ],
   [
    "$y^{2} = x^{3} + x + 1$ over F₅ has",
    [
-    "9 points",
     "8 points",
     "5 points",
-    "10 points"
+    "10 points",
+    "9 points"
    ],
-   0,
+   3,
    "8 and 𝒪."
   ],
   [
    "The doubling slope is",
    [
-    "(y₂ − y₁)/(x₂ − x₁)",
     "2y₁/(3x₁² + a)",
     "3x₁² + a",
-    "(3x₁² + a)/(2y₁)"
+    "(3x₁² + a)/(2y₁)",
+    "(y₂ − y₁)/(x₂ − x₁)"
    ],
-   3,
+   2,
    "The tangent."
   ],
   [
    "$P + 𝒪 =$",
    [
-    "−P",
     "2P",
     "P",
-    "𝒪"
+    "𝒪",
+    "−P"
    ],
-   2,
+   1,
    "𝒪 is the identity."
   ],
   [
    "$k = 6 = 110_{2}$: 6P needs",
    [
-    "1 doubling, 2 additions",
-    "2 doublings, 1 addition",
     "5 additions",
-    "3 doublings"
+    "3 doublings",
+    "1 doubling, 2 additions",
+    "2 doublings, 1 addition"
    ],
-   1,
+   3,
    "P, 2P, 3P, 6P."
   ],
   [

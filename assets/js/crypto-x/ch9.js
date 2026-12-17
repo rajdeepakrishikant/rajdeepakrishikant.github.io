@@ -34,12 +34,12 @@ window.INTMATH_X = {
    [
     "$e^{−2} ≈$",
     [
-     "0.135",
      "0.5",
      "0.02",
-     "7.39"
+     "7.39",
+     "0.135"
     ],
-    0,
+    3,
     "1/7.39."
    ]
   ]
@@ -124,23 +124,23 @@ window.INTMATH_X = {
   [
    "Expected colliding pairs among 23 birthdays ≈",
    [
-    "1",
     "0.69",
     "0.5",
-    "23/365"
+    "23/365",
+    "1"
    ],
-   1,
+   0,
    "253/365."
   ],
   [
    "A bit with ε = 0.25 has variance",
    [
+    "0",
     "3/16",
     "1/4",
-    "1/16",
-    "0"
+    "1/16"
    ],
-   0,
+   1,
    "¼ − 1/16."
   ],
   [
@@ -157,34 +157,34 @@ window.INTMATH_X = {
   [
    "Tries until a 6, mean =",
    [
-    "5",
-    "1/6",
     "6",
-    "3.5"
+    "3.5",
+    "5",
+    "1/6"
    ],
-   2,
+   0,
    "1/p."
   ],
   [
    "Markov with E[X] = 3: P(X ≥ 12) ≤",
    [
+    "3",
     "1/9",
     "1/4",
-    "1/12",
-    "3"
+    "1/12"
    ],
-   1,
+   2,
    "3/12."
   ],
   [
    "Chernoff for 60% heads in 100 coins gives",
    [
+    "0.028",
     "0.135",
     "0.25",
-    "0.833",
-    "0.028"
+    "0.833"
    ],
-   0,
+   1,
    "e⁻²."
   ]
  ],
@@ -253,7 +253,7 @@ window.INTMATH_X = {
    "q": "Expected collisions by simulation.",
    "code": "import random\n\ndef pairs(k, n):\n    v = [random.randrange(n) for _ in range(k)]\n    return sum(v[i] == v[j] for i in range(k)\n               for j in range(i))\n\nT = 20000\nprint(sum(pairs(23, 365) for _ in range(T)) / T)\nprint(23 * 22 / 2 / 365)",
    "note": "Both near 0.69.",
-   "out": "0.6999\n0.6931506849315069"
+   "out": "0.69385\n0.6931506849315069"
   }
  ],
  "cuts": {

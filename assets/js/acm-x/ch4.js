@@ -4,268 +4,268 @@ window.INTMATH_X = {
  "mix": true,
  "ready": {
   "know": [
-   "Definite integrals and substitution",
-   "Polar coordinates",
-   "Determinants of 2 × 2 matrices"
+   "Derivatives of one variable: chain and product rules",
+   "Equations of planes",
+   "Dot product"
   ],
   "q": [
    [
-    "$∫_{0}^{1} x^{2} dx$ is",
+    "The derivative of $x^{2} sin x$ is",
     [
-     "2/3",
-     "1/3",
-     "1/2",
+     "2x cos x",
+     "x² cos x",
+     "2x sin x",
+     "2x sin x + x² cos x"
+    ],
+    3,
+    "Product rule."
+   ],
+   [
+    "The derivative of $e^{3x}$ is",
+    [
+     "3x e³ˣ",
+     "e³ˣ/3",
+     "3e³ˣ",
+     "e³ˣ"
+    ],
+    2,
+    "Chain rule."
+   ],
+   [
+    "$(1, 2) · (2, −1)$ is",
+    [
+     "−2",
+     "0",
+     "4",
      "1"
     ],
     1,
-    "x³/3."
-   ],
-   [
-    "The point with r = 2, θ = π/2 is",
-    [
-     "(0, 2)",
-     "(2, 0)",
-     "(2, 2)",
-     "(0, −2)"
-    ],
-    0,
-    "(r cos θ, r sin θ)."
-   ],
-   [
-    "$∫_{0}^{1} 2x e^{x^{2}} dx$ is",
-    [
-     "e",
-     "1",
-     "2e",
-     "e − 1"
-    ],
-    3,
-    "u = x²."
+    "2 − 2."
    ]
   ]
  },
  "origin": {
   "h": [
-   "Cavalieri (1635) compared volumes by their slices; Euler wrote double integrals and changed variables in them around 1769.",
-   "Fubini (1907) proved when the order may be swapped; Euler defined the Gamma function in 1729 to extend the factorial."
+   "Euler and Clairaut worked with partial derivatives in the 1730s–40s; the curly ∂ was popularised by Jacobi in 1841.",
+   "Lagrange introduced his multipliers in 1788 in the Mécanique analytique; Cauchy proposed gradient descent in 1847 to solve systems of equations."
   ],
   "use": [
-   "Probability: P(X, Y in R) = ∬ joint density; the normal distribution’s constant √(2π) comes from the Gaussian integral.",
-   "Mechanics: mass, centre of mass, moment of inertia.",
-   "Graphics: rendering integrates light over areas and solid angles."
+   "Gradient descent and backpropagation in machine learning.",
+   "Lagrange multipliers in economics (utility under a budget) and in support vector machines.",
+   "Jacobians in robotics: joint speeds to hand velocity."
   ]
  },
  "watch": [
   [
-   "$dA = dr dθ$ in polar coordinates",
-   "dA = r dr dθ."
+   "$f_{x}$ treats y as a variable too",
+   "y is a constant while differentiating in x."
   ],
   [
-   "Swap the order by swapping the limits",
-   "Redraw the region and read new limits."
+   "$∇f$ is a number",
+   "It is a vector; its length is the largest rate of change."
   ],
   [
-   "The inner limits are numbers",
-   "They may depend on the outer variable."
+   "$D_{u}f = ∇f · u$ for any vector u",
+   "Only for a unit vector; otherwise divide by |u|."
   ],
   [
-   "$|J|$ may be negative",
-   "Use the absolute value of the determinant."
+   "$∇f = 0$ means a maximum or minimum",
+   "It may be a saddle; check the Hessian."
   ],
   [
-   "$Γ(n) = n!$",
-   "Γ(n) = (n − 1)!."
+   "$det H = 0$ means a saddle",
+   "The test says nothing then."
   ],
   [
-   "$∫e^{−x^{2}} dx$ has an elementary antiderivative",
-   "It does not; only the total over R is known exactly: √π."
+   "At a constrained extreme $∇f = 0$",
+   "Only $∇f = λ∇g$; ∇f need not vanish."
   ]
  ],
  "more": [
   {
-   "t": "Monte Carlo integration",
-   "p": "Pick N random points in a box; the fraction falling in R, times the box’s volume, estimates the volume of R. The error shrinks like $1/√N$ in any dimension, which is why it wins in high dimensions.",
-   "e": "Points in the square [−1, 1]²: the fraction inside the unit disc tends to π/4."
+   "t": "Newton’s method in several variables",
+   "p": "Set the quadratic approximation’s gradient to 0: $H h = −∇f$. One step jumps to the minimum of the local bowl. It needs far fewer steps than gradient descent, but each step solves a linear system.",
+   "e": "For a quadratic f, one Newton step lands exactly on the minimum."
   },
   {
-   "t": "Centre of mass",
-   "p": "For a plate R with density δ: mass $m = ∬δ dA$, $x̄ = ∬xδ dA/m$, $ȳ = ∬yδ dA/m$. For a uniform half-disc of radius a, $ȳ = 4a/3π$.",
-   "e": "The half-disc of radius 3 balances at height 4/π ≈ 1.27."
+   "t": "Learning rate and conditioning",
+   "p": "On $f = x^{2} + 3y^{2}$ descent with step η multiplies x by $1 − 2η$ and y by $1 − 6η$. Steps must be below 1/3 to converge, yet x shrinks slowly: long thin valleys are slow. Momentum and Adam are cures.",
+   "e": "The ratio of the Hessian’s eigenvalues, here 3, measures this."
   },
   {
-   "t": "The normal distribution",
-   "p": "From $∫e^{−x^{2}} dx = √π$ with $x = t/√2$: $∫e^{−t^{2}/2} dt = √(2π)$. That is the constant in the bell curve $e^{−t^{2}/2}/√(2π)$.",
+   "t": "Implicit differentiation",
+   "p": "On the curve $F(x, y) = 0$, the chain rule gives $F_{x} + F_{y} y′ = 0$, so $y′ = −F_{x}/F_{y}$ where $F_{y} ≠ 0$.",
    "r": [
-    "The total probability",
-    "must be 1."
+    "Circle $x^{2} + y^{2} = 25$ at (3, 4):",
+    "$y′ = −2x/2y = −3/4$."
    ]
   }
  ],
  "mcq": [
   [
-   "$∫_{0}^{1}∫_{0}^{2} xy dy dx$ is",
+   "For $f = x^{2}y$, $f_{x}(1, 3)$ is",
    [
-    "1/2",
-    "4",
     "1",
-    "2"
+    "2",
+    "6",
+    "3"
    ],
    2,
-   "(1/2)(2)."
+   "2xy."
   ],
   [
-   "The area of the disc via polar integral is",
+   "The tangent plane to $z = xy$ at (1, 1, 1) is",
    [
-    "∫₀^π∫₀^a r dr dθ",
-    "∫₀^{2π}∫₀^a r dr dθ",
-    "∫₀^{2π}∫₀^a dr dθ",
-    "∫₀^a∫₀^a r dr dθ"
-   ],
-   1,
-   "dA = r dr dθ."
-  ],
-  [
-   "$∬_{R} 1 dA$ gives",
-   [
-    "the area of R",
-    "the volume of R",
-    "zero",
-    "the perimeter"
+    "z = x + y − 1",
+    "z = x + y",
+    "z = 1",
+    "z = 2x + 2y"
    ],
    0,
-   "Height 1."
+   "f_x = f_y = 1."
   ],
   [
-   "In spherical coordinates dV is",
+   "∇f is perpendicular to",
    [
-    "ρ dρ dφ dθ",
-    "dρ dφ dθ",
-    "ρ² dρ dφ dθ",
-    "ρ² sin φ dρ dφ dθ"
+    "the x-axis",
+    "itself",
+    "every direction",
+    "the level curves"
    ],
    3,
-   "The Jacobian."
+   "Along a level curve f does not change."
   ],
   [
-   "$x = u + v$, $y = u − v$ has |J| =",
+   "$u = x^{3} + x^{2}y$: $x u_{x} + y u_{y}$ equals",
    [
-    "0",
-    "½",
-    "2",
-    "1"
+    "6u",
+    "3u",
+    "2u",
+    "u"
+   ],
+   1,
+   "Euler: homogeneous of degree 3."
+  ],
+  [
+   "Errors of 1% in r and 2% in h give $V = πr^{2}h$ an error of about",
+   [
+    "4%",
+    "3%",
+    "2%",
+    "5%"
+   ],
+   0,
+   "2(1%) + 2%."
+  ],
+  [
+   "$f = x^{2} − y^{2}$ at the origin has",
+   [
+    "a maximum",
+    "no critical point",
+    "a saddle",
+    "a minimum"
    ],
    2,
-   "|−1 − 1|."
+   "det H = −4."
   ],
   [
-   "$Γ(1/2)$ is",
+   "$f = x^{4} + y^{4}$ at the origin: the Hessian test",
    [
-    "1",
-    "√π",
-    "π",
-    "1/2"
-   ],
-   1,
-   "The Gaussian integral."
-  ],
-  [
-   "$B(1, 1)$ is",
-   [
-    "1",
-    "½",
-    "2",
-    "0"
-   ],
-   0,
-   "∫₀¹ 1 dt."
-  ],
-  [
-   "$∫_{0}^{∞} x^{3}e^{−x} dx$ is",
-   [
-    "3",
-    "24",
-    "1",
-    "6"
+    "shows a minimum",
+    "shows a saddle",
+    "shows a maximum",
+    "gives no conclusion"
    ],
    3,
-   "Γ(4) = 3!."
+   "H = 0; yet it is a minimum."
+  ],
+  [
+   "Maximize $x + y$ on $x^{2} + y^{2} = 2$: the answer is",
+   [
+    "1",
+    "2",
+    "√2",
+    "4"
+   ],
+   1,
+   "At (1, 1)."
   ]
  ],
  "think": [
   {
-   "q": "Why does the order of integration not matter for continuous f on a rectangle?",
-   "a": "Both iterated integrals are limits of the same double sums, added row by row or column by column."
+   "q": "Why is ∇f perpendicular to the level curve?",
+   "a": "Along the curve r(t), f(r(t)) = c, so 0 = ∇f · r′: ∇f is perpendicular to every tangent direction."
   },
   {
-   "q": "Why does a polar cell have area about r dr dθ?",
-   "a": "It is nearly a rectangle with radial side dr and arc r dθ."
+   "q": "Why can gradient descent overshoot?",
+   "a": "The gradient is only local: a large step can cross the valley and land higher than it started."
   },
   {
-   "q": "Why is the Jacobian an absolute value?",
-   "a": "Area is positive; a map that reverses orientation still covers the same area."
+   "q": "Why does $f_{xy} = f_{yx}$ for nice functions?",
+   "a": "Both are limits of the same double difference [f(x+h,y+k) − f(x+h,y) − f(x,y+k) + f(x,y)]/hk (Clairaut–Schwarz)."
   },
   {
-   "q": "Why does squaring help with $∫e^{−x^{2}} dx$?",
-   "a": "The square is a double integral of $e^{−(x^{2}+y^{2})}$, which depends only on r; polar coordinates bring in a factor r that makes it integrable."
+   "q": "Why does $∇f = λ∇g$ hold at a constrained extreme?",
+   "a": "If ∇f had a component along the curve g = c, moving that way would still raise or lower f."
   }
  ],
  "hard": [
   {
-   "q": "Find the volume common to the cylinders $x^{2} + y^{2} ≤ 1$ and $x^{2} + z^{2} ≤ 1$.",
+   "q": "Show that $f = xy/(x^{2} + y^{2})$, with f(0, 0) = 0, has partial derivatives at 0 but is not continuous there.",
    "s": [
-    "Slice at x: a square of side $2√(1 − x^{2})$, area $4(1 − x^{2})$.",
-    "$∫_{−1}^{1} 4(1 − x^{2}) dx = 16/3$."
+    "On the axes f = 0, so $f_{x}(0, 0) = f_{y}(0, 0) = 0$.",
+    "On y = x, f = ½: no limit at 0."
    ]
   },
   {
-   "q": "Find $∬ e^{(x−y)/(x+y)} dA$ over the triangle with vertices (0, 0), (1, 0), (0, 1).",
+   "q": "If $u = tan^{−1}((x^{3} + y^{3})/(x − y))$, show that $x u_{x} + y u_{y} = sin 2u$.",
    "s": [
-    "u = x − y, v = x + y, |J| = ½: the region becomes 0 ≤ v ≤ 1, −v ≤ u ≤ v.",
-    "$½∫_{0}^{1} v(e − 1/e) dv = (e − 1/e)/4$."
+    "$tan u = (x^{3} + y^{3})/(x − y)$ is homogeneous of degree 2: $x(tan u)_{x} + y(tan u)_{y} = 2 tan u$.",
+    "$sec^{2}u (x u_{x} + y u_{y}) = 2 tan u$, so $x u_{x} + y u_{y} = 2 sin u cos u = sin 2u$."
    ]
   },
   {
-   "q": "Show that the volume of the n-dimensional ball grows then shrinks with n: $V_{n} = π^{n/2}/Γ(n/2 + 1)$. Which n gives the largest unit ball?",
+   "q": "Show that $f = (x^{2} + y^{2})e^{−(x^{2}+y^{2})}$ has a circle of maxima. Where, and what is the value?",
    "s": [
-    "V₁ = 2, V₂ = π, V₃ = 4π/3, V₄ = π²/2 ≈ 4.93, V₅ = 8π²/15 ≈ 5.26, V₆ = π³/6 ≈ 5.17.",
-    "The largest is n = 5; then Γ grows faster than $π^{n/2}$."
+    "f = g(r²) with g(s) = s e^{−s}, largest at s = 1.",
+    "All points with $x^{2} + y^{2} = 1$; f = 1/e."
    ]
   },
   {
-   "q": "Prove $B(p, q) = Γ(p)Γ(q)/Γ(p + q)$ for p = q = 1 and p = 2, q = 1 directly.",
+   "q": "Fit $y = mx$ through (1, 2), (2, 3), (3, 7) by minimizing $E(m) = Σ(y_{i} − mx_{i})^{2}$.",
    "s": [
-    "B(1, 1) = 1 and Γ(1)Γ(1)/Γ(2) = 1.",
-    "B(2, 1) = ∫₀¹ t dt = ½ and Γ(2)Γ(1)/Γ(3) = 1/2."
+    "E′(m) = −2Σx_{i}(y_{i} − mx_{i}) = 0: $m = Σx_{i}y_{i}/Σx_{i}^{2}$.",
+    "m = (2 + 6 + 21)/14 = 29/14."
    ]
   }
  ],
  "code": [
   {
-   "q": "A double integral two ways, exactly.",
-   "code": "import sympy as sp\nx, y = sp.symbols('x y')\nf = x * y\nI = sp.integrate\nv1 = I(f, (y, x**2, x), (x, 0, 1))\nv2 = I(f, (x, y, sp.sqrt(y)), (y, 0, 1))\nprint(v1, v2)",
-   "note": "The inner variable comes first in the list.",
-   "out": "1/24 1/24"
+   "q": "Partial derivatives and the Hessian with SymPy.",
+   "code": "import sympy as sp\nx, y = sp.symbols('x y')\nf = x**3 - 3*x + y**2\ng = [sp.diff(f, v) for v in (x, y)]\nprint(sp.solve(g, [x, y]))\nH = sp.hessian(f, (x, y))\nprint(H.subs({x: 1, y: 0}).det())",
+   "note": "det H = 12 > 0 at (1, 0): a minimum.",
+   "out": "[(-1, 0), (1, 0)]\n12"
   },
   {
-   "q": "Monte Carlo for π.",
-   "code": "import numpy as np\nrng = np.random.default_rng(1)\nfor n in (10**3, 10**5, 10**7):\n    p = rng.uniform(-1, 1, (n, 2))\n    k = (p**2).sum(axis=1) <= 1\n    print(n, 4 * k.mean())",
-   "note": "Error about 1/√n.",
-   "out": "1000 3.104\n100000 3.14336\n10000000 3.1410108"
+   "q": "Gradient descent on a valley.",
+   "code": "import numpy as np\ngrad = lambda p: np.array([2*p[0], 6*p[1]])\nfor eta in (0.1, 0.3, 0.35):\n    p = np.array([1.6, 1.0])\n    for k in range(40):\n        p = p - eta * grad(p)\n    print(eta, np.round(p, 4))",
+   "note": "η = 0.35 > 1/3 blows up along y.",
+   "out": "0.1 [0.0002 0.    ]\n0.3 [0.     0.0001]\n0.35 [ 0.     45.2593]"
   },
   {
-   "q": "Gamma and Beta.",
-   "code": "from math import gamma, pi, sqrt\nprint(gamma(5), gamma(0.5)**2, pi)\nprint(round(gamma(3.5), 4))\nB = gamma(3) * gamma(4) / gamma(7)\nprint(B, 1/60)",
-   "note": "math.gamma is built in.",
-   "out": "24.0 3.1415926535897927 3.141592653589793\n3.3234\n0.016666666666666666 0.016666666666666666"
+   "q": "A Lagrange problem with SciPy-free NumPy.",
+   "code": "import numpy as np\nt = np.linspace(0, 2*np.pi, 100001)\nx, y = 2*np.cos(t), 2*np.sin(t)\nf = x * y\nk = f.argmax()\nprint(round(f[k], 4))\nprint(round(x[k], 3), round(y[k], 3))",
+   "note": "Brute force agrees: max 2 at (√2, √2).",
+   "out": "2.0\n1.414 1.414"
   }
  ],
  "cuts": {
   "flow": [
    0,
-   6,
-   12,
-   17,
-   23
+   7,
+   14,
+   19,
+   24
   ]
  }
 };

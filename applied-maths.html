@@ -158,8 +158,8 @@
 
   <div id="bookWrap"><div id="book"></div></div>
 
-<script src="assets/js/acm-book.js?v=552daeedfe"></script>
-<script src="assets/js/intmath-x.js?v=b278d7fc82"></script>
+<script src="assets/js/acm-book.js?v=39a548f7e7"></script>
+<script src="assets/js/intmath-x.js?v=38f5b5fbdb"></script>
 <script>
 (() => {
 'use strict';
@@ -171,17 +171,20 @@ const $ = s => document.querySelector(s);
    --------------------------------------------------------------------- */
 /* the chapters: file and section titles (section k opens at page 5 + 2k); a chapter without a file is listed, not linked */
 const WRITTEN = {
-  1: ['applied-maths-matrices.html', ["Matrices as maps of the plane","Linear systems and elimination","Rank and the number of solutions","Determinant and inverse","Eigenvalues and eigenvectors","Diagonalization and powers"]],
-  2: ['applied-maths-vector-spaces.html', ["Vector spaces and subspaces","Span and linear independence","Basis, dimension and coordinates","Linear transformations, kernel and image","Orthogonality and Gram–Schmidt","Projections and least squares"]],
-  3: ['applied-maths-differential-calculus.html', ["Functions of two variables","Partial derivatives and the tangent plane","Gradient and directional derivative","Chain rule and the Jacobian","Taylor approximation and the Hessian","Extrema and Lagrange multipliers"]],
-  4: ['applied-maths-multiple-integrals.html', ["Double integrals as volume","Iterated integrals and the order of integration","Polar coordinates","Triple integrals","Change of variables and the Jacobian","Gamma, Beta and the Gaussian integral"]],
-  5: ['applied-maths-vector-calculus.html', ["Vector fields","Divergence and curl","Line integrals and work","Conservative fields and potentials","Green’s theorem","Flux, Stokes and Gauss"]],
-  6: ['applied-maths-differential-equations.html', ["Slope fields","Separable and linear equations","Second-order linear equations","Forcing and resonance","Systems and phase portraits","Numerical solution"]],
+  1: ['applied-maths-matrices.html', ["Matrices as maps of the plane","Linear systems and elimination","Rank and the number of solutions","Determinant and inverse","Cayley–Hamilton theorem","LU factorization"]],
+  2: ['applied-maths-eigenvalues.html', ["Eigenvalues and eigenvectors","Diagonalization and powers","Symmetric matrices","Quadratic forms","Singular value decomposition","Principal component analysis"]],
+  3: ['applied-maths-vector-spaces.html', ["Vector spaces and subspaces","Span and linear independence","Basis, dimension and coordinates","Linear transformations, kernel and image","Orthogonality and Gram–Schmidt","Projections and least squares"]],
+  4: ['applied-maths-differential-calculus.html', ["Functions of two variables","Partial derivatives and the tangent plane","Total derivative and errors","Homogeneous functions and Euler’s theorem","Gradient and directional derivative","Chain rule and the Jacobian","Taylor approximation and the Hessian","Extrema and Lagrange multipliers"]],
+  5: ['applied-maths-multiple-integrals.html', ["Double integrals as volume","Iterated integrals and the order of integration","Polar coordinates","Area and volume","Triple integrals","Change of variables and the Jacobian","Gamma, Beta and the Gaussian integral","Differentiation under the integral sign"]],
+  6: ['applied-maths-vector-calculus.html', ["Vector fields","Divergence and curl","Line integrals and work","Conservative fields and potentials","Green’s theorem","Flux, Stokes and Gauss"]],
+  7: ['applied-maths-first-order-equations.html', ["Slope fields","Separable equations","Exact equations","Linear and Bernoulli equations","Orthogonal trajectories","Circuits and other models"]],
+  8: ['applied-maths-higher-order-equations.html', ["Constant coefficients: the complementary function","The operator method for particular integrals","Variation of parameters","Cauchy–Euler and Legendre equations","Forced oscillations and resonance","Simultaneous linear equations"]],
+  9: ['applied-maths-numerical-methods.html', ["Bisection and Newton–Raphson","Interpolation","Trapezoidal and Simpson’s rules","Gauss–Seidel iteration","Euler and Runge–Kutta methods"]],
 };
-const TITLES = ["Matrices and Linear Systems","Vector Spaces and Linear Transformations","Differential Calculus of Several Variables","Multiple Integrals","Vector Calculus","Differential Equations"];
+const TITLES = ["Matrices and Linear Systems","Eigenvalues and Diagonalization","Vector Spaces and Linear Transformations","Differential Calculus of Several Variables","Multiple Integrals","Vector Calculus","First-Order Differential Equations","Higher-Order Linear Differential Equations","Numerical Methods"];
 const CHAPTERS = TITLES.map((t, k) => ({ n: k + 1, t, href: null, secs: [] }));
 Object.entries(WRITTEN).forEach(([n, [f, secs]]) => Object.assign(CHAPTERS[n - 1], { href: f + '#p2', secs: secs.map((s, k) => [`${n}.${k + 1}`, s, `${f}#p${5 + 2 * k}`]) }));
-const contentsPages = [[1, 2, 3, 4, 5, 6]];
+const contentsPages = [[1, 2, 3, 4, 5, 6, 7, 8, 9]];
 const chapterHTML = c => (!c.href ? `<div class="ch"><div class="ch-r"><span class="ch-h ch-off"><span class="ch-n">${c.n}</span><span class="ch-t">${c.t}</span></span><span class="tag" style="margin-right:.6em">In preparation</span></div></div>` : `<div class="ch">
     <div class="ch-r"><a class="ch-h" href="${c.href}"><span class="ch-n">${c.n}</span><span class="ch-t">${c.t}</span></a><button class="ch-b" data-ch="${c.n}" aria-expanded="false" aria-controls="secs${c.n}" aria-label="Sections of Chapter ${c.n}" title="Sections"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <ul class="secs" id="secs${c.n}" hidden>${c.secs.map(s => `<li><a href="${s[2]}"><span class="sn">${s[0]}</span><span>${s[1]}</span></a></li>`).join('')}</ul></div>`);
@@ -201,13 +204,13 @@ pages.push({ foot: 'About this book', html: `<div class="pre cr">
     <p>© 2026 Rishikant Rajdeepak. All rights reserved.</p></div>` });
 pages.push({ foot: 'Preface', html: `<div class="pre">
     <div class="ph">Preface</div>
-    <p>Matrices, vector spaces, calculus in several variables and vector fields: the mathematics under graphics, machine learning, signal processing and simulation. Each section states the idea, shows it in a figure you can turn and drag, works an example, and ends with a short program. Results are proved where the proof is short and explains something; the rest is left to the references.</p>
+    <p>Matrices and eigenvalues, calculus in several variables, vector fields, differential equations and numerical methods: the mathematics under graphics, machine learning, circuits and simulation. Each section states the idea, shows it in a figure you can turn and drag, works an example, and ends with a short program. Results are proved where the proof is short and explains something; the rest is left to the references.</p>
     <p>A first course in calculus and school algebra are enough to begin.</p>
     <div class="ack-h">Acknowledgements</div>
     <p class="ack">I thank my wife for her patience and support, my parents for everything they have given me, and my friends for their encouragement.</p>
     <div class="sig">Rishikant Rajdeepak<small>Pune, 2026</small></div></div>` });
 const marks = f => ((window.INTMATH_BOOK || []).find(b => b.f === f) || { marks: [] }).marks;
-CHAPTERS.filter(c => c.href).forEach(c => { const f = c.href.split('#')[0], m = marks(f); c.secs = [...m.slice(0, 1), ...c.secs, ...m.slice(2)].map(s => (s.length === 2 ? ['', s[0], `${f}#p${s[1] + 1}`] : s)); });
+CHAPTERS.filter(c => c.href).forEach(c => { const f = c.href.split('#')[0], m = marks(f); c.secs = [...m.slice(0, 1), ...c.secs, ...m.slice(1).filter(s => s[0] !== 'Where it comes from')].map(s => (s.length === 2 ? ['', s[0], `${f}#p${s[1] + 1}`] : s)); });
 contentsPages.forEach((list, k) => pages.push({
   foot: 'Contents', contents: true,
   html: `${k === 0 ? '<div class="ph">Contents</div>' : ''}${list.map(n => chapterHTML(CHAPTERS[n - 1])).join('')}`,
@@ -215,7 +218,9 @@ contentsPages.forEach((list, k) => pages.push({
 
 pages.push({ foot: 'Lectures', html: `<div class="ph">Lectures</div>
   <p class="lec-n">My recorded lectures for this book. They do not follow it page by page, and more will be added.</p>
-  <a class="lecrow" href="https://www.youtube.com/watch?v=smYJ7snfDg8" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/smYJ7snfDg8/mqdefault.jpg" alt="" loading="lazy"><span><b>1. Matrices and Linear Systems</b><small>Lecture 1 · Linear Algebra I: matrices, row operations, Gauss–Jordan</small></span></a><a class="lecrow" href="https://www.youtube.com/watch?v=AAkxlb7VJTs" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/AAkxlb7VJTs/mqdefault.jpg" alt="" loading="lazy"><span><b>1. Matrices and Linear Systems</b><small>Lecture 2 · Linear Algebra II: rank, inverse, Ax = b, eigenvalues</small></span></a><div class="lecrow none"><span class="ph0"></span><span><b>2. Vector Spaces and Linear Transformations</b><small>Lecture to come</small></span></div><a class="lecrow" href="https://www.youtube.com/watch?v=aRMo0kGibxM" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/aRMo0kGibxM/mqdefault.jpg" alt="" loading="lazy"><span><b>3. Differential Calculus of Several Variables</b><small>Differential Calculus: functions of several variables, partial derivatives</small></span></a><a class="lecrow" href="https://www.youtube.com/watch?v=AqGMlOZ7oa0" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/AqGMlOZ7oa0/mqdefault.jpg" alt="" loading="lazy"><span><b>4–5. Multiple Integrals; Vector Calculus</b><small>Integral and Vector Calculus</small></span></a><a class="lecrow" href="https://www.youtube.com/watch?v=jSsr_UjfTbU" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/jSsr_UjfTbU/mqdefault.jpg" alt="" loading="lazy"><span><b>6. Differential Equations</b><small>Differential Equations</small></span></a>` });
+  <a class="lecrow" href="https://www.youtube.com/watch?v=smYJ7snfDg8" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/smYJ7snfDg8/mqdefault.jpg" alt="" loading="lazy"><span><b>1. Matrices and Linear Systems</b><small>Lecture 1 · Linear Algebra I: matrices, row operations, Gauss–Jordan</small></span></a><a class="lecrow" href="https://www.youtube.com/watch?v=AAkxlb7VJTs" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/AAkxlb7VJTs/mqdefault.jpg" alt="" loading="lazy"><span><b>1–2. Matrices and Linear Systems; Eigenvalues and Diagonalization</b><small>Lecture 2 · Linear Algebra II: rank, inverse, Ax = b, eigenvalues</small></span></a><div class="lecrow none"><span class="ph0"></span><span><b>3. Vector Spaces and Linear Transformations</b><small>Lecture to come</small></span></div><a class="lecrow" href="https://www.youtube.com/watch?v=aRMo0kGibxM" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/aRMo0kGibxM/mqdefault.jpg" alt="" loading="lazy"><span><b>4. Differential Calculus of Several Variables</b><small>Differential Calculus: functions of several variables, partial derivatives</small></span></a><a class="lecrow" href="https://www.youtube.com/watch?v=AqGMlOZ7oa0" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/AqGMlOZ7oa0/mqdefault.jpg" alt="" loading="lazy"><span><b>5–6. Multiple Integrals; Vector Calculus</b><small>Integral and Vector Calculus</small></span></a><a class="lecrow" href="https://www.youtube.com/watch?v=jSsr_UjfTbU" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/jSsr_UjfTbU/mqdefault.jpg" alt="" loading="lazy"><span><b>7–8. First-Order Differential Equations; Higher-Order Linear Differential Equations</b><small>Differential Equations</small></span></a><div class="lecrow none"><span class="ph0"></span><span><b>9. Numerical Methods</b><small>Lecture to come</small></span></div>` });
+/* the cover stands alone, so an even count leaves the last page without a facing page: add a blank one */
+if (pages.length % 2 === 0) pages.push({ html: '' });
 const FIRST_CONTENTS = pages.findIndex(p => p.contents);
 const book = $('#book');
 const STOP = 'button, input, select, textarea, a, label, [data-interactive], .row, .sel, .steps, .two, .qc, .qcard, .toc, .goals, .grid, .tiles, .out, .opt';

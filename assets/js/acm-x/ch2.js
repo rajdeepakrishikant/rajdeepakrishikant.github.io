@@ -4,267 +4,266 @@ window.INTMATH_X = {
  "mix": true,
  "ready": {
   "know": [
-   "Matrices, elimination and rank (Chapter 1)",
-   "Dot product and length",
-   "Polynomials as functions"
+   "Determinants of 2 × 2 and 3 × 3 matrices (Chapter 1)",
+   "Solving Ax = 0 by elimination",
+   "Roots of a quadratic, including complex roots"
   ],
   "q": [
    [
-    "The rank of the matrix with rows (1, 2), (2, 4) is",
+    "The roots of $λ^{2} − 5λ + 6 = 0$ are",
     [
-     "2",
-     "0",
-     "4",
-     "1"
-    ],
-    3,
-    "Row 2 = 2 × row 1."
-   ],
-   [
-    "$(1, 2, 2) · (2, −1, 0)$ equals",
-    [
-     "2",
-     "−1",
-     "0",
-     "3"
+     "−2 and −3",
+     "5 and 6",
+     "2 and 3",
+     "1 and 6"
     ],
     2,
-    "2 − 2 + 0."
+    "(λ − 2)(λ − 3)."
    ],
    [
-    "The length of $(3, 4)$ is",
+    "$det$ of the matrix with rows (2 − λ, 1), (1, 2 − λ) is",
     [
-     "1",
-     "5",
-     "7",
-     "25"
+     "$(2 − λ)^{2} − 1$",
+     "$(2 − λ)^{2} + 1$",
+     "$4 − λ$",
+     "$λ^{2} − 1$"
     ],
-    1,
-    "√(9 + 16)."
+    0,
+    "ad − bc."
+   ],
+   [
+    "The null space of the matrix with rows (1, 1), (1, 1) is the line of",
+    [
+     "(1, 1)",
+     "(1, 0)",
+     "(0, 1)",
+     "(1, −1)"
+    ],
+    3,
+    "x + y = 0."
    ]
   ]
  },
  "origin": {
   "h": [
-   "Grassmann described vector spaces of any dimension in 1844, years ahead of his time; Peano wrote the modern axioms in 1888.",
-   "Gauss and Legendre both used least squares around 1805–1809 to fit planetary orbits; Gram (1883) and Schmidt (1907) gave the orthogonalization."
+   "Euler and Lagrange met eigenvalue problems in rotating bodies and vibrating strings in the 1700s; Cauchy proved in 1829 that symmetric matrices have real eigenvalues. The word comes from Hilbert’s German \"eigen\", own.",
+   "The SVD was found by Beltrami and Jordan in the 1870s; Pearson (1901) and Hotelling (1933) turned it into principal component analysis."
   ],
   "use": [
-   "Linear regression and the normal equations in every data-analysis library.",
-   "Signal compression: JPEG, MP3 change to a basis where most coordinates are small.",
-   "Word embeddings place words as vectors; meaning shows up as directions."
+   "PageRank (1998) ranks web pages by an eigenvector of the link matrix.",
+   "Recommender systems and image compression keep the top singular values.",
+   "PCA shrinks data before machine learning and shows it in 2D."
   ]
  },
  "watch": [
   [
-   "Any plane in $R^{3}$ is a subspace",
-   "Only planes through the origin."
+   "An eigenvector can be 0",
+   "By definition it is non-zero; λ = 0 is allowed."
   ],
   [
-   "Independent means pairwise non-parallel",
-   "Three vectors in one plane are dependent even if no two are parallel."
+   "Every matrix is diagonalizable",
+   "The shear with rows (1, 1), (0, 1) has only one eigen-direction."
   ],
   [
-   "A basis is unique",
-   "A space has many bases; only their size, the dimension, is fixed."
+   "Eigenvalues of A + B are sums of those of A and B",
+   "Not in general; only for A and B that share eigenvectors."
   ],
   [
-   "$T(x) = Ax + b$ is linear",
-   "Only if b = 0; otherwise it is affine."
+   "Positive entries mean positive definite",
+   "Rows (1, 3), (3, 1) are positive but indefinite: λ = 4, −2."
   ],
   [
-   "Kernel and image live in the same space",
-   "For $T : R^{n} → R^{m}$ the kernel is in $R^{n}$, the image in $R^{m}$."
+   "Singular values are the eigenvalues",
+   "Only for symmetric semidefinite A; in general σ² are the eigenvalues of $A^{T}A$."
   ],
   [
-   "Least squares solves $Ax = b$",
-   "It solves $A^{T}Ax = A^{T}b$; Ax only comes as close to b as possible."
+   "PCA can skip centring",
+   "Without subtracting the mean, the first component points at the mean instead of along the spread."
   ]
  ],
  "more": [
   {
-   "t": "Change of basis",
-   "p": "If the columns of P are a new basis, then $v = P[v]_{B}$ and a map with matrix A in standard coordinates has matrix $P^{−1}AP$ in the new ones. Diagonalization is the choice of basis that makes this diagonal.",
-   "e": "Rotate the axes by 45°: a stretch along y = x becomes a plain diagonal matrix."
-  },
-  {
-   "t": "The four subspaces",
-   "p": "An m × n matrix of rank r has: column space (dim r) and left null space (dim m − r) in $R^{m}$; row space (dim r) and null space (dim n − r) in $R^{n}$. The null space is perpendicular to the row space.",
-   "e": "Rows (1, 2), (2, 4): row space the line of (1, 2), null space the line of (2, −1)."
-  },
-  {
-   "t": "QR factorization",
-   "p": "Gram–Schmidt on the columns of A gives $A = QR$, Q orthonormal, R upper triangular. Least squares becomes $Rx̂ = Q^{T}b$: no $A^{T}A$, whose rounding errors can be large.",
+   "t": "Power iteration",
+   "p": "Repeat $x ← Ax / |Ax|$. The component along the eigenvector of largest |λ| grows fastest, so x turns towards it. This is how PageRank was first computed.",
    "r": [
-    "np.linalg.lstsq and np.linalg.qr",
-    "do this for you."
+    "The rate is set by $|λ_{2}/λ_{1}|$.",
+    "The error shrinks by this factor at every step."
    ]
+  },
+  {
+   "t": "Rayleigh quotient",
+   "p": "For symmetric A, $R(x) = x^{T}Ax / x^{T}x$ lies between the smallest and largest eigenvalue, and reaches them at the eigenvectors. Maximizing variance in PCA is maximizing R for the covariance matrix.",
+   "e": "For rows (2, 1), (1, 2): R(1, 0) = 2, R(1, 1) = 3 = λ_max."
+  },
+  {
+   "t": "Low-rank approximation",
+   "p": "An image is a matrix of grey values. Keeping the top k singular values stores $k(m + n + 1)$ numbers instead of mn. For a 1000 × 1000 photo, k = 50 keeps 10% of the numbers and most of the picture.",
+   "e": "Eckart–Young: no rank-k matrix is closer to A than the truncated SVD."
   }
  ],
  "mcq": [
   [
-   "The set of solutions of $Ax = b$ with $b ≠ 0$ is",
+   "The eigenvalues of a rotation by 90° are",
    [
-    "not a subspace",
-    "a subspace",
-    "always empty",
-    "always a line"
+    "±i",
+    "±1",
+    "0 and 1",
+    "1 and 1"
    ],
    0,
-   "It does not contain 0."
+   "$λ^{2} + 1 = 0$."
   ],
   [
-   "The dimension of the polynomials of degree ≤ 4 is",
+   "If λ is an eigenvalue of A, then for $A^{−1}$",
    [
-    "4",
-    "3",
-    "infinite",
-    "5"
+    "λ",
+    "−λ",
+    "$λ^{2}$",
+    "1/λ"
    ],
    3,
-   "1, x, x², x³, x⁴."
+   "$Av = λv$ gives $A^{−1}v = v/λ$."
   ],
   [
-   "$(1, 0, 0), (1, 1, 0), (1, 1, 1)$ are",
+   "$A^{k}x$ for large k points along the eigenvector with",
    [
-    "orthonormal",
-    "a span of a plane",
-    "a basis of $R^{3}$",
-    "dependent"
+    "λ = 1",
+    "the largest |λ|",
+    "the smallest |λ|",
+    "λ = 0"
    ],
-   2,
-   "Triangular with ones on the diagonal: rank 3."
+   1,
+   "Its factor grows fastest."
   ],
   [
-   "A 4 × 6 matrix has rank 4. Its null space has dimension",
+   "A 3 × 3 matrix with eigenvalues 1, 2, 3 has determinant",
    [
+    "1",
     "0",
-    "2",
-    "4",
-    "6"
-   ],
-   1,
-   "6 − 4."
-  ],
-  [
-   "$T(x, y) = (x^{2}, y)$ is",
-   [
-    "not linear",
-    "linear",
-    "a projection",
-    "a rotation"
-   ],
-   0,
-   "T(2, 0) ≠ 2T(1, 0)."
-  ],
-  [
-   "The projection of $(3, 4)$ onto the x-axis is",
-   [
-    "(0, 4)",
-    "(3, 4)",
-    "(5, 0)",
-    "(3, 0)"
-   ],
-   3,
-   "Drop the y part."
-  ],
-  [
-   "For orthonormal columns $Q^{T}Q$ is",
-   [
-    "$QQ^{T}$ always",
-    "diagonal with 2s",
-    "I",
-    "0"
+    "6",
+    "3"
    ],
    2,
-   "Dot products of the columns."
+   "The product."
   ],
   [
-   "Least squares for $y = mx + c$ through the points minimizes",
+   "For an orthogonal matrix Q,",
    [
-    "the number of misses",
-    "the sum of squared vertical errors",
-    "the largest error",
-    "the perpendicular distances"
+    "$Q^{−1} = Q^{T}$",
+    "$Q^{−1} = Q$",
+    "det Q = 0",
+    "$Q^{T} = −Q$"
+   ],
+   0,
+   "Its columns are orthonormal."
+  ],
+  [
+   "$x^{2} − 4xy + y^{2}$ is",
+   [
+    "semidefinite",
+    "indefinite",
+    "positive definite",
+    "negative definite"
    ],
    1,
-   "That is |b − Ax|²."
+   "λ = 3, −1."
+  ],
+  [
+   "The singular values of the matrix with rows (0, 2), (3, 0) are",
+   [
+    "2 and 3i",
+    "√6 twice",
+    "0 and 6",
+    "3 and 2"
+   ],
+   3,
+   "$A^{T}A$ = diag(9, 4)."
+  ],
+  [
+   "PC1 of centred data is the top eigenvector of",
+   [
+    "the mean",
+    "the identity",
+    "the covariance matrix",
+    "the data matrix"
+   ],
+   2,
+   "It maximizes the variance."
   ]
  ],
  "think": [
   {
-   "q": "Why must a subspace contain the zero vector?",
-   "a": "Take any v in it and multiply by 0: closure puts 0v = 0 in the subspace."
+   "q": "A real 3 × 3 matrix always has a real eigenvalue. Why?",
+   "a": "$det(A − λI)$ is a cubic, and a real cubic always crosses zero."
   },
   {
-   "q": "Why can four vectors in $R^{3}$ never be independent?",
-   "a": "As columns of a 3 × 4 matrix they have at most 3 pivots, so one column is free: a non-zero combination gives 0."
+   "q": "Why do distinct eigenvalues give independent eigenvectors?",
+   "a": "A relation $c_{1}v_{1} + c_{2}v_{2} = 0$, multiplied by $A − λ_{2}I$, gives $c_{1}(λ_{1} − λ_{2})v_{1} = 0$, so $c_{1} = 0$, and then $c_{2} = 0$."
   },
   {
-   "q": "Why is $T(0) = 0$ for every linear map?",
-   "a": "T(0) = T(0 · v) = 0 · T(v) = 0."
+   "q": "Why is $A^{T}A$ never negative definite?",
+   "a": "$x^{T}A^{T}Ax = |Ax|^{2} ≥ 0$; so its eigenvalues, the $σ^{2}$, are never negative."
   },
   {
-   "q": "Why is the least-squares error perpendicular to the column space?",
-   "a": "If it had a part along some column direction, moving Ax̂ that way would shorten the error."
+   "q": "Why does PCA use the covariance matrix and not just the data?",
+   "a": "The variance along a unit vector u is $u^{T}Cu$; its maximum over u is the top eigenvalue of C, reached at its eigenvector."
   }
  ],
  "hard": [
   {
-   "q": "Show that the intersection of two subspaces is a subspace, but their union usually is not.",
+   "q": "Show that a symmetric 2 × 2 matrix has real eigenvalues.",
    "s": [
-    "If u, v lie in both, so do u + v and cu: the intersection is closed.",
-    "The x-axis ∪ y-axis contains (1, 0) and (0, 1) but not (1, 1)."
+    "For rows (a, b), (b, d): the discriminant is $(a + d)^{2} − 4(ad − b^{2}) = (a − d)^{2} + 4b^{2} ≥ 0$."
    ]
   },
   {
-   "q": "U and W are planes through 0 in $R^{3}$, U ≠ W. Find $dim(U ∩ W)$.",
+   "q": "Find $A^{n}$ for A with rows (1, 1), (1, 0), and deduce a formula for the Fibonacci numbers.",
    "s": [
-    "$dim(U + W) + dim(U ∩ W) = 2 + 2$, and U + W is all of $R^{3}$ since U ≠ W.",
-    "So $dim(U ∩ W) = 1$: two planes through 0 meet in a line."
+    "$A^{n}$ has rows $(F_{n+1}, F_{n})$, $(F_{n}, F_{n−1})$. The eigenvalues are $φ = (1 + √5)/2$ and $ψ = (1 − √5)/2$.",
+    "Diagonalizing gives $F_{n} = (φ^{n} − ψ^{n})/√5$; $F_{10} = 55$."
    ]
   },
   {
-   "q": "Find the matrix of reflection in the line through 0 at angle θ.",
+   "q": "Reduce $2x^{2} + 2y^{2} + 3z^{2} + 2xy$ to canonical form.",
    "s": [
-    "It fixes u = (cos θ, sin θ) and flips the normal; $R = 2uu^{T} − I$.",
-    "R has rows (cos 2θ, sin 2θ), (sin 2θ, −cos 2θ); det R = −1."
+    "A has rows (2, 1, 0), (1, 2, 0), (0, 0, 3): eigenvalues 3, 1 (from the 2 × 2 block) and 3.",
+    "$3X^{2} + Y^{2} + 3Z^{2}$: positive definite, rank 3, index 3."
    ]
   },
   {
-   "q": "Show that if $A^{T}A$ is invertible, the least-squares solution is unique, and that this happens exactly when the columns of A are independent.",
+   "q": "For a Markov matrix (columns summing to 1, entries ≥ 0), show that λ = 1 is an eigenvalue.",
    "s": [
-    "$A^{T}Ax = 0$ gives $x^{T}A^{T}Ax = |Ax|^{2} = 0$, so Ax = 0.",
-    "Independent columns force x = 0: the null spaces of A and $A^{T}A$ agree."
+    "The rows of $A^{T}$ sum to 1, so $A^{T}(1, …, 1) = (1, …, 1)$.",
+    "A and $A^{T}$ have the same eigenvalues, since $det(A − λI) = det(A^{T} − λI)$."
    ]
   }
  ],
  "code": [
   {
-   "q": "Rank, null space and the rank–nullity check.",
-   "code": "import numpy as np\nimport sympy as sp\nA = sp.Matrix([[1, 2, 0, 1],\n               [2, 1, 2, 4],\n               [3, 3, 2, 5]])\nprint(A.rank())\nprint(A.nullspace())\nprint(A.rank() + len(A.nullspace()))",
-   "note": "SymPy keeps exact fractions.",
-   "out": "2\n[Matrix([\n[-4/3],\n[ 2/3],\n[   1],\n[   0]]), Matrix([\n[-7/3],\n[ 2/3],\n[   0],\n[   1]])]\n4"
+   "q": "Eigenvalues, eigenvectors and a power.",
+   "code": "import numpy as np\nA = np.array([[2, 1], [1, 2]])\nlam, Q = np.linalg.eigh(A)\nprint(lam)\nD = np.diag(lam ** 10)\nA10 = Q @ D @ Q.T\nprint(np.rint(A10 @ [1, 0]).astype(int))",
+   "note": "eigh is for symmetric matrices: Q is orthogonal, so its inverse is its transpose. The same (29525, 29524) as by hand.",
+   "out": "[1. 3.]\n[29525 29524]"
   },
   {
-   "q": "Gram–Schmidt as QR.",
-   "code": "import numpy as np\nA = np.array([[1, 1], [1, 0], [0, 1]], float)\nQ, R = np.linalg.qr(A)\nprint(np.round(Q, 3))\nprint(np.round(Q.T @ Q, 6))",
-   "note": "Signs may differ from the hand result.",
-   "out": "[[-0.707  0.408]\n [-0.707 -0.408]\n [-0.     0.816]]\n[[1. 0.]\n [0. 1.]]"
+   "q": "SVD and a rank-1 approximation.",
+   "code": "import numpy as np\nA = np.array([[3., 0.], [4., 5.]])\nU, s, Vt = np.linalg.svd(A)\nprint(np.round(s**2, 6))\nA1 = s[0] * np.outer(U[:, 0], Vt[0])\nprint(np.round(A1, 2))\nprint(round(np.linalg.norm(A - A1), 4))",
+   "note": "σ² = 45, 5; the error of the best rank-1 matrix is σ₂ = √5 ≈ 2.2361.",
+   "out": "[45.  5.]\n[[1.5 1.5]\n [4.5 4.5]]\n2.2361"
   },
   {
-   "q": "Fit a line by least squares.",
-   "code": "import numpy as np\nx = np.array([0, 1, 2])\ny = np.array([1, 3, 4])\nA = np.column_stack([x, np.ones(3)])\nm, c = np.linalg.lstsq(A, y)[0]\nprint(round(m, 4), round(c, 4))",
-   "note": "m = 1.5, c = 7/6.",
-   "out": "1.5 1.1667"
+   "q": "PCA on four points.",
+   "code": "import numpy as np\nX = np.array([[-2, -1], [-1, -1],\n              [1, 1], [2, 1]], float)\nX = X - X.mean(axis=0)\nC = X.T @ X / len(X)\nlam, Q = np.linalg.eigh(C)\nprint(np.round(C, 3))\nprint(round(lam[-1] / lam.sum(), 3))",
+   "note": "About 0.979 of the variance lies on PC1.",
+   "out": "[[2.5 1.5]\n [1.5 1. ]]\n0.979"
   }
  ],
  "cuts": {
   "flow": [
    0,
-   6,
-   12,
-   17,
+   7,
+   14,
+   19,
    23
   ]
  }

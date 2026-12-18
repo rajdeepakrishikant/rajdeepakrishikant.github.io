@@ -15,9 +15,11 @@ const at = Math.max(0, BOOK.findIndex(b => b.f === file)), me = BOOK[at] || { ba
 const GROUPS = { mcq: 'Multiple choice', think: 'Reasoning', more: 'Going further', hard: 'Challenge', code: 'Coding' };
 
 /* $…$ is mathematics, $$…$$ a formula on its own line; ^{…} and _{…} raise and lower */
-const mth = s => s.replace(/\\/g, '').replace(/\^\{(.+?)\}/g, '<sup>$1</sup>').replace(/_\{(.+?)\}/g, '<sub>$1</sub>');
-const T = s => s.replace(/\$\$(.+?)\$\$/g, (m, a) => `<span class="xd">${mth(a)}</span>`)
-  .replace(/\$(.+?)\$/g, (m, a) => `<span class="m${a.length > 26 ? ' wrap' : ''}">${mth(a)}</span>`);
+/* innermost first, so e^{−x^{2}} works; also outside $…$ */
+const rs = s => { let p; do { p = s; s = s.replace(/\^\{([^{}]*)\}/g, '<sup>$1</sup>').replace(/_\{([^{}]*)\}/g, '<sub>$1</sub>'); } while (s !== p); return s; };
+const mth = s => rs(s.replace(/\\/g, ''));
+const T = s => rs(s.replace(/\$\$(.+?)\$\$/g, (m, a) => `<span class="xd">${mth(a)}</span>`)
+  .replace(/\$(.+?)\$/g, (m, a) => `<span class="m${a.length > 26 ? ' wrap' : ''}">${mth(a)}</span>`));
 
 /* a hidden copy of this file, opened by its neighbour to draw a page turn, must leave no trace */
 const ghost = /[?&]ghost(=focus)?/.exec(location.search);
@@ -241,7 +243,8 @@ async function turn(dir, b, land, i, left) {
   turning = true;
   const go = () => { location.href = `${b.f}#p${dir > 0 ? 1 : b.count}`; };
   const c = await Promise.race([copyOf(dir), new Promise(r => setTimeout(r, 2500))]);
-  if (!c || c.two !== land) { go(); setTimeout(() => { turning = false; }, 1500); return; }
+  /* a last spread with one page has no right-hand page to turn: just open the next file */
+  if (!c || c.two !== land || (land && !window.bookNav.pageEls[left + 1])) { go(); setTimeout(() => { turning = false; }, 1500); return; }
   const pf = window.pageFlip, book = document.getElementById('book'), wrap = document.getElementById('bookWrap'), els = window.bookNav.pageEls, s = pf.getSettings(), R = pf.getBoundsRect();
   const B = book.getBoundingClientRect(), Wr = wrap.getBoundingClientRect();
   /* the library makes its box as wide as it can, so it stands in a holder of the right size */

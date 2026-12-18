@@ -4,268 +4,268 @@ window.INTMATH_X = {
  "mix": true,
  "ready": {
   "know": [
-   "Derivatives of one variable: chain and product rules",
-   "Equations of planes",
-   "Dot product"
+   "Matrices, elimination and rank (Chapter 1)",
+   "Dot product and length",
+   "Polynomials as functions"
   ],
   "q": [
    [
-    "The derivative of $x^{2} sin x$ is",
+    "The rank of the matrix with rows (1, 2), (2, 4) is",
     [
-     "2x sin x + x² cos x",
-     "2x cos x",
-     "x² cos x",
-     "2x sin x"
-    ],
-    0,
-    "Product rule."
-   ],
-   [
-    "The derivative of $e^{3x}$ is",
-    [
-     "e³ˣ",
-     "3x e³ˣ",
-     "e³ˣ/3",
-     "3e³ˣ"
-    ],
-    3,
-    "Chain rule."
-   ],
-   [
-    "$(1, 2) · (2, −1)$ is",
-    [
+     "4",
      "1",
-     "−2",
+     "2",
+     "0"
+    ],
+    1,
+    "Row 2 = 2 × row 1."
+   ],
+   [
+    "$(1, 2, 2) · (2, −1, 0)$ equals",
+    [
+     "2",
+     "−1",
      "0",
-     "4"
+     "3"
     ],
     2,
-    "2 − 2."
+    "2 − 2 + 0."
+   ],
+   [
+    "The length of $(3, 4)$ is",
+    [
+     "5",
+     "7",
+     "25",
+     "1"
+    ],
+    0,
+    "√(9 + 16)."
    ]
   ]
  },
  "origin": {
   "h": [
-   "Euler and Clairaut worked with partial derivatives in the 1730s–40s; the curly ∂ was popularised by Jacobi in 1841.",
-   "Lagrange introduced his multipliers in 1788 in the Mécanique analytique; Cauchy proposed gradient descent in 1847 to solve systems of equations."
+   "Grassmann described vector spaces of any dimension in 1844, years ahead of his time; Peano wrote the modern axioms in 1888.",
+   "Gauss and Legendre both used least squares around 1805–1809 to fit planetary orbits; Gram (1883) and Schmidt (1907) gave the orthogonalization."
   ],
   "use": [
-   "Gradient descent and backpropagation in machine learning.",
-   "Lagrange multipliers in economics (utility under a budget) and in support vector machines.",
-   "Jacobians in robotics: joint speeds to hand velocity."
+   "Linear regression and the normal equations in every data-analysis library.",
+   "Signal compression: JPEG, MP3 change to a basis where most coordinates are small.",
+   "Word embeddings place words as vectors; meaning shows up as directions."
   ]
  },
  "watch": [
   [
-   "$f_{x}$ treats y as a variable too",
-   "y is a constant while differentiating in x."
+   "Any plane in $R^{3}$ is a subspace",
+   "Only planes through the origin."
   ],
   [
-   "$∇f$ is a number",
-   "It is a vector; its length is the largest rate of change."
+   "Independent means pairwise non-parallel",
+   "Three vectors in one plane are dependent even if no two are parallel."
   ],
   [
-   "$D_{u}f = ∇f · u$ for any vector u",
-   "Only for a unit vector; otherwise divide by |u|."
+   "A basis is unique",
+   "A space has many bases; only their size, the dimension, is fixed."
   ],
   [
-   "$∇f = 0$ means a maximum or minimum",
-   "It may be a saddle; check the Hessian."
+   "$T(x) = Ax + b$ is linear",
+   "Only if b = 0; otherwise it is affine."
   ],
   [
-   "$det H = 0$ means a saddle",
-   "The test says nothing then."
+   "Kernel and image live in the same space",
+   "For $T : R^{n} → R^{m}$ the kernel is in $R^{n}$, the image in $R^{m}$."
   ],
   [
-   "At a constrained extreme $∇f = 0$",
-   "Only $∇f = λ∇g$; ∇f need not vanish."
+   "Least squares solves $Ax = b$",
+   "It solves $A^{T}Ax = A^{T}b$; Ax only comes as close to b as possible."
   ]
  ],
  "more": [
   {
-   "t": "Newton’s method in several variables",
-   "p": "Set the quadratic approximation’s gradient to 0: $H h = −∇f$. One step jumps to the minimum of the local bowl. It needs far fewer steps than gradient descent, but each step solves a linear system.",
-   "e": "For a quadratic f, one Newton step lands exactly on the minimum."
+   "t": "Change of basis",
+   "p": "If the columns of P are a new basis, then $v = P[v]_{B}$ and a map with matrix A in standard coordinates has matrix $P^{−1}AP$ in the new ones. Diagonalization is the choice of basis that makes this diagonal.",
+   "e": "Rotate the axes by 45°: a stretch along y = x becomes a plain diagonal matrix."
   },
   {
-   "t": "Learning rate and conditioning",
-   "p": "On $f = x^{2} + 3y^{2}$ descent with step η multiplies x by $1 − 2η$ and y by $1 − 6η$. Steps must be below 1/3 to converge, yet x shrinks slowly: long thin valleys are slow. Momentum and Adam are cures.",
-   "e": "The ratio of the Hessian’s eigenvalues, here 3, measures this."
+   "t": "The four subspaces",
+   "p": "An m × n matrix of rank r has: column space (dim r) and left null space (dim m − r) in $R^{m}$; row space (dim r) and null space (dim n − r) in $R^{n}$. The null space is perpendicular to the row space.",
+   "e": "Rows (1, 2), (2, 4): row space the line of (1, 2), null space the line of (2, −1)."
   },
   {
-   "t": "Implicit differentiation",
-   "p": "On the curve $F(x, y) = 0$, the chain rule gives $F_{x} + F_{y} y′ = 0$, so $y′ = −F_{x}/F_{y}$ where $F_{y} ≠ 0$.",
+   "t": "QR factorization",
+   "p": "Gram–Schmidt on the columns of A gives $A = QR$, Q orthonormal, R upper triangular. Least squares becomes $Rx̂ = Q^{T}b$: no $A^{T}A$, whose rounding errors can be large.",
    "r": [
-    "Circle $x^{2} + y^{2} = 25$ at (3, 4):",
-    "$y′ = −2x/2y = −3/4$."
+    "np.linalg.lstsq and np.linalg.qr",
+    "do this for you."
    ]
   }
  ],
  "mcq": [
   [
-   "For $f = x^{2}y$, $f_{x}(1, 3)$ is",
+   "The set of solutions of $Ax = b$ with $b ≠ 0$ is",
    [
-    "2",
-    "6",
-    "3",
-    "1"
-   ],
-   1,
-   "2xy."
-  ],
-  [
-   "The tangent plane to $z = xy$ at (1, 1, 1) is",
-   [
-    "z = x + y − 1",
-    "z = x + y",
-    "z = 1",
-    "z = 2x + 2y"
-   ],
-   0,
-   "f_x = f_y = 1."
-  ],
-  [
-   "∇f is perpendicular to",
-   [
-    "the x-axis",
-    "itself",
-    "every direction",
-    "the level curves"
+    "a subspace",
+    "always empty",
+    "always a line",
+    "not a subspace"
    ],
    3,
-   "Along a level curve f does not change."
+   "It does not contain 0."
   ],
   [
-   "$D_{u}f$ is smallest when u is",
+   "The dimension of the polynomials of degree ≤ 4 is",
    [
-    "perpendicular to ∇f",
-    "the x-axis",
-    "opposite to ∇f",
-    "along ∇f"
-   ],
-   2,
-   "cos θ = −1."
-  ],
-  [
-   "The Jacobian of $(r cos θ, r sin θ)$ has determinant",
-   [
-    "cos θ",
-    "r",
-    "1",
-    "r²"
-   ],
-   1,
-   "Area factor of polar coordinates."
-  ],
-  [
-   "$f = x^{2} − y^{2}$ at the origin has",
-   [
-    "a saddle",
-    "a minimum",
-    "a maximum",
-    "no critical point"
-   ],
-   0,
-   "det H = −4."
-  ],
-  [
-   "$f = x^{4} + y^{4}$ at the origin: the Hessian test",
-   [
-    "shows a minimum",
-    "shows a saddle",
-    "shows a maximum",
-    "gives no conclusion"
-   ],
-   3,
-   "H = 0; yet it is a minimum."
-  ],
-  [
-   "Maximize $x + y$ on $x^{2} + y^{2} = 2$: the answer is",
-   [
+    "infinite",
+    "5",
     "4",
-    "1",
-    "2",
-    "√2"
+    "3"
+   ],
+   1,
+   "1, x, x², x³, x⁴."
+  ],
+  [
+   "$(1, 0, 0), (1, 1, 0), (1, 1, 1)$ are",
+   [
+    "orthonormal",
+    "a span of a plane",
+    "a basis of $R^{3}$",
+    "dependent"
    ],
    2,
-   "At (1, 1)."
+   "Triangular with ones on the diagonal: rank 3."
+  ],
+  [
+   "A 4 × 6 matrix has rank 4. Its null space has dimension",
+   [
+    "2",
+    "4",
+    "6",
+    "0"
+   ],
+   0,
+   "6 − 4."
+  ],
+  [
+   "$T(x, y) = (x^{2}, y)$ is",
+   [
+    "linear",
+    "a projection",
+    "a rotation",
+    "not linear"
+   ],
+   3,
+   "T(2, 0) ≠ 2T(1, 0)."
+  ],
+  [
+   "The projection of $(3, 4)$ onto the x-axis is",
+   [
+    "(3, 0)",
+    "(0, 4)",
+    "(3, 4)",
+    "(5, 0)"
+   ],
+   0,
+   "Drop the y part."
+  ],
+  [
+   "For orthonormal columns $Q^{T}Q$ is",
+   [
+    "diagonal with 2s",
+    "I",
+    "0",
+    "$QQ^{T}$ always"
+   ],
+   1,
+   "Dot products of the columns."
+  ],
+  [
+   "Least squares for $y = mx + c$ through the points minimizes",
+   [
+    "the perpendicular distances",
+    "the number of misses",
+    "the sum of squared vertical errors",
+    "the largest error"
+   ],
+   2,
+   "That is |b − Ax|²."
   ]
  ],
  "think": [
   {
-   "q": "Why is ∇f perpendicular to the level curve?",
-   "a": "Along the curve r(t), f(r(t)) = c, so 0 = ∇f · r′: ∇f is perpendicular to every tangent direction."
+   "q": "Why must a subspace contain the zero vector?",
+   "a": "Take any v in it and multiply by 0: closure puts 0v = 0 in the subspace."
   },
   {
-   "q": "Why can gradient descent overshoot?",
-   "a": "The gradient is only local: a large step can cross the valley and land higher than it started."
+   "q": "Why can four vectors in $R^{3}$ never be independent?",
+   "a": "As columns of a 3 × 4 matrix they have at most 3 pivots, so one column is free: a non-zero combination gives 0."
   },
   {
-   "q": "Why does $f_{xy} = f_{yx}$ for nice functions?",
-   "a": "Both are limits of the same double difference [f(x+h,y+k) − f(x+h,y) − f(x,y+k) + f(x,y)]/hk (Clairaut–Schwarz)."
+   "q": "Why is $T(0) = 0$ for every linear map?",
+   "a": "T(0) = T(0 · v) = 0 · T(v) = 0."
   },
   {
-   "q": "Why does $∇f = λ∇g$ hold at a constrained extreme?",
-   "a": "If ∇f had a component along the curve g = c, moving that way would still raise or lower f."
+   "q": "Why is the least-squares error perpendicular to the column space?",
+   "a": "If it had a part along some column direction, moving Ax̂ that way would shorten the error."
   }
  ],
  "hard": [
   {
-   "q": "Show that $f = xy/(x^{2} + y^{2})$, with f(0, 0) = 0, has partial derivatives at 0 but is not continuous there.",
+   "q": "Show that the intersection of two subspaces is a subspace, but their union usually is not.",
    "s": [
-    "On the axes f = 0, so $f_{x}(0, 0) = f_{y}(0, 0) = 0$.",
-    "On y = x, f = ½: no limit at 0."
+    "If u, v lie in both, so do u + v and cu: the intersection is closed.",
+    "The x-axis ∪ y-axis contains (1, 0) and (0, 1) but not (1, 1)."
    ]
   },
   {
-   "q": "Find the shortest distance from the origin to $xy = 1$, x, y > 0.",
+   "q": "U and W are planes through 0 in $R^{3}$, U ≠ W. Find $dim(U ∩ W)$.",
    "s": [
-    "Minimize $x^{2} + y^{2}$: (2x, 2y) = λ(y, x) gives x = y = 1.",
-    "Distance √2."
+    "$dim(U + W) + dim(U ∩ W) = 2 + 2$, and U + W is all of $R^{3}$ since U ≠ W.",
+    "So $dim(U ∩ W) = 1$: two planes through 0 meet in a line."
    ]
   },
   {
-   "q": "Show that $f = (x^{2} + y^{2})e^{−(x^{2}+y^{2})}$ has a circle of maxima. Where, and what is the value?",
+   "q": "Find the matrix of reflection in the line through 0 at angle θ.",
    "s": [
-    "f = g(r²) with g(s) = s e^{−s}, largest at s = 1.",
-    "All points with $x^{2} + y^{2} = 1$; f = 1/e."
+    "It fixes u = (cos θ, sin θ) and flips the normal; $R = 2uu^{T} − I$.",
+    "R has rows (cos 2θ, sin 2θ), (sin 2θ, −cos 2θ); det R = −1."
    ]
   },
   {
-   "q": "Fit $y = mx$ through (1, 2), (2, 3), (3, 7) by minimizing $E(m) = Σ(y_{i} − mx_{i})^{2}$.",
+   "q": "Show that if $A^{T}A$ is invertible, the least-squares solution is unique, and that this happens exactly when the columns of A are independent.",
    "s": [
-    "E′(m) = −2Σx_{i}(y_{i} − mx_{i}) = 0: $m = Σx_{i}y_{i}/Σx_{i}^{2}$.",
-    "m = (2 + 6 + 21)/14 = 29/14."
+    "$A^{T}Ax = 0$ gives $x^{T}A^{T}Ax = |Ax|^{2} = 0$, so Ax = 0.",
+    "Independent columns force x = 0: the null spaces of A and $A^{T}A$ agree."
    ]
   }
  ],
  "code": [
   {
-   "q": "Partial derivatives and the Hessian with SymPy.",
-   "code": "import sympy as sp\nx, y = sp.symbols('x y')\nf = x**3 - 3*x + y**2\ng = [sp.diff(f, v) for v in (x, y)]\nprint(sp.solve(g, [x, y]))\nH = sp.hessian(f, (x, y))\nprint(H.subs({x: 1, y: 0}).det())",
-   "note": "det H = 12 > 0 at (1, 0): a minimum.",
-   "out": "[(-1, 0), (1, 0)]\n12"
+   "q": "Rank, null space and the rank–nullity check.",
+   "code": "import numpy as np\nimport sympy as sp\nA = sp.Matrix([[1, 2, 0, 1],\n               [2, 1, 2, 4],\n               [3, 3, 2, 5]])\nprint(A.rank())\nprint(A.nullspace())\nprint(A.rank() + len(A.nullspace()))",
+   "note": "SymPy keeps exact fractions.",
+   "out": "2\n[Matrix([\n[-4/3],\n[ 2/3],\n[   1],\n[   0]]), Matrix([\n[-7/3],\n[ 2/3],\n[   0],\n[   1]])]\n4"
   },
   {
-   "q": "Gradient descent on a valley.",
-   "code": "import numpy as np\ngrad = lambda p: np.array([2*p[0], 6*p[1]])\nfor eta in (0.1, 0.3, 0.35):\n    p = np.array([1.6, 1.0])\n    for k in range(40):\n        p = p - eta * grad(p)\n    print(eta, np.round(p, 4))",
-   "note": "η = 0.35 > 1/3 blows up along y.",
-   "out": "0.1 [0.0002 0.    ]\n0.3 [0.     0.0001]\n0.35 [ 0.     45.2593]"
+   "q": "Gram–Schmidt as QR.",
+   "code": "import numpy as np\nA = np.array([[1, 1], [1, 0], [0, 1]], float)\nQ, R = np.linalg.qr(A)\nprint(np.round(Q, 3))\nprint(np.round(Q.T @ Q, 6))",
+   "note": "Signs may differ from the hand result.",
+   "out": "[[-0.707  0.408]\n [-0.707 -0.408]\n [-0.     0.816]]\n[[1. 0.]\n [0. 1.]]"
   },
   {
-   "q": "A Lagrange problem with SciPy-free NumPy.",
-   "code": "import numpy as np\nt = np.linspace(0, 2*np.pi, 100001)\nx, y = 2*np.cos(t), 2*np.sin(t)\nf = x * y\nk = f.argmax()\nprint(round(f[k], 4))\nprint(round(x[k], 3), round(y[k], 3))",
-   "note": "Brute force agrees: max 2 at (√2, √2).",
-   "out": "2.0\n1.414 1.414"
+   "q": "Fit a line by least squares.",
+   "code": "import numpy as np\nx = np.array([0, 1, 2])\ny = np.array([1, 3, 4])\nA = np.column_stack([x, np.ones(3)])\nm, c = np.linalg.lstsq(A, y)[0]\nprint(round(m, 4), round(c, 4))",
+   "note": "m = 1.5, c = 7/6.",
+   "out": "1.5 1.1667"
   }
  ],
  "cuts": {
   "flow": [
    0,
-   7,
-   14,
-   19,
-   24
+   6,
+   12,
+   17,
+   23
   ]
  }
 };

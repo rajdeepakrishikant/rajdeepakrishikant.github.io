@@ -34,12 +34,12 @@ window.INTMATH_X = {
    [
     "$(1, 2) · (3, −1)$ equals",
     [
-     "1",
      "5",
      "−1",
-     "7"
+     "7",
+     "1"
     ],
-    0,
+    3,
     "3 − 2."
    ]
   ]
@@ -47,12 +47,12 @@ window.INTMATH_X = {
  "origin": {
   "h": [
    "Chinese mathematicians solved systems by eliminating on a counting board in the Nine Chapters (about 200 BCE). Gauss used elimination around 1810 to fit the orbit of the asteroid Pallas.",
-   "Cayley introduced matrix algebra in 1858; the words eigenvalue and eigenvector come from Hilbert’s German \"eigen\", own."
+   "Cayley introduced matrix algebra in 1858 and stated the Cayley–Hamilton theorem in the same paper; Turing (1948) studied elimination as the factorization A = LU and its rounding errors."
   ],
   "use": [
    "Graphics and robotics: every rotation and projection is a matrix.",
-   "PageRank (1998) ranks web pages by an eigenvector of the link matrix.",
-   "PCA and recommender systems find eigenvectors of data matrices."
+   "Circuit simulators (SPICE) and finite-element codes solve large systems by LU factorization.",
+   "Control engineering uses Cayley–Hamilton to compute matrix powers and exponentials."
   ]
  },
  "watch": [
@@ -73,12 +73,12 @@ window.INTMATH_X = {
    "Zeros are allowed; only the columns must be independent."
   ],
   [
-   "An eigenvector can be 0",
-   "By definition it is non-zero; λ = 0 is allowed."
+   "Cayley–Hamilton: substitute λ = A in $det(A − λI)$",
+   "That gives det 0 trivially; the theorem is about the polynomial p(λ), expanded first and then evaluated at A."
   ],
   [
-   "Every matrix is diagonalizable",
-   "The shear with rows (1, 1), (0, 1) has only one eigen-direction."
+   "Every invertible matrix has A = LU",
+   "A zero pivot needs a row swap: in general PA = LU."
   ]
  ],
  "more": [
@@ -88,16 +88,16 @@ window.INTMATH_X = {
    "e": "Doubling n multiplies the work by 8."
   },
   {
-   "t": "LU factorization",
-   "p": "Elimination records itself as $A = LU$: U the echelon form, L the multipliers. With L and U stored, each new right side b costs only about $n^{2}$ operations.",
-   "e": "Rows (2, 1), (4, 5): $L$ has rows (1, 0), (2, 1); $U$ has rows (2, 1), (0, 3)."
+   "t": "Partial pivoting",
+   "p": "A tiny pivot makes huge multipliers and magnifies rounding errors. Swapping in the largest entry of the column keeps every multiplier at most 1 in size: PA = LU. Every library solver does this.",
+   "e": "Rows (0.0001, 1), (1, 1): without a swap the multiplier is 10000."
   },
   {
-   "t": "Power iteration",
-   "p": "Repeat $x ← Ax / |Ax|$. The component along the eigenvector of largest $|λ|$ grows fastest, so x turns towards it. This is how PageRank was first computed.",
+   "t": "Cayley–Hamilton for 3 × 3",
+   "p": "For 3 × 3, $p(λ) = −λ^{3} + (tr A)λ^{2} − c_{2}λ + det A$, where $c_{2}$ is the sum of the three 2 × 2 principal minors. Then $A^{3} = (tr A)A^{2} − c_{2}A + (det A)I$.",
    "r": [
-    "The rate is set by $|λ_{2}/λ_{1}|$.",
-    "The error shrinks by this factor at every step."
+    "Every power of A",
+    "is a combination of I, A and A²."
    ]
   }
  ],
@@ -116,79 +116,79 @@ window.INTMATH_X = {
   [
    "Row operations never change",
    [
-    "the entries",
-    "the pivots",
     "the solutions",
-    "the determinant"
+    "the determinant",
+    "the entries",
+    "the pivots"
    ],
-   2,
+   0,
    "Swapping rows changes the sign of det."
   ],
   [
    "A $3 × 4$ system with rank 3 has",
    [
+    "no solution",
     "four solutions",
     "infinitely many solutions",
-    "one solution",
-    "no solution"
+    "one solution"
    ],
-   1,
+   2,
    "Rank 3 = rank of [A | b], one free variable."
   ],
   [
    "$det$ of the matrix with rows (1, 2), (3, 4) is",
    [
+    "−10",
     "−2",
     "2",
-    "10",
-    "−10"
+    "10"
    ],
-   0,
+   1,
    "4 − 6."
   ],
   [
    "If $det A = 5$ for $3 × 3$ A, then $det(2A)$ =",
    [
-    "10",
     "30",
     "5",
-    "40"
+    "40",
+    "10"
    ],
-   3,
+   2,
    "$2^{3} · 5$."
   ],
   [
-   "The eigenvalues of a rotation by 90° are",
+   "For a 2 × 2 matrix with tr A = 4, det A = 3, $A^{2}$ =",
    [
-    "0 and 1",
-    "1 and 1",
-    "±i",
-    "±1"
-   ],
-   2,
-   "$λ^{2} + 1 = 0$."
-  ],
-  [
-   "If λ is an eigenvalue of A, then for $A^{−1}$",
-   [
-    "$λ^{2}$",
-    "1/λ",
-    "λ",
-    "−λ"
+    "7A",
+    "4A − 3I",
+    "3A − 4I",
+    "4A + 3I"
    ],
    1,
-   "$Av = λv$ gives $A^{−1}v = v/λ$."
+   "Cayley–Hamilton."
   ],
   [
-   "$A^{k}x$ for large k points along the eigenvector with",
+   "In A = LU the pivots are",
    [
-    "the largest |λ|",
-    "the smallest |λ|",
-    "λ = 0",
-    "λ = 1"
+    "the diagonal of U",
+    "the diagonal of L",
+    "the eigenvalues",
+    "the rows of A"
    ],
    0,
-   "Its factor grows fastest."
+   "U is the echelon form."
+  ],
+  [
+   "With A = LU known, each new b costs about",
+   [
+    "$n^{3}$ operations",
+    "n operations",
+    "$2^{n}$ operations",
+    "$n^{2}$ operations"
+   ],
+   3,
+   "Two triangular solves."
   ]
  ],
  "think": [
@@ -205,22 +205,23 @@ window.INTMATH_X = {
    "a": "Each pivot fixes one unknown in terms of the later ones; the n − rank unknowns without a pivot can be anything."
   },
   {
-   "q": "A real 3 × 3 matrix always has a real eigenvalue. Why?",
-   "a": "$det(A − λI)$ is a cubic, and a real cubic always crosses zero."
+   "q": "Why is det A the product of the pivots in A = LU?",
+   "a": "det A = det L · det U; L has 1s on its diagonal and U is triangular, so det U is the product of its diagonal."
   }
  ],
  "hard": [
   {
-   "q": "Show that a symmetric 2 × 2 matrix has real eigenvalues.",
+   "q": "Use Cayley–Hamilton to find $A^{−1}$ for A with rows (2, 1, 0), (0, 2, 0), (0, 0, 3).",
    "s": [
-    "For rows (a, b), (b, d): the discriminant is $(a + d)^{2} − 4(ad − b^{2}) = (a − d)^{2} + 4b^{2} ≥ 0$."
+    "$p(λ) = (2 − λ)^{2}(3 − λ)$, so $A^{3} − 7A^{2} + 16A − 12I = 0$.",
+    "$A^{−1} = (A^{2} − 7A + 16I)/12$: rows (1/2, −1/4, 0), (0, 1/2, 0), (0, 0, 1/3)."
    ]
   },
   {
-   "q": "Find $A^{n}$ for A with rows (1, 1), (1, 0), and deduce a formula for the Fibonacci numbers.",
+   "q": "Show that if $A^{2} = A$ for a 2 × 2 matrix A ≠ 0, I, then tr A = 1 and det A = 0.",
    "s": [
-    "$A^{n}$ has rows $(F_{n+1}, F_{n})$, $(F_{n}, F_{n−1})$. The eigenvalues are $φ = (1 + √5)/2$ and $ψ = (1 − √5)/2$.",
-    "Diagonalizing gives $F_{n} = (φ^{n} − ψ^{n})/√5$; $F_{10} = 55$."
+    "Cayley–Hamilton: $A^{2} = (tr A)A − (det A)I$. With $A^{2} = A$: $(tr A − 1)A = (det A)I$.",
+    "A is not a multiple of I (else A = 0 or I), so both sides vanish: tr A = 1, det A = 0."
    ]
   },
   {
@@ -231,10 +232,10 @@ window.INTMATH_X = {
    ]
   },
   {
-   "q": "For a Markov matrix (columns summing to 1, entries ≥ 0), show that λ = 1 is an eigenvalue.",
+   "q": "Find the LU factorization of the tridiagonal matrix with rows (2, −1, 0), (−1, 2, −1), (0, −1, 2).",
    "s": [
-    "The rows of $A^{T}$ sum to 1, so $A^{T}(1, …, 1) = (1, …, 1)$.",
-    "A and $A^{T}$ have the same eigenvalues, since $det(A − λI) = det(A^{T} − λI)$."
+    "Multipliers −1/2, then −2/3: L has rows (1, 0, 0), (−1/2, 1, 0), (0, −2/3, 1).",
+    "U has rows (2, −1, 0), (0, 3/2, −1), (0, 0, 4/3); det = 2 · 3/2 · 4/3 = 4."
    ]
   }
  ],
@@ -246,16 +247,16 @@ window.INTMATH_X = {
    "out": "[1. 2. 3.]\nTrue\n3.0"
   },
   {
-   "q": "Eigenvalues, eigenvectors and a power.",
-   "code": "import numpy as np\nA = np.array([[2, 1], [1, 2]])\nlam, P = np.linalg.eigh(A)\nprint(lam)\nD = np.diag(lam ** 10)\nA10 = P @ D @ P.T\nprint(np.rint(A10 @ [1, 0]).astype(int))",
-   "note": "eigh is for symmetric matrices: P is orthogonal, so its inverse is its transpose. The same (29525, 29524) as by hand.",
-   "out": "[1. 3.]\n[29525 29524]"
+   "q": "LU by hand, then two triangular solves.",
+   "code": "import numpy as np\nA = np.array([[2., 1, 1], [4, 3, 3],\n              [8, 7, 9]])\nn = len(A); L = np.eye(n); U = A.copy()\nfor c in range(n - 1):\n    for i in range(c + 1, n):\n        L[i, c] = U[i, c] / U[c, c]\n        U[i] -= L[i, c] * U[c]\nprint(L); print(U)\ny = np.linalg.solve(L, [4, 10, 24])\nprint(np.linalg.solve(U, y))",
+   "note": "L holds the multipliers 2, 4, 3; the solution is (1, 1, 1).",
+   "out": "[[1. 0. 0.]\n [2. 1. 0.]\n [4. 3. 1.]]\n[[2. 1. 1.]\n [0. 1. 1.]\n [0. 0. 2.]]\n[1. 1. 1.]"
   },
   {
-   "q": "Power iteration for the dominant eigenvector.",
-   "code": "import numpy as np\nA = np.array([[0.9, 0.5], [0.1, 0.5]])\nx = np.array([0.0, 1.0])\nfor k in range(30):\n    x = A @ x\nprint(np.round(x, 4))\nprint(np.round(x / x.sum(), 4))",
-   "note": "The limit (5/6, 1/6): the λ = 1 eigenvector.",
-   "out": "[0.8333 0.1667]\n[0.8333 0.1667]"
+   "q": "Check Cayley–Hamilton numerically.",
+   "code": "import numpy as np\nA = np.array([[1, 2], [3, 4]])\nt, d = np.trace(A), np.linalg.det(A)\nI = np.eye(2)\nprint(np.round(A @ A - t*A + d*I, 9))\nprint((A - t*I) / -d)\nprint(np.linalg.inv(A))",
+   "note": "p(A) = 0, and (tr A · I − A)/det A is the inverse.",
+   "out": "[[-0.  0.]\n [ 0. -0.]]\n[[-2.   1. ]\n [ 1.5 -0.5]]\n[[-2.   1. ]\n [ 1.5 -0.5]]"
   }
  ],
  "cuts": {

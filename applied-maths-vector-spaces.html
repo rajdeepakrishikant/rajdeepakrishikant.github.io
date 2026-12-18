@@ -262,7 +262,7 @@
     .toc button:hover { background: var(--golds); }
     .toc .tl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .toc .dl { flex: 1; border-bottom: 1px dotted #8A7A55; transform: translateY(-0.2em); min-width: 1em; }
-    .toc .tp { color: var(--ink2); font-weight: 700; min-width: 1.4em; text-align: right; }
+    .toc .tp { color: var(--ink2); font-weight: 700; min-width: 1.4em; text-align: right; flex: none; }
     .toc .tk { width: 0.9em; color: var(--goldd); font-weight: 800; flex: none; }
     .toc .tn { min-width: 2.1em; color: var(--ink2); font-weight: 600; flex: none; }
     .toc-ch button { font-weight: 800; font-size: 1.02em; margin-top: 0.3em; }
@@ -300,7 +300,7 @@
   </header>
 
   <div class="book-topbar">
-    <div class="crumb"><a href="teaching.html">Teaching</a> <span class="hide-s">&rsaquo; <a href="applied-maths.html#contents">Applied Computational Mathematics</a></span> &rsaquo; <b>Chapter 2: Vector Spaces and Linear Transformations</b></div>
+    <div class="crumb"><a href="teaching.html">Teaching</a> <span class="hide-s">&rsaquo; <a href="applied-maths.html#contents">Applied Computational Mathematics</a></span> &rsaquo; <b>Chapter 3: Vector Spaces and Linear Transformations</b></div>
     <div class="book-ctrls">
       <button class="bk-btn" id="btnToc" aria-label="Go to chapter contents">Contents</button>
       <button class="bk-btn" id="btnPrev" aria-label="Previous page">&larr;</button>
@@ -313,10 +313,10 @@
   <p class="rot-tip">Turn your phone upright to see a whole page.</p>
   <div id="bookWrap"><div id="book"></div></div>
 
-<script src="assets/js/acm-book.js?v=552daeedfe"></script>
-<script src="assets/js/acm-x/ch2.js?v=7226a2ca63"></script>
+<script src="assets/js/acm-book.js?v=39a548f7e7"></script>
+<script src="assets/js/acm-x/ch3.js?v=d0a4f20d38"></script>
 <script src="assets/js/intmath-3d.js?v=67c92d751d"></script>
-<script src="assets/js/intmath-x.js?v=b278d7fc82"></script>
+<script src="assets/js/intmath-x.js?v=38f5b5fbdb"></script>
 <script>
 (() => {
 'use strict';
@@ -338,7 +338,7 @@ const inA = m => !!(m & 1), inB = m => !!(m & 2), inC = m => !!(m & 4);
 const ANS = 'rgba(245,190,70,0.55)', STEP = 'rgba(96,165,250,0.28)', CUT = 'rgba(244,63,94,0.18)';
 const randSub = (pool, p) => pool.filter(() => Math.random() < p);
 
-const STORE = 'acmCh2';
+const STORE = 'acmCh3';
 let progress;
 try { progress = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { progress = {}; }
 progress.goals = progress.goals || {}; progress.visited = progress.visited || {};
@@ -463,7 +463,7 @@ function plane(xr, yr, H = 250) {
 
 
 /* =====================================================================
-   Chapter 2 — Vector Spaces and Linear Transformations
+   Chapter 3 — Vector Spaces and Linear Transformations
    ===================================================================== */
 document.head.insertAdjacentHTML('beforeend', `<style>
   .ptab { border-collapse: collapse; margin: 0.3em auto 0.2em; }
@@ -836,7 +836,6 @@ document.head.insertAdjacentHTML('beforeend', `<style>
   .lec .pl::after { content: ''; border-style: solid; border-width: 0.6em 0 0.6em 1em; border-color: transparent transparent transparent #fff; margin-left: 0.2em; }
   .lec:hover .pl { background: #BE123C; }
   .lec iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .lecs { display: grid; grid-template-columns: 1fr 1fr; gap: 0 0.7em; } .lecs .lec-c { font-size: 0.74em; }
   .lec-c { font-size: 0.8em; color: var(--ink2); text-align: center; margin: -0.3em 0 0.5em; }
   .mx { display: inline-grid; grid-template-columns: repeat(var(--c, 2), auto); gap: 0 0.55em; border-left: 1.5px solid currentColor; border-right: 1.5px solid currentColor; border-radius: 0.35em; padding: 0 0.35em; vertical-align: middle; font-family: var(--math); text-align: center; line-height: 1.25; margin: 0.1em 0; }
   .mxin { display: inline-grid; grid-template-columns: repeat(var(--c, 2), auto); gap: 0.15em 0.25em; border-left: 1.5px solid #334155; border-right: 1.5px solid #334155; border-radius: 0.35em; padding: 0.1em 0.3em; vertical-align: middle; }
@@ -857,6 +856,8 @@ const rng = (key, min, max, step, val, title) => `<input type="range" class="rng
 const setR = (el, key, v) => { const r = el.querySelector(`[data-s="${key}"]`); if (r) r.value = v; };
 const numIn = (key, val, title, step = 1) => `<input type="number" class="ni" data-n="${key}" value="${val}" step="${step}" title="${title}" aria-label="${title}">`;
 /* a value as a short fraction when it is one (1/2, −3/4), else to 2 places */
+/* a coefficient in front of a symbol: '' for 1, '−' for −1, fractions in brackets */
+const pc = v => (v === 1 ? '' : v === -1 ? '−' : /\//.test(fr(v)) ? `(${fr(v)})` : fr(v));
 const fr = v => { if (!Number.isFinite(v)) return '—'; for (let q = 1; q <= 12; q++) { const p = Math.round(v * q); if (Math.abs(v - p / q) < 1e-9) return q === 1 ? neg(p) : `${p < 0 ? '−' : ''}${Math.abs(p)}/${q}`; } return n2(v); };
 /* a matrix in running text, entries row by row: MX(3, 3, 2, 5); MXc(3, …) for 3 columns */
 const MXc = (c, ...v) => `<span class="mx" style="--c:${c}">${v.map(x => `<span>${typeof x === 'number' ? fr(x) : x}</span>`).join('')}</span>`;
@@ -866,8 +867,8 @@ const ANSB = s => `<span class="ans">${s}</span>`;
 const CHK = '<span class="chk">✓</span>';
 /* section questions written with the answer first: move it to a fixed, varied place */
 const mixQuick = S => S.forEach((s, i) => { const q = s.quick, r = (i * 3 + 2) % 4; if (q && q.a === 0 && r) { q.o = q.o.slice(-r).concat(q.o.slice(0, -r)); q.a = r; } });
-/* the author's lectures for a chapter: none, one, or two side by side */
-const lectures = L => (!L.length ? '' : L.length === 1 ? lecture(...L[0]) : `<div class="lecs">${L.map(q => `<div>${lecture(...q)}</div>`).join('')}</div>`);
+/* the author's lectures for a chapter: none or one on the opener (a second gets its own page: OPENER2) */
+const lectures = L => L.map(q => lecture(...q)).join('');
 /* a lecture video: a picture until it is clicked, so that nothing loads before the reader asks */
 function lecture(id, cap) {
   return `<button class="lec" data-yt="${id}" title="Play the lecture" aria-label="Play the lecture: ${cap}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span class="pl"></span></button><div class="lec-c">${cap}</div>`;
@@ -993,8 +994,33 @@ const mxShow = (A, bar) => `<span class="mx" style="--c:${A[0].length}">${A.map(
 function readMx(el, key, A, lo = -9, hi = 9) { el.addEventListener('input', e => { const n = e.target.closest(`[data-n^="${key}"]`); if (!n || n.value === '' || n.value === '-') return; const [i, j] = n.dataset.n.slice(key.length).split('').map(Number); if (A[i] && j < A[i].length) { A[i][j] = clamp(+n.value, lo, hi); el.dispatchEvent(new CustomEvent('mx')); } }); }
 const putMx = (el, key, A) => A.forEach((r, i) => r.forEach((v, j) => { const n = el.querySelector(`[data-n="${key}${i}${j}"]`); if (n) n.value = v; }));
 
+/* ---------- plots against t, slope fields, ODE steps (Chapters 4, 7–9) ---------- */
+/* one RK4 run of y' = F(t, y) for a vector y; returns the points [t, ...y] */
+function rk4(F, y0, t0, t1, n) {
+  const h = (t1 - t0) / n, out = [[t0, ...y0]]; let y = y0.slice(), t = t0;
+  for (let i = 0; i < n; i++) {
+    const k1 = F(t, y), k2 = F(t + h / 2, y.map((v, j) => v + h / 2 * k1[j])), k3 = F(t + h / 2, y.map((v, j) => v + h / 2 * k2[j])), k4 = F(t + h, y.map((v, j) => v + h * k3[j]));
+    y = y.map((v, j) => v + h / 6 * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j])); t += h;
+    if (!y.every(Number.isFinite)) break; out.push([t, ...y]);
+  }
+  return out;
+}
+/* a plot box: x in [a, b], y in [c, d] inside W × H with margins */
+function box2(W, H, a, b, c, d, m = 26) { return { X: x => m + (x - a) / (b - a) * (W - m - 8), Y: y => H - m + 4 - (y - c) / (d - c) * (H - m - 8), a, b, c, d, W, H, m }; }
+function axes2(B, xl = 't', yl = 'y') {
+  const y0 = B.c <= 0 && B.d >= 0 ? B.Y(0) : B.Y(B.c), x0 = B.a <= 0 && B.b >= 0 ? B.X(0) : B.X(B.a);
+  return `<line x1="${B.X(B.a)}" y1="${y0}" x2="${B.X(B.b)}" y2="${y0}" stroke="#94A3B8"/><line x1="${x0}" y1="${B.Y(B.c)}" x2="${x0}" y2="${B.Y(B.d)}" stroke="#94A3B8"/>` + TX(B.X(B.b) - 2, y0 - 6, xl, '#64748B', 12, 'end') + TX(x0 + 6, B.Y(B.d) + 10, yl, '#64748B', 12, 'start');
+}
+const curve2 = (B, pts, col, w = 2, dash) => `<path d="${pts.map((p, i) => `${i ? 'L' : 'M'}${B.X(p[0]).toFixed(1)} ${B.Y(clamp(p[1], B.c - 1e3, B.d + 1e3)).toFixed(1)}`).join('')}" fill="none" stroke="${col}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
+function slopeField(P, f, R, n = 15, col = '#94A3B8') {
+  let s = ''; const L = R / n * 0.75;
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const x = -R + 2 * R * (i + 0.5) / n, y = -R + 2 * R * (j + 0.5) / n, m = f(x, y); if (!Number.isFinite(m)) continue; const k = L / Math.hypot(1, m); s += `<path d="M${P.X(x - k).toFixed(1)} ${P.Y(y - k * m).toFixed(1)}L${P.X(x + k).toFixed(1)} ${P.Y(y + k * m).toFixed(1)}" stroke="${col}" stroke-width="1.2" stroke-linecap="round"/>`; }
+  return s;
+}
+function quiverP(P, F, R, n, col = '#CBD5E1') { let s = ''; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const x = -R + 2 * R * (i + 0.5) / n, y = -R + 2 * R * (j + 0.5) / n, v = F(x, y), m = Math.hypot(...v); if (m < 1e-9) continue; const k = R / n * 0.7 / m; s += arrowTo(P.X(x), P.Y(y), P.X(x + v[0] * k), P.Y(y + v[1] * k), col, 1, 4); } return s; }
+
 /* =====================================================================
-   Chapter 2 — Vector Spaces and Linear Transformations: figures
+   Chapter 3 — Vector Spaces and Linear Transformations: figures
    ===================================================================== */
 const FIGS = {
   sub: h => {
@@ -1002,14 +1028,14 @@ const FIGS = {
     let s = axes3(C, 3.4) + poly3(C, planeIn([0, 0, 1], 0, 2.6), '#93C5FD', 0.35, '#60A5FA') + poly3(C, planeIn([0, 0, 1], 1.6, 2.6), '#FCD34D', 0.3, '#F59E0B');
     s += pt3(C, [0, 0, 0], '#0F172A', 4) + arr3(C, [0, 0, 1.6], [1.6, 0, 1.6], '#B45309', 2) + arr3(C, [0, 0, 1.6], [0, 1.8, 1.6], '#B45309', 2);
     h.innerHTML = `<svg viewBox="0 0 400 150" class="pl md" role="img" aria-label="the plane z = 0 through the origin and the plane z = 1.6 above it">${s}</svg>
-      <div class="figcap"><b>Fig. 2.1</b> The plane ${M('z = 0')} (blue) is a subspace. The plane ${M('z = 1.6')} (gold) is not: it misses ${M('0')}, and the sum of two of its vectors has ${M('z = 3.2')}.</div>`;
+      <div class="figcap"><b>Fig. 3.1</b> The plane ${M('z = 0')} (blue) is a subspace. The plane ${M('z = 1.6')} (gold) is not: it misses ${M('0')}, and the sum of two of its vectors has ${M('z = 3.2')}.</div>`;
   },
   span: h => {
     const C = View3D.cam({ az: 30, el: 22, u: 26, cx: 200, cy: 82 }), a = [2, 0, 0], b = [0, 2, 1], c = [2, 2, 1];
     let s = axes3(C, 3) + poly3(C, planeIn(cross(a, b), 0, 2.6), '#93C5FD', 0.3, '#60A5FA');
     s += arr3(C, [0, 0, 0], a, '#0F766E', 2.4, 'v₁') + arr3(C, [0, 0, 0], b, '#1E3A8A', 2.4, 'v₂') + arr3(C, [0, 0, 0], c, '#BE123C', 2.4, 'v₃ = v₁ + v₂');
     h.innerHTML = `<svg viewBox="0 0 400 160" class="pl md" role="img" aria-label="v1 and v2 span a plane; v3 = v1 + v2 lies in the same plane">${s}</svg>
-      <div class="figcap"><b>Fig. 2.2</b> ${M('v<sub>1</sub>, v<sub>2</sub>')} span a plane. ${M('v<sub>3</sub> = v<sub>1</sub> + v<sub>2</sub>')} adds nothing new: the three are dependent, and their span is still that plane.</div>`;
+      <div class="figcap"><b>Fig. 3.2</b> ${M('v<sub>1</sub>, v<sub>2</sub>')} span a plane. ${M('v<sub>3</sub> = v<sub>1</sub> + v<sub>2</sub>')} adds nothing new: the three are dependent, and their span is still that plane.</div>`;
   },
   coords: h => {
     const P = pl2(3.4, 210, 8, 1, 1.2), b1 = [2, 1], b2 = [-1, 1], p = [3, 3];
@@ -1018,7 +1044,7 @@ const FIGS = {
     s += arr2(P, [0, 0], b1, '#0F766E', 2.4, 'b₁') + arr2(P, [0, 0], b2, '#1E3A8A', 2.4, 'b₂') + pt2(P, p, '#BE123C', 5);
     h.innerHTML = `<div class="row c" style="gap:.8em;flex-wrap:nowrap"><svg viewBox="0 0 210 210" class="pl md" role="img" aria-label="the point (3, 3) on the standard grid and on the grid of b1 = (2, 1), b2 = (−1, 1)">${s}</svg>
       <div style="font-size:.92em">${M('p = (3, 3)')}<br>${M('= 2b<sub>1</sub> + 1b<sub>2</sub>')}<br>${M('[p]<sub>B</sub> = (2, 1)')}</div></div>
-      <div class="figcap"><b>Fig. 2.3</b> One point, two sets of coordinates: ${M('(3, 3)')} on the square grid, ${M('(2, 1)')} on the grid of ${M('b<sub>1</sub> = (2, 1)')}, ${M('b<sub>2</sub> = (−1, 1)')}.</div>`;
+      <div class="figcap"><b>Fig. 3.3</b> One point, two sets of coordinates: ${M('(3, 3)')} on the square grid, ${M('(2, 1)')} on the grid of ${M('b<sub>1</sub> = (2, 1)')}, ${M('b<sub>2</sub> = (−1, 1)')}.</div>`;
   },
   kerim: h => {
     let s = `<ellipse cx="80" cy="54" rx="66" ry="44" fill="#F1F5FD" stroke="#1E3A8A"/><ellipse cx="320" cy="54" rx="66" ry="44" fill="#FFFCF4" stroke="#B45309"/>`;
@@ -1026,26 +1052,26 @@ const FIGS = {
     s += arrowTo(100, 62, 316, 76, '#BE123C', 1.4) + `<circle cx="318" cy="76" r="3" fill="#BE123C"/>` + TX(330, 86, '0', '#BE123C', 12) + arrowTo(110, 34, 300, 40, '#334155', 1.4) + TX(200, 26, 'T', '#334155', 13);
     s += TX(80, 104, 'Rⁿ', '#1E3A8A', 13) + TX(320, 104, 'Rᵐ', '#B45309', 13);
     h.innerHTML = `<svg viewBox="0 0 400 110" class="pl sm" role="img" aria-label="T sends its kernel to 0 and the whole space onto its image">${s}</svg>
-      <div class="figcap"><b>Fig. 2.4</b> The kernel is everything ${M('T')} sends to ${M('0')}; the image is everything it reaches. What the kernel loses, the image lacks: ${M('dim ker + dim im = n')}.</div>`;
+      <div class="figcap"><b>Fig. 3.4</b> The kernel is everything ${M('T')} sends to ${M('0')}; the image is everything it reaches. What the kernel loses, the image lacks: ${M('dim ker + dim im = n')}.</div>`;
   },
   gs: h => {
     const P = pl2(2.3, 220, 8, 1.2, 1.1), a1 = [2, 0], a2 = [1.4, 1.6], pr = [1.4, 0];
     let s = grid2(P, 1) + `<path d="${path2(P, [a2, pr])}" stroke="#94A3B8" stroke-dasharray="4 3"/>` + `<path d="${path2(P, [[1.4, 0.18], [1.22, 0.18], [1.22, 0]])}" fill="none" stroke="#94A3B8"/>`;
     s += arr2(P, [0, 0], a1, '#0F766E', 2.4, 'a₁') + arr2(P, [0, 0], a2, '#1E3A8A', 2.4, 'a₂') + arr2(P, [0, 0], pr, '#B45309', 2, '') + arr2(P, [0, 0], [0, 1.6], '#BE123C', 2.6, 'a₂ − proj');
     h.innerHTML = `<svg viewBox="0 0 220 220" class="pl md" role="img" aria-label="a2 minus its projection on a1 is perpendicular to a1">${s}</svg>
-      <div class="figcap"><b>Fig. 2.5</b> Gram–Schmidt: subtract from ${M('a<sub>2</sub>')} its shadow on ${M('a<sub>1</sub>')} (gold). What is left is perpendicular to ${M('a<sub>1</sub>')}.</div>`;
+      <div class="figcap"><b>Fig. 3.5</b> Gram–Schmidt: subtract from ${M('a<sub>2</sub>')} its shadow on ${M('a<sub>1</sub>')} (gold). What is left is perpendicular to ${M('a<sub>1</sub>')}.</div>`;
   },
   ls: h => {
     const P = pl2(2.6, 220, 8, 0, 0.6), D = [[-2, -1], [-1, 0], [0, 0.5], [1, 1.5], [2, 1.5]], m = 0.65, c = 0.5;
     let s = grid2(P, 1) + `<path d="${path2(P, [[-3, c - 3 * m], [3, c + 3 * m]])}" stroke="#0F766E" stroke-width="2"/>`;
     D.forEach(([x, y]) => { s += `<path d="${path2(P, [[x, y], [x, m * x + c]])}" stroke="#BE123C" stroke-width="1.4"/>` + pt2(P, [x, y], '#1E3A8A', 4); });
     h.innerHTML = `<svg viewBox="0 0 220 220" class="pl md" role="img" aria-label="five points, the least-squares line and the vertical errors">${s}</svg>
-      <div class="figcap"><b>Fig. 2.6</b> The least-squares line ${M('y = 0.65x + 0.5')} makes the sum of the squared red errors as small as possible.</div>`;
+      <div class="figcap"><b>Fig. 3.6</b> The least-squares line ${M('y = 0.65x + 0.5')} makes the sum of the squared red errors as small as possible.</div>`;
   },
 };
 
 /* =====================================================================
-   Chapter 2 — Vector Spaces and Linear Transformations: activities
+   Chapter 3 — Vector Spaces and Linear Transformations: activities
    ===================================================================== */
 /* a basis of the null space of A (rows) */
 function nullBasis(A) {
@@ -1279,7 +1305,7 @@ function simLS(el) {
 const sameM = (A, B) => A.every((r, i) => r.every((v, j) => near(v, B[i][j], 1e-9)));
 
 /* =====================================================================
-   Chapter 2 — Vector Spaces and Linear Transformations: exercise and content
+   Chapter 3 — Vector Spaces and Linear Transformations: exercise and content
    ===================================================================== */
 const EXERCISE = [
   [ /* subspaces, span, independence */
@@ -1306,37 +1332,37 @@ const EXERCISE = [
 ];
 
 const sections = [
-  { n: '2.1', t: 'Vector Spaces and Subspaces', toc: 'Vector spaces and subspaces', fig: 'sub',
+  { n: '3.1', t: 'Vector Spaces and Subspaces', toc: 'Vector spaces and subspaces', fig: 'sub',
     left: `<div class="def"><p>A <b>vector space</b> is a set where vectors can be added and multiplied by numbers, with the usual rules: ${M('R<sup>n</sup>')}, polynomials, matrices, functions, the solutions of ${M('Ax = 0')}.</p><p>A <b>subspace</b> is a non-empty subset closed under addition and scalar multiplication. It always contains ${M('0')}.</p></div>
       <div data-fig></div>
       <div class="use"><b>In use.</b> Images and sound clips are vectors: mixing and scaling them are the vector operations.</div>`,
     quick: { q: `Which of these is a subspace of ${M('R<sup>3</sup>')}?`, o: ['the plane x = 2y', 'the plane x = 2', 'the unit sphere', 'the first octant'], a: 0, w: 'Only it passes through 0 and is closed.' },
     sim: simSub },
-  { n: '2.2', t: 'Span and Linear Independence', toc: 'Span and linear independence', fig: 'span',
+  { n: '3.2', t: 'Span and Linear Independence', toc: 'Span and linear independence', fig: 'span',
     left: `<div class="def"><p>The <b>span</b> of ${M('v<sub>1</sub>, …, v<sub>k</sub>')} is the set of all combinations ${M('c<sub>1</sub>v<sub>1</sub> + ⋯ + c<sub>k</sub>v<sub>k</sub>')}: the smallest subspace containing them.</p><p>They are <b>independent</b> if ${M('c<sub>1</sub>v<sub>1</sub> + ⋯ + c<sub>k</sub>v<sub>k</sub> = 0')} forces every ${M('c<sub>i</sub> = 0')}; otherwise one is a combination of the others.</p></div>
       <div data-fig></div>
       <p class="note">Test: put them in the columns of a matrix. Independent ⇔ rank ${M('= k')}.</p>`,
     quick: { q: `Four vectors in ${M('R<sup>3</sup>')} are`, o: ['always dependent', 'always independent', 'independent if non-zero', 'a basis'], a: 0, w: 'Rank ≤ 3 < 4.' },
     sim: simSpan },
-  { n: '2.3', t: 'Basis, Dimension and Coordinates', toc: 'Basis, dimension and coordinates', fig: 'coords',
+  { n: '3.3', t: 'Basis, Dimension and Coordinates', toc: 'Basis, dimension and coordinates', fig: 'coords',
     left: `<div class="def"><p>A <b>basis</b> of ${M('V')} is an independent set that spans ${M('V')}. All bases have the same size, the <b>dimension</b>.</p><p>Each ${M('v')} is ${M('c<sub>1</sub>b<sub>1</sub> + ⋯ + c<sub>n</sub>b<sub>n</sub>')} in exactly one way; ${M('[v]<sub>B</sub> = (c<sub>1</sub>, …, c<sub>n</sub>)')} are its <b>coordinates</b>.</p></div>
       <div data-fig></div>
       <div class="use"><b>In use.</b> JPEG stores an image in a cosine basis, where most coordinates are nearly 0.</div>`,
     quick: { q: `The dimension of the ${M('2 × 2')} matrices is`, o: ['4', '2', '1', '8'], a: 0, w: 'Basis: the four matrices with a single 1.' },
     sim: simBasis },
-  { n: '2.4', t: 'Linear Transformations, Kernel and Image', toc: 'Linear transformations, kernel and image', fig: 'kerim',
+  { n: '3.4', t: 'Linear Transformations, Kernel and Image', toc: 'Linear transformations, kernel and image', fig: 'kerim',
     left: `<div class="def"><p>${M('T : V → W')} is <b>linear</b> if ${M('T(u + v) = Tu + Tv')} and ${M('T(cu) = cTu')}. With bases chosen, every linear ${M('T')} is a matrix.</p><p><b>Kernel</b> ${M('ker T = {v : Tv = 0}')}; <b>image</b> ${M('im T = {Tv}')}.</p></div>
       ${res(`<b>Rank–nullity.</b> For ${M('T : R<sup>n</sup> → R<sup>m</sup>')}, ${M('dim ker T + dim im T = n')}.`, `<p>In echelon form, the pivot columns give the image (rank ${M('r')}); each of the ${M('n − r')} free columns gives one kernel vector.</p>`)}
       <div data-fig></div>`,
     quick: { q: `${M('T : R<sup>5</sup> → R<sup>3</sup>')} is onto. Its kernel has dimension`, o: ['2', '3', '5', '0'], a: 0, w: '5 − 3.' },
     sim: simKer },
-  { n: '2.5', t: 'Orthogonality and Gram–Schmidt', toc: 'Orthogonality and Gram–Schmidt', fig: 'gs',
+  { n: '3.5', t: 'Orthogonality and Gram–Schmidt', toc: 'Orthogonality and Gram–Schmidt', fig: 'gs',
     left: `<div class="def"><p>${M('u, v')} are <b>orthogonal</b> if ${M('u · v = 0')}. An <b>orthonormal</b> basis ${M('q<sub>1</sub>, …, q<sub>n</sub>')} has ${M('q<sub>i</sub> · q<sub>j</sub> = 0')} (${M('i ≠ j')}), ${M('|q<sub>i</sub>| = 1')}; then ${M('v = (v · q<sub>1</sub>)q<sub>1</sub> + ⋯ + (v · q<sub>n</sub>)q<sub>n</sub>')}.</p><p><b>Gram–Schmidt</b>: from each ${M('a<sub>k</sub>')} subtract its projections on ${M('q<sub>1</sub>, …, q<sub>k−1</sub>')}, then normalize.</p></div>
       <div data-fig></div>
       <div class="use"><b>In use.</b> Gram–Schmidt gives ${M('A = QR')}, the stable way computers do least squares.</div>`,
     quick: { q: `For an orthonormal basis, the coordinate of ${M('v')} along ${M('q<sub>2</sub>')} is`, o: ['v · q₂', '|v|', 'v · q₁', '1'], a: 0, w: 'Dot with q₂; the others vanish.' },
     sim: simGS },
-  { n: '2.6', t: 'Projections and Least Squares', toc: 'Projections and least squares', fig: 'ls',
+  { n: '3.6', t: 'Projections and Least Squares', toc: 'Projections and least squares', fig: 'ls',
     left: `<div class="def"><p>If ${M('Ax = b')} has no solution, choose ${M('x̂')} with ${M('|b − Ax̂|')} smallest: ${M('Ax̂')} is the projection of ${M('b')} on the column space, and the error is perpendicular to the columns:</p><p style="text-align:center">${M('A<sup>T</sup>A x̂ = A<sup>T</sup>b')} &nbsp;(the normal equations).</p></div>
       <div data-fig></div>
       <div class="use"><b>In use.</b> Linear regression; GPS fixes from many satellites.</div>`,
@@ -1356,7 +1382,7 @@ const summaryHTML = `<h2 class="pt">Summary</h2>
     <li>Least squares: ${M('A<sup>T</sup>Ax̂ = A<sup>T</sup>b')}; the error is perpendicular to the column space.</li>
   </ul>`;
 
-const OPENER = `<div class="opener"><div class="op-k">Chapter 2</div><div class="op-t" style="font-size:2.1em">Vector Spaces and Linear Transformations</div>
+const OPENER = `<div class="opener"><div class="op-k">Chapter 3</div><div class="op-t" style="font-size:2.1em">Vector Spaces and Linear Transformations</div>
     ${lectures([])}
     <p class="op-p">Arrows, polynomials and images can all be added and scaled. What they share: span, basis, dimension, linear maps, and the best answer when no exact one exists.</p></div>`;
 const SEC_GOALS = { 0: ['s1', 's2', 's3'], 1: ['i1', 'i2', 'i3'], 2: ['c1', 'c2', 'c3'], 3: ['k1', 'k2', 'k3'], 4: ['g1', 'g2', 'g3'], 5: ['l1', 'l2', 'l3'] };
@@ -1396,15 +1422,15 @@ pages.forEach((p, i) => {
   inner.className = 'page-in';
   const isLeft = i % 2 === 0;
   let rh = '<span>&nbsp;</span>';
-  if (p.kind === 'concept' || p.kind === 'explore') rh = isLeft ? '<span>Chapter 2 · Vector Spaces and Linear Transformations</span><span></span>' : `<span></span><span>${p.s.n} ${p.s.t}</span>`;
-  else if (p.kind === 'summary' || p.kind === 'ex' || p.kind === 'x') rh = isLeft ? '<span>Chapter 2 · Vector Spaces and Linear Transformations</span><span></span>' : `<span></span><span>${XB.head(p)}</span>`;
+  if (p.kind === 'concept' || p.kind === 'explore') rh = isLeft ? '<span>Chapter 3 · Vector Spaces and Linear Transformations</span><span></span>' : `<span></span><span>${p.s.n} ${p.s.t}</span>`;
+  else if (p.kind === 'summary' || p.kind === 'ex' || p.kind === 'x') rh = isLeft ? '<span>Chapter 3 · Vector Spaces and Linear Transformations</span><span></span>' : `<span></span><span>${XB.head(p)}</span>`;
   inner.innerHTML = `<div class="rh">${rh}</div><div class="pbody"></div><div class="pfoot">${XB.foot(i, pages.length)}${XB.base + i + 1}</div>`;
   const body = inner.querySelector('.pbody');
   page.appendChild(inner);
   book.appendChild(page);
 
   if (p.kind === 'toc') {
-    body.innerHTML = XB.toc(sections, pages, 2, "Vector Spaces and Linear Transformations");
+    body.innerHTML = XB.toc(sections, pages, 3, "Vector Spaces and Linear Transformations");
   } else if (p.kind === 'opener') {
     body.innerHTML = OPENER;
   } else if (p.kind === 'opener2') {
@@ -1430,7 +1456,7 @@ pages.forEach((p, i) => {
 });
 
 const pageEls = [...book.querySelectorAll('.page')];
-window.bookNav = { kind: 'chapter', ch: '2', title: "Vector Spaces and Linear Transformations", pageEls, kinds: pages.map(p => p.kind + (p.kind === 'ex' ? p.part : '')), xt: pages.map(p => p.t || ''), marks: XB.marks(pages), secs: sections.map(s => [s.n, s.t]) };
+window.bookNav = { kind: 'chapter', ch: '3', title: "Vector Spaces and Linear Transformations", pageEls, kinds: pages.map(p => p.kind + (p.kind === 'ex' ? p.part : '')), xt: pages.map(p => p.t || ''), marks: XB.marks(pages), secs: sections.map(s => [s.n, s.t]) };
 const secGoals = SEC_GOALS;
 refreshContents = () => {
   sections.forEach((s, k) => {

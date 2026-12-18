@@ -4,268 +4,268 @@ window.INTMATH_X = {
  "mix": true,
  "ready": {
   "know": [
-   "Partial derivatives and the gradient (Chapter 3)",
-   "Double and triple integrals (Chapter 4)",
-   "Parametrized curves"
+   "Definite integrals and substitution",
+   "Polar coordinates",
+   "Determinants of 2 × 2 matrices"
   ],
   "q": [
    [
-    "∇ of $x^{2}y$ is",
+    "$∫_{0}^{1} x^{2} dx$ is",
     [
-     "(2xy, 2x)",
-     "(x², 2xy)",
-     "(2xy, x²)",
-     "(2x, 1)"
+     "1/2",
+     "1",
+     "2/3",
+     "1/3"
     ],
-    2,
-    "Partial derivatives."
+    3,
+    "x³/3."
    ],
    [
-    "$r(t) = (cos t, sin t)$ has $r′(t)$ =",
+    "The point with r = 2, θ = π/2 is",
     [
-     "(−cos t, −sin t)",
-     "(−sin t, cos t)",
-     "(sin t, −cos t)",
-     "(cos t, sin t)"
+     "(0, −2)",
+     "(0, 2)",
+     "(2, 0)",
+     "(2, 2)"
     ],
     1,
-    "Differentiate each part."
+    "(r cos θ, r sin θ)."
    ],
    [
-    "$∫_{0}^{2π} sin^{2} t dt$ is",
+    "$∫_{0}^{1} 2x e^{x^{2}} dx$ is",
     [
-     "π",
-     "2π",
-     "0",
-     "1"
+     "e − 1",
+     "e",
+     "1",
+     "2e"
     ],
     0,
-    "Average ½ over 2π."
+    "u = x²."
    ]
   ]
  },
  "origin": {
   "h": [
-   "Green published his theorem in 1828 in a self-printed essay on electricity; Gauss proved the divergence theorem for gravitation (1813), Ostrogradsky in general (1826).",
-   "Stokes set his theorem as a Cambridge exam question in 1854; Gibbs and Heaviside wrote div and curl in the 1880s to shorten Maxwell’s equations."
+   "Cavalieri (1635) compared volumes by their slices; Euler wrote double integrals and changed variables in them around 1769.",
+   "Fubini (1907) proved when the order may be swapped; Euler defined the Gamma function in 1729 to extend the factorial."
   ],
   "use": [
-   "Electromagnetism: Maxwell’s four equations are statements about div and curl.",
-   "Computational fluid dynamics: finite-volume methods balance fluxes through cell faces, Gauss cell by cell.",
-   "Computer graphics: divergence-free velocity fields make smoke and water look right."
+   "Probability: P(X, Y in R) = ∬ joint density; the normal distribution’s constant √(2π) comes from the Gaussian integral.",
+   "Mechanics: mass, centre of mass, moment of inertia.",
+   "Graphics: rendering integrates light over areas and solid angles."
   ]
  },
  "watch": [
   [
-   "Work does not depend on direction",
-   "Reversing the path changes the sign."
+   "$dA = dr dθ$ in polar coordinates",
+   "dA = r dr dθ."
   ],
   [
-   "$P_{y} = Q_{x}$ always means conservative",
-   "Only on regions without holes; (−y, x)/(x² + y²) fails round 0."
+   "Swap the order by swapping the limits",
+   "Redraw the region and read new limits."
   ],
   [
-   "div F is a vector",
-   "It is a number; curl F is the vector."
+   "The inner limits are numbers",
+   "They may depend on the outer variable."
   ],
   [
-   "Green’s theorem for any orientation",
-   "The boundary runs anticlockwise, region on the left."
+   "$|J|$ may be negative",
+   "Use the absolute value of the determinant."
   ],
   [
-   "Flux needs n of any length",
-   "n must be a unit normal (or use $r_{u} × r_{v} du dv$)."
+   "$Γ(n) = n!$",
+   "Γ(n) = (n − 1)!."
   ],
   [
-   "∇ · and ∇ × commute with everything",
-   "curl ∇φ = 0 and div curl F = 0, but div ∇φ = Δφ, the Laplacian."
+   "$∫e^{−x^{2}} dx$ has an elementary antiderivative",
+   "It does not; only the total over R is known exactly: √π."
   ]
  ],
  "more": [
   {
-   "t": "The Laplacian",
-   "p": "$Δφ = div ∇φ = φ_{xx} + φ_{yy} + φ_{zz}$. Steady temperature, electrostatic potential away from charges, and ideal flow all satisfy $Δφ = 0$. Its solutions, harmonic functions, have no local maxima inside a region.",
-   "e": "φ = x² − y² is harmonic: 2 − 2 = 0."
+   "t": "Monte Carlo integration",
+   "p": "Pick N random points in a box; the fraction falling in R, times the box’s volume, estimates the volume of R. The error shrinks like $1/√N$ in any dimension, which is why it wins in high dimensions.",
+   "e": "Points in the square [−1, 1]²: the fraction inside the unit disc tends to π/4."
   },
   {
-   "t": "Surface integrals in practice",
-   "p": "For a surface r(u, v), $n dS = (r_{u} × r_{v}) du dv$. For a graph z = g(x, y), upward: $n dS = (−g_{x}, −g_{y}, 1) dx dy$.",
-   "e": "Flux of (0, 0, z) up through z = 1 − x² − y² over the unit disc is π/2."
+   "t": "Centre of mass",
+   "p": "For a plate R with density δ: mass $m = ∬δ dA$, $x̄ = ∬xδ dA/m$, $ȳ = ∬yδ dA/m$. For a uniform half-disc of radius a, $ȳ = 4a/3π$.",
+   "e": "The half-disc of radius 3 balances at height 4/π ≈ 1.27."
   },
   {
-   "t": "Why Gauss gives conservation laws",
-   "p": "If ρ is a density and v a velocity, the mass in E changes only by flux through the boundary: $∂_{t}∭ρ dV = −∯ρv · n dS$. Gauss turns this into $ρ_{t} + div(ρv) = 0$ at every point: the continuity equation.",
+   "t": "The normal distribution",
+   "p": "From $∫e^{−x^{2}} dx = √π$ with $x = t/√2$: $∫e^{−t^{2}/2} dt = √(2π)$. That is the constant in the bell curve $e^{−t^{2}/2}/√(2π)$.",
    "r": [
-    "Every fluid and heat",
-    "solver starts here."
+    "The total probability",
+    "must be 1."
    ]
   }
  ],
  "mcq": [
   [
-   "curl of $(−y, x, 0)$ is",
+   "$∫_{0}^{1}∫_{0}^{2} xy dy dx$ is",
    [
-    "(0, 0, 0)",
-    "(0, 0, −2)",
-    "(2, 0, 0)",
-    "(0, 0, 2)"
-   ],
-   3,
-   "Q_x − P_y = 2."
-  ],
-  [
-   "div of $(x^{2}, y^{2}, z^{2})$ at (1, 1, 1) is",
-   [
-    "2",
-    "0",
-    "6",
-    "3"
-   ],
-   2,
-   "2x + 2y + 2z."
-  ],
-  [
-   "$∫_{C} ∇φ · dr$ round a closed loop is",
-   [
-    "2π",
-    "0",
-    "φ",
-    "the area"
-   ],
-   1,
-   "φ(A) − φ(A)."
-  ],
-  [
-   "$F = (2x, 3)$ has potential",
-   [
-    "x² + 3y",
-    "2x + 3y",
-    "x² + y³",
-    "2x² + 3y"
-   ],
-   0,
-   "φ_x = 2x, φ_y = 3."
-  ],
-  [
-   "$∮ (x dy − y dx)$ round the unit circle is",
-   [
-    "π",
-    "0",
-    "4π",
-    "2π"
-   ],
-   3,
-   "Twice the area."
-  ],
-  [
-   "The flux of a constant field out of a closed surface is",
-   [
-    "the volume",
-    "infinite",
-    "0",
-    "the area"
-   ],
-   2,
-   "div = 0."
-  ],
-  [
-   "Stokes relates a line integral to",
-   [
-    "a double integral of div",
-    "a surface integral of curl",
-    "a volume integral of div",
-    "a gradient"
-   ],
-   1,
-   "Circulation = flux of curl."
-  ],
-  [
-   "$div(curl F)$ is always",
-   [
-    "0",
+    "4",
     "1",
-    "curl(div F)",
-    "ΔF"
+    "2",
+    "1/2"
+   ],
+   1,
+   "(1/2)(2)."
+  ],
+  [
+   "The area of the disc via polar integral is",
+   [
+    "∫₀^a∫₀^a r dr dθ",
+    "∫₀^π∫₀^a r dr dθ",
+    "∫₀^{2π}∫₀^a r dr dθ",
+    "∫₀^{2π}∫₀^a dr dθ"
+   ],
+   2,
+   "dA = r dr dθ."
+  ],
+  [
+   "$∬_{R} 1 dA$ gives",
+   [
+    "the area of R",
+    "the volume of R",
+    "zero",
+    "the perimeter"
    ],
    0,
-   "Mixed partials cancel."
+   "Height 1."
+  ],
+  [
+   "In spherical coordinates dV is",
+   [
+    "ρ dρ dφ dθ",
+    "dρ dφ dθ",
+    "ρ² dρ dφ dθ",
+    "ρ² sin φ dρ dφ dθ"
+   ],
+   3,
+   "The Jacobian."
+  ],
+  [
+   "$x = u + v$, $y = u − v$ has |J| =",
+   [
+    "0",
+    "½",
+    "2",
+    "1"
+   ],
+   2,
+   "|−1 − 1|."
+  ],
+  [
+   "$Γ(1/2)$ is",
+   [
+    "1",
+    "√π",
+    "π",
+    "1/2"
+   ],
+   1,
+   "The Gaussian integral."
+  ],
+  [
+   "$d/dα ∫_{0}^{1} e^{αx} dx$ at α = 0 is",
+   [
+    "1",
+    "0",
+    "e",
+    "1/2"
+   ],
+   3,
+   "∫₀¹ x dx."
+  ],
+  [
+   "$∫_{0}^{∞} x^{3}e^{−x} dx$ is",
+   [
+    "6",
+    "3",
+    "24",
+    "1"
+   ],
+   0,
+   "Γ(4) = 3!."
   ]
  ],
  "think": [
   {
-   "q": "Why is a gradient field curl-free?",
-   "a": "Its curl is made of differences of mixed partials, φ_xy − φ_yx, which vanish."
+   "q": "Why does the order of integration not matter for continuous f on a rectangle?",
+   "a": "Both iterated integrals are limits of the same double sums, added row by row or column by column."
   },
   {
-   "q": "Why does reversing the path change the sign of the work?",
-   "a": "r′ reverses, so every F · r′ changes sign."
+   "q": "Why does a polar cell have area about r dr dθ?",
+   "a": "It is nearly a rectangle with radial side dr and arc r dθ."
   },
   {
-   "q": "Why does Green’s theorem give area from a boundary walk?",
-   "a": "With Q_x − P_y = 1 the double integral is the area; the boundary integral of (−y dx + x dy)/2 then equals it."
+   "q": "Why is the Jacobian an absolute value?",
+   "a": "Area is positive; a map that reverses orientation still covers the same area."
   },
   {
-   "q": "Why does an incompressible fluid have div v = 0?",
-   "a": "Whatever flows into a small volume must flow out; the net outflow, which div measures, is 0."
+   "q": "Why does squaring help with $∫e^{−x^{2}} dx$?",
+   "a": "The square is a double integral of $e^{−(x^{2}+y^{2})}$, which depends only on r; polar coordinates bring in a factor r that makes it integrable."
   }
  ],
  "hard": [
   {
-   "q": "Find $∮ (−y dx + x dy)/(x^{2} + y^{2})$ round any loop that circles the origin once anticlockwise.",
+   "q": "Find the volume common to the cylinders $x^{2} + y^{2} ≤ 1$ and $x^{2} + z^{2} ≤ 1$.",
    "s": [
-    "Shrink the loop to a small circle (Green on the ring between, where curl = 0).",
-    "On the circle the integral is 2π."
+    "Slice at x: a square of side $2√(1 − x^{2})$, area $4(1 − x^{2})$.",
+    "$∫_{−1}^{1} 4(1 − x^{2}) dx = 16/3$."
    ]
   },
   {
-   "q": "Find the flux of $F = (x, y, z)/|r|^{3}$ out of any closed surface enclosing 0.",
+   "q": "Find $∬ e^{(x−y)/(x+y)} dA$ over the triangle with vertices (0, 0), (1, 0), (0, 1).",
    "s": [
-    "div F = 0 away from 0; compare with a small sphere of radius ε by Gauss.",
-    "On it F · n = 1/ε², area 4πε²: the flux is 4π."
+    "u = x − y, v = x + y, |J| = ½: the region becomes 0 ≤ v ≤ 1, −v ≤ u ≤ v.",
+    "$½∫_{0}^{1} v(e − 1/e) dv = (e − 1/e)/4$."
    ]
   },
   {
-   "q": "Verify Stokes for F = (y, z, x) on the part of the plane x + y + z = 1 in the first octant.",
+   "q": "Show that the volume of the n-dimensional ball grows then shrinks with n: $V_{n} = π^{n/2}/Γ(n/2 + 1)$. Which n gives the largest unit ball?",
    "s": [
-    "curl F = (−1, −1, −1); n = (1, 1, 1)/√3; area √3/2: flux = −√3 · √3/2 = −3/2.",
-    "The three edges of the triangle each give −½: total −3/2."
+    "V₁ = 2, V₂ = π, V₃ = 4π/3, V₄ = π²/2 ≈ 4.93, V₅ = 8π²/15 ≈ 5.26, V₆ = π³/6 ≈ 5.17.",
+    "The largest is n = 5; then Γ grows faster than $π^{n/2}$."
    ]
   },
   {
-   "q": "Show that the work of $F = (y^{2}, 2xy)$ from (0, 0) to (1, 1) is the same along y = x and y = x³.",
+   "q": "Evaluate $∫_{0}^{1} (x^{3} − 1)/ln x dx$ with a parameter.",
    "s": [
-    "P_y = 2y = Q_x: conservative with φ = xy².",
-    "Both give φ(1, 1) − φ(0, 0) = 1."
+    "Put $F(α) = ∫_{0}^{1} (x^{α} − 1)/ln x dx$. Then $F′(α) = ∫_{0}^{1} x^{α} dx = 1/(α + 1)$ and F(0) = 0.",
+    "$F(α) = ln(α + 1)$, so the integral is ln 4."
    ]
   }
  ],
  "code": [
   {
-   "q": "div and curl with SymPy.",
-   "code": "import sympy as sp\nx, y, z = sp.symbols('x y z')\nF = sp.Matrix([x*y, y*z, z*x])\nX = (x, y, z)\ndiv = sum(sp.diff(F[i], X[i]) for i in range(3))\ncurl = sp.Matrix([\n  sp.diff(F[2], y) - sp.diff(F[1], z),\n  sp.diff(F[0], z) - sp.diff(F[2], x),\n  sp.diff(F[1], x) - sp.diff(F[0], y)])\nprint(div, list(curl))",
-   "note": "div = x + y + z, curl = (−y, −z, −x).",
-   "out": "x + y + z [-y, -z, -x]"
+   "q": "A double integral two ways, exactly.",
+   "code": "import sympy as sp\nx, y = sp.symbols('x y')\nf = x * y\nI = sp.integrate\nv1 = I(f, (y, x**2, x), (x, 0, 1))\nv2 = I(f, (x, y, sp.sqrt(y)), (y, 0, 1))\nprint(v1, v2)",
+   "note": "The inner variable comes first in the list.",
+   "out": "1/24 1/24"
   },
   {
-   "q": "A line integral by quadrature.",
-   "code": "import numpy as np\nt = np.linspace(0, 2*np.pi, 200001)\nx, y = 3*np.cos(t), 3*np.sin(t)\ndx, dy = np.gradient(x, t), np.gradient(y, t)\nw = np.trapezoid(-y*dx + x*dy, t)\nprint(round(w, 4), round(18*np.pi, 4))",
-   "note": "Twice the area of the disc of radius 3.",
-   "out": "56.5487 56.5487"
+   "q": "Monte Carlo for π.",
+   "code": "import numpy as np\nrng = np.random.default_rng(1)\nfor n in (10**3, 10**5, 10**7):\n    p = rng.uniform(-1, 1, (n, 2))\n    k = (p**2).sum(axis=1) <= 1\n    print(n, 4 * k.mean())",
+   "note": "Error about 1/√n.",
+   "out": "1000 3.104\n100000 3.14336\n10000000 3.1410108"
   },
   {
-   "q": "Gauss for (x³, y³, z³) by Monte Carlo.",
-   "code": "import numpy as np\nrng = np.random.default_rng(0)\np = rng.uniform(-1, 1, (10**6, 3))\nr2 = (p**2).sum(axis=1)\ndiv = 3 * r2 * (r2 <= 1)\nprint(round(8 * div.mean(), 3))\nprint(round(12 * np.pi / 5, 3))",
-   "note": "Volume integral of div, box volume 8.",
-   "out": "7.544\n7.54"
+   "q": "Gamma and Beta.",
+   "code": "from math import gamma, pi, sqrt\nprint(gamma(5), gamma(0.5)**2, pi)\nprint(round(gamma(3.5), 4))\nB = gamma(3) * gamma(4) / gamma(7)\nprint(B, 1/60)",
+   "note": "math.gamma is built in.",
+   "out": "24.0 3.1415926535897927 3.141592653589793\n3.3234\n0.016666666666666666 0.016666666666666666"
   }
  ],
  "cuts": {
   "flow": [
    0,
-   7,
-   14,
-   19,
-   24
+   6,
+   12,
+   17,
+   23
   ]
  }
 };

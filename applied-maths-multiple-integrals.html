@@ -262,7 +262,7 @@
     .toc button:hover { background: var(--golds); }
     .toc .tl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .toc .dl { flex: 1; border-bottom: 1px dotted #8A7A55; transform: translateY(-0.2em); min-width: 1em; }
-    .toc .tp { color: var(--ink2); font-weight: 700; min-width: 1.4em; text-align: right; }
+    .toc .tp { color: var(--ink2); font-weight: 700; min-width: 1.4em; text-align: right; flex: none; }
     .toc .tk { width: 0.9em; color: var(--goldd); font-weight: 800; flex: none; }
     .toc .tn { min-width: 2.1em; color: var(--ink2); font-weight: 600; flex: none; }
     .toc-ch button { font-weight: 800; font-size: 1.02em; margin-top: 0.3em; }
@@ -300,7 +300,7 @@
   </header>
 
   <div class="book-topbar">
-    <div class="crumb"><a href="teaching.html">Teaching</a> <span class="hide-s">&rsaquo; <a href="applied-maths.html#contents">Applied Computational Mathematics</a></span> &rsaquo; <b>Chapter 4: Multiple Integrals</b></div>
+    <div class="crumb"><a href="teaching.html">Teaching</a> <span class="hide-s">&rsaquo; <a href="applied-maths.html#contents">Applied Computational Mathematics</a></span> &rsaquo; <b>Chapter 5: Multiple Integrals</b></div>
     <div class="book-ctrls">
       <button class="bk-btn" id="btnToc" aria-label="Go to chapter contents">Contents</button>
       <button class="bk-btn" id="btnPrev" aria-label="Previous page">&larr;</button>
@@ -313,10 +313,10 @@
   <p class="rot-tip">Turn your phone upright to see a whole page.</p>
   <div id="bookWrap"><div id="book"></div></div>
 
-<script src="assets/js/acm-book.js?v=552daeedfe"></script>
-<script src="assets/js/acm-x/ch4.js?v=d975dabb4e"></script>
+<script src="assets/js/acm-book.js?v=39a548f7e7"></script>
+<script src="assets/js/acm-x/ch5.js?v=84f9016f0a"></script>
 <script src="assets/js/intmath-3d.js?v=67c92d751d"></script>
-<script src="assets/js/intmath-x.js?v=b278d7fc82"></script>
+<script src="assets/js/intmath-x.js?v=38f5b5fbdb"></script>
 <script>
 (() => {
 'use strict';
@@ -338,7 +338,7 @@ const inA = m => !!(m & 1), inB = m => !!(m & 2), inC = m => !!(m & 4);
 const ANS = 'rgba(245,190,70,0.55)', STEP = 'rgba(96,165,250,0.28)', CUT = 'rgba(244,63,94,0.18)';
 const randSub = (pool, p) => pool.filter(() => Math.random() < p);
 
-const STORE = 'acmCh4';
+const STORE = 'acmCh5';
 let progress;
 try { progress = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { progress = {}; }
 progress.goals = progress.goals || {}; progress.visited = progress.visited || {};
@@ -463,7 +463,7 @@ function plane(xr, yr, H = 250) {
 
 
 /* =====================================================================
-   Chapter 4 — Multiple Integrals
+   Chapter 5 — Multiple Integrals
    ===================================================================== */
 document.head.insertAdjacentHTML('beforeend', `<style>
   .ptab { border-collapse: collapse; margin: 0.3em auto 0.2em; }
@@ -836,7 +836,6 @@ document.head.insertAdjacentHTML('beforeend', `<style>
   .lec .pl::after { content: ''; border-style: solid; border-width: 0.6em 0 0.6em 1em; border-color: transparent transparent transparent #fff; margin-left: 0.2em; }
   .lec:hover .pl { background: #BE123C; }
   .lec iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .lecs { display: grid; grid-template-columns: 1fr 1fr; gap: 0 0.7em; } .lecs .lec-c { font-size: 0.74em; }
   .lec-c { font-size: 0.8em; color: var(--ink2); text-align: center; margin: -0.3em 0 0.5em; }
   .mx { display: inline-grid; grid-template-columns: repeat(var(--c, 2), auto); gap: 0 0.55em; border-left: 1.5px solid currentColor; border-right: 1.5px solid currentColor; border-radius: 0.35em; padding: 0 0.35em; vertical-align: middle; font-family: var(--math); text-align: center; line-height: 1.25; margin: 0.1em 0; }
   .mxin { display: inline-grid; grid-template-columns: repeat(var(--c, 2), auto); gap: 0.15em 0.25em; border-left: 1.5px solid #334155; border-right: 1.5px solid #334155; border-radius: 0.35em; padding: 0.1em 0.3em; vertical-align: middle; }
@@ -857,6 +856,8 @@ const rng = (key, min, max, step, val, title) => `<input type="range" class="rng
 const setR = (el, key, v) => { const r = el.querySelector(`[data-s="${key}"]`); if (r) r.value = v; };
 const numIn = (key, val, title, step = 1) => `<input type="number" class="ni" data-n="${key}" value="${val}" step="${step}" title="${title}" aria-label="${title}">`;
 /* a value as a short fraction when it is one (1/2, −3/4), else to 2 places */
+/* a coefficient in front of a symbol: '' for 1, '−' for −1, fractions in brackets */
+const pc = v => (v === 1 ? '' : v === -1 ? '−' : /\//.test(fr(v)) ? `(${fr(v)})` : fr(v));
 const fr = v => { if (!Number.isFinite(v)) return '—'; for (let q = 1; q <= 12; q++) { const p = Math.round(v * q); if (Math.abs(v - p / q) < 1e-9) return q === 1 ? neg(p) : `${p < 0 ? '−' : ''}${Math.abs(p)}/${q}`; } return n2(v); };
 /* a matrix in running text, entries row by row: MX(3, 3, 2, 5); MXc(3, …) for 3 columns */
 const MXc = (c, ...v) => `<span class="mx" style="--c:${c}">${v.map(x => `<span>${typeof x === 'number' ? fr(x) : x}</span>`).join('')}</span>`;
@@ -866,8 +867,8 @@ const ANSB = s => `<span class="ans">${s}</span>`;
 const CHK = '<span class="chk">✓</span>';
 /* section questions written with the answer first: move it to a fixed, varied place */
 const mixQuick = S => S.forEach((s, i) => { const q = s.quick, r = (i * 3 + 2) % 4; if (q && q.a === 0 && r) { q.o = q.o.slice(-r).concat(q.o.slice(0, -r)); q.a = r; } });
-/* the author's lectures for a chapter: none, one, or two side by side */
-const lectures = L => (!L.length ? '' : L.length === 1 ? lecture(...L[0]) : `<div class="lecs">${L.map(q => `<div>${lecture(...q)}</div>`).join('')}</div>`);
+/* the author's lectures for a chapter: none or one on the opener (a second gets its own page: OPENER2) */
+const lectures = L => L.map(q => lecture(...q)).join('');
 /* a lecture video: a picture until it is clicked, so that nothing loads before the reader asks */
 function lecture(id, cap) {
   return `<button class="lec" data-yt="${id}" title="Play the lecture" aria-label="Play the lecture: ${cap}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span class="pl"></span></button><div class="lec-c">${cap}</div>`;
@@ -993,8 +994,33 @@ const mxShow = (A, bar) => `<span class="mx" style="--c:${A[0].length}">${A.map(
 function readMx(el, key, A, lo = -9, hi = 9) { el.addEventListener('input', e => { const n = e.target.closest(`[data-n^="${key}"]`); if (!n || n.value === '' || n.value === '-') return; const [i, j] = n.dataset.n.slice(key.length).split('').map(Number); if (A[i] && j < A[i].length) { A[i][j] = clamp(+n.value, lo, hi); el.dispatchEvent(new CustomEvent('mx')); } }); }
 const putMx = (el, key, A) => A.forEach((r, i) => r.forEach((v, j) => { const n = el.querySelector(`[data-n="${key}${i}${j}"]`); if (n) n.value = v; }));
 
+/* ---------- plots against t, slope fields, ODE steps (Chapters 4, 7–9) ---------- */
+/* one RK4 run of y' = F(t, y) for a vector y; returns the points [t, ...y] */
+function rk4(F, y0, t0, t1, n) {
+  const h = (t1 - t0) / n, out = [[t0, ...y0]]; let y = y0.slice(), t = t0;
+  for (let i = 0; i < n; i++) {
+    const k1 = F(t, y), k2 = F(t + h / 2, y.map((v, j) => v + h / 2 * k1[j])), k3 = F(t + h / 2, y.map((v, j) => v + h / 2 * k2[j])), k4 = F(t + h, y.map((v, j) => v + h * k3[j]));
+    y = y.map((v, j) => v + h / 6 * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j])); t += h;
+    if (!y.every(Number.isFinite)) break; out.push([t, ...y]);
+  }
+  return out;
+}
+/* a plot box: x in [a, b], y in [c, d] inside W × H with margins */
+function box2(W, H, a, b, c, d, m = 26) { return { X: x => m + (x - a) / (b - a) * (W - m - 8), Y: y => H - m + 4 - (y - c) / (d - c) * (H - m - 8), a, b, c, d, W, H, m }; }
+function axes2(B, xl = 't', yl = 'y') {
+  const y0 = B.c <= 0 && B.d >= 0 ? B.Y(0) : B.Y(B.c), x0 = B.a <= 0 && B.b >= 0 ? B.X(0) : B.X(B.a);
+  return `<line x1="${B.X(B.a)}" y1="${y0}" x2="${B.X(B.b)}" y2="${y0}" stroke="#94A3B8"/><line x1="${x0}" y1="${B.Y(B.c)}" x2="${x0}" y2="${B.Y(B.d)}" stroke="#94A3B8"/>` + TX(B.X(B.b) - 2, y0 - 6, xl, '#64748B', 12, 'end') + TX(x0 + 6, B.Y(B.d) + 10, yl, '#64748B', 12, 'start');
+}
+const curve2 = (B, pts, col, w = 2, dash) => `<path d="${pts.map((p, i) => `${i ? 'L' : 'M'}${B.X(p[0]).toFixed(1)} ${B.Y(clamp(p[1], B.c - 1e3, B.d + 1e3)).toFixed(1)}`).join('')}" fill="none" stroke="${col}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
+function slopeField(P, f, R, n = 15, col = '#94A3B8') {
+  let s = ''; const L = R / n * 0.75;
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const x = -R + 2 * R * (i + 0.5) / n, y = -R + 2 * R * (j + 0.5) / n, m = f(x, y); if (!Number.isFinite(m)) continue; const k = L / Math.hypot(1, m); s += `<path d="M${P.X(x - k).toFixed(1)} ${P.Y(y - k * m).toFixed(1)}L${P.X(x + k).toFixed(1)} ${P.Y(y + k * m).toFixed(1)}" stroke="${col}" stroke-width="1.2" stroke-linecap="round"/>`; }
+  return s;
+}
+function quiverP(P, F, R, n, col = '#CBD5E1') { let s = ''; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const x = -R + 2 * R * (i + 0.5) / n, y = -R + 2 * R * (j + 0.5) / n, v = F(x, y), m = Math.hypot(...v); if (m < 1e-9) continue; const k = R / n * 0.7 / m; s += arrowTo(P.X(x), P.Y(y), P.X(x + v[0] * k), P.Y(y + v[1] * k), col, 1, 4); } return s; }
+
 /* =====================================================================
-   Chapter 4 — Multiple Integrals: figures
+   Chapter 5 — Multiple Integrals: figures
    ===================================================================== */
 /* a box [x0,x1]×[y0,y1]×[0,z] drawn with visible faces only (sorted by depth) */
 function box3(C, x0, x1, y0, y1, z, fill, op = 0.75) {
@@ -1012,7 +1038,7 @@ const FIGS = {
     const f = (x, y) => 4 - x * x / 2 - y * y, C = View3D.cam({ az: 30, el: 24, u: 42, cx: 190, cy: 120, pivot: [1, 0.5, 1] });
     const s = axes3(C, 2.6) + boxes3(C, f, 0, 2, 0, 1, 6, 3, 0.45);
     h.innerHTML = `<svg viewBox="0 0 400 180" class="pl md" role="img" aria-label="boxes under the surface z = 4 − x²/2 − y² over the rectangle [0, 2] × [0, 1]">${s}</svg>
-      <div class="figcap"><b>Fig. 4.1</b> Eighteen boxes, each as high as ${M('f')} at the centre of its base. Their total volume, 6.03, approaches the volume 6 under the surface.</div>`;
+      <div class="figcap"><b>Fig. 5.1</b> Eighteen boxes, each as high as ${M('f')} at the centre of its base. Their total volume, 6.03, approaches the volume 6 under the surface.</div>`;
   },
   order: h => {
     const P = pl2(0.62, 200, 8, 0.5, 0.5), top = [], bot = [];
@@ -1022,7 +1048,7 @@ const FIGS = {
     const v = `<rect x="${P.X(0.47)}" y="${P.Y(0.5)}" width="${P.X(0.53) - P.X(0.47)}" height="${P.Y(0.25) - P.Y(0.5)}" fill="#BE123C" fill-opacity=".55"/>`;
     const hz = `<rect x="${P.X(0.25)}" y="${P.Y(0.53)}" width="${P.X(Math.sqrt(0.5)) - P.X(0.25)}" height="${P.Y(0.47) - P.Y(0.53)}" fill="#BE123C" fill-opacity=".55"/>`;
     h.innerHTML = `<div class="row c" style="gap:.6em;flex-wrap:nowrap">${one(v, 'dy dx: y from x² to x')}${one(hz, 'dx dy: x from y to √y')}</div>
-      <div class="figcap"><b>Fig. 4.2</b> The region between ${M('y = x<sup>2</sup>')} and ${M('y = x')}, cut into vertical strips or into horizontal strips.</div>`;
+      <div class="figcap"><b>Fig. 5.2</b> The region between ${M('y = x<sup>2</sup>')} and ${M('y = x')}, cut into vertical strips or into horizontal strips.</div>`;
   },
   polar: h => {
     const P = pl2(2.3, 210, 8);
@@ -1032,14 +1058,14 @@ const FIGS = {
     const cell = []; for (let i = 0; i <= 10; i++) { const t = Math.PI / 6 + i * Math.PI / 60; cell.push([1.5 * Math.cos(t), 1.5 * Math.sin(t)]); } for (let i = 10; i >= 0; i--) { const t = Math.PI / 6 + i * Math.PI / 60; cell.push([1 * Math.cos(t), 1 * Math.sin(t)]); }
     s += `<path d="${path2(P, cell)}Z" fill="#BE123C" fill-opacity=".5" stroke="#BE123C"/>` + TX(P.X(1.7), P.Y(1.2), 'r dr dθ', '#BE123C', 12, 'start');
     h.innerHTML = `<svg viewBox="0 0 210 210" class="pl md" role="img" aria-label="polar grid with one cell between r = 1 and 1.5 shaded">${s}</svg>
-      <div class="figcap"><b>Fig. 4.3</b> A polar cell is nearly a rectangle with sides ${M('dr')} and ${M('r dθ')}: area ${M('r dr dθ')}. Cells grow with ${M('r')}.</div>`;
+      <div class="figcap"><b>Fig. 5.3</b> A polar cell is nearly a rectangle with sides ${M('dr')} and ${M('r dθ')}: area ${M('r dr dθ')}. Cells grow with ${M('r')}.</div>`;
   },
   tetra: h => {
     const C = View3D.cam({ az: 34, el: 22, u: 40, cx: 190, cy: 118, pivot: [0.6, 0.8, 0.8] }), A = [2, 0, 0], B = [0, 3, 0], Z = [0, 0, 2], O = [0, 0, 0], z0 = 0.8, k = 1 - z0 / 2;
     let s = axes3(C, 3.4) + poly3(C, [O, A, B], '#93C5FD', 0.35, '#1E3A8A') + poly3(C, [O, A, Z], '#93C5FD', 0.25, '#1E3A8A') + poly3(C, [O, B, Z], '#93C5FD', 0.25, '#1E3A8A') + poly3(C, [A, B, Z], '#93C5FD', 0.3, '#1E3A8A');
     s += poly3(C, [[0, 0, z0], [2 * k, 0, z0], [0, 3 * k, z0]], '#BE123C', 0.55, '#BE123C', 1.4);
     h.innerHTML = `<svg viewBox="0 0 400 180" class="pl md" role="img" aria-label="the tetrahedron x/2 + y/3 + z/2 ≤ 1 with a horizontal slice">${s}</svg>
-      <div class="figcap"><b>Fig. 4.4</b> The solid ${M('x/2 + y/3 + z/2 ≤ 1')} in the first octant. Each slice at height ${M('z')} is a triangle; adding the slices gives the volume ${M('2 · 3 · 2/6 = 2')}.</div>`;
+      <div class="figcap"><b>Fig. 5.5</b> The solid ${M('x/2 + y/3 + z/2 ≤ 1')} in the first octant. Each slice at height ${M('z')} is a triangle; adding the slices gives the volume ${M('2 · 3 · 2/6 = 2')}.</div>`;
   },
   jac: h => {
     const S = pl2(1.2, 160, 8, 0.6, 0.6), T = pl2(2.4, 160, 8, 0.4, 1.2), F = (u, v) => [u * u - v * v, 2 * u * v];
@@ -1050,18 +1076,33 @@ const FIGS = {
     const im = []; [[0.8, 0.4, 1, 0.4], [1, 0.4, 1, 0.6], [1, 0.6, 0.8, 0.6], [0.8, 0.6, 0.8, 0.4]].forEach(([u0, v0, u1, v1]) => { for (let i = 0; i < 8; i++) { const t = i / 8; im.push(F(u0 + (u1 - u0) * t, v0 + (v1 - v0) * t)); } });
     b += `<path d="${path2(T, im)}Z" fill="#BE123C" fill-opacity=".5"/>`;
     h.innerHTML = `<div class="row c" style="gap:.4em;flex-wrap:nowrap"><svg viewBox="0 0 160 160" class="pl sm" role="img" aria-label="a grid in the uv-plane">${a}</svg><span style="font-size:1.4em">→</span><svg viewBox="0 0 160 160" class="pl sm" role="img" aria-label="its image under (u² − v², 2uv)">${b}</svg></div>
-      <div class="figcap"><b>Fig. 4.5</b> ${M('(x, y) = (u<sup>2</sup> − v<sup>2</sup>, 2uv)')} bends the grid. A small cell's area is multiplied by ${M('|J| = 4(u<sup>2</sup> + v<sup>2</sup>)')}.</div>`;
+      <div class="figcap"><b>Fig. 5.6</b> ${M('(x, y) = (u<sup>2</sup> − v<sup>2</sup>, 2uv)')} bends the grid. A small cell's area is multiplied by ${M('|J| = 4(u<sup>2</sup> + v<sup>2</sup>)')}.</div>`;
   },
   gauss: h => {
     const f = (x, y) => Math.exp(-(x * x + y * y)), C = View3D.cam({ az: 32, el: 22, u: 46, cx: 200, cy: 112, pivot: [0, 0, 0.4] });
     const s = surf3(C, f, -2, 2, -2, 2, { n: 22, zs: 1.6 });
     h.innerHTML = `<svg viewBox="0 0 400 170" class="pl md" role="img" aria-label="the bell surface z = exp(−x² − y²)">${s}</svg>
-      <div class="figcap"><b>Fig. 4.6</b> The volume under ${M('e<sup>−(x<sup>2</sup>+y<sup>2</sup>)</sup>')} is ${M('π')} in polar coordinates, and it is also ${M('(∫e<sup>−x<sup>2</sup></sup>dx)<sup>2</sup>')}.</div>`;
+      <div class="figcap"><b>Fig. 5.7</b> The volume under ${M('e<sup>−(x<sup>2</sup>+y<sup>2</sup>)</sup>')} is ${M('π')} in polar coordinates, and it is also ${M('(∫e<sup>−x<sup>2</sup></sup>dx)<sup>2</sup>')}.</div>`;
+  },
+  area: h => {
+    const P = pl2(1.3, 200, 8, 0.9, 1.6), top = [], bot = [];
+    for (let i = 0; i <= 40; i++) { const x = -1 + 3 * i / 40; top.push([x, x + 2]); bot.push([x, x * x]); }
+    let s = `<rect width="200" height="200" fill="#FFFDF8"/>` + grid2(P, 1) + `<path d="M${top.map(q => `${P.X(q[0]).toFixed(1)} ${P.Y(q[1]).toFixed(1)}`).join('L')}L${bot.slice().reverse().map(q => `${P.X(q[0]).toFixed(1)} ${P.Y(q[1]).toFixed(1)}`).join('L')}Z" fill="#0F766E" fill-opacity=".28" stroke="#0F766E"/>`;
+    s += `<rect x="${P.X(0.45)}" y="${P.Y(2.5)}" width="${P.X(0.55) - P.X(0.45)}" height="${P.Y(0.25) - P.Y(2.5)}" fill="#BE123C" fill-opacity=".6"/>` + TX(P.X(1.6), P.Y(3.3), 'y = x + 2', '#0F766E', 11, 'end') + TX(P.X(1.95), P.Y(2.7), 'y = x²', '#0F766E', 11, 'start');
+    h.innerHTML = `<svg viewBox="0 0 200 200" class="pl md" role="img" aria-label="the region between y = x + 2 and y = x squared with one vertical strip">${s}</svg>
+      <div class="figcap"><b>Fig. 5.4</b> Area ${M('= ∬<sub>R</sub> 1 dA = ∫<sub>−1</sub><sup>2</sup>∫<sub>x²</sub><sup>x+2</sup> dy dx = 9/2')}: each strip has height top minus bottom.</div>`;
+  },
+  leib: h => {
+    const B = box2(220, 160, -0.5, 3, 0, 2.1, 20), pts = [];
+    for (let i = 0; i <= 60; i++) { const a = -0.45 + i * 0.0575; pts.push([a, 1 / (a + 1)]); }
+    let s = axes2(B, 'α', 'F') + curve2(B, pts, '#1E3A8A', 2.2) + curve2(B, [[0.2, 0.75], [1.8, 0.25]], '#BE123C', 1.6, '5 4') + `<circle cx="${B.X(1)}" cy="${B.Y(0.5)}" r="4.5" fill="#BE123C"/>` + TX(B.X(1.1), B.Y(0.5) - 10, 'slope −1/4', '#BE123C', 11, 'start');
+    h.innerHTML = `<svg viewBox="0 0 220 160" class="pl md" role="img" aria-label="F of alpha equals 1 over alpha plus 1 with its tangent at alpha 1">${s}</svg>
+      <div class="figcap"><b>Fig. 5.8</b> ${M('F(α) = ∫<sub>0</sub><sup>1</sup> x<sup>α</sup> dx = 1/(α + 1)')}. Its slope is the integral of ${M('∂(x<sup>α</sup>)/∂α = x<sup>α</sup> ln x')}: at ${M('α = 1')}, ${M('∫<sub>0</sub><sup>1</sup> x ln x dx = −1/4')}.</div>`;
   },
 };
 
 /* =====================================================================
-   Chapter 4 — Multiple Integrals: activities
+   Chapter 5 — Multiple Integrals: activities
    ===================================================================== */
 const mid2 = (f, x0, x1, y0, y1, n, m = n) => { const hx = (x1 - x0) / n, hy = (y1 - y0) / m; let s = 0; for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) s += f(x0 + (i + 0.5) * hx, y0 + (j + 0.5) * hy); return s * hx * hy; };
 const simp = (g, a, b, n = 400) => { const h = (b - a) / n; let s = g(a) + g(b); for (let i = 1; i < n; i++) s += g(a + i * h) * (i % 2 ? 4 : 2); return s * h / 3; };
@@ -1300,8 +1341,76 @@ function simGamma(el) {
   draw();
 }
 
+/* the crossings of two curves on [−3, 3] */
+function crossings(d) { const r = []; let px = -3, pv = d(-3); if (Math.abs(pv) < 1e-12) r.push(-3); for (let i = 1; i <= 1200; i++) { const x = -3 + i * 0.005, v = d(x); if (!Number.isFinite(v) || !Number.isFinite(pv)) { px = x; pv = v; continue; } if (Math.abs(v) < 1e-12) r.push(x); else if (pv * v < 0 && Math.abs(pv) > 1e-12) { let a = px, b = x; for (let k = 0; k < 60; k++) { const m = (a + b) / 2; if (d(a) * d(m) <= 0) b = m; else a = m; } r.push((a + b) / 2); } px = x; pv = v; } return r.filter((x, i, A) => !i || x - A[i - 1] > 1e-6); }
+/* 5.4 — area between two curves as ∬ 1 dA */
+function simArea(el) {
+  const init = () => ({ a: 'x', b: 'x^2' });
+  const st = init(); st.A = readF2(st.a); st.B = readF2(st.b);
+  const P = pl2(3, 300, 8, 0, 0);
+  const area = s => { const d = x => s.A.f(x, 0) - s.B.f(x, 0), c = crossings(d); if (c.length < 2) return { c, v: NaN }; return { c, v: simp(x => Math.abs(d(x)), c[0], c[c.length - 1], 2400) }; };
+  const goals = [
+    { id: 'ar1', text: `Type two curves enclosing area exactly ${M('4/3')}.`, test: s => Math.abs(area(s).v - 4 / 3) < 1e-4, why: 'For example y = 2x and y = x²: they meet at 0 and 2, and ∫₀² (2x − x²) dx = 4 − 8/3 = 4/3.' },
+    { id: 'ar2', text: 'Type two curves that cross three times.', test: s => area(s).c.length === 3, why: 'For example y = x³ and y = x cross at −1, 0, 1. The region has two pieces; which curve is on top swaps at the middle crossing, so integrate |f − g|.' },
+    { id: 'ar3', text: `Type a curve and ${M('y = 0')} enclosing area exactly 1.`, test: s => { const z = [0.3, -1.2, 2.1].every(x => Math.abs(s.B.f(x, 0)) < 1e-12) || [0.3, -1.2, 2.1].every(x => Math.abs(s.A.f(x, 0)) < 1e-12); return z && Math.abs(area(s).v - 1) < 1e-4; }, why: 'For example y = 6x − 6x²: it meets the x-axis at 0 and 1, and ∫₀¹ (6x − 6x²) dx = 3 − 2 = 1.' },
+  ];
+  el.innerHTML = `<div class="xt">Area between curves</div>
+    <div class="row c" style="gap:.4em"><span data-fa></span><span data-fb></span></div>
+    <svg viewBox="0 0 300 300" class="vz tall" role="img" aria-label="two curves and the region between their outermost crossings, shaded"></svg>
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg.vz');
+  function draw() {
+    const fa = x => st.A.f(x, 0), fb = x => st.B.f(x, 0), r = area(st);
+    const curve = g => { const p = []; for (let i = 0; i <= 240; i++) { const x = -3 + i / 40, y = g(x); p.push(Number.isFinite(y) && Math.abs(y) < 4 ? [x, y] : null); } return path2(P, p); };
+    let s = `<rect width="300" height="300" fill="#FFFDF8"/>` + grid2(P, 1);
+    if (r.c.length >= 2) { const a = r.c[0], b = r.c[r.c.length - 1], n = 120, top = [], bot = []; for (let i = 0; i <= n; i++) { const x = a + (b - a) * i / n; top.push([x, clamp(fa(x), -4, 4)]); bot.push([x, clamp(fb(x), -4, 4)]); } s += `<path d="M${top.map(q => `${P.X(q[0]).toFixed(1)} ${P.Y(q[1]).toFixed(1)}`).join('L')}L${bot.reverse().map(q => `${P.X(q[0]).toFixed(1)} ${P.Y(q[1]).toFixed(1)}`).join('L')}Z" fill="#0F766E" fill-opacity=".28"/>`; }
+    s += `<path d="${curve(fa)}" fill="none" stroke="#1E3A8A" stroke-width="2.2"/><path d="${curve(fb)}" fill="none" stroke="#BE123C" stroke-width="2.2"/>`;
+    r.c.forEach(x => { s += pt2(P, [x, fa(x)], '#0F172A', 3.5); });
+    svg.innerHTML = s;
+    el.querySelector('[data-out]').innerHTML = r.c.length < 2 ? `The curves cross ${r.c.length ? 'once' : 'nowhere'} on ${M('[−3, 3]')}: no region is enclosed.` : `Crossings ${M(r.c.map(fr).join(', '))}; area ${M(`∫ |f − g| dx = ${fr(Math.round(r.v * 1e6) / 1e6)}`)}.`;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  const fa = mathField(el.querySelector('[data-fa]'), { value: st.a, read: readF2, label: '<i>y</i> = ', aria: 'Type the first curve f(x)', change: r => { st.A = r; draw(); } });
+  const fb = mathField(el.querySelector('[data-fb]'), { value: st.b, read: readF2, label: '&nbsp;<i>y</i> = ', aria: 'Type the second curve g(x)', change: r => { st.B = r; draw(); } });
+  el.addEventListener('click', e => { if (e.target.closest('[data-goal]')) { const i = init(); fa.set(i.a); fb.set(i.b); } });
+  draw();
+}
+
+/* 5.8 — differentiation under the integral sign: F(α) = ∫₀¹ f(x, α) dx */
+function simLeib(el) {
+  const init = () => ({ src: 'x^y', al: 0 });
+  const st = init(); st.fn = readF2(st.src);
+  const B = box2(300, 200, -0.9, 3, -0.6, 2.2, 22);
+  const F = (s, a) => { let v = 0; const n = 400; for (let i = 0; i < n; i++) v += s.fn.f((i + 0.5) / n, a); return v / n; };
+  const dF = (s, a) => (F(s, a + 1e-4) - F(s, a - 1e-4)) / 2e-4;
+  const goals = [
+    { id: 'lb1', text: `With ${M('f = x<sup>α</sup>')}, move ${M('α')} to where ${M('F′(α) = −1/4')}.`, test: s => s.src.replace(/\s/g, '') === 'x^y' && near(s.al, 1, 1e-9), why: 'F(α) = ∫₀¹ xᵅ dx = 1/(α + 1), so F′(α) = ∫₀¹ xᵅ ln x dx = −1/(α + 1)². This is −1/4 at α = 1.' },
+    { id: 'lb2', text: `Type an integrand whose ${M('F')} has a minimum, and put ${M('α')} there.`, test: s => Math.abs(dF(s, s.al)) < 2e-3 && F(s, s.al + 0.2) > F(s, s.al) + 1e-6 && F(s, s.al - 0.2) > F(s, s.al) + 1e-6, why: 'For example f = (x − α)²: F = 1/3 − α + α², and F′(α) = ∫₀¹ −2(x − α) dx = 0 at α = ½. The best constant fit to x is its mean.' },
+    { id: 'lb3', text: `Type ${M('f(x, α)')} so that ${M('F(α) = ln(α + 1)')}.`, test: s => [0.25, 1, 2].every(a => Math.abs(F(s, a) - Math.log(a + 1)) < 2e-3), why: 'Feynman’s trick backwards: F′(α) = 1/(α + 1) = ∫₀¹ xᵅ dx, so f = (xᵅ − 1)/ln x, with F(0) = 0. Type (x^y − 1)/ln(x).' },
+  ];
+  el.innerHTML = `<div class="xt">Under the integral sign</div>
+    <div class="row c" data-f></div>
+    <svg viewBox="0 0 300 200" class="vz" role="img" aria-label="the graph of F of alpha with its tangent at the chosen alpha"></svg>
+    <div class="row" style="flex-wrap:nowrap;gap:.5em"><span class="m" data-av style="min-width:4.6em"></span>${rng('al', -0.5, 2.5, 0.05, st.al, 'α')}</div>
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg.vz');
+  function draw() {
+    const pts = []; for (let i = 0; i <= 78; i++) { const a = -0.8 + i * 0.05; pts.push([a, F(st, a)]); }
+    const v = F(st, st.al), d = dF(st, st.al);
+    let s = axes2(B, 'α', 'F') + curve2(B, pts.filter(p => Number.isFinite(p[1])), '#1E3A8A', 2.2) + curve2(B, [[st.al - 0.8, v - 0.8 * d], [st.al + 0.8, v + 0.8 * d]], '#BE123C', 1.6, '5 4');
+    s += `<circle cx="${B.X(st.al)}" cy="${B.Y(clamp(v, -1, 3))}" r="5" fill="#BE123C"/>`;
+    svg.innerHTML = s;
+    el.querySelector('[data-av]').innerHTML = M(`α = ${fr(st.al)}`);
+    el.querySelector('[data-out]').innerHTML = `${M(`F(α) = ∫<sub>0</sub><sup>1</sup> f dx = ${n2(v)}`)}; ${M(`F′(α) = ∫<sub>0</sub><sup>1</sup> ∂f/∂α dx = ${n2(d)}`)}. Here ${M('y')} stands for ${M('α')}.`;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  const fld = mathField(el.querySelector('[data-f]'), { value: st.src, read: readF2, label: '<i>f</i>(<i>x</i>, <i>y</i>) = ', aria: 'Type f(x, α), writing y for α', change: r => { st.fn = r; st.src = r.src; draw(); } });
+  el.addEventListener('input', e => { if (e.target.closest('[data-s="al"]')) { st.al = Math.round(+e.target.value * 20) / 20; draw(); } });
+  el.addEventListener('click', e => { if (e.target.closest('[data-goal]')) { const i = init(); st.al = i.al; setR(el, 'al', i.al); fld.set(i.src); } });
+  draw();
+}
 /* =====================================================================
-   Chapter 4 — Multiple Integrals: exercise and content
+   Chapter 5 — Multiple Integrals: exercise and content
    ===================================================================== */
 const EXERCISE = [
   [ /* double integrals, order */
@@ -1310,6 +1419,7 @@ const EXERCISE = [
     { q: `Reverse the order and evaluate ${M('∫<sub>0</sub><sup>1</sup>∫<sub>x</sub><sup>1</sup> e<sup>y²</sup> dy dx')}.`, steps: [`The region is ${M('0 ≤ x ≤ y ≤ 1')}: ${M('∫<sub>0</sub><sup>1</sup>∫<sub>0</sub><sup>y</sup> e<sup>y²</sup> dx dy = ∫<sub>0</sub><sup>1</sup> y e<sup>y²</sup> dy')}.`, `${ANSB('(e − 1)/2')}. In the given order there is no antiderivative.`] },
     { q: `Find the volume under ${M('z = 6 − 2x − 3y')} over the triangle where it is positive in the first quadrant.`, steps: [`${M('z = 0')} on ${M('2x + 3y = 6')}: a tetrahedron with intercepts 3, 2, 6.`, `${M('V = 3 · 2 · 6/6 =')} ${ANSB('6')}.`] },
     { q: `Find the average of ${M('f = x<sup>2</sup> + y<sup>2</sup>')} over the square ${M('[0, 1]<sup>2</sup>')}.`, steps: [`${M('∬ f dA = 1/3 + 1/3 = 2/3')}; the area is 1.`, `${ANSB('2/3')}.`] },
+    { q: `Find the area enclosed by ${M('y = x + 2')} and ${M('y = x<sup>2</sup>')}.`, steps: [`They meet where ${M('x<sup>2</sup> = x + 2')}: ${M('x = −1, 2')}.`, `${M('∫<sub>−1</sub><sup>2</sup> (x + 2 − x<sup>2</sup>) dx =')} ${ANSB('9/2')}.`] },
   ],
   [ /* polar and triple */
     { q: `Find the area inside the cardioid ${M('r = 1 + cos θ')}.`, steps: [`${M('½∫<sub>0</sub><sup>2π</sup> (1 + cos θ)<sup>2</sup> dθ = ½(2π + 0 + π)')}.`, `${ANSB('3π/2')}.`] },
@@ -1317,6 +1427,7 @@ const EXERCISE = [
     { q: `Find the volume of the solid inside ${M('x<sup>2</sup> + y<sup>2</sup> = 1')} between ${M('z = 0')} and ${M('z = 4 − x<sup>2</sup> − y<sup>2</sup>')}.`, steps: [`${M('∫<sub>0</sub><sup>2π</sup>∫<sub>0</sub><sup>1</sup> (4 − r<sup>2</sup>) r dr dθ = 2π(2 − 1/4)')}.`, `${ANSB('7π/2')}.`] },
     { q: `Evaluate ${M('∭ z dV')} over the unit cube.`, steps: [`${M('∫<sub>0</sub><sup>1</sup>∫<sub>0</sub><sup>1</sup>∫<sub>0</sub><sup>1</sup> z dz dy dx = ½ · 1 · 1')}.`, `${ANSB('½')}: the average height.`] },
     { q: `Find the volume of the ball of radius ${M('a')} in spherical coordinates.`, steps: [`${M('dV = ρ<sup>2</sup> sin φ dρ dφ dθ')}.`, `${M('(a<sup>3</sup>/3) · 2 · 2π =')} ${ANSB('4πa<sup>3</sup>/3')}.`] },
+    { q: `Find the volume of the solid bounded by ${M('z = x<sup>2</sup> + y<sup>2</sup>')} and ${M('z = 4')}.`, steps: [`Over the disc ${M('r ≤ 2')}, height ${M('4 − r<sup>2</sup>')}.`, `${M('∫<sub>0</sub><sup>2π</sup>∫<sub>0</sub><sup>2</sup> (4 − r<sup>2</sup>) r dr dθ = 2π · 4 =')} ${ANSB('8π')}.`] },
   ],
   [ /* change of variables, Gamma */
     { q: `Use ${M('u = x + y')}, ${M('v = x − y')} to evaluate ${M('∬ (x + y)<sup>2</sup> dA')} over the square ${M('|x| + |y| ≤ 1')}.`, steps: [`The square becomes ${M('−1 ≤ u, v ≤ 1')}; ${M('|∂(x, y)/∂(u, v)| = ½')}.`, `${M('½ ∫∫ u<sup>2</sup> du dv = ½ · (2/3) · 2 =')} ${ANSB('2/3')}.`] },
@@ -1324,46 +1435,60 @@ const EXERCISE = [
     { q: `Evaluate ${M('Γ(7/2)')}.`, steps: [`${M('Γ(7/2) = (5/2)(3/2)(1/2)Γ(1/2)')}.`, `${ANSB('15√π/8 ≈ 3.323')}.`] },
     { q: `Evaluate ${M('∫<sub>0</sub><sup>∞</sup> x<sup>4</sup>e<sup>−2x</sup> dx')}.`, steps: [`${M('t = 2x')}: ${M('∫ (t/2)<sup>4</sup>e<sup>−t</sup> dt/2 = Γ(5)/32')}.`, `${ANSB('24/32 = 3/4')}.`] },
     { q: `Use the Beta function to find ${M('∫<sub>0</sub><sup>1</sup> x<sup>2</sup>(1 − x)<sup>3</sup> dx')}.`, steps: [`${M('B(3, 4) = Γ(3)Γ(4)/Γ(7) = 2 · 6/720')}.`, `${ANSB('1/60')}.`] },
+    { q: `Evaluate ${M('∫<sub>0</sub><sup>∞</sup> e<sup>−x</sup>(sin αx)/x dx')} by differentiating under the integral sign.`, steps: [`${M('F′(α) = ∫<sub>0</sub><sup>∞</sup> e<sup>−x</sup> cos αx dx = 1/(1 + α<sup>2</sup>)')}, and ${M('F(0) = 0')}.`, `${ANSB('F(α) = tan<sup>−1</sup> α')}; at ${M('α = 1')}, ${M('π/4')}.`] },
+    { q: `Find ${M('d/dα ∫<sub>α</sub><sup>α²</sup> dx/x')}, first by Leibniz, then directly.`, steps: [`Leibniz: ${M('(1/α<sup>2</sup>)(2α) − (1/α)(1) = 1/α')}.`, `Directly: ${M('∫ = ln α<sup>2</sup> − ln α = ln α')}, derivative ${ANSB('1/α')} ${CHK}`] },
   ],
 ];
 
 const sections = [
-  { n: '4.1', t: 'Double Integrals as Volume', toc: 'Double integrals as volume', fig: 'riemann',
+  { n: '5.1', t: 'Double Integrals as Volume', toc: 'Double integrals as volume', fig: 'riemann',
     left: `<div class="def"><p>Cut ${M('R')} into small rectangles, pick a point in each, and add ${M('f · ΔA')}. As the pieces shrink, the sums tend to the <b>double integral</b> ${M('∬<sub>R</sub> f dA')}.</p><p>For ${M('f ≥ 0')} it is the volume under the surface; ${M('∬<sub>R</sub> 1 dA')} is the area of ${M('R')}; dividing by the area gives the average of ${M('f')}.</p></div>
       <div data-fig></div>
       <div class="use"><b>In use.</b> Rainfall over a region, the mass of a plate, a probability.</div>`,
     quick: { q: `${M('∬<sub>R</sub> 3 dA')} over a disc of radius 1 is`, o: ['3π', 'π', '3', '9π'], a: 0, w: '3 × area.' },
     sim: simBoxes },
-  { n: '4.2', t: 'Iterated Integrals and the Order of Integration', toc: 'Iterated integrals and the order of integration', fig: 'order',
+  { n: '5.2', t: 'Iterated Integrals and the Order of Integration', toc: 'Iterated integrals and the order of integration', fig: 'order',
     left: `<div class="def"><p>Compute it as two single integrals. For ${M('R = {a ≤ x ≤ b, g<sub>1</sub>(x) ≤ y ≤ g<sub>2</sub>(x)}')}: ${M('∬ f dA = ∫<sub>a</sub><sup>b</sup>∫<sub>g₁</sub><sup>g₂</sup> f dy dx')}.</p><p><b>Fubini</b>: for continuous ${M('f')} either order gives the same value; only the limits change.</p></div>
       <div data-fig></div>
       <p class="note">Read the limits from a sketch. Sometimes only one order can be done by hand.</p>`,
     quick: { q: `${M('∫<sub>0</sub><sup>1</sup>∫<sub>0</sub><sup>x</sup> f dy dx')} in the other order is`, o: ['∫₀¹∫ᵧ¹ f dx dy', '∫₀¹∫₀ʸ f dx dy', '∫₀ˣ∫₀¹ f dx dy', '∫₀¹∫₀¹ f dx dy'], a: 0, w: 'Region 0 ≤ y ≤ x ≤ 1.' },
     sim: simOrder },
-  { n: '4.3', t: 'Polar Coordinates', toc: 'Polar coordinates', fig: 'polar',
+  { n: '5.3', t: 'Polar Coordinates', toc: 'Polar coordinates', fig: 'polar',
     left: `<div class="def"><p>With ${M('x = r cos θ')}, ${M('y = r sin θ')}: ${M('dA = r dr dθ')}. Discs, sectors and rings become rectangles in ${M('(r, θ)')}:</p><p style="text-align:center">${M('∬<sub>R</sub> f dA = ∫<sub>α</sub><sup>β</sup>∫<sub>r₁</sub><sup>r₂</sup> f(r cos θ, r sin θ) r dr dθ')}.</p></div>
       <div data-fig></div>
       <div class="ex"><div class="ex-h">Worked example</div><p class="st">${M('∬ e<sup>−(x²+y²)</sup> dA')} over the disc of radius ${M('R')}: ${M('2π ∫<sub>0</sub><sup>R</sup> e<sup>−r²</sup> r dr = ')}${ANSB('π(1 − e<sup>−R²</sup>)')}.</p></div>`,
     quick: { q: `The factor ${M('r')} in ${M('r dr dθ')} is there because`, o: ['outer cells are larger', 'r is the integrand', 'θ is in radians', 'of symmetry'], a: 0, w: 'A cell has sides dr and r dθ.' },
     sim: simPolar },
-  { n: '4.4', t: 'Triple Integrals', toc: 'Triple integrals', fig: 'tetra',
+  { n: '5.4', t: 'Area and Volume', toc: 'Area and volume', fig: 'area',
+    left: `<div class="def"><p><b>Area</b> of a region ${M('R')}: ${M('∬<sub>R</sub> 1 dA')}. Between ${M('y = g(x)')} below and ${M('y = f(x)')} above, from ${M('x = a')} to ${M('b')}: ${M('∫<sub>a</sub><sup>b</sup> (f − g) dx')}; in polar, ${M('∬ r dr dθ')}.</p><p><b>Volume</b> of the solid between surfaces ${M('z = h<sub>1</sub>(x, y)')} and ${M('z = h<sub>2</sub>(x, y)')} over ${M('R')}: ${M('∬<sub>R</sub> (h<sub>2</sub> − h<sub>1</sub>) dA')}, or ${M('∭ 1 dV')}.</p></div>
+      <div data-fig></div>
+      <div class="ex"><div class="ex-h">Worked example</div><p class="st">Volume under ${M('z = 4 − x<sup>2</sup> − y<sup>2</sup>')}, above ${M('z = 0')}: in polar ${M('∫<sub>0</sub><sup>2π</sup>∫<sub>0</sub><sup>2</sup> (4 − r<sup>2</sup>) r dr dθ = 2π(8 − 4) = ')}${ANSB('8π')}.</p></div>`,
+    quick: { q: `The area between ${M('y = x')} and ${M('y = x<sup>2</sup>')} is`, o: ['1/6', '1/2', '1/3', '1'], a: 0, w: '∫₀¹ (x − x²) dx = ½ − ⅓.' },
+    sim: simArea },
+  { n: '5.5', t: 'Triple Integrals', toc: 'Triple integrals', fig: 'tetra',
     left: `<div class="def"><p>${M('∭<sub>E</sub> f dV')} adds ${M('f · ΔV')} over small boxes in a solid ${M('E')}. With ${M('f = 1')} it is the volume; with a density, the mass.</p><p>Use slices, ${M('∫ A(z) dz')}, or three iterated integrals. Cylinders: ${M('dV = r dr dθ dz')}; spheres: ${M('dV = ρ<sup>2</sup> sin φ dρ dφ dθ')}.</p></div>
       <div data-fig></div>
       <div class="use"><b>In use.</b> Centres of mass, moments of inertia.</div>`,
     quick: { q: `The volume of ${M('0 ≤ x ≤ 1')}, ${M('0 ≤ y ≤ 2')}, ${M('0 ≤ z ≤ x')} is`, o: ['1', '2', '½', '4'], a: 0, w: '∫₀¹∫₀² x dy dx = 2 · ½.' },
     sim: simTet },
-  { n: '4.5', t: 'Change of Variables and the Jacobian', toc: 'Change of variables and the Jacobian', fig: 'jac',
+  { n: '5.6', t: 'Change of Variables and the Jacobian', toc: 'Change of variables and the Jacobian', fig: 'jac',
     left: `<div class="def"><p>If ${M('(x, y) = T(u, v)')} maps a region ${M('S')} one-to-one onto ${M('R')}, a small cell of area ${M('du dv')} becomes one of area ${M('|J| du dv')}, with ${M('J = det ∂(x, y)/∂(u, v)')}:</p><p style="text-align:center">${M('∬<sub>R</sub> f dx dy = ∬<sub>S</sub> f(T(u, v)) |J| du dv')}.</p></div>
       <div data-fig></div>
       <p class="note">Polar: ${M('J = r')}. Spherical: ${M('J = ρ<sup>2</sup> sin φ')}. Choose ${M('u, v')} to make the region, or the integrand, simple.</p>`,
     quick: { q: `${M('x = 2u')}, ${M('y = 3v')} multiplies areas by`, o: ['6', '5', '1', '1/6'], a: 0, w: 'J = 2 · 3.' },
     sim: simJac },
-  { n: '4.6', t: 'Gamma, Beta and the Gaussian Integral', toc: 'Gamma, Beta and the Gaussian integral', fig: 'gauss',
+  { n: '5.7', t: 'Gamma, Beta and the Gaussian Integral', toc: 'Gamma, Beta and the Gaussian integral', fig: 'gauss',
     left: `<div class="def"><p>${M('Γ(p) = ∫<sub>0</sub><sup>∞</sup> t<sup>p−1</sup>e<sup>−t</sup> dt')} (${M('p &gt; 0')}). By parts ${M('Γ(p + 1) = pΓ(p)')}, so ${M('Γ(n) = (n − 1)!')}.</p><p>${M('B(p, q) = ∫<sub>0</sub><sup>1</sup> t<sup>p−1</sup>(1 − t)<sup>q−1</sup> dt = Γ(p)Γ(q)/Γ(p + q)')}.</p></div>
       ${res(`${M('∫<sub>−∞</sub><sup>∞</sup> e<sup>−x²</sup> dx = √π')}, and ${M('Γ(½) = √π')}.`, `<p>Its square is ${M('∬ e<sup>−(x²+y²)</sup> dA')} over the plane, which in polar coordinates is ${M('2π · ½ = π')}.</p>`)}
       <div data-fig></div>`,
     quick: { q: `${M('Γ(4)')} equals`, o: ['6', '24', '4', '3'], a: 0, w: '3!.' },
     sim: simGamma },
+  { n: '5.8', t: 'Differentiation under the Integral Sign', toc: 'Differentiation under the integral sign', fig: 'leib',
+    left: `${res(`<b>Leibniz rule.</b> If ${M('f')} and ${M('∂f/∂α')} are continuous, ${M('d/dα ∫<sub>a</sub><sup>b</sup> f(x, α) dx = ∫<sub>a</sub><sup>b</sup> ∂f/∂α dx')}. With limits depending on ${M('α')}, add ${M('f(b, α) b′(α) − f(a, α) a′(α)')}.`, `<p>The difference quotient ${M('(F(α + h) − F(α))/h')} is the integral of ${M('(f(x, α + h) − f(x, α))/h')}, which tends to ${M('∂f/∂α')} uniformly in ${M('x')}.</p>`)}
+      <div data-fig></div>
+      <div class="ex"><div class="ex-h">Worked example</div><p class="st">${M('F(α) = ∫<sub>0</sub><sup>1</sup> (x<sup>α</sup> − 1)/ln x dx')}. Then ${M('F′(α) = ∫<sub>0</sub><sup>1</sup> x<sup>α</sup> dx = 1/(α + 1)')} and ${M('F(0) = 0')}, so ${ANSB('F(α) = ln(α + 1)')}.</p></div>`,
+    quick: { q: `${M('d/dα ∫<sub>0</sub><sup>α</sup> e<sup>x²</sup> dx')} equals`, o: ['e<sup>α²</sup>', '0', '2αe<sup>α²</sup>', 'e<sup>α²</sup> − 1'], a: 0, w: 'Only the upper limit depends on α: f(α) · 1.' },
+    sim: simLeib },
 ];
 
 mixQuick(sections);
@@ -1373,14 +1498,16 @@ const summaryHTML = `<h2 class="pt">Summary</h2>
     <li>${M('∬<sub>R</sub> f dA')} is a limit of sums ${M('Σ f ΔA')}: volume, mass, total amount, or average × area.</li>
     <li>Compute it as an iterated integral; either order (Fubini), with limits read from a sketch.</li>
     <li>Polar: ${M('dA = r dr dθ')}; cylindrical ${M('r dr dθ dz')}; spherical ${M('ρ<sup>2</sup> sin φ dρ dφ dθ')}.</li>
+    <li>Area ${M('= ∬ 1 dA')}; volume between surfaces ${M('= ∬ (h<sub>2</sub> − h<sub>1</sub>) dA')}.</li>
     <li>Change of variables: multiply by ${M('|J|')}, the area (volume) factor.</li>
     <li>${M('Γ(n) = (n − 1)!')}, ${M('Γ(½) = √π')}, ${M('B(p, q) = Γ(p)Γ(q)/Γ(p + q)')}; ${M('∫e<sup>−x²</sup> dx = √π')}.</li>
+    <li>Leibniz: ${M('d/dα ∫ f dx = ∫ ∂f/∂α dx')}, plus boundary terms if the limits move.</li>
   </ul>`;
 
-const OPENER = `<div class="opener"><div class="op-k">Chapter 4</div><div class="op-t" style="font-size:2.3em">Multiple Integrals</div>
+const OPENER = `<div class="opener"><div class="op-k">Chapter 5</div><div class="op-t" style="font-size:2.3em">Multiple Integrals</div>
     ${lectures([['AqGMlOZ7oa0', 'Lecture · Integral and Vector Calculus']])}
     <p class="op-p">Adding up a quantity spread over a region, such as mass, charge or probability, needs integrals in two and three dimensions. The right coordinates turn hard regions into rectangles.</p></div>`;
-const SEC_GOALS = { 0: ['b1', 'b2', 'b3'], 1: ['o1', 'o2', 'o3'], 2: ['pl1', 'pl2', 'pl3'], 3: ['tt1', 'tt2', 'tt3'], 4: ['j1', 'j2', 'j3'], 5: ['gm1', 'gm2', 'gm3'] };
+const SEC_GOALS = { 0: ['b1', 'b2', 'b3'], 1: ['o1', 'o2', 'o3'], 2: ['pl1', 'pl2', 'pl3'], 3: ['ar1', 'ar2', 'ar3'], 4: ['tt1', 'tt2', 'tt3'], 5: ['j1', 'j2', 'j3'], 6: ['gm1', 'gm2', 'gm3'], 7: ['lb1', 'lb2', 'lb3'] };
 
 /* =====================================================================
    Assemble pages
@@ -1417,15 +1544,15 @@ pages.forEach((p, i) => {
   inner.className = 'page-in';
   const isLeft = i % 2 === 0;
   let rh = '<span>&nbsp;</span>';
-  if (p.kind === 'concept' || p.kind === 'explore') rh = isLeft ? '<span>Chapter 4 · Multiple Integrals</span><span></span>' : `<span></span><span>${p.s.n} ${p.s.t}</span>`;
-  else if (p.kind === 'summary' || p.kind === 'ex' || p.kind === 'x') rh = isLeft ? '<span>Chapter 4 · Multiple Integrals</span><span></span>' : `<span></span><span>${XB.head(p)}</span>`;
+  if (p.kind === 'concept' || p.kind === 'explore') rh = isLeft ? '<span>Chapter 5 · Multiple Integrals</span><span></span>' : `<span></span><span>${p.s.n} ${p.s.t}</span>`;
+  else if (p.kind === 'summary' || p.kind === 'ex' || p.kind === 'x') rh = isLeft ? '<span>Chapter 5 · Multiple Integrals</span><span></span>' : `<span></span><span>${XB.head(p)}</span>`;
   inner.innerHTML = `<div class="rh">${rh}</div><div class="pbody"></div><div class="pfoot">${XB.foot(i, pages.length)}${XB.base + i + 1}</div>`;
   const body = inner.querySelector('.pbody');
   page.appendChild(inner);
   book.appendChild(page);
 
   if (p.kind === 'toc') {
-    body.innerHTML = XB.toc(sections, pages, 4, "Multiple Integrals");
+    body.innerHTML = XB.toc(sections, pages, 5, "Multiple Integrals");
   } else if (p.kind === 'opener') {
     body.innerHTML = OPENER;
   } else if (p.kind === 'opener2') {
@@ -1451,7 +1578,7 @@ pages.forEach((p, i) => {
 });
 
 const pageEls = [...book.querySelectorAll('.page')];
-window.bookNav = { kind: 'chapter', ch: '4', title: "Multiple Integrals", pageEls, kinds: pages.map(p => p.kind + (p.kind === 'ex' ? p.part : '')), xt: pages.map(p => p.t || ''), marks: XB.marks(pages), secs: sections.map(s => [s.n, s.t]) };
+window.bookNav = { kind: 'chapter', ch: '5', title: "Multiple Integrals", pageEls, kinds: pages.map(p => p.kind + (p.kind === 'ex' ? p.part : '')), xt: pages.map(p => p.t || ''), marks: XB.marks(pages), secs: sections.map(s => [s.n, s.t]) };
 const secGoals = SEC_GOALS;
 refreshContents = () => {
   sections.forEach((s, k) => {

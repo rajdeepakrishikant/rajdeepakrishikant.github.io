@@ -262,7 +262,7 @@
     .toc button:hover { background: var(--golds); }
     .toc .tl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .toc .dl { flex: 1; border-bottom: 1px dotted #8A7A55; transform: translateY(-0.2em); min-width: 1em; }
-    .toc .tp { color: var(--ink2); font-weight: 700; min-width: 1.4em; text-align: right; }
+    .toc .tp { color: var(--ink2); font-weight: 700; min-width: 1.4em; text-align: right; flex: none; }
     .toc .tk { width: 0.9em; color: var(--goldd); font-weight: 800; flex: none; }
     .toc .tn { min-width: 2.1em; color: var(--ink2); font-weight: 600; flex: none; }
     .toc-ch button { font-weight: 800; font-size: 1.02em; margin-top: 0.3em; }
@@ -300,7 +300,7 @@
   </header>
 
   <div class="book-topbar">
-    <div class="crumb"><a href="teaching.html">Teaching</a> <span class="hide-s">&rsaquo; <a href="applied-maths.html#contents">Applied Computational Mathematics</a></span> &rsaquo; <b>Chapter 5: Vector Calculus</b></div>
+    <div class="crumb"><a href="teaching.html">Teaching</a> <span class="hide-s">&rsaquo; <a href="applied-maths.html#contents">Applied Computational Mathematics</a></span> &rsaquo; <b>Chapter 6: Vector Calculus</b></div>
     <div class="book-ctrls">
       <button class="bk-btn" id="btnToc" aria-label="Go to chapter contents">Contents</button>
       <button class="bk-btn" id="btnPrev" aria-label="Previous page">&larr;</button>
@@ -313,10 +313,10 @@
   <p class="rot-tip">Turn your phone upright to see a whole page.</p>
   <div id="bookWrap"><div id="book"></div></div>
 
-<script src="assets/js/acm-book.js?v=552daeedfe"></script>
-<script src="assets/js/acm-x/ch5.js?v=f3923473f8"></script>
+<script src="assets/js/acm-book.js?v=39a548f7e7"></script>
+<script src="assets/js/acm-x/ch6.js?v=500089b3b6"></script>
 <script src="assets/js/intmath-3d.js?v=67c92d751d"></script>
-<script src="assets/js/intmath-x.js?v=b278d7fc82"></script>
+<script src="assets/js/intmath-x.js?v=38f5b5fbdb"></script>
 <script>
 (() => {
 'use strict';
@@ -338,7 +338,7 @@ const inA = m => !!(m & 1), inB = m => !!(m & 2), inC = m => !!(m & 4);
 const ANS = 'rgba(245,190,70,0.55)', STEP = 'rgba(96,165,250,0.28)', CUT = 'rgba(244,63,94,0.18)';
 const randSub = (pool, p) => pool.filter(() => Math.random() < p);
 
-const STORE = 'acmCh5';
+const STORE = 'acmCh6';
 let progress;
 try { progress = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { progress = {}; }
 progress.goals = progress.goals || {}; progress.visited = progress.visited || {};
@@ -463,7 +463,7 @@ function plane(xr, yr, H = 250) {
 
 
 /* =====================================================================
-   Chapter 5 — Vector Calculus
+   Chapter 6 — Vector Calculus
    ===================================================================== */
 document.head.insertAdjacentHTML('beforeend', `<style>
   .ptab { border-collapse: collapse; margin: 0.3em auto 0.2em; }
@@ -836,7 +836,6 @@ document.head.insertAdjacentHTML('beforeend', `<style>
   .lec .pl::after { content: ''; border-style: solid; border-width: 0.6em 0 0.6em 1em; border-color: transparent transparent transparent #fff; margin-left: 0.2em; }
   .lec:hover .pl { background: #BE123C; }
   .lec iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .lecs { display: grid; grid-template-columns: 1fr 1fr; gap: 0 0.7em; } .lecs .lec-c { font-size: 0.74em; }
   .lec-c { font-size: 0.8em; color: var(--ink2); text-align: center; margin: -0.3em 0 0.5em; }
   .mx { display: inline-grid; grid-template-columns: repeat(var(--c, 2), auto); gap: 0 0.55em; border-left: 1.5px solid currentColor; border-right: 1.5px solid currentColor; border-radius: 0.35em; padding: 0 0.35em; vertical-align: middle; font-family: var(--math); text-align: center; line-height: 1.25; margin: 0.1em 0; }
   .mxin { display: inline-grid; grid-template-columns: repeat(var(--c, 2), auto); gap: 0.15em 0.25em; border-left: 1.5px solid #334155; border-right: 1.5px solid #334155; border-radius: 0.35em; padding: 0.1em 0.3em; vertical-align: middle; }
@@ -857,6 +856,8 @@ const rng = (key, min, max, step, val, title) => `<input type="range" class="rng
 const setR = (el, key, v) => { const r = el.querySelector(`[data-s="${key}"]`); if (r) r.value = v; };
 const numIn = (key, val, title, step = 1) => `<input type="number" class="ni" data-n="${key}" value="${val}" step="${step}" title="${title}" aria-label="${title}">`;
 /* a value as a short fraction when it is one (1/2, −3/4), else to 2 places */
+/* a coefficient in front of a symbol: '' for 1, '−' for −1, fractions in brackets */
+const pc = v => (v === 1 ? '' : v === -1 ? '−' : /\//.test(fr(v)) ? `(${fr(v)})` : fr(v));
 const fr = v => { if (!Number.isFinite(v)) return '—'; for (let q = 1; q <= 12; q++) { const p = Math.round(v * q); if (Math.abs(v - p / q) < 1e-9) return q === 1 ? neg(p) : `${p < 0 ? '−' : ''}${Math.abs(p)}/${q}`; } return n2(v); };
 /* a matrix in running text, entries row by row: MX(3, 3, 2, 5); MXc(3, …) for 3 columns */
 const MXc = (c, ...v) => `<span class="mx" style="--c:${c}">${v.map(x => `<span>${typeof x === 'number' ? fr(x) : x}</span>`).join('')}</span>`;
@@ -866,8 +867,8 @@ const ANSB = s => `<span class="ans">${s}</span>`;
 const CHK = '<span class="chk">✓</span>';
 /* section questions written with the answer first: move it to a fixed, varied place */
 const mixQuick = S => S.forEach((s, i) => { const q = s.quick, r = (i * 3 + 2) % 4; if (q && q.a === 0 && r) { q.o = q.o.slice(-r).concat(q.o.slice(0, -r)); q.a = r; } });
-/* the author's lectures for a chapter: none, one, or two side by side */
-const lectures = L => (!L.length ? '' : L.length === 1 ? lecture(...L[0]) : `<div class="lecs">${L.map(q => `<div>${lecture(...q)}</div>`).join('')}</div>`);
+/* the author's lectures for a chapter: none or one on the opener (a second gets its own page: OPENER2) */
+const lectures = L => L.map(q => lecture(...q)).join('');
 /* a lecture video: a picture until it is clicked, so that nothing loads before the reader asks */
 function lecture(id, cap) {
   return `<button class="lec" data-yt="${id}" title="Play the lecture" aria-label="Play the lecture: ${cap}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span class="pl"></span></button><div class="lec-c">${cap}</div>`;
@@ -993,8 +994,33 @@ const mxShow = (A, bar) => `<span class="mx" style="--c:${A[0].length}">${A.map(
 function readMx(el, key, A, lo = -9, hi = 9) { el.addEventListener('input', e => { const n = e.target.closest(`[data-n^="${key}"]`); if (!n || n.value === '' || n.value === '-') return; const [i, j] = n.dataset.n.slice(key.length).split('').map(Number); if (A[i] && j < A[i].length) { A[i][j] = clamp(+n.value, lo, hi); el.dispatchEvent(new CustomEvent('mx')); } }); }
 const putMx = (el, key, A) => A.forEach((r, i) => r.forEach((v, j) => { const n = el.querySelector(`[data-n="${key}${i}${j}"]`); if (n) n.value = v; }));
 
+/* ---------- plots against t, slope fields, ODE steps (Chapters 4, 7–9) ---------- */
+/* one RK4 run of y' = F(t, y) for a vector y; returns the points [t, ...y] */
+function rk4(F, y0, t0, t1, n) {
+  const h = (t1 - t0) / n, out = [[t0, ...y0]]; let y = y0.slice(), t = t0;
+  for (let i = 0; i < n; i++) {
+    const k1 = F(t, y), k2 = F(t + h / 2, y.map((v, j) => v + h / 2 * k1[j])), k3 = F(t + h / 2, y.map((v, j) => v + h / 2 * k2[j])), k4 = F(t + h, y.map((v, j) => v + h * k3[j]));
+    y = y.map((v, j) => v + h / 6 * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j])); t += h;
+    if (!y.every(Number.isFinite)) break; out.push([t, ...y]);
+  }
+  return out;
+}
+/* a plot box: x in [a, b], y in [c, d] inside W × H with margins */
+function box2(W, H, a, b, c, d, m = 26) { return { X: x => m + (x - a) / (b - a) * (W - m - 8), Y: y => H - m + 4 - (y - c) / (d - c) * (H - m - 8), a, b, c, d, W, H, m }; }
+function axes2(B, xl = 't', yl = 'y') {
+  const y0 = B.c <= 0 && B.d >= 0 ? B.Y(0) : B.Y(B.c), x0 = B.a <= 0 && B.b >= 0 ? B.X(0) : B.X(B.a);
+  return `<line x1="${B.X(B.a)}" y1="${y0}" x2="${B.X(B.b)}" y2="${y0}" stroke="#94A3B8"/><line x1="${x0}" y1="${B.Y(B.c)}" x2="${x0}" y2="${B.Y(B.d)}" stroke="#94A3B8"/>` + TX(B.X(B.b) - 2, y0 - 6, xl, '#64748B', 12, 'end') + TX(x0 + 6, B.Y(B.d) + 10, yl, '#64748B', 12, 'start');
+}
+const curve2 = (B, pts, col, w = 2, dash) => `<path d="${pts.map((p, i) => `${i ? 'L' : 'M'}${B.X(p[0]).toFixed(1)} ${B.Y(clamp(p[1], B.c - 1e3, B.d + 1e3)).toFixed(1)}`).join('')}" fill="none" stroke="${col}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
+function slopeField(P, f, R, n = 15, col = '#94A3B8') {
+  let s = ''; const L = R / n * 0.75;
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const x = -R + 2 * R * (i + 0.5) / n, y = -R + 2 * R * (j + 0.5) / n, m = f(x, y); if (!Number.isFinite(m)) continue; const k = L / Math.hypot(1, m); s += `<path d="M${P.X(x - k).toFixed(1)} ${P.Y(y - k * m).toFixed(1)}L${P.X(x + k).toFixed(1)} ${P.Y(y + k * m).toFixed(1)}" stroke="${col}" stroke-width="1.2" stroke-linecap="round"/>`; }
+  return s;
+}
+function quiverP(P, F, R, n, col = '#CBD5E1') { let s = ''; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const x = -R + 2 * R * (i + 0.5) / n, y = -R + 2 * R * (j + 0.5) / n, v = F(x, y), m = Math.hypot(...v); if (m < 1e-9) continue; const k = R / n * 0.7 / m; s += arrowTo(P.X(x), P.Y(y), P.X(x + v[0] * k), P.Y(y + v[1] * k), col, 1, 4); } return s; }
+
 /* =====================================================================
-   Chapter 5 — Vector Calculus: figures
+   Chapter 6 — Vector Calculus: figures
    ===================================================================== */
 function quiver(P, F, R, n = 9, col = '#1E3A8A', L = 0.42) {
   let s = '', mx = 1e-9; const pts = [];
@@ -1007,27 +1033,27 @@ const FIGS = {
     const P = pl2(2.2, 200, 6), F1 = (x, y) => [-y, x], F2 = (x, y) => [x, y];
     const one = (F, t) => `<div style="flex:1;text-align:center"><svg viewBox="0 0 200 200" class="pl" style="width:100%" role="img" aria-label="${t}"><rect width="200" height="200" fill="#FFFDF8"/>${quiver(P, F, 2.2, 9)}</svg><div style="font-size:.85em">${M(t)}</div></div>`;
     h.innerHTML = `<div class="row c" style="gap:.6em;flex-wrap:nowrap">${one(F1, 'F = (−y, x)')}${one(F2, 'F = (x, y)')}</div>
-      <div class="figcap"><b>Fig. 5.1</b> A field attaches an arrow to every point: a rotating flow and an outward flow.</div>`;
+      <div class="figcap"><b>Fig. 6.1</b> A field attaches an arrow to every point: a rotating flow and an outward flow.</div>`;
   },
   divcurl: h => {
     const P = pl2(1.4, 150, 6);
     const one = (F, t, extra) => `<div style="flex:1;text-align:center"><svg viewBox="0 0 150 150" class="pl" style="width:100%" role="img" aria-label="${t}"><rect width="150" height="150" fill="#FFFDF8"/>${quiver(P, F, 1.4, 7)}${extra}</svg><div style="font-size:.82em">${t}</div></div>`;
     const circ = `<circle cx="75" cy="75" r="26" fill="none" stroke="#BE123C" stroke-width="1.6" stroke-dasharray="4 3"/>`;
     h.innerHTML = `<div class="row c" style="gap:.4em;flex-wrap:nowrap">${one((x, y) => [x, y], 'div 2, curl 0', circ)}${one((x, y) => [-y, x], 'div 0, curl 2', circ)}${one((x, y) => [1, 0], 'div 0, curl 0', circ)}</div>
-      <div class="figcap"><b>Fig. 5.2</b> Divergence: net flow out of a small circle, per unit area. Curl: circulation round it, per unit area.</div>`;
+      <div class="figcap"><b>Fig. 6.2</b> Divergence: net flow out of a small circle, per unit area. Curl: circulation round it, per unit area.</div>`;
   },
   work: h => {
     const P = pl2(2.4, 220, 8, 0.6, 0.6), F = (x, y) => [-y, x], path = []; for (let i = 0; i <= 40; i++) { const t = i / 40 * Math.PI / 2; path.push([2 * Math.cos(t), 2 * Math.sin(t)]); }
     let s = `<rect width="220" height="220" fill="#FFFDF8"/>` + quiver(P, F, 2.4, 9, '#94A3B8') + `<path d="${path2(P, path)}" fill="none" stroke="#BE123C" stroke-width="2.4"/>`;
     s += arr2(P, [Math.SQRT2, Math.SQRT2], [Math.SQRT2 - 0.7, Math.SQRT2 + 0.7], '#1E3A8A', 2.2, 'F') + pt2(P, [2, 0], '#0F172A', 4) + pt2(P, [0, 2], '#0F172A', 4);
     h.innerHTML = `<svg viewBox="0 0 220 220" class="pl md" role="img" aria-label="the field (−y, x) and a quarter circle of radius 2 along which it pushes">${s}</svg>
-      <div class="figcap"><b>Fig. 5.3</b> Along the quarter circle the field ${M('(−y, x)')} points the same way as the path: work ${M('∫ F · dr = 2 · (π/2) · 2 = 2π')}.</div>`;
+      <div class="figcap"><b>Fig. 6.3</b> Along the quarter circle the field ${M('(−y, x)')} points the same way as the path: work ${M('∫ F · dr = 2 · (π/2) · 2 = 2π')}.</div>`;
   },
   pot: h => {
     const P = pl2(2.2, 220, 8), phi = (x, y) => x * x - y * y + x;
     let s = `<rect width="220" height="220" fill="#FFFDF8"/>` + contourSvg(P, phi, [-3, -2, -1, -0.25, 0.5, 1.5, 3, 4.5], 1.2) + quiver(P, (x, y) => [2 * x + 1, -2 * y], 2.2, 8, '#1E3A8A', 0.36);
     h.innerHTML = `<svg viewBox="0 0 220 220" class="pl md" role="img" aria-label="level curves of a potential with the gradient field crossing them at right angles">${s}</svg>
-      <div class="figcap"><b>Fig. 5.4</b> ${M('F = ∇φ')} with ${M('φ = x<sup>2</sup> − y<sup>2</sup> + x')}: the arrows cross the level curves of ${M('φ')} at right angles. Work from ${M('A')} to ${M('B')} is ${M('φ(B) − φ(A)')}.</div>`;
+      <div class="figcap"><b>Fig. 6.4</b> ${M('F = ∇φ')} with ${M('φ = x<sup>2</sup> − y<sup>2</sup> + x')}: the arrows cross the level curves of ${M('φ')} at right angles. Work from ${M('A')} to ${M('B')} is ${M('φ(B) − φ(A)')}.</div>`;
   },
   green: h => {
     const P = pl2(2.3, 220, 8), c = []; for (let i = 0; i <= 80; i++) { const t = 2 * Math.PI * i / 80; c.push([2 * Math.cos(t), 1.3 * Math.sin(t) + 0.3 * Math.sin(2 * t)]); }
@@ -1035,7 +1061,7 @@ const FIGS = {
     [10, 30, 50, 70].forEach(i => { s += arrowTo(P.X(c[i][0]), P.Y(c[i][1]), P.X(c[i + 2][0]), P.Y(c[i + 2][1]), '#1E3A8A', 2, 8); });
     for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) { const x = 0.6 * i, y = 0.45 * j; s += `<path d="M${P.X(x) + 7} ${P.Y(y)}A7 7 0 1 0 ${P.X(x)} ${P.Y(y) - 7}" fill="none" stroke="#BE123C" stroke-width="1.2"/>`; }
     h.innerHTML = `<svg viewBox="0 0 220 220" class="pl md" role="img" aria-label="a region whose boundary runs anticlockwise, filled with small circulating loops">${s}</svg>
-      <div class="figcap"><b>Fig. 5.5</b> Tiny circulations inside ${M('R')} cancel along shared edges; only the boundary survives. That is Green’s theorem.</div>`;
+      <div class="figcap"><b>Fig. 6.5</b> Tiny circulations inside ${M('R')} cancel along shared edges; only the boundary survives. That is Green’s theorem.</div>`;
   },
   flux: h => {
     const C = View3D.cam({ az: 30, el: 20, u: 52, cx: 200, cy: 92 }), R = 1, Q = [];
@@ -1043,12 +1069,12 @@ const FIGS = {
     let s = Q.sort((a, b) => a.d - b.d).map(q => poly3(C, q.f, '#93C5FD', 0.35, '#fff', 0.5)).join('');
     for (let i = 0; i < 8; i++) for (const p of [0.6, 1.3, 2]) { const t = i * Math.PI / 4 + p, n = [Math.sin(p) * Math.cos(t), Math.sin(p) * Math.sin(t), Math.cos(p)]; if (C.depth(...n) > 0) s += arr3(C, n, n.map(v => v * 1.45), '#BE123C', 1.6); }
     h.innerHTML = `<svg viewBox="0 0 400 180" class="pl md" role="img" aria-label="the unit sphere with the outward field F = (x, y, z)">${s}</svg>
-      <div class="figcap"><b>Fig. 5.6</b> ${M('F = (x, y, z)')} leaves the unit sphere straight out: flux ${M('= 1 · 4π')}. Inside, ${M('div F = 3')}, and ${M('3 · 4π/3 = 4π')}: Gauss.</div>`;
+      <div class="figcap"><b>Fig. 6.6</b> ${M('F = (x, y, z)')} leaves the unit sphere straight out: flux ${M('= 1 · 4π')}. Inside, ${M('div F = 3')}, and ${M('3 · 4π/3 = 4π')}: Gauss.</div>`;
   },
 };
 
 /* =====================================================================
-   Chapter 5 — Vector Calculus: activities
+   Chapter 6 — Vector Calculus: activities
    ===================================================================== */
 const h5 = 1e-4;
 const SAMP = [[0.7, -1.3], [-1.2, 0.4], [1.5, 1.1], [0.3, 0.9], [-0.8, -0.6]];
@@ -1101,8 +1127,8 @@ function simDiv(el) {
   const st = { p: [1, 1] }, P = pl2(2.6, 300, 8);
   const goals = [
     { id: 'd1', text: 'With the field as given, put the probe where nothing flows in or out.', test: s => s.P.src === I0[0] && s.Q.src === I0[1] && Math.abs(divN(Fof(s), ...s.p)) < 0.06, why: 'div F = 2x + 1 = 0 on the line x = −½: as much flows in as out.' },
-    { id: 'd2', text: 'Type a field, not zero, with curl 0 everywhere.', test: s => { const F = Fof(s); return nonzero(F) && SAMP.every(p => Math.abs(curlN(F, ...p)) < 1e-4); }, why: 'Any gradient field: (2x, 2y), (y, x), (1, 0). No small paddle wheel turns.' },
-    { id: 'd3', text: 'Type a field with div 0 and curl 0 everywhere that is not constant.', test: s => { const F = Fof(s), v = F(0, 0); return SAMP.every(p => Math.abs(curlN(F, ...p)) < 1e-4 && Math.abs(divN(F, ...p)) < 1e-4) && SAMP.some(p => Math.hypot(F(...p)[0] - v[0], F(...p)[1] - v[1]) > 1e-3); }, why: 'For example (x, −y): the gradient of (x² − y²)/2, a harmonic function. Ideal fluid flow round a corner looks like this.' },
+    { id: 'd2', text: 'Type an irrotational field (curl 0 everywhere), not zero.', test: s => { const F = Fof(s); return nonzero(F) && SAMP.every(p => Math.abs(curlN(F, ...p)) < 1e-4); }, why: 'Any gradient field: (2x, 2y), (y, x), (1, 0). No small paddle wheel turns.' },
+    { id: 'd3', text: 'Type a field that is both solenoidal and irrotational, and not constant.', test: s => { const F = Fof(s), v = F(0, 0); return SAMP.every(p => Math.abs(curlN(F, ...p)) < 1e-4 && Math.abs(divN(F, ...p)) < 1e-4) && SAMP.some(p => Math.hypot(F(...p)[0] - v[0], F(...p)[1] - v[1]) > 1e-3); }, why: 'For example (x, −y): the gradient of (x² − y²)/2, a harmonic function. Ideal fluid flow round a corner looks like this.' },
   ];
   el.innerHTML = `<div class="xt">Divergence and curl</div>
     <div class="row c" data-f></div>
@@ -1263,7 +1289,7 @@ function simGauss(el) {
 }
 
 /* =====================================================================
-   Chapter 5 — Vector Calculus: exercise and content
+   Chapter 6 — Vector Calculus: exercise and content
    ===================================================================== */
 const EXERCISE = [
   [ /* fields, div, curl */
@@ -1290,37 +1316,37 @@ const EXERCISE = [
 ];
 
 const sections = [
-  { n: '5.1', t: 'Vector Fields', toc: 'Vector fields', fig: 'field',
+  { n: '6.1', t: 'Vector Fields', toc: 'Vector fields', fig: 'field',
     left: `<div class="def"><p>A <b>vector field</b> ${M('F = (P, Q)')} (or ${M('(P, Q, R)')}) attaches a vector to each point: a velocity, a force, a gradient. Its <b>flow lines</b> are curves with ${M('r′(t) = F(r(t))')}.</p><p>A <b>gradient field</b> is ${M('F = ∇φ')} for some scalar ${M('φ')}, the <b>potential</b>.</p></div>
       <div data-fig></div>
       <div class="use"><b>In use.</b> Wind and ocean currents, electric and gravitational fields, optical flow in video.</div>`,
     quick: { q: `The field ${M('F = (1, 0)')} has flow lines that are`, o: ['horizontal lines', 'circles', 'rays from 0', 'vertical lines'], a: 0, w: 'Every arrow points along x.' },
     sim: simFlow },
-  { n: '5.2', t: 'Divergence and Curl', toc: 'Divergence and curl', fig: 'divcurl',
-    left: `<div class="def"><p>${M('div F = ∇ · F = P<sub>x</sub> + Q<sub>y</sub> + R<sub>z</sub>')}: outflow per unit volume (a source if positive).</p><p>${M('curl F = ∇ × F')}; in the plane, ${M('Q<sub>x</sub> − P<sub>y</sub>')}: circulation per unit area, how fast a small paddle wheel would spin.</p><p>Always ${M('curl ∇φ = 0')} and ${M('div curl F = 0')}.</p></div>
+  { n: '6.2', t: 'Divergence and Curl', toc: 'Divergence and curl', fig: 'divcurl',
+    left: `<div class="def"><p>${M('div F = ∇ · F = P<sub>x</sub> + Q<sub>y</sub> + R<sub>z</sub>')}: outflow per unit volume (a source if positive).</p><p>${M('curl F = ∇ × F')}; in the plane, ${M('Q<sub>x</sub> − P<sub>y</sub>')}: circulation per unit area, how fast a small paddle wheel would spin.</p><p>${M('F')} is <b>solenoidal</b> if ${M('div F = 0')} (no sources: ${M('F = curl A')} for some ${M('A')}), and <b>irrotational</b> if ${M('curl F = 0')} (then ${M('F = ∇φ')} on a simply connected region). Always ${M('curl ∇φ = 0')} and ${M('div curl F = 0')}.</p></div>
       <div data-fig></div>
-      <div class="use"><b>In use.</b> Maxwell’s equations; ${M('div v = 0')} for an incompressible fluid.</div>`,
+      <div class="use"><b>In use.</b> A magnetic field is solenoidal; an electrostatic field is irrotational; an incompressible flow has ${M('div v = 0')}.</div>`,
     quick: { q: `${M('div')} of ${M('(x, y, z)')} is`, o: ['3', '0', '1', '(1, 1, 1)'], a: 0, w: '1 + 1 + 1.' },
     sim: simDiv },
-  { n: '5.3', t: 'Line Integrals and Work', toc: 'Line integrals and work', fig: 'work',
+  { n: '6.3', t: 'Line Integrals and Work', toc: 'Line integrals and work', fig: 'work',
     left: `<div class="def"><p>For a path ${M('r(t)')}, ${M('a ≤ t ≤ b')}: the <b>work</b> ${M('∫<sub>C</sub> F · dr = ∫<sub>a</sub><sup>b</sup> F(r(t)) · r′(t) dt')}: only the part of ${M('F')} along the path counts. Reversing the path changes the sign.</p></div>
       <div data-fig></div>
       <div class="ex"><div class="ex-h">Worked example</div><p class="st">${M('F = (y, x)')}, ${M('r = (t, t<sup>2</sup>)')}: ${M('F · r′ = t<sup>2</sup> + 2t<sup>2</sup>')}; ${M('∫<sub>0</sub><sup>1</sup> 3t<sup>2</sup> dt = ')}${ANSB('1')}.</p></div>`,
     quick: { q: `If ${M('F')} is perpendicular to the path everywhere, the work is`, o: ['0', 'positive', 'negative', '|F| × length'], a: 0, w: 'F · r′ = 0.' },
     sim: simWork },
-  { n: '5.4', t: 'Conservative Fields and Potentials', toc: 'Conservative fields and potentials', fig: 'pot',
+  { n: '6.4', t: 'Conservative Fields and Potentials', toc: 'Conservative fields and potentials', fig: 'pot',
     left: `${res(`<b>Fundamental theorem for line integrals.</b> If ${M('F = ∇φ')}, then ${M('∫<sub>C</sub> F · dr = φ(B) − φ(A)')} for every path from ${M('A')} to ${M('B')}; round any closed loop it is 0.`, `<p>${M('d/dt φ(r(t)) = ∇φ · r′')} by the chain rule; integrate from ${M('a')} to ${M('b')}.</p>`)}
       <p>On the whole plane, ${M('F = (P, Q)')} is conservative exactly when ${M('P<sub>y</sub> = Q<sub>x</sub>')}. Find ${M('φ')} by integrating ${M('P')} in ${M('x')}, then fixing the ${M('y')}-part with ${M('Q')}.</p>
       <div data-fig></div>`,
     quick: { q: `${M('F = ∇(x<sup>2</sup>y)')}. The work from ${M('(0, 0)')} to ${M('(2, 3)')} is`, o: ['12', '6', '0', '18'], a: 0, w: 'φ(2, 3) = 4 · 3.' },
     sim: simPot },
-  { n: '5.5', t: 'Green’s Theorem', toc: 'Green’s theorem', fig: 'green',
+  { n: '6.5', t: 'Green’s Theorem', toc: 'Green’s theorem', fig: 'green',
     left: `${res(`<b>Green.</b> For a region ${M('R')} with boundary ${M('C')} run anticlockwise: ${M('∮<sub>C</sub> P dx + Q dy = ∬<sub>R</sub> (Q<sub>x</sub> − P<sub>y</sub>) dA')}.`, `<p>For a rectangle, ${M('∬ Q<sub>x</sub> dA')} integrates in ${M('x')} to ${M('Q')} on the right side minus the left: exactly the vertical edges of ${M('∮ Q dy')}. General regions are glued from small ones.</p>`)}
       <div data-fig></div>
       <p class="note">With ${M('(P, Q) = (−y, x)/2')}: area ${M('= ½∮ (x dy − y dx)')}.</p>`,
     quick: { q: `${M('∮ x dy')} round a region gives`, o: ['its area', '0', 'twice its area', 'its perimeter'], a: 0, w: 'Q_x − P_y = 1.' },
     sim: simGreen },
-  { n: '5.6', t: 'Flux, Stokes and Gauss', toc: 'Flux, Stokes and Gauss', fig: 'flux',
+  { n: '6.6', t: 'Flux, Stokes and Gauss', toc: 'Flux, Stokes and Gauss', fig: 'flux',
     left: `<div class="def"><p>The <b>flux</b> of ${M('F')} through a surface ${M('S')} with unit normal ${M('n')} is ${M('∬<sub>S</sub> F · n dS')}: how much flows through per unit time.</p></div>
       ${res(`<b>Gauss.</b> ${M('∯<sub>∂E</sub> F · n dS = ∭<sub>E</sub> div F dV')}. &nbsp;<b>Stokes.</b> ${M('∮<sub>∂S</sub> F · dr = ∬<sub>S</sub> (curl F) · n dS')}.`, `<p>As with Green: inside contributions cancel in pairs; only the boundary is left.</p>`)}
       <div data-fig></div>
@@ -1341,7 +1367,7 @@ const summaryHTML = `<h2 class="pt">Summary</h2>
     <li>Stokes: circulation = flux of curl; Gauss: outward flux = integral of div.</li>
   </ul>`;
 
-const OPENER = `<div class="opener"><div class="op-k">Chapter 5</div><div class="op-t" style="font-size:2.3em">Vector Calculus</div>
+const OPENER = `<div class="opener"><div class="op-k">Chapter 6</div><div class="op-t" style="font-size:2.3em">Vector Calculus</div>
     ${lectures([['AqGMlOZ7oa0', 'Lecture · Integral and Vector Calculus']])}
     <p class="op-p">Fluids, forces and electromagnetism are vector fields. Divergence and curl describe a field point by point; the theorems of Green, Stokes and Gauss link what happens inside a region to what crosses its edge.</p></div>`;
 const SEC_GOALS = { 0: ['f1', 'f2', 'f3'], 1: ['d1', 'd2', 'd3'], 2: ['w1', 'w2', 'w3'], 3: ['pt1', 'pt2', 'pt3'], 4: ['gn1', 'gn2', 'gn3'], 5: ['g1', 'g2', 'g3'] };
@@ -1381,15 +1407,15 @@ pages.forEach((p, i) => {
   inner.className = 'page-in';
   const isLeft = i % 2 === 0;
   let rh = '<span>&nbsp;</span>';
-  if (p.kind === 'concept' || p.kind === 'explore') rh = isLeft ? '<span>Chapter 5 · Vector Calculus</span><span></span>' : `<span></span><span>${p.s.n} ${p.s.t}</span>`;
-  else if (p.kind === 'summary' || p.kind === 'ex' || p.kind === 'x') rh = isLeft ? '<span>Chapter 5 · Vector Calculus</span><span></span>' : `<span></span><span>${XB.head(p)}</span>`;
+  if (p.kind === 'concept' || p.kind === 'explore') rh = isLeft ? '<span>Chapter 6 · Vector Calculus</span><span></span>' : `<span></span><span>${p.s.n} ${p.s.t}</span>`;
+  else if (p.kind === 'summary' || p.kind === 'ex' || p.kind === 'x') rh = isLeft ? '<span>Chapter 6 · Vector Calculus</span><span></span>' : `<span></span><span>${XB.head(p)}</span>`;
   inner.innerHTML = `<div class="rh">${rh}</div><div class="pbody"></div><div class="pfoot">${XB.foot(i, pages.length)}${XB.base + i + 1}</div>`;
   const body = inner.querySelector('.pbody');
   page.appendChild(inner);
   book.appendChild(page);
 
   if (p.kind === 'toc') {
-    body.innerHTML = XB.toc(sections, pages, 5, "Vector Calculus");
+    body.innerHTML = XB.toc(sections, pages, 6, "Vector Calculus");
   } else if (p.kind === 'opener') {
     body.innerHTML = OPENER;
   } else if (p.kind === 'opener2') {
@@ -1415,7 +1441,7 @@ pages.forEach((p, i) => {
 });
 
 const pageEls = [...book.querySelectorAll('.page')];
-window.bookNav = { kind: 'chapter', ch: '5', title: "Vector Calculus", pageEls, kinds: pages.map(p => p.kind + (p.kind === 'ex' ? p.part : '')), xt: pages.map(p => p.t || ''), marks: XB.marks(pages), secs: sections.map(s => [s.n, s.t]) };
+window.bookNav = { kind: 'chapter', ch: '6', title: "Vector Calculus", pageEls, kinds: pages.map(p => p.kind + (p.kind === 'ex' ? p.part : '')), xt: pages.map(p => p.t || ''), marks: XB.marks(pages), secs: sections.map(s => [s.n, s.t]) };
 const secGoals = SEC_GOALS;
 refreshContents = () => {
   sections.forEach((s, k) => {

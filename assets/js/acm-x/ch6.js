@@ -4,259 +4,259 @@ window.INTMATH_X = {
  "mix": true,
  "ready": {
   "know": [
-   "Derivatives of e^{x}, sin and cos",
-   "Integration by substitution",
-   "Eigenvalues of a 2 × 2 matrix (Chapter 1)"
+   "Partial derivatives and the gradient (Chapter 4)",
+   "Double and triple integrals (Chapter 5)",
+   "Parametrized curves"
   ],
   "q": [
    [
-    "$d/dx e^{3x}$ is",
+    "∇ of $x^{2}y$ is",
     [
-     "e^{3x}",
-     "3e^{x}",
-     "e^{3x}/3",
-     "3e^{3x}"
-    ],
-    3,
-    "Chain rule."
-   ],
-   [
-    "$∫ dx/x$ is",
-    [
-     "x + C",
-     "−1/x² + C",
-     "ln|x| + C",
-     "1/x² + C"
-    ],
-    2,
-    "The logarithm."
-   ],
-   [
-    "The roots of $r^{2} + 4 = 0$ are",
-    [
-     "±4i",
-     "±2i",
-     "±2",
-     "−4"
+     "(x², 2xy)",
+     "(2xy, x²)",
+     "(2x, 1)",
+     "(2xy, 2x)"
     ],
     1,
-    "r² = −4."
+    "Partial derivatives."
+   ],
+   [
+    "$r(t) = (cos t, sin t)$ has $r′(t)$ =",
+    [
+     "(−sin t, cos t)",
+     "(sin t, −cos t)",
+     "(cos t, sin t)",
+     "(−cos t, −sin t)"
+    ],
+    0,
+    "Differentiate each part."
+   ],
+   [
+    "$∫_{0}^{2π} sin^{2} t dt$ is",
+    [
+     "0",
+     "1",
+     "π",
+     "2π"
+    ],
+    2,
+    "Average ½ over 2π."
    ]
   ]
  },
  "origin": {
   "h": [
-   "Newton wrote “fluxional equations” in 1671 and solved them by power series; Leibniz and the Bernoullis found separation of variables and the linear first-order method in the 1690s.",
-   "Euler (1743) solved constant-coefficient equations with e^{rx} and gave his stepping method in 1768; Runge (1895) and Kutta (1901) built the four-stage method still in every library."
+   "Green published his theorem in 1828 in a self-printed essay on electricity; Gauss proved the divergence theorem for gravitation (1813), Ostrogradsky in general (1826).",
+   "Stokes set his theorem as a Cambridge exam question in 1854; Gibbs and Heaviside wrote div and curl in the 1880s to shorten Maxwell’s equations."
   ],
   "use": [
-   "Epidemics: the SIR model is a system of three first-order equations.",
-   "Control engineering: a feedback loop is stable when its eigenvalues have negative real part.",
-   "Neural ODEs in machine learning treat a network’s layers as steps of an ODE solver."
+   "Electromagnetism: Maxwell’s four equations are statements about div and curl.",
+   "Computational fluid dynamics: finite-volume methods balance fluxes through cell faces, Gauss cell by cell.",
+   "Computer graphics: divergence-free velocity fields make smoke and water look right."
   ]
  },
  "watch": [
   [
-   "Divide by y freely when separating",
-   "You lose the solution y = 0; check equilibria separately."
+   "Work does not depend on direction",
+   "Reversing the path changes the sign."
   ],
   [
-   "The integrating factor is e^{p}",
-   "It is e^{∫p dx}, and the equation must first read y′ + p y = q."
+   "$P_{y} = Q_{x}$ always means conservative",
+   "Only on regions without holes; (−y, x)/(x² + y²) fails round 0."
   ],
   [
-   "A double root gives Ae^{rx} + Be^{rx}",
-   "That is one solution; the second is xe^{rx}."
+   "div F is a vector",
+   "It is a number; curl F is the vector."
   ],
   [
-   "Guess y_{p} = a cos 2x for y″ + 4y = cos 2x",
-   "cos 2x already solves y″ + 4y = 0: multiply the guess by x."
+   "Green’s theorem for any orientation",
+   "The boundary runs anticlockwise, region on the left."
   ],
   [
-   "Complex eigenvalues mean instability",
-   "They mean rotation; stability depends on the sign of the real part."
+   "Flux needs n of any length",
+   "n must be a unit normal (or use $r_{u} × r_{v} du dv$)."
   ],
   [
-   "A smaller step always helps a little",
-   "For stiff equations Euler is unstable until h is below a threshold."
+   "∇ · and ∇ × commute with everything",
+   "curl ∇φ = 0 and div curl F = 0, but div ∇φ = Δφ, the Laplacian."
   ]
  ],
  "more": [
   {
-   "t": "The logistic equation",
-   "p": "$y′ = ry(1 − y/K)$: growth that slows as y nears the capacity K. Separating gives $y = K/(1 + Ae^{−rt})$, the S-curve of populations, product adoption and epidemics.",
-   "e": "With r = 1, K = 1, y(0) = ½: y = 1/(1 + e^{−t}), the sigmoid."
+   "t": "The Laplacian",
+   "p": "$Δφ = div ∇φ = φ_{xx} + φ_{yy} + φ_{zz}$. Steady temperature, electrostatic potential away from charges, and ideal flow all satisfy $Δφ = 0$. Its solutions, harmonic functions, have no local maxima inside a region.",
+   "e": "φ = x² − y² is harmonic: 2 − 2 = 0."
   },
   {
-   "t": "Laplace transforms",
-   "p": "$L[y](s) = ∫_{0}^{∞} e^{−st} y dt$ turns y′ into sY − y(0), so a linear ODE becomes algebra in s. Engineers read stability and resonance from the poles of Y(s).",
-   "e": "y′ + 2y = 0, y(0) = 1: (s + 2)Y = 1, Y = 1/(s + 2), y = e^{−2t}."
+   "t": "Surface integrals in practice",
+   "p": "For a surface r(u, v), $n dS = (r_{u} × r_{v}) du dv$. For a graph z = g(x, y), upward: $n dS = (−g_{x}, −g_{y}, 1) dx dy$.",
+   "e": "Flux of (0, 0, z) up through z = 1 − x² − y² over the unit disc is π/2."
   },
   {
-   "t": "The matrix exponential",
-   "p": "The solution of $x′ = Ax$ is $x = e^{At}x(0)$ with $e^{At} = I + At + (At)^{2}/2! + …$. If $A = PDP^{−1}$ then $e^{At} = Pe^{Dt}P^{−1}$: the eigenvalues of Chapter 1 at work.",
+   "t": "Why Gauss gives conservation laws",
+   "p": "If ρ is a density and v a velocity, the mass in E changes only by flux through the boundary: $∂_{t}∭ρ dV = −∯ρv · n dS$. Gauss turns this into $ρ_{t} + div(ρv) = 0$ at every point: the continuity equation.",
    "r": [
-    "Every linear system",
-    "is one exponential."
+    "Every fluid and heat",
+    "solver starts here."
    ]
   }
  ],
  "mcq": [
   [
-   "The order of $y″′ + y′ = x$ is",
+   "curl of $(−y, x, 0)$ is",
    [
-    "3",
-    "1",
-    "2",
-    "4"
-   ],
-   0,
-   "The highest derivative."
-  ],
-  [
-   "$y′ = 2y$, $y(0) = 5$ gives $y(1)$ =",
-   [
-    "10",
-    "e¹⁰",
-    "5e",
-    "5e²"
+    "(0, 0, 0)",
+    "(0, 0, −2)",
+    "(2, 0, 0)",
+    "(0, 0, 2)"
    ],
    3,
-   "y = 5e^{2x}."
+   "Q_x − P_y = 2."
   ],
   [
-   "The equilibria of $y′ = y² − 4$ are",
+   "div of $(x^{2}, y^{2}, z^{2})$ at (1, 1, 1) is",
    [
-    "0 and 4",
-    "±4",
-    "±2",
-    "4"
-   ],
-   2,
-   "y² = 4."
-  ],
-  [
-   "$y″ − y = 0$ has solutions",
-   [
-    "Ae^{x}",
-    "Ae^{x} + Be^{−x}",
-    "A cos x + B sin x",
-    "(A + Bx)e^{x}"
-   ],
-   1,
-   "r = ±1."
-  ],
-  [
-   "$y″ + 2y′ + y = 0$ is",
-   [
-    "critically damped",
-    "underdamped",
-    "overdamped",
-    "undamped"
-   ],
-   0,
-   "b² = 4c: double root −1."
-  ],
-  [
-   "Undamped $y″ + 9y = cos ωt$ resonates at ω =",
-   [
-    "9",
-    "1",
-    "81",
+    "2",
+    "0",
+    "6",
     "3"
    ],
-   3,
-   "Natural frequency √9."
-  ],
-  [
-   "$x′ = Ax$ with $tr A = 0$, $det A = 4$ has",
-   [
-    "a stable spiral",
-    "a node",
-    "a centre",
-    "a saddle"
-   ],
    2,
-   "λ = ±2i."
+   "2x + 2y + 2z."
   ],
   [
-   "One Euler step, $h = 0.1$, for $y′ = y$, $y(0) = 1$ gives",
+   "$∫_{C} ∇φ · dr$ round a closed loop is",
    [
-    "1.01",
-    "1.1",
-    "1.105",
-    "e^{0.1}"
+    "2π",
+    "0",
+    "φ",
+    "the area"
    ],
    1,
-   "1 + 0.1 · 1."
+   "φ(A) − φ(A)."
+  ],
+  [
+   "$F = (2x, 3)$ has potential",
+   [
+    "x² + 3y",
+    "2x + 3y",
+    "x² + y³",
+    "2x² + 3y"
+   ],
+   0,
+   "φ_x = 2x, φ_y = 3."
+  ],
+  [
+   "$∮ (x dy − y dx)$ round the unit circle is",
+   [
+    "4π",
+    "2π",
+    "π",
+    "0"
+   ],
+   1,
+   "Twice the area."
+  ],
+  [
+   "The flux of a constant field out of a closed surface is",
+   [
+    "0",
+    "the area",
+    "the volume",
+    "infinite"
+   ],
+   0,
+   "div = 0."
+  ],
+  [
+   "Stokes relates a line integral to",
+   [
+    "a gradient",
+    "a double integral of div",
+    "a surface integral of curl",
+    "a volume integral of div"
+   ],
+   2,
+   "Circulation = flux of curl."
+  ],
+  [
+   "$div(curl F)$ is always",
+   [
+    "1",
+    "curl(div F)",
+    "ΔF",
+    "0"
+   ],
+   3,
+   "Mixed partials cancel."
   ]
  ],
  "think": [
   {
-   "q": "Why does every solution of y′ = 2 − y tend to 2?",
-   "a": "The gap u = y − 2 satisfies u′ = −u, so u = u(0)e^{−x} → 0."
+   "q": "Why is a gradient field curl-free?",
+   "a": "Its curl is made of differences of mixed partials, φ_xy − φ_yx, which vanish."
   },
   {
-   "q": "Why does a second-order equation need two initial values?",
-   "a": "Its general solution has two free constants, A and B; position and velocity fix both."
+   "q": "Why does reversing the path change the sign of the work?",
+   "a": "r′ reverses, so every F · r′ changes sign."
   },
   {
-   "q": "Why does damping keep resonance finite?",
-   "a": "The term c²ω² in the denominator never vanishes when c > 0, so the amplitude stays finite at every ω."
+   "q": "Why does Green’s theorem give area from a boundary walk?",
+   "a": "With Q_x − P_y = 1 the double integral is the area; the boundary integral of (−y dx + x dy)/2 then equals it."
   },
   {
-   "q": "Why is RK4 so much better than Euler for the same work?",
-   "a": "Its four slope samples cancel the error terms up to h⁴ in each step; Euler cancels only up to h."
+   "q": "Why does an incompressible fluid have div v = 0?",
+   "a": "Whatever flows into a small volume must flow out; the net outflow, which div measures, is 0."
   }
  ],
  "hard": [
   {
-   "q": "Solve $y′ = y^{2}$, $y(0) = 1$, and say where the solution exists.",
+   "q": "Find $∮ (−y dx + x dy)/(x^{2} + y^{2})$ round any loop that circles the origin once anticlockwise.",
    "s": [
-    "Separate: −1/y = x + C, C = −1, so y = 1/(1 − x).",
-    "It blows up at x = 1: a smooth equation can have a solution that ends in finite time."
+    "Shrink the loop to a small circle (Green on the ring between, where curl = 0).",
+    "On the circle the integral is 2π."
    ]
   },
   {
-   "q": "Solve $y″ + y = sec x$ on $(−π/2, π/2)$ by variation of parameters.",
+   "q": "Find the flux of $F = (x, y, z)/|r|^{3}$ out of any closed surface enclosing 0.",
    "s": [
-    "y_p = u₁cos x + u₂sin x with u₁′ = −tan x, u₂′ = 1.",
-    "y_p = cos x ln(cos x) + x sin x."
+    "div F = 0 away from 0; compare with a small sphere of radius ε by Gauss.",
+    "On it F · n = 1/ε², area 4πε²: the flux is 4π."
    ]
   },
   {
-   "q": "For $x′ = Ax$, $A$ with rows (0, 1), (−k, −c), show that the origin is stable exactly when c > 0 and k > 0.",
+   "q": "Verify Stokes for F = (y, z, x) on the part of the plane x + y + z = 1 in the first octant.",
    "s": [
-    "tr A = −c, det A = k.",
-    "Both eigenvalues have negative real part iff tr < 0 and det > 0."
+    "curl F = (−1, −1, −1); n = (1, 1, 1)/√3; area √3/2: flux = −√3 · √3/2 = −3/2.",
+    "The three edges of the triangle each give −½: total −3/2."
    ]
   },
   {
-   "q": "Show that Euler for $y′ = λy$ gives $y_{n} = (1 + hλ)^{n}$ and find the limit as $h → 0$ with $nh = t$.",
+   "q": "Show that the work of $F = (y^{2}, 2xy)$ from (0, 0) to (1, 1) is the same along y = x and y = x³.",
    "s": [
-    "Each step multiplies by 1 + hλ.",
-    "(1 + λt/n)^{n} → e^{λt}: Euler converges to the exact solution."
+    "$P_{y} = 2y = Q_{x}$: conservative with φ = xy².",
+    "Both give φ(1, 1) − φ(0, 0) = 1."
    ]
   }
  ],
  "code": [
   {
-   "q": "Solve an ODE exactly with SymPy.",
-   "code": "import sympy as sp\nx = sp.symbols('x')\ny = sp.Function('y')\node = y(x).diff(x, 2) + 2*y(x).diff(x)\node = ode + 5*y(x)\nsol = sp.dsolve(ode, y(x),\n  ics={y(0): 0, y(x).diff(x).subs(x, 0): 2})\nprint(sol)",
-   "note": "y = e^{−x} sin 2x, as in the exercise.",
-   "out": "Eq(y(x), exp(-x)*sin(2*x))"
+   "q": "div and curl with SymPy.",
+   "code": "import sympy as sp\nx, y, z = sp.symbols('x y z')\nF = sp.Matrix([x*y, y*z, z*x])\nX = (x, y, z)\ndiv = sum(sp.diff(F[i], X[i]) for i in range(3))\ncurl = sp.Matrix([\n  sp.diff(F[2], y) - sp.diff(F[1], z),\n  sp.diff(F[0], z) - sp.diff(F[2], x),\n  sp.diff(F[1], x) - sp.diff(F[0], y)])\nprint(div, list(curl))",
+   "note": "div = x + y + z, curl = (−y, −z, −x).",
+   "out": "x + y + z [-y, -z, -x]"
   },
   {
-   "q": "Euler and RK4 side by side.",
-   "code": "import numpy as np\nf = lambda t, y: y\ndef euler(h):\n  y = 1.0\n  for i in range(round(2/h)):\n    y += h*f(i*h, y)\n  return y\ndef rk4(h):\n  y, t = 1.0, 0.0\n  for i in range(round(2/h)):\n    k1 = f(t, y)\n    k2 = f(t + h/2, y + h/2*k1)\n    k3 = f(t + h/2, y + h/2*k2)\n    k4 = f(t + h, y + h*k3)\n    y += h/6*(k1 + 2*k2 + 2*k3 + k4)\n    t += h\n  return y\nfor h in (0.1, 0.05):\n  print(h, abs(euler(h) - np.e**2),\n        abs(rk4(h) - np.e**2))",
-   "note": "Halving h halves Euler’s error and divides RK4’s by about 16.",
-   "out": "0.1 0.6615561496050484 1.133155510846251e-05\n0.05 0.34906738680600125 7.383000637517512e-07"
+   "q": "A line integral by quadrature.",
+   "code": "import numpy as np\nt = np.linspace(0, 2*np.pi, 200001)\nx, y = 3*np.cos(t), 3*np.sin(t)\ndx, dy = np.gradient(x, t), np.gradient(y, t)\nw = np.trapezoid(-y*dx + x*dy, t)\nprint(round(w, 4), round(18*np.pi, 4))",
+   "note": "Twice the area of the disc of radius 3.",
+   "out": "56.5487 56.5487"
   },
   {
-   "q": "A system through the matrix exponential.",
-   "code": "import numpy as np\nA = np.array([[1., 2.], [2., 1.]])\nlam, P = np.linalg.eigh(A)\nt = 1.0\nE = P @ np.diag(np.exp(lam*t)) @ P.T\nx = E @ np.array([2., 0.])\nexact = np.exp(3*t)*np.array([1, 1]) \\\n  + np.exp(-t)*np.array([1, -1])\nprint(np.allclose(x, exact))",
-   "note": "e^{At}x(0) from the eigenvectors.",
-   "out": "True"
+   "q": "Gauss for (x³, y³, z³) by Monte Carlo.",
+   "code": "import numpy as np\nrng = np.random.default_rng(0)\np = rng.uniform(-1, 1, (10**6, 3))\nr2 = (p**2).sum(axis=1)\ndiv = 3 * r2 * (r2 <= 1)\nprint(round(8 * div.mean(), 3))\nprint(round(12 * np.pi / 5, 3))",
+   "note": "Volume integral of div, box volume 8.",
+   "out": "7.544\n7.54"
   }
  ],
  "cuts": {

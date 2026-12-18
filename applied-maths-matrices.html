@@ -262,7 +262,7 @@
     .toc button:hover { background: var(--golds); }
     .toc .tl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .toc .dl { flex: 1; border-bottom: 1px dotted #8A7A55; transform: translateY(-0.2em); min-width: 1em; }
-    .toc .tp { color: var(--ink2); font-weight: 700; min-width: 1.4em; text-align: right; }
+    .toc .tp { color: var(--ink2); font-weight: 700; min-width: 1.4em; text-align: right; flex: none; }
     .toc .tk { width: 0.9em; color: var(--goldd); font-weight: 800; flex: none; }
     .toc .tn { min-width: 2.1em; color: var(--ink2); font-weight: 600; flex: none; }
     .toc-ch button { font-weight: 800; font-size: 1.02em; margin-top: 0.3em; }
@@ -313,10 +313,10 @@
   <p class="rot-tip">Turn your phone upright to see a whole page.</p>
   <div id="bookWrap"><div id="book"></div></div>
 
-<script src="assets/js/acm-book.js?v=552daeedfe"></script>
-<script src="assets/js/acm-x/ch1.js?v=dd414c384c"></script>
+<script src="assets/js/acm-book.js?v=39a548f7e7"></script>
+<script src="assets/js/acm-x/ch1.js?v=8e468c5afd"></script>
 <script src="assets/js/intmath-3d.js?v=67c92d751d"></script>
-<script src="assets/js/intmath-x.js?v=b278d7fc82"></script>
+<script src="assets/js/intmath-x.js?v=38f5b5fbdb"></script>
 <script>
 (() => {
 'use strict';
@@ -836,7 +836,6 @@ document.head.insertAdjacentHTML('beforeend', `<style>
   .lec .pl::after { content: ''; border-style: solid; border-width: 0.6em 0 0.6em 1em; border-color: transparent transparent transparent #fff; margin-left: 0.2em; }
   .lec:hover .pl { background: #BE123C; }
   .lec iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .lecs { display: grid; grid-template-columns: 1fr 1fr; gap: 0 0.7em; } .lecs .lec-c { font-size: 0.74em; }
   .lec-c { font-size: 0.8em; color: var(--ink2); text-align: center; margin: -0.3em 0 0.5em; }
   .mx { display: inline-grid; grid-template-columns: repeat(var(--c, 2), auto); gap: 0 0.55em; border-left: 1.5px solid currentColor; border-right: 1.5px solid currentColor; border-radius: 0.35em; padding: 0 0.35em; vertical-align: middle; font-family: var(--math); text-align: center; line-height: 1.25; margin: 0.1em 0; }
   .mxin { display: inline-grid; grid-template-columns: repeat(var(--c, 2), auto); gap: 0.15em 0.25em; border-left: 1.5px solid #334155; border-right: 1.5px solid #334155; border-radius: 0.35em; padding: 0.1em 0.3em; vertical-align: middle; }
@@ -857,6 +856,8 @@ const rng = (key, min, max, step, val, title) => `<input type="range" class="rng
 const setR = (el, key, v) => { const r = el.querySelector(`[data-s="${key}"]`); if (r) r.value = v; };
 const numIn = (key, val, title, step = 1) => `<input type="number" class="ni" data-n="${key}" value="${val}" step="${step}" title="${title}" aria-label="${title}">`;
 /* a value as a short fraction when it is one (1/2, −3/4), else to 2 places */
+/* a coefficient in front of a symbol: '' for 1, '−' for −1, fractions in brackets */
+const pc = v => (v === 1 ? '' : v === -1 ? '−' : /\//.test(fr(v)) ? `(${fr(v)})` : fr(v));
 const fr = v => { if (!Number.isFinite(v)) return '—'; for (let q = 1; q <= 12; q++) { const p = Math.round(v * q); if (Math.abs(v - p / q) < 1e-9) return q === 1 ? neg(p) : `${p < 0 ? '−' : ''}${Math.abs(p)}/${q}`; } return n2(v); };
 /* a matrix in running text, entries row by row: MX(3, 3, 2, 5); MXc(3, …) for 3 columns */
 const MXc = (c, ...v) => `<span class="mx" style="--c:${c}">${v.map(x => `<span>${typeof x === 'number' ? fr(x) : x}</span>`).join('')}</span>`;
@@ -866,8 +867,8 @@ const ANSB = s => `<span class="ans">${s}</span>`;
 const CHK = '<span class="chk">✓</span>';
 /* section questions written with the answer first: move it to a fixed, varied place */
 const mixQuick = S => S.forEach((s, i) => { const q = s.quick, r = (i * 3 + 2) % 4; if (q && q.a === 0 && r) { q.o = q.o.slice(-r).concat(q.o.slice(0, -r)); q.a = r; } });
-/* the author's lectures for a chapter: none, one, or two side by side */
-const lectures = L => (!L.length ? '' : L.length === 1 ? lecture(...L[0]) : `<div class="lecs">${L.map(q => `<div>${lecture(...q)}</div>`).join('')}</div>`);
+/* the author's lectures for a chapter: none or one on the opener (a second gets its own page: OPENER2) */
+const lectures = L => L.map(q => lecture(...q)).join('');
 /* a lecture video: a picture until it is clicked, so that nothing loads before the reader asks */
 function lecture(id, cap) {
   return `<button class="lec" data-yt="${id}" title="Play the lecture" aria-label="Play the lecture: ${cap}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span class="pl"></span></button><div class="lec-c">${cap}</div>`;
@@ -993,6 +994,31 @@ const mxShow = (A, bar) => `<span class="mx" style="--c:${A[0].length}">${A.map(
 function readMx(el, key, A, lo = -9, hi = 9) { el.addEventListener('input', e => { const n = e.target.closest(`[data-n^="${key}"]`); if (!n || n.value === '' || n.value === '-') return; const [i, j] = n.dataset.n.slice(key.length).split('').map(Number); if (A[i] && j < A[i].length) { A[i][j] = clamp(+n.value, lo, hi); el.dispatchEvent(new CustomEvent('mx')); } }); }
 const putMx = (el, key, A) => A.forEach((r, i) => r.forEach((v, j) => { const n = el.querySelector(`[data-n="${key}${i}${j}"]`); if (n) n.value = v; }));
 
+/* ---------- plots against t, slope fields, ODE steps (Chapters 4, 7–9) ---------- */
+/* one RK4 run of y' = F(t, y) for a vector y; returns the points [t, ...y] */
+function rk4(F, y0, t0, t1, n) {
+  const h = (t1 - t0) / n, out = [[t0, ...y0]]; let y = y0.slice(), t = t0;
+  for (let i = 0; i < n; i++) {
+    const k1 = F(t, y), k2 = F(t + h / 2, y.map((v, j) => v + h / 2 * k1[j])), k3 = F(t + h / 2, y.map((v, j) => v + h / 2 * k2[j])), k4 = F(t + h, y.map((v, j) => v + h * k3[j]));
+    y = y.map((v, j) => v + h / 6 * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j])); t += h;
+    if (!y.every(Number.isFinite)) break; out.push([t, ...y]);
+  }
+  return out;
+}
+/* a plot box: x in [a, b], y in [c, d] inside W × H with margins */
+function box2(W, H, a, b, c, d, m = 26) { return { X: x => m + (x - a) / (b - a) * (W - m - 8), Y: y => H - m + 4 - (y - c) / (d - c) * (H - m - 8), a, b, c, d, W, H, m }; }
+function axes2(B, xl = 't', yl = 'y') {
+  const y0 = B.c <= 0 && B.d >= 0 ? B.Y(0) : B.Y(B.c), x0 = B.a <= 0 && B.b >= 0 ? B.X(0) : B.X(B.a);
+  return `<line x1="${B.X(B.a)}" y1="${y0}" x2="${B.X(B.b)}" y2="${y0}" stroke="#94A3B8"/><line x1="${x0}" y1="${B.Y(B.c)}" x2="${x0}" y2="${B.Y(B.d)}" stroke="#94A3B8"/>` + TX(B.X(B.b) - 2, y0 - 6, xl, '#64748B', 12, 'end') + TX(x0 + 6, B.Y(B.d) + 10, yl, '#64748B', 12, 'start');
+}
+const curve2 = (B, pts, col, w = 2, dash) => `<path d="${pts.map((p, i) => `${i ? 'L' : 'M'}${B.X(p[0]).toFixed(1)} ${B.Y(clamp(p[1], B.c - 1e3, B.d + 1e3)).toFixed(1)}`).join('')}" fill="none" stroke="${col}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
+function slopeField(P, f, R, n = 15, col = '#94A3B8') {
+  let s = ''; const L = R / n * 0.75;
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const x = -R + 2 * R * (i + 0.5) / n, y = -R + 2 * R * (j + 0.5) / n, m = f(x, y); if (!Number.isFinite(m)) continue; const k = L / Math.hypot(1, m); s += `<path d="M${P.X(x - k).toFixed(1)} ${P.Y(y - k * m).toFixed(1)}L${P.X(x + k).toFixed(1)} ${P.Y(y + k * m).toFixed(1)}" stroke="${col}" stroke-width="1.2" stroke-linecap="round"/>`; }
+  return s;
+}
+function quiverP(P, F, R, n, col = '#CBD5E1') { let s = ''; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const x = -R + 2 * R * (i + 0.5) / n, y = -R + 2 * R * (j + 0.5) / n, v = F(x, y), m = Math.hypot(...v); if (m < 1e-9) continue; const k = R / n * 0.7 / m; s += arrowTo(P.X(x), P.Y(y), P.X(x + v[0] * k), P.Y(y + v[1] * k), col, 1, 4); } return s; }
+
 /* =====================================================================
    Chapter 1 — Matrices and Linear Systems: figures
    ===================================================================== */
@@ -1025,22 +1051,14 @@ const FIGS = {
       <div style="font-size:.92em">${M('det')} ${MX(3, 1, 1, 2)}<br>${M('= 3 · 2 − 1 · 1 = 5')}</div></div>
       <div class="figcap"><b>Fig. 1.4</b> ${M('|det A|')} is the area of the parallelogram on the columns: the factor by which ${M('A')} scales every area.</div>`;
   },
-  eig: h => {
-    const P = pl2(3.2, 220, 10, 0.8, 0.8), A = [[2, 1], [1, 2]], v = [1, 1].map(t => t / Math.SQRT2), x = [1, 0];
-    let s = grid2(P, 1) + `<line x1="${P.X(-3)}" y1="${P.Y(-3)}" x2="${P.X(3)}" y2="${P.Y(3)}" stroke="#0F766E" stroke-width="1" stroke-dasharray="5 4"/>`;
-    s += arr2(P, [0, 0], mv(A, v), '#0F766E', 3, 'Av = 3v') + arr2(P, [0, 0], v, '#B45309', 2.6, 'v');
-    s += arr2(P, [0, 0], mv(A, x), '#94A3B8', 2, 'Ax', '#64748B') + arr2(P, [0, 0], x, '#BE123C', 2.2, 'x');
-    h.innerHTML = `<svg viewBox="0 0 220 220" class="pl md" role="img" aria-label="v and Av on one line; x and Ax in different directions">${s}</svg>
-      <div class="figcap"><b>Fig. 1.5</b> For ${M('A = ')}${MX(2, 1, 1, 2)}: ${M('Av')} stays on the line of ${M('v = (1, 1)/√2')} and is 3 times as long; ${M('Ax')} leaves the line of ${M('x = (1, 0)')}.</div>`;
+  ch: h => {
+    const A = [[2, 1], [1, 3]], A2 = [[5, 5], [5, 10]];
+    h.innerHTML = `<div class="row c" style="gap:.3em;font-size:.9em">${mxShow(A2)}<span class="m">− 5</span>${mxShow(A)}<span class="m">+ 5</span>${mxShow([[1, 0], [0, 1]])}<span class="m">=</span>${mxShow([[0, 0], [0, 0]])}</div>
+      <div class="figcap"><b>Fig. 1.5</b> For ${M('A = ')}${MX(2, 1, 1, 3)}: ${M('p(λ) = λ<sup>2</sup> − 5λ + 5')}, and ${M('p(A) = A<sup>2</sup> − 5A + 5I = 0')}. Hence ${M('A<sup>−1</sup> = (5I − A)/5')}.</div>`;
   },
-  pdp: h => {
-    let s = box(4, 24, 64, 30, 'x', '#1E3A8A', '#F1F5FD', 15) + arrowTo(70, 39, 108, 39, '#0F766E') + TX(89, 30, 'P⁻¹', '#0F766E', 12.5);
-    s += box(110, 24, 76, 30, 'c = P⁻¹x', '#334155') + arrowTo(188, 39, 226, 39, '#B45309') + TX(207, 30, 'Dᵏ', '#B45309', 12.5);
-    s += box(228, 24, 80, 30, 'λᵢᵏ cᵢ', '#B45309', '#FFFCF4') + arrowTo(310, 39, 348, 39, '#0F766E') + TX(329, 30, 'P', '#0F766E', 12.5);
-    s += box(350, 24, 46, 30, 'Aᵏx', '#BE123C', '#FFF1F2', 13);
-    s += TX(200, 80, 'write x in eigenvectors · stretch each one · put back', '#64748B', 12, 'middle', 'normal');
-    h.innerHTML = `<svg viewBox="0 0 400 92" class="pl sm" role="img" aria-label="x goes to P inverse x, then each coordinate is multiplied by lambda to the k, then P gives A to the k x">${s}</svg>
-      <div class="figcap"><b>Fig. 1.6</b> ${M('A<sup>k</sup> = PD<sup>k</sup>P<sup>−1</sup>')}: in the coordinates of the eigenvectors, ${M('A<sup>k</sup>')} only multiplies each coordinate by ${M('λ<sub>i</sub><sup>k</sup>')}.</div>`;
+  lu: h => {
+    h.innerHTML = `<div class="row c" style="gap:.3em;font-size:.9em">${mxShow([[2, 1, 1], [4, 3, 3], [8, 7, 9]])}<span class="m">=</span>${mxShow([[1, 0, 0], [2, 1, 0], [4, 3, 1]])}${mxShow([[2, 1, 1], [0, 1, 1], [0, 0, 2]])}</div>
+      <div class="figcap"><b>Fig. 1.6</b> ${M('A = LU')}: ${M('U')} is the echelon form, and ${M('L')} keeps the multipliers 2, 4, 3 used to reach it, each in the place it cleared.</div>`;
   },
 };
 
@@ -1206,81 +1224,78 @@ function simDet(el) {
   put(); draw();
 }
 
-/* 1.5 — turn x round the circle: where does Ax point? */
-function simEig(el) {
-  const A0 = () => [[2, 1], [1, 2]];
-  const st = { A: A0(), th: 0 }, P = pl2(3.6, 300, 10);
-  const isDef = s => sameM(s.A, [[2, 1], [1, 2]]);
+/* 1.5 — Cayley–Hamilton: A² − (tr A)A + (det A)I = 0, and what it buys */
+function simCH(el) {
+  const A0 = () => [[2, 1], [1, 3]];
+  const st = { A: A0(), n: 5 };
+  const id = [[1, 0], [0, 1]], sq = A => [[A[0][0] * A[0][0] + A[0][1] * A[1][0], A[0][0] * A[0][1] + A[0][1] * A[1][1]], [A[1][0] * A[0][0] + A[1][1] * A[1][0], A[1][0] * A[0][1] + A[1][1] * A[1][1]]];
+  const notI = A => !sameM(A, id) && !sameM(A, [[-1, 0], [0, -1]]), zero = A => A.flat().every(v => v === 0);
   const goals = [
-    { id: 'v1', text: `Turn ${M('x')} until it is an eigenvector of ${MX(2, 1, 1, 2)}.`, test: s => isDef(s) && Math.abs(Math.sin(2 * (s.th - Math.PI / 4))) < 0.035, why: 'Along (1, 1), Ax = 3x; along (1, −1), Ax = x. Everywhere else Ax turns away from x.' },
-    { id: 'v2', text: 'Make a matrix with no real eigenvector.', test: s => !!eig2(s.A).none, why: '(tr A)² < 4 det A: the matrix turns every direction, like a rotation. Its eigenvalues are complex, a ± bi.' },
-    { id: 'v3', text: `Make ${M('λ = 0')} an eigenvalue, with ${M('A ≠ 0')}.`, test: s => near(det2(s.A), 0) && s.A.flat().some(v => v), why: 'Ax = 0x for some x ≠ 0 means A squashes that direction to nothing: exactly when det A = 0.' },
+    { id: 'h1', text: `Make ${M('A<sup>2</sup> = A')} with ${M('A ≠ 0')} and ${M('A ≠ I')}.`, test: s => sameM(sq(s.A), s.A) && !zero(s.A) && !sameM(s.A, id), why: 'Then A² − A = 0, so by Cayley–Hamilton tr A = 1 and det A = 0: eigenvalues 1 and 0. Such A is a projection, for example rows (1, 0), (0, 0) or (1, 1), (0, 0).' },
+    { id: 'h2', text: `Make ${M('A<sup>2</sup> = I')} with ${M('A ≠ ±I')}.`, test: s => sameM(sq(s.A), id) && notI(s.A), why: 'A² − I = 0 matches λ² − (tr A)λ + det A when tr A = 0 and det A = −1: a reflection, A⁻¹ = A. Rows (0, 1), (1, 0) swap the axes.' },
+    { id: 'h3', text: `Make ${M('A<sup>2</sup> = 0')} with ${M('A ≠ 0')}.`, test: s => zero(sq(s.A)) && !zero(s.A), why: 'Need tr A = 0 and det A = 0, so A² = (tr A)A − (det A)I = 0. Rows (0, 1), (0, 0): a nilpotent matrix, both eigenvalues 0.' },
   ];
-  el.innerHTML = `<div class="xt">Hunting eigenvectors</div>
+  el.innerHTML = `<div class="xt">Cayley–Hamilton</div>
     <div class="row c"><span class="m">A =</span><span data-in></span></div>
-    <svg viewBox="0 0 300 300" class="vz tall" role="img" aria-label="the unit circle and its image under A; drag the red vector x round the circle"></svg>
+    <div class="row c" data-sum style="gap:.3em;font-size:.92em"></div>
+    <div class="row" style="flex-wrap:nowrap;gap:.5em"><span class="m" data-nv style="min-width:3.6em"></span>${rng('n', 2, 12, 1, st.n, 'The power n')}</div>
     <div class="out" data-out></div><div data-goals></div>`;
-  const svg = el.querySelector('svg.vz');
   const put = () => { el.querySelector('[data-in]').innerHTML = mxIn('a', st.A); };
   function draw() {
-    const A = st.A, x = [Math.cos(st.th), Math.sin(st.th)], Ax = mv(A, x), E = eig2(A);
-    let s = grid2(P, 1);
-    const circ = [], ell = []; for (let i = 0; i <= 96; i++) { const t = 2 * Math.PI * i / 96; circ.push([Math.cos(t), Math.sin(t)]); ell.push(mv(A, [Math.cos(t), Math.sin(t)])); }
-    s += `<path d="${path2(P, circ)}" fill="none" stroke="#94A3B8" stroke-dasharray="4 3"/><path d="${path2(P, ell)}" fill="#0F766E" fill-opacity="0.06" stroke="#0F766E" stroke-width="1.6"/>`;
-    (E.list || []).forEach(q => { s += `<path d="${path2(P, [[-6 * q.v[0], -6 * q.v[1]], [6 * q.v[0], 6 * q.v[1]]])}" stroke="#B45309" stroke-width="1.2" stroke-dasharray="6 4"/>`; });
-    const al = Math.abs(x[0] * Ax[1] - x[1] * Ax[0]) < 0.035 * Math.max(nrm(Ax), 1e-9) || nrm(Ax) < 1e-9;
-    if (al) s += `<circle cx="${P.X(x[0])}" cy="${P.Y(x[1])}" r="14" fill="none" stroke="#F59E0B" stroke-width="5" stroke-opacity="0.45"/>`;
-    s += arr2(P, [0, 0], Ax, '#1E3A8A', 2.6, 'Ax') + arr2(P, [0, 0], x, '#BE123C', 2.6, 'x') + handle2(P, x, '#BE123C', 0);
-    svg.innerHTML = s;
-    const ev = E.none ? `${M(`λ = ${n2(E.re)} ± ${n2(E.im)}i`)}: no real eigenvector.` : E.all ? `Every vector is an eigenvector, ${M(`λ = ${fr(E.l)}`)}.` : `${M(`λ = ${E.list.map(q => fr(q.l)).join(', ')}`)}.`;
-    el.querySelector('[data-out]').innerHTML = `${ev} ${M(`x = (${n2(x[0])}, ${n2(x[1])})`)}, ${M(`Ax = (${n2(Ax[0])}, ${n2(Ax[1])})`)}${al ? `: <b>eigenvector</b>, ${M(`λ = ${n2(Ax[0] * x[0] + Ax[1] * x[1])}`)}.` : '.'}`;
+    const A = st.A, t = A[0][0] + A[1][1], d = det2(A), A2 = sq(A);
+    const tA = A.map(r => r.map(v => -t * v)), dI = id.map(r => r.map(v => d * v));
+    el.querySelector('[data-sum]').innerHTML = `${mxShow(A2)}<span class="m">+</span>${mxShow(tA)}<span class="m">+</span>${mxShow(dI)}<span class="m">=</span>${mxShow(A2.map((r, i) => r.map((v, j) => v + tA[i][j] + dI[i][j])))}`;
+    /* Aⁿ = αA + βI with α, β from the recurrence that Cayley–Hamilton gives */
+    let al = 1, be = 0; for (let k = 1; k < st.n; k++) { const a2 = t * al + be, b2 = -d * al; al = a2; be = b2; }
+    el.querySelector('[data-nv]').innerHTML = M(`n = ${st.n}`);
+    const inv = Math.abs(d) > 1e-12 ? `${M('A<sup>−1</sup> = ((tr A)I − A)/det A = ')}${mxShow([[(t - A[0][0]) / d, -A[0][1] / d], [-A[1][0] / d, (t - A[1][1]) / d]])}` : '<span class="bad">det A = 0: no inverse.</span>';
+    el.querySelector('[data-out]').innerHTML = `${M(`A<sup>2</sup> − ${fr(t)}A + ${fr(d)}I = 0`)}: so ${M(`A<sup>${st.n}</sup> = ${n2(al)}A + ${n2(be)}I`)}. ${inv}`;
     el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
   }
-  drag2(svg, () => P, (x, y) => (Math.abs(Math.hypot(x, y) - 1) < 0.7 ? 0 : null), (k, x, y) => { let t = Math.atan2(y, x); const sn = Math.round(t / (Math.PI / 36)) * Math.PI / 36; if (Math.abs(t - sn) < 0.03) t = sn; st.th = t; draw(); });
   readMx(el, 'a', st.A); el.addEventListener('mx', draw);
-  el.addEventListener('click', e => { if (e.target.closest('[data-goal]')) { A0().forEach((r, i) => { st.A[i] = r; }); st.th = 0; put(); draw(); } });
+  el.addEventListener('input', e => { const r = e.target.closest('[data-s="n"]'); if (r) { st.n = +r.value; draw(); } });
+  el.addEventListener('click', e => { if (e.target.closest('[data-goal]')) { A0().forEach((r, i) => { st.A[i] = r; }); put(); draw(); } });
   put(); draw();
 }
 
-/* 1.6 — powers: x, Ax, A²x, … line up with the dominant eigenvector */
-function simPow(el) {
-  const A0 = () => [[0.9, 0.5], [0.1, 0.5]];
-  const st = { A: A0(), x: [0, 2], k: 3 }, P = pl2(3.2, 300, 10);
-  const isDef = s => sameM(s.A, A0());
-  const dom = s => { const E = eig2(s.A); if (E.none) return { r: Math.hypot(E.re, E.im), l: null }; const L = (E.list.length ? E.list : [{ l: E.l }]).slice().sort((a, b) => Math.abs(b.l) - Math.abs(a.l)); return { r: Math.abs(L[0].l), l: L[0].l, L }; };
+/* LU without row swaps: the steps of elimination, or the place it fails */
+function luSteps(A) {
+  const U = A.map(r => r.slice()), L = [[1, 0, 0], [0, 1, 0], [0, 0, 1]], steps = [{ L: L.map(r => r.slice()), U: U.map(r => r.slice()), t: 'Start: U = A, L = I.' }];
+  for (let c = 0; c < 2; c++) {
+    if (Math.abs(U[c][c]) < 1e-12) { if ([c + 1, 2].some(i => Math.abs(U[i][c]) > 1e-12)) return { steps, fail: c }; continue; }
+    for (let i = c + 1; i < 3; i++) { const m = U[i][c] / U[c][c]; if (Math.abs(m) < 1e-12) continue; for (let j = c; j < 3; j++) U[i][j] -= m * U[c][j]; L[i][c] = m; steps.push({ L: L.map(r => r.slice()), U: U.map(r => r.slice()), t: `${M(`R<sub>${i + 1}</sub> − (${fr(m)})R<sub>${c + 1}</sub>`)}: the multiplier ${fr(m)} goes into ${M(`L<sub>${i + 1}${c + 1}</sub>`)}.` }); }
+  }
+  return { steps, L, U };
+}
+/* 1.6 — LU: elimination writes itself down */
+function simLU(el) {
+  const A0 = () => [[2, 1, 1], [4, 3, 3], [8, 7, 9]];
+  const st = { A: A0(), k: 0 };
   const goals = [
-    { id: 'p1', text: `With the matrix as given, take ${M('k ≥ 10')} and read off the limit.`, test: s => isDef(s) && s.k >= 10, why: 'λ = 1 and 0.4. The 0.4-part dies away as 0.4ᵏ, and xₖ settles on the eigenvector for λ = 1: (5, 1) scaled to the same total, here (5/3, 1/3).' },
-    { id: 'p2', text: `Make ${M('A<sup>k</sup>x')} shrink to 0 for every ${M('x')}.`, test: s => dom(s).r < 1 - 1e-9 && s.k >= 8, why: 'Every eigenvalue has |λ| < 1, so every component is multiplied by a number below 1 at each step.' },
-    { id: 'p3', text: `Make ${M('A<sup>k</sup>x')} jump from side to side.`, test: s => { const d = dom(s); return d.l !== null && d.l < 0 && d.L.length > 1 && Math.abs(d.L[0].l) > Math.abs(d.L[1].l) + 1e-9 && s.k >= 6; }, why: 'The largest eigenvalue is negative: each step flips the dominant component, as λᵏ alternates in sign.' },
+    { id: 'u1', text: 'Make a matrix that needs a row swap: LU without swaps fails.', test: s => luSteps(s.A).fail !== undefined && Math.abs(det3(s.A)) > 1e-9, why: 'A zero pivot with a non-zero entry below it. The matrix is invertible, so PA = LU works once the rows are swapped (P a permutation). Libraries also swap to keep pivots large.' },
+    { id: 'u2', text: `Make ${M('L = I')} with an invertible ${M('A')}.`, test: s => { const r = luSteps(s.A); return r.L && sameM(r.L, [[1, 0, 0], [0, 1, 0], [0, 0, 1]]) && Math.abs(det3(s.A)) > 1e-9; }, why: 'Every multiplier is 0: A is already upper triangular, so A = U.' },
+    { id: 'u3', text: `Make the last pivot of ${M('U')} zero.`, test: s => { const r = luSteps(s.A); return r.U && Math.abs(r.U[2][2]) < 1e-9 && Math.abs(r.U[0][0]) > 1e-9 && Math.abs(r.U[1][1]) > 1e-9; }, why: 'det A = product of the pivots = 0: A is singular, yet A = LU still exists. Ux = y then has a free variable or no solution.' },
   ];
-  el.innerHTML = `<div class="xt">Powers of a matrix</div>
+  el.innerHTML = `<div class="xt">LU factorization</div>
     <div class="row c"><span class="m">A =</span><span data-in></span></div>
-    <svg viewBox="0 0 300 300" class="vz tall" role="img" aria-label="the points x, Ax, A squared x and so on; drag the starting point"></svg>
-    <div class="row" style="flex-wrap:nowrap;gap:.5em"><span class="m" data-kv style="min-width:3.4em"></span>${rng('k', 0, 20, 1, st.k, 'The power k')}</div>
+    <div class="row c" data-lu style="gap:.4em;font-size:.92em"></div>
+    <div class="row" style="flex-wrap:nowrap;gap:.5em"><span class="m" data-kv style="min-width:4.6em"></span>${rng('k', 0, 3, 1, st.k, 'Elimination step')}</div>
     <div class="out" data-out></div><div data-goals></div>`;
-  const svg = el.querySelector('svg.vz');
-  const put = () => { el.querySelector('[data-in]').innerHTML = mxIn('a', st.A, 0.1); };
+  const put = () => { el.querySelector('[data-in]').innerHTML = mxIn('a', st.A); };
   function draw() {
-    const E = eig2(st.A), pts = [st.x]; for (let i = 0; i < st.k; i++) pts.push(mv(st.A, pts[i]));
-    let s = grid2(P, 1);
-    (E.list || []).forEach(q => { s += `<path d="${path2(P, [[-6 * q.v[0], -6 * q.v[1]], [6 * q.v[0], 6 * q.v[1]]])}" stroke="#B45309" stroke-width="1.2" stroke-dasharray="6 4"/>`; });
-    const vis = pts.map(q => (Math.abs(q[0]) < 3.5 && Math.abs(q[1]) < 3.5 ? q : null));
-    s += `<path d="${path2(P, vis)}" stroke="#1E3A8A" stroke-width="1.2" stroke-opacity="0.5" fill="none"/>`;
-    vis.forEach((q, i) => { if (q && i) s += `<circle cx="${P.X(q[0])}" cy="${P.Y(q[1])}" r="${i === st.k ? 5 : 3.2}" fill="${i === st.k ? '#BE123C' : '#1E3A8A'}" fill-opacity="${0.35 + 0.65 * i / Math.max(1, st.k)}"/>`; });
-    s += handle2(P, st.x, '#0F766E', 0);
-    svg.innerHTML = s;
-    const q = pts[st.k], d = dom(st);
-    el.querySelector('[data-kv]').innerHTML = M(`k = ${st.k}`);
-    el.querySelector('[data-out]').innerHTML = `${E.none ? 'Complex eigenvalues, ' : `${M(`λ = ${E.list.map(t => n2(t.l)).join(', ')}`)}, `}${M(`A<sup>${st.k}</sup>x = (${n2(q[0])}, ${n2(q[1])})`)}${d.r > 1 + 1e-9 ? ': it grows without bound.' : '.'}`;
+    const r = luSteps(st.A), n = r.steps.length - 1, k = Math.min(st.k, n), S = r.steps[k];
+    const rg = el.querySelector('[data-s="k"]'); rg.max = Math.max(n, 1);
+    el.querySelector('[data-lu]').innerHTML = `<span class="m">L =</span>${mxShow(S.L)}<span class="m">U =</span>${mxShow(S.U)}`;
+    el.querySelector('[data-kv]').innerHTML = M(`step ${k}/${n}`);
+    const end = r.fail !== undefined && k === n ? ` <span class="bad">Pivot ${r.fail + 1} is 0 with a non-zero entry below: a row swap is needed.</span>` : k === n && r.U ? ` Done: ${M('A = LU')}, ${M(`det A = ${fr(r.U[0][0])} · ${fr(r.U[1][1])} · ${fr(r.U[2][2])} = ${fr(det3(st.A))}`)}.` : '';
+    el.querySelector('[data-out]').innerHTML = S.t + end;
     el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
   }
-  drag2(svg, () => P, (x, y) => (Math.hypot(x - st.x[0], y - st.x[1]) < 0.6 ? 0 : null), (k, x, y) => { st.x = [clamp(Math.round(x * 4) / 4, -3, 3), clamp(Math.round(y * 4) / 4, -3, 3)]; draw(); });
-  readMx(el, 'a', st.A, -3, 3); el.addEventListener('mx', draw);
-  el.addEventListener('input', e => { const r = e.target.closest('[data-s="k"]'); if (r) { st.k = +r.value; draw(); } });
-  el.addEventListener('click', e => { if (e.target.closest('[data-goal]')) { A0().forEach((r, i) => { st.A[i] = r; }); st.x = [0, 2]; st.k = 3; setR(el, 'k', 3); put(); draw(); } });
+  readMx(el, 'a', st.A); el.addEventListener('mx', () => { st.k = 3; setR(el, 'k', 3); draw(); });
+  el.addEventListener('input', e => { const g = e.target.closest('[data-s="k"]'); if (g) { st.k = +g.value; draw(); } });
+  el.addEventListener('click', e => { if (e.target.closest('[data-goal]')) { A0().forEach((q, i) => { st.A[i] = q; }); st.k = 0; setR(el, 'k', 0); put(); draw(); } });
   put(); draw();
 }
-
 /* =====================================================================
    Chapter 1 — Matrices and Linear Systems: exercise and content
    ===================================================================== */
@@ -1299,12 +1314,12 @@ const EXERCISE = [
     { q: `${M('A')} is ${M('3 × 3')} with ${M('det A = 2')}. Find ${M('det(3A)')}, ${M('det(A<sup>−1</sup>)')} and ${M('det(A<sup>T</sup>A)')}.`, steps: [`Each of the 3 rows is multiplied by 3: ${M('det(3A) = 3<sup>3</sup> · 2 =')} ${ANSB('54')}.`, `${M('det(A<sup>−1</sup>) = 1/2')}; ${M('det(A<sup>T</sup>A) = 2 · 2 = 4')}.`] },
     { q: `Solve ${M('3x + y = 5')}, ${M('x + 2y = 5')} by Cramer's rule.`, steps: [`${M('D = 6 − 1 = 5')}, ${M('D<sub>x</sub> = 10 − 5 = 5')}, ${M('D<sub>y</sub> = 15 − 5 = 10')}.`, `${M('x = 1')}, ${M('y = 2')}: ${ANSB('(1, 2)')}.`] },
   ],
-  [ /* eigenvalues, diagonalization */
-    { q: `Find the eigenvalues and eigenvectors of ${MX(4, 1, 2, 3)}.`, steps: [`${M('λ<sup>2</sup> − 7λ + 10 = 0')}: ${M('λ = 5, 2')}.`, `${M('λ = 5')}: ${M('(−1, 1; 2, −2)v = 0')} gives ${M('v = (1, 1)')}. ${M('λ = 2')}: ${M('(2, 1; 2, 1)v = 0')} gives ${M('v = (1, −2)')}.`, `${ANSB('5: (1, 1); 2: (1, −2)')}`] },
-    { q: `Show that ${MX(1, 1, 0, 1)} cannot be diagonalized.`, steps: [`${M('λ = 1')} twice. ${M('A − I = ')}${MX(0, 1, 0, 0)}: its null space is the line of ${M('(1, 0)')}.`, `Only one independent eigenvector, and a ${M('2 × 2')} diagonalization needs two: ${ANSB('not diagonalizable')}.`] },
-    { q: `Diagonalize ${M('A = ')}${MX(2, 1, 1, 2)} and find ${M('A<sup>5</sup>')}.`, steps: [`${M('P = ')}${MX(1, 1, 1, -1)}, ${M('D = diag(3, 1)')}, ${M('P<sup>−1</sup> = ½')}${MX(1, 1, 1, -1)}.`, `${M('A<sup>5</sup> = ½')}${MX(1, 1, 1, -1)}${MX(243, 0, 0, 1)}${MX(1, 1, 1, -1)} = ${ANSB(MX(122, 121, 121, 122))}.`] },
-    { q: `The eigenvalues of a ${M('2 × 2')} matrix are 2 and 3. Find its trace, determinant, and the eigenvalues of ${M('A<sup>2</sup> − A')}.`, steps: [`Trace = sum = 5; det = product = 6.`, `${M('Av = λv')} gives ${M('(A<sup>2</sup> − A)v = (λ<sup>2</sup> − λ)v')}: ${ANSB('2 and 6')}.`] },
-    { q: `A web of two pages: page 1 links only to page 2, page 2 links to both. Find the long-run share of visits, using ${M('A = ')}${MX(0, '½', 1, '½')}.`, steps: [`Solve ${M('Av = v')}: ${M('v<sub>1</sub> = ½v<sub>2</sub>')}.`, `With ${M('v<sub>1</sub> + v<sub>2</sub> = 1')}: ${ANSB('(1/3, 2/3)')}. Page 2 gets twice the visits.`] },
+  [ /* Cayley–Hamilton, LU */
+    { q: `Verify the Cayley–Hamilton theorem for ${M('A = ')}${MX(1, 2, 3, 4)} and use it to find ${M('A<sup>−1</sup>')}.`, steps: [`${M('tr A = 5')}, ${M('det A = −2')}: ${M('p(λ) = λ<sup>2</sup> − 5λ − 2')}. ${M('A<sup>2</sup> = ')}${MX(7, 10, 15, 22)}, and ${M('A<sup>2</sup> − 5A − 2I = 0')} ${CHK}`, `${M('A(A − 5I) = 2I')}, so ${M('A<sup>−1</sup> = (A − 5I)/2 = ')}${ANSB(MX(-2, 1, '3/2', '−1/2'))}.`] },
+    { q: `For ${M('A = ')}${MX(2, 1, 1, 2)} use Cayley–Hamilton to write ${M('A<sup>4</sup>')} as ${M('αA + βI')}.`, steps: [`${M('A<sup>2</sup> = 4A − 3I')}. Then ${M('A<sup>3</sup> = 4A<sup>2</sup> − 3A = 13A − 12I')}.`, `${M('A<sup>4</sup> = 13A<sup>2</sup> − 12A = 40A − 39I = ')}${ANSB(MX(41, 40, 40, 41))}.`] },
+    { q: `For the ${M('3 × 3')} matrix with characteristic polynomial ${M('λ<sup>3</sup> − 6λ<sup>2</sup> + 11λ − 6')}, express ${M('A<sup>−1</sup>')} through ${M('A')}.`, steps: [`Cayley–Hamilton: ${M('A<sup>3</sup> − 6A<sup>2</sup> + 11A − 6I = 0')}.`, `Multiply by ${M('A<sup>−1</sup>')}: ${ANSB('A<sup>−1</sup> = (A<sup>2</sup> − 6A + 11I)/6')}.`] },
+    { q: `Find the LU factorization of ${MXc(3, 2, 1, 1, 4, 3, 3, 8, 7, 9)}.`, steps: [`${M('R<sub>2</sub> − 2R<sub>1</sub>')}, ${M('R<sub>3</sub> − 4R<sub>1</sub>')}: rows ${M('(0, 1, 1)')}, ${M('(0, 3, 5)')}. Then ${M('R<sub>3</sub> − 3R<sub>2</sub>')}: ${M('(0, 0, 2)')}.`, `${M('L = ')}${ANSB(MXc(3, 1, 0, 0, 2, 1, 0, 4, 3, 1))}, ${M('U = ')}${ANSB(MXc(3, 2, 1, 1, 0, 1, 1, 0, 0, 2))}.`] },
+    { q: `Use that LU to solve ${M('Ax = (4, 10, 24)')}.`, steps: [`${M('Ly = b')}: ${M('y<sub>1</sub> = 4')}, ${M('y<sub>2</sub> = 10 − 8 = 2')}, ${M('y<sub>3</sub> = 24 − 16 − 6 = 2')}.`, `${M('Ux = y')}: ${M('x<sub>3</sub> = 1')}, ${M('x<sub>2</sub> = 1')}, ${M('x<sub>1</sub> = (4 − 1 − 1)/2 = 1')}: ${ANSB('(1, 1, 1)')}.`] },
   ],
 ];
 
@@ -1334,18 +1349,18 @@ const sections = [
       <div class="mist"><b>In practice.</b> Never compute ${M('A<sup>−1</sup>')} to solve ${M('Ax = b')}: elimination is about three times cheaper and more accurate.</div>`,
     quick: { q: `${M('det A = 0')} for a ${M('3 × 3')} matrix means`, o: ['its columns lie in a plane', 'A = 0', 'A has a zero row', 'Ax = b has one solution'], a: 0, w: 'The box on the columns is flat.' },
     sim: simDet },
-  { n: '1.5', t: 'Eigenvalues and Eigenvectors', toc: 'Eigenvalues and eigenvectors', fig: 'eig',
-    left: `<div class="def"><p>A non-zero ${M('v')} with ${M('Av = λv')} is an <b>eigenvector</b>, ${M('λ')} its <b>eigenvalue</b>: ${M('A')} only stretches ${M('v')}. The eigenvalues are the roots of ${M('det(A − λI) = 0')}; for ${M('2 × 2')}, ${M('λ<sup>2</sup> − (tr A)λ + det A = 0')}.</p><p>The sum of the eigenvalues is ${M('tr A')}, their product ${M('det A')}.</p></div>
+  { n: '1.5', t: 'The Cayley–Hamilton Theorem', toc: 'Cayley–Hamilton theorem', fig: 'ch',
+    left: `${res(`<b>Cayley–Hamilton.</b> Every square matrix satisfies its own characteristic equation: if ${M('p(λ) = det(A − λI)')}, then ${M('p(A) = 0')}. For ${M('2 × 2')}: ${M('A<sup>2</sup> − (tr A)A + (det A)I = 0')}.`, `<p>For ${M('2 × 2')} multiply out ${M('A<sup>2</sup>')} and compare entries: every term cancels. In general, ${M('(A − λI) adj(A − λI) = p(λ)I')}; compare powers of ${M('λ')}.</p>`)}
+      <p><b>Why use it.</b> Any power ${M('A<sup>n</sup>')} reduces to ${M('αA + βI')} (in ${M('n × n')}: a polynomial of degree below ${M('n')}), and when ${M('det A ≠ 0')} it gives ${M('A<sup>−1</sup>')} without elimination.</p>
+      <div data-fig></div>`,
+    quick: { q: `If ${M('A<sup>2</sup> − 3A + 2I = 0')}, then ${M('A<sup>−1</sup>')} is`, o: ['(3I − A)/2', '(A − 3I)/2', '3I − A', 'A − 3I'], a: 0, w: 'A(3I − A) = 2I.' },
+    sim: simCH },
+  { n: '1.6', t: 'LU Factorization', toc: 'LU factorization', fig: 'lu',
+    left: `<div class="def"><p>Elimination without row swaps writes ${M('A = LU')}: ${M('U')} upper triangular (the echelon form), ${M('L')} lower triangular with 1s on the diagonal and the multiplier ${M('l<sub>ij</sub>')} used to clear entry ${M('(i, j)')}.</p><p>To solve ${M('Ax = b')}: first ${M('Ly = b')} (forward), then ${M('Ux = y')} (back). Also ${M('det A')} = product of the pivots.</p></div>
       <div data-fig></div>
-      <div class="use"><b>In use.</b> PCA: the main directions of a data set are eigenvectors of its covariance matrix. Vibration modes of a structure are eigenvectors too.</div>`,
-    quick: { q: `The eigenvalues of ${MX(3, 0, 5, -1)} are`, o: ['3 and −1', '3 and 5', '0 and 5', '2 and 1'], a: 0, w: 'A triangular matrix: the diagonal.' },
-    sim: simEig },
-  { n: '1.6', t: 'Diagonalization and Powers', toc: 'Diagonalization and powers', fig: 'pdp',
-    left: `<div class="def"><p>If ${M('A')} (${M('n × n')}) has ${M('n')} independent eigenvectors, put them in the columns of ${M('P')} and the eigenvalues in ${M('D = diag(λ<sub>1</sub>, …, λ<sub>n</sub>)')}: then ${M('A = PDP<sup>−1</sup>')} and ${M('A<sup>k</sup> = PD<sup>k</sup>P<sup>−1</sup>')}.</p><p>Distinct eigenvalues guarantee it; so does symmetry.</p></div>
-      <div data-fig></div>
-      <div class="ex"><div class="ex-h">Worked example</div><p class="st">${MX(2, 1, 1, 2)}: ${M('λ = 3, 1')}, ${M('v = (1, 1), (1, −1)')}. ${M('(1, 0) = ½(1, 1) + ½(1, −1)')}, so ${M('A<sup>10</sup>(1, 0) = ½ · 3<sup>10</sup>(1, 1) + ½(1, −1) = ')}${ANSB('(29525, 29524)')}.</p></div>`,
-    quick: { q: `${M('A = PDP<sup>−1</sup>')} with ${M('D = diag(0.5, 1)')}. As ${M('k → ∞')}, ${M('A<sup>k</sup>x')} tends to`, o: ['its part along the λ = 1 eigenvector', '0', 'infinity', 'x'], a: 0, w: '0.5ᵏ → 0 and 1ᵏ = 1.' },
-    sim: simPow },
+      <div class="use"><b>In use.</b> Circuit and finite-element solvers factor ${M('A')} once, then solve for many right sides ${M('b')} at about ${M('n<sup>2</sup>')} cost each instead of ${M('n<sup>3</sup>')}.</div>`,
+    quick: { q: `In ${M('A = LU')}, the diagonal of ${M('L')} is`, o: ['all 1s', 'the pivots', 'the eigenvalues', 'all 0s'], a: 0, w: 'Doolittle form: L is unit lower triangular; the pivots sit on the diagonal of U.' },
+    sim: simLU },
 ];
 
 mixQuick(sections);
@@ -1356,17 +1371,17 @@ const summaryHTML = `<h2 class="pt">Summary</h2>
     <li>Row operations keep the solutions; elimination and back-substitution find them.</li>
     <li>${M('rank A')} = number of pivots. No solution if ${M('rank A &lt; rank [A | b]')}; else ${M('n − rank A')} free variables.</li>
     <li>${M('|det A|')} scales area or volume; ${M('A<sup>−1</sup>')} exists exactly when ${M('det A ≠ 0')}.</li>
-    <li>${M('Av = λv')}: ${M('det(A − λI) = 0')}; sum ${M('= tr A')}, product ${M('= det A')}.</li>
-    <li>${M('A<sup>k</sup> = PD<sup>k</sup>P<sup>−1</sup>')}: the largest ${M('|λ|')} wins in the long run.</li>
+    <li>Cayley–Hamilton: ${M('p(A) = 0')}; powers and inverses reduce to lower powers of ${M('A')}.</li>
+    <li>${M('A = LU')}: forward then back substitution; ${M('det A')} = product of pivots.</li>
   </ul>`;
 
 const OPENER = `<div class="opener"><div class="op-k">Chapter 1</div><div class="op-t" style="font-size:2.3em">Matrices and Linear Systems</div>
     ${lecture('smYJ7snfDg8', 'Lecture 1 · Linear Algebra I: matrices, row operations, Gauss–Jordan')}
-    <p class="op-p">A matrix is a rule that moves every point of space at once. Read that way, solving ${M('Ax = b')}, the determinant, the inverse and the eigenvectors are questions about one picture: where does the grid go?</p></div>`;
+    <p class="op-p">A matrix is a rule that moves every point of space at once. Read that way, solving ${M('Ax = b')}, the rank, the determinant and the inverse are questions about one picture: where does the grid go?</p></div>`;
 const OPENER2 = `<div class="opener"><div class="op-k">Chapter 1 · Lecture 2</div><div class="op-t" style="font-size:1.9em">Linear Algebra II</div>
     ${lecture('AAkxlb7VJTs', 'Lecture 2 · Linear Algebra II: rank, inverse, Ax = b, eigenvalues')}
-    <p class="op-p">Rank, the inverse, solving ${M('Ax = b')} and eigenvalues. This lecture goes with Sections 1.3 to 1.5.</p></div>`;
-const SEC_GOALS = { 0: ['m1', 'm2', 'm3'], 1: ['e1', 'e2', 'e3'], 2: ['r1', 'r2', 'r3'], 3: ['d1', 'd2', 'd3'], 4: ['v1', 'v2', 'v3'], 5: ['p1', 'p2', 'p3'] };
+    <p class="op-p">Rank, the inverse, solving ${M('Ax = b')} and eigenvalues. This lecture goes with Sections 1.3 and 1.4 and the start of Chapter 2.</p></div>`;
+const SEC_GOALS = { 0: ['m1', 'm2', 'm3'], 1: ['e1', 'e2', 'e3'], 2: ['r1', 'r2', 'r3'], 3: ['d1', 'd2', 'd3'], 4: ['h1', 'h2', 'h3'], 5: ['u1', 'u2', 'u3'] };
 
 /* =====================================================================
    Assemble pages

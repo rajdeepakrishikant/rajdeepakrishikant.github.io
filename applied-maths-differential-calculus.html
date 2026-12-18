@@ -262,7 +262,7 @@
     .toc button:hover { background: var(--golds); }
     .toc .tl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .toc .dl { flex: 1; border-bottom: 1px dotted #8A7A55; transform: translateY(-0.2em); min-width: 1em; }
-    .toc .tp { color: var(--ink2); font-weight: 700; min-width: 1.4em; text-align: right; }
+    .toc .tp { color: var(--ink2); font-weight: 700; min-width: 1.4em; text-align: right; flex: none; }
     .toc .tk { width: 0.9em; color: var(--goldd); font-weight: 800; flex: none; }
     .toc .tn { min-width: 2.1em; color: var(--ink2); font-weight: 600; flex: none; }
     .toc-ch button { font-weight: 800; font-size: 1.02em; margin-top: 0.3em; }
@@ -300,7 +300,7 @@
   </header>
 
   <div class="book-topbar">
-    <div class="crumb"><a href="teaching.html">Teaching</a> <span class="hide-s">&rsaquo; <a href="applied-maths.html#contents">Applied Computational Mathematics</a></span> &rsaquo; <b>Chapter 3: Differential Calculus of Several Variables</b></div>
+    <div class="crumb"><a href="teaching.html">Teaching</a> <span class="hide-s">&rsaquo; <a href="applied-maths.html#contents">Applied Computational Mathematics</a></span> &rsaquo; <b>Chapter 4: Differential Calculus of Several Variables</b></div>
     <div class="book-ctrls">
       <button class="bk-btn" id="btnToc" aria-label="Go to chapter contents">Contents</button>
       <button class="bk-btn" id="btnPrev" aria-label="Previous page">&larr;</button>
@@ -313,10 +313,10 @@
   <p class="rot-tip">Turn your phone upright to see a whole page.</p>
   <div id="bookWrap"><div id="book"></div></div>
 
-<script src="assets/js/acm-book.js?v=552daeedfe"></script>
-<script src="assets/js/acm-x/ch3.js?v=dd18fcee4b"></script>
+<script src="assets/js/acm-book.js?v=39a548f7e7"></script>
+<script src="assets/js/acm-x/ch4.js?v=40f73537bc"></script>
 <script src="assets/js/intmath-3d.js?v=67c92d751d"></script>
-<script src="assets/js/intmath-x.js?v=b278d7fc82"></script>
+<script src="assets/js/intmath-x.js?v=38f5b5fbdb"></script>
 <script>
 (() => {
 'use strict';
@@ -338,7 +338,7 @@ const inA = m => !!(m & 1), inB = m => !!(m & 2), inC = m => !!(m & 4);
 const ANS = 'rgba(245,190,70,0.55)', STEP = 'rgba(96,165,250,0.28)', CUT = 'rgba(244,63,94,0.18)';
 const randSub = (pool, p) => pool.filter(() => Math.random() < p);
 
-const STORE = 'acmCh3';
+const STORE = 'acmCh4';
 let progress;
 try { progress = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { progress = {}; }
 progress.goals = progress.goals || {}; progress.visited = progress.visited || {};
@@ -463,7 +463,7 @@ function plane(xr, yr, H = 250) {
 
 
 /* =====================================================================
-   Chapter 3 — Differential Calculus of Several Variables
+   Chapter 4 — Differential Calculus of Several Variables
    ===================================================================== */
 document.head.insertAdjacentHTML('beforeend', `<style>
   .ptab { border-collapse: collapse; margin: 0.3em auto 0.2em; }
@@ -836,7 +836,6 @@ document.head.insertAdjacentHTML('beforeend', `<style>
   .lec .pl::after { content: ''; border-style: solid; border-width: 0.6em 0 0.6em 1em; border-color: transparent transparent transparent #fff; margin-left: 0.2em; }
   .lec:hover .pl { background: #BE123C; }
   .lec iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .lecs { display: grid; grid-template-columns: 1fr 1fr; gap: 0 0.7em; } .lecs .lec-c { font-size: 0.74em; }
   .lec-c { font-size: 0.8em; color: var(--ink2); text-align: center; margin: -0.3em 0 0.5em; }
   .mx { display: inline-grid; grid-template-columns: repeat(var(--c, 2), auto); gap: 0 0.55em; border-left: 1.5px solid currentColor; border-right: 1.5px solid currentColor; border-radius: 0.35em; padding: 0 0.35em; vertical-align: middle; font-family: var(--math); text-align: center; line-height: 1.25; margin: 0.1em 0; }
   .mxin { display: inline-grid; grid-template-columns: repeat(var(--c, 2), auto); gap: 0.15em 0.25em; border-left: 1.5px solid #334155; border-right: 1.5px solid #334155; border-radius: 0.35em; padding: 0.1em 0.3em; vertical-align: middle; }
@@ -857,6 +856,8 @@ const rng = (key, min, max, step, val, title) => `<input type="range" class="rng
 const setR = (el, key, v) => { const r = el.querySelector(`[data-s="${key}"]`); if (r) r.value = v; };
 const numIn = (key, val, title, step = 1) => `<input type="number" class="ni" data-n="${key}" value="${val}" step="${step}" title="${title}" aria-label="${title}">`;
 /* a value as a short fraction when it is one (1/2, −3/4), else to 2 places */
+/* a coefficient in front of a symbol: '' for 1, '−' for −1, fractions in brackets */
+const pc = v => (v === 1 ? '' : v === -1 ? '−' : /\//.test(fr(v)) ? `(${fr(v)})` : fr(v));
 const fr = v => { if (!Number.isFinite(v)) return '—'; for (let q = 1; q <= 12; q++) { const p = Math.round(v * q); if (Math.abs(v - p / q) < 1e-9) return q === 1 ? neg(p) : `${p < 0 ? '−' : ''}${Math.abs(p)}/${q}`; } return n2(v); };
 /* a matrix in running text, entries row by row: MX(3, 3, 2, 5); MXc(3, …) for 3 columns */
 const MXc = (c, ...v) => `<span class="mx" style="--c:${c}">${v.map(x => `<span>${typeof x === 'number' ? fr(x) : x}</span>`).join('')}</span>`;
@@ -866,8 +867,8 @@ const ANSB = s => `<span class="ans">${s}</span>`;
 const CHK = '<span class="chk">✓</span>';
 /* section questions written with the answer first: move it to a fixed, varied place */
 const mixQuick = S => S.forEach((s, i) => { const q = s.quick, r = (i * 3 + 2) % 4; if (q && q.a === 0 && r) { q.o = q.o.slice(-r).concat(q.o.slice(0, -r)); q.a = r; } });
-/* the author's lectures for a chapter: none, one, or two side by side */
-const lectures = L => (!L.length ? '' : L.length === 1 ? lecture(...L[0]) : `<div class="lecs">${L.map(q => `<div>${lecture(...q)}</div>`).join('')}</div>`);
+/* the author's lectures for a chapter: none or one on the opener (a second gets its own page: OPENER2) */
+const lectures = L => L.map(q => lecture(...q)).join('');
 /* a lecture video: a picture until it is clicked, so that nothing loads before the reader asks */
 function lecture(id, cap) {
   return `<button class="lec" data-yt="${id}" title="Play the lecture" aria-label="Play the lecture: ${cap}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span class="pl"></span></button><div class="lec-c">${cap}</div>`;
@@ -993,8 +994,33 @@ const mxShow = (A, bar) => `<span class="mx" style="--c:${A[0].length}">${A.map(
 function readMx(el, key, A, lo = -9, hi = 9) { el.addEventListener('input', e => { const n = e.target.closest(`[data-n^="${key}"]`); if (!n || n.value === '' || n.value === '-') return; const [i, j] = n.dataset.n.slice(key.length).split('').map(Number); if (A[i] && j < A[i].length) { A[i][j] = clamp(+n.value, lo, hi); el.dispatchEvent(new CustomEvent('mx')); } }); }
 const putMx = (el, key, A) => A.forEach((r, i) => r.forEach((v, j) => { const n = el.querySelector(`[data-n="${key}${i}${j}"]`); if (n) n.value = v; }));
 
+/* ---------- plots against t, slope fields, ODE steps (Chapters 4, 7–9) ---------- */
+/* one RK4 run of y' = F(t, y) for a vector y; returns the points [t, ...y] */
+function rk4(F, y0, t0, t1, n) {
+  const h = (t1 - t0) / n, out = [[t0, ...y0]]; let y = y0.slice(), t = t0;
+  for (let i = 0; i < n; i++) {
+    const k1 = F(t, y), k2 = F(t + h / 2, y.map((v, j) => v + h / 2 * k1[j])), k3 = F(t + h / 2, y.map((v, j) => v + h / 2 * k2[j])), k4 = F(t + h, y.map((v, j) => v + h * k3[j]));
+    y = y.map((v, j) => v + h / 6 * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j])); t += h;
+    if (!y.every(Number.isFinite)) break; out.push([t, ...y]);
+  }
+  return out;
+}
+/* a plot box: x in [a, b], y in [c, d] inside W × H with margins */
+function box2(W, H, a, b, c, d, m = 26) { return { X: x => m + (x - a) / (b - a) * (W - m - 8), Y: y => H - m + 4 - (y - c) / (d - c) * (H - m - 8), a, b, c, d, W, H, m }; }
+function axes2(B, xl = 't', yl = 'y') {
+  const y0 = B.c <= 0 && B.d >= 0 ? B.Y(0) : B.Y(B.c), x0 = B.a <= 0 && B.b >= 0 ? B.X(0) : B.X(B.a);
+  return `<line x1="${B.X(B.a)}" y1="${y0}" x2="${B.X(B.b)}" y2="${y0}" stroke="#94A3B8"/><line x1="${x0}" y1="${B.Y(B.c)}" x2="${x0}" y2="${B.Y(B.d)}" stroke="#94A3B8"/>` + TX(B.X(B.b) - 2, y0 - 6, xl, '#64748B', 12, 'end') + TX(x0 + 6, B.Y(B.d) + 10, yl, '#64748B', 12, 'start');
+}
+const curve2 = (B, pts, col, w = 2, dash) => `<path d="${pts.map((p, i) => `${i ? 'L' : 'M'}${B.X(p[0]).toFixed(1)} ${B.Y(clamp(p[1], B.c - 1e3, B.d + 1e3)).toFixed(1)}`).join('')}" fill="none" stroke="${col}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
+function slopeField(P, f, R, n = 15, col = '#94A3B8') {
+  let s = ''; const L = R / n * 0.75;
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const x = -R + 2 * R * (i + 0.5) / n, y = -R + 2 * R * (j + 0.5) / n, m = f(x, y); if (!Number.isFinite(m)) continue; const k = L / Math.hypot(1, m); s += `<path d="M${P.X(x - k).toFixed(1)} ${P.Y(y - k * m).toFixed(1)}L${P.X(x + k).toFixed(1)} ${P.Y(y + k * m).toFixed(1)}" stroke="${col}" stroke-width="1.2" stroke-linecap="round"/>`; }
+  return s;
+}
+function quiverP(P, F, R, n, col = '#CBD5E1') { let s = ''; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const x = -R + 2 * R * (i + 0.5) / n, y = -R + 2 * R * (j + 0.5) / n, v = F(x, y), m = Math.hypot(...v); if (m < 1e-9) continue; const k = R / n * 0.7 / m; s += arrowTo(P.X(x), P.Y(y), P.X(x + v[0] * k), P.Y(y + v[1] * k), col, 1, 4); } return s; }
+
 /* =====================================================================
-   Chapter 3 — Differential Calculus of Several Variables: figures
+   Chapter 4 — Differential Calculus of Several Variables: figures
    ===================================================================== */
 const FIGS = {
   surf: h => {
@@ -1003,7 +1029,7 @@ const FIGS = {
     const P = pl2(2.2, 150, 6);
     let m = `<rect x="0" y="0" width="150" height="150" fill="#FFFDF8"/>` + contourSvg(P, f, [-1.5, -1, -0.5, 0.0001, 0.5, 1, 1.5], 1.4);
     h.innerHTML = `<div class="row c" style="gap:.6em;flex-wrap:nowrap"><svg viewBox="0 0 400 170" class="pl md" style="flex:1.6" role="img" aria-label="the saddle z = (x squared minus y squared)/2">${s}</svg><svg viewBox="0 0 150 150" class="pl sm" style="flex:1" role="img" aria-label="its level curves, hyperbolas">${m}</svg></div>
-      <div class="figcap"><b>Fig. 3.1</b> The saddle ${M('z = (x<sup>2</sup> − y<sup>2</sup>)/2')} and its contour map: each level curve ${M('f(x, y) = c')} is a hyperbola; at ${M('c = 0')} it is the two lines ${M('y = ±x')}.</div>`;
+      <div class="figcap"><b>Fig. 4.1</b> The saddle ${M('z = (x<sup>2</sup> − y<sup>2</sup>)/2')} and its contour map: each level curve ${M('f(x, y) = c')} is a hyperbola; at ${M('c = 0')} it is the two lines ${M('y = ±x')}.</div>`;
   },
   partial: h => {
     const f = (x, y) => 3 - (x * x) / 2 - (y * y) / 4, a = 1, b = 1, C = View3D.cam({ az: 28, el: 22, u: 30, cx: 200, cy: 100 });
@@ -1011,14 +1037,14 @@ const FIGS = {
     const sl = []; for (let x = -2; x <= 2.001; x += 0.1) sl.push([x, b, f(x, b)]);
     s += line3(C, sl, '#BE123C', 2.4) + seg3(C, [a - 1.2, b, f(a, b) + 1.2], [a + 1.2, b, f(a, b) - 1.2], '#0F172A', 2) + pt3(C, [a, b, f(a, b)], '#0F172A', 4.5);
     h.innerHTML = `<svg viewBox="0 0 400 180" class="pl md" role="img" aria-label="the slice y = 1 of the surface and its tangent line at x = 1">${s}</svg>
-      <div class="figcap"><b>Fig. 3.2</b> Fix ${M('y = 1')}: the slice (red) is a curve in ${M('x')}. Its slope at ${M('x = 1')} is ${M('f<sub>x</sub>(1, 1) = −1')}.</div>`;
+      <div class="figcap"><b>Fig. 4.2</b> Fix ${M('y = 1')}: the slice (red) is a curve in ${M('x')}. Its slope at ${M('x = 1')} is ${M('f<sub>x</sub>(1, 1) = −1')}.</div>`;
   },
   grad: h => {
     const f = (x, y) => x * x + 3 * y * y, g = (x, y) => [2 * x, 6 * y], P = pl2(2.2, 220, 8);
     let s = `<rect width="220" height="220" fill="#FFFDF8"/>` + contourSvg(P, f, [0.5, 1.5, 3, 5, 7.5, 10.5], 1.4);
     [[1.4, 0.5], [-1, 0.8], [0.6, -1], [-1.6, -0.3]].forEach(p => { const v = g(...p), L = Math.hypot(...v), k = 0.45 / L; s += arr2(P, p, [p[0] + v[0] * k, p[1] + v[1] * k], '#BE123C', 2) + pt2(P, p, '#0F172A', 3); });
     h.innerHTML = `<svg viewBox="0 0 220 220" class="pl md" role="img" aria-label="level curves of x squared + 3 y squared with gradient arrows perpendicular to them">${s}</svg>
-      <div class="figcap"><b>Fig. 3.3</b> The gradient of ${M('f = x<sup>2</sup> + 3y<sup>2</sup>')} is perpendicular to the level curves and points uphill.</div>`;
+      <div class="figcap"><b>Fig. 4.5</b> The gradient of ${M('f = x<sup>2</sup> + 3y<sup>2</sup>')} is perpendicular to the level curves and points uphill.</div>`;
   },
   chain: h => {
     const nd = (x, y, t, c) => `<circle cx="${x}" cy="${y}" r="17" fill="#fff" stroke="${c}" stroke-width="1.6"/>` + TX(x, y + 5, t, c, 15);
@@ -1026,13 +1052,13 @@ const FIGS = {
     s += `<path d="M190 37L140 67M210 37L260 67M140 98L190 126M260 98L210 126" stroke="#94A3B8" stroke-width="1.4"/>`;
     s += TX(150, 46, '∂z/∂x', '#0F766E', 12, 'end') + TX(250, 46, '∂z/∂y', '#0F766E', 12, 'start') + TX(152, 124, 'dx/dt', '#B45309', 12, 'end') + TX(248, 124, 'dy/dt', '#B45309', 12, 'start');
     h.innerHTML = `<svg viewBox="0 0 400 162" class="pl sm" role="img" aria-label="tree: z depends on x and y, which depend on t">${s}</svg>
-      <div class="figcap"><b>Fig. 3.4</b> Multiply along each path from ${M('z')} down to ${M('t')}, then add: ${M('dz/dt = z<sub>x</sub> x′ + z<sub>y</sub> y′')}.</div>`;
+      <div class="figcap"><b>Fig. 4.6</b> Multiply along each path from ${M('z')} down to ${M('t')}, then add: ${M('dz/dt = z<sub>x</sub> x′ + z<sub>y</sub> y′')}.</div>`;
   },
   hess: h => {
     const F = [[(x, y) => x * x + y * y, 'min: H positive definite'], [(x, y) => -x * x - y * y, 'max: H negative definite'], [(x, y) => x * x - y * y, 'saddle: det H &lt; 0']];
     const one = ([f, t]) => { const C = View3D.cam({ az: 35, el: 24, u: 22, cx: 65, cy: 62 }); return `<div style="flex:1;text-align:center"><svg viewBox="0 0 130 110" class="pl" style="width:100%" role="img" aria-label="${t}">${surf3(C, f, -1.4, 1.4, -1.4, 1.4, { n: 10, zs: 0.6 })}</svg><div style="font-size:.82em">${t}</div></div>`; };
     h.innerHTML = `<div class="row c" style="gap:.4em;flex-wrap:nowrap">${F.map(one).join('')}</div>
-      <div class="figcap"><b>Fig. 3.5</b> Near a critical point the surface looks like its quadratic part: a bowl, a cap or a saddle, decided by the Hessian.</div>`;
+      <div class="figcap"><b>Fig. 4.7</b> Near a critical point the surface looks like its quadratic part: a bowl, a cap or a saddle, decided by the Hessian.</div>`;
   },
   lag: h => {
     const f = (x, y) => x * y, P = pl2(2.6, 220, 8), r = 2, q = [Math.SQRT2, Math.SQRT2];
@@ -1040,12 +1066,26 @@ const FIGS = {
     const c = []; for (let i = 0; i <= 80; i++) { const t = 2 * Math.PI * i / 80; c.push([r * Math.cos(t), r * Math.sin(t)]); }
     s += `<path d="${path2(P, c)}" fill="none" stroke="#0F172A" stroke-width="2"/>` + arr2(P, q, [q[0] + 0.5, q[1] + 0.5], '#BE123C', 2, '∇f') + arr2(P, q, [q[0] + 0.7, q[1] + 0.7], '#1E3A8A', 1.4, '') + pt2(P, q, '#0F172A', 4.5);
     h.innerHTML = `<svg viewBox="0 0 220 220" class="pl md" role="img" aria-label="level curves of xy and the circle of radius 2 touching the level curve xy = 2">${s}</svg>
-      <div class="figcap"><b>Fig. 3.6</b> On the circle ${M('x<sup>2</sup> + y<sup>2</sup> = 4')}, ${M('xy')} is largest where the circle just touches a level curve: there ${M('∇f')} and ${M('∇g')} are parallel.</div>`;
+      <div class="figcap"><b>Fig. 4.8</b> On the circle ${M('x<sup>2</sup> + y<sup>2</sup> = 4')}, ${M('xy')} is largest where the circle just touches a level curve: there ${M('∇f')} and ${M('∇g')} are parallel.</div>`;
+  },
+  err: h => {
+    const B = box2(240, 170, -0.2, 4.4, -0.2, 3.1, 8), r = (x0, y0, x1, y1, c, o) => `<rect x="${B.X(x0)}" y="${B.Y(y1)}" width="${B.X(x1) - B.X(x0)}" height="${B.Y(y0) - B.Y(y1)}" fill="${c}" fill-opacity="${o}" stroke="#1E3A8A" stroke-width="0.8"/>`;
+    let s = r(0, 0, 3.4, 2.2, '#DBEAFE', 0.7) + r(3.4, 0, 4.1, 2.2, '#0F766E', 0.35) + r(0, 2.2, 3.4, 2.8, '#0F766E', 0.35) + r(3.4, 2.2, 4.1, 2.8, '#F59E0B', 0.85);
+    s += TX(B.X(1.7), B.Y(1.1) + 5, 'A = xy', '#1E3A8A', 13) + TX(B.X(3.75), B.Y(1.1), 'y dx', '#0F766E', 11) + TX(B.X(1.7), B.Y(2.5) + 4, 'x dy', '#0F766E', 11) + TX(B.X(3.75), B.Y(2.5) + 4, 'dx dy', '#7C2D12', 10);
+    h.innerHTML = `<svg viewBox="0 0 240 170" class="pl md" role="img" aria-label="a rectangle with two strips added along its sides and a small corner square">${s}</svg>
+      <div class="figcap"><b>Fig. 4.3</b> When ${M('x, y')} grow by ${M('dx, dy')}, the area grows by the two strips ${M('y dx + x dy = dA')} plus the corner ${M('dx dy')}, which is tiny when both changes are small.</div>`;
+  },
+  hom: h => {
+    const P = pl2(1.6, 200, 6, 1.6, 1.6), f = (x, y) => x * x + x * y;
+    let s = `<rect width="200" height="200" fill="#FFFDF8"/>` + grid2(P, 1) + contourSvg(P, (x, y) => (x > 0 && y > 0 ? f(x, y) : NaN), [1, 4], 2);
+    s += `<path d="${path2(P, [[0, 0], [3.2, 2.4]])}" stroke="#94A3B8" stroke-dasharray="5 4"/>` + pt2(P, [0.8, 0.6], '#BE123C', 4) + pt2(P, [1.6, 1.2], '#BE123C', 4) + TX(P.X(0.8) + 8, P.Y(0.6) + 14, 'f = 1', '#BE123C', 11, 'start') + TX(P.X(1.6) + 8, P.Y(1.2) + 14, 'f = 4', '#BE123C', 11, 'start');
+    h.innerHTML = `<svg viewBox="0 0 200 200" class="pl md" role="img" aria-label="two level curves of x squared plus xy; doubling a point along a ray multiplies f by 4">${s}</svg>
+      <div class="figcap"><b>Fig. 4.4</b> ${M('f = x<sup>2</sup> + xy')} is homogeneous of degree 2: doubling ${M('(x, y)')} along a ray multiplies ${M('f')} by ${M('2<sup>2</sup> = 4')}, so each level curve is a scaled copy of the others.</div>`;
   },
 };
 
 /* =====================================================================
-   Chapter 3 — Differential Calculus of Several Variables: activities
+   Chapter 4 — Differential Calculus of Several Variables: activities
    ===================================================================== */
 const H_ = 1e-4;
 const gradN = (f, x, y) => [(f(x + H_, y) - f(x - H_, y)) / (2 * H_), (f(x, y + H_) - f(x, y - H_)) / (2 * H_)];
@@ -1303,8 +1343,81 @@ function simLag(el) {
   draw();
 }
 
+/* 4.3 — the total differential of an area: dA = y dx + x dy, and the corner it misses */
+function simErr(el) {
+  const init = () => ({ x: 3, y: 2, dx: 0.5, dy: 0.4 });
+  const st = init(), B = box2(300, 250, -0.3, 5.2, -0.3, 4, 10);
+  const f = s => { const dA = s.y * s.dx + s.x * s.dy, DA = (s.x + s.dx) * (s.y + s.dy) - s.x * s.y; return { dA, DA, e: DA - dA }; };
+  const goals = [
+    { id: 'er1', text: `Make the estimate ${M('dA')} miss the true change ${M('ΔA')} by less than 1%.`, test: s => { const r = f(s); return Math.abs(r.DA) > 1e-9 && Math.abs(r.e / r.DA) < 0.01; }, why: 'The miss is the corner dx·dy, of second order: halving both changes divides it by 4 while dA only halves. Small changes make the linear estimate excellent.' },
+    { id: 'er2', text: `Make ${M('dA = 0')} although both sides change.`, test: s => s.dx !== 0 && s.dy !== 0 && Math.abs(f(s).dA) < 1e-9, why: 'y dx + x dy = 0, i.e. dx/x = −dy/y: equal and opposite percentage changes cancel to first order. The true change is the corner dx·dy, here negative.' },
+    { id: 'er3', text: `Make the percentage change of ${M('A')} about 5% with a 2% change in ${M('x')}.`, test: s => near(s.dx / s.x, 0.02, 1e-9) && Math.abs(f(s).dA / (s.x * s.y) - 0.05) < 1e-9, why: 'dA/A = dx/x + dy/y: percentage errors of a product add. 2% in x needs 3% in y.' },
+  ];
+  el.innerHTML = `<div class="xt">Total differential</div>
+    <div class="row c" style="gap:.35em"><span class="m">x</span><span data-cx></span><span class="m">y</span><span data-cy></span></div>
+    <svg viewBox="0 0 300 250" class="vz" role="img" aria-label="a rectangle x by y with strips y dx and x dy added and the small corner dx dy"></svg>
+    <div class="row" style="flex-wrap:nowrap;gap:.5em"><span class="m" data-dxv style="min-width:5.4em"></span>${rng('dx', -1, 1, 0.01, st.dx, 'Change in x')}</div>
+    <div class="row" style="flex-wrap:nowrap;gap:.5em"><span class="m" data-dyv style="min-width:5.4em"></span>${rng('dy', -1, 1, 0.01, st.dy, 'Change in y')}</div>
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg.vz');
+  const rect = (x0, y0, x1, y1, fill, op, stroke) => `<rect x="${Math.min(B.X(x0), B.X(x1))}" y="${Math.min(B.Y(y0), B.Y(y1))}" width="${Math.abs(B.X(x1) - B.X(x0))}" height="${Math.abs(B.Y(y1) - B.Y(y0))}" fill="${fill}" fill-opacity="${op}" stroke="${stroke || 'none'}"/>`;
+  function draw() {
+    const { x, y, dx, dy } = st, r = f(st);
+    let s = rect(0, 0, x, y, '#DBEAFE', 0.7, '#1E3A8A') + rect(x, 0, x + dx, y, dx >= 0 ? '#0F766E' : '#BE123C', 0.35) + rect(0, y, x, y + dy, dy >= 0 ? '#0F766E' : '#BE123C', 0.35) + rect(x, y, x + dx, y + dy, '#F59E0B', 0.85);
+    s += TX(B.X(x / 2), B.Y(y / 2) + 5, 'A = xy', '#1E3A8A', 14) + TX(B.X(x + Math.max(dx, 0)) + 6, B.Y(y / 2), 'y dx', '#0F766E', 12, 'start') + TX(B.X(x / 2), B.Y(y + Math.max(dy, 0)) - 6, 'x dy', '#0F766E', 12);
+    svg.innerHTML = s;
+    el.querySelector('[data-cx]').innerHTML = stepper('x', fr(x), 'Smaller x', 'Larger x');
+    el.querySelector('[data-cy]').innerHTML = stepper('y', fr(y), 'Smaller y', 'Larger y');
+    el.querySelector('[data-dxv]').innerHTML = M(`dx = ${dx.toFixed(2)}`); el.querySelector('[data-dyv]').innerHTML = M(`dy = ${dy.toFixed(2)}`);
+    el.querySelector('[data-out]').innerHTML = `${M(`dA = y dx + x dy = ${n2(r.dA)}`)}, true ${M(`ΔA = ${n2(r.DA)}`)}; the corner ${M(`dx dy = ${n2(r.e)}`)}. ${M(`dA/A = ${(100 * r.dA / (x * y)).toFixed(1)}%`)}.`;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  el.addEventListener('input', e => { const g = e.target.closest('[data-s]'); if (g) { st[g.dataset.s] = +g.value; draw(); } });
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-goal]')) { Object.assign(st, init()); setR(el, 'dx', st.dx); setR(el, 'dy', st.dy); draw(); return; }
+    const d = e.target.closest('[data-d]'); if (d) { const [k, v] = d.dataset.d.split(','); st[k] = clamp(st[k] + 0.5 * v, 1, 4); draw(); }
+  });
+  draw();
+}
+
+/* the degree of a homogeneous function, or null */
+function homDeg(f) {
+  const P = [[0.7, 1.3], [1.2, 0.4], [1.5, 1.1], [0.3, 0.9]], T = [1.7, 2.3], n = [];
+  for (const [x, y] of P) { const z = f(x, y); if (!Number.isFinite(z) || Math.abs(z) < 1e-9) continue; for (const t of T) { const w = f(t * x, t * y); if (!Number.isFinite(w) || w / z <= 0) return null; n.push(Math.log(w / z) / Math.log(t)); } }
+  if (n.length < 4) return null; return n.every(v => Math.abs(v - n[0]) < 1e-6) ? n[0] : null;
+}
+/* 4.4 — Euler's theorem: x fₓ + y f_y = n f */
+function simHom(el) {
+  const init = () => ({ src: 'x^2 + xy', a: 1, b: 1 });
+  const st = init(); st.fn = readF2(st.src);
+  const P = pl2(3, 300, 8, 1.5, 1.5);
+  const goals = [
+    { id: 'eu1', text: 'Type a homogeneous function of degree 3 that is not a single term.', test: s => { const n = homDeg(s.fn.f); return n !== null && Math.abs(n - 3) < 1e-6 && /[+−-]/.test(s.fn.src.replace(/^\s*-/, '')); }, why: 'Every term must have total degree 3, as in x³ + 2xy² or x²y − y³. Then x fₓ + y f_y = 3f.' },
+    { id: 'eu2', text: 'Type a homogeneous function of degree 0.', test: s => { const n = homDeg(s.fn.f); return n !== null && Math.abs(n) < 1e-6 && Math.abs(s.fn.f(1.2, 0.4) - s.fn.f(0.7, 1.3)) > 1e-6; }, why: 'f(tx, ty) = f(x, y): f depends only on y/x, such as y/x or (x − y)/(x + y). Its level curves are rays from the origin, and x fₓ + y f_y = 0.' },
+    { id: 'eu3', text: 'Type a homogeneous function of degree ½.', test: s => { const n = homDeg(s.fn.f); return n !== null && Math.abs(n - 0.5) < 1e-6; }, why: 'For example √x + √y, or √(x + y): scaling x and y by t scales f by √t. Euler’s theorem holds for every real degree n.' },
+  ];
+  el.innerHTML = `<div class="xt">Euler’s theorem</div>
+    <div class="row c" data-f></div>
+    <svg viewBox="0 0 300 300" class="vz tall" role="img" aria-label="level curves of f in the first quadrant, a ray from the origin and the point (a, b); drag the point"></svg>
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg.vz');
+  function draw() {
+    const f = st.fn.f, n = homDeg(f), z = f(st.a, st.b), g = gradN(f, st.a, st.b), L = g[0] * st.a + g[1] * st.b;
+    const v = []; for (let i = 1; i <= 6; i++) for (let j = 1; j <= 6; j++) { const w = f(i / 2, j / 2); if (Number.isFinite(w)) v.push(w); } v.sort((p, q) => p - q);
+    const lv = v.length ? [0.15, 0.3, 0.45, 0.6, 0.75, 0.9].map(q => v[Math.floor(q * (v.length - 1))]).filter((w, i, A) => !i || Math.abs(w - A[i - 1]) > 1e-9) : [];
+    let s = `<rect width="300" height="300" fill="#FFFDF8"/>` + grid2(P, 1) + (lv.length > 1 ? contourSvg(P, (x, y) => (x > 0 && y > 0 ? f(x, y) : NaN), lv, 1.4) : '');
+    const k = 4.5 / Math.hypot(st.a, st.b); s += `<path d="${path2(P, [[0, 0], [st.a * k, st.b * k]])}" stroke="#94A3B8" stroke-dasharray="5 4"/>` + handle2(P, [st.a, st.b], '#BE123C', 0);
+    svg.innerHTML = s;
+    el.querySelector('[data-out]').innerHTML = n === null ? `Not homogeneous: ${M(`x f<sub>x</sub> + y f<sub>y</sub> = ${n2(L)}`)} at ${M(`(${fr(st.a)}, ${fr(st.b)})`)} is no fixed multiple of ${M(`f = ${n2(z)}`)}.` : `Homogeneous of degree ${M(`n = ${fr(n)}`)}: at ${M(`(${fr(st.a)}, ${fr(st.b)})`)}, ${M(`x f<sub>x</sub> + y f<sub>y</sub> = ${n2(L)} = ${fr(n)} × ${n2(z)} = nf`)}.`;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  drag2(svg, () => P, (x, y) => (Math.hypot(x - st.a, y - st.b) < 0.6 ? 0 : null), (k, x, y) => { st.a = clamp(Math.round(x * 4) / 4, 0.25, 4); st.b = clamp(Math.round(y * 4) / 4, 0.25, 4); draw(); });
+  const fld = fnField(el.querySelector('[data-f]'), st.src, st, 'fn', draw);
+  el.addEventListener('click', e => { if (e.target.closest('[data-goal]')) { const i = init(); st.a = i.a; st.b = i.b; fld.set(i.src); } });
+  draw();
+}
 /* =====================================================================
-   Chapter 3 — Differential Calculus of Several Variables: exercise and content
+   Chapter 4 — Differential Calculus of Several Variables: exercise and content
    ===================================================================== */
 const EXERCISE = [
   [ /* partial derivatives, tangent planes */
@@ -1312,6 +1425,9 @@ const EXERCISE = [
     { q: `Find the tangent plane to ${M('z = x<sup>2</sup> + y<sup>2</sup>')} at ${M('(1, 2, 5)')}.`, steps: [`${M('f<sub>x</sub> = 2x = 2')}, ${M('f<sub>y</sub> = 2y = 4')}.`, `${M('z = 5 + 2(x − 1) + 4(y − 2)')}, i.e. ${ANSB('z = 2x + 4y − 5')}.`] },
     { q: `Estimate ${M('√(3.02<sup>2</sup> + 3.97<sup>2</sup>)')} by linear approximation.`, steps: [`${M('f = √(x<sup>2</sup> + y<sup>2</sup>)')}, ${M('f(3, 4) = 5')}, ${M('f<sub>x</sub> = 3/5')}, ${M('f<sub>y</sub> = 4/5')}.`, `${M('5 + 0.6(0.02) + 0.8(−0.03) =')} ${ANSB('4.988')}.`] },
     { q: `Show that ${M('u = e<sup>−t</sup> sin x')} solves the heat equation ${M('u<sub>t</sub> = u<sub>xx</sub>')}.`, steps: [`${M('u<sub>t</sub> = −e<sup>−t</sup> sin x')}; ${M('u<sub>x</sub> = e<sup>−t</sup> cos x')}, ${M('u<sub>xx</sub> = −e<sup>−t</sup> sin x')}.`, `${ANSB('u<sub>t</sub> = u<sub>xx</sub>')} ${CHK}`] },
+    { q: `The radius and height of a cylinder are measured as 5 cm and 10 cm, each with error at most 0.1 cm. Estimate the largest error in the volume.`, steps: [`${M('dV = 2πrh dr + πr<sup>2</sup> dh = 2π(50)(0.1) + π(25)(0.1)')}.`, `${M('= 10π + 2.5π =')} ${ANSB('12.5π ≈ 39.3 cm<sup>3</sup>')}, about 1.6% of ${M('V = 250π')}.`] },
+    { q: `Verify Euler’s theorem for ${M('u = x<sup>3</sup> + 3x<sup>2</sup>y − y<sup>3</sup>')}.`, steps: [`${M('u<sub>x</sub> = 3x<sup>2</sup> + 6xy')}, ${M('u<sub>y</sub> = 3x<sup>2</sup> − 3y<sup>2</sup>')}.`, `${M('x u<sub>x</sub> + y u<sub>y</sub> = 3x<sup>3</sup> + 6x<sup>2</sup>y + 3x<sup>2</sup>y − 3y<sup>3</sup> =')} ${ANSB('3u')} ${CHK}`] },
+    { q: `If ${M('u = sin<sup>−1</sup>((x<sup>2</sup> + y<sup>2</sup>)/(x + y))')}, show that ${M('x u<sub>x</sub> + y u<sub>y</sub> = tan u')}.`, steps: [`${M('sin u = (x<sup>2</sup> + y<sup>2</sup>)/(x + y)')} is homogeneous of degree 1, so by Euler ${M('x(sin u)<sub>x</sub> + y(sin u)<sub>y</sub> = sin u')}.`, `That is ${M('cos u (x u<sub>x</sub> + y u<sub>y</sub>) = sin u')}: ${ANSB('x u<sub>x</sub> + y u<sub>y</sub> = tan u')}.`] },
     { q: `Find ${M('f<sub>xy</sub>')} for ${M('f = x<sup>3</sup>y<sup>2</sup> − 4xy')} both ways.`, steps: [`${M('f<sub>x</sub> = 3x<sup>2</sup>y<sup>2</sup> − 4y')}, ${M('f<sub>xy</sub> = 6x<sup>2</sup>y − 4')}.`, `${M('f<sub>y</sub> = 2x<sup>3</sup>y − 4x')}, ${M('f<sub>yx</sub> = 6x<sup>2</sup>y − 4')}: ${ANSB('equal')}.`] },
   ],
   [ /* gradient, directional derivative, chain rule */
@@ -1331,37 +1447,49 @@ const EXERCISE = [
 ];
 
 const sections = [
-  { n: '3.1', t: 'Functions of Two Variables', toc: 'Functions of two variables', fig: 'surf',
+  { n: '4.1', t: 'Functions of Two Variables', toc: 'Functions of two variables', fig: 'surf',
     left: `<div class="def"><p>${M('f(x, y)')} gives a number for each point of a region of the plane. Its <b>graph</b> ${M('z = f(x, y)')} is a surface; its <b>level curves</b> ${M('f(x, y) = c')} form the <b>contour map</b>.</p><p>${M('f')} is <b>continuous</b> at ${M('(a, b)')} if ${M('f(x, y) → f(a, b)')} along every way of approaching.</p></div>
       <div data-fig></div>
       <div class="use"><b>In use.</b> The loss of a model with two weights is a surface; a weather map's isobars are level curves.</div>`,
     quick: { q: `The level curves of ${M('f = x + 2y')} are`, o: ['parallel lines', 'circles', 'hyperbolas', 'parabolas'], a: 0, w: 'x + 2y = c.' },
     sim: simLevel },
-  { n: '3.2', t: 'Partial Derivatives and the Tangent Plane', toc: 'Partial derivatives and the tangent plane', fig: 'partial',
+  { n: '4.2', t: 'Partial Derivatives and the Tangent Plane', toc: 'Partial derivatives and the tangent plane', fig: 'partial',
     left: `<div class="def"><p>${M('f<sub>x</sub> = ∂f/∂x')}: differentiate in ${M('x')} with ${M('y')} held fixed: the slope of the ${M('x')}-slice. Likewise ${M('f<sub>y</sub>')}.</p><p><b>Tangent plane</b> at ${M('(a, b)')}: ${M('z = f(a, b) + f<sub>x</sub>(x − a) + f<sub>y</sub>(y − b)')}.</p></div>
       <div data-fig></div>
       <div class="ex"><div class="ex-h">Worked example</div><p class="st">${M('f = x<sup>2</sup>y<sup>3</sup>')}: ${M('f<sub>x</sub> = 2xy<sup>3</sup>')}, ${M('f<sub>y</sub> = 3x<sup>2</sup>y<sup>2</sup>')}; at ${M('(1, 1)')}: ${ANSB('z = 1 + 2(x − 1) + 3(y − 1)')}.</p></div>`,
     quick: { q: `For ${M('f = x sin y')}, ${M('f<sub>y</sub>')} is`, o: ['x cos y', 'sin y', 'cos y', '−x cos y'], a: 0, w: 'x is a constant.' },
     sim: simTan },
-  { n: '3.3', t: 'Gradient and Directional Derivative', toc: 'Gradient and directional derivative', fig: 'grad',
+  { n: '4.3', t: 'Total Derivative and Errors', toc: 'Total derivative and errors', fig: 'err',
+    left: `<div class="def"><p>The <b>total differential</b> of ${M('z = f(x, y)')} is ${M('dz = f<sub>x</sub> dx + f<sub>y</sub> dy')}: the change along the tangent plane. For small ${M('Δx, Δy')}, ${M('Δz ≈ dz')}.</p><p><b>Errors.</b> With measurement errors ${M('δx, δy')}: ${M('δz ≈ |f<sub>x</sub>|δx + |f<sub>y</sub>|δy')} at worst. For a product ${M('z = x<sup>a</sup>y<sup>b</sup>')}, percentage errors scale and add: ${M('δz/z ≈ a δx/x + b δy/y')}.</p></div>
+      <div data-fig></div>
+      <div class="ex"><div class="ex-h">Worked example</div><p class="st">Cylinder ${M('V = πr<sup>2</sup>h')}, with 1% error in ${M('r')} and 2% in ${M('h')}: ${M('δV/V ≈ 2(1%) + 2% = ')}${ANSB('4%')}.</p></div>`,
+    quick: { q: `${M('z = xy<sup>2</sup>')}. A 1% error in ${M('x')} and 3% in ${M('y')} give at most`, o: ['7%', '4%', '10%', '3%'], a: 0, w: '1% + 2 × 3%.' },
+    sim: simErr },
+  { n: '4.4', t: 'Homogeneous Functions and Euler’s Theorem', toc: 'Homogeneous functions and Euler’s theorem', fig: 'hom',
+    left: `<div class="def"><p>${M('f')} is <b>homogeneous of degree n</b> if ${M('f(tx, ty) = t<sup>n</sup>f(x, y)')} for all ${M('t &gt; 0')}: every term of a polynomial has total degree ${M('n')}, as in ${M('x<sup>3</sup> + 2xy<sup>2</sup>')}; also ${M('y/x')} (${M('n = 0')}) or ${M('√x + √y')} (${M('n = ½')}).</p></div>
+      ${res(`<b>Euler’s theorem.</b> If ${M('f')} is homogeneous of degree ${M('n')}: ${M('x f<sub>x</sub> + y f<sub>y</sub> = n f')}, and ${M('x<sup>2</sup>f<sub>xx</sub> + 2xy f<sub>xy</sub> + y<sup>2</sup>f<sub>yy</sub> = n(n − 1)f')}.`, `<p>Differentiate ${M('f(tx, ty) = t<sup>n</sup>f(x, y)')} in ${M('t')}: ${M('x f<sub>x</sub>(tx, ty) + y f<sub>y</sub>(tx, ty) = nt<sup>n−1</sup>f(x, y)')}; put ${M('t = 1')}. Differentiate once more for the second identity.</p>`)}
+      <div data-fig></div>`,
+    quick: { q: `For ${M('u = x<sup>4</sup> + x<sup>2</sup>y<sup>2</sup>')}, ${M('x u<sub>x</sub> + y u<sub>y</sub>')} equals`, o: ['4u', '2u', 'u', '0'], a: 0, w: 'Homogeneous of degree 4.' },
+    sim: simHom },
+  { n: '4.5', t: 'Gradient and Directional Derivative', toc: 'Gradient and directional derivative', fig: 'grad',
     left: `<div class="def"><p>The <b>gradient</b> ${M('∇f = (f<sub>x</sub>, f<sub>y</sub>)')}. For a unit vector ${M('u')}, the rate of change of ${M('f')} in direction ${M('u')} is ${M('D<sub>u</sub>f = ∇f · u = |∇f| cos θ')}.</p><p>So ${M('∇f')} points uphill fastest, with rate ${M('|∇f|')}, and is perpendicular to the level curve.</p></div>
       <div data-fig></div>
       <div class="use"><b>In use.</b> Gradient descent, ${M('x ← x − η∇f(x)')}, trains almost every neural network.</div>`,
     quick: { q: `At a point with ${M('∇f = (3, 4)')}, the largest rate of increase is`, o: ['5', '7', '3', '25'], a: 0, w: '|∇f| = 5.' },
     sim: simGrad },
-  { n: '3.4', t: 'Chain Rule and the Jacobian', toc: 'Chain rule and the Jacobian', fig: 'chain',
+  { n: '4.6', t: 'Chain Rule and the Jacobian', toc: 'Chain rule and the Jacobian', fig: 'chain',
     left: `<div class="def"><p>If ${M('z = f(x, y)')} and ${M('x, y')} depend on ${M('t')}: ${M('dz/dt = f<sub>x</sub>x′ + f<sub>y</sub>y′ = ∇f · r′(t)')}.</p><p>For a map ${M('F : R<sup>n</sup> → R<sup>m</sup>')} the <b>Jacobian</b> ${M('J')} is the ${M('m × n')} matrix of partial derivatives, and the chain rule is a product: ${M('J<sub>F∘G</sub> = J<sub>F</sub> J<sub>G</sub>')}.</p></div>
       <div data-fig></div>
       <div class="use"><b>In use.</b> Backpropagation is the chain rule, applied layer by layer from the loss back to the weights.</div>`,
     quick: { q: `${M('z = xy')}, ${M('x = t<sup>2</sup>')}, ${M('y = t')}. ${M('dz/dt')} at ${M('t = 1')} is`, o: ['3', '2', '1', '4'], a: 0, w: 'y · 2t + x · 1 = 2 + 1.' },
     sim: simChain },
-  { n: '3.5', t: 'Taylor Approximation and the Hessian', toc: 'Taylor approximation and the Hessian', fig: 'hess',
+  { n: '4.7', t: 'Taylor Approximation and the Hessian', toc: 'Taylor approximation and the Hessian', fig: 'hess',
     left: `<div class="def"><p>Near ${M('p')}: ${M('f(p + h) ≈ f(p) + ∇f · h + ½ h<sup>T</sup>H h')}, with the <b>Hessian</b> ${M('H')} of second partials.</p></div>
       ${res(`<b>Second-derivative test.</b> At a critical point (${M('∇f = 0')}): ${M('det H &gt; 0')}, ${M('f<sub>xx</sub> &gt; 0')}: minimum; ${M('det H &gt; 0')}, ${M('f<sub>xx</sub> &lt; 0')}: maximum; ${M('det H &lt; 0')}: saddle; ${M('det H = 0')}: no conclusion.`, `<p>${M('f − f(p) ≈ ½h<sup>T</sup>Hh')}; its sign follows the eigenvalues of ${M('H')}.</p>`)}
       <div data-fig></div>`,
     quick: { q: `At a critical point ${M('H = ')}${MX(2, 3, 3, 2)}. The point is`, o: ['a saddle', 'a minimum', 'a maximum', 'undecided'], a: 0, w: 'det H = 4 − 9 < 0.' },
     sim: simTaylor },
-  { n: '3.6', t: 'Extrema and Lagrange Multipliers', toc: 'Extrema and Lagrange multipliers', fig: 'lag',
+  { n: '4.8', t: 'Extrema and Lagrange Multipliers', toc: 'Extrema and Lagrange multipliers', fig: 'lag',
     left: `<div class="def"><p>To find extremes of ${M('f')} on the curve ${M('g(x, y) = c')}: solve ${M('∇f = λ∇g')}, ${M('g = c')}. There a level curve of ${M('f')} touches the constraint. ${M('λ')} is the rate of change of the best value with ${M('c')}.</p></div>
       <div data-fig></div>
       <div class="use"><b>In use.</b> Support vector machines; choices under a budget.</div>`,
@@ -1375,16 +1503,18 @@ const summaryHTML = `<h2 class="pt">Summary</h2>
   <ul class="sumlist">
     <li>A function of two variables is a surface; its level curves form a contour map.</li>
     <li>${M('f<sub>x</sub>, f<sub>y</sub>')} are slopes of slices; the tangent plane is ${M('z = f + f<sub>x</sub>Δx + f<sub>y</sub>Δy')}.</li>
+    <li>${M('dz = f<sub>x</sub>dx + f<sub>y</sub>dy')}; percentage errors of ${M('x<sup>a</sup>y<sup>b</sup>')} add as ${M('a δx/x + b δy/y')}.</li>
+    <li>Homogeneous of degree ${M('n')}: ${M('x f<sub>x</sub> + y f<sub>y</sub> = nf')}.</li>
     <li>${M('D<sub>u</sub>f = ∇f · u')}; ${M('∇f')} points uphill fastest and is perpendicular to level curves.</li>
     <li>Chain rule: ${M('dz/dt = ∇f · r′')}; for maps, multiply Jacobians.</li>
     <li>Critical points: ${M('∇f = 0')}; the Hessian decides min, max or saddle.</li>
     <li>Constrained extremes: ${M('∇f = λ∇g')}.</li>
   </ul>`;
 
-const OPENER = `<div class="opener"><div class="op-k">Chapter 3</div><div class="op-t" style="font-size:2.1em">Differential Calculus of Several Variables</div>
+const OPENER = `<div class="opener"><div class="op-k">Chapter 4</div><div class="op-t" style="font-size:2.1em">Differential Calculus of Several Variables</div>
     ${lectures([['aRMo0kGibxM', 'Lecture · Differential Calculus of several variables']])}
     <p class="op-p">A loss depends on many weights, a temperature on position. Slopes become partial derivatives, and the search for the best value becomes gradient descent.</p></div>`;
-const SEC_GOALS = { 0: ['lv1', 'lv2', 'lv3'], 1: ['t1', 't2', 't3'], 2: ['gr1', 'gr2', 'gr3'], 3: ['ch1', 'ch2', 'ch3'], 4: ['ty1', 'ty2', 'ty3'], 5: ['lg1', 'lg2', 'lg3'] };
+const SEC_GOALS = { 0: ['lv1', 'lv2', 'lv3'], 1: ['t1', 't2', 't3'], 2: ['er1', 'er2', 'er3'], 3: ['eu1', 'eu2', 'eu3'], 4: ['gr1', 'gr2', 'gr3'], 5: ['ch1', 'ch2', 'ch3'], 6: ['ty1', 'ty2', 'ty3'], 7: ['lg1', 'lg2', 'lg3'] };
 
 /* =====================================================================
    Assemble pages
@@ -1421,15 +1551,15 @@ pages.forEach((p, i) => {
   inner.className = 'page-in';
   const isLeft = i % 2 === 0;
   let rh = '<span>&nbsp;</span>';
-  if (p.kind === 'concept' || p.kind === 'explore') rh = isLeft ? '<span>Chapter 3 · Differential Calculus of Several Variables</span><span></span>' : `<span></span><span>${p.s.n} ${p.s.t}</span>`;
-  else if (p.kind === 'summary' || p.kind === 'ex' || p.kind === 'x') rh = isLeft ? '<span>Chapter 3 · Differential Calculus of Several Variables</span><span></span>' : `<span></span><span>${XB.head(p)}</span>`;
+  if (p.kind === 'concept' || p.kind === 'explore') rh = isLeft ? '<span>Chapter 4 · Differential Calculus of Several Variables</span><span></span>' : `<span></span><span>${p.s.n} ${p.s.t}</span>`;
+  else if (p.kind === 'summary' || p.kind === 'ex' || p.kind === 'x') rh = isLeft ? '<span>Chapter 4 · Differential Calculus of Several Variables</span><span></span>' : `<span></span><span>${XB.head(p)}</span>`;
   inner.innerHTML = `<div class="rh">${rh}</div><div class="pbody"></div><div class="pfoot">${XB.foot(i, pages.length)}${XB.base + i + 1}</div>`;
   const body = inner.querySelector('.pbody');
   page.appendChild(inner);
   book.appendChild(page);
 
   if (p.kind === 'toc') {
-    body.innerHTML = XB.toc(sections, pages, 3, "Differential Calculus of Several Variables");
+    body.innerHTML = XB.toc(sections, pages, 4, "Differential Calculus of Several Variables");
   } else if (p.kind === 'opener') {
     body.innerHTML = OPENER;
   } else if (p.kind === 'opener2') {
@@ -1455,7 +1585,7 @@ pages.forEach((p, i) => {
 });
 
 const pageEls = [...book.querySelectorAll('.page')];
-window.bookNav = { kind: 'chapter', ch: '3', title: "Differential Calculus of Several Variables", pageEls, kinds: pages.map(p => p.kind + (p.kind === 'ex' ? p.part : '')), xt: pages.map(p => p.t || ''), marks: XB.marks(pages), secs: sections.map(s => [s.n, s.t]) };
+window.bookNav = { kind: 'chapter', ch: '4', title: "Differential Calculus of Several Variables", pageEls, kinds: pages.map(p => p.kind + (p.kind === 'ex' ? p.part : '')), xt: pages.map(p => p.t || ''), marks: XB.marks(pages), secs: sections.map(s => [s.n, s.t]) };
 const secGoals = SEC_GOALS;
 refreshContents = () => {
   sections.forEach((s, k) => {

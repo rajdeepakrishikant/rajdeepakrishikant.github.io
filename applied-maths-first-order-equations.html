@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Differential Equations | Applied Computational Mathematics | Dr. Rishikant Rajdeepak</title>
+  <title>First-Order Differential Equations | Applied Computational Mathematics | Dr. Rishikant Rajdeepak</title>
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-KFVC3ZDESG"></script>
@@ -262,7 +262,7 @@
     .toc button:hover { background: var(--golds); }
     .toc .tl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .toc .dl { flex: 1; border-bottom: 1px dotted #8A7A55; transform: translateY(-0.2em); min-width: 1em; }
-    .toc .tp { color: var(--ink2); font-weight: 700; min-width: 1.4em; text-align: right; }
+    .toc .tp { color: var(--ink2); font-weight: 700; min-width: 1.4em; text-align: right; flex: none; }
     .toc .tk { width: 0.9em; color: var(--goldd); font-weight: 800; flex: none; }
     .toc .tn { min-width: 2.1em; color: var(--ink2); font-weight: 600; flex: none; }
     .toc-ch button { font-weight: 800; font-size: 1.02em; margin-top: 0.3em; }
@@ -300,7 +300,7 @@
   </header>
 
   <div class="book-topbar">
-    <div class="crumb"><a href="teaching.html">Teaching</a> <span class="hide-s">&rsaquo; <a href="applied-maths.html#contents">Applied Computational Mathematics</a></span> &rsaquo; <b>Chapter 6: Differential Equations</b></div>
+    <div class="crumb"><a href="teaching.html">Teaching</a> <span class="hide-s">&rsaquo; <a href="applied-maths.html#contents">Applied Computational Mathematics</a></span> &rsaquo; <b>Chapter 7: First-Order Differential Equations</b></div>
     <div class="book-ctrls">
       <button class="bk-btn" id="btnToc" aria-label="Go to chapter contents">Contents</button>
       <button class="bk-btn" id="btnPrev" aria-label="Previous page">&larr;</button>
@@ -313,10 +313,10 @@
   <p class="rot-tip">Turn your phone upright to see a whole page.</p>
   <div id="bookWrap"><div id="book"></div></div>
 
-<script src="assets/js/acm-book.js?v=552daeedfe"></script>
-<script src="assets/js/acm-x/ch6.js?v=4bc0c5a686"></script>
+<script src="assets/js/acm-book.js?v=39a548f7e7"></script>
+<script src="assets/js/acm-x/ch7.js?v=77691528ff"></script>
 <script src="assets/js/intmath-3d.js?v=67c92d751d"></script>
-<script src="assets/js/intmath-x.js?v=b278d7fc82"></script>
+<script src="assets/js/intmath-x.js?v=38f5b5fbdb"></script>
 <script>
 (() => {
 'use strict';
@@ -338,7 +338,7 @@ const inA = m => !!(m & 1), inB = m => !!(m & 2), inC = m => !!(m & 4);
 const ANS = 'rgba(245,190,70,0.55)', STEP = 'rgba(96,165,250,0.28)', CUT = 'rgba(244,63,94,0.18)';
 const randSub = (pool, p) => pool.filter(() => Math.random() < p);
 
-const STORE = 'acmCh6';
+const STORE = 'acmCh7';
 let progress;
 try { progress = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { progress = {}; }
 progress.goals = progress.goals || {}; progress.visited = progress.visited || {};
@@ -463,7 +463,7 @@ function plane(xr, yr, H = 250) {
 
 
 /* =====================================================================
-   Chapter 6 — Differential Equations
+   Chapter 7 — First-Order Differential Equations
    ===================================================================== */
 document.head.insertAdjacentHTML('beforeend', `<style>
   .ptab { border-collapse: collapse; margin: 0.3em auto 0.2em; }
@@ -856,6 +856,8 @@ const rng = (key, min, max, step, val, title) => `<input type="range" class="rng
 const setR = (el, key, v) => { const r = el.querySelector(`[data-s="${key}"]`); if (r) r.value = v; };
 const numIn = (key, val, title, step = 1) => `<input type="number" class="ni" data-n="${key}" value="${val}" step="${step}" title="${title}" aria-label="${title}">`;
 /* a value as a short fraction when it is one (1/2, −3/4), else to 2 places */
+/* a coefficient in front of a symbol: '' for 1, '−' for −1, fractions in brackets */
+const pc = v => (v === 1 ? '' : v === -1 ? '−' : /\//.test(fr(v)) ? `(${fr(v)})` : fr(v));
 const fr = v => { if (!Number.isFinite(v)) return '—'; for (let q = 1; q <= 12; q++) { const p = Math.round(v * q); if (Math.abs(v - p / q) < 1e-9) return q === 1 ? neg(p) : `${p < 0 ? '−' : ''}${Math.abs(p)}/${q}`; } return n2(v); };
 /* a matrix in running text, entries row by row: MX(3, 3, 2, 5); MXc(3, …) for 3 columns */
 const MXc = (c, ...v) => `<span class="mx" style="--c:${c}">${v.map(x => `<span>${typeof x === 'number' ? fr(x) : x}</span>`).join('')}</span>`;
@@ -992,9 +994,7 @@ const mxShow = (A, bar) => `<span class="mx" style="--c:${A[0].length}">${A.map(
 function readMx(el, key, A, lo = -9, hi = 9) { el.addEventListener('input', e => { const n = e.target.closest(`[data-n^="${key}"]`); if (!n || n.value === '' || n.value === '-') return; const [i, j] = n.dataset.n.slice(key.length).split('').map(Number); if (A[i] && j < A[i].length) { A[i][j] = clamp(+n.value, lo, hi); el.dispatchEvent(new CustomEvent('mx')); } }); }
 const putMx = (el, key, A) => A.forEach((r, i) => r.forEach((v, j) => { const n = el.querySelector(`[data-n="${key}${i}${j}"]`); if (n) n.value = v; }));
 
-/* =====================================================================
-   Chapter 6 — Differential Equations: figures
-   ===================================================================== */
+/* ---------- plots against t, slope fields, ODE steps (Chapters 4, 7–9) ---------- */
 /* one RK4 run of y' = F(t, y) for a vector y; returns the points [t, ...y] */
 function rk4(F, y0, t0, t1, n) {
   const h = (t1 - t0) / n, out = [[t0, ...y0]]; let y = y0.slice(), t = t0;
@@ -1017,57 +1017,63 @@ function slopeField(P, f, R, n = 15, col = '#94A3B8') {
   for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const x = -R + 2 * R * (i + 0.5) / n, y = -R + 2 * R * (j + 0.5) / n, m = f(x, y); if (!Number.isFinite(m)) continue; const k = L / Math.hypot(1, m); s += `<path d="M${P.X(x - k).toFixed(1)} ${P.Y(y - k * m).toFixed(1)}L${P.X(x + k).toFixed(1)} ${P.Y(y + k * m).toFixed(1)}" stroke="${col}" stroke-width="1.2" stroke-linecap="round"/>`; }
   return s;
 }
+function quiverP(P, F, R, n, col = '#CBD5E1') { let s = ''; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const x = -R + 2 * R * (i + 0.5) / n, y = -R + 2 * R * (j + 0.5) / n, v = F(x, y), m = Math.hypot(...v); if (m < 1e-9) continue; const k = R / n * 0.7 / m; s += arrowTo(P.X(x), P.Y(y), P.X(x + v[0] * k), P.Y(y + v[1] * k), col, 1, 4); } return s; }
+
+/* =====================================================================
+   Chapter 7 — First-Order Differential Equations: figures
+   ===================================================================== */
 const FIGS = {
   slopes: h => {
     const P = pl2(2.2, 220, 6), f = (x, y) => y;
     let s = `<rect width="220" height="220" fill="#FFFDF8"/>` + grid2(P, 1) + slopeField(P, f, 2.2, 13);
     [-1, -0.3, 0.3, 1].forEach(c => { const pts = []; for (let x = -2.2; x <= 2.21; x += 0.05) { const y = c * Math.exp(x); pts.push(Math.abs(y) < 2.4 ? [x, y] : null); } s += `<path d="${path2(P, pts)}" fill="none" stroke="#BE123C" stroke-width="2"/>`; });
     h.innerHTML = `<svg viewBox="0 0 220 220" class="pl md" role="img" aria-label="slope field of y′ = y with solution curves y = C e^x">${s}</svg>
-      <div class="figcap"><b>Fig. 6.1</b> The slope field of ${M('y′ = y')}: at each point a short segment of slope ${M('y')}. The solutions ${M('y = Ce<sup>x</sup>')} follow the segments.</div>`;
+      <div class="figcap"><b>Fig. 7.1</b> The slope field of ${M('y′ = y')}: at each point a short segment of slope ${M('y')}. The solutions ${M('y = Ce<sup>x</sup>')} follow the segments.</div>`;
   },
   cool: h => {
     const B = box2(400, 170, 0, 40, 0, 100), T = t => 20 + 70 * Math.exp(-0.08 * t), pts = []; for (let t = 0; t <= 40; t += 0.5) pts.push([t, T(t)]);
     let s = axes2(B, 't (min)', 'T (°C)') + `<line x1="${B.X(0)}" y1="${B.Y(20)}" x2="${B.X(40)}" y2="${B.Y(20)}" stroke="#0F766E" stroke-dasharray="5 4"/>` + TX(B.X(39), B.Y(20) - 6, 'room 20°', '#0F766E', 11, 'end') + curve2(B, pts, '#BE123C', 2.4);
     [0, 10, 20].forEach(t => { s += `<circle cx="${B.X(t)}" cy="${B.Y(T(t))}" r="3.5" fill="#BE123C"/>`; });
     h.innerHTML = `<svg viewBox="0 0 400 170" class="pl md" role="img" aria-label="cooling from 90 degrees towards a room at 20 degrees">${s}</svg>
-      <div class="figcap"><b>Fig. 6.2</b> Newton’s cooling ${M('T′ = −k(T − 20)')}: the gap to room temperature shrinks by the same factor in every equal time step.</div>`;
+      <div class="figcap"><b>Fig. 7.2</b> Newton’s cooling ${M('T′ = −k(T − 20)')}: the gap to room temperature shrinks by the same factor in every equal time step.</div>`;
   },
-  spring: h => {
-    const B = box2(400, 170, 0, 10, -1.1, 1.1), run = c => rk4((t, y) => [y[1], -c * y[1] - 4 * y[0]], [1, 0], 0, 10, 400).map(p => [p[0], p[1]]);
-    const s = axes2(B, 't', 'y') + curve2(B, run(0.5), '#1E3A8A', 2) + curve2(B, run(4), '#0F766E', 2.2) + curve2(B, run(8), '#B45309', 2, '6 4') + TX(B.X(2.2), B.Y(-0.85), 'c = 0.5: under', '#1E3A8A', 11, 'start') + TX(B.X(6), B.Y(0.25), 'c = 4: critical', '#0F766E', 11, 'start') + TX(B.X(6), B.Y(0.62), 'c = 8: over', '#B45309', 11, 'start');
-    h.innerHTML = `<svg viewBox="0 0 400 170" class="pl md" role="img" aria-label="three damped springs: underdamped, critically damped and overdamped">${s}</svg>
-      <div class="figcap"><b>Fig. 6.3</b> ${M('y″ + cy′ + 4y = 0')}, ${M('y(0) = 1')}: light damping oscillates, ${M('c = 4')} returns fastest without overshoot, heavy damping creeps back.</div>`;
+  exact: h => {
+    const P = pl2(2.2, 200, 6), phi = (x, y) => x * x + x * y + y * y;
+    let s = `<rect width="200" height="200" fill="#FFFDF8"/>` + grid2(P, 1) + contourSvg(P, phi, [0.3, 1, 2, 3.2], 2).replace(/stroke="[^"]*"/g, 'stroke="#1E3A8A"') + slopeField(P, (x, y) => -(2 * x + y) / (x + 2 * y), 2.2, 11, '#CBD5E1');
+    h.innerHTML = `<svg viewBox="0 0 200 200" class="pl md" role="img" aria-label="ellipses x squared plus xy plus y squared equal c, the solutions of an exact equation">${s}</svg>
+      <div class="figcap"><b>Fig. 7.3</b> ${M('(2x + y) dx + (x + 2y) dy = 0')} is exact: ${M('M<sub>y</sub> = 1 = N<sub>x</sub>')}. It is ${M('dφ = 0')} with ${M('φ = x<sup>2</sup> + xy + y<sup>2</sup>')}, so the solutions are the ellipses ${M('φ = c')}.</div>`;
   },
-  reso: h => {
-    const B = box2(400, 170, 0, 5, 0, 2.6), A = (w, c) => 1 / Math.hypot(4 - w * w, c * w);
-    let s = axes2(B, 'ω', 'amplitude');
-    [[0.2, '#BE123C'], [0.5, '#B45309'], [1, '#0F766E'], [2, '#1E3A8A']].forEach(([c, col]) => { const pts = []; for (let w = 0; w <= 5; w += 0.02) pts.push([w, Math.min(A(w, c), 2.6)]); s += curve2(B, pts, col, 2) + TX(B.X(2.15), B.Y(Math.min(A(2, c), 2.5)) - 2, `c = ${c}`, col, 11, 'start'); });
-    h.innerHTML = `<svg viewBox="0 0 400 170" class="pl md" role="img" aria-label="amplitude against forcing frequency for four dampings, peaking near 2">${s}</svg>
-      <div class="figcap"><b>Fig. 6.4</b> Steady amplitude of ${M('y″ + cy′ + 4y = cos ωt')}. The less damping, the higher and sharper the peak at the natural frequency ${M('ω = 2')}.</div>`;
+  bern: h => {
+    const B = box2(400, 170, 0, 8, 0, 1.6);
+    let s = axes2(B, 'x', 'y') + `<line x1="${B.X(0)}" y1="${B.Y(1)}" x2="${B.X(8)}" y2="${B.Y(1)}" stroke="#0F766E" stroke-dasharray="5 4"/>` + TX(B.X(7.9), B.Y(1) - 6, 'y = 1', '#0F766E', 11, 'end');
+    [0.02, 0.1, 0.4, 1.5].forEach(y0 => { const pts = []; for (let x = 0; x <= 8.001; x += 0.05) pts.push([x, 1 / (1 + (1 / y0 - 1) * Math.exp(-x))]); s += curve2(B, pts, '#BE123C', 2); });
+    h.innerHTML = `<svg viewBox="0 0 400 170" class="pl md" role="img" aria-label="logistic curves rising or falling to y = 1">${s}</svg>
+      <div class="figcap"><b>Fig. 7.4</b> The logistic equation ${M('y′ = y − y<sup>2</sup>')} is Bernoulli with ${M('n = 2')}. With ${M('v = 1/y')}: ${M('v′ + v = 1')}, so ${M('y = 1/(1 + Ce<sup>−x</sup>)')}: every positive start tends to 1.</div>`;
   },
-  phase: h => {
-    const P = pl2(2.2, 120, 4), M4 = [[[[-1, 0], [0, -2]], 'stable node'], [[[1, 0], [0, -1]], 'saddle'], [[[-0.3, 1], [-1, -0.3]], 'stable spiral'], [[[0, 1], [-1, 0]], 'centre']];
-    const one = ([A, t]) => { let s = `<rect width="120" height="120" fill="#FFFDF8"/>`; for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4 + 0.3, pts = rk4((tt, y) => mv(A, y), [2 * Math.cos(a), 2 * Math.sin(a)], 0, 6, 240).map(p => (Math.abs(p[1]) < 2.3 && Math.abs(p[2]) < 2.3 ? [p[1], p[2]] : null)); s += `<path d="${path2(P, pts)}" fill="none" stroke="#1E3A8A" stroke-width="1.2"/>`; } return `<div style="flex:1;text-align:center"><svg viewBox="0 0 120 120" class="pl" style="width:100%" role="img" aria-label="${t}">${s}</svg><div style="font-size:.8em">${t}</div></div>`; };
-    h.innerHTML = `<div class="row c" style="gap:.3em;flex-wrap:nowrap">${M4.map(one).join('')}</div>
-      <div class="figcap"><b>Fig. 6.5</b> Trajectories of ${M('x′ = Ax')}. The eigenvalues of ${M('A')} decide the picture: both negative, opposite signs, complex with negative real part, purely imaginary.</div>`;
+  orth: h => {
+    const P = pl2(2.2, 200, 6);
+    let s = `<rect width="200" height="200" fill="#FFFDF8"/>` + grid2(P, 1);
+    [0.6, 1.2, 1.8].forEach(r => { s += `<circle cx="${P.X(0)}" cy="${P.Y(0)}" r="${r * P.k}" fill="none" stroke="#1E3A8A" stroke-width="2"/>`; });
+    for (let k = 0; k < 6; k++) { const a = k * Math.PI / 6; s += `<path d="${path2(P, [[-2.2 * Math.cos(a), -2.2 * Math.sin(a)], [2.2 * Math.cos(a), 2.2 * Math.sin(a)]])}" stroke="#BE123C" stroke-width="1.6"/>`; }
+    h.innerHTML = `<svg viewBox="0 0 200 200" class="pl md" role="img" aria-label="circles about the origin crossed at right angles by lines through the origin">${s}</svg>
+      <div class="figcap"><b>Fig. 7.5</b> The circles ${M('x<sup>2</sup> + y<sup>2</sup> = c')} have slope ${M('−x/y')}; curves with slope ${M('y/x')} cross them at right angles: the lines ${M('y = kx')}.</div>`;
   },
-  euler: h => {
-    const B = box2(400, 170, 0, 2, 0, 7.6), ex = []; for (let t = 0; t <= 2.001; t += 0.02) ex.push([t, Math.exp(t)]);
-    const eu = [[0, 1]]; for (let i = 0; i < 4; i++) { const [t, y] = eu[i]; eu.push([t + 0.5, y * 1.5]); }
-    let s = axes2(B, 't', 'y') + curve2(B, ex, '#0F766E', 2.4) + curve2(B, eu, '#BE123C', 2) + eu.map(p => `<circle cx="${B.X(p[0])}" cy="${B.Y(p[1])}" r="3.5" fill="#BE123C"/>`).join('');
-    s += TX(B.X(1.95), B.Y(7.39) + 4, 'e² ≈ 7.39', '#0F766E', 11, 'end') + TX(B.X(1.95), B.Y(5.06) + 14, 'Euler 5.06', '#BE123C', 11, 'end');
-    h.innerHTML = `<svg viewBox="0 0 400 170" class="pl md" role="img" aria-label="Euler's method with step 0.5 falling below the exact curve e^t">${s}</svg>
-      <div class="figcap"><b>Fig. 6.6</b> Euler’s method for ${M('y′ = y')}, ${M('h = 0.5')}: each step follows the slope at its start, so it lags behind the curving solution.</div>`;
+  rc: h => {
+    const L = (a, b, c, d2) => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d2}" stroke="#334155" stroke-width="2"/>`;
+    let s = L(40, 30, 130, 30) + L(170, 30, 260, 30) + L(260, 30, 260, 72) + L(260, 98, 260, 140) + L(40, 140, 260, 140) + L(40, 30, 40, 70) + L(40, 100, 40, 140);
+    s += `<path d="M130 30l5 -8l10 16l10 -16l10 16l5 -8" fill="none" stroke="#BE123C" stroke-width="2"/>` + L(244, 72, 276, 72) + L(244, 98, 276, 98) + L(24, 70, 56, 70) + L(32, 100, 48, 100);
+    s += `<line x1="120" y1="140" x2="146" y2="128" stroke="#334155" stroke-width="2"/>` + TX(150, 18, 'R', '#BE123C', 13) + TX(292, 90, 'C', '#1E3A8A', 13) + TX(12, 90, 'E', '#0F766E', 13) + TX(133, 160, 'switch', '#64748B', 11);
+    h.innerHTML = `<svg viewBox="0 0 310 170" class="pl md" role="img" aria-label="a battery, switch, resistor and capacitor in series">${s}</svg>
+      <div class="figcap"><b>Fig. 7.6</b> Closing the switch: the voltages add up to ${M('E')}, so ${M('Ri + q/C = E')} with ${M('i = q′')}. A first-order linear equation; with a coil instead of the capacitor, ${M('Li′ + Ri = E')}.</div>`;
   },
 };
 
 /* =====================================================================
-   Chapter 6 — Differential Equations: activities
+   Chapter 7 — First-Order Differential Equations: activities
    ===================================================================== */
 const SM = [[0.7, -1.3], [-1.2, 0.4], [1.5, 1.1], [0.3, 0.9], [-0.8, -0.6]];
-const eig2c = A => { const tr = A[0][0] + A[1][1], dt = A[0][0] * A[1][1] - A[0][1] * A[1][0], D = tr * tr - 4 * dt; return { tr, dt, D }; };
 
-/* 6.1 — slope field and solution curves */
+/* 7.1 — slope field and solution curves */
 function simSlope(el) {
   const init = () => ({ src: 'x - y', seeds: [] });
   const st = init(); st.fn = readF2(st.src);
@@ -1098,7 +1104,7 @@ function simSlope(el) {
   draw();
 }
 
-/* 6.2 — Newton's cooling */
+/* 7.2 — Newton's cooling */
 function simCool(el) {
   const init = () => ({ k: 0.05, Ta: 20, T0: 90 });
   const st = init(), B = box2(400, 210, 0, 40, 0, 100);
@@ -1134,208 +1140,230 @@ function simCool(el) {
   draw();
 }
 
-/* 6.3 — a spring with damping */
-function simSpring(el) {
-  const init = () => ({ c: 0.5, k: 4 });
-  const st = init(), B = box2(300, 190, 0, 10, -1.1, 1.1), C = pl2(3.2, 110, 6);
+/* the curves along a direction field V(x, y), from each seed both ways, inside |x|, |y| ≤ R */
+function streams(P, V, seeds, R, col, w = 1.6, op = 1) {
+  let s = '';
+  const U = (t, q) => { const v = V(q[0], q[1]), m = Math.hypot(v[0], v[1]); return m > 1e-9 && Number.isFinite(m) ? [v[0] / m, v[1] / m] : [0, 0]; };
+  seeds.forEach(q => {
+    const fw = rk4(U, q, 0, 9, 300), bw = rk4((t, y) => U(t, y).map(v => -v), q, 0, 9, 300);
+    const pts = bw.reverse().concat(fw).map(p => (Math.abs(p[1]) <= R && Math.abs(p[2]) <= R ? [p[1], p[2]] : null));
+    s += `<path d="${path2(P, pts)}" fill="none" stroke="${col}" stroke-width="${w}" stroke-opacity="${op}"/>`;
+  });
+  return s;
+}
+const pd = (f, x, y) => [(f(x + 1e-5, y) - f(x - 1e-5, y)) / 2e-5, (f(x, y + 1e-5) - f(x, y - 1e-5)) / 2e-5];
+const nonconst = f => SM.some(([x, y]) => Math.abs(f(x, y) - f(0.4, 0.6)) > 1e-6);
+
+/* 7.3 — exact equations M dx + N dy = 0 */
+function simExact(el) {
+  const init = () => ({ m: 'x - y', n: 'x + y', seeds: [] });
+  const st = init(); st.M = readF2(st.m); st.N = readF2(st.n);
+  const P = pl2(3, 300, 8), R = 3;
+  const My = (s, x, y) => pd(s.M.f, x, y)[1], Nx = (s, x, y) => pd(s.N.f, x, y)[0];
+  const exact = s => SM.every(([x, y]) => Math.abs(My(s, x, y) - Nx(s, x, y)) < 1e-4);
+  const onlyX = (s, g) => [0.7, -1.2, 1.5].every(x => { const a = g(s, x, 0.9), b = g(s, x, -1.3), c = g(s, x, 2.1); return Number.isFinite(a) && Math.abs(a - b) < 1e-4 && Math.abs(a - c) < 1e-4; });
+  const gx = (s, x, y) => (My(s, x, y) - Nx(s, x, y)) / s.N.f(x, y), gy = (s, y, x) => (Nx(s, x, y) - My(s, x, y)) / s.M.f(x, y);
   const goals = [
-    { id: 'sp1', text: `Make it oscillate for ever with period ${M('π')}.`, test: s => s.c === 0 && near(s.k, 4), why: 'c = 0: y = cos(√k t), period 2π/√k = π when k = 4. The roots ±2i lie on the imaginary axis.' },
-    { id: 'sp2', text: 'Make it return to rest as fast as possible without overshooting.', test: s => near(s.c * s.c, 4 * s.k, 1e-9), why: 'Critical damping, c² = 4k: a double root r = −c/2, y = (1 + (c/2)t)e<sup>−ct/2</sup>.' },
-    { id: 'sp3', text: 'Make both roots real and the motion creep back without swinging.', test: s => s.c * s.c > 4 * s.k + 1e-9, why: 'Overdamped: c² > 4k, two negative real roots, a sum of two decaying exponentials.' },
+    { id: 'ex1', text: `Type an exact equation with ${M('M')} not constant.`, test: s => exact(s) && nonconst(s.M.f), why: 'For example M = 2xy, N = x²: M<sub>y</sub> = 2x = N<sub>x</sub>. Then M dx + N dy = dφ with φ = x²y, and the solutions are the level curves x²y = c.' },
+    { id: 'ex2', text: `Type a non-exact equation with an integrating factor ${M('μ(x)')}.`, test: s => !exact(s) && onlyX(s, gx), why: 'If (M<sub>y</sub> − N<sub>x</sub>)/N depends on x alone, μ = e<sup>∫(M<sub>y</sub> − N<sub>x</sub>)/N dx</sup>. For y dx − x dy = 0 this is −2/x, μ = 1/x², and (y/x²) dx − (1/x) dy = −d(y/x).' },
+    { id: 'ex3', text: `Type a non-exact equation with an integrating factor ${M('μ(y)')}.`, test: s => !exact(s) && onlyX(s, gy), why: 'If (N<sub>x</sub> − M<sub>y</sub>)/M depends on y alone, μ = e<sup>∫(N<sub>x</sub> − M<sub>y</sub>)/M dy</sup>. For y dx + 2x dy = 0 this is 1/y, μ = y: y² dx + 2xy dy = d(xy²).' },
   ];
-  el.innerHTML = `<div class="xt">Damped spring</div>
-    <div class="row c" style="gap:.4em"><span class="m">${M('y″ + cy′ + ky = 0')}, ${M('y(0) = 1')}: &nbsp;c</span><span data-cc></span><span class="m">k</span><span data-ck></span></div>
-    <div class="row c" style="gap:.5em;flex-wrap:nowrap"><svg viewBox="0 0 300 190" class="vz" style="flex:2.6" role="img" aria-label="the displacement y(t)"></svg><svg viewBox="0 0 110 110" class="vz" data-roots style="flex:1" role="img" aria-label="the roots of r² + cr + k in the complex plane"></svg></div>
+  el.innerHTML = `<div class="xt">Exact equations</div>
+    <div class="row c" style="gap:.3em"><span data-fm></span><span data-fn></span><span class="m">) <i>dy</i> = 0</span></div>
+    <svg viewBox="0 0 300 300" class="vz tall" role="img" aria-label="solution curves of M dx + N dy = 0; click to draw the one through a point"></svg>
     <div class="out" data-out></div><div data-goals></div>`;
-  const svg = el.querySelector('svg.vz'), rs = el.querySelector('[data-roots]');
+  const svg = el.querySelector('svg.vz');
   function draw() {
-    const pts = rk4((t, y) => [y[1], -st.c * y[1] - st.k * y[0]], [1, 0], 0, 10, 500).map(p => [p[0], p[1]]);
-    svg.innerHTML = axes2(B, 't', 'y') + curve2(B, pts, '#1E3A8A', 2.2);
-    const D = st.c * st.c - 4 * st.k, r = D >= 0 ? [(-st.c + Math.sqrt(D)) / 2, 0, (-st.c - Math.sqrt(D)) / 2, 0] : [-st.c / 2, Math.sqrt(-D) / 2, -st.c / 2, -Math.sqrt(-D) / 2];
-    rs.innerHTML = `<rect width="110" height="110" fill="#FFFDF8"/>${grid2(C, 1)}` + TX(106, C.Y(0) - 4, 'Re', '#64748B', 9, 'end') + TX(C.X(0) + 4, 10, 'Im', '#64748B', 9, 'start') + pt2(C, [clamp(r[0], -3.1, 3.1), clamp(r[1], -3.1, 3.1)], '#BE123C', 4) + pt2(C, [clamp(r[2], -3.1, 3.1), clamp(r[3], -3.1, 3.1)], '#BE123C', 4);
-    el.querySelector('[data-cc]').innerHTML = stepper('c', fr(st.c), 'Less damping', 'More damping');
-    el.querySelector('[data-ck]').innerHTML = stepper('k', fr(st.k), 'Softer spring', 'Stiffer spring');
-    const kind = near(D, 0, 1e-9) ? 'critically damped' : D > 0 ? 'overdamped' : st.c === 0 ? 'undamped' : 'underdamped';
-    el.querySelector('[data-out]').innerHTML = `${M(`r<sup>2</sup> + ${fr(st.c)}r + ${fr(st.k)} = 0`)}: ${D >= 0 ? M(`r = ${n2(r[0])}, ${n2(r[2])}`) : M(`r = ${n2(r[0])} ± ${n2(r[1])}i`)}; <b>${kind}</b>.`;
+    const V = (x, y) => [st.N.f(x, y), -st.M.f(x, y)], base = [];
+    for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4 + 0.3; base.push([1.6 * Math.cos(a), 1.6 * Math.sin(a)]); }
+    let s = `<rect width="300" height="300" fill="#FFFDF8"/>` + grid2(P, 1) + streams(P, V, base, R, '#1E3A8A', 1.2, 0.55) + streams(P, V, st.seeds, R, '#BE123C', 2.2);
+    st.seeds.forEach(q => { s += pt2(P, q, '#BE123C', 4); });
+    svg.innerHTML = s;
+    const q = st.seeds[st.seeds.length - 1] || [1, 1], a = My(st, ...q), b = Nx(st, ...q), ex = exact(st);
+    let txt = `At ${M(`(${fr(q[0])}, ${fr(q[1])})`)}: ${M(`M<sub>y</sub> = ${n2(a)}`)}, ${M(`N<sub>x</sub> = ${n2(b)}`)}. `;
+    txt += ex ? '<b>Exact</b> everywhere: the curves are level curves of φ with φ<sub>x</sub> = M, φ<sub>y</sub> = N.' : onlyX(st, gx) ? `Not exact; ${M('(M<sub>y</sub> − N<sub>x</sub>)/N')} depends on ${M('x')} only: an integrating factor ${M('μ(x)')} exists.` : onlyX(st, gy) ? `Not exact; ${M('(N<sub>x</sub> − M<sub>y</sub>)/M')} depends on ${M('y')} only: an integrating factor ${M('μ(y)')} exists.` : '<b>Not exact</b>, and no integrating factor of x alone or y alone.';
+    el.querySelector('[data-out]').innerHTML = txt;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  svg.addEventListener('click', e => { const p = svgPoint(svg, e); st.seeds.push([Math.round(P.toX(p.x) * 10) / 10, Math.round(P.toY(p.y) * 10) / 10]); if (st.seeds.length > 4) st.seeds.shift(); draw(); });
+  const fm = mathField(el.querySelector('[data-fm]'), { value: st.m, read: readF2, label: '(', aria: 'Type M(x, y)', change: r => { st.M = r; draw(); } });
+  const fn = mathField(el.querySelector('[data-fn]'), { value: st.n, read: readF2, label: ') <i>dx</i> + (', aria: 'Type N(x, y)', change: r => { st.N = r; draw(); } });
+  el.addEventListener('click', e => { if (e.target.closest('[data-goal]')) { const i = init(); st.seeds = []; fm.set(i.m); fn.set(i.n); } });
+  draw();
+}
+
+/* 7.4 — Bernoulli: y′ + Py = Qyⁿ, and v = y^{1−n} */
+function simBern(el) {
+  const NS = [2, 3, 0.5, -1, 0, 1];
+  const init = () => ({ i: 0, P: 1, Q: 1, y0: 0.5 });
+  const st = init(), B = box2(300, 190, 0, 4, 0, 3.2);
+  const nOf = s => NS[s.i];
+  const cf = c => (c === 1 ? '' : c === -1 ? '−' : fr(c)), lhs = (a, v) => (a ? ` ${a < 0 ? '−' : '+'} ${cf(Math.abs(a))}${v}` : '');
+  const run = s => { const n = nOf(s), pts = []; let y = s.y0, x = 0; const f = v => -s.P * v + s.Q * Math.sign(v) * Math.pow(Math.abs(v), n), h = 0.01; pts.push([0, y]); for (let k = 0; k < 400; k++) { const k1 = f(y), k2 = f(y + h / 2 * k1), k3 = f(y + h / 2 * k2), k4 = f(y + h * k3); y += h / 6 * (k1 + 2 * k2 + 2 * k3 + k4); x += h; if (!Number.isFinite(y) || Math.abs(y) > 1e3) { pts.push([x, 1e3]); return { pts, blow: x }; } pts.push([x, y]); } return { pts, blow: null }; };
+  const goals = [
+    { id: 'bn1', text: `Make the logistic equation ${M('y′ = y − y<sup>2</sup>')}.`, test: s => nOf(s) === 2 && s.P === -1 && s.Q === -1, why: 'P = −1, Q = −1, n = 2. With v = 1/y: v′ + v = 1, linear, so v = 1 + Ce<sup>−x</sup> and y = 1/(1 + Ce<sup>−x</sup>): the S-curve of growth with a limit.' },
+    { id: 'bn2', text: `Make the solution blow up before ${M('x = 4')}.`, test: s => run(s).blow !== null, why: 'For example y′ = y² (P = 0, Q = 1): v = 1/y gives v′ = −1, so y = 1/(1/y₀ − x), infinite at x = 1/y₀. A nonlinear equation can end in finite time.' },
+    { id: 'bn3', text: `With ${M('n = 3')}, make every solution settle at ${M('y = 2')}.`, test: s => nOf(s) === 3 && s.y0 !== 2 && Math.abs(run(s).pts[400][1] - 2) < 0.02 && s.P < 0, why: 'The equilibrium solves −Py + Qy³ = 0: y² = P/Q = 4. It attracts when P and Q are negative, as y′ = 4y − y³: P = −4, Q = −1.' },
+  ];
+  el.innerHTML = `<div class="xt">Bernoulli equations</div>
+    <div class="row c" style="gap:.3em"><span class="m">${M('y′ + Py = Qy<sup>n</sup>')}: &nbsp;n</span><button class="ni" data-nn title="Another n" aria-label="Another n"></button><span class="m">P</span><span data-cp></span><span class="m">Q</span><span data-cq></span></div>
+    <svg viewBox="0 0 300 190" class="vz" role="img" aria-label="the solution y(x) from y(0) = y0"></svg>
+    <div class="row c" style="gap:.3em"><span class="m">${M('y(0)')}</span><span data-cy></span></div>
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg.vz');
+  function draw() {
+    const n = nOf(st), r = run(st);
+    svg.innerHTML = axes2(B, 'x', 'y') + curve2(B, r.pts.map(p => [p[0], clamp(p[1], -0.5, 3.6)]), '#BE123C', 2.4) + [1, 2, 3].map(v => TX(B.X(0) - 4, B.Y(v) + 4, String(v), '#64748B', 10, 'end')).join('') + [1, 2, 3, 4].map(v => TX(B.X(v), B.Y(0) + 14, String(v), '#64748B', 10)).join('');
+    el.querySelector('[data-nn]').innerHTML = `<span class="m">${fr(n)}</span>`;
+    el.querySelector('[data-cp]').innerHTML = stepper('P', fr(st.P), 'Smaller P', 'Larger P');
+    el.querySelector('[data-cq]').innerHTML = stepper('Q', fr(st.Q), 'Smaller Q', 'Larger Q');
+    el.querySelector('[data-cy]').innerHTML = stepper('y0', fr(st.y0), 'Lower start', 'Higher start');
+    const lin = n === 0 ? 'linear already' : n === 1 ? `separable: ${M(st.Q === st.P ? 'y = y<sub>0</sub>' : `y = y<sub>0</sub>e<sup>${cf(st.Q - st.P)}x</sup>`)}` : `${M(`v = y<sup>${fr(1 - n)}</sup>`)} turns it into the linear ${M(`v′${lhs((1 - n) * st.P, 'v')} = ${fr((1 - n) * st.Q)}`)}`;
+    el.querySelector('[data-out]').innerHTML = `${M(`y′${lhs(st.P, 'y')} = ${st.Q ? `${cf(st.Q)}y${n === 1 ? '' : `<sup>${fr(n)}</sup>`}` : '0'}`)}: ${lin}. ${r.blow !== null ? `Blows up near ${M(`x = ${n2(r.blow)}`)}.` : `${M(`y(4) = ${n2(r.pts[400][1])}`)}.`}`;
     el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
   }
   el.addEventListener('click', e => {
     if (e.target.closest('[data-goal]')) { Object.assign(st, init()); draw(); return; }
-    const d = e.target.closest('[data-d]'); if (d) { const [k, v] = d.dataset.d.split(','); if (k === 'c') st.c = clamp(Math.round((st.c + 0.5 * v) * 2) / 2, 0, 8); else st.k = clamp(st.k + +v, 1, 9); draw(); }
+    if (e.target.closest('[data-nn]')) { st.i = (st.i + 1) % NS.length; draw(); return; }
+    const d = e.target.closest('[data-d]'); if (d) { const [k, v] = d.dataset.d.split(','); if (k === 'y0') st.y0 = clamp(st.y0 + 0.5 * v, 0.5, 3); else st[k] = clamp(st[k] + +v, -4, 4); draw(); }
   });
   draw();
 }
 
-/* 6.4 — forcing and resonance */
-function simForce(el) {
-  const init = () => ({ w: 1, c: 0.4 });
-  const st = init(), B = box2(300, 170, 0, 30, -3, 3), G = box2(120, 170, 0, 4, 0, 3, 18);
-  const A = s => 1 / Math.hypot(4 - s.w * s.w, s.c * s.w);
+/* 7.5 — orthogonal trajectories of the family F(x, y) = c */
+function simOrth(el) {
+  const init = () => ({ src: 'x*y' });
+  const st = init(); st.fn = readF2(st.src);
+  const P = pl2(3, 300, 8), R = 3;
+  const all = (s, g) => nonconst(s.fn.f) && SM.every(([x, y]) => { const [a, b] = pd(s.fn.f, x, y); return Number.isFinite(a) && Number.isFinite(b) && Math.abs(g(x, y, a, b)) < 1e-4 * (1 + Math.hypot(a, b)); });
   const goals = [
-    { id: 'r1', text: 'Find the forcing frequency that gives the largest swing.', test: s => s.c > 0 && Math.abs(s.w - Math.sqrt(Math.max(0, 4 - s.c * s.c / 2))) < 0.03, why: 'The amplitude 1/√((4 − ω²)² + c²ω²) peaks just below the natural frequency 2, at ω = √(4 − c²/2).' },
-    { id: 'r2', text: 'Make the steady swing smaller than 0.1.', test: s => A(s) < 0.1, why: 'Far above the natural frequency the mass cannot follow: the amplitude falls like 1/ω².' },
-    { id: 'r3', text: 'Remove the damping and force at ω = 2.', test: s => s.c === 0 && near(s.w, 2, 1e-9), why: 'Pure resonance: y = (t/4) sin 2t grows without bound. Bridges and wine glasses fail this way.' },
+    { id: 'or1', text: 'Type a family whose orthogonal trajectories are lines through the origin.', test: s => all(s, (x, y, a, b) => x * b - y * a), why: 'The gradient must point along (x, y): F = x² + y², circles about the origin. Radii cross circles at right angles.' },
+    { id: 'or2', text: 'Type a family whose orthogonal trajectories are circles about the origin.', test: s => all(s, (x, y, a, b) => x * a + y * b), why: 'Now the gradient is perpendicular to (x, y): xF<sub>x</sub> + yF<sub>y</sub> = 0, so F depends on y/x only. F = y/x gives the lines y = cx.' },
+    { id: 'or3', text: `Type a family whose orthogonal trajectories are the ellipses ${M('x<sup>2</sup> + 2y<sup>2</sup> = c')}.`, test: s => all(s, (x, y, a, b) => x * a + 2 * y * b), why: 'The parabolas y = cx²: F = y/x². Their slope 2y/x; the ellipses have slope −x/(2y); the product is −1.' },
   ];
-  el.innerHTML = `<div class="xt">Resonance</div>
-    <div class="row c" style="gap:.4em"><span class="m">${M('y″ + cy′ + 4y = cos ωt')}, at rest at ${M('t = 0')}: &nbsp;c</span><span data-cc></span></div>
-    <div class="row c" style="gap:.4em;flex-wrap:nowrap"><svg viewBox="0 0 300 170" class="vz" style="flex:2.5" role="img" aria-label="the motion y(t) for 30 seconds"></svg><svg viewBox="0 0 120 170" class="vz" data-g style="flex:1" role="img" aria-label="amplitude against ω, with the current ω marked"></svg></div>
-    <div class="row" style="flex-wrap:nowrap;gap:.5em"><span class="m" data-wv style="min-width:4.8em"></span>${rng('w', 0.2, 4, 0.01, st.w, 'Forcing frequency')}</div>
-    <div class="out" data-out></div><div data-goals></div>`;
-  const svg = el.querySelector('svg.vz'), g = el.querySelector('[data-g]');
-  function draw() {
-    const pts = rk4((t, y) => [y[1], Math.cos(st.w * t) - st.c * y[1] - 4 * y[0]], [0, 0], 0, 30, 1500).map(p => [p[0], clamp(p[1], -3.2, 3.2)]);
-    svg.innerHTML = axes2(B, 't', 'y') + curve2(B, pts, '#1E3A8A', 1.6);
-    const cur = []; for (let w = 0.02; w <= 4; w += 0.02) cur.push([w, Math.min(A({ w, c: st.c }), 3)]);
-    g.innerHTML = axes2(G, 'ω', '') + curve2(G, cur, '#0F766E', 1.8) + `<circle cx="${G.X(st.w)}" cy="${G.Y(Math.min(A(st), 3))}" r="4" fill="#BE123C"/>` + `<line x1="${G.X(2)}" y1="${G.Y(0)}" x2="${G.X(2)}" y2="${G.Y(3)}" stroke="#94A3B8" stroke-dasharray="3 3"/>`;
-    el.querySelector('[data-cc]').innerHTML = stepper('c', fr(st.c), 'Less damping', 'More damping');
-    el.querySelector('[data-wv]').innerHTML = M(`ω = ${st.w.toFixed(2)}`);
-    el.querySelector('[data-out]').innerHTML = st.c === 0 && near(st.w, 2, 1e-9) ? 'No steady state: the swing grows like t/4.' : `Steady amplitude ${M(`1/√((4 − ω²)² + c²ω²) = ${n2(A(st))}`)}.`;
-    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
-  }
-  el.addEventListener('input', e => { if (e.target.closest('[data-s="w"]')) { let w = +e.target.value; if (Math.abs(w - 2) < 0.015) w = 2; const pk = Math.sqrt(Math.max(0, 4 - st.c * st.c / 2)); if (st.c > 0 && Math.abs(w - pk) < 0.012) w = pk; st.w = w; draw(); } });
-  el.addEventListener('click', e => {
-    if (e.target.closest('[data-goal]')) { Object.assign(st, init()); setR(el, 'w', st.w); draw(); return; }
-    const d = e.target.closest('[data-d]'); if (d) { st.c = clamp(Math.round((st.c + 0.2 * d.dataset.d.split(',')[1]) * 10) / 10, 0, 2); draw(); }
-  });
-  draw();
-}
-
-/* 6.5 — systems and phase portraits */
-function simPhase(el) {
-  const A0 = () => [[1, 0], [0, 2]];
-  const st = { A: A0(), seeds: [] }, P = pl2(3, 300, 8);
-  const E = s => eig2c(s.A);
-  const goals = [
-    { id: 'ph1', text: 'Make a saddle.', test: s => E(s).dt < -1e-9, why: 'det A < 0: one positive and one negative eigenvalue. Trajectories come in along one eigenvector and leave along the other.' },
-    { id: 'ph2', text: 'Make every trajectory spiral into the origin.', test: s => { const e = E(s); return e.D < -1e-9 && e.tr < -1e-9; }, why: 'Complex eigenvalues a ± bi with a = tr A/2 < 0: rotation with decay, a damped spring seen in the (y, y′) plane.' },
-    { id: 'ph3', text: 'Make closed orbits: a centre.', test: s => { const e = E(s); return Math.abs(e.tr) < 1e-9 && e.dt > 1e-9; }, why: 'tr A = 0 and det A > 0: eigenvalues ±bi, pure rotation, like the undamped spring.' },
-  ];
-  el.innerHTML = `<div class="xt">Phase portraits</div>
-    <div class="row c"><span class="m">${M('x′ = Ax')}, &nbsp;A =</span><span data-in></span></div>
-    <svg viewBox="0 0 300 300" class="vz tall" role="img" aria-label="trajectories of the system; click to start one more"></svg>
+  el.innerHTML = `<div class="xt">Orthogonal trajectories</div>
+    <div class="row c" data-f></div>
+    <svg viewBox="0 0 300 300" class="vz tall" role="img" aria-label="the family F = c in blue and its orthogonal trajectories in red"></svg>
     <div class="out" data-out></div><div data-goals></div>`;
   const svg = el.querySelector('svg.vz');
-  const put = () => { el.querySelector('[data-in]').innerHTML = mxIn('a', st.A); };
   function draw() {
-    let s = `<rect width="300" height="300" fill="#FFFDF8"/>` + grid2(P, 1) + quiverP(P, (x, y) => mv(st.A, [x, y]), 3, 13);
-    const starts = []; for (let k = 0; k < 10; k++) { const a = k * Math.PI / 5 + 0.2; starts.push([2.6 * Math.cos(a), 2.6 * Math.sin(a)]); }
-    starts.concat(st.seeds).forEach((q, i) => { const F = (t, y) => mv(st.A, y), fw = rk4(F, q, 0, 8, 400), bw = rk4((t, y) => mv(st.A, y).map(v => -v), q, 0, 8, 400); const pts = bw.reverse().concat(fw).map(p => (Math.abs(p[1]) < 3.1 && Math.abs(p[2]) < 3.1 ? [p[1], p[2]] : null)); s += `<path d="${path2(P, pts)}" fill="none" stroke="${i >= 10 ? '#BE123C' : '#1E3A8A'}" stroke-width="${i >= 10 ? 2 : 1.2}" stroke-opacity="${i >= 10 ? 1 : 0.7}"/>`; });
+    const f = st.fn.f, v = [];
+    for (let i = 0; i < 9; i++) for (let j = 0; j < 9; j++) { const w = f(-2.7 + i * 0.675, -2.7 + j * 0.675); if (Number.isFinite(w) && Math.abs(w) < 50) v.push(w); }
+    v.sort((a, b) => a - b);
+    const lv = v.length ? [0.08, 0.2, 0.32, 0.44, 0.56, 0.68, 0.8, 0.92].map(q => v[Math.floor(q * (v.length - 1))]).filter((w, i, A) => !i || Math.abs(w - A[i - 1]) > 1e-9) : [];
+    const seeds = []; for (let k = 0; k < 12; k++) { const a = k * Math.PI / 6 + 0.13; seeds.push([1.7 * Math.cos(a), 1.7 * Math.sin(a)]); }
+    const cut = (x, y) => { const w = f(x, y); return Number.isFinite(w) && Math.abs(w) < 60 ? w : NaN; };
+    svg.innerHTML = `<rect width="300" height="300" fill="#FFFDF8"/>` + grid2(P, 1) + (lv.length > 1 ? contourSvg(P, cut, lv, 1.8).replace(/stroke="[^"]*"/g, 'stroke="#1E3A8A"') : '') + streams(P, (x, y) => pd(f, x, y), seeds, R, '#BE123C', 1.6, 0.85);
+    const [a, b] = pd(f, 1, 1);
+    el.querySelector('[data-out]').innerHTML = `Blue: ${M('F(x, y) = c')}. Red: curves along ${M('∇F')}, so they cross every blue curve at right angles. At ${M('(1, 1)')}, ${M(`∇F = (${n2(a)}, ${n2(b)})`)}.`;
+    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
+  }
+  const fld = mathField(el.querySelector('[data-f]'), { value: st.src, read: readF2, label: '<i>F</i>(<i>x</i>, <i>y</i>) = ', aria: 'Type F(x, y); the family is F = c', change: r => { st.fn = r; draw(); } });
+  el.addEventListener('click', e => { if (e.target.closest('[data-goal]')) fld.set(init().src); });
+  draw();
+}
+
+/* 7.6 — RC and RL circuits */
+function simRC(el) {
+  const init = () => ({ mode: 0, R: 4, X: 1, E: 6 });
+  const st = init(), B = box2(300, 190, 0, 10, 0, 4);
+  const tau = s => (s.mode ? s.X / s.R : s.R * s.X);
+  const cur = (s, t) => (s.mode ? (s.E / s.R) * (1 - Math.exp(-t / tau(s))) : (s.E / s.R) * Math.exp(-t / tau(s)));
+  const goals = [
+    { id: 'rc1', text: `In the RC circuit, make the time constant 2 s.`, test: s => s.mode === 0 && near(tau(s), 2), why: 'Rq′ + q/C = E gives q = CE(1 − e<sup>−t/RC</sup>): τ = RC. In one τ the current falls to 1/e ≈ 37% of E/R.' },
+    { id: 'rc2', text: `In the RL circuit, make the current settle at 2 A with time constant 0.5 s.`, test: s => s.mode === 1 && near(s.E / s.R, 2) && near(tau(s), 0.5), why: 'Li′ + Ri = E gives i = (E/R)(1 − e<sup>−Rt/L</sup>): final current E/R, time constant L/R. For example E = 8, R = 4, L = 2.' },
+    { id: 'rc3', text: `In the RC circuit, start the current at 3 A and end with charge 6 C.`, test: s => s.mode === 0 && near(s.E / s.R, 3) && near(s.X * s.E, 6), why: 'At t = 0 the empty capacitor acts like a wire: i = E/R. At the end no current flows and q = CE. For example E = 6, R = 2, C = 1.' },
+  ];
+  el.innerHTML = `<div class="xt">Circuits</div>
+    <div class="row c" style="gap:.3em"><button class="ni" data-mode title="RC or RL" aria-label="RC or RL circuit"></button><span class="m">R</span><span data-cr></span><span class="m" data-xl></span><span data-cx></span><span class="m">E</span><span data-ce></span></div>
+    <svg viewBox="0 0 300 190" class="vz" role="img" aria-label="the current i(t) after the switch closes"></svg>
+    <div class="out" data-out></div><div data-goals></div>`;
+  const svg = el.querySelector('svg.vz');
+  function draw() {
+    const pts = []; for (let t = 0; t <= 10.001; t += 0.05) pts.push([t, Math.min(cur(st, t), 4.2)]);
+    const T = tau(st), ex = `e<sup>${Number.isInteger(T) ? `−t${T === 1 ? '' : '/' + T}` : `−${pc(1 / T)}t`}</sup>`;
+    let s = axes2(B, 't (s)', 'i (A)') + (T <= 10 ? `<line x1="${B.X(T)}" y1="${B.Y(0)}" x2="${B.X(T)}" y2="${B.Y(4)}" stroke="#94A3B8" stroke-dasharray="4 4"/>` + TX(B.X(T) + 4, B.Y(3.8), 'τ', '#64748B', 12, 'start') : '') + curve2(B, pts, '#BE123C', 2.4);
+    s += [1, 2, 3, 4].map(v => TX(B.X(0) - 4, B.Y(v) + 4, String(v), '#64748B', 10, 'end')).join('') + [2, 4, 6, 8, 10].map(v => TX(B.X(v), B.Y(0) + 14, String(v), '#64748B', 10)).join('');
     svg.innerHTML = s;
-    const e = E(st), ev = e.D >= 0 ? `${M(`λ = ${n2((e.tr + Math.sqrt(e.D)) / 2)}, ${n2((e.tr - Math.sqrt(e.D)) / 2)}`)}` : `${M(`λ = ${n2(e.tr / 2)} ± ${n2(Math.sqrt(-e.D) / 2)}i`)}`;
-    const kind = e.dt < -1e-9 ? 'saddle' : Math.abs(e.dt) < 1e-9 ? 'a line of equilibria' : e.D < -1e-9 ? (Math.abs(e.tr) < 1e-9 ? 'centre' : e.tr < 0 ? 'stable spiral' : 'unstable spiral') : e.tr < 0 ? 'stable node' : 'unstable node';
-    el.querySelector('[data-out]').innerHTML = `${ev}: <b>${kind}</b>. ${M(`tr A = ${fr(e.tr)}`)}, ${M(`det A = ${fr(e.dt)}`)}.`;
+    el.querySelector('[data-mode]').innerHTML = `<span class="m">${st.mode ? 'RL' : 'RC'}</span>`;
+    el.querySelector('[data-xl]').textContent = st.mode ? 'L' : 'C';
+    el.querySelector('[data-cr]').innerHTML = stepper('R', fr(st.R), 'Less resistance', 'More resistance');
+    el.querySelector('[data-cx]').innerHTML = stepper('X', fr(st.X), st.mode ? 'Less inductance' : 'Less capacitance', st.mode ? 'More inductance' : 'More capacitance');
+    el.querySelector('[data-ce]').innerHTML = stepper('E', fr(st.E), 'Lower voltage', 'Higher voltage');
+    el.querySelector('[data-out]').innerHTML = st.mode ? `${M('Li′ + Ri = E')}: ${M(`i = ${pc(st.E / st.R)}(1 − ${ex})`)}; ${M(`τ = L/R = ${fr(T)}`)} s.` : `${M('Rq′ + q/C = E')}: ${M(`q = ${pc(st.X * st.E)}(1 − ${ex})`)}, ${M(`i = q′ = ${pc(st.E / st.R)}${ex}`)}; ${M(`τ = RC = ${fr(T)}`)} s.`;
     el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
   }
-  svg.addEventListener('click', e => { const p = svgPoint(svg, e); st.seeds.push([P.toX(p.x), P.toY(p.y)]); if (st.seeds.length > 4) st.seeds.shift(); draw(); });
-  readMx(el, 'a', st.A, -5, 5); el.addEventListener('mx', () => { st.seeds = []; draw(); });
-  el.addEventListener('click', e => { if (e.target.closest('[data-goal]')) { A0().forEach((r, i) => { st.A[i] = r; }); st.seeds = []; put(); draw(); } });
-  put(); draw();
-}
-function quiverP(P, F, R, n, col = '#CBD5E1') { let s = ''; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const x = -R + 2 * R * (i + 0.5) / n, y = -R + 2 * R * (j + 0.5) / n, v = F(x, y), m = Math.hypot(...v); if (m < 1e-9) continue; const k = R / n * 0.7 / m; s += arrowTo(P.X(x), P.Y(y), P.X(x + v[0] * k), P.Y(y + v[1] * k), col, 1, 4); } return s; }
-
-/* 6.6 — Euler and Runge–Kutta */
-function simNum(el) {
-  const EQ = [{ t: 'y′ = y', f: (t, y) => y, ex: t => Math.exp(t), lo: 0, hi: 8 }, { t: 'y′ = −10y', f: (t, y) => -10 * y, ex: t => Math.exp(-10 * t), lo: -1.5, hi: 1.5 }];
-  const init = () => ({ q: 0, m: 0, h: 0.5 });
-  const st = init();
-  const run = s => { const e = EQ[s.q], n = Math.round(2 / s.h), pts = [[0, 1]]; let y = 1, t = 0; for (let i = 0; i < n; i++) { if (s.m === 0) y = y + s.h * e.f(t, y); else { const k1 = e.f(t, y), k2 = e.f(t + s.h / 2, y + s.h / 2 * k1), k3 = e.f(t + s.h / 2, y + s.h / 2 * k2), k4 = e.f(t + s.h, y + s.h * k3); y += s.h / 6 * (k1 + 2 * k2 + 2 * k3 + k4); } t += s.h; pts.push([t, y]); } return pts; };
-  const err = s => { const p = run(s), [t, y] = p[p.length - 1], ex = EQ[s.q].ex(t); return { abs: Math.abs(y - ex), rel: Math.abs(y - ex) / Math.abs(ex), y, t, n: p.length - 1 }; };
-  const goals = [
-    { id: 'n1', text: `For ${M('y′ = y')}, find the largest Euler step with error below 5% at ${M('t = 2')}.`, test: s => s.q === 0 && s.m === 0 && near(s.h, 0.05, 1e-9), why: 'Euler’s error is roughly proportional to h: h = 0.05 gives 4.7%, h = 0.1 about 9%. Halving h halves the error.' },
-    { id: 'n2', text: `For ${M('y′ = y')}, reach error below 0.01% with Runge–Kutta in only 8 steps.`, test: s => s.q === 0 && s.m === 1 && near(s.h, 0.25, 1e-9), why: 'RK4’s error is proportional to h⁴: four slope samples per step buy enormous accuracy. h = 0.25 gives about 0.005%.' },
-    { id: 'n3', text: `For ${M('y′ = −10y')}, make Euler swing and blow up although the true solution decays.`, test: s => s.q === 1 && s.m === 0 && s.h > 0.2 + 1e-9, why: 'Each Euler step multiplies y by 1 − 10h; once h > 0.2 that factor is below −1. Stiff equations need small steps or implicit methods.' },
-  ];
-  el.innerHTML = `<div class="xt">Euler and Runge–Kutta</div>
-    <div class="row c" style="gap:.5em"><button class="ni" data-eq title="Another equation" aria-label="Another equation"></button><button class="ni" data-me title="Another method" aria-label="Another method"></button></div>
-    <svg viewBox="0 0 400 220" class="vz" role="img" aria-label="the exact solution and the numerical one on 0 ≤ t ≤ 2"></svg>
-    <div class="row" style="flex-wrap:nowrap;gap:.5em"><span class="m" data-hv style="min-width:4.6em"></span>${rng('h', 0.01, 0.5, 0.01, st.h, 'Step size h')}</div>
-    <div class="out" data-out></div><div data-goals></div>`;
-  const svg = el.querySelector('svg.vz');
-  function draw() {
-    const e = EQ[st.q], B = box2(400, 220, 0, 2, e.lo, e.hi), ex = []; for (let t = 0; t <= 2.001; t += 0.01) ex.push([t, e.ex(t)]);
-    const p = run(st).map(([t, y]) => [t, clamp(y, e.lo - 1, e.hi + 1)]);
-    svg.innerHTML = axes2(B, 't', 'y') + curve2(B, ex, '#0F766E', 2.4) + curve2(B, p, '#BE123C', 1.8) + (p.length < 60 ? p.map(q => (q[1] >= e.lo && q[1] <= e.hi ? `<circle cx="${B.X(q[0])}" cy="${B.Y(q[1])}" r="3" fill="#BE123C"/>` : '')).join('') : '');
-    el.querySelector('[data-eq]').innerHTML = `<span class="m">${M(e.t)}, ${M('y(0) = 1')}</span>`;
-    el.querySelector('[data-me]').innerHTML = `<span class="m">${st.m ? 'Runge–Kutta 4' : 'Euler'}</span>`;
-    el.querySelector('[data-hv]').innerHTML = M(`h = ${st.h.toFixed(2)}`);
-    const r = err(st);
-    const ft = v => (Math.abs(v) < 1e-3 && v !== 0 || Math.abs(v) > 1e5 ? v.toExponential(2) : v.toFixed(5)).replace('-', '−'), tE = +r.t.toFixed(2);
-    el.querySelector('[data-out]').innerHTML = `${r.n} steps; at ${M(`t = ${tE}`)}: ${M(`y ≈ ${ft(r.y)}`)}, exact ${M(ft(e.ex(r.t)))}; ${st.q === 0 ? `error ${(100 * r.rel).toPrecision(2)}%` : `error ${r.abs.toExponential(1)}`}.`;
-    el.querySelector('[data-goals]').innerHTML = goalsHTML(goals, st, true);
-  }
-  el.addEventListener('input', e => { if (e.target.closest('[data-s="h"]')) { st.h = +e.target.value; draw(); } });
   el.addEventListener('click', e => {
-    if (e.target.closest('[data-goal]')) { Object.assign(st, init()); setR(el, 'h', st.h); draw(); return; }
-    if (e.target.closest('[data-eq]')) { st.q = 1 - st.q; draw(); return; }
-    if (e.target.closest('[data-me]')) { st.m = 1 - st.m; draw(); }
+    if (e.target.closest('[data-goal]')) { Object.assign(st, init()); draw(); return; }
+    if (e.target.closest('[data-mode]')) { st.mode = 1 - st.mode; draw(); return; }
+    const d = e.target.closest('[data-d]'); if (d) { const [k, v] = d.dataset.d.split(','); if (k === 'X') st.X = clamp(st.X + 0.25 * v, 0.25, 4); else if (k === 'R') st.R = clamp(st.R + +v, 1, 10); else st.E = clamp(st.E + +v, 1, 12); draw(); }
   });
   draw();
 }
 
 /* =====================================================================
-   Chapter 6 — Differential Equations: exercise and content
+   Chapter 7 — First-Order Differential Equations: exercise and content
    ===================================================================== */
 const EXERCISE = [
-  [ /* first order */
+  [ /* separable and linear */
     { q: `Solve ${M('y′ = xy')}, ${M('y(0) = 3')}.`, steps: [`Separate: ${M('dy/y = x dx')}, so ${M('ln|y| = x<sup>2</sup>/2 + c')}.`, `${ANSB('y = 3e<sup>x²/2</sup>')}.`] },
+    { q: `Solve ${M('(1 + x<sup>2</sup>) y′ = 1 + y<sup>2</sup>')}, ${M('y(0) = 1')}.`, steps: [`${M('dy/(1 + y<sup>2</sup>) = dx/(1 + x<sup>2</sup>)')}: ${M('tan<sup>−1</sup> y = tan<sup>−1</sup> x + π/4')}.`, `Taking tan of both sides: ${ANSB('y = (1 + x)/(1 − x)')}.`] },
     { q: `Solve ${M('y′ + 2y = 4')}, ${M('y(0) = 0')}.`, steps: [`Integrating factor ${M('e<sup>2x</sup>')}: ${M('(ye<sup>2x</sup>)′ = 4e<sup>2x</sup>')}, ${M('ye<sup>2x</sup> = 2e<sup>2x</sup> + C')}.`, `${M('C = −2')}: ${ANSB('y = 2 − 2e<sup>−2x</sup>')}, rising to the equilibrium 2.`] },
-    { q: `Solve ${M('y′ + y/x = x<sup>2</sup>')}, ${M('y(1) = 1')}, for ${M('x > 0')}.`, steps: [`Factor ${M('x')}: ${M('(xy)′ = x<sup>3</sup>')}, ${M('xy = x<sup>4</sup>/4 + C')}.`, `${M('C = 3/4')}: ${ANSB('y = x<sup>3</sup>/4 + 3/(4x)')}.`] },
+    { q: `Solve ${M('xy′ + y = x<sup>3</sup>')}, ${M('y(1) = 1')}, for ${M('x &gt; 0')}.`, steps: [`The left side is ${M('(xy)′')}: ${M('xy = x<sup>4</sup>/4 + C')}.`, `${M('C = 3/4')}: ${ANSB('y = x<sup>3</sup>/4 + 3/(4x)')}.`] },
+    { q: `Solve ${M('y′ + y tan x = sec x')}.`, steps: [`${M('μ = e<sup>∫tan x dx</sup> = sec x')}: ${M('(y sec x)′ = sec<sup>2</sup>x')}.`, `${M('y sec x = tan x + C')}: ${ANSB('y = sin x + C cos x')}.`] },
+  ],
+  [ /* exact, integrating factors, Bernoulli */
+    { q: `Solve ${M('(2xy + 3) dx + (x<sup>2</sup> + 4y) dy = 0')}.`, steps: [`${M('M<sub>y</sub> = 2x = N<sub>x</sub>')}: exact. ${M('φ = ∫M dx = x<sup>2</sup>y + 3x + g(y)')}, and ${M('φ<sub>y</sub> = x<sup>2</sup> + g′ = N')} gives ${M('g = 2y<sup>2</sup>')}.`, `${ANSB('x<sup>2</sup>y + 3x + 2y<sup>2</sup> = c')}.`] },
+    { q: `Solve ${M('(y + e<sup>x</sup> sin y) dx + (x + e<sup>x</sup> cos y) dy = 0')}.`, steps: [`${M('M<sub>y</sub> = 1 + e<sup>x</sup> cos y = N<sub>x</sub>')}: exact.`, `${ANSB('xy + e<sup>x</sup> sin y = c')}.`] },
+    { q: `Find an integrating factor and solve ${M('(x<sup>2</sup> + y<sup>2</sup> + x) dx + xy dy = 0')}.`, steps: [`${M('(M<sub>y</sub> − N<sub>x</sub>)/N = (2y − y)/(xy) = 1/x')}: ${M('μ = x')}.`, `${M('(x<sup>3</sup> + xy<sup>2</sup> + x<sup>2</sup>) dx + x<sup>2</sup>y dy')} is exact: ${ANSB('x<sup>4</sup>/4 + x<sup>2</sup>y<sup>2</sup>/2 + x<sup>3</sup>/3 = c')}.`] },
+    { q: `Solve the Bernoulli equation ${M('y′ + y = xy<sup>3</sup>')}.`, steps: [`${M('v = y<sup>−2</sup>')}: ${M('v′ = −2y<sup>−3</sup>y′')}, so ${M('v′ − 2v = −2x')}.`, `${M('μ = e<sup>−2x</sup>')}: ${M('v = x + ½ + Ce<sup>2x</sup>')}, ${ANSB('1/y<sup>2</sup> = x + ½ + Ce<sup>2x</sup>')}.`] },
+    { q: `Solve ${M('y′ = y − y<sup>2</sup>')}, ${M('y(0) = ½')}.`, steps: [`Bernoulli with ${M('n = 2')}: ${M('v = 1/y')}, ${M('v′ + v = 1')}, ${M('v = 1 + Ce<sup>−x</sup>')}.`, `${M('v(0) = 2')}: ${M('C = 1')}, ${ANSB('y = 1/(1 + e<sup>−x</sup>)')}.`] },
+  ],
+  [ /* orthogonal trajectories and models */
+    { q: `Find the orthogonal trajectories of the parabolas ${M('y = cx<sup>2</sup>')}.`, steps: [`${M('y′ = 2cx = 2y/x')} (eliminate ${M('c')}). Trajectories: ${M('y′ = −x/(2y)')}.`, `${M('2y dy = −x dx')}: ${ANSB('x<sup>2</sup> + 2y<sup>2</sup> = k')}, ellipses.`] },
+    { q: `Find the orthogonal trajectories of the hyperbolas ${M('xy = c')}.`, steps: [`${M('y + xy′ = 0')}: ${M('y′ = −y/x')}. Trajectories: ${M('y′ = x/y')}.`, `${ANSB('y<sup>2</sup> − x<sup>2</sup> = k')}: hyperbolas at 45°.`] },
     { q: `A body cools from 80° to 50° in 10 minutes in a 20° room. When does it reach 30°?`, steps: [`Gap ${M('60e<sup>−kt</sup>')}; ${M('60e<sup>−10k</sup> = 30')} gives ${M('k = ln 2/10')}: the gap halves every 10 minutes.`, `Gap 10 = 60/6: ${M('t = 10 log<sub>2</sub> 6 ≈')} ${ANSB('25.8 min')}.`] },
-    { q: `Find the equilibria of ${M('y′ = y(1 − y)')} and say which is stable.`, steps: [`${M('y = 0')} and ${M('y = 1')}.`, `Between them ${M('y′ > 0')}, above 1 ${M('y′ < 0')}: ${ANSB('y = 1 stable, y = 0 unstable')}. This is the logistic equation.`] },
-  ],
-  [ /* second order */
-    { q: `Solve ${M('y″ − 5y′ + 6y = 0')}, ${M('y(0) = 1')}, ${M('y′(0) = 0')}.`, steps: [`${M('r<sup>2</sup> − 5r + 6 = 0')}: ${M('r = 2, 3')}; ${M('y = Ae<sup>2x</sup> + Be<sup>3x</sup>')}.`, `${M('A + B = 1')}, ${M('2A + 3B = 0')}: ${ANSB('y = 3e<sup>2x</sup> − 2e<sup>3x</sup>')}.`] },
-    { q: `Solve ${M('y″ + 2y′ + 5y = 0')}, ${M('y(0) = 0')}, ${M('y′(0) = 2')}.`, steps: [`${M('r = −1 ± 2i')}: ${M('y = e<sup>−x</sup>(A cos 2x + B sin 2x)')}.`, `${M('A = 0')}, ${M('2B = 2')}: ${ANSB('y = e<sup>−x</sup> sin 2x')}.`] },
-    { q: `Find the general solution of ${M('y″ + 4y′ + 4y = 0')}.`, steps: [`${M('(r + 2)<sup>2</sup> = 0')}: a double root.`, `${ANSB('y = (A + Bx)e<sup>−2x</sup>')}: critical damping.`] },
-    { q: `Find a particular solution of ${M('y″ + y = 3e<sup>2x</sup>')}.`, steps: [`Try ${M('y = ae<sup>2x</sup>')}: ${M('4a + a = 3')}.`, `${ANSB('y<sub>p</sub> = (3/5)e<sup>2x</sup>')}.`] },
-    { q: `Find a particular solution of ${M('y″ + 4y = cos 2x')}.`, steps: [`${M('cos 2x')} solves the homogeneous equation: resonance. Try ${M('y = ax sin 2x')}.`, `${M('y″ + 4y = 4a cos 2x')}: ${ANSB('y<sub>p</sub> = (x/4) sin 2x')}, growing without bound.`] },
-  ],
-  [ /* systems and numerics */
-    { q: `Solve ${M('x′ = Ax')} with ${M('A =')} ${MX(1, 2, 2, 1)}, ${M('x(0) = (2, 0)')}.`, steps: [`${M('λ = 3')}, ${M('v = (1, 1)')}; ${M('λ = −1')}, ${M('v = (1, −1)')}. ${M('x(0) = (1, 1) + (1, −1)')}.`, `${ANSB('x = e<sup>3t</sup>(1, 1) + e<sup>−t</sup>(1, −1)')}: a saddle.`] },
-    { q: `Classify the origin for ${M('A =')} ${MX(-1, 3, -3, -1)}.`, steps: [`${M('tr = −2')}, ${M('det = 10')}, ${M('tr<sup>2</sup> − 4det < 0')}: ${M('λ = −1 ± 3i')}.`, `${ANSB('A stable spiral')}.`] },
-    { q: `Write ${M('y″ + 3y′ + 2y = 0')} as a system and find the eigenvalues.`, steps: [`${M('x = (y, y′)')}: ${M('A =')} ${MX(0, 1, -2, -3)}.`, `${M('λ<sup>2</sup> + 3λ + 2 = 0')}: ${ANSB('λ = −1, −2')}, the same roots as the characteristic equation.`] },
-    { q: `Two Euler steps of size ${M('0.1')} for ${M('y′ = x + y')}, ${M('y(0) = 1')}.`, steps: [`${M('y<sub>1</sub> = 1 + 0.1(0 + 1) = 1.1')}.`, `${M('y<sub>2</sub> = 1.1 + 0.1(0.1 + 1.1) =')} ${ANSB('1.22')} (exact ${M('2e<sup>0.2</sup> − 1.2 ≈ 1.2428')}).`] },
-    { q: `For ${M('y′ = −50y')}, which Euler steps keep the numbers from growing?`, steps: [`Each step multiplies by ${M('1 − 50h')}; need ${M('|1 − 50h| ≤ 1')}.`, `${ANSB('h ≤ 0.04')}. A stiff equation forces tiny steps on Euler.`] },
+    { q: `An RL circuit has ${M('E = 12')} V, ${M('R = 4')} Ω, ${M('L = 2')} H, and no current at ${M('t = 0')}. Find ${M('i(t)')} and the time to reach 90% of the final current.`, steps: [`${M('2i′ + 4i = 12')}: ${M('i = 3(1 − e<sup>−2t</sup>)')}.`, `${M('e<sup>−2t</sup> = 0.1')}: ${ANSB('t = ln 10 / 2 ≈ 1.15 s')}.`] },
+    { q: `A culture doubles in 3 hours. How long until it is 10 times its size?`, steps: [`${M('N = N<sub>0</sub>e<sup>kt</sup>')}, ${M('e<sup>3k</sup> = 2')}: ${M('k = ln 2/3')}.`, `${M('t = ln 10 / k = 3 log<sub>2</sub> 10 ≈')} ${ANSB('9.97 h')}.`] },
   ],
 ];
 
 const sections = [
-  { n: '6.1', t: 'Differential Equations and Slope Fields', toc: 'Slope fields', fig: 'slopes',
-    left: `<div class="def"><p>A <b>differential equation</b> links an unknown function to its derivatives. A first-order one, ${M('y′ = f(x, y)')}, gives the slope of the solution at every point; with an <b>initial value</b> ${M('y(x<sub>0</sub>) = y<sub>0</sub>')} it has one solution when ${M('f')} is smooth.</p><p>An <b>equilibrium</b> is a constant solution: ${M('f(x, c) = 0')} for all ${M('x')}.</p></div>
+  { n: '7.1', t: 'Differential Equations and Slope Fields', toc: 'Slope fields', fig: 'slopes',
+    left: `<div class="def"><p>A <b>differential equation</b> links an unknown function to its derivatives; its <b>order</b> is that of the highest derivative. A first-order one, ${M('y′ = f(x, y)')}, gives the slope of the solution at every point; with an <b>initial value</b> ${M('y(x<sub>0</sub>) = y<sub>0</sub>')} it has one solution when ${M('f')} and ${M('f<sub>y</sub>')} are continuous.</p><p>An <b>equilibrium</b> is a constant solution: ${M('f(x, c) = 0')} for all ${M('x')}.</p></div>
       <div data-fig></div>
       <div class="use"><b>In use.</b> Population, drug doses, charge in a circuit: any rate that depends on the current state.</div>`,
     quick: { q: `The solution of ${M('y′ = y')} through ${M('(0, 2)')} is`, o: ['2e<sup>x</sup>', 'e<sup>2x</sup>', '2 + x', 'e<sup>x</sup> + 1'], a: 0, w: 'Ce^x with C = 2.' },
     sim: simSlope },
-  { n: '6.2', t: 'Separable and Linear Equations', toc: 'Separable and linear equations', fig: 'cool',
-    left: `<div class="def"><p><b>Separable</b>: ${M('y′ = g(x)h(y)')}. Put ${M('dy/h(y) = g(x) dx')} and integrate both sides.</p><p><b>Linear</b>: ${M('y′ + p(x)y = q(x)')}. Multiply by the <b>integrating factor</b> ${M('μ = e<sup>∫p dx</sup>')}: the left side becomes ${M('(μy)′')}, so ${M('μy = ∫μq dx')}.</p></div>
+  { n: '7.2', t: 'Separable Equations', toc: 'Separable equations', fig: 'cool',
+    left: `<div class="def"><p><b>Separable</b>: ${M('y′ = g(x)h(y)')}. Put ${M('dy/h(y) = g(x) dx')} and integrate both sides; the constant comes once. Zeros of ${M('h')} are equilibria, lost by dividing: check them separately.</p><p>Equations ${M('y′ = F(y/x)')} (<b>homogeneous</b>) become separable with ${M('y = vx')}.</p></div>
       <div data-fig></div>
       <div class="ex"><div class="ex-h">Worked example</div><p class="st">${M('T′ = −k(T − 20)')}: separate, ${M('ln|T − 20| = −kt + c')}, so ${ANSB('T = 20 + (T<sub>0</sub> − 20)e<sup>−kt</sup>')}.</p></div>`,
-    quick: { q: `The integrating factor of ${M('y′ + 3y = x')} is`, o: ['e<sup>3x</sup>', 'e<sup>x</sup>', '3x', 'e<sup>−3x</sup>'], a: 0, w: 'e^{∫3 dx}.' },
+    quick: { q: `${M('y′ = y<sup>2</sup>')}, ${M('y(0) = 1')} gives`, o: ['1/(1 − x)', 'e<sup>x</sup>', '1 + x', '1/(1 + x)'], a: 0, w: '−1/y = x − 1.' },
     sim: simCool },
-  { n: '6.3', t: 'Second-Order Linear Equations', toc: 'Second-order linear equations', fig: 'spring',
-    left: `<div class="def"><p>For ${M('y″ + by′ + cy = 0')}, try ${M('y = e<sup>rx</sup>')}: ${M('r<sup>2</sup> + br + c = 0')}, the <b>characteristic equation</b>. Two real roots give ${M('Ae<sup>r₁x</sup> + Be<sup>r₂x</sup>')}; a double root ${M('(A + Bx)e<sup>rx</sup>')}; ${M('r = α ± βi')} gives ${M('e<sup>αx</sup>(A cos βx + B sin βx)')}. The values ${M('y(0)')}, ${M('y′(0)')} fix ${M('A')}, ${M('B')}.</p></div>
+  { n: '7.3', t: 'Exact Equations', toc: 'Exact equations', fig: 'exact',
+    left: `<div class="def"><p>${M('M dx + N dy = 0')} is <b>exact</b> if it is ${M('dφ')} for some ${M('φ(x, y)')}: ${M('φ<sub>x</sub> = M')}, ${M('φ<sub>y</sub> = N')}. Test: ${M('M<sub>y</sub> = N<sub>x</sub>')}. Then the solutions are ${M('φ = c')}: integrate ${M('M')} in ${M('x')}, and fix the function of ${M('y')} from ${M('φ<sub>y</sub> = N')}.</p><p><b>Integrating factor:</b> if ${M('(M<sub>y</sub> − N<sub>x</sub>)/N')} depends on ${M('x')} only, ${M('μ = e<sup>∫(M<sub>y</sub> − N<sub>x</sub>)/N dx</sup>')} makes it exact; likewise ${M('(N<sub>x</sub> − M<sub>y</sub>)/M')} in ${M('y')}.</p></div>
+      <div data-fig></div>`,
+    quick: { q: `${M('(3x<sup>2</sup> + y) dx + (x + k y) dy = 0')} is exact for`, o: ['every k', 'k = 1 only', 'k = 3 only', 'no k'], a: 0, w: 'M_y = 1 = N_x whatever k is.' },
+    sim: simExact },
+  { n: '7.4', t: 'Linear and Bernoulli Equations', toc: 'Linear and Bernoulli equations', fig: 'bern',
+    left: `<div class="def"><p><b>Linear</b>: ${M('y′ + P(x)y = Q(x)')}. Multiply by the <b>integrating factor</b> ${M('μ = e<sup>∫P dx</sup>')}: the left side becomes ${M('(μy)′')}, so ${M('μy = ∫μQ dx + C')}.</p><p><b>Bernoulli</b>: ${M('y′ + Py = Qy<sup>n</sup>')} (${M('n ≠ 0, 1')}). Divide by ${M('y<sup>n</sup>')} and put ${M('v = y<sup>1−n</sup>')}: ${M('v′ + (1 − n)Pv = (1 − n)Q')}, which is linear.</p></div>
       <div data-fig></div>
-      <div class="use"><b>In use.</b> Springs, suspensions, RLC circuits.</div>`,
-    quick: { q: `${M('y″ + 9y = 0')} has solutions`, o: ['A cos 3x + B sin 3x', 'Ae<sup>3x</sup> + Be<sup>−3x</sup>', '(A + Bx)e<sup>3x</sup>', 'A cos 9x + B sin 9x'], a: 0, w: 'r = ±3i.' },
-    sim: simSpring },
-  { n: '6.4', t: 'Forced Oscillations and Resonance', toc: 'Forcing and resonance', fig: 'reso',
-    left: `<p>For ${M('y″ + by′ + cy = g(x)')}, every solution is ${M('y = y<sub>h</sub> + y<sub>p</sub>')}: the homogeneous solutions plus one <b>particular</b> solution. Guess ${M('y<sub>p</sub>')} in the form of ${M('g')}: a polynomial, ${M('e<sup>kx</sup>')}, or ${M('a cos ωx + b sin ωx')}. If the guess already solves the homogeneous equation, multiply it by ${M('x')}.</p>
+      <div class="ex"><div class="ex-h">Worked example</div><p class="st">${M('y′ + y/x = x<sup>2</sup>')}: ${M('μ = x')}, ${M('(xy)′ = x<sup>3</sup>')}, ${ANSB('y = x<sup>3</sup>/4 + C/x')}.</p></div>`,
+    quick: { q: `The integrating factor of ${M('y′ + 3y = x')} is`, o: ['e<sup>3x</sup>', 'e<sup>x</sup>', '3x', 'e<sup>−3x</sup>'], a: 0, w: 'e^{∫3 dx}.' },
+    sim: simBern },
+  { n: '7.5', t: 'Orthogonal Trajectories', toc: 'Orthogonal trajectories', fig: 'orth',
+    left: `<div class="def"><p>The <b>orthogonal trajectories</b> of a family of curves cross every member at right angles. Method: write the family's equation ${M('y′ = f(x, y)')} by eliminating the constant; then solve ${M('y′ = −1/f(x, y)')}. In polar form replace ${M('r dθ/dr')} by ${M('−dr/(r dθ)')}.</p></div>
       <div data-fig></div>
-      ${res(`<b>Resonance.</b> With damping, ${M('y<sub>h</sub>')} dies out and the motion settles to ${M('y<sub>p</sub>')}; its amplitude is largest when ${M('ω')} is near the natural frequency ${M('√c')}. Without damping, at ${M('ω = √c')} it grows without bound.`, `<p>For ${M('y″ + by′ + cy = cos ωt')} the steady amplitude is ${M('1/√((c − ω<sup>2</sup>)<sup>2</sup> + b<sup>2</sup>ω<sup>2</sup>)')}.</p>`)}`,
-    quick: { q: `A trial ${M('y<sub>p</sub>')} for ${M('y″ − y = 2x')} is`, o: ['ax + b', 'ae<sup>x</sup>', 'ax<sup>2</sup>', 'a cos x'], a: 0, w: 'A polynomial of the same degree: y_p = −2x.' },
-    sim: simForce },
-  { n: '6.5', t: 'Systems and Phase Portraits', toc: 'Systems and phase portraits', fig: 'phase',
-    left: `<div class="def"><p>A <b>linear system</b> ${M('x′ = Ax')}. If ${M('Av = λv')}, then ${M('x = e<sup>λt</sup>v')} is a solution; with two independent eigenvectors, ${M('x = c<sub>1</sub>e<sup>λ₁t</sup>v<sub>1</sub> + c<sub>2</sub>e<sup>λ₂t</sup>v<sub>2</sub>')}.</p><p>A second-order equation becomes a system with ${M('x = (y, y′)')}.</p></div>
+      <div class="use"><b>In use.</b> Field lines and equipotentials in electrostatics, streamlines and lines of equal pressure in flow, heat flow across isotherms.</div>`,
+    quick: { q: `The orthogonal trajectories of the lines ${M('y = cx')} are`, o: ['circles about the origin', 'parallel lines', 'parabolas', 'hyperbolas'], a: 0, w: 'y′ = y/x, so the trajectories have y′ = −x/y: x² + y² = k.' },
+    sim: simOrth },
+  { n: '7.6', t: 'Circuits and Other Models', toc: 'Circuits and other models', fig: 'rc',
+    left: `<div class="def"><p><b>Growth and decay</b> ${M('N′ = kN')}: ${M('N = N<sub>0</sub>e<sup>kt</sup>')}. <b>Cooling</b> ${M('T′ = −k(T − T<sub>a</sub>)')}. <b>Circuits</b> (Kirchhoff): RL ${M('Li′ + Ri = E')}, RC ${M('Rq′ + q/C = E')}. All are linear; the <b>time constant</b> ${M('τ')} (${M('L/R')} or ${M('RC')}) is the time to cover ${M('1 − 1/e ≈ 63%')} of the way to the final value.</p></div>
       <div data-fig></div>
-      <p class="note">The origin is stable when every eigenvalue has negative real part: ${M('tr A < 0')} and ${M('det A > 0')} in 2D.</p>`,
-    quick: { q: `${M('A')} has eigenvalues ${M('2')} and ${M('−3')}. The origin is`, o: ['a saddle', 'a stable node', 'a spiral', 'a centre'], a: 0, w: 'Opposite signs.' },
-    sim: simPhase },
-  { n: '6.6', t: 'Numerical Solution', toc: 'Numerical solution', fig: 'euler',
-    left: `<div class="def"><p><b>Euler</b>: ${M('y<sub>n+1</sub> = y<sub>n</sub> + h f(x<sub>n</sub>, y<sub>n</sub>)')}. Follow the slope for one step; error proportional to ${M('h')}.</p><p><b>Runge–Kutta 4</b> samples four slopes per step and averages them with weights ${M('1, 2, 2, 1')}; error proportional to ${M('h<sup>4</sup>')}.</p></div>
-      <div data-fig></div>
-      <div class="use"><b>In use.</b> Almost no real equation has a formula solution; orbits, weather, circuits and epidemics are all stepped numerically.</div>`,
-    quick: { q: `Halving ${M('h')} in RK4 divides the error by about`, o: ['16', '2', '4', '8'], a: 0, w: 'Error ∝ h⁴.' },
-    sim: simNum },
+      <div class="ex"><div class="ex-h">Worked example</div><p class="st">${M('E = 12')}, ${M('R = 4')}, ${M('L = 2')}: ${M('i = 3(1 − e<sup>−2t</sup>)')}, ${M('τ = 0.5')} s; after ${M('5τ = 2.5')} s, ${ANSB('99.3%')} of 3 A.</p></div>`,
+    quick: { q: `An RC circuit with ${M('R = 2')} Ω, ${M('C = 3')} F has time constant`, o: ['6 s', '1.5 s', '2/3 s', '5 s'], a: 0, w: 'τ = RC.' },
+    sim: simRC },
 ];
 
 mixQuick(sections);
@@ -1343,17 +1371,17 @@ mixQuick(sections);
 const summaryHTML = `<h2 class="pt">Summary</h2>
   <ul class="sumlist">
     <li>${M('y′ = f(x, y)')} gives a slope at every point; an initial value picks one solution.</li>
-    <li>Separable: ${M('∫dy/h(y) = ∫g(x) dx')}. Linear: multiply by ${M('e<sup>∫p dx</sup>')}.</li>
-    <li>${M('y″ + by′ + cy = 0')}: roots of ${M('r<sup>2</sup> + br + c')}: real, double or complex.</li>
-    <li>Forced: ${M('y = y<sub>h</sub> + y<sub>p</sub>')}; resonance near the natural frequency.</li>
-    <li>${M('x′ = Ax')}: eigenvalues decide node, saddle, spiral or centre.</li>
-    <li>Euler: error ${M('∝ h')}; RK4: error ${M('∝ h<sup>4</sup>')}; stiff equations need small steps.</li>
+    <li>Separable: ${M('∫dy/h(y) = ∫g(x) dx')}; homogeneous ${M('y′ = F(y/x)')}: put ${M('y = vx')}.</li>
+    <li>Exact when ${M('M<sub>y</sub> = N<sub>x</sub>')}: solutions ${M('φ = c')}; otherwise look for ${M('μ(x)')} or ${M('μ(y)')}.</li>
+    <li>Linear: multiply by ${M('e<sup>∫P dx</sup>')}. Bernoulli: ${M('v = y<sup>1−n</sup>')} makes it linear.</li>
+    <li>Orthogonal trajectories: replace ${M('y′')} by ${M('−1/y′')}.</li>
+    <li>RL, RC, cooling, growth: ${M('y = y<sub>∞</sub> + (y<sub>0</sub> − y<sub>∞</sub>)e<sup>−t/τ</sup>')}.</li>
   </ul>`;
 
-const OPENER = `<div class="opener"><div class="op-k">Chapter 6</div><div class="op-t" style="font-size:2.3em">Differential Equations</div>
+const OPENER = `<div class="opener"><div class="op-k">Chapter 7</div><div class="op-t" style="font-size:2.1em">First-Order Differential Equations</div>
     ${lecture('jSsr_UjfTbU', 'Lecture · Differential Equations')}
-    <p class="op-p">Nature states laws as rates: how fast heat leaves, how hard a spring pulls back. A differential equation turns the law into a curve. Where formulas run out, a computer steps along the slopes.</p></div>`;
-const SEC_GOALS = { 0: ['s1', 's2', 's3'], 1: ['c1', 'c2', 'c3'], 2: ['sp1', 'sp2', 'sp3'], 3: ['r1', 'r2', 'r3'], 4: ['ph1', 'ph2', 'ph3'], 5: ['n1', 'n2', 'n3'] };
+    <p class="op-p">Nature states laws as rates: how fast heat leaves, how fast charge builds up. A first-order equation turns such a law into a family of curves; a starting value picks one.</p></div>`;
+const SEC_GOALS = { 0: ['s1', 's2', 's3'], 1: ['c1', 'c2', 'c3'], 2: ['ex1', 'ex2', 'ex3'], 3: ['bn1', 'bn2', 'bn3'], 4: ['or1', 'or2', 'or3'], 5: ['rc1', 'rc2', 'rc3'] };
 
 /* =====================================================================
    Assemble pages
@@ -1390,15 +1418,15 @@ pages.forEach((p, i) => {
   inner.className = 'page-in';
   const isLeft = i % 2 === 0;
   let rh = '<span>&nbsp;</span>';
-  if (p.kind === 'concept' || p.kind === 'explore') rh = isLeft ? '<span>Chapter 6 · Differential Equations</span><span></span>' : `<span></span><span>${p.s.n} ${p.s.t}</span>`;
-  else if (p.kind === 'summary' || p.kind === 'ex' || p.kind === 'x') rh = isLeft ? '<span>Chapter 6 · Differential Equations</span><span></span>' : `<span></span><span>${XB.head(p)}</span>`;
+  if (p.kind === 'concept' || p.kind === 'explore') rh = isLeft ? '<span>Chapter 7 · First-Order Differential Equations</span><span></span>' : `<span></span><span>${p.s.n} ${p.s.t}</span>`;
+  else if (p.kind === 'summary' || p.kind === 'ex' || p.kind === 'x') rh = isLeft ? '<span>Chapter 7 · First-Order Differential Equations</span><span></span>' : `<span></span><span>${XB.head(p)}</span>`;
   inner.innerHTML = `<div class="rh">${rh}</div><div class="pbody"></div><div class="pfoot">${XB.foot(i, pages.length)}${XB.base + i + 1}</div>`;
   const body = inner.querySelector('.pbody');
   page.appendChild(inner);
   book.appendChild(page);
 
   if (p.kind === 'toc') {
-    body.innerHTML = XB.toc(sections, pages, 6, "Differential Equations");
+    body.innerHTML = XB.toc(sections, pages, 7, "First-Order Differential Equations");
   } else if (p.kind === 'opener') {
     body.innerHTML = OPENER;
   } else if (p.kind === 'opener2') {
@@ -1424,7 +1452,7 @@ pages.forEach((p, i) => {
 });
 
 const pageEls = [...book.querySelectorAll('.page')];
-window.bookNav = { kind: 'chapter', ch: '6', title: "Differential Equations", pageEls, kinds: pages.map(p => p.kind + (p.kind === 'ex' ? p.part : '')), xt: pages.map(p => p.t || ''), marks: XB.marks(pages), secs: sections.map(s => [s.n, s.t]) };
+window.bookNav = { kind: 'chapter', ch: '7', title: "First-Order Differential Equations", pageEls, kinds: pages.map(p => p.kind + (p.kind === 'ex' ? p.part : '')), xt: pages.map(p => p.t || ''), marks: XB.marks(pages), secs: sections.map(s => [s.n, s.t]) };
 const secGoals = SEC_GOALS;
 refreshContents = () => {
   sections.forEach((s, k) => {

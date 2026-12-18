@@ -176,8 +176,23 @@ body.nv-searching .nv-tabs { display: none; }
 .nv-pop small { display: block; color: #92400E; font-weight: 700; margin-top: 4px; }
 `;
 const st = document.createElement('style');
-st.textContent = css;
+st.textContent = css + `
+.nv-copy { position: fixed; left: 0; right: 0; bottom: 0; z-index: -1; text-align: center; pointer-events: none;
+  font: 10px/14px system-ui, sans-serif; color: #94A3B8; white-space: nowrap; overflow: hidden; }
+@media (max-width: 640px) { .nv-copy .more { display: none; } }`;
 document.head.appendChild(st);
+
+/* Copyright line in the strip under the book; it sits behind the book, so a full-screen book covers it */
+const copyLine = document.createElement('div');
+copyLine.className = 'nv-copy';
+copyLine.innerHTML = '© 2026 Rishikant Rajdeepak. All rights reserved.<span class="more"> Free to read and use in class; copying or reprinting needs permission.</span>';
+document.body.appendChild(copyLine);
+if (!document.querySelector('meta[name="copyright"]')) {
+  const m = document.createElement('meta');
+  m.name = 'copyright';
+  m.content = '© 2026 Rishikant Rajdeepak. All rights reserved.';
+  document.head.appendChild(m);
+}
 
 /* ---------------------------------------------------------------------
    Top bar: Contents opens the panel; a ribbon bookmarks the page

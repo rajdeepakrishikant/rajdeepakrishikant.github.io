@@ -1,0 +1,26 @@
+Copyright (c) 2026 Rishikant Rajdeepak. All rights reserved.
+
+This covers everything in this repository and on the website built from it:
+the interactive books (Mathematics for Cryptography; Applied Computational
+Mathematics; Mathematics for Class XI; Mathematics for Class XII), their text,
+exercises, solutions, figures and simulations, the program code that runs them,
+and the other pages of the site.
+
+You may, free of charge:
+  - read the books and use the simulations on this website;
+  - use them in class with your students, shown from this website;
+  - link to any page.
+
+You may not, without written permission from the author:
+  - copy, reprint or republish any part, in print or online;
+  - host the pages, the simulations or the code on another website or app;
+  - change, translate or adapt them, or build other works from them;
+  - sell them or use them in any paid product or course;
+  - use them to train or test machine-learning models.
+
+To ask for permission, write to the author through the contact details on the
+website.
+
+Third-party material keeps its own licence and is not covered above:
+  - StPageFlip (page-flip), MIT licence, loaded from the jsDelivr CDN;
+  - the embedded YouTube videos are the author's own lectures, shown through YouTube.

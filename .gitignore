@@ -20,3 +20,5 @@ scratch/
 # Video production and YouTube export folder (excluded from Git)
 exports/
 media/
+
+GEMINI.md
